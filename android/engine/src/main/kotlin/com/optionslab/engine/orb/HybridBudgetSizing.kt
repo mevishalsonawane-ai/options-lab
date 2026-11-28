@@ -1,14 +1,19 @@
 package com.optionslab.engine.orb
 
+import java.time.LocalTime
 import kotlin.math.floor
 
 object HybridBudgetSizing {
     const val BUDGET_RS = 40_000.0
-    const val LIQUIDITY_BUDGET_RS = 56_000.0
-    const val HARD_CAP_RS = 56_000.0
+    const val LIQUIDITY_BUDGET_RS = 50_000.0
+    const val HARD_CAP_RS = 50_000.0
     const val MAX_LOTS = 2
-    const val LIQUIDITY_MAX_LOTS = 3
-    const val COMPOUND_DEPLOY_FRACTION = 40_000.0 / 56_000.0
+    const val LIQUIDITY_MAX_LOTS = 5
+    const val MAX_R72_TRADES_PER_DAY = 1
+    const val MAX_LIQUIDITY_TRADES_PER_DAY = 1
+    const val LAST_ENTRY_MINUTE = 255
+    val LAST_ENTRY_TIME: LocalTime = LocalTime.of(13, 30)
+    const val COMPOUND_DEPLOY_FRACTION = 40_000.0 / 50_000.0
     const val LIQUIDITY_COMPOUND_DEPLOY_FRACTION = 1.0
     const val COMPOUND_MAX_LOTS = 2
 
@@ -43,9 +48,33 @@ object HybridBudgetSizing {
             armSource == LiquidityRules.ARM5.source
 
     fun isAllowedArm(armSource: String): Boolean =
-        armSource == BreadthDonchianArm.SOURCE ||
-            armSource == NiftyExpiryD6Arm.SOURCE ||
-            isExBnLiquidity(armSource)
+        isExBnLiquidity(armSource) || armSource == BreadthDonchianArm.SOURCE
+
+    fun priorityFor(armSource: String): Int = when {
+        isExBnLiquidity(armSource) -> 1
+        armSource == BreadthDonchianArm.SOURCE -> 2
+        else -> 3
+    }
+
+    fun isWithinEntryWindow(minuteSinceOpen: Int): Boolean =
+        minuteSinceOpen in 0..LAST_ENTRY_MINUTE
+
+    fun isWithinEntryWindow(timeIst: LocalTime): Boolean =
+        !timeIst.isBefore(LiquidityRules.SESSION_OPEN) && !timeIst.isAfter(LAST_ENTRY_TIME)
+
+    fun canEnterToday(
+        armSource: String,
+        r72TradesToday: Int,
+        liquidityTradesToday: Int,
+        minuteSinceOpen: Int,
+    ): Boolean {
+        if (!isAllowedArm(armSource) || !isWithinEntryWindow(minuteSinceOpen)) return false
+        return when {
+            isExBnLiquidity(armSource) -> liquidityTradesToday < MAX_LIQUIDITY_TRADES_PER_DAY
+            armSource == BreadthDonchianArm.SOURCE -> r72TradesToday < MAX_R72_TRADES_PER_DAY
+            else -> false
+        }
+    }
 
     fun budgetFor(armSource: String): Double =
         if (isExBnLiquidity(armSource)) LIQUIDITY_BUDGET_RS else BUDGET_RS
@@ -53,17 +82,16 @@ object HybridBudgetSizing {
     fun maxLotsFor(armSource: String): Int =
         if (isExBnLiquidity(armSource)) LIQUIDITY_MAX_LOTS else MAX_LOTS
 
-    fun exitModeFor(armSource: String, lots: Int = MAX_LOTS): ExitMode =
-        if (armSource == BreadthDonchianArm.SOURCE && lots >= 2) ExitMode.SPLIT_X1_X4 else ExitMode.X1_FAST
+    fun exitModeFor(armSource: String, lots: Int = MAX_LOTS): ExitMode = ExitMode.X1_FAST
 
     fun planFor(
         armSource: String,
         entryPremium: Double,
         lotSize: Int,
         hardCapRs: Double = HARD_CAP_RS,
-        allowNonExBnLiquidity: Boolean = false,
+        allowAllArms: Boolean = false,
     ): OrderPlan {
-        if (!allowNonExBnLiquidity && isLiquidityArm(armSource) && !isExBnLiquidity(armSource)) {
+        if (!allowAllArms && !isAllowedArm(armSource)) {
             return OrderPlan(armSource, 0, 0, 0, maxOf(lotSize, 0), ExitMode.X1_FAST)
         }
         val lots = lotsFor(entryPremium, lotSize, budgetFor(armSource), maxLotsFor(armSource), hardCapRs)
@@ -76,9 +104,9 @@ object HybridBudgetSizing {
         entryPremium: Double,
         lotSize: Int,
         maxLotsOverride: Int? = null,
-        allowNonExBnLiquidity: Boolean = false,
+        allowAllArms: Boolean = false,
     ): OrderPlan {
-        if (!allowNonExBnLiquidity && isLiquidityArm(armSource) && !isExBnLiquidity(armSource)) {
+        if (!allowAllArms && !isAllowedArm(armSource)) {
             return OrderPlan(armSource, 0, 0, 0, maxOf(lotSize, 0), ExitMode.X1_FAST)
         }
         val deployFraction =
@@ -91,14 +119,7 @@ object HybridBudgetSizing {
     private fun buildPlan(armSource: String, lots: Int, lotSize: Int): OrderPlan {
         val safeLotSize = maxOf(lotSize, 0)
         if (lots <= 0) return OrderPlan(armSource, 0, 0, 0, safeLotSize, ExitMode.X1_FAST)
-        val mode = exitModeFor(armSource, lots)
-        return if (mode == ExitMode.SPLIT_X1_X4) {
-            val x1Lots = (lots + 1) / 2
-            val x4Lots = lots - x1Lots
-            OrderPlan(armSource, lots, x1Lots, x4Lots, safeLotSize, mode)
-        } else {
-            OrderPlan(armSource, lots, lots, 0, safeLotSize, ExitMode.X1_FAST)
-        }
+        return OrderPlan(armSource, lots, lots, 0, safeLotSize, ExitMode.X1_FAST)
     }
 
     fun lotsFor(
