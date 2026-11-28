@@ -1,10 +1,10 @@
 package com.optionslab.engine.orb
 
 import java.time.LocalTime
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class HybridBudgetSizingTest {
 
@@ -26,12 +26,12 @@ class HybridBudgetSizingTest {
             assertTrue(HybridBudgetSizing.isLiquidityArm(book.source))
             assertTrue(HybridBudgetSizing.isAllowedArm(book.source))
             assertEquals(1, HybridBudgetSizing.priorityFor(book.source))
-            assertEquals(50_000.0, HybridBudgetSizing.budgetFor(book.source), 1e-6)
+            assertEquals(50_000.0, HybridBudgetSizing.budgetFor(book.source))
             assertEquals(5, HybridBudgetSizing.maxLotsFor(book.source))
         }
         assertEquals(2, HybridBudgetSizing.priorityFor(BreadthDonchianArm.SOURCE))
         assertEquals(3, HybridBudgetSizing.priorityFor(NiftyExpiryD6Arm.SOURCE))
-        assertEquals(40_000.0, HybridBudgetSizing.budgetFor(BreadthDonchianArm.SOURCE), 1e-6)
+        assertEquals(40_000.0, HybridBudgetSizing.budgetFor(BreadthDonchianArm.SOURCE))
         assertEquals(2, HybridBudgetSizing.maxLotsFor(BreadthDonchianArm.SOURCE))
 
         assertTrue(HybridBudgetSizing.isLiquidityArm(LiquidityRules.ARM.source))
