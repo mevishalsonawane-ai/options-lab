@@ -1,0 +1,74 @@
+# R199: can a learned score improve R72 and Liquidity 15+5? (pre-registered 30 Nov 2026)
+
+This plan was written for Boss before any data was built or any model trained. It is research only: nothing in the app
+changes. Anything that passes would go to the app only as a logged-only shadow switch, off by default, with Boss's choice.
+
+Signal source: the index, for every rule and every feature that drives an entry. Option-chain data (IV, OI, straddle)
+is used only as context around an index signal. Only the option is bought.
+
+## Why
+- R197 and R198 found that Gemini's network failed for two reasons: it learned from a few hundred already-filtered trades,
+  and its labels were tied to one exit (X1).
+- PR 19's rules failed on unseen years (2021 - 2023).
+- This study changes the data and the labels, not the network.
+
+## Candidates (no entry filters)
+- **R72:** every raw Breadth Donchian-20 break, all five indices, Aug 2021 - 13 Nov 2026. These are R196's raw R72
+  candidates (variant B0 / A0); R198's era handling covers 2021 - 2023.
+- **Liquidity 15+5:** every raw signal of the 10 books in R197 fk_liq (5 indices: the 5m book plus one higher-timeframe
+  book each), over the same span.
+- A candidate with no tradable option minute is logged and dropped, never filled.
+
+## Labels (exit-free first)
+Entry is the ATM option (and 1-ITM as a second column) at the next minute's open, after R29's fill and spread.
+1. The forward option return at +15, +30 and +60 minutes, net of 2x half-spread and charges for 1 lot.
+2. The best rise (MFE) and the worst fall (MAE) within 60 minutes.
+3. For reference only, not for fitting: the net under X1, X4 and the app's exit.
+
+The primary label is **y = the +30-minute net return > 0**. This was fixed now and is not changed later.
+
+## Features (causal: known at the signal bar's close)
+- **Index:** break strength / ATR, opposing wick, body share, returns over 5/15/60 minutes, the day's range so far, the gap
+  from the previous close, the previous day's range, and the distance to the day's high and low.
+- **Breadth:** how many of the five indices broke the same way in the last 5 / 15 minutes.
+- **Volatility:** India VIX level and its change today; ATM IV and its change since 09:20; straddle_vs_0920; FK
+  Parkinson / ATM IV and directional semi-vol / ATM IV.
+- **Option chain:** OI change at the ATM and nearest strikes over the last 15 / 30 minutes, the PCR of those strikes,
+  and the option's volume over the last 5 minutes. Each only where the minutes exist; missing is coded as missing.
+- **Calendar:** minute of the day, trading days to expiry, weekly vs monthly expiry, weekday, index, side, and era
+  (before or after the Nov 2024 SEBI change).
+- A pytest guard must show that every feature is unchanged when all minutes after the signal are scrambled.
+
+## Models
+- M0: logistic regression (scaled, L2).
+- M1: gradient-boosted trees (scikit-learn HistGradientBoosting, early stopping on the inner validation slice).
+- M2: R197's 3-seed ResMLP, averaged.
+
+One model per arm, with index and side as features. Hyper-parameters come only from a small fixed grid, chosen on the
+inner validation slice of each fold.
+
+## Testing (walk-forward with an embargo)
+- Expanding folds: train on everything before year Y, embargo the last 5 trading days, then test on year Y.
+- Test years: Y = 2023, 2024, 2025 and 2026 (Jan - Oct).
+- 1 - 13 Nov 2026 is reported separately.
+- No setting is ever chosen on a test year.
+- The 2026 test year has been read by many studies for rules, but never for this model.
+- The only truly new data will be the forward shadow, if the study passes.
+
+## How the score is used (decided now)
+- **Sizing (primary):** base 2 lots. The bottom third of scores (cut-offs taken from the training fold) gets 1 lot; the
+  rest get 2. This only lowers risk.
+- **Skip (secondary, reported only):** drop the bottom third.
+- **Baseline:** every candidate at the same average lots, under the same exit.
+- Exits are evaluated under the app's exits (R198 app engine where it covers the period) and under X4. R29's X1 is
+  reported for reference.
+
+## Pass bar (all must hold, per arm, for the primary sizing use)
+1. The pooled out-of-sample AUC's 95% day-cluster bootstrap lower bound is above 0.52.
+2. The sized system beats the baseline in at least 3 of the 4 test years, at 2x cost.
+3. The day-level t of (sized minus baseline) is at least 2.0 over the pooled test years, after Benjamini-Hochberg
+   across 2 arms x 3 models x 2 exits (q <= 0.10).
+4. Max drawdown is no worse than the baseline's.
+
+If no model passes, the verdict is "rejected", and that is reported the same way. The pass bar, the label and the
+splits are not changed after any result is seen.
