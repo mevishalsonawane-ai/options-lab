@@ -1,0 +1,132 @@
+{
+ "placebo": {
+  "size123|h15": {
+   "draws": 200,
+   "mean_t": 0.014,
+   "sd_t": 1.02,
+   "q95": 1.538,
+   "max": 3.319
+  },
+  "size3|h15": {
+   "draws": 200,
+   "mean_t": 0.025,
+   "sd_t": 1.043,
+   "q95": 1.791,
+   "max": 2.663
+  },
+  "size3|h30": {
+   "draws": 200,
+   "mean_t": 0.065,
+   "sd_t": 1.057,
+   "q95": 1.698,
+   "max": 3.596
+  },
+  "size3|x4": {
+   "draws": 200,
+   "mean_t": 0.099,
+   "sd_t": 1.046,
+   "q95": 1.64,
+   "max": 2.984
+  },
+  "sizeh|h15": {
+   "draws": 200,
+   "mean_t": 0.078,
+   "sd_t": 0.982,
+   "q95": 1.7,
+   "max": 2.411
+  },
+  "skip3|x4": {
+   "draws": 200,
+   "mean_t": 0.103,
+   "sd_t": 1.019,
+   "q95": 1.793,
+   "max": 2.845
+  }
+ },
+ "rows": [
+  {
+   "variant_id": "E_rank_tb10_tb20_y15_new|size3|h15",
+   "day_t": 5.701,
+   "hac10_t": 4.97,
+   "hac20_t": 4.368,
+   "placebo_share_ge": 0.0
+  },
+  {
+   "variant_id": "K_M2_tb10_new|size3|h15",
+   "day_t": 5.447,
+   "hac10_t": 4.633,
+   "hac20_t": 4.177,
+   "placebo_share_ge": 0.0
+  },
+  {
+   "variant_id": "E_rank_tb20_y15_new|size3|h15",
+   "day_t": 5.193,
+   "hac10_t": 4.547,
+   "hac20_t": 3.97,
+   "placebo_share_ge": 0.0
+  },
+  {
+   "variant_id": "E_rank_tb20_y15_counts|size3|h15",
+   "day_t": 5.117,
+   "hac10_t": 4.379,
+   "hac20_t": 3.876,
+   "placebo_share_ge": 0.0
+  },
+  {
+   "variant_id": "H_M2_y15_new_uses|size123|h15",
+   "day_t": 5.108,
+   "hac10_t": 4.968,
+   "hac20_t": 4.258,
+   "placebo_share_ge": 0.0
+  },
+  {
+   "variant_id": "H_M2_y15_counts|size3|h15",
+   "day_t": 4.741,
+   "hac10_t": 4.269,
+   "hac20_t": 3.668,
+   "placebo_share_ge": 0.0
+  },
+  {
+   "variant_id": "E_rank_tb10_tb20_y15_new|size3|h30",
+   "day_t": 4.614,
+   "hac10_t": 4.315,
+   "hac20_t": 4.012,
+   "placebo_share_ge": 0.0
+  },
+  {
+   "variant_id": "H_M2_y15_new_uses|sizeh|h15",
+   "day_t": 4.595,
+   "hac10_t": 4.418,
+   "hac20_t": 3.932,
+   "placebo_share_ge": 0.0
+  },
+  {
+   "variant_id": "E_rank_tb10_tb20_y15_new|skip3|x4",
+   "day_t": 4.563,
+   "hac10_t": 4.187,
+   "hac20_t": 3.899,
+   "placebo_share_ge": 0.0
+  },
+  {
+   "variant_id": "E_rank_tb10_tb20_y15_new|size3|x4",
+   "day_t": 4.563,
+   "hac10_t": 4.187,
+   "hac20_t": 3.899,
+   "placebo_share_ge": 0.0
+  },
+  {
+   "variant_id": "K_M2s5_tb20_new|size3|h15",
+   "day_t": 4.482,
+   "hac10_t": 3.77,
+   "hac20_t": 3.469,
+   "placebo_share_ge": 0.0
+  },
+  {
+   "variant_id": "E_rank_M2_y15y_base_new|size3|h15",
+   "day_t": 4.385,
+   "hac10_t": 4.009,
+   "hac20_t": 3.886,
+   "placebo_share_ge": 0.0
+  }
+ ]
+}
