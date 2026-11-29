@@ -156,5 +156,55 @@ def run() -> dict:
     return out
 
 
+def run_final() -> dict:
+    """Amendment A: the shipped switch. OFF = today's app; ON = R72's app trades minus absorbed live copies (no re-fill),
+    Liquidity's absorbed live entries refused (removed before the walk, as the app spends the bar)."""
+    import r186study as Z
+    Z._extend()
+    Z.GAP_HI = HI
+    M = Z.R7.mods()
+    M["C"].open_final()
+    S6, R7 = Z.S6, Z.R7
+    out = {"_meta": dict(written=datetime.now(timezone.utc).isoformat(), window=f"{LO} .. {HI}", amendment="A",
+                         periods={k: [str(a), str(b)] for k, (a, b) in PERIODS.items()})}
+    sets = {}
+    us0 = S6.units("R72", LO, HI)
+    usA, _ = R7.apply_rule("R72", us0, None)
+    P = S6.picker()
+    sc, thr = P.scores("R72", us0)
+    get = r72_bar_lookup()
+    app = [t for t in S6.walk("R72", usA, Z.priced("R72", usA, 1, lock="L500")) if P.kept(t, sc, thr)]
+
+    def absorbed(t):
+        side = 1 if t["side"] == "C" else -1
+        day = t["day"] if isinstance(t["day"], date) else date.fromisoformat(str(t["day"]))
+        bar, _ = get(t["und"], day, int(t["er_sig"]), side)
+        return None if bar is None else not RR.passes_absorption(*bar, side)
+    on, held = RR.drop_absorbed(app, absorbed)
+    sets["R72:OFF"], sets["R72:ON"], sets["R72:HELD_BACK"] = app, on, held
+    print("R72", len(app), len(on), len(held), round(sum(t["net"] for t in held)), flush=True)
+    uL0 = S6.units("LIQ", LO, HI)
+    uLA, _ = R7.apply_rule("LIQ", uL0, None)
+    days = {u: M["r51data"].load(u) for u in {k[0] for k, *_ in uLA}}
+    sets["LIQ:OFF"] = S6.walk("LIQ", uLA, Z.priced("LIQ", uLA, 1, lock="LBE"))
+
+    def keepL(key, c):
+        bar = liq_bar(days[key[0]][key[1]], int(c["er"]), int(c["book"]))
+        return bar is None or RR.passes_absorption(*bar, _side(c))
+    usW = _filtered(uLA, keepL)
+    sets["LIQ:ON"] = S6.walk("LIQ", usW, Z.priced("LIQ", usW, 1, lock="LBE"))
+    for k, tr in sets.items():
+        for t in tr:
+            t["day"] = t["day"] if isinstance(t["day"], date) else date.fromisoformat(str(t["day"]))
+        out[k] = {p: RR.stats([t for t in tr if a <= t["day"] <= b]) for p, (a, b) in PERIODS.items()}
+        out[k]["by_index"] = {u: RR.stats([t for t in tr if t["und"] == u]) for u in sorted({t["und"] for t in tr})}
+        print(k, out[k]["all"], flush=True)
+    cache = Path(Z.os.environ["IRAALGO_CACHE"]) / "r195_final_trades.json"
+    cache.write_text(json.dumps({k: [dict(und=t["und"], day=str(t["day"]), net=float(t["net"])) for t in v] for k, v in sets.items()}))
+    (HERE / "results").mkdir(exist_ok=True)
+    (HERE / "results" / "r195_final.json").write_text(json.dumps(out, indent=1, default=str))
+    return out
+
+
 if __name__ == "__main__":
-    {"run": run}.get((sys.argv[1:] or [""])[0], lambda: sys.exit(__doc__))()
+    {"run": run, "final": run_final}.get((sys.argv[1:] or [""])[0], lambda: sys.exit(__doc__))()

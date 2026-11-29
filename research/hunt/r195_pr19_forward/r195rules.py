@@ -85,3 +85,13 @@ def stats(trades: list) -> dict:
     return dict(trades=len(trades), win=round(sum(t["net"] > 0 for t in trades) / len(trades), 4),
                 net=round(sum(t["net"] for t in trades)), worst_day=[str(wd[0]), round(wd[1])], max_dd=round(dd),
                 worst_month=[wm[0], round(wm[1])], days=len(by_day))
+
+
+def drop_absorbed(trades: list, absorbed) -> tuple:
+    """Amendment A, R72 with the app's switch on: the walked trades (their places in the caps already taken) minus those whose
+    break bar is absorbed. absorbed(trade) -> True / False / None (bar unknown: kept, as the app never skips on an unknown).
+    Returns (kept, held_back). Nothing is re-filled."""
+    kept, held = [], []
+    for t in trades:
+        (held if absorbed(t) is True else kept).append(t)
+    return kept, held

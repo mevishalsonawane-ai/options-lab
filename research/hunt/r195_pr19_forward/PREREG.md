@@ -32,3 +32,16 @@ Per variant and period (all; Nov 2024 - Dec 2025; Jan - Oct 2026; 1 - 13 Nov 202
 rupees after charges, worst day, max drawdown, worst month. PR 19's own research (Jul 2024 - Oct 2026, not in the repo)
 overlaps all of this window except 1 - 13 Nov 2026, so this is a check of its claims, not out-of-sample proof. No
 Benjamini-Hochberg decision is taken; the log entries count the variants tried.
+
+## Amendment A (29 Nov 2026, before any Amendment A number): the code PR 19 now ships (commit 00f3cc2d)
+
+Boss: "You made file changes, as per that do backtest again". The app's opposing-wick filter is now a switch, off by default,
+that only ever holds back LIVE entries; paper always enters. Re-run on the same data, window, engine and exits:
+- `OFF` (the default): exactly today's app (no trade changes) - R72 `APP` and Liquidity `APP` again.
+- `ON`, R72: today's app trades, minus those whose break bar's opposing wick is 35%+ (the live copy is not sent). The paper trade
+  still enters, so its place in the caps stays taken: nothing is re-filled. (R195's `WICK` removed the break before the walk and
+  let another break take its place - not what the app does.) The mark is made at the buy, after the caps and the picker, so a
+  picker-skipped break is never counted.
+- `ON`, Liquidity: the live entry is refused and its bar spent; a later bar can enter - R195's `WICK` (removed before the walk).
+- Reported as before (periods, per index, trades, win rate, net, worst day, max drawdown, worst month), plus how many trades the
+  switch holds back. Descriptive, same caveat: the filter was chosen on these years.

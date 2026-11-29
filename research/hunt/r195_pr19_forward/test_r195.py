@@ -117,3 +117,11 @@ def test_fetch_build_writes_new_tag(monkeypatch, tmp_path):
     monkeypatch.setattr(F.F, "build", lambda und, root, out: seen.update(tag=F.F.TAG, out=out) or {"und": und})
     F.main(["--und", "SENSEX", "--build"])
     assert seen == dict(tag="gap1128", out=tmp_path)
+
+
+def test_drop_absorbed_keeps_unknown_and_never_refills():
+    trades = [dict(id=1), dict(id=2), dict(id=3)]
+    flags = {1: True, 2: False, 3: None}
+    kept, held = R.drop_absorbed(trades, lambda t: flags[t["id"]])
+    assert [t["id"] for t in kept] == [2, 3] and [t["id"] for t in held] == [1]
+    assert R.drop_absorbed([], lambda t: True) == ([], [])
