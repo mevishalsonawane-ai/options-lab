@@ -107,3 +107,12 @@ splits are not changed after any result is seen.
   (liq196sim.app: -15% stop, breakeven at +10% or +Rs 1,000, index stop, 20-minute +5% time stop, next level, failed break /
   new liquidity, 15:10 square-off) on R29's engine, for every row. It is a reference only, never fitted on.
 - No other part of the plan changes.
+
+## Amendment B2 (Liquidity data, 30 Nov 2026, before the app-engine labels were priced; only the per-year label base rates of the built rows had been printed as a check, no feature-label number and no model)
+
+- Correction to Amendment B's "app's exit reference": R198's app engine does run for these candidates in its own process,
+  so it is used as the plan says. `app_net_*` = R198's app engine (R186's, from 20 Nov 2024, where its stores start), each
+  row priced as R198 Part 2 priced R196's lists: fixed entry at the row's ATM strike, the APP exit set, its index exits
+  from the R186 candidate with the same index, day, entry minute, side and book (none found: no index exits, flagged
+  `app_fx_matched`). Before 20 Nov 2024 it is missing. `app29_*` (R196's port on R29's engine, every row) is kept beside
+  it. Both are references only, never fitted on.
