@@ -2739,7 +2739,10 @@ object PassedArmsHost {
         var changed = false
         for (u in BreadthDonchianArm.UNDERLYINGS) {
             if (reads.bars[u] == null) continue
-            val (skip, noted) = wideSkip(b, src, u, today, sigs[u].orEmpty().isNotEmpty())
+            val (wide, noted) = wideSkip(b, src, u, today, sigs[u].orEmpty().isNotEmpty())
+            val skip: (DonchianArm.Signal) -> String? = { s ->
+                wide?.invoke(s) ?: if (!BreadthDonchianArm.passesAbsorptionGate(s.bar, s.side)) "opposing wick >= 35% (R195 absorption skip)" else null
+            }
             changed = breaks(b, src, u, sigs[u].orEmpty(), now, skipRule = skip, pickSkip = pickSkip, histStale = histStale) || noted || changed
         }
         return changed
