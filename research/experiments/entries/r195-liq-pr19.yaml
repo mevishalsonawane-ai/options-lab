@@ -1,0 +1,38 @@
+id: r195-liq-pr19
+title: 'R195: PR 19''s Liquidity 15+5 UP-3 filters (Ex-BANKNIFTY, opposing wick < 0.35; straddle gate not tested) with the
+  app''s exits, 20 Nov 2024 - 13 Nov 2026'
+family: patterns-indicators
+date: '2026-11-29'
+doc: research/hunt/r195_pr19_forward/results/summary.md
+hypothesis: PR 19 (feat/r72-absorption-and-nifty-d6) claims its filters lift the arm on real option prices; checked on the
+  app's exit rule
+data_version: Drive lake gdrive:IraAlgo-data-lake copied 29 Nov 2026 (2024-2026 index 1m and rolling options, 2026 files joined
+  to their 20 Oct - 13 Nov fill / gap parts, r195data.py); R51 clean stores via R186 gap-build, 21 Nov 2024 - 13 Nov 2026.
+  No data after 13 Nov 2026 (expired Dhan token; none on Drive)
+period:
+  design: none fitted here; PR 19's own research (not in the repo) used Jul 2024 - Oct 2026, so 20 Nov 2024 - 31 Oct 2026
+    is in its sample
+  holdout: 1 - 13 Nov 2026 only (after PR 19's stated window; 9 sessions)
+instruments:
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+features:
+- 'signal source: the index (15 / 5-minute liquidity candles); buy the option'
+model_or_rule: Liquidity 15+5 (BANKNIFTY / FINNIFTY / MIDCPNIFTY books) + breakeven at +10% or +Rs 1,000 a lot (R186 LBE);
+  variants EXBN / WICK / UP3_NO_STRADDLE
+settings: research/hunt/r195_pr19_forward/r195study.py
+prereg: research/hunt/r195_pr19_forward/PREREG.md
+variants_tried: 3
+results:
+  summary: 'LIQ:APP: 1296 tr, 48.9% win, Rs 228,558, worst day -Rs 9,918, max DD Rs 60,281, worst month -Rs 32,670 (Jan -
+    Oct 2026 Rs 93,968; 1 - 13 Nov Rs 2,562) | LIQ:EXBN: 807 tr, 48.8% win, Rs 133,212, worst day -Rs 8,849, max DD Rs 39,054,
+    worst month -Rs 21,980 (Jan - Oct 2026 Rs 71,721; 1 - 13 Nov -Rs 1,974) | LIQ:WICK: 1083 tr, 50.1% win, Rs 276,392, worst
+    day -Rs 7,630, max DD Rs 46,058, worst month -Rs 27,893 (Jan - Oct 2026 Rs 119,332; 1 - 13 Nov Rs 6,017) | LIQ:UP3_NO_STRADDLE:
+    676 tr, 49.7% win, Rs 171,584, worst day -Rs 6,869, max DD Rs 29,840, worst month -Rs 17,776 (Jan - Oct 2026 Rs 98,156;
+    1 - 13 Nov Rs 2,160).'
+  costs: dated Zerodha charges, R17 fills, 1 lot
+holdout_read: true
+verdict: inconclusive
+notes: No gate decision; in PR 19's own sample. PR 19's NIFTY / SENSEX Liquidity books and its straddle gate are not in the
+  research engine and were not tested. Nothing in the app changes.

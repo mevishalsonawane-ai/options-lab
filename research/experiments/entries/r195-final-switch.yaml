@@ -1,0 +1,38 @@
+id: r195-final-switch
+title: 'R195 Amendment A: the opposing-wick switch PR 19 ships (live-only skip), R72 and Liquidity, 20 Nov 2024 - 13 Nov 2026'
+family: patterns-indicators
+date: '2026-11-29'
+doc: research/hunt/r195_pr19_forward/results/summary.md
+hypothesis: 'Boss: ''You made file changes, as per that do backtest again'' - the shipped switch: off = today''s app; on =
+  absorbed live entries held back (R72: live copy only, its place in the caps kept; Liquidity: entry refused, bar spent)'
+data_version: As r195-r72-pr19 (Drive lake copied 29 Nov 2026, joined to 13 Nov 2026; R51 clean stores via R186 gap-build);
+  no data after 13 Nov 2026
+period:
+  design: none fitted here; the 35% wick idea came from PR 19's own research on Jul 2024 - Oct 2026 (in sample)
+  holdout: 1 - 13 Nov 2026 only (10 sessions)
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (R72: five indices'' 5-minute Donchian-20 breadth break; Liquidity: the index''s 15 / 5-minute
+  candles); the wick is read on the index break bar; buy the option'
+model_or_rule: 'R186 engine, 1 lot, app exits (R72: R151 picker + BE +10% + L500 step lock; Liquidity: BE at +10% or +Rs 1,000).
+  ON drops R72 trades whose break bar''s opposing wick >= 35% without re-filling their place; Liquidity''s absorbed candles
+  removed before the walk'
+settings: research/hunt/r195_pr19_forward/r195study.py final
+prereg: research/hunt/r195_pr19_forward/PREREG.md
+variants_tried: 2
+results:
+  summary: R72 OFF 2,315 tr 64.2% win Rs 3,56,892 DD Rs 1,00,582 worst month -Rs 26,420; R72 ON 1,975 tr 65.3% Rs 3,96,282
+    DD Rs 68,478 worst month -Rs 16,961; held back 340 tr 57.9% -Rs 39,389 (Nov 2024 - Dec 2025 -Rs 34,881 on 148; Jan - Oct
+    2026 +Rs 678 on 180; 1 - 13 Nov -Rs 5,187 on 12). Liquidity OFF 1,296 tr 48.9% Rs 2,28,558 DD Rs 60,281; ON 1,083 tr 50.1%
+    Rs 2,76,392 DD Rs 46,058 (better in all three periods).
+  costs: dated Zerodha charges, R17 fills, 1 lot
+holdout_read: true
+verdict: inconclusive
+notes: Descriptive, no gate decision; the idea was chosen on these years. R72's whole gain comes from 2024-25 and 1-13 Nov
+  2026; in Jan - Oct 2026 the held-back trades netted +Rs 678 (no edge). Nothing in the app changes (the switch stays off
+  until Boss turns it on).

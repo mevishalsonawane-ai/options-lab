@@ -1,0 +1,42 @@
+id: r195-r72-pr19
+title: 'R195: PR 19''s R72 filters (Ex-BANKNIFTY, opposing wick < 0.35, break >= 0.5 ATR) on R72 with the app''s exits, 20
+  Nov 2024 - 13 Nov 2026'
+family: patterns-indicators
+date: '2026-11-29'
+doc: research/hunt/r195_pr19_forward/results/summary.md
+hypothesis: PR 19 (feat/r72-absorption-and-nifty-d6) claims its filters lift the arm on real option prices; checked on the
+  app's exit rule
+data_version: Drive lake gdrive:IraAlgo-data-lake copied 29 Nov 2026 (2024-2026 index 1m and rolling options, 2026 files joined
+  to their 20 Oct - 13 Nov fill / gap parts, r195data.py); R51 clean stores via R186 gap-build, 21 Nov 2024 - 13 Nov 2026.
+  No data after 13 Nov 2026 (expired Dhan token; none on Drive)
+period:
+  design: none fitted here; PR 19's own research (not in the repo) used Jul 2024 - Oct 2026, so 20 Nov 2024 - 31 Oct 2026
+    is in its sample
+  holdout: 1 - 13 Nov 2026 only (after PR 19's stated window; 9 sessions)
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (5-minute Donchian-20 breadth break of the five indices); buy the 1-ITM option'
+model_or_rule: R72 + R151 picker + breakeven at +10% + Boss's step lock (R186 L500); variants EXBN / WICK / BRK / PR19 (all
+  three) / PR19+DAY1 (plus one trade a day, no entry after 13:30); filtered breaks removed before the walk
+settings: research/hunt/r195_pr19_forward/r195study.py
+prereg: research/hunt/r195_pr19_forward/PREREG.md
+variants_tried: 5
+results:
+  summary: 'R72:APP: 2315 tr, 64.2% win, Rs 356,892, worst day -Rs 30,007, max DD Rs 100,582, worst month -Rs 26,420 (Jan
+    - Oct 2026 Rs 215,794; 1 - 13 Nov -Rs 6,294) | R72:EXBN: 1809 tr, 64.0% win, Rs 276,987, worst day -Rs 23,110, max DD
+    Rs 78,319, worst month -Rs 16,820 (Jan - Oct 2026 Rs 178,012; 1 - 13 Nov -Rs 2,997) | R72:WICK: 2070 tr, 65.3% win, Rs
+    416,579, worst day -Rs 30,354, max DD Rs 68,478, worst month -Rs 18,097 (Jan - Oct 2026 Rs 219,491; 1 - 13 Nov Rs 805)
+    | R72:BRK: 1911 tr, 65.0% win, Rs 350,812, worst day -Rs 24,289, max DD Rs 80,572, worst month -Rs 38,110 (Jan - Oct 2026
+    Rs 157,856; 1 - 13 Nov Rs 3,424) | R72:PR19: 1345 tr, 65.3% win, Rs 279,903, worst day -Rs 15,517, max DD Rs 42,962, worst
+    month -Rs 28,119 (Jan - Oct 2026 Rs 137,083; 1 - 13 Nov Rs 2,293) | R72:PR19+DAY1: 315 tr, 65.4% win, Rs 94,130, worst
+    day -Rs 5,106, max DD Rs 17,600, worst month -Rs 9,341 (Jan - Oct 2026 Rs 48,477; 1 - 13 Nov Rs 7,412).'
+  costs: dated Zerodha charges, R17 fills, 1 lot
+holdout_read: true
+verdict: inconclusive
+notes: No gate decision (descriptive check of PR 19's claims; in PR 19's own sample). Ex-BANKNIFTY gives up BANKNIFTY's +Rs
+  79,905 (506 trades). The wick filter alone is the only variant above the app in both periods. Nothing in the app changes.

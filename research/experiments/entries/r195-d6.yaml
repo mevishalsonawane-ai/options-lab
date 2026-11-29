@@ -1,0 +1,34 @@
+id: r195-d6
+title: 'R195: PR 19''s NIFTY 0DTE D6 arm on 104 NIFTY expiry days, 21 Nov 2024 - 13 Nov 2026 (one reading of its undefined
+  inputs)'
+family: patterns-indicators
+date: '2026-11-29'
+doc: research/hunt/r195_pr19_forward/results/summary.md
+hypothesis: PR 19 (feat/r72-absorption-and-nifty-d6) claims its filters lift the arm on real option prices; checked on the
+  app's exit rule
+data_version: Drive lake gdrive:IraAlgo-data-lake copied 29 Nov 2026 (2024-2026 index 1m and rolling options, 2026 files joined
+  to their 20 Oct - 13 Nov fill / gap parts, r195data.py); R51 clean stores via R186 gap-build, 21 Nov 2024 - 13 Nov 2026.
+  No data after 13 Nov 2026 (expired Dhan token; none on Drive)
+period:
+  design: none fitted here; PR 19's own research (not in the repo) used Jul 2024 - Oct 2026, so 20 Nov 2024 - 31 Oct 2026
+    is in its sample
+  holdout: 1 - 13 Nov 2026 only (after PR 19's stated window; 9 sessions)
+instruments:
+- NIFTY
+features:
+- 'signal source: the NIFTY index (round-100 cross on 5-minute bars) with option-chain filters (OI, volume, delta from ATM
+  prices)'
+model_or_rule: NiftyExpiryD6Arm.sideAt with the inputs as read in r195d6.py; buy the ATM option next minute; D6 = exit 15:05
+  only, D6S = also a -15% premium stop
+settings: research/hunt/r195_pr19_forward/r195study.py
+prereg: research/hunt/r195_pr19_forward/PREREG.md
+variants_tried: 2
+results:
+  summary: 'D6: 39 tr, 30.8% win, Rs 3,303, worst day -Rs 5,519, max DD Rs 31,018, worst month -Rs 5,519 (Jan - Oct 2026 -Rs
+    13,783; 1 - 13 Nov -Rs 3,407) | D6S: 53 tr, 5.7% win, Rs 8,175, worst day -Rs 1,376, max DD Rs 15,069, worst month -Rs
+    3,201 (Jan - Oct 2026 -Rs 7,503; 1 - 13 Nov -Rs 1,388).'
+  costs: dated Zerodha charges, R17 fills, 1 lot
+holdout_read: true
+verdict: rejected
+notes: PR 19 claims N=50, 48% win, +Rs 7,677 (2026 +Rs 6,072 at 67%); not reproduced on this reading (2026 lost in both versions).
+  Its inputs and exit are not defined in the PR, so this is a reading, not the author's rule. Nothing in the app changes.
