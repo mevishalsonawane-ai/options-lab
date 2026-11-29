@@ -77,4 +77,7 @@ VARIANTS = {
     # Amendment A (post hoc): multi-slot with no per-index day cap
     "B1u": (("str", "brk"), "X1", "MSu", False),
     "B2xu": (F3, "X1", "MSu", False),
+    # Amendment B (post hoc): the third-party report's FK variants
+    "F1": (F3 + ("fk",), "X1", "MS", False),
+    "F1s": (F3 + ("fk",), "X1", "S1", False),
 }

@@ -24,7 +24,7 @@ model_or_rule: ATM option at the next minute's open, R29 exits X1 / X4 and 8 hun
   1-position / B2 (1 a day, to 13:30)
 settings: research/hunt/r196_pr19_reproduce/r72/r196cfg.py
 prereg: research/hunt/r196_pr19_reproduce/r72/PREREG.md
-variants_tried: 22
+variants_tried: 24
 results:
   summary: 'Jul 2024 - Oct 2026, X1 multi-slot: str+brk 949 tr, 61.1% win, +Rs 1,51,489, PF 1.24, day-t 2.07; +wick 895 tr,
     62.0%, +Rs 1,83,508 (2x +Rs 1,75,773), PF 1.32, day-t 2.35. X4: +Rs 54,141 -> +Rs 61,813. B2 rules (D) 232 tr, 61.6%,

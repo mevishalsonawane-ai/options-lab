@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "written": "2026-11-29T19:06:24.219998+00:00",
+  "written": "2026-11-29T19:12:51.774886+00:00",
   "candidates": 8843,
   "candidates_with_option": 8790,
   "periods": {
@@ -180,7 +180,7 @@
    }
   },
   "pr_window_p_one_sided": 0.19536,
-  "pr_window_bh_q": 0.2742
+  "pr_window_bh_q": 0.2659
  },
  "A1": {
   "filters": [
@@ -343,7 +343,7 @@
    }
   },
   "pr_window_p_one_sided": 0.29207,
-  "pr_window_bh_q": 0.3239
+  "pr_window_bh_q": 0.3213
  },
  "A2": {
   "filters": [
@@ -507,7 +507,7 @@
    }
   },
   "pr_window_p_one_sided": 0.2604,
-  "pr_window_bh_q": 0.3183
+  "pr_window_bh_q": 0.3125
  },
  "A2n": {
   "filters": [
@@ -671,7 +671,7 @@
    }
   },
   "pr_window_p_one_sided": 0.22249,
-  "pr_window_bh_q": 0.2879
+  "pr_window_bh_q": 0.281
  },
  "B0": {
   "filters": [],
@@ -998,7 +998,7 @@
    }
   },
   "pr_window_p_one_sided": 0.01961,
-  "pr_window_bh_q": 0.1148
+  "pr_window_bh_q": 0.0835
  },
  "B2x": {
   "filters": [
@@ -1164,7 +1164,7 @@
    }
   },
   "pr_window_p_one_sided": 0.00968,
-  "pr_window_bh_q": 0.1065
+  "pr_window_bh_q": 0.0581
  },
  "C4": {
   "filters": [
@@ -1328,7 +1328,7 @@
    }
   },
   "pr_window_p_one_sided": 0.15672,
-  "pr_window_bh_q": 0.2519
+  "pr_window_bh_q": 0.2405
  },
  "C1": {
   "filters": [
@@ -1493,7 +1493,7 @@
    }
   },
   "pr_window_p_one_sided": 0.07344,
-  "pr_window_bh_q": 0.1616
+  "pr_window_bh_q": 0.1469
  },
  "D": {
   "filters": [
@@ -1657,7 +1657,7 @@
    }
   },
   "pr_window_p_one_sided": 0.06198,
-  "pr_window_bh_q": 0.1515
+  "pr_window_bh_q": 0.1352
  },
  "F4": {
   "filters": [
@@ -1822,7 +1822,7 @@
    }
   },
   "pr_window_p_one_sided": 0.05283,
-  "pr_window_bh_q": 0.1508
+  "pr_window_bh_q": 0.1316
  },
  "FD": {
   "filters": [
@@ -1987,7 +1987,7 @@
    }
   },
   "pr_window_p_one_sided": 0.00017,
-  "pr_window_bh_q": 0.0038
+  "pr_window_bh_q": 0.0042
  },
  "H1": {
   "filters": [
@@ -2152,7 +2152,7 @@
    }
   },
   "pr_window_p_one_sided": 0.19944,
-  "pr_window_bh_q": 0.2742
+  "pr_window_bh_q": 0.2659
  },
  "H2": {
   "filters": [
@@ -2318,7 +2318,7 @@
    }
   },
   "pr_window_p_one_sided": 0.05279,
-  "pr_window_bh_q": 0.1508
+  "pr_window_bh_q": 0.1316
  },
  "H3": {
   "filters": [
@@ -2483,7 +2483,7 @@
    }
   },
   "pr_window_p_one_sided": 0.13166,
-  "pr_window_bh_q": 0.2505
+  "pr_window_bh_q": 0.2342
  },
  "H4": {
   "filters": [
@@ -2649,7 +2649,7 @@
    }
   },
   "pr_window_p_one_sided": 0.13661,
-  "pr_window_bh_q": 0.2505
+  "pr_window_bh_q": 0.2342
  },
  "H5": {
   "filters": [
@@ -2814,7 +2814,7 @@
    }
   },
   "pr_window_p_one_sided": 0.29449,
-  "pr_window_bh_q": 0.3239
+  "pr_window_bh_q": 0.3213
  },
  "H6": {
   "filters": [
@@ -2979,7 +2979,7 @@
    }
   },
   "pr_window_p_one_sided": 0.03194,
-  "pr_window_bh_q": 0.1405
+  "pr_window_bh_q": 0.1095
  },
  "H7": {
   "filters": [
@@ -3144,7 +3144,7 @@
    }
   },
   "pr_window_p_one_sided": 0.35139,
-  "pr_window_bh_q": 0.3681
+  "pr_window_bh_q": 0.3667
  },
  "H8": {
   "filters": [
@@ -3310,7 +3310,7 @@
    }
   },
   "pr_window_p_one_sided": 0.16033,
-  "pr_window_bh_q": 0.2519
+  "pr_window_bh_q": 0.2405
  },
  "B1u": {
   "filters": [
@@ -3475,7 +3475,7 @@
    }
   },
   "pr_window_p_one_sided": 0.05484,
-  "pr_window_bh_q": 0.1508
+  "pr_window_bh_q": 0.1316
  },
  "B2xu": {
   "filters": [
@@ -3641,7 +3641,340 @@
    }
   },
   "pr_window_p_one_sided": 0.02088,
-  "pr_window_bh_q": 0.1148
+  "pr_window_bh_q": 0.0835
+ },
+ "F1": {
+  "filters": [
+   "str",
+   "brk",
+   "wick",
+   "fk"
+  ],
+  "exit": "X1",
+  "slot": "MS",
+  "no_expiry": false,
+  "pool": 782,
+  "design_2024-07..2025-12": {
+   "trades": 390,
+   "win": 0.6179,
+   "net": 113233,
+   "net_2x": 110185,
+   "pf": 1.567,
+   "max_dd": 14439,
+   "worst_day": [
+    "2025-05-02",
+    -9369
+   ],
+   "worst_month": [
+    "2025-03",
+    -9846
+   ],
+   "days": 138,
+   "day_t": 2.868
+  },
+  "2026-01..2026-10": {
+   "trades": 217,
+   "win": 0.7281,
+   "net": 115539,
+   "net_2x": 112989,
+   "pf": 1.842,
+   "max_dd": 11491,
+   "worst_day": [
+    "2026-05-13",
+    -9559
+   ],
+   "worst_month": [
+    "2026-05",
+    -5049
+   ],
+   "days": 73,
+   "day_t": 2.102
+  },
+  "2026-11-01..13": {
+   "trades": 5,
+   "win": 0.4,
+   "net": -6545,
+   "net_2x": -6611,
+   "pf": 0.176,
+   "max_dd": 6545,
+   "worst_day": [
+    "2026-11-13",
+    -3179
+   ],
+   "worst_month": [
+    "2026-11",
+    -6545
+   ],
+   "days": 4,
+   "day_t": -1.59
+  },
+  "pr_window_2024-07..2026-10": {
+   "trades": 607,
+   "win": 0.6573,
+   "net": 228772,
+   "net_2x": 223175,
+   "pf": 1.679,
+   "max_dd": 14439,
+   "worst_day": [
+    "2026-05-13",
+    -9559
+   ],
+   "worst_month": [
+    "2025-03",
+    -9846
+   ],
+   "days": 211,
+   "day_t": 3.382,
+   "by_index": {
+    "FINNIFTY": {
+     "trades": 157,
+     "win": 0.5987,
+     "net": 34529,
+     "net_2x": 33015,
+     "pf": 1.385,
+     "max_dd": 10250,
+     "worst_day": [
+      "2026-03-19",
+      -5736
+     ],
+     "worst_month": [
+      "2025-03",
+      -6520
+     ],
+     "days": 115,
+     "day_t": 1.492
+    },
+    "MIDCPNIFTY": {
+     "trades": 143,
+     "win": 0.7972,
+     "net": 82386,
+     "net_2x": 79922,
+     "pf": 1.887,
+     "max_dd": 16474,
+     "worst_day": [
+      "2026-03-16",
+      -9125
+     ],
+     "worst_month": [
+      "2026-03",
+      -12617
+     ],
+     "days": 95,
+     "day_t": 2.71
+    },
+    "NIFTY": {
+     "trades": 153,
+     "win": 0.6275,
+     "net": 47752,
+     "net_2x": 46497,
+     "pf": 1.576,
+     "max_dd": 7452,
+     "worst_day": [
+      "2026-05-13",
+      -7104
+     ],
+     "worst_month": [
+      "2026-05",
+      -4931
+     ],
+     "days": 110,
+     "day_t": 2.166
+    },
+    "SENSEX": {
+     "trades": 154,
+     "win": 0.6169,
+     "net": 64106,
+     "net_2x": 63741,
+     "pf": 1.899,
+     "max_dd": 6607,
+     "worst_day": [
+      "2025-01-01",
+      -2855
+     ],
+     "worst_month": [
+      "2026-05",
+      -4864
+     ],
+     "days": 107,
+     "day_t": 2.8
+    }
+   },
+   "exit_reasons": {
+    "lock": 362,
+    "time": 161,
+    "stop": 57,
+    "squareoff": 26,
+    "missing_price": 1
+   }
+  },
+  "pr_window_p_one_sided": 0.00043,
+  "pr_window_bh_q": 0.0051
+ },
+ "F1s": {
+  "filters": [
+   "str",
+   "brk",
+   "wick",
+   "fk"
+  ],
+  "exit": "X1",
+  "slot": "S1",
+  "no_expiry": false,
+  "pool": 782,
+  "design_2024-07..2025-12": {
+   "trades": 233,
+   "win": 0.6309,
+   "net": 50967,
+   "net_2x": 48953,
+   "pf": 1.395,
+   "max_dd": 18569,
+   "worst_day": [
+    "2025-12-09",
+    -6858
+   ],
+   "worst_month": [
+    "2025-01",
+    -10353
+   ],
+   "days": 138,
+   "day_t": 1.986
+  },
+  "2026-01..2026-10": {
+   "trades": 129,
+   "win": 0.7597,
+   "net": 66946,
+   "net_2x": 65364,
+   "pf": 1.841,
+   "max_dd": 9222,
+   "worst_day": [
+    "2026-03-16",
+    -5140
+   ],
+   "worst_month": [
+    "2026-05",
+    -653
+   ],
+   "days": 73,
+   "day_t": 2.173
+  },
+  "2026-11-01..13": {
+   "trades": 5,
+   "win": 0.4,
+   "net": -6545,
+   "net_2x": -6611,
+   "pf": 0.176,
+   "max_dd": 6545,
+   "worst_day": [
+    "2026-11-13",
+    -3179
+   ],
+   "worst_month": [
+    "2026-11",
+    -6545
+   ],
+   "days": 4,
+   "day_t": -1.59
+  },
+  "pr_window_2024-07..2026-10": {
+   "trades": 362,
+   "win": 0.6768,
+   "net": 117913,
+   "net_2x": 114318,
+   "pf": 1.565,
+   "max_dd": 18569,
+   "worst_day": [
+    "2025-12-09",
+    -6858
+   ],
+   "worst_month": [
+    "2025-01",
+    -10353
+   ],
+   "days": 211,
+   "day_t": 2.937,
+   "by_index": {
+    "FINNIFTY": {
+     "trades": 98,
+     "win": 0.602,
+     "net": 8220,
+     "net_2x": 7268,
+     "pf": 1.14,
+     "max_dd": 13596,
+     "worst_day": [
+      "2025-05-02",
+      -4142
+     ],
+     "worst_month": [
+      "2025-01",
+      -4139
+     ],
+     "days": 84,
+     "day_t": 0.509
+    },
+    "MIDCPNIFTY": {
+     "trades": 88,
+     "win": 0.8182,
+     "net": 46152,
+     "net_2x": 44623,
+     "pf": 1.791,
+     "max_dd": 10852,
+     "worst_day": [
+      "2026-03-16",
+      -9164
+     ],
+     "worst_month": [
+      "2026-03",
+      -6995
+     ],
+     "days": 67,
+     "day_t": 1.973
+    },
+    "NIFTY": {
+     "trades": 73,
+     "win": 0.6712,
+     "net": 32980,
+     "net_2x": 32372,
+     "pf": 1.855,
+     "max_dd": 9166,
+     "worst_day": [
+      "2025-01-10",
+      -4391
+     ],
+     "worst_month": [
+      "2025-01",
+      -6489
+     ],
+     "days": 64,
+     "day_t": 1.705
+    },
+    "SENSEX": {
+     "trades": 103,
+     "win": 0.6311,
+     "net": 30561,
+     "net_2x": 30054,
+     "pf": 1.573,
+     "max_dd": 5450,
+     "worst_day": [
+      "2025-05-21",
+      -3914
+     ],
+     "worst_month": [
+      "2026-05",
+      -4864
+     ],
+     "days": 77,
+     "day_t": 1.924
+    }
+   },
+   "exit_reasons": {
+    "lock": 220,
+    "time": 93,
+    "stop": 33,
+    "squareoff": 16
+   }
+  },
+  "pr_window_p_one_sided": 0.00184,
+  "pr_window_bh_q": 0.0147
  },
  "_hunt": {
   "pick": "H6",

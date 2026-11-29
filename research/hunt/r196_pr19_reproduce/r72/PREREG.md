@@ -90,7 +90,7 @@ later periods.
 
 Per variant and period (Jul 2024 - Dec 2025; Jan - Oct 2026; 1 - 13 Nov 2026; and Jul 2024 - Oct 2026 for the PR
 comparison): trades, win rate, net at 1x and 2x, profit factor, max drawdown (daily), worst month, worst day, day-t (t of daily
-nets), per index. Day-t p-values (one-sided) get Benjamini-Hochberg across all variants (20 pre-registered + 2 post hoc), descriptive only.
+nets), per index. Day-t p-values (one-sided) get Benjamini-Hochberg across all variants (20 pre-registered + 4 post hoc), descriptive only.
 
 **Honesty caveat:** Jul 2024 - Oct 2026 is inside the PR's own sample (its filters were chosen there), so agreement is a
 reproduction, not evidence. Only 1 - 13 Nov 2026 (9 sessions) is after it. No gate is passed here; nothing in the app changes.
@@ -101,3 +101,10 @@ The 20 pre-registered variants are reported as they came. The PR's "multi-slot" 
 3 is my reading). Two post-hoc sensitivity variants, labelled post hoc and counted (22 in all): `B1u` and `B2xu` = B1 and B2x
 (X1, multi-slot) with no per-index day cap. They do not change the hunt's pick or any verdict above; they only show how much
 of the gap to the PR's number the cap explains.
+
+## Amendment B (29 Nov 2026, post hoc, requested by the coordinator after all 22 variants above were read)
+
+To match a third-party report Boss shared ("R72 Zero-ML PR19 + FK Dir >= 0.70 (X1, strict 1-position <= Rs 56k)", Jan - Oct
+2026: 117 trades, 76.9% win, +Rs 47,595), two more variants, labelled post hoc and counted (24 in all): `F1` = str + brk +
+wick + fk, X1, multi-slot (as B2x); `F1s` = the same with the strict 1-position slot (S1, Rs 56,000 cap). Same data, code and
+periods; they change no earlier pick or verdict.
