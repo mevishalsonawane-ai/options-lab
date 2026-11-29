@@ -1,0 +1,52 @@
+id: r198-app-exits
+title: 'R198: PR 19''s R72 / Liquidity entries (with and without the FK gates) under the app''s exits on R186''s engine, an
+  entries x exits matrix (APP / X1 / X4 / HYB / X1+BE10), and R196''s own entries priced on the app''s engine, 20 Nov 2024 - 13 Nov 2026'
+family: trade-management
+date: '2026-11-29'
+doc: research/hunt/r198_app_exits/results/summary.md
+hypothesis: R196's 70-78% win rates for PR 19 + FK come largely from Boss's X1 exit, not from the entries; under the app's own
+  exits (V5) PR 19's entries earn less and win less. Split the win rate and profit between entries and exits, and say which
+  exit (if any) to put in shadow
+data_version: R51 clean stores to 13 Nov 2026 built from the Drive lake copied 29 Nov 2026 (~/.cache/iraalgo/r186ext_nov, R195);
+  R196's straddle / ATM IV grids and trade lists (~/.cache/iraalgo/r196). No data after 13 Nov 2026
+period:
+  design: 'P1: 20 Nov 2024 (the stores'' first day) - 31 Dec 2025, in PR 19''s design sample'
+  holdout: 'P2: 1 Jan - 31 Oct 2026 is PR 19''s holdout (in its sample, read before); P3: 1 - 13 Nov 2026 (9 sessions) is the
+    only period after PR 19''s window'
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (R72: the five indices'' 5-minute Donchian-20 breadth break; Liquidity 15+5: the index''s own
+  5 / 15 / 30-minute candles); buy the option (app: 1-ITM; Part 2: R196''s ATM)'
+- 'context filters: R196''s straddle_vs_0920 and FK gates (directional semi-vol / ATM IV >= 0.70 for R72, Parkinson RV / ATM IV
+  >= 0.60 for Liquidity), R195''s wick and break strength, Ex-BN; all causal at the signal row'
+model_or_rule: 'Part 1: R195''s app candidates and walk, entry sets R72 APP / PR19 / PR19FK (with and without R151''s picker),
+  Liquidity APP / EXBN8 / UP3 / FK (Amendment A: PR 19''s NIFTY / SENSEX books added), x exits APP (V5: own exits + BE +10% +
+  L500 / LBE), X1 (-30%, trail best close - Rs 500 after +Rs 1,000 a lot, 60 min), X4 (-40%, 30 min), HYB (APP with X1''s trail
+  in place of the step lock), X1+BE10. Part 2: R196''s B2x / F1 / UP-3 / FK trade lists as fixed entries under the same exits.
+  R17 fills, dated charges, 1 lot'
+settings: research/hunt/r198_app_exits/r198study.py
+prereg: research/hunt/r198_app_exits/PREREG.md
+variants_tried: 65
+results:
+  summary: 'App exits on the FK entries (2x net, P1 / P2): R72 PR19FK 164 tr 70.7% Rs 35,713 / 119 tr 61.3% Rs 67,338 (P3: 5 tr
+    -Rs 7,439); Liquidity FK 115 tr 67.8% Rs 17,341 / 105 tr 59.1% Rs 64,873 (P3: 0 trades) - far less money than the app''s
+    own entries (R72 APP Rs 1,04,605 / Rs 1,79,014; Liquidity APP Rs 1,08,225 / Rs 73,222) with much smaller drawdowns. Under
+    X1 the FK entries win 71-77% (R72 Rs 40,699 / Rs 1,20,023; Liquidity Rs 58,084 / Rs 65,534). Win-rate split (Shapley,
+    app -> FK + X1): R72 P1 exit +2.8 / entries +4.1 pts, P2 exit +9.2 / entries +3.4; Liquidity P1 +11.2 / +12.8, P2 +17.5 /
+    +13.2 -> pre-registered reading "mixed" (about half each). Part 2: X1 on R186 reproduces R196''s R29 nets (corr 0.98-0.99);
+    the app''s exits on R196''s own entries keep about half (R72 F1 Rs 93,847 / Rs 1,10,757 under X1 vs Rs 46,568 / Rs 42,324
+    under APP). Shadow rule: no exit eligible (X1, HYB, X1+BE10 lose to APP on the app''s Liquidity entries and R72 in P2, or
+    exceed 1.25x its drawdown). Post hoc: X4 on the app''s own entries made the most (R72 Rs 3,16,743 / Rs 4,37,588 at
+    54-55% wins; Liquidity Rs 1,74,863 / Rs 1,91,375) but failed the rule on the FK entries'' drawdown.'
+  costs: dated Zerodha charges (BSE for SENSEX), R17 fills (5 bps + 1/2/4-tick half-spread by volume; stops 10 bps and 2x ticks);
+    2x = R186 SLIP2 (twice the bps and the half-spread) on the same trades
+holdout_read: true
+verdict: inconclusive
+notes: 'All but 1 - 13 Nov 2026 is inside PR 19''s sample and was read by earlier studies; BH q (descriptive) over 65 cells. The
+  APP exit on R198''s simulator equals R186''s pricing on every candidate (8,568 R72, 1,969 Liquidity; max diff 0). Part 2 is not
+  re-walked (fixed entries). X4 is a post-hoc lead for a new pre-registered test, not a change. Nothing in the app changes.'
