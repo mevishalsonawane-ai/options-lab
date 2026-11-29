@@ -17,7 +17,8 @@ object HybridBudgetSizing {
     const val LIQUIDITY_COMPOUND_DEPLOY_FRACTION = 1.0
     const val COMPOUND_MAX_LOTS = 2
 
-    val EX_BN_LIQUIDITY_SOURCES: Set<String> = LiquidityRules.EX_BN_BOOKS.map { it.source }.toSet()
+    val ALL_LIQUIDITY_SOURCES: Set<String> =
+        (LiquidityRules.BOOKS + LiquidityRules.EX_BN_BOOKS).map { it.source }.toSet()
 
     enum class ExitMode {
         X1_FAST,
@@ -39,19 +40,14 @@ object HybridBudgetSizing {
         val isSplit: Boolean get() = x1Lots > 0 && x4Lots > 0
     }
 
-    fun isExBnLiquidity(armSource: String): Boolean = armSource in EX_BN_LIQUIDITY_SOURCES
-
     fun isLiquidityArm(armSource: String): Boolean =
-        armSource in EX_BN_LIQUIDITY_SOURCES ||
-            armSource == LiquidityRules.ARM.source ||
-            armSource == LiquidityRules.ARM15.source ||
-            armSource == LiquidityRules.ARM5.source
+        armSource in ALL_LIQUIDITY_SOURCES || armSource == LiquidityRules.ARM.source
 
     fun isAllowedArm(armSource: String): Boolean =
-        isExBnLiquidity(armSource) || armSource == BreadthDonchianArm.SOURCE
+        isLiquidityArm(armSource) || armSource == BreadthDonchianArm.SOURCE
 
     fun priorityFor(armSource: String): Int = when {
-        isExBnLiquidity(armSource) -> 1
+        isLiquidityArm(armSource) -> 1
         armSource == BreadthDonchianArm.SOURCE -> 2
         else -> 3
     }
@@ -70,17 +66,17 @@ object HybridBudgetSizing {
     ): Boolean {
         if (!isAllowedArm(armSource) || !isWithinEntryWindow(minuteSinceOpen)) return false
         return when {
-            isExBnLiquidity(armSource) -> liquidityTradesToday < MAX_LIQUIDITY_TRADES_PER_DAY
-            armSource == BreadthDonchianArm.SOURCE -> r72TradesToday < MAX_R72_TRADES_PER_DAY
+            isLiquidityArm(armSource) -> liquidityTradesToday in 0 until MAX_LIQUIDITY_TRADES_PER_DAY
+            armSource == BreadthDonchianArm.SOURCE -> r72TradesToday in 0 until MAX_R72_TRADES_PER_DAY
             else -> false
         }
     }
 
     fun budgetFor(armSource: String): Double =
-        if (isExBnLiquidity(armSource)) LIQUIDITY_BUDGET_RS else BUDGET_RS
+        if (isLiquidityArm(armSource)) LIQUIDITY_BUDGET_RS else BUDGET_RS
 
     fun maxLotsFor(armSource: String): Int =
-        if (isExBnLiquidity(armSource)) LIQUIDITY_MAX_LOTS else MAX_LOTS
+        if (isLiquidityArm(armSource)) LIQUIDITY_MAX_LOTS else MAX_LOTS
 
     fun exitModeFor(armSource: String, lots: Int = MAX_LOTS): ExitMode = ExitMode.X1_FAST
 
@@ -110,7 +106,7 @@ object HybridBudgetSizing {
             return OrderPlan(armSource, 0, 0, 0, maxOf(lotSize, 0), ExitMode.X1_FAST)
         }
         val deployFraction =
-            if (isExBnLiquidity(armSource)) LIQUIDITY_COMPOUND_DEPLOY_FRACTION else COMPOUND_DEPLOY_FRACTION
+            if (isLiquidityArm(armSource)) LIQUIDITY_COMPOUND_DEPLOY_FRACTION else COMPOUND_DEPLOY_FRACTION
         val maxLots = maxLotsOverride ?: maxLotsFor(armSource)
         val lots = compoundingLotsFor(currentEquityRs, entryPremium, lotSize, deployFraction, maxLots)
         return buildPlan(armSource, lots, lotSize)
@@ -132,8 +128,8 @@ object HybridBudgetSizing {
         if (!entryPremium.isFinite() || entryPremium <= 0.0 || lotSize <= 0) return 0
         if (!budgetRs.isFinite() || budgetRs <= 0.0 || !hardCapRs.isFinite() || hardCapRs <= 0.0 || maxLots < 1) return 0
         val oneLotCost = entryPremium * lotSize
-        if (!oneLotCost.isFinite() || oneLotCost > hardCapRs) return 0
         val effectiveBudget = minOf(budgetRs, hardCapRs)
+        if (!oneLotCost.isFinite() || oneLotCost > effectiveBudget) return 0
         val rawLots = floor(effectiveBudget / oneLotCost).toInt()
         return rawLots.coerceIn(1, maxLots)
     }
@@ -157,8 +153,8 @@ object HybridBudgetSizing {
         if (!entryPremium.isFinite() || entryPremium <= 0.0 || lotSize <= 0) return 0
         if (!deployFraction.isFinite() || deployFraction <= 0.0 || deployFraction > 1.0 || maxLots < 1) return 0
         val oneLotCost = entryPremium * lotSize
-        if (!oneLotCost.isFinite() || oneLotCost > currentEquityRs) return 0
         val budget = currentEquityRs * deployFraction
+        if (!oneLotCost.isFinite() || !budget.isFinite() || oneLotCost > budget) return 0
         val rawLots = floor(budget / oneLotCost).toInt().coerceIn(1, maxLots)
         val affordableLots = floor(currentEquityRs / oneLotCost).toInt()
         return minOf(rawLots, affordableLots)
