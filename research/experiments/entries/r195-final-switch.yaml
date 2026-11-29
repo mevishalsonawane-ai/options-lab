@@ -23,7 +23,7 @@ model_or_rule: 'R186 engine, 1 lot, app exits (R72: R151 picker + BE +10% + L500
   ON drops R72 trades whose break bar''s opposing wick >= 35% without re-filling their place; Liquidity''s absorbed candles
   removed before the walk'
 settings: research/hunt/r195_pr19_forward/r195study.py final
-prereg: research/hunt/r195_pr19_forward/PREREG.md (Amendment A)
+prereg: research/hunt/r195_pr19_forward/PREREG.md
 variants_tried: 2
 results:
   summary: R72 OFF 2,315 tr 64.2% win Rs 3,56,892 DD Rs 1,00,582 worst month -Rs 26,420; R72 ON 1,975 tr 65.3% Rs 3,96,282
