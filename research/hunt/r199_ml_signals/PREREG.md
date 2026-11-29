@@ -72,3 +72,16 @@ inner validation slice of each fold.
 
 If no model passes, the verdict is "rejected", and that is reported the same way. The pass bar, the label and the
 splits are not changed after any result is seen.
+
+## Amendment A (R72 data, 30 Nov 2026, written before the R72 dataset was built; no label or result seen)
+
+- **R72's candidates are the four traded indices, not five.** The plan says "all five indices" and also "these are R196's
+  raw R72 candidates (variant B0 / A0)". R196's candidates are Ex-BANKNIFTY: all five indices vote in the breadth count
+  (4 of 5 breaking the same way), but only NIFTY, FINNIFTY, MIDCPNIFTY and SENSEX breaks are candidates (PR 19 never trades
+  BANKNIFTY in R72). The two cannot both hold, and the parity check is against R196's lists, so the dataset follows R196:
+  BANKNIFTY votes in the breadth (and in the breadth features) but has no candidate rows. No BANKNIFTY option data is needed.
+- **Jan - Jun 2024.** R196 starts on 1 Jul 2024 and R198 ends on 31 Dec 2023. The months between are built with the same
+  R29 rules (R29 option table, ATM IV, straddle) from the joined lake's 2024 files, so the span is whole. The index series
+  of the five indices is read as one continuous series over both lakes (the Donchian channel of early Jan 2024 sees late
+  Dec 2023); R196's window (Jul 2024 on) and R198's (2021 - 2023) are unchanged by this.
+- No other part of the plan changes.
