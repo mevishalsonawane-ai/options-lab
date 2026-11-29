@@ -7019,6 +7019,16 @@ object OrbArms {
             }
             return kept("liquidity_no_room", s)
         }
+        // 29 Nov 2026 (R195, PR 19): the opposing-wick filter ([WickAbsorptionGate]). A signal candle whose wick against the break is 35% or
+        // more of its range: SHADOW by default - logged "would have skipped (opposing wick)", counted, entered as before; paper always so.
+        // With Boss's switch on, a LIVE entry on it is not made (the bar is spent, as any refusal). Judged after the list wait, the expiry
+        // day and the room filter, so only a signal that would really enter is counted.
+        if (!LiquidityRules.passesAbsorptionGate(last, s.side)) {
+            // (Goes live as the entry itself would decide it, as the fresh-bar check below reads it.)
+            val wickLive = runCatching { ArmAccount.entry(arm, appLive ?: liveNow(), liqToPaper(b, arm)) && !liveStopped(arm) }.getOrDefault(false)
+            if (WickAbsorptionGate.judge(arm.label, last.start, passed = false, live = wickLive))
+                return kept("refused: opposing wick >= 35% on the signal candle (opposing-wick filter on)", s)
+        }
         val strike = LiquidityRules.entryStrike(s.side, last.close, und)
         // Candidate (a)'s shadow (pre-registered 06 Oct): recorded with the trade, never acted on (with the room filter on,
         // entered trades no longer carry it).

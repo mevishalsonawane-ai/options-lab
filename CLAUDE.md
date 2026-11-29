@@ -66,6 +66,11 @@ notes; match the surrounding code.
     (stale bar)" and counted, the entry goes as before); paper is never skipped, only logged. Its Bot settings switch (off by default) skips
     such a live entry: the signal waits (in memory) and is decided again if fresh candles land within its fill window, never bought late
     (after a restart the bar stays spent). On needs no PIN (it lowers risk); off takes the PIN.
+  - The opposing-wick filter (29 Nov, R195 / PR 19): an R72 Breadth Donchian or Liquidity 15+5 break whose candle's wick against it is
+    35% or more of its range. R195 saw it help both arms on Nov 2024 - Nov 2026, but on the years it was chosen on (not gate-passed). In
+    shadow by default (logged "would have skipped (opposing wick)" and counted, every entry goes as before); paper is never skipped, only
+    logged. Its Bot settings switch (off by default) skips such a LIVE entry: Liquidity's live entry, and R72's live copy (its paper
+    trade stays). On needs no PIN (it lowers risk); off takes the PIN.
   - The list wait (20 Nov audit, a sibling switch on the same card): a Liquidity signal decided while today's instrument list is not
     loaded. Off by default, as before: lost as "no_contract", logged "would have waited for the list and entered" and counted. On, the
     signal waits (in memory) and is decided again within its fill window once the list lands, never bought late. On adds live entries,

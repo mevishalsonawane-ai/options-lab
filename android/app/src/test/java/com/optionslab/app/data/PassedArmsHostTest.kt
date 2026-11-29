@@ -2612,6 +2612,48 @@ class PassedArmsHostTest : RobolectricTest() {
         assertEquals("its live copy goes as before", "BUY", kite.placed.first().form["transaction_type"])
     }
 
+    // ---- 29 Nov 2026 (R195, PR 19): the opposing-wick filter on R72 ([WickAbsorptionGate]): paper never skipped; live copy only when on ----
+
+    /** R72's 09:15 NIFTY break bar reaches 25,300 at 09:18 before closing at 25,100: a 67% upper wick against the call it buys. */
+    private fun absorbedBreak() {
+        minutes(niftyKey, LocalTime.of(9, 21)) { t ->
+            when { t == LocalTime.of(9, 18) -> 25_300.0; t.isBefore(LocalTime.of(9, 19)) -> 25_000.0; else -> 25_100.0 }
+        }
+    }
+
+    @Test fun inShadowAnAbsorbedR72BreakIsTakenOnPaperAndItsLiveCopyGoesAsBefore() {
+        liveFor(BreadthDonchianArm.SOURCE)
+        wideDay(200.0, skipOn = false, paper = false)
+        absorbedBreak()
+        tick(LocalTime.of(9, 21))
+        val v = view()
+        assertEquals("taken on paper", 1, v.open.count { it.arm == BreadthDonchianArm.SOURCE && it.shadow == null })
+        assertEquals(1, v.log.count { WickAbsorptionGate.WOULD in it && "shadow: its live copy goes as before" in it })
+        assertEquals(1, WickAbsorptionGate.view.value.wouldSkipToday)
+        assertEquals("its live copy goes as before", "BUY", kite.placed.first().form["transaction_type"])
+    }
+
+    @Test fun withTheSwitchOnAnAbsorbedR72BreakIsStillTakenOnPaperButItsLiveCopyIsNotSent() {
+        WickAbsorptionGate.set(true)
+        liveFor(BreadthDonchianArm.SOURCE)
+        wideDay(200.0, skipOn = false, paper = false)
+        absorbedBreak()
+        tick(LocalTime.of(9, 21))
+        assertEquals("paper is never skipped", 1, view().open.count { it.arm == BreadthDonchianArm.SOURCE && it.shadow == null })
+        assertTrue("no live buy", kite.placed.none { it.form["transaction_type"] == "BUY" })
+        assertEquals(1, WickAbsorptionGate.view.value.skippedToday)
+    }
+
+    @Test fun withTheSwitchOnACleanR72BreakGoesLiveAsBefore() {
+        WickAbsorptionGate.set(true)
+        liveFor(BreadthDonchianArm.SOURCE)
+        wideDay(200.0, skipOn = false, paper = false)
+        tick(LocalTime.of(9, 21))
+        assertEquals(1, view().open.count { it.arm == BreadthDonchianArm.SOURCE && it.shadow == null })
+        assertEquals("its live copy goes", "BUY", kite.placed.first().form["transaction_type"])
+        assertEquals(0, WickAbsorptionGate.view.value.wouldSkipToday)
+    }
+
     @Test fun withTheNoProgressExitR52SellsAt0925WhenTheOptionIsNotUpFivePercent() {
         only(OovArm.SOURCE)
         paperOnly(OovArm.SOURCE)

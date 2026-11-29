@@ -161,4 +161,27 @@ object BreadthDonchianArm {
     }
 
     private fun rs(x: Double) = (if (x < 0) "−₹" else "+₹") + "%,.0f".format(Locale.ENGLISH, kotlin.math.abs(x))
+
+    // ---- 29 Nov 2026 (R195): the opposing-wick check, read by the app's shadow-first switch ([WickAbsorptionGate] in :app) -------------
+
+    /**
+     * A breakout bar's opposing wick limit: a call break whose upper wick, or a put break whose lower wick, is 35% or more of the bar's
+     * range counts as absorbed. R195 (20 Nov 2024 - 13 Nov 2026, 1 lot, the app's exits): R72 with only this check made Rs 4,16,579 on
+     * 2,070 trades against Rs 3,56,892 on 2,315 without it - on the same years the idea was chosen on, so not proof. The app only logs it
+     * until Boss's switch is on, and then skips only the live copy (CLAUDE.md: a new live skip starts in shadow; paper stays as it is).
+     */
+    const val MAX_OPPOSING_WICK = 0.35
+
+    /** The share of [bar]'s high-low range taken by the wick against [side] (+1 call: upper wick; -1 put: lower wick); 0 when flat. Pure. */
+    fun opposingWick(bar: PassedArms.Bar5, side: Int): Double {
+        if (!bar.open.isFinite() || !bar.high.isFinite() || !bar.low.isFinite() || !bar.close.isFinite()) return 0.0
+        val range = bar.high - bar.low
+        if (!(range > 0.0)) return 0.0
+        val wick = if (side > 0) bar.high - maxOf(bar.open, bar.close) else minOf(bar.open, bar.close) - bar.low
+        return (wick / range).coerceIn(0.0, 1.0)
+    }
+
+    /** True when [bar] is NOT absorbed for [side]: its opposing wick is under [maxWick]. False for side 0. Pure. */
+    fun passesAbsorptionGate(bar: PassedArms.Bar5, side: Int, maxWick: Double = MAX_OPPOSING_WICK): Boolean =
+        side != 0 && opposingWick(bar, side) < maxWick - 1e-12
 }

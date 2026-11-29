@@ -373,4 +373,26 @@ object LiquidityRules {
 
     /** [INDEX_NOTES] for [und], or null (BANKNIFTY: the 26 Oct decision's own index has none). */
     fun indexNote(und: String): String? = INDEX_NOTES[und]
+
+    // ---- 29 Nov 2026 (R195): the opposing-wick check, read by the app's shadow-first switch ([WickAbsorptionGate] in :app) -------------
+
+    /**
+     * The signal candle's opposing wick limit, as [BreadthDonchianArm.MAX_OPPOSING_WICK]. R195 (20 Nov 2024 - 13 Nov 2026, BANKNIFTY /
+     * FINNIFTY / MIDCPNIFTY books, 1 lot, the app's exits): Rs 2,76,392 on 1,083 trades with it against Rs 2,28,558 on 1,296 without - on
+     * the years the idea was chosen on, so not proof. The app only logs it until Boss's switch is on, and then skips only live entries.
+     */
+    const val MAX_OPPOSING_WICK = 0.35
+
+    /** The share of [bar]'s high-low range taken by the wick against [side] (+1 call: upper wick; -1 put: lower wick); 0 when flat. Pure. */
+    fun opposingWick(bar: Bar, side: Int): Double {
+        if (!bar.open.isFinite() || !bar.high.isFinite() || !bar.low.isFinite() || !bar.close.isFinite()) return 0.0
+        val range = bar.high - bar.low
+        if (!(range > 0.0)) return 0.0
+        val wick = if (side > 0) bar.high - maxOf(bar.open, bar.close) else minOf(bar.open, bar.close) - bar.low
+        return (wick / range).coerceIn(0.0, 1.0)
+    }
+
+    /** True when [bar] is NOT absorbed for [side]: its opposing wick is under [maxWick]. False for side 0. Pure. */
+    fun passesAbsorptionGate(bar: Bar, side: Int, maxWick: Double = MAX_OPPOSING_WICK): Boolean =
+        side != 0 && opposingWick(bar, side) < maxWick - 1e-12
 }

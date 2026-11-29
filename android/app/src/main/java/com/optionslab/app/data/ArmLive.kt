@@ -394,7 +394,9 @@ object ArmLive {
                    /** 16 Nov: and with the fourth version's step lock ([Pos.lock]). */
                    val lock: Boolean = false,
                    /** 20 Nov 2026: when the paper fill asked it ([System.nanoTime]): the cheaper strike's 60 s are counted from here ([CheaperStrike]). */
-                   val atNanos: Long = System.nanoTime())
+                   val atNanos: Long = System.nanoTime(),
+                   /** 29 Nov 2026 (R195): an R72 break marked absorbed (opposing wick 35%+, [WickAbsorptionGate.markR72]): not sent while its switch is on. */
+                   val wick: Boolean = false)
 
     /** The paper trade [ref]'s stop or lock is at [paperLevel] now: the live stop follows on the next look (memory only). */
     fun level(ref: String, paperLevel: Double?) {
@@ -1357,6 +1359,14 @@ object ArmLive {
                     it.side == (if (a.side >= 0) 1 else -1) }.map { LiveMirror.spec(it.key)?.label ?: it.key }
             }
             LiveMirror.sameContractWords(spec.label, ins.symbol, others)?.let { note(a.key, it) }
+        }
+        // 29 Nov 2026 (R195, PR 19): the opposing-wick filter ([WickAbsorptionGate]) - an R72 break whose candle's wick against it was 35%+ of
+        // its range ([Ask.wick], marked at its paper decision). Off (the default): shadow, sent as before (its would-skip was counted then).
+        // On (Boss's switch): not sent - it only lowers risk; the paper trade stays. Here, after the shadow check and before the cheaper
+        // strike and the funds check, so only an entry really on its way is held back and nothing else is tried for it.
+        if (a.wick && WickAbsorptionGate.skipLive(spec.label, a.ref)) {
+            notMirrored(a, "not sent live: its break's candle had a 35%+ opposing wick (opposing-wick filter on; the paper trade stays)")
+            return@withLock
         }
         // 15 Nov (Boss: "Yes" to it in shadow; 25 arm live buys of 2-6 Nov refused by Zerodha, "Insufficient funds"): the funds check -
         // an option buy (index or stock) the free cash cannot pay for even one lot. Its figure is what this path already read: the fit's read

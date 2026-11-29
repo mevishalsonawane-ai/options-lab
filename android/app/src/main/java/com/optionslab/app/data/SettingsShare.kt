@@ -247,6 +247,9 @@ object SettingsShare {
         out += line("Liquidity fresh-bar check") { LiquidityFreshBar.view.value.let { v -> if (!v.loaded) "not read yet (off)" else
             "fresh-bar check ${onOff(v.on)} (${v.wouldSkipToday} would-skips, ${v.skippedToday} skipped today) · list wait ${onOff(v.listOn)} " +
                 "(${v.listWouldWaitToday} would-waits today)" } }
+        // 29 Nov 2026 (R195): the opposing-wick filter on R72 and Liquidity's live entries (shadow until on).
+        out += line("Opposing-wick filter") { WickAbsorptionGate.view.value.let { v -> if (!v.loaded) "not read yet (off)" else
+            "${onOff(v.on)} (${v.wouldSkipToday} would-skips, ${v.skippedToday} skipped today)" } }
         // (20 Nov 2026, audit B5: the order count check, shadow by default.)
         out += line("Order count check") { OrderCountCheck.line() }
         out += line("Same-direction cap") { ExposureCapHost.line() }
