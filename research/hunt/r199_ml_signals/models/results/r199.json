@@ -1,0 +1,6472 @@
+{
+ "r72": {
+  "M0": {
+   "auc": {
+    "pooled": {
+     "auc": 0.5283,
+     "lo": 0.513,
+     "hi": 0.544,
+     "n": 13160,
+     "days": 896,
+     "draws": 2000
+    },
+    "years": {
+     "2023": {
+      "auc": 0.5381,
+      "n": 3099,
+      "bottom_share": 0.544
+     },
+     "2024": {
+      "auc": 0.5425,
+      "n": 3044,
+      "bottom_share": 0.3584
+     },
+     "2025": {
+      "auc": 0.5293,
+      "n": 3702,
+      "bottom_share": 0.8903
+     },
+     "2026": {
+      "auc": 0.5414,
+      "n": 3315,
+      "bottom_share": 0.2175
+     },
+     "nov2026": {
+      "auc": 0.5825,
+      "n": 187,
+      "bottom_share": 0.123
+     }
+    }
+   },
+   "exits": {
+    "app": {
+     "years": {
+      "2023": {
+       "rows": 0
+      },
+      "2024": {
+       "rows": 400,
+       "avg_lots": 1.63,
+       "sized": {
+        "rows": 400,
+        "net": -150294.79,
+        "pf": 0.605,
+        "max_dd": 180392.35,
+        "worst_month": -89850.56,
+        "worst_month_at": "2024-12"
+       },
+       "base": {
+        "rows": 400,
+        "net": -177435.43,
+        "pf": 0.55,
+        "max_dd": 203004.75,
+        "worst_month": -115622.24,
+        "worst_month_at": "2024-12"
+       },
+       "diff": 27140.64,
+       "beats": true
+      },
+      "2025": {
+       "rows": 3700,
+       "avg_lots": 1.1097,
+       "sized": {
+        "rows": 3700,
+        "net": -354575.36,
+        "pf": 0.838,
+        "max_dd": 367384.95,
+        "worst_month": -98053.89,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 3700,
+        "net": -403187.89,
+        "pf": 0.815,
+        "max_dd": 417403.08,
+        "worst_month": -93415.77,
+        "worst_month_at": "2025-02"
+       },
+       "diff": 48612.53,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3311,
+       "avg_lots": 1.7825,
+       "sized": {
+        "rows": 3311,
+        "net": 91108.69,
+        "pf": 1.029,
+        "max_dd": 413969.59,
+        "worst_month": -101260.87,
+        "worst_month_at": "2026-03"
+       },
+       "base": {
+        "rows": 3311,
+        "net": 60028.62,
+        "pf": 1.019,
+        "max_dd": 414102.8,
+        "worst_month": -103101.59,
+        "worst_month_at": "2026-03"
+       },
+       "diff": 31080.07,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 0
+      },
+      "2024": {
+       "rows": 400,
+       "avg_lots": 1.26,
+       "sized": {
+        "rows": 400,
+        "net": -82877.4,
+        "pf": 0.7,
+        "max_dd": 113654.98,
+        "worst_month": -45044.06,
+        "worst_month_at": "2024-11"
+       },
+       "base": {
+        "rows": 400,
+        "net": -137158.67,
+        "pf": 0.55,
+        "max_dd": 156923.92,
+        "worst_month": -89376.7,
+        "worst_month_at": "2024-12"
+       },
+       "diff": 54281.27,
+       "beats": true
+      },
+      "2025": {
+       "rows": 3700,
+       "avg_lots": 0.2195,
+       "sized": {
+        "rows": 3700,
+        "net": 17490.88,
+        "pf": 1.038,
+        "max_dd": 79524.24,
+        "worst_month": -34705.8,
+        "worst_month_at": "2025-06"
+       },
+       "base": {
+        "rows": 3700,
+        "net": -79734.19,
+        "pf": 0.815,
+        "max_dd": 82545.37,
+        "worst_month": -18473.84,
+        "worst_month_at": "2025-02"
+       },
+       "diff": 97225.07,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3311,
+       "avg_lots": 1.5651,
+       "sized": {
+        "rows": 3311,
+        "net": 114865.72,
+        "pf": 1.04,
+        "max_dd": 363318.92,
+        "worst_month": -92271.92,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3311,
+        "net": 52705.57,
+        "pf": 1.019,
+        "max_dd": 363585.35,
+        "worst_month": -90523.97,
+        "worst_month_at": "2026-03"
+       },
+       "diff": 62160.15,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 187,
+      "avg_lots": 1.877,
+      "sized": {
+       "rows": 187,
+       "net": -24749.43,
+       "pf": 0.892,
+       "max_dd": 91597.86,
+       "worst_month": -24749.43,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": -30581.41,
+       "pf": 0.865,
+       "max_dd": 93513.78,
+       "worst_month": -30581.41,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 5831.98,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 187,
+      "avg_lots": 1.754,
+      "sized": {
+       "rows": 187,
+       "net": -16913.54,
+       "pf": 0.921,
+       "max_dd": 83554.26,
+       "worst_month": -16913.54,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": -28577.5,
+       "pf": 0.865,
+       "max_dd": 87386.09,
+       "worst_month": -28577.5,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 11663.96,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 7411,
+      "sized": {
+       "rows": 7411,
+       "net": -413761.46,
+       "pf": 0.928,
+       "max_dd": 778629.93,
+       "worst_month": -101260.87,
+       "worst_month_at": "2026-03"
+      },
+      "base": {
+       "rows": 7411,
+       "net": -520594.7,
+       "pf": 0.908,
+       "max_dd": 840034.65,
+       "worst_month": -115622.24,
+       "worst_month_at": "2024-12"
+      },
+      "diff": 106833.24,
+      "t": {
+       "days": 463,
+       "t": 1.971,
+       "p": 0.024635683601584395,
+       "mean": 230.74
+      }
+     },
+     "skip_pooled": {
+      "rows": 7411,
+      "sized": {
+       "rows": 7411,
+       "net": 49479.2,
+       "pf": 1.014,
+       "max_dd": 363318.92,
+       "worst_month": -92271.92,
+       "worst_month_at": "2026-05"
+      },
+      "base": {
+       "rows": 7411,
+       "net": -164187.29,
+       "pf": 0.952,
+       "max_dd": 444657.94,
+       "worst_month": -90523.97,
+       "worst_month_at": "2026-03"
+      },
+      "diff": 213666.49,
+      "t": {
+       "days": 463,
+       "t": 1.971,
+       "p": 0.02463568360158438,
+       "mean": 461.48
+      }
+     },
+     "years_beaten": 3
+    },
+    "x4": {
+     "years": {
+      "2023": {
+       "rows": 3099,
+       "avg_lots": 1.456,
+       "sized": {
+        "rows": 3099,
+        "net": -219491.19,
+        "pf": 0.849,
+        "max_dd": 289347.99,
+        "worst_month": -74725.34,
+        "worst_month_at": "2023-09"
+       },
+       "base": {
+        "rows": 3099,
+        "net": -233080.53,
+        "pf": 0.837,
+        "max_dd": 312551.64,
+        "worst_month": -71177.72,
+        "worst_month_at": "2023-09"
+       },
+       "diff": 13589.34,
+       "beats": true
+      },
+      "2024": {
+       "rows": 3044,
+       "avg_lots": 1.6416,
+       "sized": {
+        "rows": 3044,
+        "net": -763349.59,
+        "pf": 0.709,
+        "max_dd": 805491.0,
+        "worst_month": -142353.03,
+        "worst_month_at": "2024-12"
+       },
+       "base": {
+        "rows": 3044,
+        "net": -816524.21,
+        "pf": 0.696,
+        "max_dd": 857621.81,
+        "worst_month": -157497.69,
+        "worst_month_at": "2024-12"
+       },
+       "diff": 53174.62,
+       "beats": true
+      },
+      "2025": {
+       "rows": 3702,
+       "avg_lots": 1.1097,
+       "sized": {
+        "rows": 3702,
+        "net": -131542.08,
+        "pf": 0.955,
+        "max_dd": 457570.48,
+        "worst_month": -154214.7,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 3702,
+        "net": -206341.3,
+        "pf": 0.927,
+        "max_dd": 416546.91,
+        "worst_month": -138709.57,
+        "worst_month_at": "2025-03"
+       },
+       "diff": 74799.22,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3315,
+       "avg_lots": 1.7825,
+       "sized": {
+        "rows": 3315,
+        "net": 699743.79,
+        "pf": 1.166,
+        "max_dd": 449572.77,
+        "worst_month": -122295.92,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3315,
+        "net": 615703.93,
+        "pf": 1.147,
+        "max_dd": 473111.44,
+        "worst_month": -115986.38,
+        "worst_month_at": "2026-03"
+       },
+       "diff": 84039.86,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 3099,
+       "avg_lots": 0.9119,
+       "sized": {
+        "rows": 3099,
+        "net": -118806.6,
+        "pf": 0.874,
+        "max_dd": 161680.88,
+        "worst_month": -51675.96,
+        "worst_month_at": "2023-09"
+       },
+       "base": {
+        "rows": 3099,
+        "net": -145985.28,
+        "pf": 0.837,
+        "max_dd": 195760.4,
+        "worst_month": -44580.73,
+        "worst_month_at": "2023-09"
+       },
+       "diff": 27178.68,
+       "beats": true
+      },
+      "2024": {
+       "rows": 3044,
+       "avg_lots": 1.2832,
+       "sized": {
+        "rows": 3044,
+        "net": -531902.42,
+        "pf": 0.73,
+        "max_dd": 569918.36,
+        "worst_month": -113864.66,
+        "worst_month_at": "2024-07"
+       },
+       "base": {
+        "rows": 3044,
+        "net": -638251.67,
+        "pf": 0.696,
+        "max_dd": 670376.39,
+        "worst_month": -123111.06,
+        "worst_month_at": "2024-12"
+       },
+       "diff": 106349.25,
+       "beats": true
+      },
+      "2025": {
+       "rows": 3702,
+       "avg_lots": 0.2193,
+       "sized": {
+        "rows": 3702,
+        "net": 108812.38,
+        "pf": 1.154,
+        "max_dd": 169202.76,
+        "worst_month": -74420.3,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 3702,
+        "net": -40786.06,
+        "pf": 0.927,
+        "max_dd": 82335.95,
+        "worst_month": -27417.76,
+        "worst_month_at": "2025-03"
+       },
+       "diff": 149598.44,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3315,
+       "avg_lots": 1.565,
+       "sized": {
+        "rows": 3315,
+        "net": 708657.14,
+        "pf": 1.19,
+        "max_dd": 368306.34,
+        "worst_month": -115691.5,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3315,
+        "net": 540577.42,
+        "pf": 1.147,
+        "max_dd": 415383.68,
+        "worst_month": -101834.04,
+        "worst_month_at": "2026-03"
+       },
+       "diff": 168079.72,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 187,
+      "avg_lots": 1.877,
+      "sized": {
+       "rows": 187,
+       "net": -48910.06,
+       "pf": 0.833,
+       "max_dd": 168243.92,
+       "worst_month": -48910.06,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": -53841.64,
+       "pf": 0.819,
+       "max_dd": 176071.74,
+       "worst_month": -53841.64,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 4931.58,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 187,
+      "avg_lots": 1.754,
+      "sized": {
+       "rows": 187,
+       "net": -40450.4,
+       "pf": 0.85,
+       "max_dd": 148878.64,
+       "worst_month": -40450.4,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": -50313.55,
+       "pf": 0.819,
+       "max_dd": 164534.27,
+       "worst_month": -50313.55,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 9863.15,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 13160,
+      "sized": {
+       "rows": 13160,
+       "net": -414639.07,
+       "pf": 0.963,
+       "max_dd": 1422520.13,
+       "worst_month": -154214.7,
+       "worst_month_at": "2025-02"
+      },
+      "base": {
+       "rows": 13160,
+       "net": -640242.11,
+       "pf": 0.943,
+       "max_dd": 1481866.76,
+       "worst_month": -157497.69,
+       "worst_month_at": "2024-12"
+      },
+      "diff": 225603.04,
+      "t": {
+       "days": 896,
+       "t": 1.886,
+       "p": 0.02983474596010655,
+       "mean": 251.79
+      }
+     },
+     "skip_pooled": {
+      "rows": 13160,
+      "sized": {
+       "rows": 13160,
+       "net": 166760.5,
+       "pf": 1.023,
+       "max_dd": 819911.78,
+       "worst_month": -115691.5,
+       "worst_month_at": "2026-05"
+      },
+      "base": {
+       "rows": 13160,
+       "net": -284445.58,
+       "pf": 0.961,
+       "max_dd": 1020843.45,
+       "worst_month": -123111.06,
+       "worst_month_at": "2024-12"
+      },
+      "diff": 451206.08,
+      "t": {
+       "days": 896,
+       "t": 1.886,
+       "p": 0.02983474596010655,
+       "mean": 503.58
+      }
+     },
+     "years_beaten": 4
+    },
+    "x1": {
+     "years": {
+      "2023": {
+       "rows": 3099,
+       "avg_lots": 1.456,
+       "sized": {
+        "rows": 3099,
+        "net": -195280.98,
+        "pf": 0.886,
+        "max_dd": 252821.33,
+        "worst_month": -91332.12,
+        "worst_month_at": "2023-09"
+       },
+       "base": {
+        "rows": 3099,
+        "net": -222805.56,
+        "pf": 0.868,
+        "max_dd": 266118.52,
+        "worst_month": -85529.52,
+        "worst_month_at": "2023-09"
+       },
+       "diff": 27524.58,
+       "beats": true
+      },
+      "2024": {
+       "rows": 3044,
+       "avg_lots": 1.6416,
+       "sized": {
+        "rows": 3044,
+        "net": -473062.76,
+        "pf": 0.824,
+        "max_dd": 498540.49,
+        "worst_month": -93162.45,
+        "worst_month_at": "2024-07"
+       },
+       "base": {
+        "rows": 3044,
+        "net": -492661.12,
+        "pf": 0.818,
+        "max_dd": 504585.27,
+        "worst_month": -102777.52,
+        "worst_month_at": "2024-12"
+       },
+       "diff": 19598.36,
+       "beats": true
+      },
+      "2025": {
+       "rows": 3702,
+       "avg_lots": 1.1097,
+       "sized": {
+        "rows": 3702,
+        "net": -295160.0,
+        "pf": 0.899,
+        "max_dd": 353454.46,
+        "worst_month": -149776.5,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 3702,
+        "net": -326706.51,
+        "pf": 0.887,
+        "max_dd": 348971.09,
+        "worst_month": -128123.34,
+        "worst_month_at": "2025-02"
+       },
+       "diff": 31546.51,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3315,
+       "avg_lots": 1.7825,
+       "sized": {
+        "rows": 3315,
+        "net": 433177.4,
+        "pf": 1.106,
+        "max_dd": 286466.27,
+        "worst_month": -98263.04,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3315,
+        "net": 417873.48,
+        "pf": 1.104,
+        "max_dd": 282571.21,
+        "worst_month": -83224.51,
+        "worst_month_at": "2026-05"
+       },
+       "diff": 15303.92,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 3099,
+       "avg_lots": 0.9119,
+       "sized": {
+        "rows": 3099,
+        "net": -84500.6,
+        "pf": 0.923,
+        "max_dd": 162270.76,
+        "worst_month": -65174.88,
+        "worst_month_at": "2023-09"
+       },
+       "base": {
+        "rows": 3099,
+        "net": -139549.76,
+        "pf": 0.868,
+        "max_dd": 166677.95,
+        "worst_month": -53569.69,
+        "worst_month_at": "2023-09"
+       },
+       "diff": 55049.16,
+       "beats": true
+      },
+      "2024": {
+       "rows": 3044,
+       "avg_lots": 1.2832,
+       "sized": {
+        "rows": 3044,
+        "net": -345901.2,
+        "pf": 0.833,
+        "max_dd": 390502.02,
+        "worst_month": -75639.98,
+        "worst_month_at": "2024-07"
+       },
+       "base": {
+        "rows": 3044,
+        "net": -385097.93,
+        "pf": 0.818,
+        "max_dd": 394418.67,
+        "worst_month": -80338.0,
+        "worst_month_at": "2024-12"
+       },
+       "diff": 39196.73,
+       "beats": true
+      },
+      "2025": {
+       "rows": 3702,
+       "avg_lots": 0.2193,
+       "sized": {
+        "rows": 3702,
+        "net": -1484.8,
+        "pf": 0.998,
+        "max_dd": 128421.96,
+        "worst_month": -68631.58,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 3702,
+        "net": -64577.82,
+        "pf": 0.887,
+        "max_dd": 68978.71,
+        "worst_month": -25325.26,
+        "worst_month_at": "2025-02"
+       },
+       "diff": 63093.02,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3315,
+       "avg_lots": 1.565,
+       "sized": {
+        "rows": 3315,
+        "net": 397493.54,
+        "pf": 1.109,
+        "max_dd": 280856.76,
+        "worst_month": -103146.74,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3315,
+        "net": 366885.7,
+        "pf": 1.104,
+        "max_dd": 248092.65,
+        "worst_month": -73069.69,
+        "worst_month_at": "2026-05"
+       },
+       "diff": 30607.84,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 187,
+      "avg_lots": 1.877,
+      "sized": {
+       "rows": 187,
+       "net": 13439.5,
+       "pf": 1.05,
+       "max_dd": 85112.0,
+       "worst_month": 13439.5,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": 10200.68,
+       "pf": 1.038,
+       "max_dd": 90083.62,
+       "worst_month": 10200.68,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 3238.82,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 187,
+      "avg_lots": 1.754,
+      "sized": {
+       "rows": 187,
+       "net": 16009.9,
+       "pf": 1.064,
+       "max_dd": 74237.46,
+       "worst_month": 16009.9,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": 9532.26,
+       "pf": 1.038,
+       "max_dd": 84180.71,
+       "worst_month": 9532.26,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 6477.64,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 13160,
+      "sized": {
+       "rows": 13160,
+       "net": -530326.34,
+       "pf": 0.953,
+       "max_dd": 1050829.85,
+       "worst_month": -149776.5,
+       "worst_month_at": "2025-02"
+      },
+      "base": {
+       "rows": 13160,
+       "net": -624299.71,
+       "pf": 0.945,
+       "max_dd": 1085602.45,
+       "worst_month": -128123.34,
+       "worst_month_at": "2025-02"
+      },
+      "diff": 93973.37,
+      "t": {
+       "days": 896,
+       "t": 0.991,
+       "p": 0.16109381363083353,
+       "mean": 104.88
+      }
+     },
+     "skip_pooled": {
+      "rows": 13160,
+      "sized": {
+       "rows": 13160,
+       "net": -34393.06,
+       "pf": 0.995,
+       "max_dd": 595088.16,
+       "worst_month": -103146.74,
+       "worst_month_at": "2026-05"
+      },
+      "base": {
+       "rows": 13160,
+       "net": -222339.8,
+       "pf": 0.969,
+       "max_dd": 613680.2,
+       "worst_month": -80338.0,
+       "worst_month_at": "2024-12"
+      },
+      "diff": 187946.74,
+      "t": {
+       "days": 896,
+       "t": 0.991,
+       "p": 0.1610938136308334,
+       "mean": 209.76
+      }
+     },
+     "years_beaten": 4
+    }
+   },
+   "folds": {
+    "2023": {
+     "train_rows": 3127,
+     "test_rows": 3099,
+     "train_last_day": "2022-12-23",
+     "params": {
+      "C": 0.01
+     },
+     "inner_val_auc": 0.5746,
+     "cut": 0.3786612708760345
+    },
+    "2024": {
+     "train_rows": 6196,
+     "test_rows": 3044,
+     "train_last_day": "2023-12-21",
+     "params": {
+      "C": 0.01
+     },
+     "inner_val_auc": 0.5363,
+     "cut": 0.3781102166045649
+    },
+    "2025": {
+     "train_rows": 9264,
+     "test_rows": 3702,
+     "train_last_day": "2024-12-23",
+     "params": {
+      "C": 0.01
+     },
+     "inner_val_auc": 0.5441,
+     "cut": 0.3689068806076697
+    },
+    "2026": {
+     "train_rows": 12939,
+     "test_rows": 3315,
+     "train_last_day": "2025-12-23",
+     "params": {
+      "C": 0.01
+     },
+     "inner_val_auc": 0.5292,
+     "cut": 0.3811360668167074
+    },
+    "nov2026": {
+     "train_rows": 16256,
+     "test_rows": 187,
+     "train_last_day": "2026-10-23",
+     "params": {
+      "C": 1.0
+     },
+     "inner_val_auc": 0.5357,
+     "cut": 0.3901328439086459
+    }
+   }
+  },
+  "M1": {
+   "auc": {
+    "pooled": {
+     "auc": 0.5169,
+     "lo": 0.5026,
+     "hi": 0.532,
+     "n": 13160,
+     "days": 896,
+     "draws": 2000
+    },
+    "years": {
+     "2023": {
+      "auc": 0.5065,
+      "n": 3099,
+      "bottom_share": 0.354
+     },
+     "2024": {
+      "auc": 0.5321,
+      "n": 3044,
+      "bottom_share": 0.1771
+     },
+     "2025": {
+      "auc": 0.5392,
+      "n": 3702,
+      "bottom_share": 0.4014
+     },
+     "2026": {
+      "auc": 0.5264,
+      "n": 3315,
+      "bottom_share": 0.2811
+     },
+     "nov2026": {
+      "auc": 0.5393,
+      "n": 187,
+      "bottom_share": 0.3209
+     }
+    }
+   },
+   "exits": {
+    "app": {
+     "years": {
+      "2023": {
+       "rows": 0
+      },
+      "2024": {
+       "rows": 400,
+       "avg_lots": 1.8525,
+       "sized": {
+        "rows": 400,
+        "net": -198041.19,
+        "pf": 0.566,
+        "max_dd": 229414.59,
+        "worst_month": -127491.89,
+        "worst_month_at": "2024-12"
+       },
+       "base": {
+        "rows": 400,
+        "net": -201655.91,
+        "pf": 0.55,
+        "max_dd": 230715.52,
+        "worst_month": -131405.03,
+        "worst_month_at": "2024-12"
+       },
+       "diff": 3614.72,
+       "beats": true
+      },
+      "2025": {
+       "rows": 3700,
+       "avg_lots": 1.5989,
+       "sized": {
+        "rows": 3700,
+        "net": -452565.59,
+        "pf": 0.856,
+        "max_dd": 475302.23,
+        "worst_month": -121184.14,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 3700,
+        "net": -580920.5,
+        "pf": 0.815,
+        "max_dd": 601402.0,
+        "worst_month": -134595.16,
+        "worst_month_at": "2025-02"
+       },
+       "diff": 128354.91,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3311,
+       "avg_lots": 1.7188,
+       "sized": {
+        "rows": 3311,
+        "net": 102219.74,
+        "pf": 1.034,
+        "max_dd": 415883.47,
+        "worst_month": -117700.75,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3311,
+        "net": 57882.56,
+        "pf": 1.019,
+        "max_dd": 399298.38,
+        "worst_month": -99415.65,
+        "worst_month_at": "2026-03"
+       },
+       "diff": 44337.18,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 0
+      },
+      "2024": {
+       "rows": 400,
+       "avg_lots": 1.705,
+       "sized": {
+        "rows": 400,
+        "net": -178370.2,
+        "pf": 0.584,
+        "max_dd": 209743.6,
+        "worst_month": -113116.0,
+        "worst_month_at": "2024-12"
+       },
+       "base": {
+        "rows": 400,
+        "net": -185599.63,
+        "pf": 0.55,
+        "max_dd": 212345.46,
+        "worst_month": -120942.28,
+        "worst_month_at": "2024-12"
+       },
+       "diff": 7229.43,
+       "beats": true
+      },
+      "2025": {
+       "rows": 3700,
+       "avg_lots": 1.1978,
+       "sized": {
+        "rows": 3700,
+        "net": -178489.58,
+        "pf": 0.924,
+        "max_dd": 309927.28,
+        "worst_month": -89236.64,
+        "worst_month_at": "2025-01"
+       },
+       "base": {
+        "rows": 3700,
+        "net": -435199.4,
+        "pf": 0.815,
+        "max_dd": 450543.21,
+        "worst_month": -100832.61,
+        "worst_month_at": "2025-02"
+       },
+       "diff": 256709.82,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3311,
+       "avg_lots": 1.4376,
+       "sized": {
+        "rows": 3311,
+        "net": 137087.82,
+        "pf": 1.052,
+        "max_dd": 367146.68,
+        "worst_month": -156517.48,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3311,
+        "net": 48413.46,
+        "pf": 1.019,
+        "max_dd": 333976.51,
+        "worst_month": -83152.08,
+        "worst_month_at": "2026-03"
+       },
+       "diff": 88674.36,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 187,
+      "avg_lots": 1.6791,
+      "sized": {
+       "rows": 187,
+       "net": -24107.27,
+       "pf": 0.882,
+       "max_dd": 77397.02,
+       "worst_month": -24107.27,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": -27357.73,
+       "pf": 0.865,
+       "max_dd": 83656.2,
+       "worst_month": -27357.73,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 3250.46,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 187,
+      "avg_lots": 1.3583,
+      "sized": {
+       "rows": 187,
+       "net": -15629.22,
+       "pf": 0.906,
+       "max_dd": 55152.58,
+       "worst_month": -15629.22,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": -22130.14,
+       "pf": 0.865,
+       "max_dd": 67670.94,
+       "worst_month": -22130.14,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 6500.92,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 7411,
+      "sized": {
+       "rows": 7411,
+       "net": -548387.04,
+       "pf": 0.917,
+       "max_dd": 900931.43,
+       "worst_month": -127491.89,
+       "worst_month_at": "2024-12"
+      },
+      "base": {
+       "rows": 7411,
+       "net": -724693.85,
+       "pf": 0.89,
+       "max_dd": 1032713.63,
+       "worst_month": -134595.16,
+       "worst_month_at": "2025-02"
+      },
+      "diff": 176306.81,
+      "t": {
+       "days": 463,
+       "t": 2.356,
+       "p": 0.009455946885886937,
+       "mean": 380.79
+      }
+     },
+     "skip_pooled": {
+      "rows": 7411,
+      "sized": {
+       "rows": 7411,
+       "net": -219771.96,
+       "pf": 0.959,
+       "max_dd": 566451.5,
+       "worst_month": -156517.48,
+       "worst_month_at": "2026-05"
+      },
+      "base": {
+       "rows": 7411,
+       "net": -572385.58,
+       "pf": 0.891,
+       "max_dd": 830015.9,
+       "worst_month": -120942.28,
+       "worst_month_at": "2024-12"
+      },
+      "diff": 352613.62,
+      "t": {
+       "days": 463,
+       "t": 2.356,
+       "p": 0.00945594688588696,
+       "mean": 761.58
+      }
+     },
+     "years_beaten": 3
+    },
+    "x4": {
+     "years": {
+      "2023": {
+       "rows": 3099,
+       "avg_lots": 1.646,
+       "sized": {
+        "rows": 3099,
+        "net": -242455.72,
+        "pf": 0.854,
+        "max_dd": 359252.87,
+        "worst_month": -98047.27,
+        "worst_month_at": "2023-09"
+       },
+       "base": {
+        "rows": 3099,
+        "net": -263507.04,
+        "pf": 0.837,
+        "max_dd": 353352.38,
+        "worst_month": -80469.32,
+        "worst_month_at": "2023-09"
+       },
+       "diff": 21051.32,
+       "beats": true
+      },
+      "2024": {
+       "rows": 3044,
+       "avg_lots": 1.8229,
+       "sized": {
+        "rows": 3044,
+        "net": -956751.15,
+        "pf": 0.687,
+        "max_dd": 1003018.03,
+        "worst_month": -177301.57,
+        "worst_month_at": "2024-12"
+       },
+       "base": {
+        "rows": 3044,
+        "net": -906722.61,
+        "pf": 0.696,
+        "max_dd": 952360.1,
+        "worst_month": -174895.88,
+        "worst_month_at": "2024-12"
+       },
+       "diff": -50028.54,
+       "beats": false
+      },
+      "2025": {
+       "rows": 3702,
+       "avg_lots": 1.5986,
+       "sized": {
+        "rows": 3702,
+        "net": -138447.47,
+        "pf": 0.966,
+        "max_dd": 593599.45,
+        "worst_month": -200836.88,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 3702,
+        "net": -297256.04,
+        "pf": 0.927,
+        "max_dd": 600079.01,
+        "worst_month": -199825.52,
+        "worst_month_at": "2025-03"
+       },
+       "diff": 158808.57,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3315,
+       "avg_lots": 1.7189,
+       "sized": {
+        "rows": 3315,
+        "net": 698224.43,
+        "pf": 1.171,
+        "max_dd": 455911.23,
+        "worst_month": -159529.54,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3315,
+        "net": 593718.23,
+        "pf": 1.147,
+        "max_dd": 456217.46,
+        "worst_month": -111844.71,
+        "worst_month_at": "2026-03"
+       },
+       "diff": 104506.2,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 3099,
+       "avg_lots": 1.292,
+       "sized": {
+        "rows": 3099,
+        "net": -164735.66,
+        "pf": 0.878,
+        "max_dd": 289794.92,
+        "worst_month": -98319.82,
+        "worst_month_at": "2023-09"
+       },
+       "base": {
+        "rows": 3099,
+        "net": -206838.31,
+        "pf": 0.837,
+        "max_dd": 277361.87,
+        "worst_month": -63163.92,
+        "worst_month_at": "2023-09"
+       },
+       "diff": 42102.65,
+       "beats": true
+      },
+      "2024": {
+       "rows": 3044,
+       "avg_lots": 1.6459,
+       "sized": {
+        "rows": 3044,
+        "net": -918705.54,
+        "pf": 0.676,
+        "max_dd": 964972.42,
+        "worst_month": -162718.82,
+        "worst_month_at": "2024-12"
+       },
+       "base": {
+        "rows": 3044,
+        "net": -818648.45,
+        "pf": 0.696,
+        "max_dd": 859852.97,
+        "worst_month": -157907.43,
+        "worst_month_at": "2024-12"
+       },
+       "diff": -100057.09,
+       "beats": false
+      },
+      "2025": {
+       "rows": 3702,
+       "avg_lots": 1.1972,
+       "sized": {
+        "rows": 3702,
+        "net": 95001.6,
+        "pf": 1.031,
+        "max_dd": 437184.64,
+        "worst_month": -167664.66,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 3702,
+        "net": -222615.54,
+        "pf": 0.927,
+        "max_dd": 449400.17,
+        "worst_month": -149649.66,
+        "worst_month_at": "2025-03"
+       },
+       "diff": 317617.14,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3315,
+       "avg_lots": 1.4377,
+       "sized": {
+        "rows": 3315,
+        "net": 705618.42,
+        "pf": 1.205,
+        "max_dd": 380983.26,
+        "worst_month": -190158.74,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3315,
+        "net": 496606.01,
+        "pf": 1.147,
+        "max_dd": 381595.72,
+        "worst_month": -93550.7,
+        "worst_month_at": "2026-03"
+       },
+       "diff": 209012.41,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 187,
+      "avg_lots": 1.6791,
+      "sized": {
+       "rows": 187,
+       "net": -39678.68,
+       "pf": 0.853,
+       "max_dd": 156133.73,
+       "worst_month": -39678.68,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": -48166.02,
+       "pf": 0.819,
+       "max_dd": 157511.47,
+       "worst_month": -48166.02,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 8487.34,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 187,
+      "avg_lots": 1.3583,
+      "sized": {
+       "rows": 187,
+       "net": -21987.64,
+       "pf": 0.901,
+       "max_dd": 130656.34,
+       "worst_month": -21987.64,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": -38962.32,
+       "pf": 0.819,
+       "max_dd": 127413.73,
+       "worst_month": -38962.32,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 16974.68,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 13160,
+      "sized": {
+       "rows": 13160,
+       "net": -639429.91,
+       "pf": 0.95,
+       "max_dd": 1761716.86,
+       "worst_month": -200836.88,
+       "worst_month_at": "2025-02"
+      },
+      "base": {
+       "rows": 13160,
+       "net": -873767.46,
+       "pf": 0.931,
+       "max_dd": 1749083.37,
+       "worst_month": -199825.52,
+       "worst_month_at": "2025-03"
+      },
+      "diff": 234337.55,
+      "t": {
+       "days": 896,
+       "t": 1.906,
+       "p": 0.02849542443438615,
+       "mean": 261.54
+      }
+     },
+     "skip_pooled": {
+      "rows": 13160,
+      "sized": {
+       "rows": 13160,
+       "net": -282821.18,
+       "pf": 0.974,
+       "max_dd": 1486044.22,
+       "worst_month": -190158.74,
+       "worst_month_at": "2026-05"
+      },
+      "base": {
+       "rows": 13160,
+       "net": -751496.28,
+       "pf": 0.928,
+       "max_dd": 1459401.58,
+       "worst_month": -157907.43,
+       "worst_month_at": "2024-12"
+      },
+      "diff": 468675.1,
+      "t": {
+       "days": 896,
+       "t": 1.906,
+       "p": 0.02849542443438619,
+       "mean": 523.07
+      }
+     },
+     "years_beaten": 3
+    },
+    "x1": {
+     "years": {
+      "2023": {
+       "rows": 3099,
+       "avg_lots": 1.646,
+       "sized": {
+        "rows": 3099,
+        "net": -247182.76,
+        "pf": 0.873,
+        "max_dd": 329219.44,
+        "worst_month": -112641.59,
+        "worst_month_at": "2023-09"
+       },
+       "base": {
+        "rows": 3099,
+        "net": -251890.77,
+        "pf": 0.868,
+        "max_dd": 300857.84,
+        "worst_month": -96694.62,
+        "worst_month_at": "2023-09"
+       },
+       "diff": 4708.01,
+       "beats": true
+      },
+      "2024": {
+       "rows": 3044,
+       "avg_lots": 1.8229,
+       "sized": {
+        "rows": 3044,
+        "net": -540663.08,
+        "pf": 0.822,
+        "max_dd": 561863.6,
+        "worst_month": -108422.93,
+        "worst_month_at": "2024-03"
+       },
+       "base": {
+        "rows": 3044,
+        "net": -547083.57,
+        "pf": 0.818,
+        "max_dd": 560324.93,
+        "worst_month": -114130.97,
+        "worst_month_at": "2024-12"
+       },
+       "diff": 6420.49,
+       "beats": true
+      },
+      "2025": {
+       "rows": 3702,
+       "avg_lots": 1.5986,
+       "sized": {
+        "rows": 3702,
+        "net": -392388.48,
+        "pf": 0.906,
+        "max_dd": 515716.28,
+        "worst_month": -215783.47,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 3702,
+        "net": -470654.61,
+        "pf": 0.887,
+        "max_dd": 502729.05,
+        "worst_month": -184574.95,
+        "worst_month_at": "2025-02"
+       },
+       "diff": 78266.13,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3315,
+       "avg_lots": 1.7189,
+       "sized": {
+        "rows": 3315,
+        "net": 487156.8,
+        "pf": 1.125,
+        "max_dd": 262962.63,
+        "worst_month": -128432.3,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3315,
+        "net": 402951.95,
+        "pf": 1.104,
+        "max_dd": 272481.09,
+        "worst_month": -80252.71,
+        "worst_month_at": "2026-05"
+       },
+       "diff": 84204.85,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 3099,
+       "avg_lots": 1.292,
+       "sized": {
+        "rows": 3099,
+        "net": -188304.16,
+        "pf": 0.881,
+        "max_dd": 302456.84,
+        "worst_month": -107793.82,
+        "worst_month_at": "2023-09"
+       },
+       "base": {
+        "rows": 3099,
+        "net": -197720.18,
+        "pf": 0.868,
+        "max_dd": 236156.59,
+        "worst_month": -75899.87,
+        "worst_month_at": "2023-09"
+       },
+       "diff": 9416.02,
+       "beats": true
+      },
+      "2024": {
+       "rows": 3044,
+       "avg_lots": 1.6459,
+       "sized": {
+        "rows": 3044,
+        "net": -481101.84,
+        "pf": 0.827,
+        "max_dd": 512304.24,
+        "worst_month": -110248.1,
+        "worst_month_at": "2024-03"
+       },
+       "base": {
+        "rows": 3044,
+        "net": -493942.81,
+        "pf": 0.818,
+        "max_dd": 505897.98,
+        "worst_month": -103044.9,
+        "worst_month_at": "2024-12"
+       },
+       "diff": 12840.97,
+       "beats": true
+      },
+      "2025": {
+       "rows": 3702,
+       "avg_lots": 1.1972,
+       "sized": {
+        "rows": 3702,
+        "net": -195941.76,
+        "pf": 0.937,
+        "max_dd": 421655.7,
+        "worst_month": -200645.52,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 3702,
+        "net": -352474.01,
+        "pf": 0.887,
+        "max_dd": 376494.62,
+        "worst_month": -138228.49,
+        "worst_month_at": "2025-02"
+       },
+       "diff": 156532.25,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3315,
+       "avg_lots": 1.4377,
+       "sized": {
+        "rows": 3315,
+        "net": 505452.34,
+        "pf": 1.154,
+        "max_dd": 235901.32,
+        "worst_month": -163485.26,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3315,
+        "net": 337042.65,
+        "pf": 1.104,
+        "max_dd": 227912.41,
+        "worst_month": -67126.08,
+        "worst_month_at": "2026-05"
+       },
+       "diff": 168409.69,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 187,
+      "avg_lots": 1.6791,
+      "sized": {
+       "rows": 187,
+       "net": 6472.21,
+       "pf": 1.026,
+       "max_dd": 81131.96,
+       "worst_month": 6472.21,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": 9125.39,
+       "pf": 1.038,
+       "max_dd": 80587.63,
+       "worst_month": 9125.39,
+       "worst_month_at": "2026-11"
+      },
+      "diff": -2653.18,
+      "beats": false
+     },
+     "nov_skip": {
+      "rows": 187,
+      "avg_lots": 1.3583,
+      "sized": {
+       "rows": 187,
+       "net": 2075.32,
+       "pf": 1.01,
+       "max_dd": 71240.38,
+       "worst_month": 2075.32,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": 7381.69,
+       "pf": 1.038,
+       "max_dd": 65188.72,
+       "worst_month": 7381.69,
+       "worst_month_at": "2026-11"
+      },
+      "diff": -5306.37,
+      "beats": false
+     },
+     "pooled": {
+      "rows": 13160,
+      "sized": {
+       "rows": 13160,
+       "net": -693077.52,
+       "pf": 0.947,
+       "max_dd": 1348811.0,
+       "worst_month": -215783.47,
+       "worst_month_at": "2025-02"
+      },
+      "base": {
+       "rows": 13160,
+       "net": -866676.99,
+       "pf": 0.933,
+       "max_dd": 1325630.91,
+       "worst_month": -184574.95,
+       "worst_month_at": "2025-02"
+      },
+      "diff": 173599.47,
+      "t": {
+       "days": 896,
+       "t": 1.584,
+       "p": 0.056753782550620205,
+       "mean": 193.75
+      }
+     },
+     "skip_pooled": {
+      "rows": 13160,
+      "sized": {
+       "rows": 13160,
+       "net": -359895.42,
+       "pf": 0.967,
+       "max_dd": 1152486.18,
+       "worst_month": -200645.52,
+       "worst_month_at": "2025-02"
+      },
+      "base": {
+       "rows": 13160,
+       "net": -707094.36,
+       "pf": 0.933,
+       "max_dd": 1086939.38,
+       "worst_month": -138228.49,
+       "worst_month_at": "2025-02"
+      },
+      "diff": 347198.94,
+      "t": {
+       "days": 896,
+       "t": 1.584,
+       "p": 0.05675378255062024,
+       "mean": 387.5
+      }
+     },
+     "years_beaten": 4
+    }
+   },
+   "folds": {
+    "2023": {
+     "train_rows": 3127,
+     "test_rows": 3099,
+     "train_last_day": "2022-12-23",
+     "params": {
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "n_iter": 14
+     },
+     "inner_val_auc": 0.5782,
+     "cut": 0.39485821339318045
+    },
+    "2024": {
+     "train_rows": 6196,
+     "test_rows": 3044,
+     "train_last_day": "2023-12-21",
+     "params": {
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 20,
+      "n_iter": 3
+     },
+     "inner_val_auc": 0.5133,
+     "cut": 0.4004405603109184
+    },
+    "2025": {
+     "train_rows": 9264,
+     "test_rows": 3702,
+     "train_last_day": "2024-12-23",
+     "params": {
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 80,
+      "n_iter": 28
+     },
+     "inner_val_auc": 0.5729,
+     "cut": 0.35707227115554907
+    },
+    "2026": {
+     "train_rows": 12939,
+     "test_rows": 3315,
+     "train_last_day": "2025-12-23",
+     "params": {
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 80,
+      "n_iter": 8
+     },
+     "inner_val_auc": 0.5374,
+     "cut": 0.3927688749275488
+    },
+    "nov2026": {
+     "train_rows": 16256,
+     "test_rows": 187,
+     "train_last_day": "2026-10-23",
+     "params": {
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 80,
+      "n_iter": 17
+     },
+     "inner_val_auc": 0.5348,
+     "cut": 0.40435079083886055
+    }
+   }
+  },
+  "M2": {
+   "auc": {
+    "pooled": {
+     "auc": 0.5363,
+     "lo": 0.5216,
+     "hi": 0.5523,
+     "n": 13160,
+     "days": 896,
+     "draws": 2000
+    },
+    "years": {
+     "2023": {
+      "auc": 0.533,
+      "n": 3099,
+      "bottom_share": 0.3495
+     },
+     "2024": {
+      "auc": 0.5429,
+      "n": 3044,
+      "bottom_share": 0.3909
+     },
+     "2025": {
+      "auc": 0.5488,
+      "n": 3702,
+      "bottom_share": 0.7631
+     },
+     "2026": {
+      "auc": 0.5568,
+      "n": 3315,
+      "bottom_share": 0.2688
+     },
+     "nov2026": {
+      "auc": 0.5903,
+      "n": 187,
+      "bottom_share": 0.2299
+     }
+    }
+   },
+   "exits": {
+    "app": {
+     "years": {
+      "2023": {
+       "rows": 0
+      },
+      "2024": {
+       "rows": 400,
+       "avg_lots": 1.6875,
+       "sized": {
+        "rows": 400,
+        "net": -183736.06,
+        "pf": 0.552,
+        "max_dd": 214694.76,
+        "worst_month": -119625.36,
+        "worst_month_at": "2024-12"
+       },
+       "base": {
+        "rows": 400,
+        "net": -183694.65,
+        "pf": 0.55,
+        "max_dd": 210165.96,
+        "worst_month": -119700.94,
+        "worst_month_at": "2024-12"
+       },
+       "diff": -41.41,
+       "beats": false
+      },
+      "2025": {
+       "rows": 3700,
+       "avg_lots": 1.237,
+       "sized": {
+        "rows": 3700,
+        "net": -394309.65,
+        "pf": 0.841,
+        "max_dd": 427828.26,
+        "worst_month": -101916.65,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 3700,
+        "net": -449437.65,
+        "pf": 0.815,
+        "max_dd": 465283.46,
+        "worst_month": -104131.51,
+        "worst_month_at": "2025-02"
+       },
+       "diff": 55128.0,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3311,
+       "avg_lots": 1.7309,
+       "sized": {
+        "rows": 3311,
+        "net": 149480.44,
+        "pf": 1.049,
+        "max_dd": 378453.26,
+        "worst_month": -85976.05,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3311,
+        "net": 58289.39,
+        "pf": 1.019,
+        "max_dd": 402104.91,
+        "worst_month": -100114.41,
+        "worst_month_at": "2026-03"
+       },
+       "diff": 91191.05,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 0
+      },
+      "2024": {
+       "rows": 400,
+       "avg_lots": 1.375,
+       "sized": {
+        "rows": 400,
+        "net": -149759.94,
+        "pf": 0.556,
+        "max_dd": 180303.94,
+        "worst_month": -97382.94,
+        "worst_month_at": "2024-12"
+       },
+       "base": {
+        "rows": 400,
+        "net": -149677.12,
+        "pf": 0.55,
+        "max_dd": 171246.34,
+        "worst_month": -97534.1,
+        "worst_month_at": "2024-12"
+       },
+       "diff": -82.82,
+       "beats": false
+      },
+      "2025": {
+       "rows": 3700,
+       "avg_lots": 0.4741,
+       "sized": {
+        "rows": 3700,
+        "net": -61977.7,
+        "pf": 0.941,
+        "max_dd": 224699.18,
+        "worst_month": -63586.08,
+        "worst_month_at": "2025-06"
+       },
+       "base": {
+        "rows": 3700,
+        "net": -172233.7,
+        "pf": 0.815,
+        "max_dd": 178306.14,
+        "worst_month": -39905.33,
+        "worst_month_at": "2025-02"
+       },
+       "diff": 110256.0,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3311,
+       "avg_lots": 1.4618,
+       "sized": {
+        "rows": 3311,
+        "net": 231609.22,
+        "pf": 1.089,
+        "max_dd": 292286.26,
+        "worst_month": -93068.08,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3311,
+        "net": 49227.13,
+        "pf": 1.019,
+        "max_dd": 339589.56,
+        "worst_month": -84549.6,
+        "worst_month_at": "2026-03"
+       },
+       "diff": 182382.09,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 187,
+      "avg_lots": 1.7701,
+      "sized": {
+       "rows": 187,
+       "net": -16619.15,
+       "pf": 0.921,
+       "max_dd": 81508.93,
+       "worst_month": -16619.15,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": -28838.88,
+       "pf": 0.865,
+       "max_dd": 88185.36,
+       "worst_month": -28838.88,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 12219.73,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 187,
+      "avg_lots": 1.5401,
+      "sized": {
+       "rows": 187,
+       "net": -652.98,
+       "pf": 0.996,
+       "max_dd": 63376.4,
+       "worst_month": -652.98,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": -25092.44,
+       "pf": 0.865,
+       "max_dd": 76729.25,
+       "worst_month": -25092.44,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 24439.46,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 7411,
+      "sized": {
+       "rows": 7411,
+       "net": -428565.27,
+       "pf": 0.928,
+       "max_dd": 806466.54,
+       "worst_month": -119625.36,
+       "worst_month_at": "2024-12"
+      },
+      "base": {
+       "rows": 7411,
+       "net": -574842.91,
+       "pf": 0.902,
+       "max_dd": 885027.65,
+       "worst_month": -119700.94,
+       "worst_month_at": "2024-12"
+      },
+      "diff": 146277.64,
+      "t": {
+       "days": 463,
+       "t": 2.075,
+       "p": 0.01928955265225258,
+       "mean": 315.93
+      }
+     },
+     "skip_pooled": {
+      "rows": 7411,
+      "sized": {
+       "rows": 7411,
+       "net": 19871.58,
+       "pf": 1.005,
+       "max_dd": 377521.72,
+       "worst_month": -97382.94,
+       "worst_month_at": "2024-12"
+      },
+      "base": {
+       "rows": 7411,
+       "net": -272683.7,
+       "pf": 0.928,
+       "max_dd": 534643.94,
+       "worst_month": -97534.1,
+       "worst_month_at": "2024-12"
+      },
+      "diff": 292555.28,
+      "t": {
+       "days": 463,
+       "t": 2.075,
+       "p": 0.019289552652252556,
+       "mean": 631.87
+      }
+     },
+     "years_beaten": 2
+    },
+    "x4": {
+     "years": {
+      "2023": {
+       "rows": 3099,
+       "avg_lots": 1.6505,
+       "sized": {
+        "rows": 3099,
+        "net": -255338.05,
+        "pf": 0.842,
+        "max_dd": 337888.68,
+        "worst_month": -87867.36,
+        "worst_month_at": "2023-09"
+       },
+       "base": {
+        "rows": 3099,
+        "net": -264230.25,
+        "pf": 0.837,
+        "max_dd": 354322.17,
+        "worst_month": -80690.17,
+        "worst_month_at": "2023-09"
+       },
+       "diff": 8892.2,
+       "beats": true
+      },
+      "2024": {
+       "rows": 3044,
+       "avg_lots": 1.6091,
+       "sized": {
+        "rows": 3044,
+        "net": -746783.78,
+        "pf": 0.705,
+        "max_dd": 788973.64,
+        "worst_month": -160101.47,
+        "worst_month_at": "2024-12"
+       },
+       "base": {
+        "rows": 3044,
+        "net": -800347.33,
+        "pf": 0.696,
+        "max_dd": 840630.71,
+        "worst_month": -154377.37,
+        "worst_month_at": "2024-12"
+       },
+       "diff": 53563.55,
+       "beats": true
+      },
+      "2025": {
+       "rows": 3702,
+       "avg_lots": 1.2369,
+       "sized": {
+        "rows": 3702,
+        "net": -120130.08,
+        "pf": 0.964,
+        "max_dd": 503121.9,
+        "worst_month": -142090.92,
+        "worst_month_at": "2025-03"
+       },
+       "base": {
+        "rows": 3702,
+        "net": -229999.22,
+        "pf": 0.927,
+        "max_dd": 464305.81,
+        "worst_month": -154613.23,
+        "worst_month_at": "2025-03"
+       },
+       "diff": 109869.14,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3315,
+       "avg_lots": 1.7312,
+       "sized": {
+        "rows": 3315,
+        "net": 831768.39,
+        "pf": 1.206,
+        "max_dd": 386869.35,
+        "worst_month": -114452.1,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3315,
+        "net": 597990.33,
+        "pf": 1.147,
+        "max_dd": 459500.18,
+        "worst_month": -112649.49,
+        "worst_month_at": "2026-03"
+       },
+       "diff": 233778.06,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 3099,
+       "avg_lots": 1.3011,
+       "sized": {
+        "rows": 3099,
+        "net": -190500.32,
+        "pf": 0.849,
+        "max_dd": 271509.8,
+        "worst_month": -77960.0,
+        "worst_month_at": "2023-09"
+       },
+       "base": {
+        "rows": 3099,
+        "net": -208284.73,
+        "pf": 0.837,
+        "max_dd": 279301.47,
+        "worst_month": -63605.63,
+        "worst_month_at": "2023-09"
+       },
+       "diff": 17784.41,
+       "beats": true
+      },
+      "2024": {
+       "rows": 3044,
+       "avg_lots": 1.2181,
+       "sized": {
+        "rows": 3044,
+        "net": -498770.8,
+        "pf": 0.721,
+        "max_dd": 536883.64,
+        "worst_month": -128318.62,
+        "worst_month_at": "2024-12"
+       },
+       "base": {
+        "rows": 3044,
+        "net": -605897.9,
+        "pf": 0.696,
+        "max_dd": 636394.17,
+        "worst_month": -116870.41,
+        "worst_month_at": "2024-12"
+       },
+       "diff": 107127.1,
+       "beats": true
+      },
+      "2025": {
+       "rows": 3702,
+       "avg_lots": 0.4738,
+       "sized": {
+        "rows": 3702,
+        "net": 131636.38,
+        "pf": 1.088,
+        "max_dd": 258501.02,
+        "worst_month": -60430.88,
+        "worst_month_at": "2025-01"
+       },
+       "base": {
+        "rows": 3702,
+        "net": -88101.91,
+        "pf": 0.927,
+        "max_dd": 177853.77,
+        "worst_month": -59225.07,
+        "worst_month_at": "2025-03"
+       },
+       "diff": 219738.29,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3315,
+       "avg_lots": 1.4624,
+       "sized": {
+        "rows": 3315,
+        "net": 972706.34,
+        "pf": 1.288,
+        "max_dd": 284398.36,
+        "worst_month": -100003.86,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3315,
+        "net": 505150.22,
+        "pf": 1.147,
+        "max_dd": 388161.15,
+        "worst_month": -95160.26,
+        "worst_month_at": "2026-03"
+       },
+       "diff": 467556.12,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 187,
+      "avg_lots": 1.7701,
+      "sized": {
+       "rows": 187,
+       "net": -24669.12,
+       "pf": 0.907,
+       "max_dd": 143726.69,
+       "worst_month": -24669.12,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": -50773.74,
+       "pf": 0.819,
+       "max_dd": 166039.16,
+       "worst_month": -50773.74,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 26104.62,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 187,
+      "avg_lots": 1.5401,
+      "sized": {
+       "rows": 187,
+       "net": 8031.48,
+       "pf": 1.037,
+       "max_dd": 99844.18,
+       "worst_month": 8031.48,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": -44177.75,
+       "pf": 0.819,
+       "max_dd": 144469.12,
+       "worst_month": -44177.75,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 52209.23,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 13160,
+      "sized": {
+       "rows": 13160,
+       "net": -290483.52,
+       "pf": 0.975,
+       "max_dd": 1485372.37,
+       "worst_month": -160101.47,
+       "worst_month_at": "2024-12"
+      },
+      "base": {
+       "rows": 13160,
+       "net": -696586.47,
+       "pf": 0.939,
+       "max_dd": 1515633.3,
+       "worst_month": -154613.23,
+       "worst_month_at": "2025-03"
+      },
+      "diff": 406102.95,
+      "t": {
+       "days": 896,
+       "t": 3.245,
+       "p": 0.0006092109546191293,
+       "mean": 453.24
+      }
+     },
+     "skip_pooled": {
+      "rows": 13160,
+      "sized": {
+       "rows": 13160,
+       "net": 415071.6,
+       "pf": 1.052,
+       "max_dd": 943177.32,
+       "worst_month": -128318.62,
+       "worst_month_at": "2024-12"
+      },
+      "base": {
+       "rows": 13160,
+       "net": -397134.31,
+       "pf": 0.95,
+       "max_dd": 1088376.53,
+       "worst_month": -116870.41,
+       "worst_month_at": "2024-12"
+      },
+      "diff": 812205.91,
+      "t": {
+       "days": 896,
+       "t": 3.245,
+       "p": 0.0006092109546191293,
+       "mean": 906.48
+      }
+     },
+     "years_beaten": 4
+    },
+    "x1": {
+     "years": {
+      "2023": {
+       "rows": 3099,
+       "avg_lots": 1.6505,
+       "sized": {
+        "rows": 3099,
+        "net": -283524.35,
+        "pf": 0.852,
+        "max_dd": 324445.42,
+        "worst_month": -104282.82,
+        "worst_month_at": "2023-09"
+       },
+       "base": {
+        "rows": 3099,
+        "net": -252582.1,
+        "pf": 0.868,
+        "max_dd": 301683.56,
+        "worst_month": -96960.0,
+        "worst_month_at": "2023-09"
+       },
+       "diff": -30942.25,
+       "beats": false
+      },
+      "2024": {
+       "rows": 3044,
+       "avg_lots": 1.6091,
+       "sized": {
+        "rows": 3044,
+        "net": -499916.85,
+        "pf": 0.809,
+        "max_dd": 510457.25,
+        "worst_month": -116530.33,
+        "worst_month_at": "2024-12"
+       },
+       "base": {
+        "rows": 3044,
+        "net": -482900.58,
+        "pf": 0.818,
+        "max_dd": 494588.49,
+        "worst_month": -100741.3,
+        "worst_month_at": "2024-12"
+       },
+       "diff": -17016.27,
+       "beats": false
+      },
+      "2025": {
+       "rows": 3702,
+       "avg_lots": 1.2369,
+       "sized": {
+        "rows": 3702,
+        "net": -288204.2,
+        "pf": 0.912,
+        "max_dd": 417172.46,
+        "worst_month": -151603.82,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 3702,
+        "net": -364164.83,
+        "pf": 0.887,
+        "max_dd": 388982.14,
+        "worst_month": -142813.23,
+        "worst_month_at": "2025-02"
+       },
+       "diff": 75960.63,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3315,
+       "avg_lots": 1.7312,
+       "sized": {
+        "rows": 3315,
+        "net": 493886.26,
+        "pf": 1.127,
+        "max_dd": 255210.47,
+        "worst_month": -89579.16,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3315,
+        "net": 405851.4,
+        "pf": 1.104,
+        "max_dd": 274441.73,
+        "worst_month": -80830.17,
+        "worst_month_at": "2026-05"
+       },
+       "diff": 88034.86,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 3099,
+       "avg_lots": 1.3011,
+       "sized": {
+        "rows": 3099,
+        "net": -260987.34,
+        "pf": 0.828,
+        "max_dd": 294617.84,
+        "worst_month": -91076.28,
+        "worst_month_at": "2023-09"
+       },
+       "base": {
+        "rows": 3099,
+        "net": -199102.84,
+        "pf": 0.868,
+        "max_dd": 237808.04,
+        "worst_month": -76430.64,
+        "worst_month_at": "2023-09"
+       },
+       "diff": -61884.5,
+       "beats": false
+      },
+      "2024": {
+       "rows": 3044,
+       "avg_lots": 1.2181,
+       "sized": {
+        "rows": 3044,
+        "net": -399609.38,
+        "pf": 0.794,
+        "max_dd": 409489.72,
+        "worst_month": -107843.62,
+        "worst_month_at": "2024-12"
+       },
+       "base": {
+        "rows": 3044,
+        "net": -365576.84,
+        "pf": 0.818,
+        "max_dd": 374425.09,
+        "worst_month": -76265.57,
+        "worst_month_at": "2024-12"
+       },
+       "diff": -34032.54,
+       "beats": false
+      },
+      "2025": {
+       "rows": 3702,
+       "avg_lots": 0.4738,
+       "sized": {
+        "rows": 3702,
+        "net": 12426.8,
+        "pf": 1.009,
+        "max_dd": 224568.06,
+        "worst_month": -72286.22,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 3702,
+        "net": -139494.45,
+        "pf": 0.887,
+        "max_dd": 149000.8,
+        "worst_month": -54705.05,
+        "worst_month_at": "2025-02"
+       },
+       "diff": 151921.25,
+       "beats": true
+      },
+      "2026": {
+       "rows": 3315,
+       "avg_lots": 1.4624,
+       "sized": {
+        "rows": 3315,
+        "net": 518911.26,
+        "pf": 1.159,
+        "max_dd": 193371.16,
+        "worst_month": -85778.98,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 3315,
+        "net": 342841.54,
+        "pf": 1.104,
+        "max_dd": 231833.69,
+        "worst_month": -68281.0,
+        "worst_month_at": "2026-05"
+       },
+       "diff": 176069.72,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 187,
+      "avg_lots": 1.7701,
+      "sized": {
+       "rows": 187,
+       "net": 10548.84,
+       "pf": 1.041,
+       "max_dd": 85594.0,
+       "worst_month": 10548.84,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": 9619.44,
+       "pf": 1.038,
+       "max_dd": 84950.65,
+       "worst_month": 9619.44,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 929.4,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 187,
+      "avg_lots": 1.5401,
+      "sized": {
+       "rows": 187,
+       "net": 10228.58,
+       "pf": 1.045,
+       "max_dd": 75201.46,
+       "worst_month": 10228.58,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 187,
+       "net": 8369.79,
+       "pf": 1.038,
+       "max_dd": 73914.77,
+       "worst_month": 8369.79,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 1858.79,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 13160,
+      "sized": {
+       "rows": 13160,
+       "net": -577759.14,
+       "pf": 0.951,
+       "max_dd": 1214423.35,
+       "worst_month": -151603.82,
+       "worst_month_at": "2025-02"
+      },
+      "base": {
+       "rows": 13160,
+       "net": -693796.11,
+       "pf": 0.941,
+       "max_dd": 1148458.02,
+       "worst_month": -142813.23,
+       "worst_month_at": "2025-02"
+      },
+      "diff": 116036.97,
+      "t": {
+       "days": 896,
+       "t": 0.961,
+       "p": 0.16841715495330742,
+       "mean": 129.51
+      }
+     },
+     "skip_pooled": {
+      "rows": 13160,
+      "sized": {
+       "rows": 13160,
+       "net": -129258.66,
+       "pf": 0.984,
+       "max_dd": 885164.78,
+       "worst_month": -107843.62,
+       "worst_month_at": "2024-12"
+      },
+      "base": {
+       "rows": 13160,
+       "net": -361332.59,
+       "pf": 0.955,
+       "max_dd": 733551.96,
+       "worst_month": -76430.64,
+       "worst_month_at": "2023-09"
+      },
+      "diff": 232073.93,
+      "t": {
+       "days": 896,
+       "t": 0.961,
+       "p": 0.16841715495330742,
+       "mean": 259.01
+      }
+     },
+     "years_beaten": 2
+    }
+   },
+   "folds": {
+    "2023": {
+     "train_rows": 3127,
+     "test_rows": 3099,
+     "train_last_day": "2022-12-23",
+     "params": {
+      "l2": 0.01,
+      "epochs": [
+       15,
+       12,
+       2
+      ]
+     },
+     "inner_val_auc": 0.5632,
+     "cut": 0.3912956449521275
+    },
+    "2024": {
+     "train_rows": 6196,
+     "test_rows": 3044,
+     "train_last_day": "2023-12-21",
+     "params": {
+      "l2": 0.01,
+      "epochs": [
+       5,
+       31,
+       16
+      ]
+     },
+     "inner_val_auc": 0.5561,
+     "cut": 0.37087290736855233
+    },
+    "2025": {
+     "train_rows": 9264,
+     "test_rows": 3702,
+     "train_last_day": "2024-12-23",
+     "params": {
+      "l2": 0.01,
+      "epochs": [
+       17,
+       42,
+       52
+      ]
+     },
+     "inner_val_auc": 0.5712,
+     "cut": 0.3512788521724775
+    },
+    "2026": {
+     "train_rows": 12939,
+     "test_rows": 3315,
+     "train_last_day": "2025-12-23",
+     "params": {
+      "l2": 0.01,
+      "epochs": [
+       35,
+       24,
+       23
+      ]
+     },
+     "inner_val_auc": 0.5567,
+     "cut": 0.38338875129946515
+    },
+    "nov2026": {
+     "train_rows": 16256,
+     "test_rows": 187,
+     "train_last_day": "2026-10-23",
+     "params": {
+      "l2": 0.01,
+      "epochs": [
+       37,
+       11,
+       25
+      ]
+     },
+     "inner_val_auc": 0.5581,
+     "cut": 0.3850288613447814
+    }
+   }
+  }
+ },
+ "liq": {
+  "M0": {
+   "auc": {
+    "pooled": {
+     "auc": 0.5114,
+     "lo": 0.4875,
+     "hi": 0.5363,
+     "n": 3345,
+     "days": 831,
+     "draws": 2000
+    },
+    "years": {
+     "2023": {
+      "auc": 0.517,
+      "n": 570,
+      "bottom_share": 0.2526
+     },
+     "2024": {
+      "auc": 0.4748,
+      "n": 945,
+      "bottom_share": 0.3386
+     },
+     "2025": {
+      "auc": 0.5181,
+      "n": 956,
+      "bottom_share": 0.2029
+     },
+     "2026": {
+      "auc": 0.5212,
+      "n": 874,
+      "bottom_share": 0.1259
+     },
+     "nov2026": {
+      "auc": 0.6417,
+      "n": 22,
+      "bottom_share": 0.8182
+     }
+    }
+   },
+   "exits": {
+    "app": {
+     "years": {
+      "2023": {
+       "rows": 0
+      },
+      "2024": {
+       "rows": 113,
+       "avg_lots": 1.6991,
+       "sized": {
+        "rows": 113,
+        "net": 1059.58,
+        "pf": 1.014,
+        "max_dd": 21719.76,
+        "worst_month": -6150.43,
+        "worst_month_at": "2024-11"
+       },
+       "base": {
+        "rows": 113,
+        "net": -7534.16,
+        "pf": 0.905,
+        "max_dd": 21931.4,
+        "worst_month": -6688.04,
+        "worst_month_at": "2024-11"
+       },
+       "diff": 8593.74,
+       "beats": true
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.7971,
+       "sized": {
+        "rows": 956,
+        "net": 207259.82,
+        "pf": 1.297,
+        "max_dd": 58856.25,
+        "worst_month": -19476.81,
+        "worst_month_at": "2025-09"
+       },
+       "base": {
+        "rows": 956,
+        "net": 192612.4,
+        "pf": 1.273,
+        "max_dd": 70969.5,
+        "worst_month": -21012.69,
+        "worst_month_at": "2025-09"
+       },
+       "diff": 14647.42,
+       "beats": true
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.8741,
+       "sized": {
+        "rows": 874,
+        "net": 20070.48,
+        "pf": 1.024,
+        "max_dd": 168462.23,
+        "worst_month": -86432.23,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": -8416.13,
+        "pf": 0.99,
+        "max_dd": 168370.69,
+        "worst_month": -90554.0,
+        "worst_month_at": "2026-04"
+       },
+       "diff": 28486.61,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 0
+      },
+      "2024": {
+       "rows": 113,
+       "avg_lots": 1.3982,
+       "sized": {
+        "rows": 113,
+        "net": 10987.5,
+        "pf": 1.186,
+        "max_dd": 17912.42,
+        "worst_month": -4428.48,
+        "worst_month_at": "2024-11"
+       },
+       "base": {
+        "rows": 113,
+        "net": -6199.99,
+        "pf": 0.905,
+        "max_dd": 18047.71,
+        "worst_month": -5503.7,
+        "worst_month_at": "2024-11"
+       },
+       "diff": 17187.49,
+       "beats": true
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.5941,
+       "sized": {
+        "rows": 956,
+        "net": 200157.06,
+        "pf": 1.327,
+        "max_dd": 49078.28,
+        "worst_month": -17139.56,
+        "worst_month_at": "2025-12"
+       },
+       "base": {
+        "rows": 956,
+        "net": 170862.22,
+        "pf": 1.273,
+        "max_dd": 62955.48,
+        "worst_month": -18639.89,
+        "worst_month_at": "2025-09"
+       },
+       "diff": 29294.84,
+       "beats": true
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.7483,
+       "sized": {
+        "rows": 874,
+        "net": 49122.28,
+        "pf": 1.064,
+        "max_dd": 157246.82,
+        "worst_month": -76229.3,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": -7850.95,
+        "pf": 0.99,
+        "max_dd": 157063.75,
+        "worst_month": -84472.84,
+        "worst_month_at": "2026-04"
+       },
+       "diff": 56973.23,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 22,
+      "avg_lots": 1.1818,
+      "sized": {
+       "rows": 22,
+       "net": -5738.41,
+       "pf": 0.537,
+       "max_dd": 9500.27,
+       "worst_month": -5738.41,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -6252.24,
+       "pf": 0.557,
+       "max_dd": 10742.31,
+       "worst_month": -6252.24,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 513.83,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 22,
+      "avg_lots": 0.3636,
+      "sized": {
+       "rows": 22,
+       "net": -896.1,
+       "pf": 0.0,
+       "max_dd": 896.1,
+       "worst_month": -896.1,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -1923.77,
+       "pf": 0.557,
+       "max_dd": 3305.33,
+       "worst_month": -1923.77,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 1027.67,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 1943,
+      "sized": {
+       "rows": 1943,
+       "net": 228389.88,
+       "pf": 1.143,
+       "max_dd": 168462.23,
+       "worst_month": -86432.23,
+       "worst_month_at": "2026-04"
+      },
+      "base": {
+       "rows": 1943,
+       "net": 176662.1,
+       "pf": 1.109,
+       "max_dd": 168370.69,
+       "worst_month": -90554.0,
+       "worst_month_at": "2026-04"
+      },
+      "diff": 51727.78,
+      "t": {
+       "days": 435,
+       "t": 1.85,
+       "p": 0.03246373575996462,
+       "mean": 118.91
+      }
+     },
+     "skip_pooled": {
+      "rows": 1943,
+      "sized": {
+       "rows": 1943,
+       "net": 260266.84,
+       "pf": 1.182,
+       "max_dd": 157246.82,
+       "worst_month": -76229.3,
+       "worst_month_at": "2026-04"
+      },
+      "base": {
+       "rows": 1943,
+       "net": 156811.29,
+       "pf": 1.107,
+       "max_dd": 157063.75,
+       "worst_month": -84472.84,
+       "worst_month_at": "2026-04"
+      },
+      "diff": 103455.55,
+      "t": {
+       "days": 435,
+       "t": 1.85,
+       "p": 0.03246373575996469,
+       "mean": 237.83
+      }
+     },
+     "years_beaten": 3
+    },
+    "x4": {
+     "years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.7474,
+       "sized": {
+        "rows": 570,
+        "net": -38216.34,
+        "pf": 0.885,
+        "max_dd": 97800.81,
+        "worst_month": -26958.55,
+        "worst_month_at": "2023-11"
+       },
+       "base": {
+        "rows": 570,
+        "net": -49589.97,
+        "pf": 0.853,
+        "max_dd": 110043.16,
+        "worst_month": -26501.13,
+        "worst_month_at": "2023-11"
+       },
+       "diff": 11373.63,
+       "beats": true
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.6614,
+       "sized": {
+        "rows": 945,
+        "net": -19755.46,
+        "pf": 0.973,
+        "max_dd": 98459.8,
+        "worst_month": -63193.99,
+        "worst_month_at": "2024-02"
+       },
+       "base": {
+        "rows": 945,
+        "net": 37839.81,
+        "pf": 1.051,
+        "max_dd": 94837.0,
+        "worst_month": -62126.35,
+        "worst_month_at": "2024-02"
+       },
+       "diff": -57595.27,
+       "beats": false
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.7971,
+       "sized": {
+        "rows": 956,
+        "net": 371509.36,
+        "pf": 1.329,
+        "max_dd": 121395.78,
+        "worst_month": -62720.43,
+        "worst_month_at": "2025-12"
+       },
+       "base": {
+        "rows": 956,
+        "net": 380323.38,
+        "pf": 1.344,
+        "max_dd": 114354.3,
+        "worst_month": -51109.53,
+        "worst_month_at": "2025-12"
+       },
+       "diff": -8814.02,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.8741,
+       "sized": {
+        "rows": 874,
+        "net": 390732.38,
+        "pf": 1.336,
+        "max_dd": 122840.3,
+        "worst_month": -30136.59,
+        "worst_month_at": "2026-08"
+       },
+       "base": {
+        "rows": 874,
+        "net": 364396.04,
+        "pf": 1.314,
+        "max_dd": 120046.41,
+        "worst_month": -31829.64,
+        "worst_month_at": "2026-08"
+       },
+       "diff": 26336.34,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.4947,
+       "sized": {
+        "rows": 570,
+        "net": -19673.08,
+        "pf": 0.929,
+        "max_dd": 70640.66,
+        "worst_month": -28249.16,
+        "worst_month_at": "2023-02"
+       },
+       "base": {
+        "rows": 570,
+        "net": -42420.33,
+        "pf": 0.853,
+        "max_dd": 94133.31,
+        "worst_month": -22669.64,
+        "worst_month_at": "2023-11"
+       },
+       "diff": 22747.25,
+       "beats": true
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.3228,
+       "sized": {
+        "rows": 945,
+        "net": -85063.3,
+        "pf": 0.856,
+        "max_dd": 113665.38,
+        "worst_month": -51598.94,
+        "worst_month_at": "2024-02"
+       },
+       "base": {
+        "rows": 945,
+        "net": 30127.24,
+        "pf": 1.051,
+        "max_dd": 75507.17,
+        "worst_month": -49463.65,
+        "worst_month_at": "2024-02"
+       },
+       "diff": -115190.54,
+       "beats": false
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.5941,
+       "sized": {
+        "rows": 956,
+        "net": 319748.46,
+        "pf": 1.311,
+        "max_dd": 121775.6,
+        "worst_month": -68559.94,
+        "worst_month_at": "2025-12"
+       },
+       "base": {
+        "rows": 956,
+        "net": 337376.5,
+        "pf": 1.344,
+        "max_dd": 101441.19,
+        "worst_month": -45338.14,
+        "worst_month_at": "2025-12"
+       },
+       "diff": -17628.04,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.7483,
+       "sized": {
+        "rows": 874,
+        "net": 392597.68,
+        "pf": 1.361,
+        "max_dd": 117572.46,
+        "worst_month": -26306.02,
+        "worst_month_at": "2026-08"
+       },
+       "base": {
+        "rows": 874,
+        "net": 339925.0,
+        "pf": 1.314,
+        "max_dd": 111984.69,
+        "worst_month": -29692.12,
+        "worst_month_at": "2026-08"
+       },
+       "diff": 52672.68,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 22,
+      "avg_lots": 1.1818,
+      "sized": {
+       "rows": 22,
+       "net": 474.72,
+       "pf": 1.026,
+       "max_dd": 13738.61,
+       "worst_month": 474.72,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -5054.92,
+       "pf": 0.761,
+       "max_dd": 17245.82,
+       "worst_month": -5054.92,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 5529.64,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 22,
+      "avg_lots": 0.3636,
+      "sized": {
+       "rows": 22,
+       "net": 9503.92,
+       "pf": 88.529,
+       "max_dd": 0.0,
+       "worst_month": 9503.92,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -1555.36,
+       "pf": 0.761,
+       "max_dd": 5306.41,
+       "worst_month": -1555.36,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 11059.28,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 704269.94,
+       "pf": 1.209,
+       "max_dd": 161607.33,
+       "worst_month": -63193.99,
+       "worst_month_at": "2024-02"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 732969.26,
+       "pf": 1.219,
+       "max_dd": 139304.74,
+       "worst_month": -62126.35,
+       "worst_month_at": "2024-02"
+      },
+      "diff": -28699.32,
+      "t": {
+       "days": 831,
+       "t": -0.516,
+       "p": 0.6971735357508684,
+       "mean": -34.54
+      }
+     },
+     "skip_pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 607609.76,
+       "pf": 1.204,
+       "max_dd": 215643.0,
+       "worst_month": -68559.94,
+       "worst_month_at": "2025-12"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 665008.41,
+       "pf": 1.226,
+       "max_dd": 115145.23,
+       "worst_month": -49463.65,
+       "worst_month_at": "2024-02"
+      },
+      "diff": -57398.65,
+      "t": {
+       "days": 831,
+       "t": -0.516,
+       "p": 0.6971735357508686,
+       "mean": -69.07
+      }
+     },
+     "years_beaten": 2
+    },
+    "x1": {
+     "years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.7474,
+       "sized": {
+        "rows": 570,
+        "net": -18391.67,
+        "pf": 0.954,
+        "max_dd": 82186.32,
+        "worst_month": -25255.15,
+        "worst_month_at": "2023-02"
+       },
+       "base": {
+        "rows": 570,
+        "net": -31561.06,
+        "pf": 0.923,
+        "max_dd": 93532.75,
+        "worst_month": -22364.18,
+        "worst_month_at": "2023-11"
+       },
+       "diff": 13169.39,
+       "beats": true
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.6614,
+       "sized": {
+        "rows": 945,
+        "net": -48580.02,
+        "pf": 0.943,
+        "max_dd": 102035.19,
+        "worst_month": -85089.74,
+        "worst_month_at": "2024-02"
+       },
+       "base": {
+        "rows": 945,
+        "net": 13163.83,
+        "pf": 1.016,
+        "max_dd": 96112.44,
+        "worst_month": -76732.71,
+        "worst_month_at": "2024-02"
+       },
+       "diff": -61743.85,
+       "beats": false
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.7971,
+       "sized": {
+        "rows": 956,
+        "net": 115576.25,
+        "pf": 1.101,
+        "max_dd": 192699.09,
+        "worst_month": -87686.34,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 956,
+        "net": 131413.45,
+        "pf": 1.117,
+        "max_dd": 174434.22,
+        "worst_month": -77794.72,
+        "worst_month_at": "2025-02"
+       },
+       "diff": -15837.2,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.8741,
+       "sized": {
+        "rows": 874,
+        "net": -26907.21,
+        "pf": 0.978,
+        "max_dd": 201762.8,
+        "worst_month": -53819.02,
+        "worst_month_at": "2026-08"
+       },
+       "base": {
+        "rows": 874,
+        "net": -39172.3,
+        "pf": 0.968,
+        "max_dd": 208599.64,
+        "worst_month": -53511.9,
+        "worst_month_at": "2026-08"
+       },
+       "diff": 12265.09,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.4947,
+       "sized": {
+        "rows": 570,
+        "net": -659.24,
+        "pf": 0.998,
+        "max_dd": 57317.08,
+        "worst_month": -26626.32,
+        "worst_month_at": "2023-02"
+       },
+       "base": {
+        "rows": 570,
+        "net": -26998.01,
+        "pf": 0.923,
+        "max_dd": 80009.94,
+        "worst_month": -19130.81,
+        "worst_month_at": "2023-11"
+       },
+       "diff": 26338.77,
+       "beats": true
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.3228,
+       "sized": {
+        "rows": 945,
+        "net": -113006.94,
+        "pf": 0.836,
+        "max_dd": 140703.02,
+        "worst_month": -77806.98,
+        "worst_month_at": "2024-02"
+       },
+       "base": {
+        "rows": 945,
+        "net": 10480.75,
+        "pf": 1.016,
+        "max_dd": 76522.65,
+        "worst_month": -61092.92,
+        "worst_month_at": "2024-02"
+       },
+       "diff": -123487.69,
+       "beats": false
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.5941,
+       "sized": {
+        "rows": 956,
+        "net": 84899.58,
+        "pf": 1.082,
+        "max_dd": 191266.5,
+        "worst_month": -88793.22,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 956,
+        "net": 116573.98,
+        "pf": 1.117,
+        "max_dd": 154736.76,
+        "worst_month": -69009.99,
+        "worst_month_at": "2025-02"
+       },
+       "diff": -31674.4,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.7483,
+       "sized": {
+        "rows": 874,
+        "net": -12011.5,
+        "pf": 0.989,
+        "max_dd": 184348.86,
+        "worst_month": -50532.54,
+        "worst_month_at": "2026-08"
+       },
+       "base": {
+        "rows": 874,
+        "net": -36541.68,
+        "pf": 0.968,
+        "max_dd": 194591.11,
+        "worst_month": -49918.31,
+        "worst_month_at": "2026-08"
+       },
+       "diff": 24530.18,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 22,
+      "avg_lots": 1.1818,
+      "sized": {
+       "rows": 22,
+       "net": 12608.08,
+       "pf": 1.725,
+       "max_dd": 5651.54,
+       "worst_month": 12608.08,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": 7799.93,
+       "pf": 1.38,
+       "max_dd": 6679.09,
+       "worst_month": 7799.93,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 4808.15,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 22,
+      "avg_lots": 0.3636,
+      "sized": {
+       "rows": 22,
+       "net": 12016.28,
+       "pf": null,
+       "max_dd": 0.0,
+       "worst_month": 12016.28,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": 2399.98,
+       "pf": 1.38,
+       "max_dd": 2055.11,
+       "worst_month": 2399.98,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 9616.3,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 21697.35,
+       "pf": 1.006,
+       "max_dd": 267934.46,
+       "worst_month": -87686.34,
+       "worst_month_at": "2025-02"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 73843.92,
+       "pf": 1.021,
+       "max_dd": 208599.64,
+       "worst_month": -77794.72,
+       "worst_month_at": "2025-02"
+      },
+      "diff": -52146.57,
+      "t": {
+       "days": 831,
+       "t": -1.165,
+       "p": 0.8777985176896137,
+       "mean": -62.75
+      }
+     },
+     "skip_pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": -40778.1,
+       "pf": 0.987,
+       "max_dd": 317622.64,
+       "worst_month": -88793.22,
+       "worst_month_at": "2025-02"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 63515.04,
+       "pf": 1.02,
+       "max_dd": 194591.11,
+       "worst_month": -69009.99,
+       "worst_month_at": "2025-02"
+      },
+      "diff": -104293.14,
+      "t": {
+       "days": 831,
+       "t": -1.165,
+       "p": 0.8777985176896137,
+       "mean": -125.5
+      }
+     },
+     "years_beaten": 2
+    },
+    "app29": {
+     "years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.7474,
+       "sized": {
+        "rows": 570,
+        "net": -45023.89,
+        "pf": 0.802,
+        "max_dd": 56597.84,
+        "worst_month": -15094.96,
+        "worst_month_at": "2023-07"
+       },
+       "base": {
+        "rows": 570,
+        "net": -40514.94,
+        "pf": 0.82,
+        "max_dd": 54858.37,
+        "worst_month": -14599.37,
+        "worst_month_at": "2023-11"
+       },
+       "diff": -4508.95,
+       "beats": false
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.6614,
+       "sized": {
+        "rows": 945,
+        "net": 39594.01,
+        "pf": 1.092,
+        "max_dd": 57361.42,
+        "worst_month": -25511.46,
+        "worst_month_at": "2024-11"
+       },
+       "base": {
+        "rows": 945,
+        "net": 59947.78,
+        "pf": 1.139,
+        "max_dd": 56487.02,
+        "worst_month": -27195.41,
+        "worst_month_at": "2024-11"
+       },
+       "diff": -20353.77,
+       "beats": false
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.7971,
+       "sized": {
+        "rows": 956,
+        "net": 237579.03,
+        "pf": 1.356,
+        "max_dd": 57218.36,
+        "worst_month": -14544.48,
+        "worst_month_at": "2025-09"
+       },
+       "base": {
+        "rows": 956,
+        "net": 218091.38,
+        "pf": 1.324,
+        "max_dd": 64952.89,
+        "worst_month": -16250.55,
+        "worst_month_at": "2025-09"
+       },
+       "diff": 19487.65,
+       "beats": true
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.8741,
+       "sized": {
+        "rows": 874,
+        "net": 82022.5,
+        "pf": 1.099,
+        "max_dd": 164089.26,
+        "worst_month": -85972.12,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": 51536.26,
+        "pf": 1.062,
+        "max_dd": 163254.19,
+        "worst_month": -90042.75,
+        "worst_month_at": "2026-04"
+       },
+       "diff": 30486.24,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.4947,
+       "sized": {
+        "rows": 570,
+        "net": -43675.26,
+        "pf": 0.778,
+        "max_dd": 51035.24,
+        "worst_month": -16173.2,
+        "worst_month_at": "2023-07"
+       },
+       "base": {
+        "rows": 570,
+        "net": -34657.36,
+        "pf": 0.82,
+        "max_dd": 46927.04,
+        "worst_month": -12488.62,
+        "worst_month_at": "2023-11"
+       },
+       "diff": -9017.9,
+       "beats": false
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.3228,
+       "sized": {
+        "rows": 945,
+        "net": 7021.58,
+        "pf": 1.021,
+        "max_dd": 61081.64,
+        "worst_month": -18284.5,
+        "worst_month_at": "2024-11"
+       },
+       "base": {
+        "rows": 945,
+        "net": 47729.13,
+        "pf": 1.139,
+        "max_dd": 44973.74,
+        "worst_month": -21652.39,
+        "worst_month_at": "2024-11"
+       },
+       "diff": -40707.55,
+       "beats": false
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.5941,
+       "sized": {
+        "rows": 956,
+        "net": 232439.36,
+        "pf": 1.397,
+        "max_dd": 47232.46,
+        "worst_month": -15214.56,
+        "worst_month_at": "2025-12"
+       },
+       "base": {
+        "rows": 956,
+        "net": 193464.07,
+        "pf": 1.324,
+        "max_dd": 57618.28,
+        "worst_month": -14415.51,
+        "worst_month_at": "2025-09"
+       },
+       "diff": 38975.29,
+       "beats": true
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.7483,
+       "sized": {
+        "rows": 874,
+        "net": 109047.82,
+        "pf": 1.141,
+        "max_dd": 153960.98,
+        "worst_month": -75854.66,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": 48075.34,
+        "pf": 1.062,
+        "max_dd": 152290.85,
+        "worst_month": -83995.93,
+        "worst_month_at": "2026-04"
+       },
+       "diff": 60972.48,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 22,
+      "avg_lots": 1.1818,
+      "sized": {
+       "rows": 22,
+       "net": -6819.33,
+       "pf": 0.533,
+       "max_dd": 11415.3,
+       "worst_month": -6819.33,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -7610.59,
+       "pf": 0.547,
+       "max_dd": 13042.58,
+       "worst_month": -7610.59,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 791.26,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 22,
+      "avg_lots": 0.3636,
+      "sized": {
+       "rows": 22,
+       "net": -759.2,
+       "pf": 0.0,
+       "max_dd": 759.2,
+       "worst_month": -759.2,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -2341.72,
+       "pf": 0.547,
+       "max_dd": 4013.1,
+       "worst_month": -2341.72,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 1582.52,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 314171.65,
+       "pf": 1.146,
+       "max_dd": 164089.26,
+       "worst_month": -85972.12,
+       "worst_month_at": "2026-04"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 289060.49,
+       "pf": 1.133,
+       "max_dd": 163254.19,
+       "worst_month": -90042.75,
+       "worst_month_at": "2026-04"
+      },
+      "diff": 25111.16,
+      "t": {
+       "days": 831,
+       "t": 0.579,
+       "p": 0.28134410738938725,
+       "mean": 30.22
+      }
+     },
+     "skip_pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 304833.5,
+       "pf": 1.161,
+       "max_dd": 153960.98,
+       "worst_month": -75854.66,
+       "worst_month_at": "2026-04"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 254611.18,
+       "pf": 1.133,
+       "max_dd": 152290.85,
+       "worst_month": -83995.93,
+       "worst_month_at": "2026-04"
+      },
+      "diff": 50222.32,
+      "t": {
+       "days": 831,
+       "t": 0.579,
+       "p": 0.2813441073893874,
+       "mean": 60.44
+      }
+     },
+     "years_beaten": 2
+    }
+   },
+   "folds": {
+    "2023": {
+     "train_rows": 568,
+     "test_rows": 570,
+     "train_last_day": "2022-12-23",
+     "params": {
+      "C": 0.01
+     },
+     "inner_val_auc": 0.5612,
+     "cut": 0.3781722899969754
+    },
+    "2024": {
+     "train_rows": 1133,
+     "test_rows": 945,
+     "train_last_day": "2023-12-21",
+     "params": {
+      "C": 0.01
+     },
+     "inner_val_auc": 0.4265,
+     "cut": 0.38552370449312756
+    },
+    "2025": {
+     "train_rows": 2063,
+     "test_rows": 956,
+     "train_last_day": "2024-12-20",
+     "params": {
+      "C": 1.0
+     },
+     "inner_val_auc": 0.4352,
+     "cut": 0.3867255621437345
+    },
+    "2026": {
+     "train_rows": 3024,
+     "test_rows": 874,
+     "train_last_day": "2025-12-23",
+     "params": {
+      "C": 0.01
+     },
+     "inner_val_auc": 0.5514,
+     "cut": 0.4110248657844028
+    },
+    "nov2026": {
+     "train_rows": 3886,
+     "test_rows": 22,
+     "train_last_day": "2026-10-23",
+     "params": {
+      "C": 0.01
+     },
+     "inner_val_auc": 0.5149,
+     "cut": 0.418317094526047
+    }
+   }
+  },
+  "M1": {
+   "auc": {
+    "pooled": {
+     "auc": 0.5176,
+     "lo": 0.4944,
+     "hi": 0.5424,
+     "n": 3345,
+     "days": 831,
+     "draws": 2000
+    },
+    "years": {
+     "2023": {
+      "auc": 0.5175,
+      "n": 570,
+      "bottom_share": 0.3088
+     },
+     "2024": {
+      "auc": 0.4902,
+      "n": 945,
+      "bottom_share": 0.1481
+     },
+     "2025": {
+      "auc": 0.5459,
+      "n": 956,
+      "bottom_share": 0.1433
+     },
+     "2026": {
+      "auc": 0.5238,
+      "n": 874,
+      "bottom_share": 0.2265
+     },
+     "nov2026": {
+      "auc": 0.5417,
+      "n": 22,
+      "bottom_share": 0.1818
+     }
+    }
+   },
+   "exits": {
+    "app": {
+     "years": {
+      "2023": {
+       "rows": 0
+      },
+      "2024": {
+       "rows": 113,
+       "avg_lots": 1.8761,
+       "sized": {
+        "rows": 113,
+        "net": -3806.55,
+        "pf": 0.956,
+        "max_dd": 24961.32,
+        "worst_month": -7577.66,
+        "worst_month_at": "2024-11"
+       },
+       "base": {
+        "rows": 113,
+        "net": -8318.97,
+        "pf": 0.905,
+        "max_dd": 24215.92,
+        "worst_month": -7384.71,
+        "worst_month_at": "2024-11"
+       },
+       "diff": 4512.42,
+       "beats": true
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.8567,
+       "sized": {
+        "rows": 956,
+        "net": 218755.4,
+        "pf": 1.31,
+        "max_dd": 57237.11,
+        "worst_month": -22031.66,
+        "worst_month_at": "2025-09"
+       },
+       "base": {
+        "rows": 956,
+        "net": 199002.92,
+        "pf": 1.273,
+        "max_dd": 73324.14,
+        "worst_month": -21709.85,
+        "worst_month_at": "2025-09"
+       },
+       "diff": 19752.48,
+       "beats": true
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.7735,
+       "sized": {
+        "rows": 874,
+        "net": -1354.55,
+        "pf": 0.998,
+        "max_dd": 163579.2,
+        "worst_month": -80300.14,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": -7963.99,
+        "pf": 0.99,
+        "max_dd": 159325.14,
+        "worst_month": -85689.07,
+        "worst_month_at": "2026-04"
+       },
+       "diff": 6609.44,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 0
+      },
+      "2024": {
+       "rows": 113,
+       "avg_lots": 1.7522,
+       "sized": {
+        "rows": 113,
+        "net": 1255.24,
+        "pf": 1.016,
+        "max_dd": 24395.54,
+        "worst_month": -7282.94,
+        "worst_month_at": "2024-11"
+       },
+       "base": {
+        "rows": 113,
+        "net": -7769.61,
+        "pf": 0.905,
+        "max_dd": 22616.75,
+        "worst_month": -6897.04,
+        "worst_month_at": "2024-11"
+       },
+       "diff": 9024.85,
+       "beats": true
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.7134,
+       "sized": {
+        "rows": 956,
+        "net": 223148.22,
+        "pf": 1.356,
+        "max_dd": 45263.8,
+        "worst_month": -20677.84,
+        "worst_month_at": "2025-09"
+       },
+       "base": {
+        "rows": 956,
+        "net": 183643.26,
+        "pf": 1.273,
+        "max_dd": 67664.75,
+        "worst_month": -20034.21,
+        "worst_month_at": "2025-09"
+       },
+       "diff": 39504.96,
+       "beats": true
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.5469,
+       "sized": {
+        "rows": 874,
+        "net": 6272.22,
+        "pf": 1.009,
+        "max_dd": 152108.52,
+        "worst_month": -63965.12,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": -6946.65,
+        "pf": 0.99,
+        "max_dd": 138972.64,
+        "worst_month": -74742.98,
+        "worst_month_at": "2026-04"
+       },
+       "diff": 13218.87,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 22,
+      "avg_lots": 1.8182,
+      "sized": {
+       "rows": 22,
+       "net": -13106.65,
+       "pf": 0.442,
+       "max_dd": 19938.67,
+       "worst_month": -13106.65,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -9618.84,
+       "pf": 0.557,
+       "max_dd": 16526.64,
+       "worst_month": -9618.84,
+       "worst_month_at": "2026-11"
+      },
+      "diff": -3487.81,
+      "beats": false
+     },
+     "nov_skip": {
+      "rows": 22,
+      "avg_lots": 1.6364,
+      "sized": {
+       "rows": 22,
+       "net": -15632.58,
+       "pf": 0.323,
+       "max_dd": 21698.04,
+       "worst_month": -15632.58,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -8656.95,
+       "pf": 0.557,
+       "max_dd": 14873.97,
+       "worst_month": -8656.95,
+       "worst_month_at": "2026-11"
+      },
+      "diff": -6975.63,
+      "beats": false
+     },
+     "pooled": {
+      "rows": 1943,
+      "sized": {
+       "rows": 1943,
+       "net": 213594.3,
+       "pf": 1.134,
+       "max_dd": 163579.2,
+       "worst_month": -80300.14,
+       "worst_month_at": "2026-04"
+      },
+      "base": {
+       "rows": 1943,
+       "net": 182719.96,
+       "pf": 1.114,
+       "max_dd": 159325.14,
+       "worst_month": -85689.07,
+       "worst_month_at": "2026-04"
+      },
+      "diff": 30874.34,
+      "t": {
+       "days": 435,
+       "t": 1.02,
+       "p": 0.15421990994472626,
+       "mean": 70.98
+      }
+     },
+     "skip_pooled": {
+      "rows": 1943,
+      "sized": {
+       "rows": 1943,
+       "net": 230675.68,
+       "pf": 1.163,
+       "max_dd": 152108.52,
+       "worst_month": -63965.12,
+       "worst_month_at": "2026-04"
+      },
+      "base": {
+       "rows": 1943,
+       "net": 168927.0,
+       "pf": 1.117,
+       "max_dd": 138972.64,
+       "worst_month": -74742.98,
+       "worst_month_at": "2026-04"
+      },
+      "diff": 61748.68,
+      "t": {
+       "days": 435,
+       "t": 1.02,
+       "p": 0.15421990994472617,
+       "mean": 141.95
+      }
+     },
+     "years_beaten": 3
+    },
+    "x4": {
+     "years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.6912,
+       "sized": {
+        "rows": 570,
+        "net": -30849.31,
+        "pf": 0.905,
+        "max_dd": 101651.7,
+        "worst_month": -25636.64,
+        "worst_month_at": "2023-11"
+       },
+       "base": {
+        "rows": 570,
+        "net": -47996.71,
+        "pf": 0.853,
+        "max_dd": 106507.64,
+        "worst_month": -25649.69,
+        "worst_month_at": "2023-11"
+       },
+       "diff": 17147.4,
+       "beats": true
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.8519,
+       "sized": {
+        "rows": 945,
+        "net": 38685.8,
+        "pf": 1.048,
+        "max_dd": 113183.58,
+        "worst_month": -64443.47,
+        "worst_month_at": "2024-02"
+       },
+       "base": {
+        "rows": 945,
+        "net": 42178.13,
+        "pf": 1.051,
+        "max_dd": 105710.04,
+        "worst_month": -69249.11,
+        "worst_month_at": "2024-02"
+       },
+       "diff": -3492.33,
+       "beats": false
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.8567,
+       "sized": {
+        "rows": 956,
+        "net": 349144.68,
+        "pf": 1.31,
+        "max_dd": 125125.56,
+        "worst_month": -41353.1,
+        "worst_month_at": "2025-12"
+       },
+       "base": {
+        "rows": 956,
+        "net": 392941.79,
+        "pf": 1.344,
+        "max_dd": 118148.36,
+        "worst_month": -52805.25,
+        "worst_month_at": "2025-12"
+       },
+       "diff": -43797.11,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.7735,
+       "sized": {
+        "rows": 874,
+        "net": 336164.33,
+        "pf": 1.299,
+        "max_dd": 131307.03,
+        "worst_month": -38957.59,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 874,
+        "net": 344819.21,
+        "pf": 1.314,
+        "max_dd": 113597.03,
+        "worst_month": -30119.62,
+        "worst_month_at": "2026-08"
+       },
+       "diff": -8654.88,
+       "beats": false
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.3825,
+       "sized": {
+        "rows": 570,
+        "net": -4939.02,
+        "pf": 0.981,
+        "max_dd": 77350.38,
+        "worst_month": -20940.66,
+        "worst_month_at": "2023-11"
+       },
+       "base": {
+        "rows": 570,
+        "net": -39233.83,
+        "pf": 0.853,
+        "max_dd": 87062.26,
+        "worst_month": -20966.76,
+        "worst_month_at": "2023-11"
+       },
+       "diff": 34294.81,
+       "beats": true
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.7037,
+       "sized": {
+        "rows": 945,
+        "net": 31819.22,
+        "pf": 1.044,
+        "max_dd": 137463.24,
+        "worst_month": -54097.9,
+        "worst_month_at": "2024-02"
+       },
+       "base": {
+        "rows": 945,
+        "net": 38803.88,
+        "pf": 1.051,
+        "max_dd": 97253.23,
+        "worst_month": -63709.18,
+        "worst_month_at": "2024-02"
+       },
+       "diff": -6984.66,
+       "beats": false
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.7134,
+       "sized": {
+        "rows": 956,
+        "net": 275019.1,
+        "pf": 1.269,
+        "max_dd": 129235.16,
+        "worst_month": -28889.28,
+        "worst_month_at": "2025-01"
+       },
+       "base": {
+        "rows": 956,
+        "net": 362613.33,
+        "pf": 1.344,
+        "max_dd": 109029.31,
+        "worst_month": -48729.57,
+        "worst_month_at": "2025-12"
+       },
+       "diff": -87594.23,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.5469,
+       "sized": {
+        "rows": 874,
+        "net": 283461.58,
+        "pf": 1.281,
+        "max_dd": 134505.92,
+        "worst_month": -52841.66,
+        "worst_month_at": "2026-05"
+       },
+       "base": {
+        "rows": 874,
+        "net": 300771.33,
+        "pf": 1.314,
+        "max_dd": 99085.93,
+        "worst_month": -26272.08,
+        "worst_month_at": "2026-08"
+       },
+       "diff": -17309.75,
+       "beats": false
+      }
+     },
+     "nov": {
+      "rows": 22,
+      "avg_lots": 1.8182,
+      "sized": {
+       "rows": 22,
+       "net": -7319.64,
+       "pf": 0.784,
+       "max_dd": 27950.4,
+       "worst_month": -7319.64,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -7776.8,
+       "pf": 0.761,
+       "max_dd": 26532.04,
+       "worst_month": -7776.8,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 457.16,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 22,
+      "avg_lots": 1.6364,
+      "sized": {
+       "rows": 22,
+       "net": -6084.8,
+       "pf": 0.81,
+       "max_dd": 26715.56,
+       "worst_month": -6084.8,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -6999.12,
+       "pf": 0.761,
+       "max_dd": 23878.83,
+       "worst_month": -6999.12,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 914.32,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 693145.5,
+       "pf": 1.205,
+       "max_dd": 165106.53,
+       "worst_month": -64443.47,
+       "worst_month_at": "2024-02"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 731942.42,
+       "pf": 1.216,
+       "max_dd": 144786.53,
+       "worst_month": -69249.11,
+       "worst_month_at": "2024-02"
+      },
+      "diff": -38796.92,
+      "t": {
+       "days": 831,
+       "t": -0.602,
+       "p": 0.7262140820834099,
+       "mean": -46.69
+      }
+     },
+     "skip_pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 585360.88,
+       "pf": 1.194,
+       "max_dd": 166748.8,
+       "worst_month": -54097.9,
+       "worst_month_at": "2024-02"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 662954.71,
+       "pf": 1.218,
+       "max_dd": 126108.8,
+       "worst_month": -63709.18,
+       "worst_month_at": "2024-02"
+      },
+      "diff": -77593.83,
+      "t": {
+       "days": 831,
+       "t": -0.602,
+       "p": 0.72621408208341,
+       "mean": -93.37
+      }
+     },
+     "years_beaten": 1
+    },
+    "x1": {
+     "years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.6912,
+       "sized": {
+        "rows": 570,
+        "net": -22354.19,
+        "pf": 0.944,
+        "max_dd": 94913.85,
+        "worst_month": -24108.46,
+        "worst_month_at": "2023-11"
+       },
+       "base": {
+        "rows": 570,
+        "net": -30547.05,
+        "pf": 0.923,
+        "max_dd": 90527.68,
+        "worst_month": -21645.66,
+        "worst_month_at": "2023-11"
+       },
+       "diff": 8192.86,
+       "beats": true
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.8519,
+       "sized": {
+        "rows": 945,
+        "net": 15098.59,
+        "pf": 1.016,
+        "max_dd": 113716.99,
+        "worst_month": -93105.77,
+        "worst_month_at": "2024-02"
+       },
+       "base": {
+        "rows": 945,
+        "net": 14673.06,
+        "pf": 1.016,
+        "max_dd": 107131.7,
+        "worst_month": -85530.09,
+        "worst_month_at": "2024-02"
+       },
+       "diff": 425.53,
+       "beats": true
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.8567,
+       "sized": {
+        "rows": 956,
+        "net": 110211.04,
+        "pf": 1.094,
+        "max_dd": 185207.03,
+        "worst_month": -89772.54,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 956,
+        "net": 135773.5,
+        "pf": 1.117,
+        "max_dd": 180221.62,
+        "worst_month": -80375.81,
+        "worst_month_at": "2025-02"
+       },
+       "diff": -25562.46,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.7735,
+       "sized": {
+        "rows": 874,
+        "net": -30104.91,
+        "pf": 0.974,
+        "max_dd": 206622.46,
+        "worst_month": -53539.09,
+        "worst_month_at": "2026-08"
+       },
+       "base": {
+        "rows": 874,
+        "net": -37067.81,
+        "pf": 0.968,
+        "max_dd": 197392.82,
+        "worst_month": -50637.03,
+        "worst_month_at": "2026-08"
+       },
+       "diff": 6962.9,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.3825,
+       "sized": {
+        "rows": 570,
+        "net": -8584.28,
+        "pf": 0.974,
+        "max_dd": 82772.14,
+        "worst_month": -22619.36,
+        "worst_month_at": "2023-11"
+       },
+       "base": {
+        "rows": 570,
+        "net": -24969.99,
+        "pf": 0.923,
+        "max_dd": 73999.81,
+        "worst_month": -17693.75,
+        "worst_month_at": "2023-11"
+       },
+       "diff": 16385.71,
+       "beats": true
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.7037,
+       "sized": {
+        "rows": 945,
+        "net": 14350.28,
+        "pf": 1.017,
+        "max_dd": 111731.74,
+        "worst_month": -93839.04,
+        "worst_month_at": "2024-02"
+       },
+       "base": {
+        "rows": 945,
+        "net": 13499.21,
+        "pf": 1.016,
+        "max_dd": 98561.17,
+        "worst_month": -78687.69,
+        "worst_month_at": "2024-02"
+       },
+       "diff": 851.07,
+       "beats": true
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.7134,
+       "sized": {
+        "rows": 956,
+        "net": 74169.16,
+        "pf": 1.069,
+        "max_dd": 176331.78,
+        "worst_month": -92965.62,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 956,
+        "net": 125294.08,
+        "pf": 1.117,
+        "max_dd": 166311.55,
+        "worst_month": -74172.15,
+        "worst_month_at": "2025-02"
+       },
+       "diff": -51124.92,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.5469,
+       "sized": {
+        "rows": 874,
+        "net": -18406.9,
+        "pf": 0.982,
+        "max_dd": 200446.42,
+        "worst_month": -56579.42,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": -32332.69,
+        "pf": 0.968,
+        "max_dd": 172177.48,
+        "worst_month": -44168.56,
+        "worst_month_at": "2026-08"
+       },
+       "diff": 13925.79,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 22,
+      "avg_lots": 1.8182,
+      "sized": {
+       "rows": 22,
+       "net": 7416.26,
+       "pf": 1.225,
+       "max_dd": 9454.1,
+       "worst_month": 7416.26,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": 11999.89,
+       "pf": 1.38,
+       "max_dd": 10275.53,
+       "worst_month": 11999.89,
+       "worst_month_at": "2026-11"
+      },
+      "diff": -4583.63,
+      "beats": false
+     },
+     "nov_skip": {
+      "rows": 22,
+      "avg_lots": 1.6364,
+      "sized": {
+       "rows": 22,
+       "net": 1632.64,
+       "pf": 1.053,
+       "max_dd": 13003.82,
+       "worst_month": 1632.64,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": 10799.9,
+       "pf": 1.38,
+       "max_dd": 9247.97,
+       "worst_month": 10799.9,
+       "worst_month_at": "2026-11"
+      },
+      "diff": -9167.26,
+      "beats": false
+     },
+     "pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 72850.53,
+       "pf": 1.02,
+       "max_dd": 207149.15,
+       "worst_month": -93105.77,
+       "worst_month_at": "2024-02"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 82831.7,
+       "pf": 1.023,
+       "max_dd": 210177.95,
+       "worst_month": -85530.09,
+       "worst_month_at": "2024-02"
+      },
+      "diff": -9981.17,
+      "t": {
+       "days": 831,
+       "t": -0.213,
+       "p": 0.5841902520968512,
+       "mean": -12.01
+      }
+     },
+     "skip_pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 61528.26,
+       "pf": 1.019,
+       "max_dd": 200446.42,
+       "worst_month": -93839.04,
+       "worst_month_at": "2024-02"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 81490.61,
+       "pf": 1.025,
+       "max_dd": 193816.88,
+       "worst_month": -78687.69,
+       "worst_month_at": "2024-02"
+      },
+      "diff": -19962.35,
+      "t": {
+       "days": 831,
+       "t": -0.213,
+       "p": 0.5841902520968512,
+       "mean": -24.02
+      }
+     },
+     "years_beaten": 3
+    },
+    "app29": {
+     "years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.6912,
+       "sized": {
+        "rows": 570,
+        "net": -42618.21,
+        "pf": 0.805,
+        "max_dd": 59008.31,
+        "worst_month": -13327.11,
+        "worst_month_at": "2023-10"
+       },
+       "base": {
+        "rows": 570,
+        "net": -39213.25,
+        "pf": 0.82,
+        "max_dd": 53095.85,
+        "worst_month": -14130.31,
+        "worst_month_at": "2023-11"
+       },
+       "diff": -3404.96,
+       "beats": false
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.8519,
+       "sized": {
+        "rows": 945,
+        "net": 48730.87,
+        "pf": 1.102,
+        "max_dd": 46437.78,
+        "worst_month": -29270.95,
+        "worst_month_at": "2024-11"
+       },
+       "base": {
+        "rows": 945,
+        "net": 66820.78,
+        "pf": 1.139,
+        "max_dd": 62963.24,
+        "worst_month": -30313.35,
+        "worst_month_at": "2024-11"
+       },
+       "diff": -18089.91,
+       "beats": false
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.8567,
+       "sized": {
+        "rows": 956,
+        "net": 243408.45,
+        "pf": 1.361,
+        "max_dd": 55425.81,
+        "worst_month": -16737.21,
+        "worst_month_at": "2025-09"
+       },
+       "base": {
+        "rows": 956,
+        "net": 225327.25,
+        "pf": 1.324,
+        "max_dd": 67107.9,
+        "worst_month": -16789.72,
+        "worst_month_at": "2025-09"
+       },
+       "diff": 18081.2,
+       "beats": true
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.7735,
+       "sized": {
+        "rows": 874,
+        "net": 40052.97,
+        "pf": 1.05,
+        "max_dd": 156430.97,
+        "worst_month": -79580.31,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": 48767.52,
+        "pf": 1.062,
+        "max_dd": 154483.52,
+        "worst_month": -85205.29,
+        "worst_month_at": "2026-04"
+       },
+       "diff": -8714.55,
+       "beats": false
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.3825,
+       "sized": {
+        "rows": 570,
+        "net": -38863.9,
+        "pf": 0.785,
+        "max_dd": 55831.76,
+        "worst_month": -15857.18,
+        "worst_month_at": "2023-02"
+       },
+       "base": {
+        "rows": 570,
+        "net": -32053.99,
+        "pf": 0.82,
+        "max_dd": 43402.0,
+        "worst_month": -11550.5,
+        "worst_month_at": "2023-11"
+       },
+       "diff": -6809.91,
+       "beats": false
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.7037,
+       "sized": {
+        "rows": 945,
+        "net": 25295.3,
+        "pf": 1.058,
+        "max_dd": 38473.98,
+        "worst_month": -25803.48,
+        "worst_month_at": "2024-11"
+       },
+       "base": {
+        "rows": 945,
+        "net": 61475.12,
+        "pf": 1.139,
+        "max_dd": 57926.18,
+        "worst_month": -27888.28,
+        "worst_month_at": "2024-11"
+       },
+       "diff": -36179.82,
+       "beats": false
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.7134,
+       "sized": {
+        "rows": 956,
+        "net": 244098.2,
+        "pf": 1.408,
+        "max_dd": 43600.34,
+        "worst_month": -15703.34,
+        "worst_month_at": "2025-06"
+       },
+       "base": {
+        "rows": 956,
+        "net": 207935.79,
+        "pf": 1.324,
+        "max_dd": 61928.31,
+        "worst_month": -15493.84,
+        "worst_month_at": "2025-09"
+       },
+       "diff": 36162.41,
+       "beats": true
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.5469,
+       "sized": {
+        "rows": 874,
+        "net": 25108.76,
+        "pf": 1.035,
+        "max_dd": 160206.04,
+        "worst_month": -63071.04,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": 42537.86,
+        "pf": 1.062,
+        "max_dd": 134749.49,
+        "worst_month": -74321.0,
+        "worst_month_at": "2026-04"
+       },
+       "diff": -17429.1,
+       "beats": false
+      }
+     },
+     "nov": {
+      "rows": 22,
+      "avg_lots": 1.8182,
+      "sized": {
+       "rows": 22,
+       "net": -16024.5,
+       "pf": 0.43,
+       "max_dd": 24287.29,
+       "worst_month": -16024.5,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -11708.6,
+       "pf": 0.547,
+       "max_dd": 20065.51,
+       "worst_month": -11708.6,
+       "worst_month_at": "2026-11"
+      },
+      "diff": -4315.9,
+      "beats": false
+     },
+     "nov_skip": {
+      "rows": 22,
+      "avg_lots": 1.6364,
+      "sized": {
+       "rows": 22,
+       "net": -19169.54,
+       "pf": 0.31,
+       "max_dd": 26502.52,
+       "worst_month": -19169.54,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -10537.74,
+       "pf": 0.547,
+       "max_dd": 18058.96,
+       "worst_month": -10537.74,
+       "worst_month_at": "2026-11"
+      },
+      "diff": -8631.8,
+      "beats": false
+     },
+     "pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 289574.08,
+       "pf": 1.133,
+       "max_dd": 156430.97,
+       "worst_month": -79580.31,
+       "worst_month_at": "2026-04"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 301702.29,
+       "pf": 1.138,
+       "max_dd": 154483.52,
+       "worst_month": -85205.29,
+       "worst_month_at": "2026-04"
+      },
+      "diff": -12128.21,
+      "t": {
+       "days": 831,
+       "t": -0.261,
+       "p": 0.6028697133525092,
+       "mean": -14.59
+      }
+     },
+     "skip_pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 255638.36,
+       "pf": 1.132,
+       "max_dd": 160206.04,
+       "worst_month": -63071.04,
+       "worst_month_at": "2026-04"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 279894.78,
+       "pf": 1.143,
+       "max_dd": 134749.49,
+       "worst_month": -74321.0,
+       "worst_month_at": "2026-04"
+      },
+      "diff": -24256.42,
+      "t": {
+       "days": 831,
+       "t": -0.261,
+       "p": 0.6028697133525092,
+       "mean": -29.19
+      }
+     },
+     "years_beaten": 1
+    }
+   },
+   "folds": {
+    "2023": {
+     "train_rows": 568,
+     "test_rows": 570,
+     "train_last_day": "2022-12-23",
+     "params": {
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 20,
+      "n_iter": 41
+     },
+     "inner_val_auc": 0.6117,
+     "cut": 0.34609123494666616
+    },
+    "2024": {
+     "train_rows": 1133,
+     "test_rows": 945,
+     "train_last_day": "2023-12-21",
+     "params": {
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 20,
+      "n_iter": 4
+     },
+     "inner_val_auc": 0.5342,
+     "cut": 0.4014039901782444
+    },
+    "2025": {
+     "train_rows": 2063,
+     "test_rows": 956,
+     "train_last_day": "2024-12-20",
+     "params": {
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "n_iter": 1
+     },
+     "inner_val_auc": 0.5209,
+     "cut": 0.4176552563532096
+    },
+    "2026": {
+     "train_rows": 3024,
+     "test_rows": 874,
+     "train_last_day": "2025-12-23",
+     "params": {
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "n_iter": 20
+     },
+     "inner_val_auc": 0.5671,
+     "cut": 0.4163522389375802
+    },
+    "nov2026": {
+     "train_rows": 3886,
+     "test_rows": 22,
+     "train_last_day": "2026-10-23",
+     "params": {
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 80,
+      "n_iter": 12
+     },
+     "inner_val_auc": 0.5509,
+     "cut": 0.42735713161868494
+    }
+   }
+  },
+  "M2": {
+   "auc": {
+    "pooled": {
+     "auc": 0.4963,
+     "lo": 0.4741,
+     "hi": 0.518,
+     "n": 3345,
+     "days": 831,
+     "draws": 2000
+    },
+    "years": {
+     "2023": {
+      "auc": 0.4913,
+      "n": 570,
+      "bottom_share": 0.1912
+     },
+     "2024": {
+      "auc": 0.5232,
+      "n": 945,
+      "bottom_share": 0.3122
+     },
+     "2025": {
+      "auc": 0.4839,
+      "n": 956,
+      "bottom_share": 0.4801
+     },
+     "2026": {
+      "auc": 0.5171,
+      "n": 874,
+      "bottom_share": 0.2826
+     },
+     "nov2026": {
+      "auc": 0.6917,
+      "n": 22,
+      "bottom_share": 0.6818
+     }
+    }
+   },
+   "exits": {
+    "app": {
+     "years": {
+      "2023": {
+       "rows": 0
+      },
+      "2024": {
+       "rows": 113,
+       "avg_lots": 1.7257,
+       "sized": {
+        "rows": 113,
+        "net": -2518.05,
+        "pf": 0.968,
+        "max_dd": 22546.86,
+        "worst_month": -6981.15,
+        "worst_month_at": "2024-11"
+       },
+       "base": {
+        "rows": 113,
+        "net": -7651.89,
+        "pf": 0.905,
+        "max_dd": 22274.07,
+        "worst_month": -6792.54,
+        "worst_month_at": "2024-11"
+       },
+       "diff": 5133.84,
+       "beats": true
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.5199,
+       "sized": {
+        "rows": 956,
+        "net": 131388.55,
+        "pf": 1.213,
+        "max_dd": 64338.46,
+        "worst_month": -17532.4,
+        "worst_month_at": "2025-06"
+       },
+       "base": {
+        "rows": 956,
+        "net": 162902.11,
+        "pf": 1.273,
+        "max_dd": 60022.52,
+        "worst_month": -17771.5,
+        "worst_month_at": "2025-09"
+       },
+       "diff": -31513.56,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.7174,
+       "sized": {
+        "rows": 874,
+        "net": 3780.2,
+        "pf": 1.005,
+        "max_dd": 176406.69,
+        "worst_month": -92486.53,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": -7712.22,
+        "pf": 0.99,
+        "max_dd": 154288.41,
+        "worst_month": -82980.19,
+        "worst_month_at": "2026-04"
+       },
+       "diff": 11492.42,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 0
+      },
+      "2024": {
+       "rows": 113,
+       "avg_lots": 1.4513,
+       "sized": {
+        "rows": 113,
+        "net": 3832.24,
+        "pf": 1.061,
+        "max_dd": 19278.64,
+        "worst_month": -6089.92,
+        "worst_month_at": "2024-11"
+       },
+       "base": {
+        "rows": 113,
+        "net": -6435.43,
+        "pf": 0.905,
+        "max_dd": 18733.07,
+        "worst_month": -5712.7,
+        "worst_month_at": "2024-11"
+       },
+       "diff": 10267.67,
+       "beats": true
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.0397,
+       "sized": {
+        "rows": 956,
+        "net": 48414.52,
+        "pf": 1.108,
+        "max_dd": 62170.0,
+        "worst_month": -16868.76,
+        "worst_month_at": "2025-12"
+       },
+       "base": {
+        "rows": 956,
+        "net": 111441.63,
+        "pf": 1.273,
+        "max_dd": 41061.52,
+        "worst_month": -12157.51,
+        "worst_month_at": "2025-09"
+       },
+       "diff": -63027.11,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.4348,
+       "sized": {
+        "rows": 874,
+        "net": 16541.72,
+        "pf": 1.026,
+        "max_dd": 177428.44,
+        "worst_month": -88337.9,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": -6443.12,
+        "pf": 0.99,
+        "max_dd": 128899.18,
+        "worst_month": -69325.22,
+        "worst_month_at": "2026-04"
+       },
+       "diff": 22984.84,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 22,
+      "avg_lots": 1.3182,
+      "sized": {
+       "rows": 22,
+       "net": -2851.81,
+       "pf": 0.774,
+       "max_dd": 9744.26,
+       "worst_month": -2851.81,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -6973.66,
+       "pf": 0.557,
+       "max_dd": 11981.81,
+       "worst_month": -6973.66,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 4121.85,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 22,
+      "avg_lots": 0.6364,
+      "sized": {
+       "rows": 22,
+       "net": 4877.1,
+       "pf": 4.631,
+       "max_dd": 1309.22,
+       "worst_month": 4877.1,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -3366.59,
+       "pf": 0.557,
+       "max_dd": 5784.32,
+       "worst_month": -3366.59,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 8243.69,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 1943,
+      "sized": {
+       "rows": 1943,
+       "net": 132650.7,
+       "pf": 1.091,
+       "max_dd": 176406.69,
+       "worst_month": -92486.53,
+       "worst_month_at": "2026-04"
+      },
+      "base": {
+       "rows": 1943,
+       "net": 147538.0,
+       "pf": 1.103,
+       "max_dd": 154288.41,
+       "worst_month": -82980.19,
+       "worst_month_at": "2026-04"
+      },
+      "diff": -14887.3,
+      "t": {
+       "days": 435,
+       "t": -0.431,
+       "p": 0.6665012925184046,
+       "mean": -34.22
+      }
+     },
+     "skip_pooled": {
+      "rows": 1943,
+      "sized": {
+       "rows": 1943,
+       "net": 68788.48,
+       "pf": 1.06,
+       "max_dd": 177428.44,
+       "worst_month": -88337.9,
+       "worst_month_at": "2026-04"
+      },
+      "base": {
+       "rows": 1943,
+       "net": 98563.08,
+       "pf": 1.089,
+       "max_dd": 128899.18,
+       "worst_month": -69325.22,
+       "worst_month_at": "2026-04"
+      },
+      "diff": -29774.6,
+      "t": {
+       "days": 435,
+       "t": -0.431,
+       "p": 0.6665012925184046,
+       "mean": -68.45
+      }
+     },
+     "years_beaten": 2
+    },
+    "x4": {
+     "years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.8088,
+       "sized": {
+        "rows": 570,
+        "net": -52455.98,
+        "pf": 0.853,
+        "max_dd": 113898.51,
+        "worst_month": -27491.3,
+        "worst_month_at": "2023-11"
+       },
+       "base": {
+        "rows": 570,
+        "net": -51332.59,
+        "pf": 0.853,
+        "max_dd": 113910.14,
+        "worst_month": -27432.4,
+        "worst_month_at": "2023-11"
+       },
+       "diff": -1123.39,
+       "beats": false
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.6878,
+       "sized": {
+        "rows": 945,
+        "net": 58620.92,
+        "pf": 1.079,
+        "max_dd": 92801.92,
+        "worst_month": -62447.91,
+        "worst_month_at": "2024-02"
+       },
+       "base": {
+        "rows": 945,
+        "net": 38442.35,
+        "pf": 1.051,
+        "max_dd": 96347.15,
+        "worst_month": -63115.62,
+        "worst_month_at": "2024-02"
+       },
+       "diff": 20178.57,
+       "beats": true
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.5199,
+       "sized": {
+        "rows": 956,
+        "net": 303244.28,
+        "pf": 1.315,
+        "max_dd": 101137.77,
+        "worst_month": -29636.77,
+        "worst_month_at": "2025-12"
+       },
+       "base": {
+        "rows": 956,
+        "net": 321658.83,
+        "pf": 1.344,
+        "max_dd": 96715.25,
+        "worst_month": -43225.93,
+        "worst_month_at": "2025-12"
+       },
+       "diff": -18414.55,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.7174,
+       "sized": {
+        "rows": 874,
+        "net": 386016.38,
+        "pf": 1.362,
+        "max_dd": 124296.04,
+        "worst_month": -27375.72,
+        "worst_month_at": "2026-08"
+       },
+       "base": {
+        "rows": 874,
+        "net": 333918.47,
+        "pf": 1.314,
+        "max_dd": 110005.9,
+        "worst_month": -29167.45,
+        "worst_month_at": "2026-08"
+       },
+       "diff": 52097.91,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.6175,
+       "sized": {
+        "rows": 570,
+        "net": -48152.36,
+        "pf": 0.853,
+        "max_dd": 101844.0,
+        "worst_month": -24649.98,
+        "worst_month_at": "2023-11"
+       },
+       "base": {
+        "rows": 570,
+        "net": -45905.57,
+        "pf": 0.853,
+        "max_dd": 101867.27,
+        "worst_month": -24532.17,
+        "worst_month_at": "2023-11"
+       },
+       "diff": -2246.79,
+       "beats": false
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.3757,
+       "sized": {
+        "rows": 945,
+        "net": 71689.46,
+        "pf": 1.12,
+        "max_dd": 72651.88,
+        "worst_month": -50106.78,
+        "worst_month_at": "2024-02"
+       },
+       "base": {
+        "rows": 945,
+        "net": 31332.32,
+        "pf": 1.051,
+        "max_dd": 78527.46,
+        "worst_month": -51442.2,
+        "worst_month_at": "2024-02"
+       },
+       "diff": 40357.14,
+       "beats": true
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.0397,
+       "sized": {
+        "rows": 956,
+        "net": 183218.3,
+        "pf": 1.264,
+        "max_dd": 87827.12,
+        "worst_month": -33285.26,
+        "worst_month_at": "2025-01"
+       },
+       "base": {
+        "rows": 956,
+        "net": 220047.41,
+        "pf": 1.344,
+        "max_dd": 66163.08,
+        "worst_month": -29570.94,
+        "worst_month_at": "2025-12"
+       },
+       "diff": -36829.11,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.4348,
+       "sized": {
+        "rows": 874,
+        "net": 383165.68,
+        "pf": 1.427,
+        "max_dd": 120483.94,
+        "worst_month": -26341.6,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": 278969.86,
+        "pf": 1.314,
+        "max_dd": 91903.67,
+        "worst_month": -24367.75,
+        "worst_month_at": "2026-08"
+       },
+       "diff": 104195.82,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 22,
+      "avg_lots": 1.3182,
+      "sized": {
+       "rows": 22,
+       "net": 935.79,
+       "pf": 1.049,
+       "max_dd": 14794.67,
+       "worst_month": 935.79,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -5638.18,
+       "pf": 0.761,
+       "max_dd": 19235.73,
+       "worst_month": -5638.18,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 6573.97,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 22,
+      "avg_lots": 0.6364,
+      "sized": {
+       "rows": 22,
+       "net": 10426.06,
+       "pf": 5.352,
+       "max_dd": 1792.78,
+       "worst_month": 10426.06,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -2721.88,
+       "pf": 0.761,
+       "max_dd": 9286.21,
+       "worst_month": -2721.88,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 13147.94,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 695425.6,
+       "pf": 1.222,
+       "max_dd": 150007.26,
+       "worst_month": -62447.91,
+       "worst_month_at": "2024-02"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 642687.07,
+       "pf": 1.207,
+       "max_dd": 142896.31,
+       "worst_month": -63115.62,
+       "worst_month_at": "2024-02"
+      },
+      "diff": 52738.53,
+      "t": {
+       "days": 831,
+       "t": 0.924,
+       "p": 0.1779114576206828,
+       "mean": 63.46
+      }
+     },
+     "skip_pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 589921.08,
+       "pf": 1.235,
+       "max_dd": 136550.26,
+       "worst_month": -50106.78,
+       "worst_month_at": "2024-02"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 484444.02,
+       "pf": 1.198,
+       "max_dd": 122328.36,
+       "worst_month": -51442.2,
+       "worst_month_at": "2024-02"
+      },
+      "diff": 105477.06,
+      "t": {
+       "days": 831,
+       "t": 0.924,
+       "p": 0.1779114576206828,
+       "mean": 126.93
+      }
+     },
+     "years_beaten": 2
+    },
+    "x1": {
+     "years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.8088,
+       "sized": {
+        "rows": 570,
+        "net": -31811.1,
+        "pf": 0.926,
+        "max_dd": 95979.53,
+        "worst_month": -23497.02,
+        "worst_month_at": "2023-02"
+       },
+       "base": {
+        "rows": 570,
+        "net": -32670.13,
+        "pf": 0.923,
+        "max_dd": 96819.55,
+        "worst_month": -23150.07,
+        "worst_month_at": "2023-11"
+       },
+       "diff": 859.03,
+       "beats": true
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.6878,
+       "sized": {
+        "rows": 945,
+        "net": 26744.04,
+        "pf": 1.032,
+        "max_dd": 90087.33,
+        "worst_month": -69233.2,
+        "worst_month_at": "2024-02"
+       },
+       "base": {
+        "rows": 945,
+        "net": 13373.44,
+        "pf": 1.016,
+        "max_dd": 97642.9,
+        "worst_month": -77954.57,
+        "worst_month_at": "2024-02"
+       },
+       "diff": 13370.6,
+       "beats": true
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.5199,
+       "sized": {
+        "rows": 956,
+        "net": 97542.34,
+        "pf": 1.101,
+        "max_dd": 156689.58,
+        "worst_month": -53422.4,
+        "worst_month_at": "2025-02"
+       },
+       "base": {
+        "rows": 956,
+        "net": 111143.04,
+        "pf": 1.117,
+        "max_dd": 147527.89,
+        "worst_month": -65794.96,
+        "worst_month_at": "2025-02"
+       },
+       "diff": -13600.7,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.7174,
+       "sized": {
+        "rows": 874,
+        "net": -18561.1,
+        "pf": 0.984,
+        "max_dd": 204908.74,
+        "worst_month": -50934.69,
+        "worst_month_at": "2026-08"
+       },
+       "base": {
+        "rows": 874,
+        "net": -35895.99,
+        "pf": 0.968,
+        "max_dd": 191152.66,
+        "worst_month": -49036.24,
+        "worst_month_at": "2026-08"
+       },
+       "diff": 17334.89,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.6175,
+       "sized": {
+        "rows": 570,
+        "net": -27498.1,
+        "pf": 0.929,
+        "max_dd": 85320.06,
+        "worst_month": -23110.06,
+        "worst_month_at": "2023-02"
+       },
+       "base": {
+        "rows": 570,
+        "net": -29216.16,
+        "pf": 0.923,
+        "max_dd": 86583.53,
+        "worst_month": -20702.59,
+        "worst_month_at": "2023-11"
+       },
+       "diff": 1718.06,
+       "beats": true
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.3757,
+       "sized": {
+        "rows": 945,
+        "net": 37641.18,
+        "pf": 1.056,
+        "max_dd": 64472.42,
+        "worst_month": -46093.9,
+        "worst_month_at": "2024-02"
+       },
+       "base": {
+        "rows": 945,
+        "net": 10899.98,
+        "pf": 1.016,
+        "max_dd": 79583.55,
+        "worst_month": -63536.64,
+        "worst_month_at": "2024-02"
+       },
+       "diff": 26741.2,
+       "beats": true
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.0397,
+       "sized": {
+        "rows": 956,
+        "net": 48831.76,
+        "pf": 1.073,
+        "max_dd": 119904.52,
+        "worst_month": -47813.28,
+        "worst_month_at": "2025-01"
+       },
+       "base": {
+        "rows": 956,
+        "net": 76033.16,
+        "pf": 1.117,
+        "max_dd": 100924.11,
+        "worst_month": -45010.45,
+        "worst_month_at": "2025-02"
+       },
+       "diff": -27201.4,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.4348,
+       "sized": {
+        "rows": 874,
+        "net": 4680.72,
+        "pf": 1.005,
+        "max_dd": 193423.58,
+        "worst_month": -45688.48,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": -29989.05,
+        "pf": 0.968,
+        "max_dd": 159697.16,
+        "worst_month": -40966.99,
+        "worst_month_at": "2026-08"
+       },
+       "diff": 34669.77,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 22,
+      "avg_lots": 1.3182,
+      "sized": {
+       "rows": 22,
+       "net": 14189.0,
+       "pf": 1.754,
+       "max_dd": 5651.54,
+       "worst_month": 14189.0,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": 8699.92,
+       "pf": 1.38,
+       "max_dd": 7449.76,
+       "worst_month": 8699.92,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 5489.08,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 22,
+      "avg_lots": 0.6364,
+      "sized": {
+       "rows": 22,
+       "net": 15178.12,
+       "pf": 6.331,
+       "max_dd": 0.0,
+       "worst_month": 15178.12,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": 4199.96,
+       "pf": 1.38,
+       "max_dd": 3596.43,
+       "worst_month": 4199.96,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 10978.16,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 73914.18,
+       "pf": 1.022,
+       "max_dd": 204908.74,
+       "worst_month": -69233.2,
+       "worst_month_at": "2024-02"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 55950.37,
+       "pf": 1.017,
+       "max_dd": 191152.66,
+       "worst_month": -77954.57,
+       "worst_month_at": "2024-02"
+      },
+      "diff": 17963.81,
+      "t": {
+       "days": 831,
+       "t": 0.38,
+       "p": 0.35219103664860524,
+       "mean": 21.62
+      }
+     },
+     "skip_pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 63655.56,
+       "pf": 1.024,
+       "max_dd": 193423.58,
+       "worst_month": -47813.28,
+       "worst_month_at": "2025-01"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 27727.94,
+       "pf": 1.01,
+       "max_dd": 159697.16,
+       "worst_month": -63536.64,
+       "worst_month_at": "2024-02"
+      },
+      "diff": 35927.62,
+      "t": {
+       "days": 831,
+       "t": 0.38,
+       "p": 0.3521910366486051,
+       "mean": 43.23
+      }
+     },
+     "years_beaten": 3
+    },
+    "app29": {
+     "years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.8088,
+       "sized": {
+        "rows": 570,
+        "net": -43595.44,
+        "pf": 0.816,
+        "max_dd": 60953.08,
+        "worst_month": -14720.19,
+        "worst_month_at": "2023-11"
+       },
+       "base": {
+        "rows": 570,
+        "net": -41938.66,
+        "pf": 0.82,
+        "max_dd": 56786.12,
+        "worst_month": -15112.4,
+        "worst_month_at": "2023-11"
+       },
+       "diff": -1656.78,
+       "beats": false
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.6878,
+       "sized": {
+        "rows": 945,
+        "net": 48034.54,
+        "pf": 1.112,
+        "max_dd": 64091.78,
+        "worst_month": -28110.84,
+        "worst_month_at": "2024-11"
+       },
+       "base": {
+        "rows": 945,
+        "net": 60902.37,
+        "pf": 1.139,
+        "max_dd": 57386.5,
+        "worst_month": -27628.45,
+        "worst_month_at": "2024-11"
+       },
+       "diff": -12867.83,
+       "beats": false
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.5199,
+       "sized": {
+        "rows": 956,
+        "net": 158412.82,
+        "pf": 1.269,
+        "max_dd": 59619.85,
+        "worst_month": -14800.77,
+        "worst_month_at": "2025-06"
+       },
+       "base": {
+        "rows": 956,
+        "net": 184450.98,
+        "pf": 1.324,
+        "max_dd": 54933.96,
+        "worst_month": -13743.92,
+        "worst_month_at": "2025-09"
+       },
+       "diff": -26038.16,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.7174,
+       "sized": {
+        "rows": 874,
+        "net": 67085.77,
+        "pf": 1.087,
+        "max_dd": 163349.18,
+        "worst_month": -92631.46,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": 47225.84,
+        "pf": 1.062,
+        "max_dd": 149599.84,
+        "worst_month": -82511.7,
+        "worst_month_at": "2026-04"
+       },
+       "diff": 19859.93,
+       "beats": true
+      }
+     },
+     "skip_years": {
+      "2023": {
+       "rows": 570,
+       "avg_lots": 1.6175,
+       "sized": {
+        "rows": 570,
+        "net": -40818.36,
+        "pf": 0.813,
+        "max_dd": 59116.46,
+        "worst_month": -17295.92,
+        "worst_month_at": "2023-02"
+       },
+       "base": {
+        "rows": 570,
+        "net": -37504.79,
+        "pf": 0.82,
+        "max_dd": 50782.55,
+        "worst_month": -13514.68,
+        "worst_month_at": "2023-11"
+       },
+       "diff": -3313.57,
+       "beats": false
+      },
+      "2024": {
+       "rows": 945,
+       "avg_lots": 1.3757,
+       "sized": {
+        "rows": 945,
+        "net": 23902.64,
+        "pf": 1.071,
+        "max_dd": 61903.22,
+        "worst_month": -23483.26,
+        "worst_month_at": "2024-11"
+       },
+       "base": {
+        "rows": 945,
+        "net": 49638.29,
+        "pf": 1.139,
+        "max_dd": 46772.69,
+        "worst_month": -22518.49,
+        "worst_month_at": "2024-11"
+       },
+       "diff": -25735.65,
+       "beats": false
+      },
+      "2025": {
+       "rows": 956,
+       "avg_lots": 1.0397,
+       "sized": {
+        "rows": 956,
+        "net": 74106.94,
+        "pf": 1.173,
+        "max_dd": 54403.0,
+        "worst_month": -15242.26,
+        "worst_month_at": "2025-12"
+       },
+       "base": {
+        "rows": 956,
+        "net": 126183.26,
+        "pf": 1.324,
+        "max_dd": 37580.43,
+        "worst_month": -9402.24,
+        "worst_month_at": "2025-09"
+       },
+       "diff": -52076.32,
+       "beats": false
+      },
+      "2026": {
+       "rows": 874,
+       "avg_lots": 1.4348,
+       "sized": {
+        "rows": 874,
+        "net": 79174.36,
+        "pf": 1.123,
+        "max_dd": 170903.8,
+        "worst_month": -89173.34,
+        "worst_month_at": "2026-04"
+       },
+       "base": {
+        "rows": 874,
+        "net": 39454.5,
+        "pf": 1.062,
+        "max_dd": 124982.15,
+        "worst_month": -68933.83,
+        "worst_month_at": "2026-04"
+       },
+       "diff": 39719.86,
+       "beats": true
+      }
+     },
+     "nov": {
+      "rows": 22,
+      "avg_lots": 1.3182,
+      "sized": {
+       "rows": 22,
+       "net": -5810.81,
+       "pf": 0.663,
+       "max_dd": 14074.27,
+       "worst_month": -5810.81,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -8488.74,
+       "pf": 0.547,
+       "max_dd": 14547.49,
+       "worst_month": -8488.74,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 2677.93,
+      "beats": true
+     },
+     "nov_skip": {
+      "rows": 22,
+      "avg_lots": 0.6364,
+      "sized": {
+       "rows": 22,
+       "net": 1257.84,
+       "pf": 1.207,
+       "max_dd": 6076.48,
+       "worst_month": 1257.84,
+       "worst_month_at": "2026-11"
+      },
+      "base": {
+       "rows": 22,
+       "net": -4098.01,
+       "pf": 0.547,
+       "max_dd": 7022.93,
+       "worst_month": -4098.01,
+       "worst_month_at": "2026-11"
+      },
+      "diff": 5355.85,
+      "beats": true
+     },
+     "pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 229937.69,
+       "pf": 1.114,
+       "max_dd": 163349.18,
+       "worst_month": -92631.46,
+       "worst_month_at": "2026-04"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 250640.53,
+       "pf": 1.125,
+       "max_dd": 149599.84,
+       "worst_month": -82511.7,
+       "worst_month_at": "2026-04"
+      },
+      "diff": -20702.84,
+      "t": {
+       "days": 831,
+       "t": -0.487,
+       "p": 0.6868055300589887,
+       "mean": -24.91
+      }
+     },
+     "skip_pooled": {
+      "rows": 3345,
+      "sized": {
+       "rows": 3345,
+       "net": 136365.58,
+       "pf": 1.084,
+       "max_dd": 170903.8,
+       "worst_month": -89173.34,
+       "worst_month_at": "2026-04"
+      },
+      "base": {
+       "rows": 3345,
+       "net": 177771.26,
+       "pf": 1.111,
+       "max_dd": 124982.15,
+       "worst_month": -68933.83,
+       "worst_month_at": "2026-04"
+      },
+      "diff": -41405.68,
+      "t": {
+       "days": 831,
+       "t": -0.487,
+       "p": 0.6868055300589887,
+       "mean": -49.83
+      }
+     },
+     "years_beaten": 1
+    }
+   },
+   "folds": {
+    "2023": {
+     "train_rows": 568,
+     "test_rows": 570,
+     "train_last_day": "2022-12-23",
+     "params": {
+      "l2": 0.0001,
+      "epochs": [
+       4,
+       1,
+       2
+      ]
+     },
+     "inner_val_auc": 0.6715,
+     "cut": 0.4183302531168729
+    },
+    "2024": {
+     "train_rows": 1133,
+     "test_rows": 945,
+     "train_last_day": "2023-12-21",
+     "params": {
+      "l2": 0.01,
+      "epochs": [
+       1,
+       1,
+       1
+      ]
+     },
+     "inner_val_auc": 0.4573,
+     "cut": 0.37988748375772774
+    },
+    "2025": {
+     "train_rows": 2063,
+     "test_rows": 956,
+     "train_last_day": "2024-12-20",
+     "params": {
+      "l2": 0.001,
+      "epochs": [
+       115,
+       2,
+       1
+      ]
+     },
+     "inner_val_auc": 0.509,
+     "cut": 0.3406626069082746
+    },
+    "2026": {
+     "train_rows": 3024,
+     "test_rows": 874,
+     "train_last_day": "2025-12-23",
+     "params": {
+      "l2": 0.01,
+      "epochs": [
+       81,
+       81,
+       36
+      ]
+     },
+     "inner_val_auc": 0.6056,
+     "cut": 0.3452633853947902
+    },
+    "nov2026": {
+     "train_rows": 3886,
+     "test_rows": 22,
+     "train_last_day": "2026-10-23",
+     "params": {
+      "l2": 0.001,
+      "epochs": [
+       24,
+       1,
+       2
+      ]
+     },
+     "inner_val_auc": 0.554,
+     "cut": 0.38374592852104156
+    }
+   }
+  }
+ },
+ "cells": [
+  {
+   "arm": "r72",
+   "model": "M0",
+   "exit": "app",
+   "auc_lo": 0.513,
+   "years_beaten": 3,
+   "t": 1.971,
+   "p": 0.024635683601584395,
+   "dd_sized": 778629.93,
+   "dd_base": 840034.65,
+   "q": 0.05565211844565364,
+   "c1_auc": false,
+   "c2_years": true,
+   "c3_t_q": false,
+   "c4_dd": true,
+   "pass": false
+  },
+  {
+   "arm": "r72",
+   "model": "M0",
+   "exit": "x4",
+   "auc_lo": 0.513,
+   "years_beaten": 4,
+   "t": 1.886,
+   "p": 0.02983474596010655,
+   "dd_sized": 1422520.13,
+   "dd_base": 1481866.76,
+   "q": 0.05565211844565364,
+   "c1_auc": false,
+   "c2_years": true,
+   "c3_t_q": false,
+   "c4_dd": true,
+   "pass": false
+  },
+  {
+   "arm": "r72",
+   "model": "M1",
+   "exit": "app",
+   "auc_lo": 0.5026,
+   "years_beaten": 3,
+   "t": 2.356,
+   "p": 0.009455946885886937,
+   "dd_sized": 900931.43,
+   "dd_base": 1032713.63,
+   "q": 0.05565211844565364,
+   "c1_auc": false,
+   "c2_years": true,
+   "c3_t_q": true,
+   "c4_dd": true,
+   "pass": false
+  },
+  {
+   "arm": "r72",
+   "model": "M1",
+   "exit": "x4",
+   "auc_lo": 0.5026,
+   "years_beaten": 3,
+   "t": 1.906,
+   "p": 0.02849542443438615,
+   "dd_sized": 1761716.86,
+   "dd_base": 1749083.37,
+   "q": 0.05565211844565364,
+   "c1_auc": false,
+   "c2_years": true,
+   "c3_t_q": false,
+   "c4_dd": false,
+   "pass": false
+  },
+  {
+   "arm": "r72",
+   "model": "M2",
+   "exit": "app",
+   "auc_lo": 0.5216,
+   "years_beaten": 2,
+   "t": 2.075,
+   "p": 0.01928955265225258,
+   "dd_sized": 806466.54,
+   "dd_base": 885027.65,
+   "q": 0.05565211844565364,
+   "c1_auc": true,
+   "c2_years": false,
+   "c3_t_q": true,
+   "c4_dd": true,
+   "pass": false
+  },
+  {
+   "arm": "r72",
+   "model": "M2",
+   "exit": "x4",
+   "auc_lo": 0.5216,
+   "years_beaten": 4,
+   "t": 3.245,
+   "p": 0.0006092109546191293,
+   "dd_sized": 1485372.37,
+   "dd_base": 1515633.3,
+   "q": 0.007310531455429552,
+   "c1_auc": true,
+   "c2_years": true,
+   "c3_t_q": true,
+   "c4_dd": true,
+   "pass": true
+  },
+  {
+   "arm": "liq",
+   "model": "M0",
+   "exit": "app",
+   "auc_lo": 0.4875,
+   "years_beaten": 3,
+   "t": 1.85,
+   "p": 0.03246373575996462,
+   "dd_sized": 168462.23,
+   "dd_base": 168370.69,
+   "q": 0.05565211844565364,
+   "c1_auc": false,
+   "c2_years": true,
+   "c3_t_q": false,
+   "c4_dd": false,
+   "pass": false
+  },
+  {
+   "arm": "liq",
+   "model": "M0",
+   "exit": "x4",
+   "auc_lo": 0.4875,
+   "years_beaten": 2,
+   "t": -0.516,
+   "p": 0.6971735357508684,
+   "dd_sized": 161607.33,
+   "dd_base": 139304.74,
+   "q": 0.7262140820834099,
+   "c1_auc": false,
+   "c2_years": false,
+   "c3_t_q": false,
+   "c4_dd": false,
+   "pass": false
+  },
+  {
+   "arm": "liq",
+   "model": "M1",
+   "exit": "app",
+   "auc_lo": 0.4944,
+   "years_beaten": 3,
+   "t": 1.02,
+   "p": 0.15421990994472626,
+   "dd_sized": 163579.2,
+   "dd_base": 159325.14,
+   "q": 0.2313298649170894,
+   "c1_auc": false,
+   "c2_years": true,
+   "c3_t_q": false,
+   "c4_dd": false,
+   "pass": false
+  },
+  {
+   "arm": "liq",
+   "model": "M1",
+   "exit": "x4",
+   "auc_lo": 0.4944,
+   "years_beaten": 1,
+   "t": -0.602,
+   "p": 0.7262140820834099,
+   "dd_sized": 165106.53,
+   "dd_base": 144786.53,
+   "q": 0.7262140820834099,
+   "c1_auc": false,
+   "c2_years": false,
+   "c3_t_q": false,
+   "c4_dd": false,
+   "pass": false
+  },
+  {
+   "arm": "liq",
+   "model": "M2",
+   "exit": "app",
+   "auc_lo": 0.4741,
+   "years_beaten": 2,
+   "t": -0.431,
+   "p": 0.6665012925184046,
+   "dd_sized": 176406.69,
+   "dd_base": 154288.41,
+   "q": 0.7262140820834099,
+   "c1_auc": false,
+   "c2_years": false,
+   "c3_t_q": false,
+   "c4_dd": false,
+   "pass": false
+  },
+  {
+   "arm": "liq",
+   "model": "M2",
+   "exit": "x4",
+   "auc_lo": 0.4741,
+   "years_beaten": 2,
+   "t": 0.924,
+   "p": 0.1779114576206828,
+   "dd_sized": 150007.26,
+   "dd_base": 142896.31,
+   "q": 0.23721527682757707,
+   "c1_auc": false,
+   "c2_years": false,
+   "c3_t_q": false,
+   "c4_dd": false,
+   "pass": false
+  }
+ ],
+ "verdict": "no cell passes under the app's exits; passed under X4 only (a lead that needs X4 itself first, Amendment C): r72 M2"
+}
