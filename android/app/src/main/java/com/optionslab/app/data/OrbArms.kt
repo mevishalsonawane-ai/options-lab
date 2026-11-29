@@ -6961,7 +6961,7 @@ object OrbArms {
         }
         if (!LiquidityRules.mayEnterAt(last.start.plusMinutes(tf.toLong()))) return kept("liquidity_outside_entry_hours")
         val s = LiquidityRules.signal(bars, LiquidityRules.zones(bars)) ?: return kept("no_liquidity_break")
-        if (!LiquidityRules.passesAbsorptionGate(last, s.side)) return kept("refused: opposing wick >= 35% (R195 absorption skip)", s)
+        if (!WickAbsorptionGate.judge(arm.label, hhmm(last.start), LiquidityRules.passesAbsorptionGate(last, s.side))) return kept("refused: opposing wick >= 35% (absorption skip)", s)
         // 20 Nov 2026 (audit: "Liquidity has no fresh-bar check"): a signal on a bar seen past its fill window, missing its own last minute,
         // or with the index's newest minute behind ([staleBar]). SHADOW by default ([LiquidityFreshBar]): logged "would have skipped (stale
         // bar)" and entered as before; paper always so. With Boss's switch on, a LIVE entry on it is not made: within its fill window the
