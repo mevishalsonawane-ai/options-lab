@@ -1,0 +1,47 @@
+{
+  "arm": "Liquidity 15+5 (R199's 10 raw books, ATM option bought, signal on the index)",
+  "written": "2026-11-30 03:56 IST (2026-11-29 22:26 UTC), by the frozen PREREG rule over registry.csv (471 rows, 252 variants)",
+  "rule": "BH q <= 0.10 across all registry rows; beats baseline in 2023, 2024 and 2025; max DD <= baseline; ranked by pooled day t; exact t ties go to the sizing use",
+  "caveat": "All three are the same idea (a score trained on 'the app29 exit made money', used to cut the weakest third to 1 lot); two are the same logistic with a different L2. They will very likely pass or fail the holdout together. R199 already read 2026 for its own models, so 2026 is not virgin for this family.",
+  "holdout_procedure": {
+    "entry_point": "cd research/hunt/r200_overnight/liq && python r200holdout.py SC_lr_c001_app29_pos_F0_size SC_hgb_app29_pos_F2_size SC_lr_app29_pos_F0_size",
+    "what_it_does": "Reads R199's liq_dataset.parquet to 13 Nov 2026, recomputes tonight's features with the same r200feat functions (index minutes 2021-2026 from the same lake files, R72 raw breaks, India VIX daily), then for each variant: train = rows before r199models.train_cutoff(calendar, 2026-01-01) (5-trading-day embargo); fit r200run.FIT[model] on the label exactly as in the search; cut = the 1/3 quantile of the training scores; 2026 rows (1 Jan - 13 Nov) get 1 lot under the cut, else 2; baseline = every 2026 row at the same average lots under the same exit; 2x cost.",
+    "pass_bar": "under the named exit (app29_net_2x primary; app_net_2x, the R198 app engine, reported too): sized beats baseline, day-level t >= 2.0, sized max DD <= baseline max DD",
+    "self_checks_done": "r200holdout.apply on the 2025 window (with <= 2025 data) reproduces the registry's 2025 numbers exactly for all three; new_features() through the holdout path equals the cached search features on every 2025 row (max abs diff 0)."
+  },
+  "finalists": [
+    {
+      "rank": 1,
+      "variant_id": "SC_lr_c001_app29_pos_F0_size",
+      "model": "lr_c001: logistic regression, C = 0.001 fixed (strong L2); r199models.Prep (missing flags, training-median fill, scale, clip +-6)",
+      "label": "app29_pos: app29_net_2x > 0",
+      "features": "F0: R199's 37 Liquidity features + idx_NIFTY/BANKNIFTY/FINNIFTY/MIDCPNIFTY/SENSEX + side",
+      "use": "size: 2 lots, 1 lot under the training-score 1/3 quantile",
+      "exit": "app29 (R196's port of the app's exits), 2x cost",
+      "walk_forward": {"d2023": 8435, "d2024": 39940, "d2025": 62158, "sys_net": 346513, "base_net": 235979, "sys_pf": 1.256, "base_pf": 1.176, "sys_dd": 64200, "base_dd": 66688, "day_t": 3.825, "bh_q": 0.020, "auc": 0.5855, "auc_95": [0.5587, 0.6120], "rows": 2471, "days": 643},
+      "app_exit_where_covered": {"d2024_21nov_31dec": 5719, "d2025": 65442, "day_t": 3.456, "rows": 1069}
+    },
+    {
+      "rank": 2,
+      "variant_id": "SC_hgb_app29_pos_F2_size",
+      "model": "hgb: HistGradientBoostingClassifier, learning_rate 0.05, max_leaf_nodes 7, min_samples_leaf 60, l2 1.0, random_state 200; depth chosen from {2, 3} and iterations (<= 300) on the inner validation slice (last 20% of training days) by log loss, then refitted on the whole training fold",
+      "label": "app29_pos: app29_net_2x > 0",
+      "features": "F2: opp_wick, strad_vs_0920, break_atr, sweep_atr, target_atr, no_target, level_age, level_tests, vix_regime, minute_of_day, book_minutes, dte, fk_park30, breadth15 + index one-hots + side (sweep_atr .. vix_regime are tonight's new features: r200feat)",
+      "use": "size: 2 lots, 1 lot under the training-score 1/3 quantile",
+      "exit": "app29, 2x cost",
+      "walk_forward": {"d2023": 4214, "d2024": 36622, "d2025": 78573, "sys_net": 344191, "base_net": 224782, "sys_pf": 1.265, "base_pf": 1.173, "sys_dd": 59942, "base_dd": 66660, "day_t": 3.600, "bh_q": 0.020, "auc": 0.5548, "auc_95": [0.5287, 0.5794], "rows": 2471, "days": 643},
+      "app_exit_where_covered": {"d2024_21nov_31dec": 2803, "d2025": 80299, "day_t": 2.766, "rows": 1069}
+    },
+    {
+      "rank": 3,
+      "variant_id": "SC_lr_app29_pos_F0_size",
+      "model": "lr: logistic regression, C chosen from {0.003, 0.01, 0.03} by inner-validation AUC, then refitted on the whole training fold",
+      "label": "app29_pos: app29_net_2x > 0",
+      "features": "F0 (as rank 1)",
+      "use": "size: 2 lots, 1 lot under the training-score 1/3 quantile (its skip twin SC_lr_app29_pos_F0_skip has the identical day t by construction; the tie went to the sizing use)",
+      "exit": "app29, 2x cost",
+      "walk_forward": {"d2023": 4305, "d2024": 34267, "d2025": 62054, "sys_net": 334322, "base_net": 233696, "sys_pf": 1.246, "base_pf": 1.173, "sys_dd": 63022, "base_dd": 68038, "day_t": 3.590, "bh_q": 0.020, "auc": 0.5765, "auc_95": [0.5500, 0.6019], "rows": 2471, "days": 643},
+      "app_exit_where_covered": {"d2024_21nov_31dec": 3855, "d2025": 65723, "day_t": 3.368, "rows": 1069}
+    }
+  ]
+}

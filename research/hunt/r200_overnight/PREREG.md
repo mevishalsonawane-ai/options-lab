@@ -58,3 +58,27 @@ than the app's would first need that exit adopted through its own study.
 
 ## Compute
 4 CPU cores are shared. Each agent uses at most one core-heavy job at a time.
+
+## Amendment D (R51 data, 30 Nov 2026 ~03:50 IST, written before the R51 dataset was built; no R51 label or result seen)
+
+- **R51's rule, from the app (`android/engine/.../orb/DonchianArm.kt`, R44-donchian20-RT):** on the index's own 5-minute bars
+  (09:15-anchored, one continuous series across sessions), a close above the highest high of the previous 20 bars is a call
+  break, a close below the lowest low of the previous 20 bars a put break. Entries 09:20 - 15:10 (the bar's close), never on
+  that index's own expiry day. No breadth vote. The app buys the 1-ITM option, 1 lot, -15% / +30% / 30 minutes (now V4 / V5
+  and the R151 picker on top).
+- **Indices: all five** (NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX), the app's `DonchianArm.UNDERLYINGS`.
+- **Candidates are the raw breaks:** every 5-minute bar that breaks (r72rules.Panel's per-index `up` / `dn` flags, which are
+  R44's `donchian` on r196rules.bars5), with its entry row 5 - 355, on a day that is not the index's expiry day (R29 option
+  table's expiry set). There is no walk: no one-position-a-side rule, no 2-a-side cap, no Supertrend, no R151 picker. A break
+  on consecutive bars is a row each. A candidate with no tradable option minute is logged and dropped.
+- **The span and eras are R199's:** 1 Aug 2021 - 31 Dec 2023 (R198's lake; BANKNIFTY's option tables from R199's
+  `liq/seg_a`, built from the Drive files), 1 Jan - 30 Jun 2024 (R199's `liq/seg_b` tables, all five indices), 1 Jul 2024 -
+  13 Nov 2026 (R196's tables, `~/.cache/iraalgo/r186ext_nov/lake_joined`). The index series is one continuous series over
+  both lakes.
+- **Labels and features are R199's R72 ones** (r72data.labels / row_features, imported): ATM at the signal minute as the
+  primary strike, 1-ITM (the app's strike) as `_itm1`; next minute's open at 2x half-spread, dated charges, 1 lot at the dated
+  lot size; ret15 / 30 / 60, mfe60, mae60, y = ret30 > 0; references X1, X4 and the app's exit (R198's APP engine, arm R51, its
+  V5 step lock L500, from 20 Nov 2024). `f_breadth5` / `f_breadth15` = how many of the five indices made a same-way Donchian
+  break in this bar / the day's last three bars (the break itself counts). `f_brk_atr`, `f_wick`, `f_body` as R72.
+- **2026 rows are built** (for the holdout agent) but the search loader drops every day >= 1 Jan 2026 (pytest guard).
+- No other part of the plan changes.
