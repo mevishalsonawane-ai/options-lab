@@ -1,0 +1,44 @@
+id: r196-liq-pr19-up3
+title: 'R196: PR 19''s Liquidity 15+5 UP-3 rebuilt (Ex-BN books incl. NIFTY / SENSEX, wick < 0.35, straddle_vs_0920 > 0,
+  HTF-first, one position, X1, ATM) on real 1-minute option prices, 1 Jul 2024 - 13 Nov 2026'
+family: liquidity
+date: '2026-11-29'
+doc: research/hunt/r196_pr19_reproduce/liq/results/summary.md
+hypothesis: PR 19 (commit d360fc15) claims UP-3 made N=292, 68.8% wins, +Rs 1,20,233 and an HTF-only fallback N=309, 64.1%,
+  +Rs 77,699 over Jul 2024 - Oct 2026; rebuilt from its code and R29 / R30's definitions to check it, plus 19 variants
+data_version: Drive lake gdrive:IraAlgo-data-lake copied 29 Nov 2026, joined to 13 Nov 2026 (R195's r195data.py); index 1m and
+  nearest-expiry rolling options (ATM-10..+10) 2024-2026. No data after 13 Nov 2026
+period:
+  design: 1 Jul 2024 - 31 Dec 2025 (PR 19's design period; nothing fitted here except the pre-registered WR pick)
+  holdout: 1 Jan - 31 Oct 2026 is PR 19's 'holdout' but it chose UP-3 after seeing it (in sample); 1 - 13 Nov 2026 (9 sessions)
+    is the only period after PR 19's window
+instruments:
+- NIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+- BANKNIFTY
+features:
+- 'signal source: the index (5 / 15 / 30-minute liquidity candles: pool taken on a swing zone); buy the ATM option'
+- 'context filter: R30''s straddle_vs_0920 (ATM CE + PE over spot at the signal minute vs 09:20), causal'
+model_or_rule: LiquidityRules.kt signal via h4's port (room, no expiry-day entry), PR 19 gates, one account one position HTF-first,
+  R29's X1 exit (-30% stop, lock after +Rs 1,000 at best close - Rs 500, 60 min, 15:20), R29 fills, Costs('app'), 1 lot
+settings: research/hunt/r196_pr19_reproduce/liq/liq196study.py
+prereg: research/hunt/r196_pr19_reproduce/liq/PREREG.md
+variants_tried: 21
+results:
+  summary: 'A (UP-3) Jul 2024 - Oct 2026: 303 tr, 69.6% win, Rs 97,177 (2x Rs 94,817), PF 1.63, max DD Rs 14,293, worst month
+    -Rs 4,745, day-t 3.24 - reproduces by the pre-registered tolerance (N, win, net) but weaker on PF / DD; design 182 tr 70.9%
+    Rs 75,937 PF 1.97; Jan - Oct 2026 121 tr 67.8% Rs 21,240 PF 1.28 (t 1.04); 1 - 13 Nov 1 tr Rs 1,245. B (HTF-only) 278 tr
+    60.1% Rs 18,836 (Jan - Oct 2026 -Rs 7,967): does not reproduce the claim. C (no straddle) 909 tr 60.0% Rs 67,885 PF 1.12.
+    D (app exits) 322 tr 40.4% Rs 48,825. WR pick (design win >= 70%, net >= 75% of A): WR1 (lock at +Rs 500, gap Rs 250)
+    design 192 tr 79.7% Rs 59,566; Jan - Oct 2026 127 tr 71.7% Rs 16,585; 1 - 13 Nov 1 tr Rs 1,245. FK (post-hoc, Amendment
+    A: UP-3 + Feynman-Kac Parkinson >= 0.60) design 124 tr 73.4% Rs 62,046 PF 2.15; Jan - Oct 2026 66 tr 77.3% Rs 38,087 (2x
+    Rs 37,213) PF 2.22 DD Rs 7,681 t 2.13 (third-party claim 68 / 77.9% / Rs 46,626 / PF 2.69); 1 - 13 Nov 0 trades.'
+  costs: Costs('app') charges (BSE for SENSEX), R29 liquidity-aware fills (5 bps + 1/2/4-tick half-spread; stops 10 bps and 2x
+    ticks); 2x = twice the half-spread on the same entries
+holdout_read: true
+verdict: inconclusive
+notes: In PR 19's own sample except 1 - 13 Nov 2026 (one UP-3 trade), so nothing passes a gate and no BH decision is taken. The
+  edge sits in 2024-25 (t 3.45) and is weak in 2026 (t 1.04); the straddle gate carries it (without it PF 1.12). Nothing in the
+  app changes.
