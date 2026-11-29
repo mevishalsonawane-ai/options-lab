@@ -157,6 +157,8 @@ object PersonalStores {
         Entry("CheaperStrike", holds = { com.optionslab.app.data.CheaperStrike.holdsForErase() }) { com.optionslab.app.data.CheaperStrike.wipe() },
         // 20 Nov 2026: Liquidity's fresh-bar check's switch (a settings key; off by default) and today's stale bars seen (memory).
         Entry("LiquidityFreshBar", holds = { com.optionslab.app.data.LiquidityFreshBar.holdsForErase() }) { com.optionslab.app.data.LiquidityFreshBar.wipe() },
+        // 29 Nov 2026 (R195): the opposing-wick filter's switch (a settings key; off by default) and today's absorbed breaks (memory).
+        Entry("WickAbsorptionGate", holds = { com.optionslab.app.data.WickAbsorptionGate.holdsForErase() }) { com.optionslab.app.data.WickAbsorptionGate.wipe() },
         // 20 Nov 2026 (audit B5): the order count check's switch (a settings key; off by default) and today's counts (memory).
         Entry("OrderCountCheck", holds = { com.optionslab.app.data.OrderCountCheck.holdsForErase() }) { com.optionslab.app.data.OrderCountCheck.wipe() },
         // 19 Nov: the four automatic stops' switches on R51, R72 and Liquidity (settings keys; on by default, so Boss's "off" is what is erased).

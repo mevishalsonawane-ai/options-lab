@@ -6961,7 +6961,6 @@ object OrbArms {
         }
         if (!LiquidityRules.mayEnterAt(last.start.plusMinutes(tf.toLong()))) return kept("liquidity_outside_entry_hours")
         val s = LiquidityRules.signal(bars, LiquidityRules.zones(bars)) ?: return kept("no_liquidity_break")
-        if (!WickAbsorptionGate.judge(arm.label, hhmm(last.start), LiquidityRules.passesAbsorptionGate(last, s.side))) return kept("refused: opposing wick >= 35% (absorption skip)", s)
         // 20 Nov 2026 (audit: "Liquidity has no fresh-bar check"): a signal on a bar seen past its fill window, missing its own last minute,
         // or with the index's newest minute behind ([staleBar]). SHADOW by default ([LiquidityFreshBar]): logged "would have skipped (stale
         // bar)" and entered as before; paper always so. With Boss's switch on, a LIVE entry on it is not made: within its fill window the
@@ -7019,6 +7018,16 @@ object OrbArms {
                     LiquidityRules.MIN_ROOM_STOPS * LiquidityRules.indexStopPoints(und)), t)
             }
             return kept("liquidity_no_room", s)
+        }
+        // 29 Nov 2026 (R195, PR 19): the opposing-wick filter ([WickAbsorptionGate]). A signal candle whose wick against the break is 35% or
+        // more of its range: SHADOW by default - logged "would have skipped (opposing wick)", counted, entered as before; paper always so.
+        // With Boss's switch on, a LIVE entry on it is not made (the bar is spent, as any refusal). Judged after the list wait, the expiry
+        // day and the room filter, so only a signal that would really enter is counted.
+        if (!LiquidityRules.passesAbsorptionGate(last, s.side)) {
+            // (Goes live as the entry itself would decide it, as the fresh-bar check below reads it.)
+            val wickLive = runCatching { ArmAccount.entry(arm, appLive ?: liveNow(), liqToPaper(b, arm)) && !liveStopped(arm) }.getOrDefault(false)
+            if (WickAbsorptionGate.judge(arm.label, last.start, passed = false, live = wickLive))
+                return kept("refused: opposing wick >= 35% on the signal candle (opposing-wick filter on)", s)
         }
         val strike = LiquidityRules.entryStrike(s.side, last.close, und)
         // Candidate (a)'s shadow (pre-registered 06 Oct): recorded with the trade, never acted on (with the room filter on,

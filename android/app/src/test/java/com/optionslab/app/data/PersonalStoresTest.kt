@@ -686,6 +686,13 @@ class PersonalStoresTest {
             check(com.optionslab.app.data.LiquidityFreshBar.holdsForErase())
             com.optionslab.app.security.SecurePrefs.flush()
         },
+        s("WickAbsorptionGate") {
+            // 29 Nov 2026 (R195): off by default (shadow): switched on by Boss, a setting to erase.
+            com.optionslab.app.data.WickAbsorptionGate.resetForTest(on = false)
+            com.optionslab.app.data.WickAbsorptionGate.set(true)
+            check(com.optionslab.app.data.WickAbsorptionGate.holdsForErase())
+            com.optionslab.app.security.SecurePrefs.flush()
+        },
         s("OrderCountCheck") {
             // 20 Nov 2026: off by default: switched on by Boss, a setting to erase.
             com.optionslab.app.data.OrderCountCheck.resetForTest(on = false)

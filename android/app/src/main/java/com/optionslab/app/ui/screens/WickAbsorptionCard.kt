@@ -19,8 +19,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-internal const val WICK_FILTER_PIN = "Enter your app PIN to switch the opposing-wick filter off (>= 35% opposing-wick entries will go again)."
-internal const val WICK_FILTER_SWITCH = "Skip R72 & Liquidity entries on >= 35% opposing wick"
+/** 29 Nov 2026 (R195, PR 19): Bot settings' switch for [WickAbsorptionGate], beside the fresh-bar check (shadow by default). */
+internal const val WICK_FILTER_PIN = "Enter your app PIN to switch the opposing-wick filter off (live R72 and Liquidity entries on such candles will go again)."
+internal const val WICK_FILTER_SWITCH = "Skip live entries on a 35%+ opposing wick"
 
 @Composable
 internal fun WickAbsorptionCard(model: AppModel) {
@@ -66,14 +67,16 @@ internal fun WickAbsorptionCardContent(
     onSwitch: (Boolean) -> Unit,
 ) {
     LedgerCard(title = WickAbsorptionGate.LABEL) {
-        Note("Skips R72 Breadth Donchian and Liquidity 15+5 entries when the breakout candle has an opposing wick of 35% or more of its range (R195).")
+        Note("R72 Breadth Donchian and Liquidity 15+5: a break whose candle has a wick against it of 35% or more of its range. On, its LIVE " +
+            "entry is not sent; paper always enters. R195 backtest (Nov 2024 - Nov 2026, 1 lot): R72 Rs 4.17 lakh vs Rs 3.57 lakh, " +
+            "Liquidity Rs 2.76 lakh vs Rs 2.29 lakh - on the years the idea was chosen on, so not proof; it has not passed the research gates.")
         if (!view.loaded) {
             Note("Reading the switch...", Modifier.padding(top = 4.dp))
         } else {
             ToggleRow(
                 WICK_FILTER_SWITCH,
-                if (view.on) "On: absorbed breakout candles (>= 35% opposing wick) are skipped"
-                else "Off (shadow): entries go as before; each absorbed bar is logged and counted",
+                if (view.on) "On: such a live entry is not sent; paper enters as before"
+                else "Off (shadow): such entries go as before; each is logged",
                 view.on,
                 keepSub = true,
                 onChange = onSwitch,

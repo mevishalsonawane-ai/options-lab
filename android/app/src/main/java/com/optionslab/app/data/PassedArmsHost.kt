@@ -2364,7 +2364,7 @@ object PassedArmsHost {
         if (!b.refusalLiveOn) { refusalShadow(b, arm, c.symbol, "no fresh paper price"); return null }
         val px = runCatching { ArmLive.liveLast(c) }.getOrNull() ?: return null
         val p = wouldBe(b, arm, u, c, right, px, now, setup, idx, atr, keys, breadth, SHADOW_NOPRICE, because, copied = true)
-        askLive(arm, c, p)
+        askLive(arm, c, p, keys)
         return p
     }
 
@@ -2409,7 +2409,7 @@ object PassedArmsHost {
         if (held != null) {
             val p = wouldBe(b, arm, u, c, right, q?.ask?.takeIf { it > 0 } ?: ref, now, setup, idx, atr, keys, breadth, SHADOW_HELD,
                 "${c.symbol} is held by ${label(held.arm)}", copied = liveCopy)
-            if (liveCopy) askLive(arm, c, p) else if (canLive) refusalShadow(b, arm, c.symbol, "held on paper by ${label(held.arm)}")
+            if (liveCopy) askLive(arm, c, p, keys) else if (canLive) refusalShadow(b, arm, c.symbol, "held on paper by ${label(held.arm)}")
             return BuyStep(p, "would-be", true)
         }
         if (twin != null) {
@@ -2430,7 +2430,7 @@ object PassedArmsHost {
             if (liveCopy) {
                 val p = wouldBe(b, arm, u, c, right, q?.ask?.takeIf { it > 0 } ?: ref, now, setup, idx, atr, keys, breadth, SHADOW_GUARD,
                     "refused by the paper account guard: " + refusals.joinToString(" "), copied = true)
-                askLive(arm, c, p)
+                askLive(arm, c, p, keys)
                 return BuyStep(p, "would-be", true)
             }
             if (canLive) refusalShadow(b, arm, c.symbol, "refused by the paper account guard")
@@ -2477,7 +2477,8 @@ object PassedArmsHost {
                 // 18 Oct: its live path ([ArmLive]): the same option and lots, its stop resting at Zerodha - only in Live with AI
                 // trades on, its own "Trade live" on and every guard clear (memory only here; the order goes on a worker).
                 // 15 Nov: [Pos.fx] goes with it - the live trade takes its own breakeven rule on ITS fill, lots and best price.
-                runCatching { ArmLive.entered(ArmLive.Ask(arm, mirrorRef(pos), c, 1, pos.qty, pos.entry, stop = premiumStop(pos), fixed = pos.fx, lock = pos.fx && pos.sl)) }
+                runCatching { ArmLive.entered(ArmLive.Ask(arm, mirrorRef(pos), c, 1, pos.qty, pos.entry, stop = premiumStop(pos), fixed = pos.fx, lock = pos.fx && pos.sl,
+                    wick = WickAbsorptionGate.absorbed(keys))) }
                 // 22 Oct: the time machine's reality check (shadow only; background): the arm's premium stop and target, out by its square-off.
                 runCatching {
                     val x = exitsOf(pos)
@@ -2563,8 +2564,9 @@ object PassedArmsHost {
      * same signal and strike, through every live gate ([ArmLive.entered]: Live, AI trades go live, the arm's own switch and shadow, the entry
      * door, the guards, the funds check). Not a new skip: it removes one. Memory only here (the order goes on a worker).
      */
-    private fun askLive(arm: String, c: Paper.Contract, pos: Pos) {
-        runCatching { ArmLive.entered(ArmLive.Ask(arm, mirrorRef(pos), c, 1, pos.qty, pos.entry, stop = premiumStop(pos), fixed = pos.fx, lock = pos.fx && pos.sl)) }
+    private fun askLive(arm: String, c: Paper.Contract, pos: Pos, keys: List<String>) {
+        runCatching { ArmLive.entered(ArmLive.Ask(arm, mirrorRef(pos), c, 1, pos.qty, pos.entry, stop = premiumStop(pos), fixed = pos.fx, lock = pos.fx && pos.sl,
+            wick = WickAbsorptionGate.absorbed(keys))) }
     }
 
     /**
@@ -2739,10 +2741,7 @@ object PassedArmsHost {
         var changed = false
         for (u in BreadthDonchianArm.UNDERLYINGS) {
             if (reads.bars[u] == null) continue
-            val (wide, noted) = wideSkip(b, src, u, today, sigs[u].orEmpty().isNotEmpty())
-            val skip: (DonchianArm.Signal) -> String? = { s ->
-                wide?.invoke(s) ?: if (!WickAbsorptionGate.judge("${label(src)} $u", s.entryTime, BreadthDonchianArm.passesAbsorptionGate(s.bar, s.side)) { msg -> note(b, msg) }("${label(src)} $u", "${s.entryTime.toLocalTime()}", BreadthDonchianArm.passesAbsorptionGate(s.bar, s.side))) "opposing wick >= 35% (absorption skip)" else null
-            }
+            val (skip, noted) = wideSkip(b, src, u, today, sigs[u].orEmpty().isNotEmpty())
             changed = breaks(b, src, u, sigs[u].orEmpty(), now, skipRule = skip, pickSkip = pickSkip, histStale = histStale) || noted || changed
         }
         return changed
@@ -2914,6 +2913,12 @@ object PassedArmsHost {
             }
             if (skip != null) { b.decided += dk; changed = say(b, key, "${s.entryTime.toLocalTime()} break skipped: $skip") || changed; continue }
             staleShadow?.let { b.decided += "$dk|stale"; note(b, it); changed = true }
+            // 29 Nov 2026 (R195, PR 19): the opposing-wick filter ([WickAbsorptionGate]) on R72 - here, after the caps and the picker, so only a
+            // break really bought is marked. An absorbed one (its wick against the break 35%+ of the bar) is said once and marked by [dk]; the
+            // paper trade is never skipped, and its LIVE copy is held back only with Boss's switch on ([ArmLive.Ask.wick]); off, shadow.
+            if (src == BreadthDonchianArm.SOURCE) runCatching {
+                WickAbsorptionGate.markR72(dk, "${label(src)} $u", s.entryTime, BreadthDonchianArm.passesAbsorptionGate(s.bar, s.side))
+            }.getOrNull()?.let { note(b, it); changed = true }
             val (p, why) = buy(b, src, u, s.side, listOf(s.strike), now, keys = listOf(dk), breadth = confirm(s))
             changed = true
             if (p != null) { b.decided += dk; tried.remove(dk); say(b, key, takenWords(p, "${s.entryTime.toLocalTime()} break")) }
