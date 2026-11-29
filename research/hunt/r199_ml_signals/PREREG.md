@@ -85,3 +85,25 @@ splits are not changed after any result is seen.
   of the five indices is read as one continuous series over both lakes (the Donchian channel of early Jan 2024 sees late
   Dec 2023); R196's window (Jul 2024 on) and R198's (2021 - 2023) are unchanged by this.
 - No other part of the plan changes.
+
+## Amendment B (Liquidity data, 30 Nov 2026, written before the Liquidity dataset was built; no label or result seen)
+
+- **Candidates are R197 fk_liq's "raw" signals.** R197's raw is LiquidityRules' own signal with its own rules only: room
+  (>= 1 index stop to the next level), no entry on the index's own expiry day, sessions of >= 300 index minutes. No wick,
+  straddle or FK gate is applied, and there is no walk (every signal is a row, not only those a one-position account would
+  take). This is how "every raw signal of the 10 books in R197 fk_liq" is read; the parity check is against that table.
+- **The span is whole, in three eras built with the same R196 / R29 code:** 1 Aug 2021 - 31 Dec 2023 on R198's tables
+  (r198cfg.setup_liq's lake), 1 Jan - 30 Jun 2024 built from the joined lake's 2024 files (index history from late Dec
+  2023), and 1 Jul 2024 - 13 Nov 2026 on R196's own tables and signals. The BANKNIFTY books need BANKNIFTY options for
+  2021 - 2023, which R198's lake does not hold: `opt_BANKNIFTY_WEEK_2021..2023` are copied from the Drive lake
+  (options_rolling_1m) and built with R196's code. The level logic of each era starts from that era's own history (as
+  R196 and R198 did).
+- **Charges.** Labels and reference nets use the charges in force on each day (`Costs("dated")`, R198's primary), because
+  the span crosses three charge regimes. The X1 net at today's rates (`Costs("app")`) is kept only for the parity check.
+- **Breadth for Liquidity** = how many of the five indices had a Liquidity signal (any of the 10 books, before any gate) on
+  the same side whose bar closed in the last 5 / 15 minutes (the signal itself counts).
+- **The app's exit reference.** R198's app engine (R186's, from 20 Nov 2024) is not built for these candidates here (it needs
+  R186's stores and a separate process); the reference column `app29_*` is R196's port of the app's Liquidity exits
+  (liq196sim.app: -15% stop, breakeven at +10% or +Rs 1,000, index stop, 20-minute +5% time stop, next level, failed break /
+  new liquidity, 15:10 square-off) on R29's engine, for every row. It is a reference only, never fitted on.
+- No other part of the plan changes.
