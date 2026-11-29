@@ -1,0 +1,47 @@
+id: r197-fk-robustness
+title: 'R197: Gemini''s FK robustness suite re-tested - Liquidity Parkinson / R72 semi-vol over ATM IV gates, window x threshold
+  grids, tie-breakers and a 6-quarter anchored walk-forward (Apr 2025 - Oct 2026), on R196''s rebuild of PR 19''s two arms'
+family: daily-filters
+date: '2026-11-29'
+doc: research/hunt/r197_gemini_catalogue/fk_liq/results/summary.md
+hypothesis: Gemini claims PR 19's two arms with the FK gates (Liquidity Parkinson-30 RV / ATM IV >= 0.60, R72 directional
+  semi-vol-30 / ATM IV >= 0.70) made 167 trades, 76.0% wins, +Rs 72,790 (2x +Rs 70,670), PF 1.80, DD Rs 12,789, day-t 2.86 on
+  Jan - Oct 2026 and that the gates are robust; checked with grids and a walk-forward that picks the gates only on earlier data
+data_version: Drive lake copied 29 Nov 2026, R195's join (lake_joined, Jul 2024 - 13 Nov 2026); R196's R29 option tables, straddle
+  and ATM IV grids in ~/.cache/iraalgo/r196; R197 tables in ~/.cache/iraalgo/r197
+period:
+  design: walk-forward training is anchored at 1 Jul 2024 and ends the day before each quarter; the grids are descriptive on
+    Jul 2024 - Dec 2025, Jan - Oct 2026 and 1 - 13 Nov 2026
+  holdout: 'OOS quarters Apr 2025 - Oct 2026 for the FK choice only (the arms'' other filters and X1 were chosen by PR 19 on all of
+    Jul 2024 - Oct 2026); 1 - 13 Nov 2026 (9 sessions) is the only period after it'
+instruments:
+- NIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+- BANKNIFTY
+features:
+- 'signal source: the index (R72 5-minute breadth breaks; Liquidity 5 / 15 / 30-minute pool-on-swing breaks); buy the ATM option'
+- 'context filter: Parkinson RV (Liquidity) or directional semi-vol (R72) of today''s 1-minute index bars over w minutes, divided
+  by ATM IV at the signal minute; causal, unknown fails'
+model_or_rule: R196's arms (R72 F1 pool = str + brk + wick; Liquidity UP-3) with the FK gate at windows 20 / 30 / 45 / 60 and
+  thresholds 0.40 - 1.00; P1 = one trade a day per arm until 13:30 (R196 combine), P2 = one shared position with tie-breakers
+  liq / r72 / fk; walk-forward picks the highest training day-t (>= 30 trades); R29 X1 exit, fills and Costs('app'), 1 lot
+settings: research/hunt/r197_gemini_catalogue/fk_liq/r197fk.py
+prereg: research/hunt/r197_gemini_catalogue/fk_liq/PREREG.md
+variants_tried: 109
+results:
+  summary: 'Gemini''s 167 is reproduced on N / win / net only as one shared position with R72 first on ties: 172 tr, 73.8%, Rs 74,293
+    (2x Rs 72,180), but PF 1.68, DD Rs 14,995, day-t 2.19 (claim 1.80 / 12,789 / 2.86); R196''s combine is 113 tr, 78.8%, Rs 65,230.
+    The published Liquidity 0.60 / 30 is the best of 52 configs on both design and Jan - Oct 2026 (a peak); Liquidity at 45 / 60
+    minutes loses (-Rs 4.6k to -Rs 14.7k in 2026) because it cannot trade before about 09:38. Walk-forward P1 Apr 2025 - Oct 2026:
+    187 tr, 74.9%, Rs 1,04,934 (2x Rs 1,02,642), PF 2.28, DD Rs 9,828, day-t 4.23 vs fixed 220 tr, Rs 1,31,385, t 4.92 (gap
+    Rs 26,451, 20%) and no FK 304 tr, 68.1%, Rs 83,820, t 2.45. Walk-forward P2: 279 tr, 72.0%, Rs 1,05,133, PF 1.62, t 2.84 vs
+    fixed Rs 1,57,170 (gap 33%) and no FK Rs 1,08,030. 1 - 13 Nov 2026: 2 - 5 trades, WF P1 -Rs 4,946, fixed -Rs 5,013.'
+  costs: Costs('app') charges (BSE for SENSEX), R29 liquidity-aware fills (5 bps + 1/2/4-tick half-spread; stops 10 bps and 2x
+    ticks); 2x = twice the half-spread on the same entries
+holdout_read: true
+verdict: inconclusive
+notes: The FK gates keep a positive walk-forward record, but 20 - 33% of the published in-sample profit is threshold choice, and
+  in the shared-account reading the gate adds win rate and PF, not money. The walk-forward quarters are still inside PR 19's
+  own sample for every other rule, so no gate is passed. Nothing in the app changes.
