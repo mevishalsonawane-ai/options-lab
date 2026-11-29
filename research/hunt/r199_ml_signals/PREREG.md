@@ -116,3 +116,76 @@ splits are not changed after any result is seen.
   from the R186 candidate with the same index, day, entry minute, side and book (none found: no index exits, flagged
   `app_fx_matched`). Before 20 Nov 2024 it is missing. `app29_*` (R196's port on R29's engine, every row) is kept beside
   it. Both are references only, never fitted on.
+
+## Amendment C (models, 29 Nov 2026, written before any model was fitted and before any out-of-sample number was computed)
+
+The plan's label, splits, models, sizing use, baseline, exits and pass bar are unchanged. This fixes only what the plan
+left open. Code: `models/r199models.py` (pieces) and `models/r199study.py` (the run).
+
+**Inputs.**
+- R72: the 33 `f_*` columns. `f_index` becomes 4 one-hot columns (NIFTY, FINNIFTY, MIDCPNIFTY, SENSEX), `f_side` is 1 for a
+  call and 0 for a put; `f_era`, `f_weekday`, `f_monthly` stay numeric.
+- Liquidity: the 37 features of `liqfeatures.FEATURES`, plus the identity columns the plan names: the index (`und`, 5 one-hot
+  columns) and `side` (+1 / -1). Era is already in (`era_post`); the book's timeframe is `book_minutes`.
+- The label is `y` only. No reference net, no other label and no 1-ITM column is ever an input or a fitting target.
+
+**Folds.** Trading calendar = the sorted union of the days that have a row in either dataset (a trading
+day missing from that union can only make the embargo longer, never shorter). For test year Y the training fold is every
+row whose day is before the 5th-last calendar day before 1 Jan Y (the last 5 trading days before Y are dropped); the test set is every row of Y (2026:
+1 Jan - 31 Oct). 1 - 13 Nov 2026 is a fifth fold of the same kind (train on every row before 1 Nov 2026 less the last 5
+trading days of Oct), reported apart and never in the pass bar.
+
+**Inner validation slice.** The last 20% of the training fold's distinct days (by date; no day is split) is the inner
+validation slice; the rest is the inner training part. No embargo between them (labels end the same day). Hyper-parameters
+(and the number of boosting iterations / epochs) are chosen on that slice by its AUC (HGB's iteration count by its log-loss,
+below); then the model is refitted on the WHOLE training fold with the chosen settings, and that refitted model scores the
+test year. Imputation, scaling and the tercile cut-offs are always fitted on the rows the model is fitted on (inner training
+part while choosing, the whole training fold for the final model) and never see a test row.
+
+**Missing values.**
+- M1 (trees): native NaN handling of HistGradientBoosting; no imputation, no flags.
+- M0 and M2: for every input column with any NaN in the fold's training rows, a 0/1 missing flag is added; then each column's
+  NaN is filled with its training median (0 if all missing), standardised with the training mean / sd and clipped to +-6
+  (R197's `Scaler`, applied after the flags are added).
+
+**Grids (fixed).**
+- M0: `LogisticRegression(penalty="l2", solver="lbfgs", max_iter=5000)`, C in {0.01, 0.1, 1.0}.
+- M1: `HistGradientBoostingClassifier(learning_rate=0.05, max_iter=500, early_stopping=False, random_state=199)`,
+  max_leaf_nodes in {7, 15, 31} x min_samples_leaf in {20, 80}. Early stopping: for each grid point the iteration count is
+  the one (1 - 500) with the lowest inner-validation log-loss (staged predictions); the grid point is then chosen by the
+  inner-validation AUC at that count. The final model is refitted on the whole fold with that grid point and count.
+- M2: R197's `ResMLP` (imported, unchanged), seeds 0, 1, 2 averaged, lr 1e-3, batch 64, at most 300 epochs, patience 30 on
+  the inner-validation AUC (R197's own `fit`); l2 in {1e-4, 1e-3, 1e-2}, chosen by the 3-seed ensemble's inner-validation
+  AUC. Final: each seed is retrained on the whole fold for its own best epoch + 1 epochs (the class's own `step` / `grads`),
+  same seed.
+
+**Scores and lots.** Tercile cut-off = the 1/3 quantile of the final model's scores on its own training fold. A test row
+scoring below it gets 1 lot, the rest 2 lots (sized). Skip (secondary): below it 0 lots, the rest 2.
+
+**Money.** Every money figure is a sum over candidates: candidates overlap within a day (raw signals, no walk, no one-position
+rule), so the totals are a ranking test, not an account. Sized net of a row = its 1-lot reference net at 2x cost x its lots
+(R198's convention). Exits: the app's (R72 `ref_app_2x`, Liquidity `app_net_2x`, R198's app engine, both from 21 Nov 2024) and
+X4 (`ref_x4_2x`, `x4_net_2x`). X1 (`ref_x1_2x`, `x1_net_2x`) and, for Liquidity, `app29_net_2x` (R196's port of the app's
+exits, every row) are references only, outside the pass bar and the BH family. Baseline = every candidate of the same test
+year and exit at the sized system's average lots over those same rows (so both use the same total lots); the skip variant
+has its own baseline at its own average lots. Rows without a net under an exit are left out of that exit only.
+PF = sum of winning rows / |sum of losing rows|. Max drawdown and worst month are on the daily totals in date order (pooled:
+the test years concatenated). The 1 - 13 Nov fold uses the same rules.
+
+**Pass bar, read exactly as written.** A cell is (arm, model, exit) for exit in {app, X4}: 12 cells.
+1. Pooled out-of-sample AUC of `y` over the four test years (all test rows; it does not depend on the exit), with a 2,000-draw
+   day-cluster bootstrap (seed 199): the 2.5% bound must be above 0.52.
+2. Sized net > baseline net in at least 3 of the 4 test years under the cell's exit. A test year with no row priced under
+   that exit counts as NOT beaten. So under the app's exits, which start 21 Nov 2024, 2023 cannot count and the cell must
+   beat the baseline in all three of 2024 (21 Nov - 31 Dec only), 2025 and 2026. Under X4 every year counts.
+3. Day-level t of (sized - baseline) over the pooled test rows of that exit (one value per day with a priced row) >= 2.0,
+   and BH q <= 0.10 over the 12 cells, from the one-sided p (Student t, n - 1 df) of that t.
+4. Pooled max drawdown of the sized system no worse (no larger) than the baseline's, under that exit.
+- A model passes for an arm only under the exit whose cell passes all four. Only a pass under the app's exits could go to
+  the app (as a logged-only shadow switch, off by default, with Boss's choice); a pass under X4 alone is reported as a lead
+  that needs X4 itself first. If no cell passes, the verdict is "rejected".
+
+**What is fixed for reporting.** Per arm and model: per-year and pooled AUC (with the bootstrap on the pooled one), and per
+year and pooled for each exit (app, X4, X1, and Liquidity's app29): sized, baseline and skip net, PF, max drawdown, worst
+month, rows and average lots. The 1 - 13 Nov fold the same, apart. Models and test predictions are kept in
+`~/.cache/iraalgo/r199/models/` (outside git).
