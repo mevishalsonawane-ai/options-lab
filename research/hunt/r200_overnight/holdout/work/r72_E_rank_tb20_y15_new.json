@@ -1,0 +1,29 @@
+{
+ "variant": "E_rank_tb20_y15_new|size3|h15",
+ "rows": 3502,
+ "trained_before": "2026-01-01 less 5 trading days",
+ "sized": {
+  "rows": 3502,
+  "net": 254904.33,
+  "pf": 1.079,
+  "max_dd": 456887.3,
+  "worst_month": -145374.67,
+  "worst_month_at": "2026-03"
+ },
+ "base": {
+  "rows": 3502,
+  "net": 46880.7,
+  "pf": 1.014,
+  "max_dd": 540145.85,
+  "worst_month": -211632.79,
+  "worst_month_at": "2026-03"
+ },
+ "diff": 208023.63,
+ "t": {
+  "days": 209,
+  "t": 2.957,
+  "p": 0.0017339361034942316,
+  "mean": 995.33
+ },
+ "avg_lots": 1.6262
+}
