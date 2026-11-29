@@ -1,0 +1,36 @@
+id: r197-scan-bollinger
+title: 'R197 scans (suite 5): Gemini''s Sentinel 6-kill test of a Bollinger Band (25, 2.25 SD) breakout on 5 indices, ATM
+  option, X1 / X4, Jul 2024 - 13 Nov 2026'
+family: patterns-indicators
+date: '2026-11-29'
+doc: research/hunt/r197_gemini_catalogue/scans/results/summary.md
+hypothesis: Gemini reported it "quantified" whether a BB(25, 2.25) breakout survives six kill tests (cost stress, X1 vs X4,
+  a 49-cell surface, design vs holdout sign, 100 random twins); rebuilt here with a pass / fail per test
+data_version: Drive lake copied 29 Nov 2026, R195's join (lake_joined, ends 13 Nov 2026); R196's R29 tables in
+  ~/.cache/iraalgo/r196/r29
+period:
+  design: 1 Jul 2024 - 31 Dec 2025 (Gemini's split; nothing fitted, the base cell is Gemini's)
+  holdout: 1 Jan - 31 Oct 2026 (read by many earlier studies, weak); 1 - 13 Nov 2026 (9 sessions) the only out-of-sample days
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index''s own 5-minute closes (Bollinger Band, population SD, fresh close beyond a band); secondary on
+  raw 1-minute closes'
+model_or_rule: ATM option at the next minute's open, R29 exits X1 (Boss's lock) / X4, one open trade per index, 3 a day
+settings: research/hunt/r197_gemini_catalogue/scans/scancfg.py
+prereg: research/hunt/r197_gemini_catalogue/scans/PREREG.md
+variants_tried: 51
+results:
+  summary: 'Base cell X1, Jul 2024 - Oct 2026: 6,359 trades, 52.4% win, -Rs 3,27,993, PF 0.92, day-t -1.68 (design 4,107 tr
+    -Rs 3,35,381; Jan - Oct 2026 2,252 tr +Rs 7,389; 1 - 13 Nov 96 tr +Rs 12,197). Kill tests: cost FAIL (2x -Rs 8.83 lakh,
+    3x -Rs 14.39 lakh), X1 vs X4 FAIL (X4 +Rs 2,17,571 on 6,313), surface FAIL (11 of 49 cells > 0), design vs holdout FAIL,
+    twins PASS (above all 100; twins median -Rs 8.72 lakh), survives all FAIL. 1-minute bars: 8,674 tr -Rs 8.80 lakh.'
+  costs: R29 fills (Fills liq) and Costs app, 1 lot; cost stress = half-spread and charges x2 / x3
+holdout_read: true
+verdict: rejected
+notes: Gemini gave no numbers, only that it was quantified. BH across the 95 R197 scan variants; no BB cell passes. Nothing in
+  the app changes.
