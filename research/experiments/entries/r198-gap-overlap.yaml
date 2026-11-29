@@ -1,0 +1,49 @@
+id: r198-gap-overlap
+title: 'R198: why R196 is 15-20% below PR 19 (assumption waterfall), and R72 + Liquidity under one account-wide position'
+family: diagnosis
+date: '2026-11-29'
+doc: research/hunt/r198_gap_overlap/results/summary.md
+hypothesis: R196's gap to PR 19's claims (R72 B2x Rs 1,83,508 vs Rs 2,11,404; Liquidity A Rs 97,177 vs Rs 1,20,233) comes
+  from assumptions PR 19 never stated (fill minute, charges, slippage, lot size, time stop, strike); and one open position
+  across the whole account changes the two-arm combine (PR19, PR19+FK)
+data_version: R196's caches (Drive lake copied 29 Nov 2026, joined to 13 Nov 2026; R29 option tables, signals, straddle and
+  IV grids); no data after 13 Nov 2026
+period:
+  design: 1 Jul 2024 - 31 Oct 2026 for the waterfall (PR 19's own window, in sample); 1 Jul 2024 - 31 Dec 2025 and 1 Jan - 31
+    Oct 2026 for the combine, both in PR 19's sample
+  holdout: 1 - 13 Nov 2026 (9 sessions) is the only period after PR 19's window; read once, 3 - 7 trades
+instruments:
+- NIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (R72: five indices'' 5-minute Donchian breadth breaks; Liquidity: 5 / 15 / 30-minute pool sweeps);
+  buy the ATM option'
+- 'context filters: straddle_vs_0920 and ATM IV (FK), causal, as R196'
+model_or_rule: R196's R72 B2x / F1 and Liquidity A / FK unchanged, with a re-implemented X1 simulator that equals R196's at
+  the base settings; switches - fill at the signal minute's close, dated charges, 1-tick slippage, today's lots, no time stop,
+  1-ITM; sensitivities - gross, zero slippage, 30 / 90-minute time stop, start 28 Nov 2024. Task B - strict one position across
+  both arms (Liquidity first on the same minute), one trade a day per arm, entries until 13:30, R72 Rs 40k up to 2 lots,
+  Liquidity Rs 50k up to 5
+settings: research/hunt/r198_gap_overlap/r198run.py
+prereg: research/hunt/r198_gap_overlap/PREREG.md
+variants_tried: 38
+results:
+  summary: 'Waterfall (Jul 2024 - Oct 2026, 1 lot) - fill at the signal minute''s close alone adds Rs 52,268 to R72 (gap Rs 27,896;
+    the next open is 0.28% / ~Rs 50 a lot dearer on average, 1,183 breaks) and Rs 11,527 to Liquidity (gap Rs 23,056); dated
+    charges +Rs 4,739 / +Rs 1,791; 1-tick slippage +Rs 18,959 / +Rs 4,608; today''s lots -Rs 4,466 / +Rs 3,876. Liquidity after these
+    four: 308 tr, 69.8%, Rs 1,18,979, PF 1.75 vs the claim 292 / 68.8% / Rs 1,20,233 / PF 1.90; R72 overshoots (Rs 2,40,515 vs Rs
+    2,11,404). No time stop and 1-ITM push win rates to ~80% / ~73%, away from the claim (PR 19 most likely kept 60 min and ATM).
+    Period start 28 Nov 2024 lowers both (-Rs 5,857 / -Rs 6,776). Strict one position, 1 lot - PR19 Jul 2024 - Dec 2025 247 tr
+    64.4% Rs 83,454 PF 1.67 (per arm 268 / 62.7% / Rs 58,858 / PF 1.40); Jan - Oct 2026 149 tr 71.8% Rs 46,754 PF 1.55 (per arm 167 /
+    71.9% / Rs 44,526); 1 - 13 Nov 6 tr -Rs 4,235. PR19+FK 2024-25 199 tr 72.4% Rs 1,13,640 PF 2.48 (per arm Rs 97,032); Jan - Oct 2026
+    103 tr 76.7% Rs 54,396 PF 2.18 (per arm 113 / 78.8% / Rs 65,230); 1 - 13 Nov 3 tr -Rs 5,013.'
+  costs: Base = R196 (R29 fills - 5 bps + 1/2/4-tick half-spread by volume, stops 10 bps and 2x ticks; Costs('app'); lot in force
+    on the day); the switches are listed in model_or_rule; sized nets = 1-lot net x lots
+holdout_read: true
+verdict: inconclusive
+notes: A diagnosis, not a test - PR 19 stated almost none of its assumptions, so each switch is a reading. R196's assumptions are
+  the more realistic ones (a fill at the signal minute's close is not tradable; today's charges are what trades pay now). The
+  combine is in PR 19's own sample; no gate, no BH decision; nothing in the app changes. Liquidity lists with the exit minute are
+  in ~/.cache/iraalgo/r198_gap (outside git).
