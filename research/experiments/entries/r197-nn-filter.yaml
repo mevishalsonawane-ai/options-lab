@@ -1,0 +1,36 @@
+id: r197-nn-filter
+title: 'R197: Gemini''s 3-seed NumPy ResMLP trade filter (d -> 48 -> 48 + skip -> 1) vs logistic regression on R196''s R72
+  lists (raw, PR 19, PR 19 + FK), train Jul 2024 - Jun 2025, validate Jul - Dec 2025, holdout Jan - Oct 2026'
+family: ml
+date: '2026-11-29'
+doc: research/hunt/r197_gemini_catalogue/expiry_nn/results/summary.md
+hypothesis: Gemini claims the NN lifts raw R72's holdout P&L from +Rs 12,708 to +Rs 51,386 (AUC 0.571) and that on the filtered
+  pools its holdout AUC is below 0.5 (0.414 - 0.473) and it loses to the plain rules
+data_version: R196's R72 trade lists (A0, B0, B2x, D, F1, FD) and R29 index tables (lake joined to 13 Nov 2026); India VIX 1-minute
+period:
+  design: train 1 Jul 2024 - 30 Jun 2025; validation 1 Jul - 31 Dec 2025 (early stop, keep quantile)
+  holdout: 1 Jan - 31 Oct 2026 read once (flag file); 1 - 13 Nov 2026 reported separately
+instruments:
+- NIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the traded index''s own minutes up to the signal minute (returns, ATR, bar shape, day move, gap, realised
+  vol, room to the day''s high / low), break strength, side, minute, DTE, India VIX; look-ahead guard in test_r197.py'
+model_or_rule: ResMLP 48-48 with skip, ReLU, BCE + L2 1e-3, Adam, 3 seeds averaged; L2 logistic baseline; keep score >= the
+  validation quantile q chosen on validation net
+settings: research/hunt/r197_gemini_catalogue/expiry_nn/r197nnstudy.py
+prereg: research/hunt/r197_gemini_catalogue/expiry_nn/PREREG.md
+variants_tried: 12
+results:
+  summary: 'Holdout ResMLP AUC (day-bootstrap 95% CI): A0 raw 0.542 [0.506, 0.577], B0 raw 0.605 [0.571, 0.638], B2x 0.566
+    [0.498, 0.634], D 0.587, F1 0.539, FD 0.594 (filtered CIs all include 0.5; N 59-354). Kept vs all net: A0 Rs 3,32,357 (642
+    tr) vs Rs 4,12,990 (1,752); B0 Rs 1,39,716 vs Rs 1,55,936; B2x Rs 95,477 vs Rs 1,25,811; D Rs 36,435 vs Rs 33,550; F1 Rs 94,272
+    vs Rs 1,15,539; FD Rs 34,448 vs Rs 38,049. Logistic similar. BH (12 cells): A0 and B0 ResMLP AUC q <= 0.04.'
+  costs: R196's lists (R29 fills, Costs app, 1 lot); the filter only drops trades
+holdout_read: true
+verdict: rejected
+notes: A small real ranking signal on the raw pools reproduces, but dropping trades lost money in 5 of 6 pools; filtered-pool AUC
+  is not below 0.5 as Gemini said, just indistinguishable from it. Gemini's +Rs 12,708 raw baseline matches none of R196's lists.
+  Research only; nothing in the app changes.

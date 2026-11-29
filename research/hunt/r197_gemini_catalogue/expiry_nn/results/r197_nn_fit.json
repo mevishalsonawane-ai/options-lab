@@ -1,0 +1,278 @@
+{
+ "_meta": {
+  "written": "2026-11-29T19:49:04.679758+00:00",
+  "features": [
+   "ret1",
+   "ret3",
+   "ret6",
+   "ret12",
+   "day_move",
+   "gap",
+   "bar_range_atr",
+   "body",
+   "opp_wick",
+   "brk",
+   "atr_pct",
+   "rv30",
+   "ext_atr",
+   "room_atr",
+   "prev_range",
+   "minute",
+   "side",
+   "dte",
+   "dte0",
+   "vix",
+   "vix_chg",
+   "is_NIFTY",
+   "is_FINNIFTY",
+   "is_MIDCPNIFTY",
+   "is_SENSEX"
+  ],
+  "splits": {
+   "train": [
+    "2024-07-01",
+    "2025-06-30"
+   ],
+   "val": [
+    "2025-07-01",
+    "2025-12-31"
+   ],
+   "holdout": [
+    "2026-01-01",
+    "2026-10-31"
+   ],
+   "nov": [
+    "2026-11-01",
+    "2026-11-13"
+   ]
+  }
+ },
+ "A0": {
+  "train_n": 1883,
+  "val_n": 1032,
+  "train_win": 0.3813,
+  "val_win": 0.4477,
+  "val_all_net": 5435,
+  "resmlp": {
+   "train_auc": 0.7325,
+   "val": {
+    "auc": 0.5837,
+    "lo": 0.5407,
+    "hi": 0.6247,
+    "p_le_half": 0.0,
+    "n": 1032
+   },
+   "keep_q": 0.8,
+   "val_kept_net": 75627,
+   "val_kept_n": 207,
+   "best_epochs": [
+    8,
+    9,
+    10
+   ]
+  },
+  "logit": {
+   "train_auc": 0.6234,
+   "val": {
+    "auc": 0.5704,
+    "lo": 0.5266,
+    "hi": 0.6109,
+    "p_le_half": 0.001,
+    "n": 1032
+   },
+   "keep_q": 0.8,
+   "val_kept_net": 75565,
+   "val_kept_n": 207
+  }
+ },
+ "B2x": {
+  "train_n": 399,
+  "val_n": 142,
+  "train_win": 0.5865,
+  "val_win": 0.5423,
+  "val_all_net": 15927,
+  "resmlp": {
+   "train_auc": 0.7644,
+   "val": {
+    "auc": 0.599,
+    "lo": 0.511,
+    "hi": 0.6915,
+    "p_le_half": 0.0115,
+    "n": 142
+   },
+   "keep_q": 0.5,
+   "val_kept_net": 23247,
+   "val_kept_n": 71,
+   "best_epochs": [
+    10,
+    3,
+    13
+   ]
+  },
+  "logit": {
+   "train_auc": 0.7224,
+   "val": {
+    "auc": 0.5528,
+    "lo": 0.4582,
+    "hi": 0.6436,
+    "p_le_half": 0.137,
+    "n": 142
+   },
+   "keep_q": 0.2,
+   "val_kept_net": 21312,
+   "val_kept_n": 113
+  }
+ },
+ "D": {
+  "train_n": 97,
+  "val_n": 50,
+  "train_win": 0.567,
+  "val_win": 0.54,
+  "val_all_net": 2898,
+  "resmlp": {
+   "train_auc": 0.9636,
+   "val": {
+    "auc": 0.7585,
+    "lo": 0.6158,
+    "hi": 0.8785,
+    "p_le_half": 0.0,
+    "n": 50
+   },
+   "keep_q": 0.6,
+   "val_kept_net": 11225,
+   "val_kept_n": 20,
+   "best_epochs": [
+    77,
+    12,
+    12
+   ]
+  },
+  "logit": {
+   "train_auc": 0.8515,
+   "val": {
+    "auc": 0.6973,
+    "lo": 0.5416,
+    "hi": 0.8263,
+    "p_le_half": 0.0055,
+    "n": 50
+   },
+   "keep_q": 0.6,
+   "val_kept_net": 13249,
+   "val_kept_n": 20
+  }
+ },
+ "F1": {
+  "train_n": 280,
+  "val_n": 110,
+  "train_win": 0.6393,
+  "val_win": 0.5636,
+  "val_all_net": 22411,
+  "resmlp": {
+   "train_auc": 0.9243,
+   "val": {
+    "auc": 0.6398,
+    "lo": 0.5441,
+    "hi": 0.7347,
+    "p_le_half": 0.0015,
+    "n": 110
+   },
+   "keep_q": 0.2,
+   "val_kept_net": 29888,
+   "val_kept_n": 88,
+   "best_epochs": [
+    60,
+    14,
+    16
+   ]
+  },
+  "logit": {
+   "train_auc": 0.7681,
+   "val": {
+    "auc": 0.6552,
+    "lo": 0.5396,
+    "hi": 0.7554,
+    "p_le_half": 0.003,
+    "n": 110
+   },
+   "keep_q": 0.2,
+   "val_kept_net": 28019,
+   "val_kept_n": 88
+  }
+ },
+ "FD": {
+  "train_n": 80,
+  "val_n": 40,
+  "train_win": 0.6625,
+  "val_win": 0.6,
+  "val_all_net": 9151,
+  "resmlp": {
+   "train_auc": 0.9937,
+   "val": {
+    "auc": 0.7734,
+    "lo": 0.594,
+    "hi": 0.9173,
+    "p_le_half": 0.002,
+    "n": 40
+   },
+   "keep_q": 0.4,
+   "val_kept_net": 19074,
+   "val_kept_n": 24,
+   "best_epochs": [
+    104,
+    4,
+    72
+   ]
+  },
+  "logit": {
+   "train_auc": 0.8728,
+   "val": {
+    "auc": 0.7266,
+    "lo": 0.5417,
+    "hi": 0.8849,
+    "p_le_half": 0.0105,
+    "n": 40
+   },
+   "keep_q": 0.4,
+   "val_kept_net": 15793,
+   "val_kept_n": 24
+  }
+ },
+ "B0": {
+  "train_n": 1901,
+  "val_n": 1031,
+  "train_win": 0.4982,
+  "val_win": 0.5063,
+  "val_all_net": 5902,
+  "resmlp": {
+   "train_auc": 0.762,
+   "val": {
+    "auc": 0.6342,
+    "lo": 0.5956,
+    "hi": 0.6732,
+    "p_le_half": 0.0,
+    "n": 1031
+   },
+   "keep_q": 0.8,
+   "val_kept_net": 45746,
+   "val_kept_n": 207,
+   "best_epochs": [
+    4,
+    15,
+    11
+   ]
+  },
+  "logit": {
+   "train_auc": 0.6907,
+   "val": {
+    "auc": 0.6146,
+    "lo": 0.5743,
+    "hi": 0.6551,
+    "p_le_half": 0.0,
+    "n": 1031
+   },
+   "keep_q": 0.2,
+   "val_kept_net": 35377,
+   "val_kept_n": 825
+  }
+ }
+}
