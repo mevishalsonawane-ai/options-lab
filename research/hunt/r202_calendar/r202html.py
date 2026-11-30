@@ -27,8 +27,16 @@ def daily(trades: dict) -> dict:
     return {d: {a: [round(v[0]), v[1], v[2]] for a, v in out[d].items()} for d in sorted(out)}
 
 
-def build(days: dict) -> str:
-    return TEMPLATE.replace("__DATA__", json.dumps(days, separators=(",", ":")))
+TITLE = "R51, R72 and Liquidity 15+5: every trading day, 20 Nov 2024 to 13 Nov 2026"
+SUB = ("A backtest of the arms as the app runs them today: R186's engine, the app's exits (R51 and R72 with the R151 picker, "
+       "breakeven at +10% and the Rs 500 step lock; Liquidity with breakeven at +10% or +Rs 1,000), real option prices, "
+       "Zerodha charges, 1 lot. Signals are read on the index and only the option is bought. These are research numbers, "
+       "not your account. Built 30 Nov 2026.")
+
+
+def build(days: dict, title: str = TITLE, sub: str = SUB, extra: str = "") -> str:
+    return (TEMPLATE.replace("__DATA__", json.dumps(days, separators=(",", ":"))).replace("__TITLE__", title)
+            .replace("__SUB__", sub).replace("__EXTRA__", extra))
 
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -36,7 +44,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R51, R72 and Liquidity: day by day, Nov 2024 - Nov 2026</title>
+<title>__TITLE__</title>
 <style>
 .viz-root {
   color-scheme: light;
@@ -114,11 +122,9 @@ table.mt th { color: var(--text-secondary); font-weight: 600; }
 </head>
 <body>
 <div class="viz-root">
-<h1>R51, R72 and Liquidity 15+5: every trading day, 20 Nov 2024 to 13 Nov 2026</h1>
-<p class="sub">A backtest of the arms as the app runs them today: R186's engine, the app's exits (R51 and R72 with the R151
-picker, breakeven at +10% and the Rs 500 step lock; Liquidity with breakeven at +10% or +Rs 1,000), real option prices,
-Zerodha charges, 1 lot. Signals are read on the index and only the option is bought. These are research numbers, not your
-account. Built 30 Nov 2026.</p>
+<h1>__TITLE__</h1>
+<p class="sub">__SUB__</p>
+__EXTRA__
 
 <div class="filters" role="group" aria-label="Arm">
   <span>Show:</span>
