@@ -1,0 +1,51 @@
+{
+ "rows_r200": 57715,
+ "rows_r203": 57715,
+ "missing": 0,
+ "extra": 0,
+ "nets_rows_to_2025": 32766,
+ "found": 32766,
+ "nets": {
+  "ref_own_1x": {
+   "compared": 32766,
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0
+  },
+  "ref_own_1x_itm1": {
+   "compared": 30642,
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0
+  },
+  "ref_own_2x": {
+   "compared": 32766,
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0
+  },
+  "ref_own_2x_itm1": {
+   "compared": 30642,
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0
+  },
+  "ref_x4_1x": {
+   "compared": 32766,
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0
+  },
+  "ref_x4_1x_itm1": {
+   "compared": 30642,
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0
+  },
+  "ref_x4_2x": {
+   "compared": 32766,
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0
+  },
+  "ref_x4_2x_itm1": {
+   "compared": 30642,
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0
+  }
+ },
+ "written": "2026-11-30T17:17:44.260623+00:00"
+}
