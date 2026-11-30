@@ -98,16 +98,21 @@ def summary(res: dict, start: float = START) -> dict:
     by_day = defaultdict(float)
     for t in tr:
         by_day[t["day"]] += t["net_k"]
-    eq, peak, dd, ddp = start, start, 0.0, 0.0
+    eq, peak, dd, ddp, low, pk_day, worst = start, start, 0.0, 0.0, (start, ""), "", ("", "", 0.0, 0.0)
     for d in sorted(by_day):
         eq += by_day[d]
-        peak = max(peak, eq)
+        if eq > peak:
+            peak, pk_day = eq, d
         dd = max(dd, peak - eq)
-        ddp = max(ddp, (peak - eq) / peak)
+        if (peak - eq) / peak > ddp:
+            ddp, worst = (peak - eq) / peak, (pk_day, d, peak, eq)
+        if eq < low[0]:
+            low = (eq, d)
     lots = Counter(t["lots_k"] for t in tr)
     return dict(final=round(res["final"]), profit=round(res["final"] - start), trades=len(tr),
                 skipped=res["skipped"], lots={str(k): lots[k] for k in sorted(lots)},
-                max_dd=round(dd), max_dd_pct=round(100 * ddp, 1),
+                max_dd=round(dd), max_dd_pct=round(100 * ddp, 1), low=[round(low[0]), low[1]],
+                worst_fall=[worst[0], worst[1], round(worst[2]), round(worst[3])],
                 by_arm={a: round(sum(t["net_k"] for t in tr if t["arm"] == a)) for a in ("R51", "R72", "LIQ")})
 
 
@@ -120,7 +125,7 @@ def main():
     sm = {m: summary(r) for m, r in res.items()}
     (HERE / "results").mkdir(exist_ok=True)
     (HERE / "results" / "account.json").write_text(json.dumps(sm, indent=1))
-    c = sm["compound"]
+    c, f = sm["compound"], sm["fixed"]
     sub = ("One shared account of Rs 50,000 runs R51, R72 and Liquidity 15+5 together, with the lots setting at 3. Each buy "
            "takes 3 lots if the free cash pays for them, else 2, else 1 (Boss's 4 Nov rule). Free cash = Rs 50,000 + every "
            "rupee won or lost so far (compounding) - the premium still tied up in open positions. A trade that cannot pay "
@@ -132,7 +137,11 @@ def main():
              f'<div>Max drawdown<br><b style="font-size:20px">₹{c["max_dd"]:,} ({c["max_dd_pct"]}%)</b></div>'
              f'<div>Trades at 3 / 2 / 1 lots<br><b style="font-size:20px">{c["lots"].get("3", 0):,} / {c["lots"].get("2", 0):,} / '
              f'{c["lots"].get("1", 0):,}</b></div>'
-             f'<div>Skipped (no cash for 1 lot)<br><b style="font-size:20px">{sum(c["skipped"].values()):,}</b></div></div>')
+             f'<div>Skipped (no cash for 1 lot)<br><b style="font-size:20px">{sum(c["skipped"].values()):,}</b></div>'
+             f'<div style="flex-basis:100%;color:var(--neg-4)">Warning: the account rose to ₹{c["worst_fall"][2]:,} by '
+             f'{c["worst_fall"][0]}, then fell to ₹{c["worst_fall"][3]:,} by {c["worst_fall"][1]}, a fall of '
+             f'{c["max_dd_pct"]}% in about six weeks, at 3 lots. A slightly worse run would have left too little cash to '
+             f'keep trading. Without compounding (profit set aside, cash fixed at ₹50,000) it ends at ₹{f["final"]:,}.</div></div>')
     html = H.build(daily(res["compound"]["trades"]), title="₹50,000 account, lots setting 3, compounding: R51, R72 and "
                    "Liquidity 15+5, 20 Nov 2024 to 13 Nov 2026", sub=sub, extra=extra)
     html = html.replace("Running total</h2>", "Running total (profit on top of the ₹50,000)</h2>")
