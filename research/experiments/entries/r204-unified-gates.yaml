@@ -1,0 +1,30 @@
+id: r204-unified-gates
+title: 'R204: a pasted claim tested: unified R72 5m + Liquidity 15 / 30m books with zero-ML gates (break >= 0.5 ATR, FK >= 0.70 / 0.60, entries <= 13:30), one position, X1 exit, "71.6 - 73% wins, Rs 1.3 lakh at 1 lot / Rs 2.7 lakh up to 3 lots"'
+family: patterns-indicators
+date: '2026-11-30'
+doc: research/hunt/r204_unified_gates/results/r204.json
+hypothesis: 'The pasted table holds on 21 Nov 2024 - 31 Oct 2026 (e.g. Unified all 5 at 1 lot: 359 trades, 71.6% won, +Rs 1,32,894, DD -Rs 14,520; up to 3 lots within Rs 50k: +Rs 2,77,227), and the same frozen rules stay profitable on 2021 - 2023 (2x net > 0, day t >= 2, win within 10 points of in-sample)'
+data_version: R196 tables (joined Drive lake, Jul 2024 - 13 Nov 2026) and R199's era-a tables (R198's 2021 - 2023 four indices + BANKNIFTY options); R186 stores for the app's exits (20 Nov 2024 on); no data after 13 Nov 2026
+period:
+  design: 'no fitting: the claim''s fixed rules (PREREG.md + Amendment A), read on the claim window 21 Nov 2024 - 31 Oct 2026 (split 21 Nov 2024 - Dec 2025 and Jan - Oct 2026); 1 - 13 Nov 2026 apart'
+  holdout: '1 Aug 2021 - 31 Dec 2023 (never used to choose these gates), read once (results/UNSEEN_READ 2026-11-30T17:49:46Z)'
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (R72: the five indices'' 5-minute breadth Donchian break; Liquidity: the 15 / 30-minute pool-on-swing break); only the ATM option is bought'
+- 'gates (R196 definitions): break strength >= 0.50, opposing wick < 0.35, straddle_vs_0920 > 0, FK semi-vol 30 / ATM IV >= 0.70 (R72), FK Parkinson 30 / ATM IV >= 0.60 (Liquidity), entry <= 13:30'
+- 'account: strict one position across both arms (Liquidity first on a tie), cost cap Rs 50,000; 1 lot, or the most of 3 / 2 / 1 lots within Rs 50,000'
+model_or_rule: 'fixed rules; R29 X1 (-30%; Rs 1,000 lock, trail best close - Rs 500 a lot; 60 min) on R198''s simulator, next minute''s open, R29 fills, dated charges, 1x and 2x half-spread; R198''s waterfall for the gap; the app''s exits on R198''s app engine (fixed entries, no re-walk)'
+settings: research/hunt/r204_unified_gates/r204cfg.py
+prereg: research/hunt/r204_unified_gates/PREREG.md
+variants_tried: 78
+results:
+  summary: 'Does not reproduce and fails the unseen years. Claim window, 1 lot: Unified all 5 597 trades, 62.7% won, +Rs 35,831 (2x +Rs 28,149), DD Rs 35,955, day t 0.71 (claim 359, 71.6%, +Rs 1,32,894); Unified Ex-BN 535, 64.1%, +Rs 55,079, t 1.31 (claim 311, 73.0%, +Rs 1,28,465); up to 3 lots all 5 +Rs 1,26,067, DD Rs 78,916 (claim +Rs 2,77,227, DD Rs 30,912). Enhanced Liquidity is the closest (124, 71.0%, +Rs 44,656, t 1.76 vs 146, 71.2%, +Rs 75,056); Enhanced R72 468, 62.6%, +Rs 21,747; Baseline 1,390, 56.3%, -Rs 73,271. R198 waterfall: fills at the signal close and 1-tick slippage add Rs 11k - 77k a row (still short of every claimed net); post hoc, dropping the 60-minute time stop and buying 1-ITM lifts wins to 72 - 73% and one trade a day per arm brings trades near the claim (Unified all 5: 383, 73.9%, +Rs 1,04,939), all on assumptions a live trade cannot have or that the claim does not state. 2021 - 2023 (unseen): every row fails (Unified all 5: 447 trades, 47.0%, -Rs 16,284, 2x -Rs 19,666; Ex-BN 389, 45.2%, -Rs 44,718; Enhanced Liquidity 61, 47.5%, +Rs 9,480, t 0.85). App exits on the same entries (claim window): Unified all 5 55.4%, +Rs 9,951 (2x -Rs 8,538). 1 - 13 Nov 2026: Unified all 5 15 trades, 53.3%, -Rs 11,098.'
+  costs: R29 fills (next minute's open + 5 bps + 1 / 2 / 4 half-spread ticks by volume; stops 10 bps and twice the ticks) at 1x and 2x half-spread; obuy Costs("dated") charges; lots at the dated size; sized trades pay charges on the whole quantity
+holdout_read: true
+verdict: rejected
+notes: 'The 71.6 - 73% win rates appear only with no X1 time stop (and 1-ITM); the claimed profit needs a fill at the signal minute''s close as well. In sample (Jan - Oct 2026) the unified Ex-BN rows look good (70.1% won, +Rs 43,211 at 1 lot), but the design part (Nov 2024 - Dec 2025) is near zero and 2021 - 2023 lose. The Rs 40k / Rs 13k account limits are broken by every up-to-3-lots row. Post-hoc readings are labelled (Amendment B) and change no verdict. Research only: nothing in the app changes.'
