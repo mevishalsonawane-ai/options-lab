@@ -1,0 +1,30 @@
+id: r201-option-writing
+title: 'R201: does option writing beat buying on R72, R51 and Liquidity 15+5? (sell the other side, credit and debit spreads vs the ATM buy)'
+family: option-structure
+date: '2026-11-30'
+doc: research/hunt/r201_writing/results/r201.json
+hypothesis: On the same index signals (R72 Breadth Donchian, R51 Donchian 20, Liquidity 15+5 raw candidates), selling the other side's ATM option (S1), an ATM credit spread 2 strikes wide (S2) or an ATM debit spread 2 strikes wide (S3) beats buying the ATM option (S0) in net / peak margin, day-level return on margin, drawdown and on the 2026 read
+data_version: R199 / R200 signal datasets and the R29 option tables they were priced on (Drive lake, Aug 2021 - 13 Nov 2026); no data after 13 Nov 2026
+period:
+  design: 'no fitting: 36 fixed variants per arm (4 structures x 3 exits, x 3 arms) read on 1 Aug 2021 - 31 Dec 2025'
+  holdout: '1 Jan - 13 Nov 2026, read once after the 2021 - 2025 tables were written (results/HOLDOUT_READ 2026-11-30T07:24:50Z)'
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index, each arm''s own raw candidates unchanged (no label, feature or learned score)'
+- 'structures: S0 buy ATM in the signal''s direction; S1 sell the other side''s ATM; S2 S1 + buy 2 listed strikes further out; S3 S0 + sell 2 listed strikes further out'
+- 'exits E30 / E60 / EOD (15:15, 15:05 on expiry days) with stops on closes: S0 / S3 -30% of the debit, S1 short at 1.5x the credit, S2 50% of the maximum loss; every leg fills at the next open'
+model_or_rule: 'fixed rules (PREREG.md + Amendment A); account walk one position per arm, entries to 14:30; ranking view over every raw candidate; margin S1 12% of notional (+2% on expiry days from 20 Nov 2024), S2 width x qty - credit + 0.5% of notional, S0 / S3 the debit'
+settings: research/hunt/r201_writing/r201study.py
+prereg: research/hunt/r201_writing/PREREG.md
+variants_tried: 36
+results:
+  summary: 'No structure passes for any arm and exit (0 of 27). 2021-2025 account walk at 2x: S0 (buying) loses on all three arms (R72 -Rs 1.5 to -2.5 lakh, R51 -Rs 3.9 to -5.9 lakh, Liquidity -Rs 0.2 to -0.8 lakh). S1 (sell the other side) loses less in rupees (R72 EOD +Rs 32k, Liquidity E60 +Rs 78k, the rest negative) but is positive in at most 2 of 5 years (bar 1 fails everywhere); its day-level return-on-margin t is 2.3 - 11 (bar 2 passes) because 12% of notional is 15-20x the debit, and its drawdown is far smaller as % of margin (bar 3 passes). S3 loses more rupees than S0 everywhere and S2 everywhere but R51 EOD (-Rs 2.2 lakh vs -Rs 3.9 lakh); both are far worse in net / peak margin (two legs double the charges and spreads). 2026 (read once): S1 beats S0 on net / peak margin only for R51 EOD (+Rs 21k) and Liquidity EOD (+Rs 44k), both already failed bar 1. S1 gap losses (stop bought back beyond 1.75x the credit), 2021-2025 walk: R72 16 / 28 / 18, R51 4 / 3 / 4, Liquidity 3 / 3 / 6 (E30 / E60 / EOD); largest S1 loss Rs 13.7k a lot.'
+  costs: R29 fills per leg (5 bps + 1 / 2 / 4 half-spread ticks by the leg's volume; stops 10 bps and 2x ticks) at 2x half-spread primary, 1x reported; obuy Costs("dated") per order and leg with STT on every sell; 1 lot at the dated lot size
+holdout_read: true
+verdict: rejected
+notes: 'Paired: a signal unpriceable for any structure or exit is dropped from all (2021-2025: R72 561 of 13,021, R51 1,163 of 32,766, Liquidity 99 of 3,041). Margin is a fixed approximation of SPAN + exposure; rupee results do not depend on it. The S1 day-t passes are a margin-scale effect (a small loss over a large margin), not an edge. Research only: nothing in the app changes; every arm keeps buying.'
