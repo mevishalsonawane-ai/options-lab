@@ -81,12 +81,14 @@ h2 { font-size: 16px; margin: 26px 0 10px; }
 .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin: 0 0 6px; flex-wrap: wrap; }
 .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
 #eq { width: 100%; height: 300px; display: block; }
-.months { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 12px; }
+.months { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .month { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px 10px; }
 .month .mh { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
 .month .mh b { font-weight: 600; }
 .month .mh span { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
-.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr) 0.55fr 0.55fr; gap: 2px; }
+.cell.we { aspect-ratio: auto; background: transparent; min-height: 24px; }
+.cell.we.trade { outline: 1px dashed var(--text-secondary); }
 .dow { font-size: 9px; color: var(--text-secondary); text-align: center; }
 .cell { aspect-ratio: 1.25; border-radius: 3px; background: var(--empty); position: relative; cursor: default; }
 .cell.trade { cursor: pointer; }
@@ -143,7 +145,7 @@ account. Built 30 Nov 2026.</p>
 
 <p class="note">How to read it: blue days made money and red days lost it; the darker the colour, the bigger the amount.
 Grey days had trades that summed to about zero, and blank days had no trade. Hover over a day for each arm's numbers.
-Weekends are left out. Drawdown is the largest fall from a previous high in the running total.</p>
+Weekend columns are narrow and stay empty, except for special sessions (Budget days on 1 Feb 2025 and 1 Feb 2026, and Diwali Muhurat trading), which show with a dashed outline. Drawdown is the largest fall from a previous high in the running total.</p>
 </div>
 <div id="tip"></div>
 
@@ -244,15 +246,16 @@ function calendar() {
     const box = document.createElement("div"); box.className = "month";
     let mnet = 0, any = false; const cells = [];
     const d1 = new Date(y, m, 1), nd = new Date(y, m + 1, 0).getDate();
-    let lead = (d1.getDay() + 6) % 7; if (lead > 4) lead = 0;   // Mon = 0; a month starting on a weekend starts on Monday
+    const lead = (d1.getDay() + 6) % 7;   // Mon = 0 ... Sun = 6; weekends show only when there was a special session
     for (let i = 0; i < lead; i++) cells.push(`<div></div>`);
-    for (let d = 1; d <= nd; d++) { const dt = new Date(y, m, d), wd = dt.getDay(); if (wd === 0 || wd === 6) continue;
+    for (let d = 1; d <= nd; d++) { const dt = new Date(y, m, d), wd = dt.getDay(), we = wd === 0 || wd === 6;
       const key = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const v = dayNet(key, arm); if (v !== null) { mnet += v; any = true; }
       const [c, dark] = shade(v, b);
-      cells.push(`<div class="cell${v !== null ? " trade" : ""}${dark ? " dark" : ""}" data-d="${key}" style="background:${c}"><span class="dn">${d}</span></div>`); }
+      if (we && v === null) { cells.push(`<div class="cell we"></div>`); continue; }
+      cells.push(`<div class="cell${v !== null ? " trade" : ""}${we ? " we" : ""}${dark ? " dark" : ""}" data-d="${key}" style="background:${c}"><span class="dn">${d}</span></div>`); }
     box.innerHTML = `<div class="mh"><b>${MON[m]} ${y}</b><span class="${mnet > 0 ? "pos" : mnet < 0 ? "neg" : ""}">${any ? sinr(mnet) : "–"}</span></div>
-      <div class="grid">${["M", "T", "W", "T", "F"].map(s => `<div class="dow">${s}</div>`).join("")}${cells.join("")}</div>`;
+      <div class="grid">${["M", "T", "W", "T", "F", "S", "S"].map(s => `<div class="dow">${s}</div>`).join("")}${cells.join("")}</div>`;
     el.appendChild(box); }
   el.querySelectorAll(".cell.trade").forEach(c => { c.onmousemove = e => { const d = c.dataset.d, r = DATA[d];
     let tot = 0, tn = 0; const rows = ARMS.map(a => { tot += r[a][0]; tn += r[a][1];
