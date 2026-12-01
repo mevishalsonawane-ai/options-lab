@@ -504,7 +504,7 @@ def make_row(tr, name, per, nb, use, meta) -> dict:
                base_net_1x=round(sum(ev1[b]["base_net"] for b in BLOCKS)),
                net_per_lot_1x=round(p1["net_per_lot"], 1),
                no_filtering_any=any(ev2[b]["no_filtering"] for b in BLOCKS))
-    if ev2["goal"]:                                    # the Monte Carlo of drawdown (robust.mc_days) for goal rows
+    if ev2["goal"] or net_all:                         # the Monte Carlo of drawdown (robust.mc_days), goal or net-all rows
         mv, mb = RB.mc_days(p2["_vd"].values, n=2000), RB.mc_days(p2["_bd"].values, n=2000)
         row.update(mc_dd_p95=mv["dd_p95"], base_mc_dd_p95=mb["dd_p95"], mc_p_loss=mv["p_loss"])
     return row
