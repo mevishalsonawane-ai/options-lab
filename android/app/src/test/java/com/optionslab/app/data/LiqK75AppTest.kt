@@ -294,6 +294,27 @@ class LiqK75AppTest : RobolectricTest() {
         assertEquals(LiquidityRules.stopTrigger(p.entry)!!, p.stopTrigger!!, 1e-9)
     }
 
+    /**
+     * Third review, 1 Dec: Boss goes to Paper while the K75 job's reads go - the job reads the account again and decides on paper: its signal
+     * (approve mode, cleared for Zerodha) asks for a PAPER approval, never a live one, and nothing can go to Zerodha.
+     */
+    @Test fun goneToPaperWhileItsReadsGoTheJobDecidesOnPaper() {
+        AutomationSupport.liveSettings()
+        val books = listOf("liquidity15", "liquidity5")
+        fun flags(v: Boolean) = JSONObject().apply { books.forEach { put(it, v) } }
+        AutomationSupport.orbState(context, JSONObject().put("armed", flags(true)).put("auto", flags(false)).put("liveOk", flags(true))
+            .put("positions", JSONArray()).put("liqLots", 1).put("liqLotsChosen", true))
+        LiqK75Exit.resetForTest(on = true)
+        OrbArms.testK75Verdict = { _, _ -> taken() }
+        OrbArms.testK75Bars = { key, t -> TradeFixtures.paperSettings(); chainFeed(key, t) }
+        passes(LocalTime.of(13, 0), LocalTime.of(13, 5))
+        val pd = row().pending
+        assertNotNull("decided by the job", pd)
+        assertTrue(pd!!.k75)
+        assertEquals("the account read again: paper, never the pass's Live", false, pd.live)
+        assertFalse(OrbArms.liveNow())
+    }
+
     /** Review, 1 Dec: the options read is made only for a signal - a pass with no Liquidity signal reads nothing. */
     @Test fun noSignalNoOptionsRead() {
         LiqK75Exit.resetForTest(on = true)
@@ -600,10 +621,10 @@ class LiqK75LiveTest : RobolectricTest() {
     }
 
     /** Both books armed in Live in approve mode, the 5-minute book's signal waiting with K75's verdict ([k75]), at [lots] lots. */
-    private fun state(lots: Int, k75: Boolean = true) {
+    private fun state(lots: Int, k75: Boolean = true, barAgo: Long = 1) {
         val books = listOf("liquidity15", "liquidity5")
         fun flags(v: Boolean) = JSONObject().apply { books.forEach { put(it, v) } }
-        val bar = maxOf(now.minusMinutes(1), now.toLocalDate().atStartOfDay())
+        val bar = maxOf(now.minusMinutes(barAgo), now.toLocalDate().atStartOfDay())
         AutomationSupport.orbState(context, JSONObject()
             .put("armed", flags(true)).put("auto", flags(false)).put("liveOk", flags(true))
             .put("positions", JSONArray())
@@ -704,6 +725,17 @@ class LiqK75LiveTest : RobolectricTest() {
         assertEquals("still 1 lot, as the notice said", 30, p.qty)
         assertEquals("30", kite.placed.first { it.form["transaction_type"] == "BUY" }.form["quantity"])
         assertEquals("Liquidity's own stop", LiquidityRules.stopTrigger(p.entry)!!, p.stopTrigger!!, 1e-9)
+    }
+
+    /** Third review, 1 Dec: a K75 live entry whose fill window has passed by the time its order would go is refused at the order door. */
+    @Test fun aK75EntryPastItsWindowAtTheOrderDoorIsRefused() {
+        org.junit.Assume.assumeTrue("needs a signal bar 8 minutes back today", now.toLocalTime().isAfter(java.time.LocalTime.of(0, 9)))
+        StepTrailExits.resetForTest(on = true)
+        LiqK75Exit.resetForTest(on = true)
+        state(1, k75 = true, barAgo = 8)                    // the 5-minute bar closed 3 minutes ago: past its close + 2
+        val said = runBlocking { OrbArms.approve("liquidity", pinConfirmed = true) }
+        assertTrue("nothing bought: $said", kite.placed.none { it.form["transaction_type"] == "BUY" })
+        assertNull(row().open)
     }
 
     /** Review, 1 Dec: right after a start, before K75's switch is read, a K75 signal's approval waits - never entered on a guess. */

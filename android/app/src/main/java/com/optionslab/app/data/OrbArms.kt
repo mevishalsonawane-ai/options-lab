@@ -4098,6 +4098,12 @@ object OrbArms {
         // a new one with the fourth version's breakeven at +₹1,000 a lot too ([Position.lock]).
         // 1 Dec 2026 (Boss's exception): a Liquidity K75 entry runs K75's exit only - never V4 / V5 beside it.
         val k75Entry = k75 && liquidity != null
+        // 1 Dec 2026 (review): a K75 entry's fill window once more, right before its order is written down and sent - the account, funds and
+        // cheaper-strike reads above can take seconds; past the window it is refused (never bought late; nothing went to Zerodha).
+        if (k75Entry && LiquidityRules.window(signalBar, LiquidityRules.minutesOf(arm), now()) == LiquidityRules.Window.LATE) {
+            runCatching { Diag.record("orb", "${arm.label}: $K75_ORDER_LATE") }
+            return "refused: $K75_ORDER_LATE"
+        }
         val fixed = liquidity != null && !k75Entry && StepTrailExits.forEntry(arm.source)
         val lockNew = fixed && StepTrailExits.lockOn()
         val armKey = if (liquidity != null) FlowShadow.liquidityKey(c.underlying) else arm.source
@@ -7015,7 +7021,8 @@ object OrbArms {
         val und = LiquidityRules.underlyingOf(arm)
         val ones = try {
             // (19 Nov 2026, audit batch 2: from the pass's reads made before the arms' lock - never a read here.)
-            liquidityMinutes(t, und, reads = reads, offline = true)
+            // (1 Dec 2026, review: the K75 job's decisions ([K75Pass.job]) never keep their read as the minute's - it was made a minute earlier.)
+            liquidityMinutes(t, und, keep = !k75Pass.job, reads = reads, offline = true)
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: HistoryNotKept) {
@@ -7172,7 +7179,8 @@ object OrbArms {
                     "worked out (${e.javaClass.simpleName}), so the signal is refused (a failure, the lower-risk side)", com.optionslab.engine.orb.LiqK75.Kind.FAILED)
             }
             // (Review, 1 Dec: the clock again just before a K75 entry or its approval - its reads and decision may have taken seconds; a taken
-            // signal past its fill window is refused and counted as such, never bought late. Nothing between here and the order reads the network.)
+            // signal past its fill window is refused and counted as such, never bought late. A live entry's window is checked once more at
+            // the order door ([enterLiveNow]): the account and funds reads between here and the order can take seconds.)
             val pastWindow = v.taken && LiquidityRules.window(last.start, tf, now()) == LiquidityRules.Window.LATE
             runCatching { LiqK75Exit.judged(arm.label, day, if (pastWindow) com.optionslab.engine.orb.LiqK75.Verdict(false, v.fk, v.score, K75_DECIDED_LATE, com.optionslab.engine.orb.LiqK75.Kind.READ) else v) }
             if (pastWindow) return kept("refused: $K75_DECIDED_LATE", s)
@@ -7242,7 +7250,9 @@ object OrbArms {
      * The pass's Liquidity K75 switch - read ONCE per pass ([tick]), so every book of a pass decides by the same answer - and today's reads, by
      * "index|signal minute" ([k75Key]).
      */
-    internal class K75Pass(val on: Boolean, val reads: Map<String, K75Read> = emptyMap()) {
+    internal class K75Pass(val on: Boolean, val reads: Map<String, K75Read> = emptyMap(),
+                           /** 1 Dec 2026 (review): the decisions of [k75Later]'s job, after the pass (its index read kept as it was, never stored again). */
+                           val job: Boolean = false) {
         companion object { val OFF = K75Pass(false) }
     }
 
@@ -7252,6 +7262,10 @@ object OrbArms {
     @Volatile private var k75VixDaily: Pair<LocalDate, List<Double>>? = null
     /** Today's reads already made, by index and signal minute ([k75Key]): a bar decided again within its window takes the same data (memory). */
     private val k75Kept = java.util.concurrent.ConcurrentHashMap<String, K75Read>()
+
+    /** 1 Dec 2026 (review): an index's minutes kept in memory ([minutesInMemory]) as the feed's bars, for [k75Read] (no volume or OI needed). */
+    private fun k75UpstoxBars(bars: List<Bar>): List<Upstox.Bar> =
+        bars.map { Upstox.Bar(it.start.atZone(com.optionslab.engine.IST).toEpochSecond(), it.open, it.high, it.low, it.close, 0, 0) }
 
     /** An index's or option's minutes today as 375 rows of (close, volume, open interest); NaN where none printed. */
     private fun k75Rows(bars: List<Upstox.Bar>, day: LocalDate): Triple<DoubleArray, DoubleArray, DoubleArray> {
@@ -7297,6 +7311,8 @@ object OrbArms {
 
     /** 1 Dec 2026 (review): one [k75Later] at a time; asks made meanwhile wait for the next pass (within their fill window). */
     private val k75Running = java.util.concurrent.atomic.AtomicBoolean(false)
+    /** The running [k75Later] job, if any (a test's reset ends it: [forgetMemoryForTest]). */
+    @Volatile private var k75Job: kotlinx.coroutines.Job? = null
 
     /**
      * 1 Dec 2026 (review: the pass waited up to 15 s for [k75Later], past its arms round's wait): [k75Later] in a job of its own, off the arms'
@@ -7305,6 +7321,7 @@ object OrbArms {
     private suspend fun k75LaterSoon(appLive: Boolean?, reads: IndexData.Reads<List<Upstox.Bar>>) {
         if (k75Asks.isEmpty() || !k75Running.compareAndSet(false, true)) return
         val job = offLock.launch { try { k75Later(appLive, reads) } finally { k75Running.set(false) } }
+        k75Job = job
         if (testK75Bars != null) job.join()
     }
 
@@ -7337,7 +7354,9 @@ object OrbArms {
         val want = asks.values.filter { it.day == day }.distinctBy { k75Key(it.und, it.row) }
         // (Only an index this pass already read, taken here before the reads below run side by side: the pass's reads are not shared across threads.)
         val todays = want.map { it.und }.distinct().associateWith { und ->
-            if (und in reads.fetched) runCatching { reads.read(und) { error("not read") } }.getOrNull() else null
+            (if (und in reads.fetched) runCatching { reads.read(und) { error("not read") } }.getOrNull() else null)
+                // (1 Dec 2026, review: this pass's read of it failed or was not made - its minutes kept in memory, so the retries are not wasted.)
+                ?: runCatching { minutesInMemory(und, now())?.let { k75UpstoxBars(it) } }.getOrNull()
         }
         // (A test feed asks again quickly unless the test sets its own; never in the app, where the feeds are null.)
         val (budget, every) = k75LaterMsForTest ?: if (testK75Bars != null) (300L to 30L) else (K75_LATER_MS to K75_RETRY_MS)
@@ -7361,10 +7380,21 @@ object OrbArms {
         // (Review, 1 Dec: the switch again, from memory - Boss may have switched K75 off while the reads went (one tap, lower risk): then nothing
         // is decided here; the next pass decides the waiting signal by the switch as it is then, within its fill window.)
         if (!runCatching { LiqK75Exit.isOn() }.getOrDefault(false)) return
-        // (A fresh clock for these decisions - the reads took seconds - and the switch as the pass read it: still on.)
+        // (A fresh clock for these decisions - the reads took seconds.)
         val t = now()
-        val pass = k75PassNow(day)
-        for (arm in ALL_ARMS) if (arm.source in ready) lock.withLock { decideArm(book(), arm, t, null, appLive, reads, pass) }
+        val pass = K75Pass(true, k75Kept.filterValues { it.day == day }, job = true)
+        for (arm in ALL_ARMS) {
+            if (arm.source !in ready) continue
+            // (Review, 1 Dec: the app's Live switch and "AI trades go live" read again now, off the lock as the pass reads them - Boss may
+            // have gone to Paper or switched AI-live off while the reads went; never the pass's old answer. Unreadable: the decision reads it.)
+            val liveAgain = runCatching { liveNow() }.getOrNull()
+            lock.withLock {
+                // (And K75's switch again for each book, under the lock: switched off meanwhile, this signal is left to the next pass, which
+                // decides it as Liquidity's within its fill window.)
+                if (!runCatching { LiqK75Exit.isOn() }.getOrDefault(false)) return@withLock
+                decideArm(book(), arm, t, null, liveAgain, reads, pass)
+            }
+        }
         lock.withLock {
             val b = book()
             runCatching { liquidityNotices(b, t) }
@@ -7451,6 +7481,9 @@ object OrbArms {
     /** 1 Dec 2026: why a Liquidity K75 signal whose options data never came in within its fill window is refused (never bought late). */
     internal const val K75_LATE = "${com.optionslab.engine.orb.LiqK75.DIAG}: its options data did not come in within the signal's fill window, so " +
         "the signal is refused (never bought late; a failed or late read is never taken as missing data)"
+    /** 1 Dec 2026 (review): why a K75 live entry whose fill window passed while its order was prepared is refused, at the order door. */
+    internal const val K75_ORDER_LATE = "${com.optionslab.engine.orb.LiqK75.DIAG}: the signal's fill window passed while its live order was " +
+        "prepared, so it is refused at the order door (never bought late; nothing went to Zerodha)"
     /** 1 Dec 2026 (review): why a K75 signal taken only after its fill window had passed (its reads and decision took that long) is refused. */
     internal const val K75_DECIDED_LATE = "${com.optionslab.engine.orb.LiqK75.DIAG}: taken, but only after the signal's fill window had passed (its " +
         "options read and decision took that long), so it is refused (never bought late)"
@@ -8916,6 +8949,7 @@ object OrbArms {
         synchronized(ownCancels) { ownCancels.clear() }; exitMarks.clear(); lostExits.clear(); exitSales.clear(); barWaits.clear(); liqFolds.clear()
         forgetStopSaid(); lostSweepAgeMsForTest = null; synchronized(sweepCancels) { sweepCancels.clear() }; sweepTries.clear()
         sweepDays.clear(); ownCancelsRestored.clear(); ownCancelsUnsure.clear(); exitMarksRestored.clear(); salesBooked.clear()
+        k75Job?.let { j -> kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(5_000L) { j.cancel(); j.join() } } }; k75Job = null
         k75Kept.clear(); k75Asks.clear(); k75VixDaily = null; k75ReadsForTest.set(0); k75LaterMsForTest = null; k75Running.set(false); k75ExitSaid.clear()
     }
 
@@ -8928,6 +8962,8 @@ object OrbArms {
     @Synchronized fun wipe() {
         synchronized(ownCancels) { ownCancels.clear() }; exitMarks.clear(); lostExits.clear(); exitSales.clear(); barWaits.clear(); liqFolds.clear()
         // (1 Dec 2026: Liquidity K75's options reads of today, memory only.)
+        // (A running K75 options job is cancelled - never joined here: its decisions would go to the erased book; the next pass starts afresh.)
+        k75Job?.cancel(); k75Job = null
         k75Kept.clear(); k75Asks.clear(); k75VixDaily = null
         // (22 Nov 2026, B6 review: the marks taken back with the erased book go with it. The closed trades' stops still being cancelled
         // ([sweepCancels], their days and tries) are NOT dropped: they are orders resting at Zerodha, not the book's record - forgotten, one

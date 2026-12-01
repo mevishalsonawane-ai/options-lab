@@ -152,6 +152,8 @@ internal fun OrbRowsContent(
     raiseAsksPin: () -> Boolean = { live },
 ) {
     val p = LocalPalette.current
+    // (1 Dec 2026, review: Liquidity K75's switch as a state, so the approval card and the row's words follow it.)
+    val k75View by com.optionslab.app.data.LiqK75Exit.view.collectAsState(kotlinx.coroutines.Dispatchers.Main.immediate)
     var choosing by remember { mutableStateOf<String?>(null) }
     var detail by remember { mutableStateOf(false) }
     var reauthFor by remember { mutableStateOf<String?>(null) }
@@ -184,7 +186,7 @@ internal fun OrbRowsContent(
                 // with only this arm's details - its rules, books, size (the lots control), parked indices, paper test, record,
                 // what-ifs, charges and labels - and OK. A tap elsewhere on the row opens the day's detail.
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    ExplainedName(a.arm.label, orbExplanation(a, view), extra = {
+                    ExplainedName(a.arm.label, orbExplanation(a, view, k75View.on), extra = {
                         OrbDialogExtras(a, onLots = { n, pick ->
                             if (com.optionslab.engine.orb.LiquidityLots.raises(n, pick)) lotsConfirm = n to pick else if (pick != n || a.lotsAsk != null) actions.lots(pick, false)
                         }, onUnpark = { actions.unpark(it) }, onSwitchOn = { switchOn(a) },
@@ -246,7 +248,7 @@ internal fun OrbRowsContent(
         }
         a.pending?.let { pd ->
             Column(Modifier.fillMaxWidth().padding(bottom = 10.dp).background(p.amber.copy(alpha = 0.12f), RoundedCornerShape(12.dp)).padding(12.dp)) {
-                Text(approvalLine(pd, a.lots, live, com.optionslab.app.data.LiqK75Exit.isOn().takeIf { com.optionslab.app.data.LiqK75Exit.isLoaded() }),
+                Text(approvalLine(pd, a.lots, live, k75View.on.takeIf { k75View.loaded }),
                     style = Type.bodySmall.copy(color = p.ink, fontWeight = FontWeight.SemiBold), modifier = Modifier.testTag("orb-approval:${a.arm.source}"))
                 Row(Modifier.padding(top = 8.dp)) {
                     BrassButton(if (live) "Approve with PIN" else "Approve entry", Modifier.weight(1f), tone = if (live) p.oxblood else p.verdigris) {
@@ -443,7 +445,7 @@ internal fun k75Line(on: Boolean): String? = if (!on) null else with(com.options
  * source (the Hero arm's is not the default), Liquidity's books' states, sizes, parked indices and pre-registered candidates, its
  * best shadow, and its charges with the re-entry cap. One paragraph each.
  */
-internal fun orbExplanation(a: OrbArms.ArmView, view: OrbArms.View): List<String> {
+internal fun orbExplanation(a: OrbArms.ArmView, view: OrbArms.View, k75On: Boolean = com.optionslab.app.data.LiqK75Exit.isOn()): List<String> {
     val out = ArrayList<String>()
     val src = a.arm.source
     when {
@@ -451,7 +453,7 @@ internal fun orbExplanation(a: OrbArms.ArmView, view: OrbArms.View): List<String
             out += LIQ_DESCRIPTION + "."
             // 15 Nov (Boss's exception, CLAUDE.md): the breakeven rule on its new trades, when on (Bot settings).
             // 1 Dec 2026 (Boss's exception): Liquidity K75 on its new signals, when on (Bot settings) - in place of V4 / V5 for them.
-            k75Line(com.optionslab.app.data.LiqK75Exit.isOn())?.let { out += it }
+            k75Line(k75On)?.let { out += it }
                 ?: stepTrailLine(src, com.optionslab.app.data.StepTrailExits.isOn(), com.optionslab.app.data.StepTrailExits.lockOn())?.let { out += it }
             if (a.armed && a.status.isNotBlank()) out += a.status
             a.lots?.let { out += com.optionslab.engine.orb.LiquidityLots.line(it, a.lotSizes) }

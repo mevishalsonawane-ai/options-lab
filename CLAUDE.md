@@ -346,10 +346,11 @@ notes; match the surrounding code.
         the data vendor's IV the research used) from six options and India VIX, read only for a signal that needs them, after the pass's
         exits and decisions, off the arms' lock, in a job of its own that nothing waits for (the ATM strike at the signal minute and one
         either side, both rights); a minute the option's feed has not shown yet is asked again every 3 s for up to 15 s, then the signal is
-        decided with a fresh clock - and only while the switch is still on (switched off meanwhile, the next pass decides it as Liquidity's).
+        decided with a fresh clock, the app's Live switch and "AI trades go live" read again (never the pass's answer), and K75's switch read
+        again for each book - only while it is still on (switched off meanwhile, the next pass decides it as Liquidity's).
         A read that fails, times out, or never shows the ATM's print at the signal minute is never taken as missing data: the signal waits
-        (memory) and is decided again within its fill window, then refused (never bought late); the clock is read again just before the
-        entry or its approval, and a signal past its window is refused.
+        (memory) and is decided again within its fill window, then refused (never bought late); the clock is read again at the decision,
+        and a live K75 entry's fill window once more at the order door, right before its order is written down and sent - past it, refused.
       - The skip (L's L_skip_lr_r15_app): a standardised logistic regression on 56 inputs, trained on the app's own 1,004 Liquidity trades
         before 23 Jun 2026 (label: the 1-ITM up 15 minutes after the entry, net of 2x costs), T3's fit; a score under 0.37124351891599044
         (L's T3 cut, q 0.20 of its out-of-fold scores) is refused; unscored: taken. Its numbers are in the engine (LiqK75Model.kt, written by
