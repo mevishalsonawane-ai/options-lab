@@ -1,0 +1,47 @@
+{
+ "U-a R51-V3 exit": {
+  "at": "2026-12-01T15:43:13.852350+00:00",
+  "hash": "1d590c12b582",
+  "spec": {
+   "id": "U-a R51-V3 exit",
+   "exit": {
+    "recipe_id": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "keep": null
+  },
+  "kept": 2934,
+  "of": 2934,
+  "net2": -365601
+ },
+ "U-b R52 exit": {
+  "at": "2026-12-01T15:43:16.420236+00:00",
+  "hash": "1e23b7b5381c",
+  "spec": {
+   "id": "U-b R52 exit",
+   "exit": {
+    "recipe_id": "E3|lock 1000/500 tgt none stop 30% time 90|1ITM"
+   },
+   "keep": null
+  },
+  "kept": 2934,
+  "of": 2934,
+  "net2": -440753
+ },
+ "U-c R195 wick<0.35": {
+  "at": "2026-12-01T15:43:16.762381+00:00",
+  "hash": "06699a57ef7f",
+  "spec": {
+   "id": "U-c R195 wick<0.35",
+   "exit": "app",
+   "keep": {
+    "column": "wick",
+    "op": "<",
+    "thr": 0.35,
+    "nan": "take"
+   }
+  },
+  "kept": 2538,
+  "of": 2934,
+  "net2": -290580
+ }
+}
