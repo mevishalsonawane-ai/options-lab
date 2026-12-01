@@ -68,7 +68,7 @@ class R72ComboEdgesTest {
         val x = R72Combo.Size.features(input("FINNIFTY", 105, 1, t))
         for (n in listOf("f_ret5", "f_ret15", "f_ret60", "f_day_range", "f_dist_high", "f_dist_low", "f_gap", "nf_er_day", "nf_trend_share",
             "nf_rv30", "nf_lead_bn5", "nf_xret5", "f_breadth5", "f_breadth15")) assertTrue(f(x, n).isNaN(), n)
-        assertNull(R72Combo.Size.scoreOf(input("FINNIFTY", 105, 1, t)))
+        assertFailsWith<R72Combo.Size.FeedGap> { R72Combo.Size.scoreOf(input("FINNIFTY", 105, 1, t)) }
         // Its series missing (not read): the bar's own inputs unknown.
         val noSeries = input("FINNIFTY", 105, 1, upDay()).let { y ->
             R72Combo.SizeInput(y.und, y.date, y.er, y.side, y.series - "FINNIFTY", y.today, y.vixToday, y.vixPrevClose, y.expiries, y.isSession, y.raw) }

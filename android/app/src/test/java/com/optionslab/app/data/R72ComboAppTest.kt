@@ -491,6 +491,31 @@ class R72ComboAppTest : RobolectricTest() {
         assertEquals(ArmLive.R72_DISASTER_WHY, ArmLive.view.value.closed.single().why)
     }
 
+    /**
+     * Second review: a combo copy's stop is booked by where it rests - at or above its fill it is the step lock's (a lock stepped before the
+     * modify landed, a refused modify, Boss moving it), at or near −80% the disaster stop's, anywhere else the plain stop - never a profitable
+     * lock booked as the disaster stop.
+     */
+    @Test fun aStopFillIsBookedByWhereItRests() {
+        R72ComboExit.resetForTest(on = true)
+        PassedArmsHost.testComboScore = { 0.9 }
+        goLive(lots = 2)
+        market(t925)
+        tick(t925)
+        val live = ArmLive.view.value.open.single()
+        assertTrue(live.r72Combo)
+        // The best price has stepped the lock higher than the trigger the modify left resting: still the step lock's.
+        val stale = live.copy(stopTrigger = live.entry + 500.0 / 65, best = live.entry + 2600.0 / 65)
+        assertEquals(R72Combo.WHY_LOCK, ArmLive.sellWhy("stop", stale))
+        // Boss moved it to just above the fill: the lock's word, never the disaster stop's.
+        assertEquals(R72Combo.WHY_LOCK, ArmLive.sellWhy("stop", live.copy(stopTrigger = live.entry + 0.05)))
+        val disaster = com.optionslab.engine.orb.LiveMirror.disasterLevel(live.entry, 1, live.tick)!!
+        assertEquals(ArmLive.R72_DISASTER_WHY, ArmLive.sellWhy("stop", live.copy(stopTrigger = disaster)))
+        // Moved to −40% by hand: the plain stop.
+        assertEquals("stop", ArmLive.sellWhy("stop", live.copy(stopTrigger = com.optionslab.engine.Kite.onTick(live.entry * 0.6, live.tick,
+            com.optionslab.engine.Kite.Side.SELL))))
+    }
+
     @Test fun aRefusedBreakNeverGoesLive() {
         R72ComboExit.resetForTest(on = true)
         goLive()

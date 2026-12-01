@@ -1,11 +1,14 @@
 """The R72 combo's model resource and parity fixtures ("R72 combo: lock 1500/1000 90 + 5-min move gate + 2/1 lots", Boss's exception,
 1 Dec 2026), from the research's own code on branch research/r196-pr19-reproduce (R211, research/hunt/r211_r72_enhance):
 
-    python3 android/tools/r72_combo_fixture.py <checkout> model    > android/engine/src/test/resources/r72combo/model.json
-    python3 android/tools/r72_combo_fixture.py <checkout> kotlin   > android/engine/src/main/kotlin/com/optionslab/engine/orb/R72ComboModel.kt
-    python3 android/tools/r72_combo_fixture.py <checkout> features > android/engine/src/test/resources/r72combo/features.json
-    python3 android/tools/r72_combo_fixture.py <checkout> exit     > android/engine/src/test/resources/r72combo/exit.json
-    python3 android/tools/r72_combo_fixture.py <checkout> gate     > android/engine/src/test/resources/r72combo/gate.json
+Run each with OMP_NUM_THREADS=1 (BLAS threads change the refit's last digits by about 1.7e-13; pinned, a rerun reproduces the files;
+unpinned, they agree to 1e-12, within every tolerance the tests use):
+
+    OMP_NUM_THREADS=1 python3 android/tools/r72_combo_fixture.py <checkout> model    > android/engine/src/test/resources/r72combo/model.json
+    OMP_NUM_THREADS=1 python3 android/tools/r72_combo_fixture.py <checkout> kotlin   > android/engine/src/main/kotlin/com/optionslab/engine/orb/R72ComboModel.kt
+    OMP_NUM_THREADS=1 python3 android/tools/r72_combo_fixture.py <checkout> features > android/engine/src/test/resources/r72combo/features.json
+    OMP_NUM_THREADS=1 python3 android/tools/r72_combo_fixture.py <checkout> exit     > android/engine/src/test/resources/r72combo/exit.json
+    OMP_NUM_THREADS=1 python3 android/tools/r72_combo_fixture.py <checkout> gate     > android/engine/src/test/resources/r72combo/gate.json
 
 model / kotlin: L's sizing model L_size_lr_r15_raw as L fitted the one that scored T3 (research/hunt/r211_r72_enhance/L/r211lstudy.py:
 R199's raw R72 rows with R200's nf_* features dated before T3's cut-off 23 Jun 2026, label ret15 > 0 on the 1-ITM, r197nn.Scaler then

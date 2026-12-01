@@ -2952,14 +2952,17 @@ object PassedArmsHost {
         val vix by lazy { reads.vix?.let { PassedArms.DayBars.of(today, it) } }
         val raw by lazy { sigs.values.flatten().filter { it.underlying in R72Combo.Size.MODEL_INDICES }.map { R72Combo.Cand(it.underlying, it.bar.entryRow, it.side) } }
         val prev by lazy { previousSession(today) }
-        val vixPrev by lazy { pickReady(VIX, today)?.prevClose ?: Double.NaN }
+        // (Second review: a stale VIX history's close is not used - NaN, median-filled, and the reads not whole.)
+        val vixPrev by lazy { pickReady(VIX, today)?.takeIf { it.stale == null }?.prevClose ?: Double.NaN }
         return { x ->
             val key = "$today|${BreadthDonchianArm.SOURCE}|${x.underlying}|${x.bar.b}|${x.side}"
             comboJudged[key] ?: run {
                 val er = x.bar.entryRow
                 val r5 = R72Combo.ret5(bars[x.underlying], er, x.side)
                 // (Review: a judgement is kept for the day only when it was made from whole reads - the five indices' and VIX's minute at the
-                // signal minute and VIX's last close; else it is made again on the next look inside the fill window, as the picker's scores.)
+                // signal minute and VIX's last close. Exactly: a gate refusal is always final (kept as a would-be at once; it only lowers risk);
+                // a sizing from reads not whole is used for the buy on that same look; only when that buy fails is the break judged again on
+                // the next look inside its fill window.)
                 val t = er - 1
                 val whole = BreadthDonchianArm.UNDERLYINGS.all { bars[it]?.c?.getOrNull(t)?.isFinite() == true } &&
                     vix?.c?.getOrNull(t)?.isFinite() == true && vixPrev.isFinite()
@@ -2975,13 +2978,14 @@ object PassedArmsHost {
                         }
                         val sc = scored.getOrNull()
                         val failed = scored.exceptionOrNull()
-                        // (Review: a scoring that FAILED - not a break the research could not score - buys 1 lot, the lower-risk side, and says so.)
+                        // (Review: a scoring that FAILED - a feed gap ([R72Combo.Size.FeedGap]) or any error, not a break the research could not
+                        // score (BANKNIFTY) - buys 1 lot, the lower-risk side, and says so.)
                         val lots = if (failed != null) 1 else R72Combo.Size.lots(sc)
-                        val sized = if (failed != null) "R72 combo's sizing failed (${failed.javaClass.simpleName}): 1 lot, the lower-risk side"
+                        val sized = if (failed != null) "R72 combo's sizing failed (${failed.message ?: failed.javaClass.simpleName}): 1 lot, the lower-risk side"
                             else R72Combo.Size.words(sc)
                         val gate = if (r5.isFinite()) "its 5-minute move %+.3f%% passed the gate".format(Locale.ENGLISH, r5 * 100) else R72Combo.UNKNOWN_WORDS
                         ComboJudged(lots = lots, words = "${R72Combo.LABEL}: $gate; $sized (the live copy's lots, never more than your lots " +
-                            "setting; the paper trade is 1 lot)" + (if (whole) "" else "; judged again on the next look (a read not whole)"))
+                            "setting; the paper trade is 1 lot)" + (if (whole) "" else "; from reads not whole (judged again only if this buy fails)"))
                     }
                 }
                 if (whole || j.refuse != null || testComboScore != null) comboJudged[key] = j
@@ -3000,7 +3004,10 @@ object PassedArmsHost {
     /** TEST ONLY: forget the R72 combo's judgements (each break is judged once a day). Memory only. */
     internal fun forgetComboForTest() = comboJudged.clear()
 
-    /** 1 Dec 2026 (R72 combo): each break's judgement, by its decision key, so a break is judged once a day ([comboRule]). Memory only. */
+    /**
+     * 1 Dec 2026 (R72 combo): each break's judgement, by its decision key, so a break is judged once a day ([comboRule]). Memory only; cleared
+     * by [wipe].
+     */
     private val comboJudged = java.util.concurrent.ConcurrentHashMap<String, ComboJudged>()
 
     /** 1 Dec 2026 (R72 combo): a combo trade's lots in words - the paper trade is 1 lot; its sizing's lots go to the live copy. */
@@ -3870,7 +3877,7 @@ object PassedArmsHost {
             pendingBytes.set(null)
             written.forget()
         }
-        cache = null; _view.value = View(); hist.clear(); histRead.clear(); histTried = null; staleReadAt = null; pickHist.clear(); pickTried = null; pickScores.clear(); pickDecisions.clear(); saneHighs.clear(); histWould.clear(); w20Labels.clear(); r51Scores.clear(); lastRead.clear(); looks.clear(); tried.clear(); v3Seen.clear(); r72Due = emptyMap(); r72DueBar = null
+        cache = null; _view.value = View(); hist.clear(); histRead.clear(); histTried = null; staleReadAt = null; pickHist.clear(); pickTried = null; pickScores.clear(); pickDecisions.clear(); saneHighs.clear(); histWould.clear(); w20Labels.clear(); r51Scores.clear(); lastRead.clear(); looks.clear(); tried.clear(); v3Seen.clear(); comboJudged.clear(); r72Due = emptyMap(); r72DueBar = null
         runCatching { com.optionslab.ira.ArmExits.set("passed", emptyList()) }
         // 26 Oct: the exit looks' kept minutes and the entry retry are memory too.
         exitReads.clear(); exitBars.clear(); retryJob?.cancel(); retryJob = null; plannedRetry = null; retriesOf = null to 0

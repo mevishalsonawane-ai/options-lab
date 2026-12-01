@@ -1654,9 +1654,9 @@ object ArmLive {
     private fun stopWords(p: Pos): String = when (p.stopKind) { SAFETY -> "safety stop"; DISASTER -> "disaster stop"
         // 15 Nov: the breakeven rule's stops (Boss's exception), named as such on the entry line and the fill's card.
         else -> stopWhyOf(p).let { w -> com.optionslab.engine.orb.R51V3.whyWords(w) ?: com.optionslab.engine.orb.R72Combo.whyWords(w)
-            ?: w.takeIf { com.optionslab.engine.orb.StepTrail.isRuleWhy(it) }?.let { com.optionslab.engine.orb.StepTrail.words(it) } }
-            // 1 Dec 2026: an R72 combo copy's stop below its step lock is its -80% disaster stop (the research had no stop), labelled so.
-            ?: (if (p.r72Combo) "disaster stop (−80%, ${com.optionslab.engine.orb.R72Combo.LABEL})" else "stop") }
+            ?: w.takeIf { com.optionslab.engine.orb.StepTrail.isRuleWhy(it) }?.let { com.optionslab.engine.orb.StepTrail.words(it) }
+            // 1 Dec 2026: an R72 combo copy's stop at its -80% disaster level (the research had no stop), labelled so.
+            ?: (if (p.r72Combo && w == R72_DISASTER_WHY) "disaster stop (−80%, ${com.optionslab.engine.orb.R72Combo.LABEL})" else null) } ?: "stop" }
 
     /**
      * A shadow entry: what would have been sent, priced as the live mirror fills it (a LIMIT that would not fill: noted, not booked).
@@ -1974,12 +1974,26 @@ object ArmLive {
         } else if ((p.r51V3 || p.r72Combo) && p.stopKind != DISASTER) {
             val t = p.stopTrigger
             ruleStop(p)?.takeIf { t != null && kotlin.math.abs(it - t) < p.tick / 2 }?.let { ruleWhy(p) }
-                // 1 Dec 2026 (review): an R72 combo copy's own stop under its lock is the -80% disaster stop (the research had none).
-                ?: R72_DISASTER_WHY.takeIf { p.r72Combo && p.stopKind == OWN }
+                // 1 Dec 2026 (second review): an R72 combo copy's own stop by where it rests - at or above its fill it can only be its step
+                // lock (a lock stepped before the modify landed, a refused modify, or Boss moving it: still a profitable lock, never the
+                // disaster stop); at or near the -80% level its disaster stop; anywhere else the neutral stop word, as R51 V3's.
+                ?: (if (p.r72Combo && p.stopKind == OWN) r72ComboStopWhy(p) else null)
         } else null) ?: p.stopWord
 
     /** 1 Dec 2026 (review): what an R72 combo copy's sale at its -80% disaster stop is booked as (the word a disaster stop carries). */
     internal const val R72_DISASTER_WHY = "disaster_stop"
+
+    /**
+     * 1 Dec 2026 (second review): an R72 combo copy's resting stop [Pos.stopTrigger] in words when it is not at the lock now: at or above its
+     * fill, its step lock ([com.optionslab.engine.orb.R72Combo.WHY_LOCK]); within 2 ticks of the -80% disaster level, [R72_DISASTER_WHY]; else
+     * null (the stop's own word). Pure.
+     */
+    internal fun r72ComboStopWhy(p: Pos): String? {
+        val t = p.stopTrigger ?: return null
+        if (t >= p.entry - 1e-9) return com.optionslab.engine.orb.R72Combo.WHY_LOCK
+        val disaster = LiveMirror.disasterLevel(p.entry, p.side, p.tick) ?: return null
+        return R72_DISASTER_WHY.takeIf { kotlin.math.abs(t - disaster) <= 2 * p.tick + 1e-9 }
+    }
 
     // ---- the stop at Zerodha -------------------------------------------------------------------------------------------------
 

@@ -8,6 +8,7 @@ import java.util.zip.GZIPInputStream
 import kotlin.math.floor
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
@@ -417,7 +418,7 @@ class R72ComboTest {
         }
     }
 
-    @Test fun banknittyAndAnUnknownIndexCloseAreUnscoredAndBuyTwoLots() {
+    @Test fun banknittyIsUnscoredAndBuysTwoLotsAFeedGapIsAFailure() {
         val x = days().first()
         val r = x.rows.first()
         val und = r["und"] as String
@@ -426,10 +427,11 @@ class R72ComboTest {
         val bn = R72Combo.SizeInput("BANKNIFTY", x.date, er, side, series(x, er), x.today, x.vix, x.vixPrev, emptyList(), { true }, x.raw)
         assertNull(R72Combo.Size.scoreOf(bn), "the research never scored BANKNIFTY")
         assertEquals(2, R72Combo.Size.lots(R72Combo.Size.scoreOf(bn)))
-        assertNull(R72Combo.Size.scoreOf(input(x, und, er, side, x.today - und)), "the index's own minutes not in")
+        // (Second review: a feed gap is a failure - the app buys 1 lot - never "unscored", which buys 2.)
+        assertFailsWith<R72Combo.Size.FeedGap>("the index's own minutes not in") { R72Combo.Size.scoreOf(input(x, und, er, side, x.today - und)) }
         val blank = PassedArms.DayBars(x.date, DoubleArray(PassedArms.Session.N) { Double.NaN }, DoubleArray(PassedArms.Session.N) { Double.NaN },
             DoubleArray(PassedArms.Session.N) { Double.NaN }, DoubleArray(PassedArms.Session.N) { Double.NaN })
-        assertNull(R72Combo.Size.scoreOf(input(x, und, er, side, x.today + (und to blank))))
+        assertFailsWith<R72Combo.Size.FeedGap> { R72Combo.Size.scoreOf(input(x, und, er, side, x.today + (und to blank))) }
         // VIX not in: scored (that input takes its median), never a failure.
         assertNotNull(R72Combo.Size.scoreOf(input(x, und, er, side, vix = null)))
     }

@@ -20,9 +20,9 @@ import kotlin.math.sqrt
  *             opposing-wick filter (shadow or on) then judges only a break it passes. A refused break is kept as a would-be trade on R72's OWN exits (R211 priced R202's walk with no re-walk) that holds
  *             its side and counts in the day's caps, as the picker's skips.
  *   size      2 lots or 1 ([Size]): L's model L_size_lr_r15_raw (a standardised logistic regression on 51 inputs, the fit that scored T3,
- *             [R72ComboModel]); a score at or above its out-of-fold cut [R72ComboModel.CUT] buys [MAX_LOTS], below it 1; a break it cannot
- *             score (BANKNIFTY: the research had no feature rows for it; or the index's own close at the signal minute unknown) buys
- *             [MAX_LOTS], as the research did. Never more than Boss's lots setting (a setting of 1 means always 1 lot), then the free-cash
+ *             [R72ComboModel]); a score at or above its out-of-fold cut [R72ComboModel.CUT] buys [MAX_LOTS], below it 1; BANKNIFTY (the
+ *             research had no feature rows for it) is unscored and buys [MAX_LOTS], as the research did; a feed gap (the index's own close
+ *             at the signal minute missing: [FeedGap]) is a failure, and the app buys 1 lot, the lower-risk side. Never more than Boss's lots setting (a setting of 1 means always 1 lot), then the free-cash
  *             cut (Boss's 4 Nov rule) and the cheaper-strike exception (1 lot on a cheaper strike), as every arm copy. The phone cannot
  *             compute 14 of the 51 inputs (the option-chain ones, [Size.APP_MISSING]); each takes its training median, as the research filled
  *             a missing cell - R211 X measured what that costs ([RECORD]).
@@ -73,17 +73,22 @@ object R72Combo {
         "−80% disaster stop rests at Zerodha; no target; out 90 minutes after the fill; square-off 15:15; R72's −15% stop, +30% target, L25 " +
         "ladder, 30-minute exit and V4 / V5 are off for these trades; paper and live"
     const val RECORD = "R211 C / W (C-L1590-R33-SLR-nr), whole lots, 2x costs, Apr 2025 - Nov 2026: 1,298 trades (1,076 at 2 lots, 222 at 1), " +
-        "73.0% won, +₹13,58,343, max drawdown ₹61,014; R72 today on the same trades +₹3,34,454 at 1 lot and +₹7,38,117 at 2 lots (paired p " +
-        "0.0011 against 2 lots, in-sample). It FAILED the gates: the joint Benjamini-Hochberg over 5,680 rows had no finalist (min q 0.148); " +
+        "73.0% won, +₹13,58,343, max drawdown ₹61,014; R72 today over the same three blocks (its own 1,819 trades, not these 1,298) made " +
+        "+₹3,34,454 at 1 lot and +₹7,38,117 at 2 lots (paired p 0.0011 against 2 lots, in-sample). That row was priced on R202's walk of R72's " +
+        "own 30-minute exits, not re-walked: the app holds a combo trade's side up to 90 minutes, so it takes fewer trades than the row (R211 C's " +
+        "re-walked figure ₹11.82 lakh against ₹13.09 lakh not re-walked, on linear lots), and its paper and live records will not be comparable " +
+        "to ₹13.58 lakh. It FAILED the gates: the joint Benjamini-Hochberg over 5,680 rows had no finalist (min q 0.148); " +
         "its walk-forward version fails T1; the 1-lot core fails its neighbours and the 90-minute hold is at the grid's edge; it was never " +
         "priced on 2021 - 2024, where R72 itself lost every year (2,934 trades, −₹3.24 lakh at 2x); the sizing alone adds nothing reliable " +
         "(p 0.36); a ₹50,000 account at lots 2 ends at ₹11.85 lakh but fell 73.9%, to ₹16,867 in Apr 2025, and its Monte Carlo chance of " +
         "falling to ₹25,000 is 25.6%; pre-T1 not scored. On the phone (R211 X): one model (T3's) with 14 of its 51 inputs median-filled - " +
         "out of sample (T3, 307 trades) its lots match the research's on 94.1% of them and the combination makes ₹3,48,057 instead of " +
-        "₹3,73,086 (all 1,298 trades of Apr 2025 - Nov 2026: ₹13,07,274)"
+        "₹3,73,086 (all 1,298 trades of Apr 2025 - Nov 2026: ₹13,07,274); its median-filled inputs lean to 2 lots (1,112 two-lot trades against the " +
+        "research's 1,076; T3 272 against 270)"
     /** R211 X (X/r211xstop.py): the combination re-priced with the resting stop added, 2x, whole lots, T1 - T3. */
     const val STOP_RECORD = "with the −80% disaster stop: 1,298 trades, 73.0% won, +₹13,58,343 (T1 ₹5,86,221 / T2 ₹3,99,037 / T3 ₹3,73,086) - " +
-        "the same as with no stop: no trade reached it (a −30% stop would have cost ₹1,38,773 and 98 trades)"
+        "the same as with no stop: no trade reached it (a −30% stop would have cost ₹1,38,773 and 98 trades); priced on R202's walk, not " +
+        "re-walked: the app's 90-minute hold of a side takes fewer trades, so its record will not be comparable"
 
     /** The exits of a trade that entered with it; [lotQty] is ONE lot's quantity (the lock's rupees are per lot, at 1 and 2 lots alike). */
     fun exits(lotQty: Int): PassedArms.PremiumExits = PassedArms.PremiumExits(stop = DISASTER_STOP, target = null, tmaxMinutes = TMAX,
@@ -369,22 +374,26 @@ object R72Combo {
         }
 
         /**
-         * The score of [x], or null when it cannot be scored: an index the model was not trained on (BANKNIFTY), or the index's own close at
-         * the signal minute unknown (the research's rows always had the index's minutes). Pure.
+         * The score of [x], or null when the research could not score it either: an index the model was not trained on (BANKNIFTY). A feed
+         * gap - the index's own minutes, or its close at the signal minute, missing (the research's rows always had them) - is not "unscored":
+         * it throws [FeedGap], a failure (the app then buys 1 lot, the lower-risk side; second review, 1 Dec 2026). Pure.
          */
         fun scoreOf(x: SizeInput): Double? {
             if (x.und !in MODEL_INDICES) return null
-            val me = x.today[x.und] ?: return null
-            if (!lastValid(me.c, x.er - 1).isFinite()) return null
-            return score(features(x)).takeIf { it.isFinite() }
+            val me = x.today[x.und] ?: throw FeedGap("${x.und}'s minutes are not in")
+            if (!lastValid(me.c, x.er - 1).isFinite()) throw FeedGap("${x.und}'s close at the signal minute is missing")
+            return score(features(x)).takeIf { it.isFinite() } ?: throw FeedGap("the score is not a number")
         }
+
+        /** A break the sizing cannot score because its inputs are missing (a feed gap): a failure, never "unscored". */
+        class FeedGap(why: String) : IllegalStateException(why)
 
         /** The lots for a score: [MAX_LOTS] at or above the cut, 1 below it, [MAX_LOTS] when unscored (as the research). */
         fun lots(score: Double?): Int = if (score == null || score.isNaN() || score >= R72ComboModel.CUT) MAX_LOTS else 1
 
         /** The sizing in words, for the trade's line. */
         fun words(score: Double?): String = when {
-            score == null || score.isNaN() -> "R72 combo's sizing could not score it (BANKNIFTY, or the index's minutes not in): $MAX_LOTS lots, as the research"
+            score == null || score.isNaN() -> "R72 combo's sizing does not score it (BANKNIFTY, no model rows): $MAX_LOTS lots, as the research"
             score >= R72ComboModel.CUT -> "R72 combo's sizing scored it %.3f, at or above %.4f: $MAX_LOTS lots".format(java.util.Locale.ENGLISH, score, R72ComboModel.CUT)
             else -> "R72 combo's sizing scored it %.3f, under %.4f: 1 lot".format(java.util.Locale.ENGLISH, score, R72ComboModel.CUT)
         }
