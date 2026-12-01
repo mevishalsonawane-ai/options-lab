@@ -1,0 +1,170 @@
+{
+ "study": "R211 X: the combination with a resting disaster stop",
+ "written": "1 Dec 2026",
+ "cost": "2x (SLIP2, tk 2)",
+ "lots": "W's: gate (f_ret5 >= the block's training q33) x L's 2/1 sizing, T1 - T3 only",
+ "rows": {
+  "none": {
+   "T1": {
+    "trades": 486,
+    "win": 0.7675,
+    "net": 586221,
+    "max_dd": 44691,
+    "worst_trade": -20222,
+    "lots_2": 405,
+    "lots_1": 81
+   },
+   "T2": {
+    "trades": 505,
+    "win": 0.7129,
+    "net": 399037,
+    "max_dd": 61014,
+    "worst_trade": -17712,
+    "lots_2": 401,
+    "lots_1": 104
+   },
+   "T3": {
+    "trades": 307,
+    "win": 0.6971,
+    "net": 373086,
+    "max_dd": 44445,
+    "worst_trade": -11497,
+    "lots_2": 270,
+    "lots_1": 37
+   },
+   "pooled": {
+    "trades": 1298,
+    "win": 0.7296,
+    "net": 1358343,
+    "max_dd": 61014,
+    "worst_trade": -20222,
+    "lots_2": 1076,
+    "lots_1": 222
+   }
+  },
+  "disaster -80%": {
+   "T1": {
+    "trades": 486,
+    "win": 0.7675,
+    "net": 586221,
+    "max_dd": 44691,
+    "worst_trade": -20222,
+    "lots_2": 405,
+    "lots_1": 81
+   },
+   "T2": {
+    "trades": 505,
+    "win": 0.7129,
+    "net": 399037,
+    "max_dd": 61014,
+    "worst_trade": -17712,
+    "lots_2": 401,
+    "lots_1": 104
+   },
+   "T3": {
+    "trades": 307,
+    "win": 0.6971,
+    "net": 373086,
+    "max_dd": 44445,
+    "worst_trade": -11497,
+    "lots_2": 270,
+    "lots_1": 37
+   },
+   "pooled": {
+    "trades": 1298,
+    "win": 0.7296,
+    "net": 1358343,
+    "max_dd": 61014,
+    "worst_trade": -20222,
+    "lots_2": 1076,
+    "lots_1": 222,
+    "trades_changed": 0,
+    "net_change": 0
+   }
+  },
+  "-50%": {
+   "T1": {
+    "trades": 486,
+    "win": 0.7675,
+    "net": 582528,
+    "max_dd": 44691,
+    "worst_trade": -26195,
+    "lots_2": 405,
+    "lots_1": 81
+   },
+   "T2": {
+    "trades": 505,
+    "win": 0.7129,
+    "net": 379760,
+    "max_dd": 61014,
+    "worst_trade": -17712,
+    "lots_2": 401,
+    "lots_1": 104
+   },
+   "T3": {
+    "trades": 307,
+    "win": 0.6971,
+    "net": 366890,
+    "max_dd": 44445,
+    "worst_trade": -11497,
+    "lots_2": 270,
+    "lots_1": 37
+   },
+   "pooled": {
+    "trades": 1298,
+    "win": 0.7296,
+    "net": 1329178,
+    "max_dd": 61014,
+    "worst_trade": -26195,
+    "lots_2": 1076,
+    "lots_1": 222,
+    "trades_changed": 19,
+    "net_change": -29166
+   }
+  },
+  "-30% (the app's safety stop)": {
+   "T1": {
+    "trades": 486,
+    "win": 0.751,
+    "net": 514731,
+    "max_dd": 44856,
+    "worst_trade": -19636,
+    "lots_2": 405,
+    "lots_1": 81
+   },
+   "T2": {
+    "trades": 505,
+    "win": 0.7069,
+    "net": 338250,
+    "max_dd": 67511,
+    "worst_trade": -24622,
+    "lots_2": 401,
+    "lots_1": 104
+   },
+   "T3": {
+    "trades": 307,
+    "win": 0.6938,
+    "net": 366590,
+    "max_dd": 46597,
+    "worst_trade": -10756,
+    "lots_2": 270,
+    "lots_1": 37
+   },
+   "pooled": {
+    "trades": 1298,
+    "win": 0.7203,
+    "net": 1219571,
+    "max_dd": 67511,
+    "worst_trade": -24622,
+    "lots_2": 1076,
+    "lots_1": 222,
+    "trades_changed": 98,
+    "net_change": -138773
+   }
+  }
+ },
+ "parity": {
+  "max_abs_k1": 0.0,
+  "max_abs_k2": 0.0
+ }
+}
