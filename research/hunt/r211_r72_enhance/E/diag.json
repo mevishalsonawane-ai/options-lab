@@ -1,0 +1,2564 @@
+{
+ "note": "diagnostic written after the first run (PREREG_E addendum); not a registry row",
+ "rows": {
+  "E3|lock 1500/500 tgt none stop 30% time 90|ATM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 171,
+   "dropped": 171,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 395452,
+    "trades": 1670,
+    "win": 0.6802,
+    "max_dd": 56822,
+    "p": 0.2696730326967303,
+    "blocks": {
+     "T1": {
+      "trades": 715,
+      "win": 0.6783,
+      "net": 169249,
+      "goal": true
+     },
+     "T2": {
+      "trades": 587,
+      "win": 0.6951,
+      "net": 93077,
+      "goal": true
+     },
+     "T3": {
+      "trades": 368,
+      "win": 0.6603,
+      "net": 133126,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop 30% time 90|ATM",
+     "fails": [
+      "T3 win 0.6623 net 125410"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop 30% time 90|ATM",
+     "fails": [
+      "T1 win 0.6697 net 230115"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop 30% time 90|ATM",
+     "fails": [
+      "T3 win 0.6623 net 110291"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop 20% time 90|ATM",
+     "fails": [
+      "T1 win 0.6527 net 151887"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop 30% time 60|ATM",
+     "fails": [
+      "T1 win 0.654 net 154413",
+      "T2 win 0.6403 net 72388"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop 40% time 90|ATM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 174,
+   "dropped": 175,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 427382,
+    "trades": 1670,
+    "win": 0.6874,
+    "max_dd": 57919,
+    "p": 0.1867813218678132,
+    "blocks": {
+     "T1": {
+      "trades": 715,
+      "win": 0.6909,
+      "net": 190286,
+      "goal": true
+     },
+     "T2": {
+      "trades": 587,
+      "win": 0.6985,
+      "net": 112485,
+      "goal": true
+     },
+     "T3": {
+      "trades": 368,
+      "win": 0.663,
+      "net": 124610,
+      "goal": false
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop 40% time 90|ATM",
+     "fails": [
+      "T3 win 0.6649 net 116224"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop 40% time 90|ATM",
+     "fails": [
+      "T3 win 0.6649 net 101105"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop 40% time 60|ATM",
+     "fails": [
+      "T1 win 0.6658 net 171945",
+      "T2 win 0.6434 net 87553"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop none time 90|ATM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 201,
+   "dropped": 202,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 452406,
+    "trades": 1655,
+    "win": 0.6894,
+    "max_dd": 55371,
+    "p": 0.12998700129987,
+    "blocks": {
+     "T1": {
+      "trades": 709,
+      "win": 0.6897,
+      "net": 189128,
+      "goal": true
+     },
+     "T2": {
+      "trades": 584,
+      "win": 0.7038,
+      "net": 131544,
+      "goal": true
+     },
+     "T3": {
+      "trades": 362,
+      "win": 0.6657,
+      "net": 131735,
+      "goal": false
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop none time 90|ATM",
+     "fails": [
+      "T3 win 0.6649 net 117894"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop none time 90|ATM",
+     "fails": [
+      "T3 win 0.6649 net 102775"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop none time 60|ATM",
+     "fails": [
+      "T1 win 0.6671 net 188001",
+      "T2 win 0.6434 net 90595"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/1000 tgt none stop 40% time 90|ATM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 301,
+   "dropped": 299,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 472985,
+    "trades": 1582,
+    "win": 0.6757,
+    "max_dd": 59950,
+    "p": 0.11308869113088692,
+    "blocks": {
+     "T1": {
+      "trades": 673,
+      "win": 0.685,
+      "net": 198821,
+      "goal": true
+     },
+     "T2": {
+      "trades": 555,
+      "win": 0.6811,
+      "net": 126578,
+      "goal": true
+     },
+     "T3": {
+      "trades": 354,
+      "win": 0.6497,
+      "net": 147586,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 2000/250 tgt none stop 40% time 90|ATM",
+     "fails": [
+      "T1 win 0.6252 net 239712",
+      "T2 win 0.645 net 133685",
+      "T3 win 0.6234 net 131189"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt Rs3000 stop 40% time 90|ATM",
+     "fails": [
+      "T3 win 0.6519 net 113658"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop 30% time 90|ATM",
+     "fails": [
+      "T1 win 0.6697 net 230115"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop 40% time 60|ATM",
+     "fails": [
+      "T1 win 0.6619 net 213447",
+      "T2 win 0.6326 net 115195",
+      "T3 win 0.6234 net 173154"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/1000 tgt none stop none time 90|ATM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 329,
+   "dropped": 325,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 498259,
+    "trades": 1567,
+    "win": 0.6771,
+    "max_dd": 57402,
+    "p": 0.0780921907809219,
+    "blocks": {
+     "T1": {
+      "trades": 667,
+      "win": 0.6822,
+      "net": 196459,
+      "goal": true
+     },
+     "T2": {
+      "trades": 552,
+      "win": 0.6866,
+      "net": 145069,
+      "goal": true
+     },
+     "T3": {
+      "trades": 348,
+      "win": 0.6523,
+      "net": 156730,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 2000/250 tgt none stop none time 90|ATM",
+     "fails": [
+      "T1 win 0.6291 net 255269",
+      "T2 win 0.6465 net 144176",
+      "T3 win 0.6234 net 131394"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt Rs3000 stop none time 90|ATM",
+     "fails": [
+      "T3 win 0.6519 net 115328"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop none time 60|ATM",
+     "fails": [
+      "T1 win 0.6632 net 228506",
+      "T2 win 0.6326 net 118238",
+      "T3 win 0.6234 net 167236"
+     ]
+    }
+   ]
+  },
+  "E3|lock 750/500 tgt none stop 30% time 45|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 56,
+   "dropped": 57,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 342368,
+    "trades": 1775,
+    "win": 0.6997,
+    "max_dd": 50232,
+    "p": 0.4540545945405459,
+    "blocks": {
+     "T1": {
+      "trades": 742,
+      "win": 0.7412,
+      "net": 162182,
+      "goal": true
+     },
+     "T2": {
+      "trades": 645,
+      "win": 0.6682,
+      "net": 41082,
+      "goal": true
+     },
+     "T3": {
+      "trades": 388,
+      "win": 0.6727,
+      "net": 139104,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 750/250 tgt none stop 30% time 45|1ITM",
+     "fails": [
+      "T1 win 0.7592 net 126827",
+      "T2 win 0.7069 net 34202",
+      "T3 win 0.6972 net 61925"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+     "fails": [
+      "T3 win 0.6997 net 111789"
+     ]
+    },
+    {
+     "vid": "E3|lock 750/500 tgt Rs3000 stop 30% time 45|1ITM",
+     "fails": [
+      "T2 win 0.6722 net 32872",
+      "T3 win 0.6718 net 100175"
+     ]
+    },
+    {
+     "vid": "E3|lock 750/500 tgt none stop 20% time 45|1ITM",
+     "fails": [
+      "T1 win 0.7369 net 159851",
+      "T2 win 0.6631 net 33784",
+      "T3 win 0.6667 net 124543"
+     ]
+    },
+    {
+     "vid": "E3|lock 750/500 tgt none stop 30% time 30|1ITM",
+     "fails": [
+      "T2 win 0.6495 net 30587",
+      "T3 win 0.6412 net 124801"
+     ]
+    },
+    {
+     "vid": "E3|lock 750/500 tgt none stop 30% time 60|1ITM",
+     "fails": [
+      "T1 win 0.7474 net 149305",
+      "T3 win 0.6819 net 125141"
+     ]
+    }
+   ]
+  },
+  "E3|lock 750/500 tgt none stop 40% time 45|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 57,
+   "dropped": 58,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 347724,
+    "trades": 1775,
+    "win": 0.7014,
+    "max_dd": 49368,
+    "p": 0.42015798420157985,
+    "blocks": {
+     "T1": {
+      "trades": 742,
+      "win": 0.7439,
+      "net": 171048,
+      "goal": true
+     },
+     "T2": {
+      "trades": 645,
+      "win": 0.6682,
+      "net": 35524,
+      "goal": false
+     },
+     "T3": {
+      "trades": 388,
+      "win": 0.6753,
+      "net": 141152,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 750/250 tgt none stop 40% time 45|1ITM",
+     "fails": [
+      "T1 win 0.7618 net 135077",
+      "T2 win 0.7085 net 33536",
+      "T3 win 0.6997 net 65071"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/250 tgt none stop 40% time 45|1ITM",
+     "fails": [
+      "T3 win 0.7023 net 114116"
+     ]
+    },
+    {
+     "vid": "E3|lock 750/500 tgt Rs3000 stop 40% time 45|1ITM",
+     "fails": [
+      "T2 win 0.6737 net 33556",
+      "T3 win 0.6743 net 103321"
+     ]
+    },
+    {
+     "vid": "E3|lock 750/500 tgt none stop 40% time 30|1ITM",
+     "fails": [
+      "T2 win 0.6495 net 28207",
+      "T3 win 0.6412 net 125242"
+     ]
+    },
+    {
+     "vid": "E3|lock 750/500 tgt none stop 40% time 60|1ITM",
+     "fails": [
+      "T1 win 0.7513 net 152618",
+      "T3 win 0.6845 net 128543"
+     ]
+    }
+   ]
+  },
+  "E3|lock 750/500 tgt none stop none time 45|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 64,
+   "dropped": 65,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 355486,
+    "trades": 1771,
+    "win": 0.7013,
+    "max_dd": 51237,
+    "p": 0.37466253374662534,
+    "blocks": {
+     "T1": {
+      "trades": 739,
+      "win": 0.7442,
+      "net": 178927,
+      "goal": true
+     },
+     "T2": {
+      "trades": 644,
+      "win": 0.6677,
+      "net": 34076,
+      "goal": false
+     },
+     "T3": {
+      "trades": 388,
+      "win": 0.6753,
+      "net": 142483,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 750/250 tgt none stop none time 45|1ITM",
+     "fails": [
+      "T1 win 0.7618 net 146203",
+      "T2 win 0.7085 net 32739",
+      "T3 win 0.6997 net 66402"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/250 tgt none stop none time 45|1ITM",
+     "fails": [
+      "T3 win 0.7023 net 113165"
+     ]
+    },
+    {
+     "vid": "E3|lock 750/500 tgt Rs3000 stop none time 45|1ITM",
+     "fails": [
+      "T2 win 0.6737 net 32760",
+      "T3 win 0.6743 net 104652"
+     ]
+    },
+    {
+     "vid": "E3|lock 750/500 tgt none stop none time 30|1ITM",
+     "fails": [
+      "T2 win 0.6495 net 27203",
+      "T3 win 0.6412 net 127144"
+     ]
+    },
+    {
+     "vid": "E3|lock 750/500 tgt none stop none time 60|1ITM",
+     "fails": [
+      "T1 win 0.7513 net 156142",
+      "T3 win 0.6845 net 128699"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1000/500 tgt none stop 15% time 45|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 55,
+   "dropped": 55,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 347126,
+    "trades": 1779,
+    "win": 0.6824,
+    "max_dd": 62971,
+    "p": 0.39606039396060394,
+    "blocks": {
+     "T1": {
+      "trades": 749,
+      "win": 0.7089,
+      "net": 170230,
+      "goal": true
+     },
+     "T2": {
+      "trades": 642,
+      "win": 0.662,
+      "net": 33704,
+      "goal": false
+     },
+     "T3": {
+      "trades": 388,
+      "win": 0.6649,
+      "net": 143192,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1000/250 tgt none stop 15% time 45|1ITM",
+     "fails": [
+      "T1 win 0.7094 net 159320",
+      "T3 win 0.6667 net 88742"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/1000 tgt none stop 15% time 45|1ITM",
+     "fails": [
+      "T1 win 0.4725 net 203783",
+      "T2 win 0.426 net 94974",
+      "T3 win 0.4682 net 176251"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt Rs3000 stop 15% time 45|1ITM",
+     "fails": [
+      "T2 win 0.6677 net 20497",
+      "T3 win 0.659 net 106630"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+     "fails": [
+      "T1 win 0.7134 net 156759"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop 15% time 30|1ITM",
+     "fails": [
+      "T2 win 0.645 net 31438",
+      "T3 win 0.631 net 126457"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop 15% time 60|1ITM",
+     "fails": [
+      "T2 win 0.6782 net 39940",
+      "T3 win 0.6743 net 129988"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1000/500 tgt none stop 30% time 30|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 33,
+   "dropped": 33,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 352865,
+    "trades": 1799,
+    "win": 0.6659,
+    "max_dd": 59955,
+    "p": 0.30996900309969005,
+    "blocks": {
+     "T1": {
+      "trades": 750,
+      "win": 0.6867,
+      "net": 168252,
+      "goal": true
+     },
+     "T2": {
+      "trades": 657,
+      "win": 0.653,
+      "net": 39384,
+      "goal": false
+     },
+     "T3": {
+      "trades": 392,
+      "win": 0.648,
+      "net": 145229,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1000/250 tgt none stop 30% time 30|1ITM",
+     "fails": [
+      "T1 win 0.6885 net 158771",
+      "T3 win 0.6565 net 104253"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/1000 tgt none stop 30% time 30|1ITM",
+     "fails": [
+      "T1 win 0.4921 net 221016",
+      "T2 win 0.4381 net 64384",
+      "T3 win 0.4784 net 187488"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt Rs3000 stop 30% time 30|1ITM",
+     "fails": [
+      "T2 win 0.6571 net 23289",
+      "T3 win 0.6489 net 124655"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop 20% time 30|1ITM",
+     "fails": [
+      "T2 win 0.6511 net 23560",
+      "T3 win 0.6438 net 131519"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop 30% time 15|1ITM",
+     "fails": [
+      "T1 win 0.6414 net 150028",
+      "T2 win 0.5514 net 17494",
+      "T3 win 0.5929 net 96170"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1000/500 tgt none stop 30% time 45|1ITM": {
+   "named": "R209-V3",
+   "goal_as_registered": true,
+   "overlaps": 71,
+   "dropped": 71,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 373816,
+    "trades": 1772,
+    "win": 0.7032,
+    "max_dd": 55138,
+    "p": 0.25507449255074494,
+    "blocks": {
+     "T1": {
+      "trades": 745,
+      "win": 0.7221,
+      "net": 171309,
+      "goal": true
+     },
+     "T2": {
+      "trades": 639,
+      "win": 0.6854,
+      "net": 41253,
+      "goal": true
+     },
+     "T3": {
+      "trades": 388,
+      "win": 0.6959,
+      "net": 161254,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+     "fails": [
+      "T3 win 0.6997 net 111789"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+     "fails": [
+      "T1 win 0.4843 net 204936",
+      "T2 win 0.4426 net 106514",
+      "T3 win 0.4911 net 206072"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+     "fails": [
+      "T2 win 0.6903 net 35506",
+      "T3 win 0.6921 net 129929"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+     "fails": [
+      "T1 win 0.7134 net 156759"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+     "fails": [
+      "T1 win 0.733 net 151355"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1000/500 tgt none stop 40% time 30|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 34,
+   "dropped": 34,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 364413,
+    "trades": 1799,
+    "win": 0.667,
+    "max_dd": 59423,
+    "p": 0.22207779222077792,
+    "blocks": {
+     "T1": {
+      "trades": 750,
+      "win": 0.688,
+      "net": 177469,
+      "goal": true
+     },
+     "T2": {
+      "trades": 657,
+      "win": 0.6545,
+      "net": 42093,
+      "goal": true
+     },
+     "T3": {
+      "trades": 392,
+      "win": 0.648,
+      "net": 144851,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1000/250 tgt none stop 40% time 30|1ITM",
+     "fails": [
+      "T3 win 0.6565 net 103875"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/1000 tgt none stop 40% time 30|1ITM",
+     "fails": [
+      "T1 win 0.4935 net 229293",
+      "T2 win 0.4396 net 66733",
+      "T3 win 0.4784 net 187110"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt Rs3000 stop 40% time 30|1ITM",
+     "fails": [
+      "T2 win 0.6586 net 25998",
+      "T3 win 0.6489 net 124277"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop 40% time 15|1ITM",
+     "fails": [
+      "T1 win 0.6414 net 146676",
+      "T2 win 0.5529 net 21912",
+      "T3 win 0.5929 net 95287"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1000/500 tgt none stop 40% time 45|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 72,
+   "dropped": 72,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 386816,
+    "trades": 1772,
+    "win": 0.706,
+    "max_dd": 59853,
+    "p": 0.2074792520747925,
+    "blocks": {
+     "T1": {
+      "trades": 745,
+      "win": 0.7262,
+      "net": 183661,
+      "goal": true
+     },
+     "T2": {
+      "trades": 639,
+      "win": 0.687,
+      "net": 39574,
+      "goal": false
+     },
+     "T3": {
+      "trades": 388,
+      "win": 0.6985,
+      "net": 163582,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1000/250 tgt none stop 40% time 45|1ITM",
+     "fails": [
+      "T3 win 0.7023 net 114116"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/1000 tgt none stop 40% time 45|1ITM",
+     "fails": [
+      "T1 win 0.4882 net 216512",
+      "T2 win 0.4456 net 110875",
+      "T3 win 0.4936 net 208399"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt Rs3000 stop 40% time 45|1ITM",
+     "fails": [
+      "T2 win 0.6934 net 40069",
+      "T3 win 0.6947 net 132256"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop 40% time 60|1ITM",
+     "fails": [
+      "T1 win 0.7382 net 154572"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1000/500 tgt none stop none time 30|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 36,
+   "dropped": 36,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 369351,
+    "trades": 1799,
+    "win": 0.667,
+    "max_dd": 60581,
+    "p": 0.1845815418458154,
+    "blocks": {
+     "T1": {
+      "trades": 750,
+      "win": 0.688,
+      "net": 182287,
+      "goal": true
+     },
+     "T2": {
+      "trades": 657,
+      "win": 0.6545,
+      "net": 41089,
+      "goal": true
+     },
+     "T3": {
+      "trades": 392,
+      "win": 0.648,
+      "net": 145976,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1000/250 tgt none stop none time 30|1ITM",
+     "fails": [
+      "T3 win 0.6565 net 105000"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/1000 tgt none stop none time 30|1ITM",
+     "fails": [
+      "T1 win 0.4935 net 234934",
+      "T2 win 0.4396 net 65729",
+      "T3 win 0.4784 net 188234"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt Rs3000 stop none time 30|1ITM",
+     "fails": [
+      "T2 win 0.6586 net 24993",
+      "T3 win 0.6489 net 125402"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop none time 15|1ITM",
+     "fails": [
+      "T1 win 0.6414 net 147230",
+      "T2 win 0.5529 net 21912",
+      "T3 win 0.5929 net 94428"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1000/500 tgt none stop none time 45|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 79,
+   "dropped": 79,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 398831,
+    "trades": 1768,
+    "win": 0.7059,
+    "max_dd": 61402,
+    "p": 0.1573842615738426,
+    "blocks": {
+     "T1": {
+      "trades": 742,
+      "win": 0.7264,
+      "net": 197826,
+      "goal": true
+     },
+     "T2": {
+      "trades": 638,
+      "win": 0.6865,
+      "net": 38374,
+      "goal": false
+     },
+     "T3": {
+      "trades": 388,
+      "win": 0.6985,
+      "net": 162631,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1000/250 tgt none stop none time 45|1ITM",
+     "fails": [
+      "T3 win 0.7023 net 113165"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/1000 tgt none stop none time 45|1ITM",
+     "fails": [
+      "T1 win 0.4895 net 235136",
+      "T2 win 0.4456 net 110079",
+      "T3 win 0.4936 net 207448"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt Rs3000 stop none time 45|1ITM",
+     "fails": [
+      "T2 win 0.6934 net 39272",
+      "T3 win 0.6947 net 131305"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop none time 60|1ITM",
+     "fails": [
+      "T3 win 0.7048 net 132652"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1000/500 tgt none stop none time 90|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 134,
+   "dropped": 137,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 403587,
+    "trades": 1738,
+    "win": 0.7434,
+    "max_dd": 54744,
+    "p": 0.21497850214978503,
+    "blocks": {
+     "T1": {
+      "trades": 728,
+      "win": 0.7582,
+      "net": 181563,
+      "goal": true
+     },
+     "T2": {
+      "trades": 626,
+      "win": 0.7364,
+      "net": 83868,
+      "goal": true
+     },
+     "T3": {
+      "trades": 384,
+      "win": 0.7266,
+      "net": 138156,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1000/250 tgt none stop none time 90|1ITM",
+     "fails": [
+      "T3 win 0.7328 net 89624"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+     "fails": [
+      "T1 win 0.4777 net 241146",
+      "T2 win 0.4532 net 157147",
+      "T3 win 0.4911 net 178529"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM",
+     "fails": [
+      "T3 win 0.7226 net 103891"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+     "fails": [
+      "T3 win 0.7226 net 130883"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop none time 60|1ITM",
+     "fails": [
+      "T3 win 0.7048 net 132652"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop 20% time 90|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 142,
+   "dropped": 141,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 376947,
+    "trades": 1716,
+    "win": 0.6672,
+    "max_dd": 85133,
+    "p": 0.32296770322967705,
+    "blocks": {
+     "T1": {
+      "trades": 727,
+      "win": 0.6809,
+      "net": 213301,
+      "goal": true
+     },
+     "T2": {
+      "trades": 613,
+      "win": 0.6623,
+      "net": 27851,
+      "goal": false
+     },
+     "T3": {
+      "trades": 376,
+      "win": 0.6489,
+      "net": 135795,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop 20% time 90|1ITM",
+     "fails": [
+      "T3 win 0.6539 net 97648"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop 20% time 90|1ITM",
+     "fails": [
+      "T2 win 0.6722 net 29226",
+      "T3 win 0.6539 net 107673"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop 15% time 90|1ITM",
+     "fails": [
+      "T1 win 0.6597 net 208524"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop 20% time 60|1ITM",
+     "fails": [
+      "T1 win 0.6623 net 183583",
+      "T2 win 0.6329 net 55302"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop 30% time 90|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 165,
+   "dropped": 164,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 442679,
+    "trades": 1705,
+    "win": 0.6874,
+    "max_dd": 59599,
+    "p": 0.15278472152784722,
+    "blocks": {
+     "T1": {
+      "trades": 722,
+      "win": 0.7008,
+      "net": 231883,
+      "goal": true
+     },
+     "T2": {
+      "trades": 607,
+      "win": 0.6886,
+      "net": 75319,
+      "goal": true
+     },
+     "T3": {
+      "trades": 376,
+      "win": 0.6596,
+      "net": 135476,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop 30% time 90|1ITM",
+     "fails": [
+      "T3 win 0.6641 net 99036"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop 30% time 90|1ITM",
+     "fails": [
+      "T3 win 0.6641 net 108361"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop 30% time 60|1ITM",
+     "fails": [
+      "T2 win 0.648 net 77936"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop 40% time 60|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 140,
+   "dropped": 141,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 428673,
+    "trades": 1720,
+    "win": 0.6645,
+    "max_dd": 53225,
+    "p": 0.1561843815618438,
+    "blocks": {
+     "T1": {
+      "trades": 729,
+      "win": 0.6927,
+      "net": 206448,
+      "goal": true
+     },
+     "T2": {
+      "trades": 615,
+      "win": 0.6455,
+      "net": 75187,
+      "goal": false
+     },
+     "T3": {
+      "trades": 376,
+      "win": 0.641,
+      "net": 147038,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop 40% time 60|1ITM",
+     "fails": [
+      "T3 win 0.6463 net 113313"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop 40% time 60|1ITM",
+     "fails": [
+      "T2 win 0.639 net 117613"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop 40% time 60|1ITM",
+     "fails": [
+      "T3 win 0.6463 net 124658"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop 30% time 60|1ITM",
+     "fails": [
+      "T2 win 0.648 net 77936"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop 40% time 45|1ITM",
+     "fails": [
+      "T1 win 0.6688 net 238720",
+      "T2 win 0.6375 net 73190"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop 40% time 90|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 170,
+   "dropped": 170,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 485345,
+    "trades": 1704,
+    "win": 0.6937,
+    "max_dd": 50792,
+    "p": 0.08309169083091691,
+    "blocks": {
+     "T1": {
+      "trades": 722,
+      "win": 0.7091,
+      "net": 249718,
+      "goal": true
+     },
+     "T2": {
+      "trades": 606,
+      "win": 0.6947,
+      "net": 105377,
+      "goal": true
+     },
+     "T3": {
+      "trades": 376,
+      "win": 0.6622,
+      "net": 130250,
+      "goal": false
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop 40% time 90|1ITM",
+     "fails": [
+      "T3 win 0.6667 net 93810"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop 40% time 90|1ITM",
+     "fails": [
+      "T3 win 0.6667 net 103135"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop none time 60|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 152,
+   "dropped": 153,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 435935,
+    "trades": 1711,
+    "win": 0.6645,
+    "max_dd": 55672,
+    "p": 0.14108589141085892,
+    "blocks": {
+     "T1": {
+      "trades": 724,
+      "win": 0.692,
+      "net": 209316,
+      "goal": true
+     },
+     "T2": {
+      "trades": 613,
+      "win": 0.646,
+      "net": 81533,
+      "goal": false
+     },
+     "T3": {
+      "trades": 374,
+      "win": 0.6417,
+      "net": 145086,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop none time 60|1ITM",
+     "fails": [
+      "T3 win 0.6463 net 107834"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop none time 60|1ITM",
+     "fails": [
+      "T2 win 0.639 net 119757"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop none time 60|1ITM",
+     "fails": [
+      "T3 win 0.6463 net 119179"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop none time 45|1ITM",
+     "fails": [
+      "T2 win 0.6375 net 72434"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop none time 90|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 194,
+   "dropped": 195,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 506179,
+    "trades": 1690,
+    "win": 0.6953,
+    "max_dd": 52942,
+    "p": 0.05879412058794121,
+    "blocks": {
+     "T1": {
+      "trades": 715,
+      "win": 0.7091,
+      "net": 249209,
+      "goal": true
+     },
+     "T2": {
+      "trades": 604,
+      "win": 0.697,
+      "net": 117524,
+      "goal": true
+     },
+     "T3": {
+      "trades": 371,
+      "win": 0.6658,
+      "net": 139446,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop none time 90|1ITM",
+     "fails": [
+      "T3 win 0.6667 net 96874"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop none time 90|1ITM",
+     "fails": [
+      "T3 win 0.6667 net 106199"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/1000 tgt none stop 20% time 90|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 252,
+   "dropped": 251,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 445267,
+    "trades": 1635,
+    "win": 0.6575,
+    "max_dd": 78511,
+    "p": 0.14058594140585942,
+    "blocks": {
+     "T1": {
+      "trades": 686,
+      "win": 0.6749,
+      "net": 221253,
+      "goal": true
+     },
+     "T2": {
+      "trades": 585,
+      "win": 0.6496,
+      "net": 46856,
+      "goal": true
+     },
+     "T3": {
+      "trades": 364,
+      "win": 0.6374,
+      "net": 177158,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 2000/250 tgt none stop 20% time 90|1ITM",
+     "fails": [
+      "T1 win 0.6257 net 236311",
+      "T2 win 0.6239 net 75677",
+      "T3 win 0.6005 net 121624"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop 15% time 90|1ITM",
+     "fails": [
+      "T1 win 0.6558 net 231180",
+      "T2 win 0.642 net 83952",
+      "T3 win 0.6183 net 188084"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop 20% time 60|1ITM",
+     "fails": [
+      "T1 win 0.6584 net 204821",
+      "T2 win 0.6208 net 82644",
+      "T3 win 0.6234 net 208870"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/1000 tgt none stop 30% time 90|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 281,
+   "dropped": 280,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 493670,
+    "trades": 1621,
+    "win": 0.6767,
+    "max_dd": 68524,
+    "p": 0.08159184081591841,
+    "blocks": {
+     "T1": {
+      "trades": 678,
+      "win": 0.6947,
+      "net": 240662,
+      "goal": true
+     },
+     "T2": {
+      "trades": 579,
+      "win": 0.6736,
+      "net": 77143,
+      "goal": true
+     },
+     "T3": {
+      "trades": 364,
+      "win": 0.6484,
+      "net": 175865,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 2000/250 tgt none stop 30% time 90|1ITM",
+     "fails": [
+      "T1 win 0.6518 net 291969",
+      "T3 win 0.6081 net 113360"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop 30% time 60|1ITM",
+     "fails": [
+      "T2 win 0.636 net 103859"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/1000 tgt none stop 40% time 90|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 286,
+   "dropped": 285,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 533862,
+    "trades": 1620,
+    "win": 0.6833,
+    "max_dd": 57246,
+    "p": 0.042195780421957804,
+    "blocks": {
+     "T1": {
+      "trades": 678,
+      "win": 0.7035,
+      "net": 257428,
+      "goal": true
+     },
+     "T2": {
+      "trades": 578,
+      "win": 0.6799,
+      "net": 106051,
+      "goal": true
+     },
+     "T3": {
+      "trades": 364,
+      "win": 0.6511,
+      "net": 170382,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 2000/250 tgt none stop 40% time 90|1ITM",
+     "fails": [
+      "T1 win 0.6597 net 315810",
+      "T3 win 0.6132 net 108622"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt Rs3000 stop 40% time 90|1ITM",
+     "fails": [
+      "T3 win 0.6514 net 127819"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop 40% time 60|1ITM",
+     "fails": [
+      "T2 win 0.639 net 117613"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/1000 tgt none stop none time 90|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 311,
+   "dropped": 309,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 550639,
+    "trades": 1607,
+    "win": 0.6839,
+    "max_dd": 57246,
+    "p": 0.034596540345965404,
+    "blocks": {
+     "T1": {
+      "trades": 672,
+      "win": 0.7009,
+      "net": 250316,
+      "goal": true
+     },
+     "T2": {
+      "trades": 576,
+      "win": 0.6823,
+      "net": 118198,
+      "goal": true
+     },
+     "T3": {
+      "trades": 359,
+      "win": 0.6546,
+      "net": 182125,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 2000/250 tgt none stop none time 90|1ITM",
+     "fails": [
+      "T1 win 0.6623 net 327002",
+      "T3 win 0.6132 net 111136"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+     "fails": [
+      "T3 win 0.6514 net 130884"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop none time 60|1ITM",
+     "fails": [
+      "T2 win 0.639 net 119757"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/1000 tgt Rs3000 stop 20% time 90|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 173,
+   "dropped": 172,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 376752,
+    "trades": 1696,
+    "win": 0.6616,
+    "max_dd": 71916,
+    "p": 0.33126687331266874,
+    "blocks": {
+     "T1": {
+      "trades": 719,
+      "win": 0.6773,
+      "net": 213900,
+      "goal": true
+     },
+     "T2": {
+      "trades": 604,
+      "win": 0.6573,
+      "net": 41263,
+      "goal": true
+     },
+     "T3": {
+      "trades": 373,
+      "win": 0.6381,
+      "net": 121588,
+      "goal": false
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop 20% time 90|1ITM",
+     "fails": [
+      "T2 win 0.6722 net 29226",
+      "T3 win 0.6539 net 107673"
+     ]
+    },
+    {
+     "vid": "E3|lock 2000/250 tgt Rs3000 stop 20% time 90|1ITM",
+     "fails": [
+      "T1 win 0.627 net 223142",
+      "T2 win 0.6254 net 37818",
+      "T3 win 0.6005 net 96054"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt Rs3000 stop 15% time 90|1ITM",
+     "fails": [
+      "T1 win 0.6571 net 215803",
+      "T2 win 0.6435 net 63234",
+      "T3 win 0.6183 net 140054"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt Rs3000 stop 20% time 60|1ITM",
+     "fails": [
+      "T1 win 0.6597 net 190686",
+      "T2 win 0.6224 net 56673",
+      "T3 win 0.6234 net 152766"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/1000 tgt Rs3000 stop 30% time 90|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 200,
+   "dropped": 199,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 424020,
+    "trades": 1683,
+    "win": 0.6803,
+    "max_dd": 59227,
+    "p": 0.20007999200079993,
+    "blocks": {
+     "T1": {
+      "trades": 712,
+      "win": 0.6966,
+      "net": 229644,
+      "goal": true
+     },
+     "T2": {
+      "trades": 598,
+      "win": 0.6806,
+      "net": 72563,
+      "goal": true
+     },
+     "T3": {
+      "trades": 373,
+      "win": 0.6488,
+      "net": 121813,
+      "goal": false
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop 30% time 90|1ITM",
+     "fails": [
+      "T3 win 0.6641 net 108361"
+     ]
+    },
+    {
+     "vid": "E3|lock 2000/250 tgt Rs3000 stop 30% time 90|1ITM",
+     "fails": [
+      "T1 win 0.6531 net 267265",
+      "T3 win 0.6081 net 87790"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt Rs3000 stop 40% time 90|1ITM",
+     "fails": [
+      "T3 win 0.6514 net 127819"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt Rs3000 stop 30% time 60|1ITM",
+     "fails": [
+      "T2 win 0.6375 net 77382"
+     ]
+    }
+   ]
+  },
+  "E5|app ladder+BE10+lock 1000/500 stop 30% time 45|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 66,
+   "dropped": 66,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 363868,
+    "trades": 1776,
+    "win": 0.6858,
+    "max_dd": 56308,
+    "p": 0.30956904309569044,
+    "blocks": {
+     "T1": {
+      "trades": 746,
+      "win": 0.7011,
+      "net": 161661,
+      "goal": true
+     },
+     "T2": {
+      "trades": 641,
+      "win": 0.6771,
+      "net": 41087,
+      "goal": true
+     },
+     "T3": {
+      "trades": 389,
+      "win": 0.671,
+      "net": 161120,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E5|app ladder+BE10+lock 1000/500 stop 25% time 45|1ITM",
+     "fails": [
+      "T1 win 0.6976 net 154959"
+     ]
+    },
+    {
+     "vid": "E5|app ladder+BE10+lock 1000/500 stop 30% time 30|1ITM",
+     "fails": [
+      "T1 win 0.6662 net 159323"
+     ]
+    },
+    {
+     "vid": "E5|app ladder+BE10+lock 1000/500 stop 30% time 60|1ITM",
+     "fails": [
+      "T1 win 0.7107 net 141833",
+      "T3 win 0.6794 net 131559"
+     ]
+    }
+   ]
+  },
+  "E5|app ladder+BE10+lock 1000/500 stop 40% time 45|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 67,
+   "dropped": 67,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 377406,
+    "trades": 1776,
+    "win": 0.6886,
+    "max_dd": 61023,
+    "p": 0.2526747325267473,
+    "blocks": {
+     "T1": {
+      "trades": 746,
+      "win": 0.7051,
+      "net": 173732,
+      "goal": true
+     },
+     "T2": {
+      "trades": 641,
+      "win": 0.6786,
+      "net": 39408,
+      "goal": false
+     },
+     "T3": {
+      "trades": 389,
+      "win": 0.6735,
+      "net": 164266,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E5|app ladder+BE10+lock 1000/500 stop 40% time 30|1ITM",
+     "fails": [
+      "T1 win 0.6675 net 167257"
+     ]
+    },
+    {
+     "vid": "E5|app ladder+BE10+lock 1000/500 stop 40% time 60|1ITM",
+     "fails": [
+      "T1 win 0.716 net 145641",
+      "T3 win 0.6819 net 131525"
+     ]
+    }
+   ]
+  },
+  "E5|app ladder+BE10+lock 1000/500 stop none time 45|1ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 74,
+   "dropped": 74,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 391703,
+    "trades": 1772,
+    "win": 0.6885,
+    "max_dd": 62573,
+    "p": 0.18808119188081193,
+    "blocks": {
+     "T1": {
+      "trades": 743,
+      "win": 0.7052,
+      "net": 187898,
+      "goal": true
+     },
+     "T2": {
+      "trades": 640,
+      "win": 0.6781,
+      "net": 38209,
+      "goal": false
+     },
+     "T3": {
+      "trades": 389,
+      "win": 0.6735,
+      "net": 165597,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E5|app ladder+BE10+lock 1000/500 stop none time 30|1ITM",
+     "fails": [
+      "T1 win 0.6675 net 172898"
+     ]
+    },
+    {
+     "vid": "E5|app ladder+BE10+lock 1000/500 stop none time 60|1ITM",
+     "fails": [
+      "T1 win 0.7173 net 160716",
+      "T3 win 0.6819 net 131741"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop 20% time 90|2ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 132,
+   "dropped": 131,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 382340,
+    "trades": 1700,
+    "win": 0.6759,
+    "max_dd": 110283,
+    "p": 0.3655634436556344,
+    "blocks": {
+     "T1": {
+      "trades": 729,
+      "win": 0.6818,
+      "net": 209899,
+      "goal": true
+     },
+     "T2": {
+      "trades": 599,
+      "win": 0.6795,
+      "net": 21078,
+      "goal": false
+     },
+     "T3": {
+      "trades": 372,
+      "win": 0.6586,
+      "net": 151363,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop 20% time 90|2ITM",
+     "fails": [
+      "T2 win 0.6857 net 31885",
+      "T3 win 0.6693 net 115730"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop 20% time 90|2ITM",
+     "fails": [
+      "T2 win 0.6841 net -1535",
+      "T3 win 0.6615 net 123587"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop 15% time 90|2ITM",
+     "fails": [
+      "T1 win 0.6579 net 187469"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop 20% time 60|2ITM",
+     "fails": [
+      "T1 win 0.6527 net 186477",
+      "T2 win 0.6502 net 26913"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop 30% time 90|2ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 150,
+   "dropped": 149,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 430216,
+    "trades": 1692,
+    "win": 0.6927,
+    "max_dd": 103753,
+    "p": 0.2508749125087491,
+    "blocks": {
+     "T1": {
+      "trades": 724,
+      "win": 0.7003,
+      "net": 235180,
+      "goal": true
+     },
+     "T2": {
+      "trades": 596,
+      "win": 0.703,
+      "net": 53155,
+      "goal": true
+     },
+     "T3": {
+      "trades": 372,
+      "win": 0.6613,
+      "net": 141881,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop 30% time 90|2ITM",
+     "fails": [
+      "T3 win 0.6718 net 108054"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop 30% time 90|2ITM",
+     "fails": [
+      "T2 win 0.7057 net 22994",
+      "T3 win 0.6641 net 115662"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop 30% time 60|2ITM",
+     "fails": [
+      "T1 win 0.6671 net 212058"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop 40% time 60|2ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 130,
+   "dropped": 131,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 419886,
+    "trades": 1702,
+    "win": 0.6675,
+    "max_dd": 90336,
+    "p": 0.2692730726927307,
+    "blocks": {
+     "T1": {
+      "trades": 727,
+      "win": 0.6795,
+      "net": 213224,
+      "goal": true
+     },
+     "T2": {
+      "trades": 602,
+      "win": 0.6678,
+      "net": 56024,
+      "goal": true
+     },
+     "T3": {
+      "trades": 373,
+      "win": 0.6434,
+      "net": 150637,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop 40% time 60|2ITM",
+     "fails": [
+      "T2 win 0.6672 net 37658",
+      "T3 win 0.6537 net 120275"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop 40% time 60|2ITM",
+     "fails": [
+      "T2 win 0.6456 net 67036"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop 40% time 60|2ITM",
+     "fails": [
+      "T2 win 0.6656 net 14831",
+      "T3 win 0.646 net 123162"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop 30% time 60|2ITM",
+     "fails": [
+      "T1 win 0.6671 net 212058"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop 40% time 45|2ITM",
+     "fails": [
+      "T1 win 0.6684 net 250946",
+      "T2 win 0.6348 net 13670"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop 40% time 90|2ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 155,
+   "dropped": 155,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 452183,
+    "trades": 1691,
+    "win": 0.6978,
+    "max_dd": 103720,
+    "p": 0.208979102089791,
+    "blocks": {
+     "T1": {
+      "trades": 724,
+      "win": 0.7086,
+      "net": 247230,
+      "goal": true
+     },
+     "T2": {
+      "trades": 595,
+      "win": 0.7059,
+      "net": 69968,
+      "goal": true
+     },
+     "T3": {
+      "trades": 372,
+      "win": 0.664,
+      "net": 134986,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop 40% time 90|2ITM",
+     "fails": [
+      "T3 win 0.6744 net 102908"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop 40% time 90|2ITM",
+     "fails": [
+      "T3 win 0.6667 net 110266"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop none time 60|2ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 142,
+   "dropped": 143,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 420243,
+    "trades": 1693,
+    "win": 0.6669,
+    "max_dd": 95739,
+    "p": 0.27817218278172184,
+    "blocks": {
+     "T1": {
+      "trades": 722,
+      "win": 0.6773,
+      "net": 212128,
+      "goal": true
+     },
+     "T2": {
+      "trades": 600,
+      "win": 0.6683,
+      "net": 57871,
+      "goal": true
+     },
+     "T3": {
+      "trades": 371,
+      "win": 0.6442,
+      "net": 150245,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop none time 60|2ITM",
+     "fails": [
+      "T2 win 0.6672 net 35127",
+      "T3 win 0.6537 net 114972"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop none time 60|2ITM",
+     "fails": [
+      "T2 win 0.6456 net 64505"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop none time 60|2ITM",
+     "fails": [
+      "T2 win 0.6656 net 12300",
+      "T3 win 0.646 net 117859"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt none stop none time 45|2ITM",
+     "fails": [
+      "T1 win 0.6684 net 265785",
+      "T2 win 0.6348 net 8224"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/500 tgt none stop none time 90|2ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 177,
+   "dropped": 177,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 465815,
+    "trades": 1679,
+    "win": 0.698,
+    "max_dd": 109124,
+    "p": 0.19198080191980801,
+    "blocks": {
+     "T1": {
+      "trades": 718,
+      "win": 0.7061,
+      "net": 243169,
+      "goal": true
+     },
+     "T2": {
+      "trades": 593,
+      "win": 0.7083,
+      "net": 76264,
+      "goal": true
+     },
+     "T3": {
+      "trades": 368,
+      "win": 0.6658,
+      "net": 146382,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1500/250 tgt none stop none time 90|2ITM",
+     "fails": [
+      "T3 win 0.6744 net 108350"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/500 tgt Rs3000 stop none time 90|2ITM",
+     "fails": [
+      "T3 win 0.6667 net 115709"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/1000 tgt none stop 20% time 90|2ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 237,
+   "dropped": 236,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 419193,
+    "trades": 1630,
+    "win": 0.6607,
+    "max_dd": 135698,
+    "p": 0.27947205279472054,
+    "blocks": {
+     "T1": {
+      "trades": 692,
+      "win": 0.6734,
+      "net": 202932,
+      "goal": true
+     },
+     "T2": {
+      "trades": 576,
+      "win": 0.6562,
+      "net": 18209,
+      "goal": false
+     },
+     "T3": {
+      "trades": 362,
+      "win": 0.6436,
+      "net": 198052,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 2000/250 tgt none stop 20% time 90|2ITM",
+     "fails": [
+      "T1 win 0.6396 net 256344",
+      "T2 win 0.6348 net 46596",
+      "T3 win 0.6124 net 147192"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt Rs3000 stop 20% time 90|2ITM",
+     "fails": [
+      "T2 win 0.6687 net 12007"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop 15% time 90|2ITM",
+     "fails": [
+      "T1 win 0.654 net 200160",
+      "T2 win 0.6456 net 52883",
+      "T3 win 0.6227 net 205190"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop 20% time 60|2ITM",
+     "fails": [
+      "T1 win 0.6488 net 183515",
+      "T2 win 0.6317 net 43628",
+      "T3 win 0.6305 net 220535"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/1000 tgt none stop 30% time 90|2ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 259,
+   "dropped": 258,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 461409,
+    "trades": 1620,
+    "win": 0.6772,
+    "max_dd": 111879,
+    "p": 0.19758024197580243,
+    "blocks": {
+     "T1": {
+      "trades": 685,
+      "win": 0.692,
+      "net": 230523,
+      "goal": true
+     },
+     "T2": {
+      "trades": 573,
+      "win": 0.6789,
+      "net": 44049,
+      "goal": true
+     },
+     "T3": {
+      "trades": 362,
+      "win": 0.6464,
+      "net": 186837,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 2000/250 tgt none stop 30% time 90|2ITM",
+     "fails": [
+      "T1 win 0.6645 net 321134",
+      "T3 win 0.6176 net 139073"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt Rs3000 stop 30% time 90|2ITM",
+     "fails": [
+      "T2 win 0.6903 net 34501",
+      "T3 win 0.6512 net 132129"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop 30% time 60|2ITM",
+     "fails": [
+      "T1 win 0.6632 net 214321",
+      "T2 win 0.6441 net 59013"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/1000 tgt none stop 40% time 90|2ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 264,
+   "dropped": 263,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 481937,
+    "trades": 1619,
+    "win": 0.6825,
+    "max_dd": 111370,
+    "p": 0.16528347165283472,
+    "blocks": {
+     "T1": {
+      "trades": 685,
+      "win": 0.7007,
+      "net": 241631,
+      "goal": true
+     },
+     "T2": {
+      "trades": 572,
+      "win": 0.6818,
+      "net": 60861,
+      "goal": true
+     },
+     "T3": {
+      "trades": 362,
+      "win": 0.6492,
+      "net": 179444,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 2000/250 tgt none stop 40% time 90|2ITM",
+     "fails": [
+      "T1 win 0.6697 net 334304",
+      "T3 win 0.6202 net 129137"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt Rs3000 stop 40% time 90|2ITM",
+     "fails": [
+      "T3 win 0.6537 net 126236"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop 40% time 60|2ITM",
+     "fails": [
+      "T2 win 0.6456 net 67036"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1500/1000 tgt none stop none time 90|2ITM": {
+   "named": "",
+   "goal_as_registered": true,
+   "overlaps": 287,
+   "dropped": 285,
+   "one_at_a_time": {
+    "goal": true,
+    "net": 489489,
+    "trades": 1607,
+    "win": 0.682,
+    "max_dd": 116774,
+    "p": 0.1640835916408359,
+    "blocks": {
+     "T1": {
+      "trades": 679,
+      "win": 0.6966,
+      "net": 231289,
+      "goal": true
+     },
+     "T2": {
+      "trades": 570,
+      "win": 0.6842,
+      "net": 67158,
+      "goal": true
+     },
+     "T3": {
+      "trades": 358,
+      "win": 0.6508,
+      "net": 191041,
+      "goal": true
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 2000/250 tgt none stop none time 90|2ITM",
+     "fails": [
+      "T3 win 0.6202 net 136880"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt Rs3000 stop none time 90|2ITM",
+     "fails": [
+      "T3 win 0.6537 net 131678"
+     ]
+    },
+    {
+     "vid": "E3|lock 1500/1000 tgt none stop none time 60|2ITM",
+     "fails": [
+      "T2 win 0.6456 net 64505"
+     ]
+    }
+   ]
+  },
+  "E3|lock 1000/500 tgt none stop 30% time 90|1ITM": {
+   "named": "R52",
+   "goal_as_registered": false,
+   "overlaps": 110,
+   "dropped": 110,
+   "one_at_a_time": {
+    "goal": false,
+    "net": 342626,
+    "trades": 1749,
+    "win": 0.7376,
+    "max_dd": 59653,
+    "p": 0.4587541245875412,
+    "blocks": {
+     "T1": {
+      "trades": 735,
+      "win": 0.7524,
+      "net": 161685,
+      "goal": true
+     },
+     "T2": {
+      "trades": 629,
+      "win": 0.7297,
+      "net": 51690,
+      "goal": true
+     },
+     "T3": {
+      "trades": 385,
+      "win": 0.7221,
+      "net": 129251,
+      "goal": false
+     }
+    }
+   },
+   "failing_neighbours": [
+    {
+     "vid": "E3|lock 1000/250 tgt none stop 30% time 90|1ITM",
+     "fails": [
+      "T1 win 0.7579 net 147410",
+      "T3 win 0.7303 net 84832"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/1000 tgt none stop 30% time 90|1ITM",
+     "fails": [
+      "T1 win 0.4738 net 213334",
+      "T2 win 0.4471 net 123596",
+      "T3 win 0.4911 net 174485"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt Rs3000 stop 30% time 90|1ITM",
+     "fails": [
+      "T3 win 0.7201 net 99349"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop 20% time 90|1ITM",
+     "fails": [
+      "T1 win 0.7343 net 144606",
+      "T3 win 0.7099 net 121829"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+     "fails": [
+      "T3 win 0.7226 net 130883"
+     ]
+    },
+    {
+     "vid": "E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+     "fails": [
+      "T1 win 0.733 net 151355"
+     ]
+    }
+   ]
+  }
+ },
+ "goal_rows": 41,
+ "goal_one_at_a_time": 23
+}
