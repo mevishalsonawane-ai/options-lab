@@ -176,6 +176,8 @@ class TestApp : Application() {
         com.optionslab.app.data.R52StepLockExit.resetForTest(on = false)
         // 1 Dec 2026 (Boss's exception): R51 V3 as a fresh phone has it (off).
         com.optionslab.app.data.R51V3Exit.resetForTest(on = false)
+        // 1 Dec 2026 (Boss's exception): the R72 combo as a fresh phone has it (off).
+        com.optionslab.app.data.R72ComboExit.resetForTest(on = false)
         com.optionslab.app.data.OrderCountCheck.resetForTest(on = false)
         // 19 Nov: the four automatic stops on R51, R72 and Liquidity as before Boss's choice (all on, his one-time choice marked run), so
         // every other test's arms stop as they did; their own tests switch them off.

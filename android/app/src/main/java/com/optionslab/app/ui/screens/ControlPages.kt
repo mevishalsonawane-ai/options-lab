@@ -717,6 +717,8 @@ fun RiskPage(model: AppModel) {
             item { R52StepLockCard(model) }
             // 1 Dec 2026 (Boss's exception): R51 V3, step lock 45 + breadth gate (off by default; on takes the PIN, off is one tap).
             item { R51V3Card(model) }
+            // 1 Dec 2026 (Boss's exception): the R72 combo, lock 1500/1000 90 + 5-min move gate + 2/1 lots (off by default; on takes the PIN).
+            item { R72ComboCard(model) }
             // 20 Nov 2026 (audit): Liquidity's fresh-bar check on live entries (in shadow until switched on; off again takes the PIN).
             item { LiquidityFreshBarCard(model) }
             item { WickAbsorptionCard(model) }

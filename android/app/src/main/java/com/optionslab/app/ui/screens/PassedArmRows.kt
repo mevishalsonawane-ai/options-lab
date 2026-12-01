@@ -100,7 +100,10 @@ internal fun passedStatusLine(source: String, v: PassedArmsHost.View): String {
     val r52 = if (source == OovArm.SOURCE && com.optionslab.app.data.R52StepLockExit.isOn()) " · ${com.optionslab.engine.orb.R52StepLock.LABEL} on" else ""
     // 1 Dec 2026 (Boss's exception): R51 V3 (step lock 45 + breadth gate) on R51's row while it is on (memory only).
     val r51 = if (source == DonchianArm.SOURCE && com.optionslab.app.data.R51V3Exit.isOn()) " · ${com.optionslab.engine.orb.R51V3.LABEL} on" else ""
-    return (if (v.on(source)) "On · paper + its live switch" else RECORD_ONLY_ROW) + " · " + state + unjudged + r52 + r51
+    // 1 Dec 2026 (Boss's exception): the R72 combo on R72's row while it is on (memory only).
+    val r72 = if (source == com.optionslab.engine.orb.BreadthDonchianArm.SOURCE && com.optionslab.app.data.R72ComboExit.isOn())
+        " · ${com.optionslab.engine.orb.R72Combo.LABEL} on" else ""
+    return (if (v.on(source)) "On · paper + its live switch" else RECORD_ONLY_ROW) + " · " + state + unjudged + r52 + r51 + r72
 }
 
 /** The key numbers: its own record, the index reported apart, the forward test's progress. */
@@ -147,6 +150,10 @@ internal fun passedExplanation(source: String, v: PassedArmsHost.View): List<Str
     // 1 Dec 2026 (Boss's exception): R51 V3 while it is on, labelled, with its rule and record.
     if (source == DonchianArm.SOURCE && com.optionslab.app.data.R51V3Exit.isOn())
         "${com.optionslab.engine.orb.R51V3.LABEL} on for new breaks: ${com.optionslab.engine.orb.R51V3.RULE}. ${com.optionslab.engine.orb.R51V3.RECORD}." else null,
+    // 1 Dec 2026 (Boss's exception): the R72 combo while it is on, labelled, with its rule, record and the disaster stop's measured effect.
+    if (source == com.optionslab.engine.orb.BreadthDonchianArm.SOURCE && com.optionslab.app.data.R72ComboExit.isOn())
+        "${com.optionslab.engine.orb.R72Combo.LABEL} on for new breaks: ${com.optionslab.engine.orb.R72Combo.RULE}. ${com.optionslab.engine.orb.R72Combo.RECORD}; " +
+            "${com.optionslab.engine.orb.R72Combo.STOP_RECORD}." else null,
     // 16 Oct (R72): its risk line, and the point of running it beside Donchian - the two on the same days.
     if (source == BreadthDonchianArm.SOURCE) "Risk: ${BreadthDonchianArm.RISK}." else null,
     // 1 Nov (Boss: "Make the change the arms"): R72's wide-day skip and R52's 09:25 exit, when on, with their records (paper; live in shadow).

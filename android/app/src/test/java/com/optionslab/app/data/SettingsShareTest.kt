@@ -75,7 +75,9 @@ class SettingsShareTest : RobolectricTest() {
                 // 1 Dec 2026 (Boss's exception): the R52 step-lock exit's switch, labelled.
                 "R52 step-lock exit (failed gates, Boss's exception): off",
                 // 1 Dec 2026 (Boss's exception): R51 V3's switch, labelled.
-                "R51 V3 step lock 45 + breadth gate (failed gates, Boss's exception): off"))
+                "R51 V3 step lock 45 + breadth gate (failed gates, Boss's exception): off",
+                // 1 Dec 2026 (Boss's exception): the R72 combo's switch, labelled.
+                "R72 combo lock 1500/1000 90 + 5-min move gate + 2/1 lots (failed gates, Boss's exception): off"))
             assertTrue(w, text.contains(w))
         // 22 Nov 2026 (B6 review): the guard's enforced limits by their own names; the old order limits never said as limits.
         val s = AppSettings.load()

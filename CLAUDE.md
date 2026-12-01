@@ -262,6 +262,71 @@ notes; match the surrounding code.
         off. It is labelled "failed gates, Boss's exception" wherever it is shown (Bot settings, R51's row and dialog, the open-position popup,
         the shared settings, Jarvis), and it is the one exception to "anything new that could skip or add live risk starts in shadow" for
         R51, by Boss's choice on 1 Dec.
+    - An eighth exception, chosen by Boss on 1 Dec 2026 ("Live, owner exception, 2/1 lots"): the R72 combo, lock 1500/1000 90 + 5-min move
+      gate + 2/1 lots (research R211's C-L1590-R33-SLR-nr; research/experiments/entries/r211-r72-enhance.yaml, branch
+      research/r196-pr19-reproduce), acts on R72 Breadth Donchian's new breaks (paper and its live copy, all five indices R72 trades)
+      although it failed the gates.
+      - The gate (R199's f_ret5): a break is refused when the index's own return in the trade's direction from 5 minutes before the signal
+        minute to it (each close the latest printed one up to 4 minutes back, today only) is under 0.0010168349798553855 (T3's training
+        threshold, frozen in C/frozen_rules.json). Unknown (the day's first 5 minutes, a close not printed): taken, as the research did. R151's
+        picker and every other R72 filter stay, before it; the opposing-wick filter (shadow or on, as set) and the stale-history shadow note
+        then judge only a break it passes, as before. A refused break is kept as a
+        would-be trade that never goes to Zerodha, holds its side and counts in the day's caps, as the picker's skips - on R72's OWN exits
+        (R211 priced R202's walk with no re-walk): it never frees a place. Only a would-be with a real live copy (a paper-only refusal sent
+        live) takes the combo, as its copy does. The switch is read once per entries pass (gate, sizing, trade and copy follow that one value).
+      - The size (2 / 1 lots): L's model L_size_lr_r15_raw (a standardised logistic regression, C 0.05, label: the 1-ITM up 15 minutes after
+        the entry, trained on R200's raw R72 breaks with R199's numeric features, the index flags, side and R200's causal features), the fit
+        that scored T3 (trained before 23 Jun 2026), with its out-of-fold cut 0.41279848049750145: at or above it 2 lots, under it 1. A break
+        it cannot score (BANKNIFTY: the research had no feature rows for it; or the index's own close at the signal minute unknown) buys 2,
+        as the research did. Its numbers are in the engine (R72ComboModel.kt, written by android/tools/r72_combo_fixture.py). The phone
+        computes 37 of the 51 inputs (held to R199 / R200's values on 60 real rows); the 14 option-chain ones (ATM IV and its 09:20 change,
+        the straddle, the two realised-vs-implied ratios, the OI changes and PCR, the ATM option's 5-minute volume, R200's IV and VIX
+        percentiles and premium proxy) take their training medians, as the research filled a missing cell. Live: the sizing's lots, never
+        more than Boss's lots setting (a setting of 1 always buys 1), then the free-cash cut (Boss's 4 Nov rule: 2 if the cash fits, else 1)
+        and the cheaper-strike exception as before (1 lot on a cheaper strike). A scoring that fails outright (not a break the research could
+        not score) buys 1 lot, the lower-risk side, and says so. A break's gate and size are judged once a day when made from whole reads (the
+        five indices' and VIX's minute at the signal minute, VIX's last close); otherwise judged again on the next look inside the fill window. The paper trade stays 1 lot (the arms' paper caps, guard and
+        risk rules count 1-lot trades), labelled with the sizing's lots, and the choice is logged.
+      - The exit (replaces R72's own on these trades): R207's rupee step lock at Rs 1,500 / Rs 1,000 a LOT gross (+Rs 1,500 a lot locks +Rs 500
+        a lot, then Rs 1,000 a lot more per further Rs 1,000 a lot; per lot, so the premium levels are the same at 1 and 2 lots), earned from
+        the highs after the fill (the entry minute's only when the fill was its open), from the next minute, never down, resting at Zerodha
+        and modified up (as V4 / V5's, it may also rise inside a minute from checked prices now, which can only exit earlier); no target; out
+        90 minutes after the fill; the square-offs as before. The research had NO stop; a live position must never be naked at Zerodha, so the
+        app's existing disaster stop for live copies (LiveMirror's -80% of the fill) rests there, labelled and booked "disaster stop", and the paper trade
+        carries the same -80%. R72's -15% stop, +30% target, L25 / R64 ladder, 30-minute exit and Boss's exit rule V4 / V5 do not apply. The
+        live copy works its step lock out on its own fill and checked best price; its lock sale is booked "R72 combo step lock", apart from
+        V5's and R51 V3's. Its live copy is never detached: Boss's paper reset or hand close sells it with the paper trade, and the confirm
+        words say so. Known gaps, as for R51 V3: a cheaper-strike copy rebuilt from Zerodha does not match its paper trade, so it is rebuilt
+        with V4 / V5's rule (the tighter side) and not the combo; a copy rebuilt as "recovered:" does not follow its paper trade's 90-minute
+        exit. Open trades keep the rule they entered with.
+      - Its record: R211 C / W, whole lots (each trade priced at its own 1- or 2-lot quantity), 2x costs, Apr 2025 - Nov 2026: 1,298 trades,
+        73.0% won, +Rs 13,58,343 (1,076 trades at 2 lots, 222 at 1; T1 Rs 5,86,221, T2 Rs 3,99,037, T3 Rs 3,73,086), max drawdown Rs 61,014;
+        R72 today on the same trades +Rs 3,34,454 at 1 lot and +Rs 7,38,117 at 2 lots; paired p against R72 at 2 lots 0.0011, in-sample.
+      - Its failure, told whole: the joint Benjamini-Hochberg over 5,680 rows had no finalist (min q 0.148); the walk-forward version fails T1;
+        the 1-lot core fails its neighbours, and the 90-minute hold is at the grid's edge; it was never priced on 2021 - 2024, where R72 itself
+        lost every year (2,934 trades, -Rs 3.24 lakh at 2x); the sizing alone adds nothing reliable (p 0.36); a Rs 50,000 account at lots 2
+        ends at Rs 11.85 lakh but fell 73.9%, to Rs 16,867 in Apr 2025, and its Monte Carlo chance of falling to Rs 25,000 is 25.6%; pre-T1
+        (Nov 2024 - Mar 2025) was not scored.
+      - The disaster stop's effect (R211 X, X/r211xstop.py, the same engine and paths as W, 2x, whole lots): with the -80% stop 1,298 trades,
+        73.0% won, +Rs 13,58,343 - the same as with no stop: no trade reached it. (For scale: a -50% stop would have cost Rs 29,166 on 19
+        trades; a -30% stop Rs 1,38,773 on 98 trades, 72.0% won.)
+      - Where the phone cannot match the research (R211 X, X/r211xsize.py): one model (T3's fit) and T3's gate threshold for every day, where
+        the research refitted per block; 14 inputs median-filled - out of sample (T3, 307 trades) its lots match the research's on 94.1% of
+        them and the combination makes Rs 3,48,057 instead of Rs 3,73,086 (all 1,298 trades: Rs 13,07,274, T1 and T2 being in-sample for
+        that fit); the
+        entries come from the app's own walk, where a 90-minute hold keeps its side longer than R72's 30 minutes did in R202's walk (C's
+        re-walked figure: Rs 11.82 lakh against Rs 13.09 lakh on C's linear lots); the lock is measured from the app's own fill (slippage
+        included), not the raw open; VIX's previous close comes from the R151 picker's history (missing: that input takes its median).
+      - Every live gate still applies: PIN, Live, "AI trades go live", R72's own Trade live switch, the guard, the daily loss limit, the kill
+        switch, the day lock, Stop for today, the funds rules, the lost-sale / who-cancelled-a-stop rules, the R51 / R72 stale-history rule
+        and the cheaper-strike rule.
+      - Its Bot settings switch ("R72 combo: lock 1500/1000 90 + 5-min move gate + 2/1 lots (failed gates, Boss's exception, 1 Dec)") is OFF
+        by default; on takes the PIN (the gate only skips entries, but the sizing and the exit add live risk: 2 lots, no rule stop, held up to
+        90 minutes), off is one tap; every flip is in the Autopilot change timeline with an Undo (an Undo that turns it on takes the PIN); a
+        backup carries only its "off"; an erase leaves it off; Jarvis and voice can never turn it on (they only say it). It is labelled
+        "failed gates, Boss's exception" wherever it is shown (Bot settings, R72's row and dialog, the open-position popup, the trade lines,
+        the shared settings, Jarvis), and it is the one exception to "anything new that could skip or add live risk starts in shadow" for R72,
+        by Boss's choice on 1 Dec.
     - No other failed idea may use these exceptions.
   - Paper changes never carry over to live by themselves.
 - No bypass of: PIN, lock, Live, AI-live, guard, kill switch, day lock, Google speech.
@@ -282,7 +347,7 @@ notes; match the surrounding code.
   sells the live copy, as before. Only Boss's own paper reset or hand close (in Trade, or Jarvis closing one paper position Boss names, by
   name, number or nickname) leaves a live copy running, and only an NSE intraday (MIS)
   copy, which keeps its own Zerodha stop, its rule exits and the 15:15 square-off; Night (NRML) and MCX copies, and R52 step-lock copies
-  and R51 V3 copies (1 Dec 2026), are sold with the paper.
+  and R51 V3 and R72 combo copies (1 Dec 2026), are sold with the paper.
   A paper-only refusal (another arm holds the option on paper, the paper guard, no paper price) still skips live: it is logged "would
   have gone live", and its Bot settings switch (off by default, on takes the PIN) would send the live copy.
 - WHO CANCELLED A STOP (20 Nov audit, Boss's 16 Nov rule). An SL that comes back cancelled during market hours with no mark of the app's
@@ -346,7 +411,7 @@ notes; match the surrounding code.
   replaced only with the switch on (off, the first one kept stays for the day and is pinned on the phone, as before, and a better
   read is only logged). Its Bot settings switch "Hold R51 / R72 breaks on a stale history" is off by default (shadow: taken as
   before, logged "would have skipped (stale history)"); on, such a break waits in its fill window and is let go when the window
-  ends, paper and live; a break let go that the arm would have taken holds its side (up to its 30-minute time stop, with R51 V3 on too) and counts in
+  ends, paper and live; a break let go that the arm would have taken holds its side (up to its 30-minute time stop, with R51 V3 or the R72 combo on too) and counts in
   the day's caps, as the trade would have, so it never frees a place. On and off both take the PIN (on also lets a better history
   replace the one in use, which can change live breaks). A picker score made from part of its inputs is never reused as whole; the
   first score that decides a break (skip or take) fixes that decision for the day (kept in the book across a restart). R51 / R72

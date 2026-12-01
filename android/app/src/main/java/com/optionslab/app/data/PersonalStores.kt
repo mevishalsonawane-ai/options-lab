@@ -163,6 +163,8 @@ object PersonalStores {
         Entry("R52StepLockExit", holds = { com.optionslab.app.data.R52StepLockExit.holdsForErase() }) { com.optionslab.app.data.R52StepLockExit.wipe() },
         // 1 Dec 2026 (Boss's exception): R51 V3's switch (a settings key; off by default, so an erase leaves it off).
         Entry("R51V3Exit", holds = { com.optionslab.app.data.R51V3Exit.holdsForErase() }) { com.optionslab.app.data.R51V3Exit.wipe() },
+        // 1 Dec 2026 (Boss's exception): the R72 combo's switch (a settings key; off by default, so an erase leaves it off).
+        Entry("R72ComboExit", holds = { com.optionslab.app.data.R72ComboExit.holdsForErase() }) { com.optionslab.app.data.R72ComboExit.wipe() },
         // 20 Nov 2026 (audit B5): the order count check's switch (a settings key; off by default) and today's counts (memory).
         Entry("OrderCountCheck", holds = { com.optionslab.app.data.OrderCountCheck.holdsForErase() }) { com.optionslab.app.data.OrderCountCheck.wipe() },
         // 19 Nov: the four automatic stops' switches on R51, R72 and Liquidity (settings keys; on by default, so Boss's "off" is what is erased).

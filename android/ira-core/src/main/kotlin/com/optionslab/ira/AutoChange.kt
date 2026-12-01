@@ -365,6 +365,8 @@ object AutoChange {
                 else if (c.target == R52_STEP_LOCK_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
                 // 1 Dec 2026: R51 V3 ([R51_V3_TARGET]) holds live trades with a wider stop and longer than R51's own exits: on raises risk.
                 else if (c.target == R51_V3_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
+                // 1 Dec 2026: the R72 combo ([R72_COMBO_TARGET]) buys 2 lots with no rule stop, held up to 90 minutes: on raises live risk.
+                else if (c.target == R72_COMBO_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
                 else if (c.target == W20_TARGET) Risk.NEUTRAL_SHADOW
                 else if (c.target == BOOK_PRICE_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER } else if (c.to == ON) Risk.LOWER else Risk.RAISE
             // 18 Oct: an arm's own live switch on lets its live entries go (adds live risk); off keeps it on paper.
@@ -1118,6 +1120,23 @@ object AutoChange {
         else "R51 Donchian 20's new breaks keep its own entries and exits (paper and live)",
         Evidence(0, 0.0, AgentLessons.Confidence.WEAK), if (on) Risk.RAISE else Risk.LOWER, Scope.LIVE,
         what = "R51 V3: step lock 45 + breadth gate, paper and live (failed gates, Boss's exception, 1 Dec)")
+
+    /** 1 Dec 2026: the target of the R72 combo, lock 1500/1000 90 + 5-min move gate + 2/1 lots ([r72Combo]). */
+    const val R72_COMBO_TARGET = "filter:r72_combo"
+
+    /**
+     * 1 Dec 2026 (Boss's exception, failed gates: "Live, owner exception, 2/1 lots"): R72 Breadth Donchian's new breaks, paper and live, are
+     * refused when the index moved under 0.102% its way in the 5 minutes before, live copies buy 2 lots (1 when R211's sizing model scores the
+     * break under its cut; never more than the lots setting), with only a -80% disaster stop and R207's step lock (+Rs 500 a lot once +Rs 1,500
+     * a lot gross, then up Rs 1,000 a step), no target, out after 90 minutes - switched [on], or off again. The gate only skips, but the
+     * sizing and the exit add live risk: on raises it (the PIN, and so its Undo of an off); off lowers it (one tap, and the Undo of an on).
+     */
+    fun r72Combo(on: Boolean): Change = Change(Kind.PAPER_FILTER, R72_COMBO_TARGET, if (on) SWITCHED_OFF else ON, if (on) ON else SWITCHED_OFF,
+        if (on) "your choice (1 Dec, \"Live, owner exception, 2/1 lots\"): ${com.optionslab.engine.orb.R72Combo.RULE}. Failed gates, Boss's " +
+            "exception: " + com.optionslab.engine.orb.R72Combo.RECORD
+        else "R72 Breadth Donchian's new breaks keep its own entries, size and exits (paper and live)",
+        Evidence(0, 0.0, AgentLessons.Confidence.WEAK), if (on) Risk.RAISE else Risk.LOWER, Scope.LIVE,
+        what = "R72 combo: lock 1500/1000 90 + 5-min move gate + 2/1 lots, paper and live (failed gates, Boss's exception, 1 Dec)")
 
     /** 19 Nov 2026: whether [target] is one of the four automatic stops' switches on R51, R72 and Liquidity ([ArmAutoStops.Rule]). */
     fun isAutoStopTarget(target: String): Boolean = ArmAutoStops.Rule.ofTarget(target) != null
