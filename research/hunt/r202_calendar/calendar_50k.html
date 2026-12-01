@@ -7,24 +7,14 @@
 <style>
 .viz-root {
   color-scheme: light;
-  --surface-0: #f7f7f5; --surface-1: #ffffff; --border: #e4e4e0;
+  --surface-0: #ffffff; --surface-1: #ffffff; --border: #e4e4e0;
   --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
   --s1: #257de0; --s2: #f47230; --s3: #00b894; --total: #191919;
   --pos-1: #cce3fd; --pos-2: #84b9f3; --pos-3: #338ced; --pos-4: #1b64be; --pos-5: #0e3d7e;
   --neg-1: #fbd5d5; --neg-2: #f4a3a3; --neg-3: #ec6b6b; --neg-4: #cc3a3b; --neg-5: #8f2223;
   --zero: #efefef; --empty: #fafaf8;
 }
-@media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) .viz-root {
-    color-scheme: dark;
-    --surface-0: #111111; --surface-1: #191919; --border: #2c2c2c;
-    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #262626;
-    --s1: #338ced; --s2: #e76624; --s3: #00a888; --total: #efefef;
-    --pos-1: #16304f; --pos-2: #1b4a80; --pos-3: #2370cd; --pos-4: #519ced; --pos-5: #9dc8f7;
-    --neg-1: #4a1d1e; --neg-2: #7a2627; --neg-3: #b83334; --neg-4: #eb6263; --neg-5: #f4a3a3;
-    --zero: #383838; --empty: #1e1e1e;
-  }
-}
+
 body { margin: 0; background: var(--surface-0); }
 .viz-root { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text-primary);
   background: var(--surface-0); padding: 20px; max-width: 1200px; margin: 0 auto; }
@@ -48,7 +38,7 @@ h2 { font-size: 16px; margin: 26px 0 10px; }
 .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin: 0 0 6px; flex-wrap: wrap; }
 .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
 #eq { width: 100%; height: 300px; display: block; }
-.months { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.months { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
 .month { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px 10px; }
 .month .mh { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
 .month .mh b { font-weight: 600; }
@@ -57,10 +47,12 @@ h2 { font-size: 16px; margin: 26px 0 10px; }
 .cell.we { aspect-ratio: auto; background: transparent; min-height: 24px; }
 .cell.we.trade { outline: 1px dashed var(--text-secondary); }
 .dow { font-size: 9px; color: var(--text-secondary); text-align: center; }
-.cell { aspect-ratio: 1.25; border-radius: 3px; background: var(--empty); position: relative; cursor: default; }
+.cell { min-height: 40px; border-radius: 3px; background: var(--empty); position: relative; cursor: default; }
 .cell.trade { cursor: pointer; }
 .cell .dn { position: absolute; top: 1px; left: 3px; font-size: 8px; color: var(--text-secondary); }
 .cell.dark .dn { color: #ffffffcc; }
+.cell .pv { position: absolute; bottom: 3px; left: 0; right: 0; text-align: center; font-size: 10.5px; font-weight: 650; color: var(--text-primary); font-variant-numeric: tabular-nums; letter-spacing: -0.2px; }
+.cell.dark .pv { color: #ffffff; }
 .cell:hover { outline: 2px solid var(--text-primary); outline-offset: 0; }
 .scale { display: flex; align-items: center; gap: 2px; font-size: 11px; color: var(--text-secondary); margin: 4px 0 12px; flex-wrap: wrap; }
 .scale .sw { width: 22px; height: 12px; border-radius: 3px; }
@@ -109,7 +101,7 @@ table.mt th { color: var(--text-secondary); font-weight: 600; }
 <div class="card" style="overflow-x:auto"><table class="mt" id="mtab"></table></div>
 
 <p class="note">How to read it: blue days made money and red days lost it; the darker the colour, the bigger the amount.
-Grey days had trades that summed to about zero, and blank days had no trade. Hover over a day for each arm's numbers.
+Grey days had trades that summed to about zero, and blank days had no trade. Each day shows its profit or loss in the box (k = thousand, L = lakh); hover for each arm's numbers.
 Weekend columns are narrow and stay empty, except for special sessions (Budget days on 1 Feb 2025 and 1 Feb 2026, and Diwali Muhurat trading), which show with a dashed outline. Drawdown is the largest fall from a previous high in the running total.</p>
 </div>
 <div id="tip"></div>
@@ -125,6 +117,8 @@ const inr = x => { const s = Math.round(Math.abs(x)).toString(); let r = s.slice
   while (rest.length > 2) { r = rest.slice(-2) + "," + r; rest = rest.slice(0, -2); } if (rest) r = rest + "," + r;
   return (x < 0 ? "−" : "") + "₹" + r; };
 const sinr = x => (x > 0 ? "+" : "") + inr(x);
+function shortInr(x) { const a = Math.abs(x), s = x > 0 ? "+" : x < 0 ? "−" : "";
+  return a >= 100000 ? s + (a / 100000).toFixed(1) + "L" : a >= 1000 ? s + (a / 1000).toFixed(1) + "k" : s + Math.round(a); }
 let arm = "ALL";
 
 function dayNet(d, a) { const r = DATA[d]; if (!r) return null;
@@ -218,7 +212,8 @@ function calendar() {
       const v = dayNet(key, arm); if (v !== null) { mnet += v; any = true; }
       const [c, dark] = shade(v, b);
       if (we && v === null) { cells.push(`<div class="cell we"></div>`); continue; }
-      cells.push(`<div class="cell${v !== null ? " trade" : ""}${we ? " we" : ""}${dark ? " dark" : ""}" data-d="${key}" style="background:${c}"><span class="dn">${d}</span></div>`); }
+      const pv = v === null ? "" : `<span class="pv">${shortInr(v)}</span>`;
+      cells.push(`<div class="cell${v !== null ? " trade" : ""}${we ? " we" : ""}${dark ? " dark" : ""}" data-d="${key}" style="background:${c}"><span class="dn">${d}</span>${pv}</div>`); }
     box.innerHTML = `<div class="mh"><b>${MON[m]} ${y}</b><span class="${mnet > 0 ? "pos" : mnet < 0 ? "neg" : ""}">${any ? sinr(mnet) : "–"}</span></div>
       <div class="grid">${["M", "T", "W", "T", "F", "S", "S"].map(s => `<div class="dow">${s}</div>`).join("")}${cells.join("")}</div>`;
     el.appendChild(box); }
