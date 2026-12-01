@@ -339,6 +339,19 @@ notes; match the surrounding code.
   - Use real charges and slippage; apply Benjamini–Hochberg across the ideas tried.
   - Log every idea in `research/experiments/entries/`, failures included.
   - Give a sample size with every number.
+- Every strategy change runs the eight standard tests (Boss, 1 Dec: "make sure every strategy goes through below test,
+  after every change"). This covers a new or changed rule, gate, exit, sizing or arm, in research or for the app.
+  - The tests, in `research/validation/robust.py`, with how-to in `research/experiments/README.md`:
+    - costs: 1x and 2x slippage with real charges;
+    - walk-forward, plus unseen years or a locked holdout;
+    - Monte Carlo of drawdown and ruin;
+    - permutation / random-twin luck test;
+    - overfitting: every variant counted, Benjamini-Hochberg, parameter neighbours;
+    - look-ahead scramble;
+    - survivorship;
+    - paper / forward test: a paper arm or a shadow switch before live.
+  - The experiment entry records each result under `validation:`, and `validate.py` refuses a new entry without it.
+  - A fail is reported as it is, never re-tuned into a pass.
 - Data repository: the phone's uploads (recordings, backups) and their catalogue go to the private repo
   `mevishalsonawane-ai/IraAlgo`, never to options-lab (Boss, 13 Oct). The phone's GitHub token is scoped to IraAlgo
   only, so a leaked token can never change the app's code or APK.

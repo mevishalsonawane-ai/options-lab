@@ -37,7 +37,12 @@ REQUIRED = {
     "prereg": (str, type(None)), "variants_tried": (int, type(None)), "results": dict, "holdout_read": (bool, type(None)),
     "verdict": str,
 }
-OPTIONAL = {"notes": str, "backfilled": bool}
+OPTIONAL = {"notes": str, "backfilled": bool, "validation": dict}
+# Boss, 1 Dec 2026: "make sure every strategy goes through below test, after every change". From this date every run entry
+# records each test of research/validation/robust.py, each outcome starting with pass / fail / n/a and a short reason.
+VALIDATION_FROM = date(2026, 12, 1)
+VALIDATION_TESTS = ("costs", "walk_forward", "monte_carlo", "permutation", "overfitting", "lookahead", "survivorship",
+                    "paper_forward")
 RESULT_KEYS = {"summary": str, "costs": str}
 
 
@@ -90,6 +95,29 @@ def check(path: Path, seen: set[str]) -> list[str]:
         errs.append(f"{path.name}: a {e['verdict']} entry tries no variants")
     if e["verdict"] == "proposed" and e["holdout_read"]:
         errs.append(f"{path.name}: a proposed entry was never run, so it read no holdout")
+    errs += check_validation(path.name, e)
+    return errs
+
+
+def check_validation(name: str, e: dict) -> list[str]:
+    """Entries dated from VALIDATION_FROM that ran anything must carry every test of the standard kit. The phone lab's
+    imported summaries (app-lab-*, written by research/knowledge/import_app_lessons.py) are exempt: they are counts from
+    the phone, not studies run here."""
+    if str(e.get("id", "")).startswith("app-lab-") and "validation" not in e:
+        return []
+    try:
+        d = date.fromisoformat(e["date"])
+    except ValueError:
+        return []
+    v = e.get("validation")
+    if v is None:
+        if d >= VALIDATION_FROM and e["verdict"] not in UNRUN:
+            return [f"{name}: validation missing (every test in {list(VALIDATION_TESTS)}; see research/experiments/README.md)"]
+        return []
+    errs = [f"{name}: validation.{k} missing" for k in VALIDATION_TESTS if k not in v]
+    errs += [f"{name}: validation has unknown test {k}" for k in v if k not in VALIDATION_TESTS]
+    errs += [f"{name}: validation.{k} must start with pass / fail / n/a" for k, x in v.items()
+             if k in VALIDATION_TESTS and not (isinstance(x, str) and x.strip().lower().startswith(("pass", "fail", "n/a")))]
     return errs
 
 

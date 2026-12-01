@@ -1,0 +1,36 @@
+id: r205-live-arms-battery
+title: 'R205: the live arms (R51, R72, Liquidity 15+5 as the app runs them) through the standard test kit, 20 Nov 2024 - 13 Nov 2026'
+family: diagnosis
+date: '2026-12-01'
+doc: research/hunt/r205_live_arms_battery/summary.md
+hypothesis: A measurement, not a new idea. Where do the three live arms stand on each of the eight standard tests (Boss, 1 Dec 2026)?
+data_version: R202 trades (R186 engine, the app's exits, 1 lot), Drive lake copied 29 Nov 2026; no data after 13 Nov 2026
+period:
+  design: 20 Nov 2024 - 13 Nov 2026 (the only span R186's app engine covers)
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (R51 5-minute Donchian 20, R72 breadth, Liquidity 15+5 books); the option is bought'
+model_or_rule: the app's rules and exits today (R151 picker, V4 / V5 locks, Liquidity breakeven), 1 lot
+settings: research/hunt/r205_live_arms_battery/r205.py
+prereg: null
+variants_tried: null
+results:
+  summary: 'Combined 6,625 trades, 60.4% won, +Rs 8,11,543, max DD Rs 1,48,047, day t 3.04, sign-flip p 0.001. R72 +Rs 3,56,892 (p 0.003), Liquidity +Rs 2,28,558 (p 0.008), R51 +Rs 2,26,092 (p 0.028, day t 1.92; +Rs 50,983 in Nov 2024 - Dec 2025, day t 0.59). Monte Carlo (10,000 day resamples, 1 lot): chance of a loss over the span 0.06% combined, 2.6% R51; 95% drawdown Rs 2.22 lakh combined against the Rs 1.48 lakh seen. Rs 50,000 / 3-lot compounding account: 48% of resampled day orders fall to Rs 15,000 or below at some point.'
+  costs: R186 engine fills (R17) and dated Zerodha charges at 1x only; 2x not priced on this engine
+holdout_read: null
+verdict: not-a-test
+validation:
+  costs: 'fail: priced at 1x only on the app engine; a 2x run on R186''s engine is still to do (R195 / R198 used 1x there)'
+  walk_forward: 'fail: no unseen years; the app engine''s stores start 20 Nov 2024, and the picker and exits were chosen on this span (R151, R176 - R186). R203 found plain 5 / 20 Donchian breaks lost on 2021 - 2024'
+  monte_carlo: 'pass for the 1-lot arms (chance of a loss 0.06% combined, 0.25% R72, 0.47% Liquidity, 2.6% R51; 95% drawdown Rs 2.22 lakh combined); fail for the Rs 50,000 / 3-lot account (48% of resampled orders reach Rs 15,000)'
+  permutation: 'pass: sign-flip p 0.0011 combined, R72 0.0033, Liquidity 0.0079, R51 0.028 (BH over the three arms q <= 0.028); random-entry twins not run here'
+  overfitting: 'fail: the picker and exit variants tried on this span are many and not all counted (R151, R176 - R186); the result is in sample'
+  lookahead: 'pass (inherited, not re-run here): R186 fills at the minute after the signal bar closes; parity with R195 / R198'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a here: the forward record lives on the phone (paper arms, live copies); not read in this study'
+notes: Research only; nothing in the app changes. The first entry under the 1 Dec 2026 rule. The two fails that matter are the missing 2x cost run and the missing unseen years for the app engine.
