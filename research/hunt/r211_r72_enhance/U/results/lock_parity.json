@@ -1,0 +1,34 @@
+{
+ "E3|lock 1000/500 tgt none stop 30% time 45|1ITM 1x": {
+  "trades": 3014,
+  "within_1": 3014,
+  "max_abs": 0.0,
+  "nan_equal": true,
+  "sum_mine": 195339,
+  "sum_r209": 195339
+ },
+ "E3|lock 1000/500 tgt none stop 30% time 45|1ITM 2x": {
+  "trades": 3014,
+  "within_1": 3014,
+  "max_abs": 0.0,
+  "nan_equal": true,
+  "sum_mine": 87557,
+  "sum_r209": 87557
+ },
+ "E3|lock 1000/500 tgt none stop 30% time 90|1ITM 1x": {
+  "trades": 3014,
+  "within_1": 3014,
+  "max_abs": 0.0,
+  "nan_equal": true,
+  "sum_mine": 195248,
+  "sum_r209": 195248
+ },
+ "E3|lock 1000/500 tgt none stop 30% time 90|1ITM 2x": {
+  "trades": 3014,
+  "within_1": 3014,
+  "max_abs": 0.0,
+  "nan_equal": true,
+  "sum_mine": 83098,
+  "sum_r209": 83098
+ }
+}
