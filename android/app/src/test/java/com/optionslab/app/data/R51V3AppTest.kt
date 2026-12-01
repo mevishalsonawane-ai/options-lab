@@ -244,6 +244,10 @@ class R51V3AppTest : RobolectricTest() {
     @Test fun aCopiedWouldBeKeepsV3sExitAndItsLiveCopyIsV3() {
         R51V3Exit.resetForTest(on = true)
         goLive()
+        // (CI fix: the live flags read once, as the app's positions step does, so the break can be copied live.)
+        runBlocking { ArmLive.refresh() }
+        ArmLive.liveFlags()
+        assertTrue(ExposureCapHost.liveMirrorPossible(DonchianArm.SOURCE))
         assertTrue(runBlocking { PassedArmsHost.setRefusalLive(true, pinConfirmed = true) }.startsWith("On"))
         market(LocalTime.of(9, 20), up1 = four)
         at(LocalTime.of(9, 20), 1)
