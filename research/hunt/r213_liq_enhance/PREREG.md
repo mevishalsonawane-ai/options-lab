@@ -31,3 +31,12 @@ and net > the baseline's. Ranked by pooled net per lot. Every row reports payoff
 ## Selection
 BH across every row (paired one-sided day test vs the baseline at the same whole lots, 2x). A finalist needs the goal,
 q <= 0.10, drawdown no worse than the baseline's, neighbours meeting the goal, and the walk-forward version passing. At most 3.
+
+## Amendment B (1 Dec 2026, Boss: "enhance it to get around 65% winrate and positive max profit")
+Added while families E, G and L were running (some may have seen their own rows; family U had finished: Liquidity about flat on
+2021 - 24). The pre-registered goal and selection stay as written and are reported. Added beside them, not replacing them:
+- **Goal 65:** win rate >= 65% (per lot, 2x) in EVERY block T1 / T2 / T3 and net > 0 in every block; among those, the highest
+  pooled net per lot. Every family reports its best Goal-65 rows (and the highest win rate with net > 0 in every block if none
+  reaches 65%), with payoff ratio, breakeven win rate, drawdown and the paired p against the baseline.
+- A Goal-65 row is still subject to the BH, neighbours, walk-forward and unseen-years checks; it is never called a pass on the win
+  rate alone. Family C combines toward Goal 65 as well as the original goal.
