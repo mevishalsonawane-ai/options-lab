@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IraAlgo research and builds: detailed results, 1 Dec 2026</title>
+<style>
+body{background:#fff;color:#1a1a1a;font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;max-width:1100px;margin:0 auto;padding:20px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 8px;border-bottom:2px solid #e5e5e5;padding-bottom:4px}
+h3{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;width:100%;margin:6px 0 12px;font-size:13px}
+th,td{border:1px solid #e2e2e2;padding:5px 7px;text-align:right;vertical-align:top}
+th{background:#f6f6f6;text-align:center}td:first-child,th:first-child{text-align:left}
+.pos{color:#0a7a3e}.neg{color:#c0262d}.note{background:#fafafa;border-left:4px solid #999;padding:8px 12px;margin:8px 0}
+.verdict{background:#fff4f4;border-left:4px solid #c0262d;padding:8px 12px;margin:8px 0}
+.ok{background:#f2fbf5;border-left:4px solid #0a7a3e;padding:8px 12px;margin:8px 0}
+.small{color:#666;font-size:12px}code{background:#f3f3f3;padding:1px 4px;border-radius:3px}
+ul{margin:4px 0 8px 18px;padding:0}
+</style></head><body>
+<h1>Detailed results, 1 Dec 2026</h1>
+<div class="small">Research numbers, not a promise. Unless stated: Apr 2025 - 13 Nov 2026 in three blocks (T1 Apr-Dec 2025, T2 Jan-Jun 2026, T3 Jul-13 Nov 2026), double slippage (R186 SLIP2 with lock levels at SLIP2), real Zerodha charges, whole lots, brokerage per order. Signal source: the index; only options are bought. "Unseen" = Aug 2021 - Nov 2024, never used to choose anything.</div>
+
+<h2>1. Summary</h2>
+<table>
+<tr><th>Item</th><th>What happened</th><th>Status</th></tr>
+<tr><td>R51 V3 (app, live, your exception)</td><td>Built, two independent reviews, 9 fixes, all GitHub checks green</td><td>Branch <code>claude/r51-v3-live</code>, not merged</td></tr>
+<tr><td>R72 combo (app, live 2/1 lots, your exception)</td><td>Built on top of R51 V3, two independent reviews, 9 fixes, GitHub checks green except one flaky layout shard (re-run in progress)</td><td>Branch <code>claude/r72-combo-live</code>, not merged</td></tr>
+<tr><td>R211: R72 study (5,684 variants)</td><td>No finalist; R72 itself lost every unseen year</td><td>Research only</td></tr>
+<tr><td>R211 W: R72 whole-lot re-run</td><td>Combination beats R72 at 2 lots in-sample (p 0.0011); verdict unchanged</td><td>Research only</td></tr>
+<tr><td>R212: two phones (Rs 1L and Rs 50k)</td><td>New rules held far better than today's app at lots 3</td><td>Research only</td></tr>
+<tr><td>R213: Liquidity 15+5 study (21,849 variants)</td><td>65%+ reachable in-sample only; walk-forward and unseen years fail</td><td>Research only</td></tr>
+</table>
+
+<h2>2. R51 V3 in the app (your owner exception, "Live")</h2>
+<h3>The rule (switch off by default; PIN to turn on; one tap off)</h3>
+<ul>
+<li>Entry gate: take an R51 break only if at least 4 of the 5 indices made a same-way Donchian-20 break in the last 3 five-minute bars. Unknown: taken. A refused break is kept as a would-be trade on R51's own exits (never sent to Zerodha).</li>
+<li>Exit: -30% stop, step lock (+Rs 1,000 gross locks +Rs 500, then Rs 500 steps), no target, 45 minutes, square-off. Always 1 lot.</li>
+</ul>
+<h3>Research record (1 lot, 2x)</h3>
+<table><tr><th>Span</th><th>Trades</th><th>Win</th><th>Net</th></tr>
+<tr><td>Nov 2024 - Mar 2025</td><td>331</td><td>63.8%</td><td class="neg">-Rs 50,781</td></tr>
+<tr><td>T1</td><td>614</td><td>70.2%</td><td class="pos">Rs 1,03,593</td></tr>
+<tr><td>T2</td><td>406</td><td>71.4%</td><td class="pos">Rs 95,536</td></tr>
+<tr><td>T3</td><td>329</td><td>69.0%</td><td class="pos">Rs 97,973</td></tr>
+<tr><td>Whole window</td><td>1,680</td><td>69.0%</td><td class="pos">Rs 2,46,321</td></tr></table>
+<p>Max drawdown Rs 1,11,937 (whole) / Rs 37,874 (T1-T3); worst trade -Rs 12,461; Rs 50k account falling to Rs 25k: 32%. Paired p against R51 today 0.056. Failed the gates: chosen in-sample; R51 itself lost every unseen year 2021-24 (6,954 trades, -Rs 7.09 lakh).</p>
+<h3>Review and tests</h3>
+<ul>
+<li>Fixed after review: refused breaks held their side for 45 instead of 30 minutes; wrong words on a hand close (also for R52); switch read three times per pass; incomplete honesty in the record; a feed gap counted as "no break"; the late-bar wait could free a place; a test leak and a test set-up gap found by CI.</li>
+<li>Documented: the lock can rise inside a minute (only exits earlier); a cheaper-strike copy rebuilt from Zerodha falls back to V4/V5 (as R52).</li>
+<li>Tests: engine 1,768 / core 4,234 pass; GitHub app tests, APK, parity and PC tests all green (c3505c11f).</li>
+</ul>
+
+<h2>3. R72 combo in the app (your owner exception, "Live, 2/1 lots")</h2>
+<h3>The rule (switch off by default; PIN to turn on; one tap off)</h3>
+<ul>
+<li>Gate: skip a break whose 5-minute index move in its direction is under 0.102%. Refused breaks are would-be trades on R72's own exits.</li>
+<li>Exit: per-lot step lock (+Rs 1,500 a lot locks +Rs 500, then Rs 1,000 steps), -80% emergency stop resting at Zerodha, no target, 90 minutes.</li>
+<li>Size: 2 lots when the logistic score is at or above the cut, else 1; never above your lots setting; cut to 1 when cash is short or on a cheaper strike; a data gap buys 1; BANKNIFTY (unscored) buys 2. Paper stays at 1 lot.</li>
+</ul>
+<h3>Research record (whole lots, 2x, T1-T3)</h3>
+<table><tr><th>Version</th><th>Trades</th><th>Win</th><th>Net</th><th>Max DD</th></tr>
+<tr><td>R72 today, 1 lot</td><td>1,819</td><td>65.4%</td><td>Rs 3,34,454</td><td>Rs 49,299</td></tr>
+<tr><td>R72 today, 2 lots</td><td>1,819</td><td>65.8%</td><td>Rs 7,38,117</td><td>Rs 88,750</td></tr>
+<tr><td>Combo core, 1 lot</td><td>1,298</td><td>72.8%</td><td>Rs 6,34,388</td><td>Rs 43,190</td></tr>
+<tr><td>Combo core, 2 lots</td><td>1,298</td><td>73.1%</td><td>Rs 13,27,855</td><td>Rs 82,191</td></tr>
+<tr><td><b>Combo, 2/1 lots (built)</b></td><td>1,298 (1,076 at 2)</td><td>73.0%</td><td><b>Rs 13,58,343</b></td><td>Rs 61,014</td></tr></table>
+<ul>
+<li>Emergency stop: -80% changed nothing (no trade reached it); -50% would cost Rs 29k; -30% Rs 1.39 lakh.</li>
+<li>Not re-walked: the app's 90-minute hold blocks later same-side breaks; re-walked figure about Rs 11.8 lakh (linear lots). The phone uses one fixed model; on T3 (unseen by it) the lot choice matched the research on 94% of trades (Rs 3,48,057 vs Rs 3,73,086).</li>
+<li>Failed the gates: joint BH min q 0.148 over 5,680 rows; walk-forward fails T1; never priced on 2021-24, where R72 itself lost every year.</li>
+<li>Review fixes: a lock exit could be booked as "disaster stop"; wrong baseline wording; record now says the app trades fewer; stale VIX treated as missing; a feed gap buys 1 lot; memory cleared on erase; docs match code; bias toward 2 lots stated; fixture generator pinned.</li>
+<li>Tests: engine 1,794 / core 4,236 pass; GitHub: APK, parity, PC tests and app shards 0-2 green; shard 3 failed only in a broker-screen layout test (screen never idle), re-run in progress.</li>
+</ul>
+
+<h2>4. R211: R72 study</h2>
+<table><tr><th>Family</th><th>Variants</th><th>Best row</th><th>Verdict</th></tr>
+<tr><td>E exits</td><td>4,372</td><td>Lock 1000/500, no stop, 90 min: 74.6%, Rs 4,42,762; lock 1500/1000 90 min: 68.8%, Rs 6,37,293</td><td>Neighbours fail; q 0.25-0.43</td></tr>
+<tr><td>G gates</td><td>663</td><td>5-min move &ge; q20: 1,496 trades, 68.5%, Rs 3,80,858, p 0.073</td><td>Neighbours fail</td></tr>
+<tr><td>L learned + ResMLP</td><td>81</td><td>LR r15 sizing +Rs 1.08L at same lots, q 0.024; ResMLP AUC 0.50-0.54</td><td>No win-rate lift</td></tr>
+<tr><td>C combinations</td><td>564</td><td>Lock 1500/1000 + gate + sizing: 72.8%, Rs 13.09L (linear) / 13.58L (whole lots)</td><td>Joint q 0.148; WF fails T1</td></tr>
+<tr><td>U unseen 2021-24</td><td>4</td><td>R72 today: 2,934 trades, 50.2%, <span class="neg">-Rs 3,24,147</span>; every index lost</td><td>All 3 frozen rules fail</td></tr></table>
+<table><tr><th>R72 unseen year</th><th>Trades</th><th>Win</th><th>Net</th></tr>
+<tr><td>2021 (Sep-Dec)</td><td>221</td><td>49.8%</td><td class="neg">-Rs 39,554</td></tr>
+<tr><td>2022</td><td>1,183</td><td>50.6%</td><td class="neg">-Rs 1,56,759</td></tr>
+<tr><td>2023</td><td>726</td><td>52.2%</td><td class="neg">-Rs 27,675</td></tr>
+<tr><td>2024 (to 19 Nov)</td><td>804</td><td>47.9%</td><td class="neg">-Rs 1,00,159</td></tr></table>
+
+<h2>5. R212: two phones, all three strategies together (separate Zerodha accounts)</h2>
+<table><tr><th>Phone / version</th><th>End</th><th>Max fall</th><th>Lowest</th><th>Skipped (no cash)</th><th>Chance of touching half the start</th></tr>
+<tr><td>A Rs 1L, today, lots 3</td><td>Rs 20,46,371</td><td>43.7%</td><td>Rs 82,431</td><td>292</td><td>47.8%</td></tr>
+<tr><td>A Rs 1L, new rules</td><td>Rs 20,92,964</td><td>15.3%</td><td>never below start</td><td>107</td><td>23.3%</td></tr>
+<tr><td>A Rs 1L, today, lots 1</td><td>Rs 6,87,405</td><td>34.9%</td><td>Rs 78,095</td><td>123</td><td>23.6%</td></tr>
+<tr><td>B Rs 50k, today, lots 3</td><td class="neg">Rs 26,134</td><td>97.6%</td><td>Rs 6,109</td><td>3,233</td><td>89.0%</td></tr>
+<tr><td>B Rs 50k, new rules</td><td>Rs 19,02,264</td><td>34.2%</td><td>never below start</td><td>239</td><td>42.9%</td></tr>
+<tr><td>B Rs 50k, today, lots 1</td><td>Rs 5,71,703</td><td>51.5%</td><td>Rs 37,779</td><td>358</td><td>45.1%</td></tr></table>
+<p class="small">Apr 2025 - 13 Nov 2026, compounding, your cash rule. From Nov 2024, today's app at lots 3: A ends Rs 36,401 (-64k), B ends Rs 10.69L - lots 3 depends on the path. Worst day 1 Apr 2026 (-Rs 1.20L today lots 3; -Rs 60k new rules). New rules = R51 V3 (1 lot) + R72 combo (2/1) + Liquidity (lots 3).</p>
+
+<h2>6. R213: Liquidity 15+5 study (your 65% target added mid-study)</h2>
+<h3>Baseline (Liquidity today)</h3>
+<table><tr><th>Block</th><th>Trades</th><th>Win</th><th>Net</th></tr>
+<tr><td>T1</td><td>471</td><td>51.2%</td><td>Rs 85,726</td></tr>
+<tr><td>T2</td><td>338</td><td>42.3%</td><td class="neg">-Rs 3,036</td></tr>
+<tr><td>T3</td><td>263</td><td>47.5%</td><td>Rs 41,657</td></tr>
+<tr><td>T1-T3</td><td>1,072</td><td>47.5%</td><td>Rs 1,24,347 (payoff 1.37, breakeven 42.2%, DD Rs 66,469)</td></tr></table>
+<h3>Families</h3>
+<table><tr><th>Family</th><th>Variants</th><th>Best toward 65%</th><th>Best for profit</th></tr>
+<tr><td>E exits</td><td>14,163</td><td>Lock 750/250, 30 min: 66.8%, Rs 1,11,747 (less than today)</td><td>Lock 2000/1000, 30 min, no index exits: 54.9%, Rs 2,84,136, p 0.008</td></tr>
+<tr><td>G gates</td><td>656</td><td>Option volume &ge; q67: 57.8%, Rs 1,09,493 (204 trades)</td><td>Prior-day range &le; median: 49.9%, Rs 2,10,800, DD Rs 17k</td></tr>
+<tr><td>L learned + ResMLP</td><td>243</td><td>Top 30% of scores: ~58% every block, Rs 1,52,238</td><td>ResMLP 2/1 sizing: Rs 3,43,999 vs Rs 2,41,086 random same lots</td></tr>
+<tr><td>C combinations</td><td>6,787</td><td>Tight lock + options filter + skip, 1 lot: 74.6%, Rs 1,96,136 (p 0.20); 2/1 lots: 75.7%, Rs 3,49,937</td><td>Trail 10/10 2-ITM + filter + ResMLP 2/1: 59.0%, Rs 9,01,795, q 0.018</td></tr>
+<tr><td>U unseen 2021-24</td><td>3 + 3</td><td colspan="2">Liquidity today: 1,228 trades, 43.1%, +Rs 23,949 (about flat). Every frozen rule and C row fails there (65%-style row: 49.8%, -Rs 51,176).</td></tr></table>
+<div class="verdict"><b>Liquidity verdict:</b> 65%+ with a profit exists only on the window it was picked on. Picked ahead of time it drops to 59.8% in Jan-Jun 2026, and the closest priceable version lost money on 2021-24. Joint BH over 21,849 rows: no finalist. At most a logged-only shadow.</div>
+
+<h2>7. What this adds up to</h2>
+<div class="note">R51, R72 and Liquidity all look strong on Nov 2024 - Nov 2026, and every enhancement looks stronger still - but on the unseen years 2021-24 R51 and R72 lost every year and Liquidity was about flat. The improvements found are real on this window (they beat random twins) but none passes the walk-forward and unseen-years checks. R51 V3 and the R72 combo are built only because you chose them as owner exceptions; both are off until you switch them on with your PIN.</div>
+
+<h2>8. Pages and files</h2>
+<ul>
+<li>R72 study page: <code>research/hunt/r211_r72_enhance/visual/r211.html</code></li>
+<li>Two phones page: <code>research/hunt/r212_two_phones/two_phones.html</code></li>
+<li>Liquidity study page: <code>research/hunt/r213_liq_enhance/visual/r213.html</code></li>
+<li>Experiment entries: <code>r209-r51-v3-live.yaml</code>, <code>r211-r72-enhance.yaml</code>, <code>r213-liq-enhance.yaml</code> in <code>research/experiments/entries/</code></li>
+<li>App branches: <code>claude/r51-v3-live</code> (c3505c11f), <code>claude/r72-combo-live</code> (a8ddbeb5b)</li>
+</ul>
+</body></html>
