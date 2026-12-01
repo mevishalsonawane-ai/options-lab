@@ -15,9 +15,13 @@ Versions (each at the primary 2x: R186's SLIP2, levels at that SLIP; not summed)
 - V3     R209-V3's exit on R72: lock 1000 / 500, -30% stop, 45 min;
 - GATE   G's one goal row: skip the bottom 20% of the 5-minute index return in the trade's direction (thresholds per block from
          earlier trades only, so T1 - T3 only);
-- COMBO  C's top row C-L1590-R33-SLR-nr: lock 1500 / 1000, no stop, 90 min + f_ret5 >= q33 + L's lr r15 sizing (2 lots, 1 on
-         the weakest third), about 1.84 lots a trade (T1 - T3 only: the gate and the model were trained before T1);
-- CBASE  R72 today at the combination's average lots per block (its paired comparison).
+- BASE2  R72 today at 2 whole lots on every trade (W: R186's engine at the 2-lot quantity);
+- COMBO  C's top row C-L1590-R33-SLR-nr at WHOLE lots (W, 1 Dec 2026): lock 1500 / 1000, no stop, 90 min + f_ret5 >= q33 +
+         L's lr r15 sizing (2 lots, 1 on the weakest third), each trade priced by E's engine at its own 1- or 2-lot quantity
+         (T1 - T3 only: the gate and the model were trained before T1).
+Whole lots (Boss, 1 Dec 2026: "indian market dont support only whole number of lots"): the old "R72 today at the same
+lots" series (the 1-lot baseline x ~1.83, not a tradable size, lots scaled linearly) is gone. BASE2 and COMBO come from
+W/r211w.py's per-trade cache (~/.cache/iraalgo/r211/W/trades.parquet) and are checked against W/results.json within Rs 1.
 The fixed exits and the baseline are shown over the whole window (pre-T1 = 20 Nov 2024 - 31 Mar 2025 included).
 Signal source: the index (R72's breadth Donchian break on the index's 5-minute bars); only the option is bought.
 
@@ -36,7 +40,8 @@ STUDY = HERE.parent
 CACHE = Path("~/.cache/iraalgo/r211/visual").expanduser()
 DAILY = CACHE / "daily.json"
 CCACHE = Path("~/.cache/iraalgo/r211/C").expanduser()
-V = ("BASE", "HIWIN", "V3", "GATE", "COMBO", "CBASE")
+WCACHE = Path("~/.cache/iraalgo/r211/W").expanduser()
+V = ("BASE", "BASE2", "HIWIN", "V3", "GATE", "COMBO")
 BLOCKS = ("pre", "T1", "T2", "T3")
 EXITS = {"HIWIN": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
          "V3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"}
@@ -67,6 +72,11 @@ def build():
     # BASE: the app's trades at SLIP2 (G's net2), the whole window
     n = g.net2.to_numpy(float)
     trades["BASE"] = (gday, n, gblk, np.ones(len(n)))
+    # BASE2 / COMBO: W's whole-lot nets (each trade priced at its own k-lot quantity), rupees per trade at its lots
+    w = pd.read_parquet(WCACHE / "trades.parquet")
+    assert len(w) == len(g) and (w.und.values == g.und.values).all() and (w.day.values == gday).all()
+    assert np.allclose(w.r72_s2_1.values, n)
+    trades["BASE2"] = (gday, w.r72_s2_2.to_numpy(float), gblk, np.full(len(n), 2.0), "rupees")
     # HIWIN / V3: E's nets on the same 2,315 (no fill = NaN = no trade)
     for k, vid in EXITS.items():
         x = np.asarray(W.E.ns2[W.E.ix[vid]], float)
@@ -77,26 +87,19 @@ def build():
     x = u.base["s2"]
     t = (lots > 0) & np.isfinite(x)
     trades["GATE"] = (uday[t], x[t], ublk[t], lots[t])
-    # COMBO: C's own row (C.score reads the same lots and nets)
+    # COMBO at whole lots: the gate x L's 2 / 1 sizing (C's own lots on the universe, checked equal), each trade's net
+    # at its own 1- or 2-lot quantity (W)
     lots, nets, size, xr, ex = W.row("L1590", "R33", "SLR", False)
-    x = np.asarray(nets["s2"], float)
-    t = (lots > 0) & np.isfinite(x)
-    trades["COMBO"] = (uday[t], x[t], ublk[t], lots[t])
-    sc = C.score(u, lots, nets, size, xr=xr)
-    # CBASE: the app's trades in T1 - T3 times the combination's average lots in each block (C.score's same-lots baseline)
-    x2 = np.asarray(nets["s2"], float)                       # C.score's per-block average lots, unrounded
-    bl = {}
-    for b in C.BN:
-        tk_ = (u.blk == b) & (lots > 0) & np.isfinite(x2)
-        bl[b] = float(lots[tk_].sum() / max(tk_.sum(), 1))
-        assert abs(bl[b] - sc[f"{b}_avg_lots"]) < 1e-4
-    m = gblk != "pre"
-    trades["CBASE"] = (gday[m], n[m], gblk[m], np.asarray([bl[b] for b in gblk[m]]))
+    lc = lots[u.base_idx]
+    assert lots.sum() == lc.sum() and np.array_equal(lc, (w.gate * w["size"]).to_numpy(float))
+    xc = np.where(lc == 2, w.cmb_s2_2.to_numpy(float), w.cmb_s2_1.to_numpy(float))
+    t = (lc > 0) & np.isfinite(xc)
+    trades["COMBO"] = (gday[t], xc[t], gblk[t], lc[t], "rupees")
 
     out = {"daily": defaultdict(dict), "stats": {}, "checks": {}}
     for k in V:
-        d, net, blk, lt = trades[k]
-        val = net * lt                                          # rupees at the version's lots
+        d, net, blk, lt = trades[k][:4]
+        val = net if trades[k][4:] == ("rupees",) else net * lt   # rupees at the version's lots (W's: already)
         dfv = pd.DataFrame(dict(day=d, val=val, win=net > 0, blk=blk, lots=lt))
         for day, grp in dfv.groupby("day"):
             out["daily"][day][k] = [round(float(grp.val.sum())), int(len(grp)), int(grp.win.sum())]
@@ -111,22 +114,18 @@ def build():
         mon = s.assign(m=s.day.str[:7]).groupby("m").val.sum()
         st["pooled"] = dict(trades=int(len(s)), win=round(float(s.win.mean()), 4), net=round(float(s.val.sum())),
                             max_dd=round(RB.max_drawdown(ds)), worst_month=[mon.idxmin(), round(float(mon.min()))],
-                            avg_lots=round(float(s.lots.mean()), 4))
-        w = dfv
-        st["whole"] = dict(trades=int(len(w)), net=round(float(w.val.sum())))
+                            avg_lots=round(float(s.lots.mean()), 4), worst_day=[ds.idxmin(), round(float(ds.min()))])
+        st["whole"] = dict(trades=int(len(dfv)), net=round(float(dfv.val.sum())))
         out["stats"][k] = st
 
     # ---- checks against the registries (T1 - T3 at the primary 2x), within Rs 1
     J = pd.read_csv(CCACHE / "joint.csv").set_index("id")
     E = pd.read_csv(STUDY / "E" / "registry.csv").set_index("vid")
     G = pd.read_csv(STUDY / "G" / "registry.csv").set_index("id")
-    Cr = pd.read_csv(STUDY / "C" / "registry.csv").set_index("id")
     ref = {"BASE": (E.loc["BASE"], "net", "trades", "win", "max_dd", {b: (f"{b}_net", f"{b}_trades") for b in C.BN}),
            "HIWIN": (E.loc[EXITS["HIWIN"]], "net", "trades", "win", "max_dd", {b: (f"{b}_net", f"{b}_trades") for b in C.BN}),
            "V3": (E.loc[EXITS["V3"]], "net", "trades", "win", "max_dd", {b: (f"{b}_net", f"{b}_trades") for b in C.BN}),
-           "GATE": (G.loc[GATE], "net2", "n", "win", "max_dd", {b: (f"{b}_net", f"{b}_n") for b in C.BN}),
-           "COMBO": (Cr.loc[COMBO], "net_s2", "trades", "win", "max_dd",
-                     {b: (f"{b}_net_s2", f"{b}_trades_s2") for b in C.BN})}
+           "GATE": (G.loc[GATE], "net2", "n", "win", "max_dd", {b: (f"{b}_net", f"{b}_n") for b in C.BN})}
     bad = []
     for k, (r, cn, ct, cw, cd, cb) in ref.items():
         st = out["stats"][k]
@@ -140,12 +139,28 @@ def build():
             tol = 1e-3 if nm == "win" else (0 if "trades" in nm else 1)
             if abs(a - b2) > tol:
                 bad.append((k, nm, a, b2))
-    # CBASE: C.score's same-lots baseline per block and its drawdown
-    cr = Cr.loc[COMBO]
-    chk = {f"{b}_net": (out["stats"]["CBASE"][b]["net"], int(cr[f"{b}_base_net_s2"])) for b in C.BN}
-    chk["max_dd"] = (out["stats"]["CBASE"]["pooled"]["max_dd"], int(cr["base_max_dd"]))
-    out["checks"]["CBASE"] = chk
-    bad += [("CBASE", nm, a, b2) for nm, (a, b2) in chk.items() if abs(a - b2) > 1]
+    # BASE / BASE2 / COMBO against W's computed whole-lot table (W/results.json, primary 2x), within Rs 1
+    WJ = json.loads((STUDY / "W" / "results.json").read_text())
+    WR = WJ["tables"]["s2"]
+    for k, wid in (("BASE", "R72_1"), ("BASE2", "R72_2"), ("COMBO", "COMBO")):
+        st, wr = out["stats"][k], WR[wid]
+        chk = dict(net=(st["pooled"]["net"], wr["pooled"]["net"]), trades=(st["pooled"]["trades"], wr["pooled"]["trades"]),
+                   win=(st["pooled"]["win"], wr["pooled"]["win"]), max_dd=(st["pooled"]["max_dd"], wr["pooled"]["max_dd"]),
+                   worst_month=(st["pooled"]["worst_month"][1], wr["pooled"]["worst_month"][1]),
+                   worst_day=(st["pooled"]["worst_day"][1], wr["pooled"]["worst_day"][1]))
+        for b in ("pre",) + C.BN:
+            if wr[b] is None:
+                assert st[b] is None, (k, b)
+                continue
+            chk[f"{b}_net"] = (st[b]["net"], wr[b]["net"])
+            chk[f"{b}_trades"] = (st[b]["trades"], wr[b]["trades"])
+        out["checks"][f"W:{k}"] = chk
+        for nm, (a, b2) in chk.items():
+            tol = 1e-3 if nm == "win" else (0 if "trades" in nm else 1)
+            if abs(a - b2) > tol:
+                bad.append((f"W:{k}", nm, a, b2))
+    out["w"] = dict(control=WJ["control"]["s2"], paired=WJ["paired"]["s2"], accounts=WJ["accounts"]["s2"],
+                    c_row=WJ["c_registry_row"], table=WR, rows=WJ["rows"])
     # worst month cross-check where G records one
     for k, gid in (("BASE", "BASE"), ("GATE", GATE)):
         a, b2 = out["stats"][k]["pooled"]["worst_month"][1], int(G.loc[gid, "worst_month"])
@@ -194,8 +209,7 @@ def table(D: dict, long: dict) -> str:
         p = st["pooled"]
         q = D["q_joint"].get(k)
         qs = "–" if q is None else f"{q:.3f}"
-        why = "not scored (gate / model trained here)" if k in ("GATE", "COMBO") else \
-            ("not compared (T1 - T3 only)" if k == "CBASE" else "")
+        why = "not scored (gate / model trained here)" if k in ("GATE", "COMBO") else ""
         wm = p["worst_month"]
         rows += (f'<tr><td style="max-width:300px">{long[k]}</td><td>{p["trades"]:,}</td>'
                  f'<td>{100 * p["win"]:.1f}%</td><td class="{"pos" if p["net"] > 0 else "neg"}"><b>{inr(p["net"])}</b></td>'
@@ -208,10 +222,66 @@ def table(D: dict, long: dict) -> str:
             + "".join(f"<th>{NAMES[b]}</th>" for b in ("T1", "T2", "T3", "pre")) + "<th>Joint BH q</th></tr>" + rows
             + '</table><p class="note" style="margin-top:8px">Trades, win, net, max drawdown and worst month are over the '
               'three test blocks T1 - T3 (20 Nov 2024 - 31 Mar 2025 is the training span), as the registries score them; '
-              'pre-T1 is shown alone and is not in those totals. Win rate is per trade (the combination\'s is per lot-'
-              'weighted trade, as C scores it). Joint BH q: Benjamini-Hochberg across all '
-              f'{D["joint"]["rows"]:,} versions tried in E, G, L and C, from a one-sided paired day test against R72 today at the '
-              'same lots; the bar was 0.10. R72 today has no q (it is the comparison).</p></div>')
+              'pre-T1 is shown alone and is not in those totals. Win rate is per trade (both lots of a 2-lot trade are bought and '
+              'sold in one order, so it is also each lot\'s). Whole lots only: R72 today at 2 lots and the combination are '
+              'each trade priced at its own 1- or 2-lot quantity. Joint BH q: Benjamini-Hochberg across all '
+              f'{D["joint"]["rows"]:,} versions tried in E, G, L and C, from a one-sided paired day test against R72 today '
+              '(C scored lots linearly; the joint BH is not re-run, as W adds no version); the bar was 0.10. R72 today has '
+              'no q (it is the comparison).</p></div>')
+
+
+def whole_lots(D: dict) -> str:
+    """The whole-lots comparison (W/results.json, primary 2x), the random control, the paired p and the Rs 50,000
+    accounts."""
+    w = D["w"]
+    T = w["table"]
+    rows = ""
+    for rid in ("R72_1", "R72_2", "CORE_1", "CORE_2", "COMBO", "LSIZE"):
+        p = T[rid]["pooled"]
+        rows += (f'<tr><td style="max-width:320px">{H.escape(w["rows"][rid])}</td><td>{p["trades"]:,}</td>'
+                 f'<td>{p["lots_2"]:,} / {p["lots_1"]:,}</td><td>{100 * p["win"]:.1f}%</td>'
+                 f'<td class="{"pos" if p["net"] > 0 else "neg"}"><b>{inr(p["net"])}</b></td><td>{inr(-p["max_dd"])}</td>'
+                 f'<td>{inr(p["worst_month"][1])}</td><td>{inr(p["worst_day"][1])}</td><td>{p["pf"]}</td>'
+                 + "".join(f'<td>{inr(T[rid][b]["net"])}</td>' for b in ("T1", "T2", "T3")) + "</tr>")
+    c = w["control"]
+    pp = w["paired"]["COMBO_vs_R72_2"]
+    A = w["accounts"]
+
+    def acc(k, m):
+        a = A[k][m]
+        return (f'<td>{inr(a["final"]).lstrip("+")}</td><td>{a["max_dd_pct"]}%</td><td>{a["skipped"]:,}</td>'
+                f'<td>{a["lots_2"]:,} / {a["lots_1"]:,}</td><td>{100 * a["mc_p_hit_25k"]:.1f}%</td>'
+                f'<td>{inr(a["low"]).lstrip("+")} <span style="color:var(--text-secondary)">{a["worst_fall"][1]}</span></td>')
+    lows = [A[k][m]["low"] for k in ("R72_T1T3", "COMBO_T1T3") for m in ("compound", "fixed")]
+    fell = ("All four fell under ₹25,000 on the real path (in the fall shown under Lowest)." if max(lows) < 25_000 else
+            f"{sum(x < 25_000 for x in lows)} of the four fell under ₹25,000 on the real path.")
+    pct = c["pooled"]["combo_percentile"]
+    above = f"above all {c['draws']} draws" if pct >= 100 else f"above {pct:.0f}% of draws"
+    accs = "".join(f'<tr><td>{nm} ({m})</td>{acc(k, m)}</tr>' for k, nm in (("R72_T1T3", "R72 today"),
+                                                                             ("COMBO_T1T3", "Combination"))
+                   for m in ("compound", "fixed"))
+    return ('<h2>Whole lots only (Boss, 1 Dec 2026): every trade at 1 or 2 lots, T1 - T3, primary 2x</h2>'
+            '<div class="card" style="overflow-x:auto"><table class="mt"><tr><th>Version</th><th>Trades</th>'
+            '<th>2-lot / 1-lot trades</th><th>Win</th><th>Net</th><th>Max DD</th><th>Worst month</th><th>Worst day</th>'
+            '<th>PF</th><th>T1</th><th>T2</th><th>T3</th></tr>' + rows + '</table>'
+            '<p class="note" style="margin-top:8px"><b>Whole lots.</b> The market trades only whole lots, so the old '
+            f'"R72 today at the same lots" line (R72\'s 1-lot result x about 1.83, {inr(w["c_row"]["same_lots_baseline"])}) is '
+            'gone. Each trade is priced again by its own engine at the 1- or 2-lot quantity: charges on that quantity, '
+            'brokerage once per order (so 2 lots cost Rs 47.20 less than two 1-lot trades), and the slippage of the bigger '
+            f'order. C\'s linear scaling had the combination at {inr(w["c_row"]["net_s2_linear"])}; whole lots give '
+            f'{inr(T["COMBO"]["pooled"]["net"])}. Fair control: R72 today with the combination\'s own number of 2-lot trades '
+            f'per block ({c["two_lot_trades"]["T1"]} / {c["two_lot_trades"]["T2"]} / {c["two_lot_trades"]["T3"]}), chosen at '
+            f'random, the rest at 1 lot ({c["draws"]} draws): mean {inr(c["pooled"]["control_mean"])} (5 - 95%: '
+            f'{inr(c["pooled"]["control_p5"])} to {inr(c["pooled"]["control_p95"])}); the combination is '
+            f'{above}. Paired day test, combination vs R72 today at 2 lots: '
+            f'p {pp["pooled"]["p"]:.4f} over {pp["pooled"]["days"]} days (in-sample; the joint BH over every version tried '
+            'is unchanged: no finalist).</p>'
+            '<table class="mt" style="margin-top:10px"><tr><th>₹50,000 account, lots setting 2 (2 if the cash pays, else 1, '
+            'else skip), 1 Apr 2025 - 13 Nov 2026</th><th>End</th><th>Max fall</th><th>Skipped</th><th>2-lot / 1-lot</th>'
+            '<th>Monte Carlo: falls to ₹25,000</th><th>Lowest</th></tr>' + accs + '</table>'
+            '<p class="note" style="margin-top:8px">The combination buys 1 lot where its sizing wants 1. Compound: profit is '
+            f'used as capital; fixed: profit set aside. {fell} Max fall is the largest fall from a high, as a share of that '
+            'high. The cheaper-strike step is not modelled.</p></div>')
 
 
 def unseen_chart(U: dict) -> str:
@@ -260,27 +330,26 @@ def render():
         sys.exit(f"build reported mismatches: {D['mismatches']}")
     U = json.loads((STUDY / "U" / "results" / "results.json").read_text())
     st = D["stats"]
-    lots = st["COMBO"]["pooled"]["avg_lots"]
+
     long = {"BASE": "<b>R72 today</b> (the app's exit: -15% stop, ladder, breakeven at +10%, Rs 500 step lock, 30 min, "
                     "1-ITM, 1 lot)",
+            "BASE2": "<b>R72 today at 2 lots</b> on every trade (each priced at the 2-lot quantity)",
             "HIWIN": "<b>Highest win rate</b>: lock +Rs 1,000 locks +Rs 500 (steps Rs 500), no target, no stop, 90 min, 1-ITM",
             "V3": "<b>R209-V3 exit on R72</b>: lock 1,000 / 500, -30% stop, 45 min, 1-ITM",
             "GATE": "<b>Gate f_ret5 >= q20</b>: skip the bottom 20% of the 5-minute index return in the trade's direction; "
                     "the app's exit",
             "COMBO": f"<b>Top combination {COMBO}</b>: lock 1,500 / 1,000, no stop, 90 min + f_ret5 >= q33 + learned sizing "
-                     f"(2 lots, 1 on the weakest third); about {lots:.2f} lots a trade",
-            "CBASE": f"<b>R72 today at the same lots</b> as the combination (x{lots:.2f} on average; "
-                     "each block at the combination's own average lots there, as C scores it)"}
-    short = {"BASE": "R72 today", "HIWIN": "Highest win (lock 1000/500, 90 min)", "V3": "R209-V3 exit",
-             "GATE": "Gate f_ret5 ≥ q20", "COMBO": f"Combination (~{lots:.2f} lots)",
-             "CBASE": f"R72 today × {lots:.2f} lots"}
-    tag = {"BASE": "Today", "HIWIN": "Hi-win", "V3": "V3", "GATE": "Gate", "COMBO": "Combo", "CBASE": "Today×lots"}
+                     "(2 whole lots, 1 on the weakest third), each trade priced at its own lots"}
+    short = {"BASE": "R72 today (1 lot)", "BASE2": "R72 today (2 lots)", "HIWIN": "Highest win (lock 1000/500, 90 min)",
+             "V3": "R209-V3 exit", "GATE": "Gate f_ret5 ≥ q20", "COMBO": "Combination (2 / 1 whole lots)"}
+    tag = {"BASE": "Today 1L", "BASE2": "Today 2L", "HIWIN": "Hi-win", "V3": "V3", "GATE": "Gate", "COMBO": "Combo"}
     J = D["joint"]
     b2 = U["baseline"]["2x"]
     per_year = "; ".join(f'{y}{" (Sep-Dec)" if y == "2021" else ""} {b2[y]["trades"]:,} trades, {100 * b2[y]["win"]:.1f}%, '
                          f'{inr(b2[y]["net"])}' for y in ("2021", "2022", "2023", "2024"))
     cr = st["COMBO"]["pooled"]
-    cb = st["CBASE"]["pooled"]
+    cb = st["BASE2"]["pooled"]
+    wt = D["w"]["table"]
     verdict = (
         '<div class="verdict"><div class="vh">Verdict: no finalist. Nothing here is ready for the app.</div><ul>'
         f'<li><b>No version passed the joint test.</b> {J["rows"]:,} versions were tried (exits, gates, learned scores '
@@ -288,26 +357,30 @@ def render():
         f'joint Benjamini-Hochberg q is <b>{J["min_q"]:.3f}</b> (the bar is 0.10). Every number on this page is in-sample: '
         'the versions were chosen on this same window, which R186 - R202 had already read.</li>'
         '<li><b>The walk-forward versions fail T1.</b> When the choices are made only on earlier data, E-WF (exits) made '
-        '₹27,099 in T1 against R72 today\'s ₹1,61,377, and C-WF (combinations) ₹2,74,715 against ₹2,92,870 at the same lots.</li>'
+        '₹27,099 in T1 against R72 today\'s ₹1,61,377, and C-WF (combinations) also falls short of R72 today in T1 in C\'s '
+        'scoring.</li>'
         f'<li><b>R72 itself lost every unseen year.</b> On 2021 - 2024 (never used to build it): {b2["pooled"]["trades"]:,} '
         f'trades, {100 * b2["pooled"]["win"]:.1f}% won, <b>{inr(b2["pooled"]["net"])}</b> at 2x ({per_year}). '
         'R209-V3\'s exit lost more there (−₹3,65,601 on the same 2,934 trades), and so did R52\'s (lock 1,000 / 500, -30% '
         'stop, 90 min: −₹4,40,753); the no-stop 90-minute lock shown here was not priced on those years.</li>'
-        f'<li><b>The combination doubles the size.</b> It trades about {lots:.2f} lots: {inr(cr["net"])} against '
-        f'{inr(cb["net"])} for R72 today at the same lots (T1 - T3, {cr["trades"]:,} vs {cb["trades"]:,} trades), but its 1-lot '
-        'core fails its neighbours, and more lots raise live risk. It was not priced on the unseen years.</li>'
+        f'<li><b>Whole lots: the combination still beats R72 today at 2 lots in-sample.</b> {inr(cr["net"])} on '
+        f'{cr["trades"]:,} trades ({wt["COMBO"]["pooled"]["lots_2"]:,} at 2 lots, {wt["COMBO"]["pooled"]["lots_1"]:,} at 1) '
+        f'against {inr(cb["net"])} for R72 today at 2 lots on all {cb["trades"]:,} (T1 - T3; max drawdown '
+        f'{inr(-cr["max_dd"])} vs {inr(-cb["max_dd"])}). But it was chosen on this window, its 1-lot core fails its '
+        'neighbours, 2 lots double live risk, and it was not priced on the unseen years.</li>'
         '<li>Honest next step, if Boss wants one: a logged-only shadow on new days. No live or paper change.</li></ul></div>')
     sub = ("R72 Breadth Donchian (each index's breadth Donchian break on its 5-minute bars; the option is bought), 20 Nov 2024 "
            "- 13 Nov 2026, real option prices, Zerodha charges, double slippage (R186's SLIP2: twice the bps and twice the "
-           "half-spread ticks, lock levels at that slippage). Six series, not summed: R72 today, four versions from R211, and "
-           "R72 today at the combination's lots. Research numbers on the window the versions were chosen on, not proven. "
+           "half-spread ticks, lock levels at that slippage). Whole lots only: every trade at 1 or 2 lots, priced at that "
+           "quantity (brokerage per order, the bigger order's slippage). Six series, not summed: R72 today at 1 lot and at 2 "
+           "lots, three versions from R211 at 1 lot, and the combination at its 2 / 1 whole lots. Research numbers on the window the versions were chosen on, not proven. "
            "Built 1 Dec 2026.")
     data = {d: {k: r.get(k, [0, 0, 0]) for k in V} for d, r in D["daily"].items()}
     t = (HERE / "r211html_template.txt").read_text()
     html = (t.replace("__DATA__", json.dumps(data, separators=(",", ":")))
              .replace("__TITLE__", "R72 Breadth Donchian: today vs R211's versions, 20 Nov 2024 to 13 Nov 2026")
              .replace("__SUB__", sub).replace("__VERDICT__", verdict)
-             .replace("__TABLE__", table(D, long)).replace("__UNSEEN__", unseen_chart(U))
+             .replace("__TABLE__", table(D, long) + whole_lots(D)).replace("__UNSEEN__", unseen_chart(U))
              .replace("__ARMS__", json.dumps(list(V)))
              .replace("__NAMES__", json.dumps(short, ensure_ascii=False))
              .replace("__TAGS__", json.dumps(tag, ensure_ascii=False))

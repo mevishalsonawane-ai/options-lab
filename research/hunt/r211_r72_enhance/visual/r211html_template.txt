@@ -107,7 +107,7 @@ __BUTTONS__
 __UNSEEN__
 
 <p class="note">How to read it: blue days made money and red days lost it; the darker the colour, the bigger the amount.
-Grey days had trades that summed to about zero, and blank days had no trade. Each day shows its profit or loss in the box (k = thousand, L = lakh); hover for every version's numbers that day. Tiles and the running total cover each version's whole span (R72 today and the two exits from 20 Nov 2024; the gate, the combination and its same-lots baseline from 1 Apr 2025), so their drawdowns can differ from the table's T1 - T3 figures.
+Grey days had trades that summed to about zero, and blank days had no trade. Whole lots only: R72 today at 2 lots and the combination (2 lots, 1 on its weakest third) are each trade priced at its own lot quantity, with brokerage per order. Each day shows its profit or loss in the box (k = thousand, L = lakh); hover for every version's numbers that day. Tiles and the running total cover each version's whole span (R72 today at 1 and at 2 lots and the two exits from 20 Nov 2024; the gate and the combination from 1 Apr 2025), so their drawdowns can differ from the table's T1 - T3 figures.
 Weekend columns are narrow and stay empty, except for special sessions (Budget days on 1 Feb 2025 and 1 Feb 2026, and Diwali Muhurat trading), which show with a dashed outline. Drawdown is the largest fall from a previous high in the running total.</p>
 </div>
 <div id="tip"></div>
@@ -116,7 +116,7 @@ Weekend columns are narrow and stay empty, except for special sessions (Budget d
 const DATA = __DATA__;
 const ARMS = __ARMS__;
 const NAME = __NAMES__;
-const COL = {BASE: "--s1", HIWIN: "--s2", V3: "--s3", GATE: "--s4", COMBO: "--s5", CBASE: "--s6", ALL: "--total"};
+const COL = {BASE: "--s1", BASE2: "--s6", HIWIN: "--s2", V3: "--s3", GATE: "--s4", COMBO: "--s5", ALL: "--total"};
 const SHORT = __TAGS__;
 const days = Object.keys(DATA).sort();
 const css = v => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(v).trim();
@@ -178,7 +178,7 @@ function equity() {
     if (i0 >= 0) g = `<rect x="${x(i0)}" y="${T}" width="${Math.max(1, x(i1) - x(i0))}" height="${H - T - B}" fill="var(--grid)" opacity=".55"/>` + g; }
   let lines = "", labs = [];
   for (const a of show) { const p = series[a].map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
-    lines += `<path d="${p}" fill="none" stroke="var(${COL[a]})" stroke-width="${a === "ALL" ? 2.5 : 2}"${a === "CBASE" ? ' stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`;
+    lines += `<path d="${p}" fill="none" stroke="var(${COL[a]})" stroke-width="${a === "ALL" ? 2.5 : 2}"${a === "BASE2" ? ' stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`;
     labs.push([a, y(series[a][series[a].length - 1])]); }
   labs.sort((p, q) => p[1] - q[1]); for (let i = 1; i < labs.length; i++) labs[i][1] = Math.max(labs[i][1], labs[i - 1][1] + 14);
   for (const [a, yy] of labs) lines += `<text x="${W - R + 6}" y="${yy + 4}" font-size="11" fill="var(--text-primary)">${SHORT[a]}</text>`;
