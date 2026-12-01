@@ -265,7 +265,7 @@ class R51V3Test {
                 br.passes?.let { assertEquals(want >= R51V3.MIN_BREADTH, it, "$u $date $b: a decided gate agrees with the research") }
             }
         }
-        assertTrue(exact >= 150, "most breaks are known: $exact of ${breaks.size}")
+        assertTrue(exact >= 140, "most breaks are known (a window bar missing is unknown): $exact of ${breaks.size}")
         assertTrue(counts.containsAll(listOf(1, 2, 3, 4, 5)), "every count is in the fixture: $counts")
     }
 
@@ -362,11 +362,17 @@ class R51V3Test {
         val noon = five(40, mapOf("NIFTY" to setOf(40), "BANKNIFTY" to setOf(40), "FINNIFTY" to setOf(40), "SENSEX" to setOf(39)))
             .mapValues { (u, l) -> if (u == "SENSEX") l.filter { it.date == d2 } else l }
         assertEquals(true, R51V3.breadth15(noon, 1, d2, 40).passes)
-        // A missing bar in the window while the current one is there: no break there, as the research's panel (known).
+        // Review: a bar missing in the window (a feed gap) while the current one is there and nothing broke: unknown, never a known "no
+        // break" (the research had every bar) - so a gap never refuses a break the research would have taken.
         val gap = five(10, mapOf("NIFTY" to setOf(10), "BANKNIFTY" to setOf(10), "FINNIFTY" to setOf(10)))
             .mapValues { (u, l) -> if (u == "SENSEX") l.filterNot { it.date == d2 && it.b == 9 } else l }
         val g = R51V3.breadth15(gap, 1, d2, 10)
-        assertTrue(g.unknown.isEmpty()); assertEquals(3, g.known)
+        assertEquals(listOf("SENSEX"), g.unknown); assertEquals(3, g.known)
+        assertNull(g.passes, "three known and SENSEX unknown: it could be four - taken")
+        // A gap on an index that broke on another window bar: still flagged (known).
+        val hitGap = five(10, mapOf("NIFTY" to setOf(10), "BANKNIFTY" to setOf(10), "FINNIFTY" to setOf(10), "SENSEX" to setOf(10)))
+            .mapValues { (u, l) -> if (u == "SENSEX") l.filterNot { it.date == d2 && it.b == 9 } else l }
+        assertEquals(true, R51V3.breadth15(hitGap, 1, d2, 10).passes)
         assertEquals(DonchianArm.UNDERLYINGS, R51V3.breadth15(gap, 0, d2, 10).unknown, "no side: nothing known")
     }
 }

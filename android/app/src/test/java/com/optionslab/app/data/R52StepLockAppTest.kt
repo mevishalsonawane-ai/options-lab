@@ -329,6 +329,10 @@ class R52StepLockAppTest : RobolectricTest() {
         val live = ArmLive.view.value.open.single()
         assertTrue(live.r52Lock)
         assertTrue("a hand close never detaches it", ArmLive.detachPaperSymbol(live.paperSymbol!!, "paper row closed by hand").isEmpty())
+        // 1 Dec 2026 (R51 V3 review): a paper reset never detaches it, and the confirm words say it is sold with the paper trade.
+        assertTrue("the reset leaves no detach note", ArmLive.detachAll("paper reset").isEmpty())
+        val w = ArmLive.liveCopyWords(ArmLive.liveCopiesOpen())!!
+        assertTrue(w, w.contains("sold at Zerodha with the paper trade") && !w.contains("nothing at Zerodha is sold") && !w.contains("stays open"))
         ArmLive.detach(live.ref, "paper reset by you")
         runBlocking { ArmLive.applyDetached() }
         assertFalse(ArmLive.view.value.open.single().detached)

@@ -123,6 +123,7 @@ class R51V3AppTest : RobolectricTest() {
         com.optionslab.ira.ArmExits.clear()
         StepTrailExits.resetForTest(on = false)
         R51V3Exit.resetForTest(on = false)
+        PassedArmsHost.testBeforeBuy = null
         Market.testClock = null
         PassedArmsHost.testNoAutoOn = true
         if (Autopilot.enabled()) Autopilot.resetForTest()
@@ -217,7 +218,9 @@ class R51V3AppTest : RobolectricTest() {
         assertTrue("nothing bought", realOpen().isEmpty())
         val wb = r51Open().single { it.shadow == PassedArmsHost.SHADOW_BREADTH }
         assertEquals(1, wb.side)
-        assertTrue("it takes V3's exit as the trade would have", wb.s51)
+        // Review: R51's OWN exits, as R202's walk that R209 priced held a refused break - never V3's 45 minutes.
+        assertFalse("not V3's exit: no live copy", wb.s51)
+        assertEquals(wb.entry * 0.85, PassedArmsHost.exitsOf(wb, null).stop!!, 1e-9)
         assertTrue(PassedArmsHost.shadowWords(wb).contains("R51 V3's breadth gate") && PassedArmsHost.shadowWords(wb).contains("failed gates, Boss's exception"))
         assertTrue(Paper.state.orders.isEmpty())
         assertTrue("never at Zerodha", kite.placed.isEmpty())
@@ -227,6 +230,71 @@ class R51V3AppTest : RobolectricTest() {
         tick(LocalTime.of(9, 25))
         assertTrue("still nothing bought: the side is held", realOpen().isEmpty())
         assertEquals(1, r51Open().count { it.shadow == PassedArmsHost.SHADOW_BREADTH })
+        assertTrue(PassedArmsHost.view.value.status.values.any { "one position a side" in it } ||
+            PassedArmsHost.view.value.log.any { "one position a side" in it })
+        // It holds the side for R51's own 30 minutes at most, not 45: out by its time stop at 09:50 (flat at 100).
+        market(LocalTime.of(9, 51), up1 = three, up2 = setOf("MIDCPNIFTY"))
+        manage(LocalTime.of(9, 51))
+        val shut = PassedArmsHost.view.value.closed.single { it.arm == DonchianArm.SOURCE && it.shadow == PassedArmsHost.SHADOW_BREADTH }
+        assertEquals("time", shut.why)
+        assertTrue(r51Open().isEmpty())
+    }
+
+    /** Review: a would-be with a real live copy (here another arm holds the option on paper) is that copy's paper trade: it keeps V3's exit. */
+    @Test fun aCopiedWouldBeKeepsV3sExitAndItsLiveCopyIsV3() {
+        R51V3Exit.resetForTest(on = true)
+        goLive()
+        assertTrue(runBlocking { PassedArmsHost.setRefusalLive(true, pinConfirmed = true) }.startsWith("On"))
+        market(LocalTime.of(9, 20), up1 = four)
+        at(LocalTime.of(9, 20), 1)
+        val c = Paper.ticketContract("NIFTY", day.plusDays(7), 25_050.0, Right.CE)!!
+        val r = runBlocking { Paper.place(c, "BUY", 1, "MARKET", "MIS", null, null, com.optionslab.engine.sandbox.Quote(100.0), auto = com.optionslab.engine.orb.OovArm.LABEL) }
+        assertTrue(r.ok)
+        runBlocking { PassedArmsHost.addOpenForTest(PassedArmsHost.Pos(com.optionslab.engine.orb.OovArm.SOURCE, "NIFTY", c.symbol, "CE", 65, 100.0,
+            day.atTime(9, 20), r.orderId, null, 100.0, null, null)) }
+        kite.requests.clear()
+        tick(LocalTime.of(9, 20))
+        val wb = r51Open().single()
+        assertEquals(PassedArmsHost.SHADOW_HELD, wb.shadow)
+        assertTrue(wb.copied)
+        assertTrue("a copied would-be keeps V3", wb.s51)
+        assertTrue(ArmLive.view.value.open.single().r51V3)
+        assertEquals("one lot", "65", kite.placed.first().form["quantity"])
+    }
+
+    /** Review: the switch is read once per pass - flipped between the gate and the buy, the trade follows what the gate used. */
+    @Test fun aFlipMidPassNeverBuysAnUngatedBreakWithV3sExit() {
+        // Off at the pass's start: three of five is not gated and is bought; flipped on before the buy, it still takes R51's own exits.
+        PassedArmsHost.testBeforeBuy = { R51V3Exit.resetForTest(on = true) }
+        market(LocalTime.of(9, 20), up1 = three)
+        tick(LocalTime.of(9, 20))
+        val p = realOpen().single()
+        assertFalse("ungated: never V3's exit", p.s51)
+        assertTrue(R51V3Exit.isOn())
+    }
+
+    @Test fun aFlipOffMidPassKeepsTheGatedBreaksV3Exit() {
+        R51V3Exit.resetForTest(on = true)
+        PassedArmsHost.testBeforeBuy = { R51V3Exit.resetForTest(on = false) }
+        market(LocalTime.of(9, 20), up1 = four)
+        tick(LocalTime.of(9, 20))
+        assertTrue("gated and taken with V3's exit, as the pass read it", realOpen().single().s51)
+    }
+
+    /**
+     * Review: a break still waiting for another index's late bar when its fill window ends holds its side (unknown would have taken it), and
+     * the wait is counted from when the break was first judged, so a break first seen late in its window still waits.
+     */
+    @Test fun aBreakStillWaitingWhenItsWindowEndsHoldsItsSide() {
+        R51V3Exit.resetForTest(on = true)
+        // First judged at 09:22:30 (late in its 09:20 - 09:22 window), SENSEX's bar not in: it waits (its 60 s from 09:22:30).
+        market(LocalTime.of(9, 22), up1 = three, off = setOf("SENSEX"))
+        tick(LocalTime.of(9, 22), seconds = 30)
+        assertTrue("waiting", r51Open().isEmpty())
+        // The next look is 09:25: its window passed while waiting - held; the 09:25 break (four in the last 3 bars) finds the call side held.
+        market(LocalTime.of(9, 25), up1 = three, up2 = setOf("MIDCPNIFTY"))
+        tick(LocalTime.of(9, 25))
+        assertTrue("no place freed by the wait", realOpen().isEmpty())
         assertTrue(PassedArmsHost.view.value.status.values.any { "one position a side" in it } ||
             PassedArmsHost.view.value.log.any { "one position a side" in it })
     }
@@ -444,7 +512,13 @@ class R51V3AppTest : RobolectricTest() {
         assertTrue(live.r51V3)
         assertTrue(ArmLive.neverDetached(live))
         assertTrue("a hand close never detaches it", ArmLive.detachPaperSymbol(live.paperSymbol!!, "paper row closed by hand").isEmpty())
+        // Review: a paper reset never detaches it, and the confirm words say it is sold with the paper trade - never "stays open".
+        assertTrue("the reset leaves no detach note", ArmLive.detachAll("paper reset").isEmpty())
+        val w = ArmLive.liveCopyWords(ArmLive.liveCopiesOpen())!!
+        assertTrue(w, w.contains("sold at Zerodha with the paper trade") && !w.contains("nothing at Zerodha is sold") && !w.contains("stays open"))
+        assertEquals(w, ArmLive.liveCopyWords(ArmLive.liveCopiesOpen(live.paperSymbol!!)))
         ArmLive.detach(live.ref, "paper reset by you")
+        assertFalse("no detach note is kept for it", ArmLive.detachNotedForTest(live.ref))
         runBlocking { ArmLive.applyDetached() }
         assertFalse(ArmLive.view.value.open.single().detached)
         ArmLive.closed(live.ref, com.optionslab.engine.orb.LiveMirror.PAPER_CLOSED_ELSEWHERE)

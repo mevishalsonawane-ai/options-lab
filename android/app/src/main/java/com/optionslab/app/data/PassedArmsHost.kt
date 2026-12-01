@@ -377,6 +377,13 @@ object PassedArmsHost {
             refusalLiveOn, staleOn)
 
         /**
+         * 1 Dec 2026 (R51 V3, review): its switch ([R51V3Exit]) as this entries pass read it ONCE ([tick], on the pass's copy) - its gate, its
+         * real trades' exit and a copied would-be's exit all follow this one value, so a flip mid-pass never buys an ungated break with V3's
+         * exit. Memory only, never saved: the book itself (the exits' lane) keeps false, and no entry is made on it.
+         */
+        var v3On: Boolean = false
+
+        /**
          * [source]'s entries run this pass. 30 Oct (Boss: "If i switch any arm off, it should be always run in shadow and record
          * only"): every arm runs - an arm that is on buys, one that is off keeps each signal as a would-be trade (nothing bought).
          */
@@ -2028,6 +2035,8 @@ object PassedArmsHost {
             val reads = runCatching { reads(now, v) }.getOrNull() ?: return
             val gen = wipes
             val (work, n0, log0, sc0) = lock.withLock { val b = book(); Quad(b.copy(), b.positions.size, b.log.size, b.scores.size) }
+            // 1 Dec 2026 (R51 V3, review): its switch read once for the whole pass ([Book.v3On]).
+            work.v3On = R51V3Exit.isOn()
             // 25 Oct: R72's due breaks noted first, so the cap keeps its place only for a break it really has ([placeKeptFor]).
             runCatching { noteR72Due(work, now, reads) }
             // 19 Oct: an arm set to record only runs here too (its breaks become would-be trades in [buyOne]).
@@ -2121,6 +2130,13 @@ object PassedArmsHost {
 
     /** TEST SEAM: true in the JVM tests' app (a planned retry is kept in [plannedRetry], never launched). Debug builds only. */
     @Volatile internal var testNoRetry: Boolean = false
+        set(v) { check(com.optionslab.app.BuildConfig.DEBUG) { "the test seam exists only in debug builds" }; field = v }
+
+    /**
+     * TEST SEAM (1 Dec 2026, R51 V3 review): run in a Donchian break's pass between its gates and its buy - a test flips a switch there to
+     * show the pass keeps the value it read once ([Book.v3On]). Null in the app; its setter throws in a release build.
+     */
+    @Volatile internal var testBeforeBuy: (() -> Unit)? = null
         set(v) { check(com.optionslab.app.BuildConfig.DEBUG) { "the test seam exists only in debug builds" }; field = v }
 
     /**
@@ -2449,8 +2465,9 @@ object PassedArmsHost {
         // none of R52's L25 / R64 lock, 09:25 exit or Solo layer.
         val s52 = R52StepLock.covers(arm) && R52StepLockExit.isOn()
         // 1 Dec 2026 (Boss's exception, [R51V3]): a new R51 trade takes R51 V3's exit while its switch is on (memory only), and then none of
-        // R51's L25 / R64 ladder or V4 / V5 (its -15% stop, +30% target and 30 minutes are replaced: [exitsOf]).
-        val s51 = R51V3.covers(arm) && R51V3Exit.isOn()
+        // R51's L25 / R64 ladder or V4 / V5 (its -15% stop, +30% target and 30 minutes are replaced: [exitsOf]). (Review: the switch as this
+        // pass read it once, [Book.v3On] - the same value its gate used.)
+        val s51 = R51V3.covers(arm) && b.v3On
         val np5LiveCopy = arm == OovArm.SOURCE && b.np5On && !s52 && mayCopyLive(arm)
         // 16 Oct: the account guard's view shares prices read in the last [Paper.SHARED_QUOTE_MS] (it re-read every held
         // symbol before each entry); the fill itself is priced fresh in Paper.place (2 s at most).
@@ -2553,7 +2570,7 @@ object PassedArmsHost {
     /**
      * 1 Dec 2026 (Boss's exception, failed gates; [R51V3]): R51 V3's breadth gate refused the break (fewer than 4 of the five indices broke
      * that way in the last 3 bars), on paper and so never copied live; kept as a would-be trade that holds its side and counts in the caps,
-     * as the picker's skips ([SHADOW_PICK]).
+     * as the picker's skips ([SHADOW_PICK]) - on R51's OWN exits (-15% / +30% / 30 minutes), as R202's walk that R209 priced held it.
      */
     const val SHADOW_BREADTH = "breadth15"
 
@@ -2586,8 +2603,11 @@ object PassedArmsHost {
         runCatching { Paper.rememberContract(c) }
         // (1 Dec 2026: a would-be R52 trade takes the step-lock exit as a real one would, [R52StepLock].)
         val s52 = R52StepLock.covers(arm) && R52StepLockExit.isOn()
-        // (1 Dec 2026: and a would-be R51 trade R51 V3's exit - so one its breadth gate refused holds its side as long as the trade would have.)
-        val s51 = R51V3.covers(arm) && R51V3Exit.isOn()
+        // (1 Dec 2026, review: a would-be R51 trade takes R51 V3's exit only when it has a real live copy ([copied]: that copy follows it, as
+        // a real V3 trade's). Every other would-be - its breadth gate's refusals, the picker's skips, a twin, the guard, the arm off - keeps
+        // R51's OWN exits (-15% / +30% / 30 minutes), as R202's walk that R209 priced did: a refused or skipped break was an R51 trade on R51's
+        // own exits there, so it holds its side no longer than that. The switch as this pass read it once, [Book.v3On].)
+        val s51 = R51V3.covers(arm) && b.v3On && copied
         val pos = Pos(arm, u, c.symbol, right.name, c.lotSize, ref, now, null, setup, ref, idx, atr, lock = b.lockOn && !s52 && !s51,
             l25 = b.lockOn && b.l25On && !s52 && !s51,
             breadth = breadth, st = arm == DonchianArm.SOURCE && b.stOn, shadow = kind, np5 = arm == OovArm.SOURCE && b.np5On && !copied && !s52, s52 = s52,
@@ -2786,11 +2806,15 @@ object PassedArmsHost {
      * unknown. Unknown and undecided ([R51V3.Breadth.passes] null): taken as before, said once in the notes - except (review) while an
      * index's bar is only late (its series is read but its bar has not reached the phone yet) in the break's first [V3_LATE_WAIT_S] seconds:
      * then it waits for the next look ([V3.wait]; a look comes at least once a minute, inside the 3-minute fill window), so a bar a few
-     * seconds late never lets through a break its count would refuse. After that, unknown is taken as before.
+     * seconds late never lets through a break its count would refuse. After that, unknown is taken as before. (Review: the [V3_LATE_WAIT_S]
+     * are counted from when this phone first judged the break ([v3Seen], memory only), so a break whose own bar came late still gets its wait;
+     * one still waiting when its fill window ends holds its side as the trade unknown would have taken ([breaks], [STALE_HELD]).) On only
+     * as this pass read the switch ([Book.v3On]).
      */
     private fun v3Gate(b: Book, now: LocalDateTime, all: Map<String, List<PassedArms.Bar5>>, staleOf: Map<String, String?>): ((DonchianArm.Signal) -> V3?)? {
-        if (!R51V3Exit.isOn()) return null
+        if (!b.v3On) return null
         val today = now.toLocalDate()
+        if (v3Seen.size > TRIED_KEPT) v3Seen.keys.removeAll { !it.startsWith("$today|") }
         return { x: DonchianArm.Signal ->
             val from = maxOf(0, x.bar.b - R51V3.SPAN + 1)
             val known = all.filter { (i, s) -> staleOf[i] == null || !readsHistory(s, today, from) }
@@ -2801,8 +2825,9 @@ object PassedArmsHost {
                 null -> {
                     // Read, but its bar b not in yet: late (or its feed down today).
                     val late = br.unknown.filter { u -> known[u]?.none { it.date == today && it.b == x.bar.b } == true }
-                    if (late.isNotEmpty() && now.isBefore(x.entryTime.plusSeconds(V3_LATE_WAIT_S)))
-                        V3(wait = "R51 V3's breadth gate is waiting for ${late.joinToString(", ")}'s ${x.entryTime.toLocalTime()} bar " +
+                    val seen = v3Seen.getOrPut("$today|${DonchianArm.SOURCE}|${x.underlying}|${x.bar.b}|${x.side}") { now }
+                    if (late.isNotEmpty() && now.isBefore(seen.plusSeconds(V3_LATE_WAIT_S)))
+                        V3(wait = "$V3_WAIT_TRIED for ${late.joinToString(", ")}'s ${x.entryTime.toLocalTime()} bar " +
                             "(${br.known} known; judged on the next look, taken as before if it is still not in)")
                     else {
                         val k = "$today|${DonchianArm.SOURCE}|${x.underlying}|${x.bar.b}|${x.side}|v3unknown"
@@ -2818,8 +2843,12 @@ object PassedArmsHost {
     /** 1 Dec 2026 (R51 V3): what its breadth gate says of a break - refused ([refuse]: kept as a would-be trade), or waiting ([wait]). */
     private class V3(val refuse: String? = null, val wait: String? = null)
 
-    /** 1 Dec 2026 (R51 V3, review): how long after its bar closes a break waits for another index's late bar before unknown is taken. */
+    /** 1 Dec 2026 (R51 V3, review): how long after it was first judged a break waits for another index's late bar before unknown is taken. */
     private const val V3_LATE_WAIT_S = 60L
+    /** 1 Dec 2026 (R51 V3, review): the start of a late-bar wait's words ([breaks]' tried): a break still waiting at its window's end is held. */
+    private const val V3_WAIT_TRIED = "R51 V3's breadth gate is waiting"
+    /** 1 Dec 2026 (R51 V3, review): when each break was first judged by its gate (its decision key), for [V3_LATE_WAIT_S]. Memory only. */
+    private val v3Seen = java.util.concurrent.ConcurrentHashMap<String, LocalDateTime>()
 
     /**
      * R72 Breadth Donchian ([BreadthDonchianArm]): the same five series Donchian reads (no extra read), its breadth signals,
@@ -2951,11 +2980,13 @@ object PassedArmsHost {
                 if (b.staleOn && "$dk|$STALE_WAIT" in b.decided && tried[dk].let { it == null || it.startsWith(STALE_TRIED) } && (gate == null || runCatching { gate(s) }.getOrNull() == true) &&
                     runCatching { skipRule?.invoke(s) }.getOrNull() == null &&
                     DonchianArm.mayTake(s, openSides(b, src, u, today, sigs, s), takenToday(b, src, u, today)) == null) {
+                    // (1 Dec 2026, R51 V3: R51's own 30 minutes whatever its switch - as R202's walk, which R209 priced, held it.)
                     b.decided += "$dk|$STALE_HELD"
-                    // (1 Dec 2026, R51 V3: with it on, the trade - or its gate's would-be - would have been held up to 45 minutes: marked
-                    // with it, so a later flip of the switch never changes how long this one holds its side, [openSides].)
-                    if (R51V3.covers(src) && R51V3Exit.isOn()) b.decided += "$dk|$V3_HELD"
                 }
+                // 1 Dec 2026 (R51 V3, review): a break its breadth gate was still waiting on (another index's late bar) when the window ended
+                // would have been taken as unknown: it holds its side and counts in the caps the same way ([STALE_HELD]; R51's own 30
+                // minutes), so the wait never frees a place. (Memory only: after a restart the wait is not known.)
+                if (tried[dk]?.startsWith(V3_WAIT_TRIED) == true) b.decided += "$dk|$STALE_HELD"
                 b.decided += dk; changed = say(b, key, DonchianArm.missedWhy(s, tried.remove(dk), looksOf(u), othersOf(src, u)), final = true) || changed; continue
             }
             // 20 Nov 2026 (audit B5, item 1: the history was never checked for yesterday; an old one made false breaks from 09:20 to 10:55,
@@ -3021,9 +3052,10 @@ object PassedArmsHost {
             }
             // 1 Dec 2026 (Boss's exception, failed gates; [R51V3]): R51 V3's breadth gate, after the day's caps and the picker (Supertrend
             // before them, as always), on paper and live alike. A break it refuses is kept as a would-be trade ([SHADOW_BREADTH]) that holds
-            // its side and counts in the caps just as the trade would have, as the picker's skips: it only ever REMOVES a trade the arm would
-            // have made (the research never re-filled the places it freed). Unknown: taken as before ([v3Gate] says it once), after waiting
-            // a look for another index's late bar (not decided meanwhile: the next look inside its fill window judges it).
+            // its side and counts in the caps as the picker's skips, on R51's own exits (as R202's walk, which R209 priced without re-walking):
+            // it only ever REMOVES a trade the arm would have made (the research never re-filled the places it freed). Unknown: taken as
+            // before ([v3Gate] says it once), after waiting a look for another index's late bar (not decided meanwhile: the next look inside
+            // its fill window judges it; still waiting at the window's end, it holds its side).
             val v3 = if (skip != null) null else runCatching { v3Skip?.invoke(s) }.getOrNull()
             if (v3?.wait != null) {
                 tried[dk] = v3.wait
@@ -3046,6 +3078,7 @@ object PassedArmsHost {
             if (src == BreadthDonchianArm.SOURCE) runCatching {
                 WickAbsorptionGate.markR72(dk, "${label(src)} $u", s.entryTime, BreadthDonchianArm.passesAbsorptionGate(s.bar, s.side))
             }.getOrNull()?.let { note(b, it); changed = true }
+            testBeforeBuy?.invoke()
             val (p, why) = buy(b, src, u, s.side, listOf(s.strike), now, keys = listOf(dk), breadth = confirm(s))
             changed = true
             if (p != null) { b.decided += dk; tried.remove(dk); say(b, key, takenWords(p, "${s.entryTime.toLocalTime()} break")) }
@@ -3060,24 +3093,18 @@ object PassedArmsHost {
     internal const val STALE_HELD = "staleHeld"
     /** 20 Nov 2026 (review): the decision mark of a break the stale-history check is holding (kept in the book across a restart). */
     private const val STALE_WAIT = "staleWait"
-    /**
-     * 1 Dec 2026 (R51 V3): beside [STALE_HELD], the mark of a break let go while R51 V3 was on - its trade would have been held up to V3's 45
-     * minutes ([openSides]). Never ends with [STALE_HELD], so [takenToday] counts the break once.
-     */
-    private const val V3_HELD = "v3Held"
 
     /**
      * The sides [src] holds on [u] for today's break [s]: its open trades', and (20 Nov 2026, audit B5) each earlier break the stale-history
-     * check let go ([STALE_HELD]) while the trade it would have been could still be open - up to its time stop ([DonchianArm.EXITS]; 1 Dec
-     * 2026: [R51V3.TMAX] for one let go while R51 V3 was on, [V3_HELD]), the longest it could have run. Memory and the book only.
+     * check let go ([STALE_HELD]) while the trade it would have been could still be open - up to its time stop ([DonchianArm.EXITS]), the
+     * longest it could have run (1 Dec 2026: R51's own 30 minutes with R51 V3 on too, as R202's walk that R209 priced). Memory and the book
+     * only.
      */
     private fun openSides(b: Book, src: String, u: String, today: LocalDate, sigs: List<DonchianArm.Signal>, s: DonchianArm.Signal): Set<Int> {
         val open = b.positions.filter { it.arm == src && it.index == u && it.open }.map { it.side }.toMutableSet()
-        for (h in sigs) {
-            val hk = "$today|$src|$u|${h.bar.b}|${h.side}"
-            val tmax = (if ("$hk|$V3_HELD" in b.decided) maxOf(DonchianArm.EXITS.tmaxMinutes ?: 0, R51V3.TMAX) else DonchianArm.EXITS.tmaxMinutes ?: 0).toLong()
-            if (h !== s && "$hk|$STALE_HELD" in b.decided && h.entryTime.isBefore(s.entryTime) && s.entryTime.isBefore(h.entryTime.plusMinutes(tmax))) open += h.side
-        }
+        val tmax = (DonchianArm.EXITS.tmaxMinutes ?: 0).toLong()
+        for (h in sigs) if (h !== s && "$today|$src|$u|${h.bar.b}|${h.side}|$STALE_HELD" in b.decided &&
+            h.entryTime.isBefore(s.entryTime) && s.entryTime.isBefore(h.entryTime.plusMinutes(tmax))) open += h.side
         return open
     }
 

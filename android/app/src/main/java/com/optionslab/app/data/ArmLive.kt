@@ -467,6 +467,8 @@ object ArmLive {
      */
     fun detach(ref: String, why: String) {
         testHeard?.add("detach|$ref|$why")
+        // (1 Dec 2026, review: no note for an open R52 step-lock or R51 V3 copy - it is sold with its paper trade, [neverDetached].)
+        if (_view.value.open.any { it.ref == ref && neverDetached(it) }) return
         detachNotes[ref] = (runCatching { now().toLocalDate() }.getOrElse { LocalDate.now() }) to why
         if (holdingHint || shadowHint) nudge()
     }
@@ -525,7 +527,8 @@ object ArmLive {
      * returned. Memory only (the caller reads the book first: [refresh]).
      */
     fun detachAll(why: String): List<Pos> {
-        val hit = _view.value.open.filter { !it.detached && LiveMirror.ownSquareOff(it.exchange, it.product) }
+        // (1 Dec 2026, review: never an R52 step-lock or R51 V3 copy - each is sold with its paper trade, [neverDetached]; no note is left.)
+        val hit = _view.value.open.filter { !it.detached && !neverDetached(it) && LiveMirror.ownSquareOff(it.exchange, it.product) }
         hit.forEach { detach(it.ref, why) }
         return hit
     }
@@ -541,16 +544,17 @@ object ArmLive {
     fun liveCopyWords(trades: List<Pos>): String? {
         val copies = trades.filter { !it.shadow }
         if (copies.isEmpty()) return null
-        // (B2-B: true words - a copy with its own 15:15 square-off stays open; a carried or MCX one is sold with its paper trade.)
-        val (kept, sold) = copies.partition { LiveMirror.ownSquareOff(it.exchange, it.product) }
+        // (B2-B: true words - a copy with its own 15:15 square-off stays open; a carried or MCX one is sold with its paper trade.
+        // 1 Dec 2026, review: so is an R52 step-lock or R51 V3 copy, [neverDetached] - never said to stay open.)
+        val (kept, sold) = copies.partition { LiveMirror.ownSquareOff(it.exchange, it.product) && !neverDetached(it) }
         fun names(l: List<Pos>) = l.joinToString { "${it.label} ${it.symbol}" }
         val k = if (kept.isEmpty()) null else { val one = kept.size == 1
             "${if (one) "A live copy is" else "${kept.size} live copies are"} open at Zerodha (${names(kept)}): ${if (one) "it stays" else "they stay"} " +
                 "open with ${if (one) "its" else "their"} own stop${if (one) "" else "s"} and the 15:15 square-off; nothing at Zerodha is sold for " +
                 "${if (one) "it" else "them"}. Close ${if (one) "it" else "them"} in Trade or Kite if you want ${if (one) "it" else "them"} out." }
         val s = if (sold.isEmpty()) null else { val one = sold.size == 1
-            "${if (one) "A live copy" else "${sold.size} live copies"} with no square-off of ${if (one) "its" else "their"} own (${names(sold)}) " +
-                "${if (one) "is" else "are"} sold at Zerodha with the paper trade, as before." }
+            "${if (one) "A live copy" else "${sold.size} live copies"} with no square-off of ${if (one) "its" else "their"} own, or whose exit " +
+                "is ${if (one) "its" else "their"} paper trade's (${names(sold)}), ${if (one) "is" else "are"} sold at Zerodha with the paper trade." }
         return listOfNotNull(k, s).joinToString(" ")
     }
 
@@ -3136,6 +3140,9 @@ object ArmLive {
      * with the paper trade (the lower-risk side), as every automatic paper end does. Pure.
      */
     internal fun neverDetached(p: Pos): Boolean = p.r52Lock || p.r51V3
+
+    /** TEST ONLY: whether a detach note is kept for [ref] ([detach]). Memory only. */
+    internal fun detachNotedForTest(ref: String): Boolean = detachNotes.containsKey(ref)
 
     /**
      * What the paper trade [p] follows says now: whether it is gone, and how much of the live trade to sell for it.

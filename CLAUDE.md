@@ -214,29 +214,46 @@ notes; match the surrounding code.
         for R52, by Boss's choice on 1 Dec.
     - A seventh exception, chosen by Boss on 1 Dec 2026 ("Live, owner exception", for R51's highest win-rate version): R51 V3, step lock 45 +
       breadth gate, acts on R51 Donchian 20's new breaks (paper and its live copy, all five indices R51 trades) although it failed the gates
-      (R209's joint test had no finalist; R210: R51's leads lost on 2021 - 2024).
+      (R209's joint test had no finalist; R210 on the unseen years: R51 itself lost every year, and the breadth gate was no better than
+      random skips; V3 itself was never run on those years).
       - The gate (breadth15 >= 4, R200's `breadth_count(flags[side], rs, r, 3)`): a break is taken only when at least 4 of NIFTY, BANKNIFTY,
         FINNIFTY, MIDCPNIFTY and SENSEX (the breaking index counts itself) made a same-way raw Donchian-20 break (a close beyond the previous
-        20 bars of its own continuous 5-minute series) on any of the last 3 five-minute bars, this bar included, today only (09:15-aligned
-        slots); a flag counts whether or not R51 could trade it. Unknown (an index's bar not closed yet, its history missing or stale under
-        the window): taken as before, as the research took a missing breadth, and logged - an index whose bar is only late is first waited
-        for up to a minute after the bar closed (the next look decides it, inside the fill window); when even every unknown index breaking
-        could not reach 4, it is refused. A live copy's lock sale is booked "R51 V3 step lock", apart from V5's "step lock". R51's Supertrend filter and the R151 picker stay, before it. A break it refuses is kept as a would-be trade
-        that never goes to Zerodha, holds its side (up to 45 minutes) and counts in the day's caps, as the picker's skips: it never frees a place.
-        The five indices' bars are the ones R72's breadth vote already reads (the entries' worker, memory only).
+        20 bars of its own continuous 5-minute series) on any of the last 3 five-minute bars, this bar included, today only; a flag counts
+        whether or not R51 could trade it. The window is today's 09:15-aligned slots (the research used its panel rows: the same unless a
+        slot is missing on all five). Unknown (an index's bar not closed yet, a window bar missing - a feed gap is never a known "no break" -,
+        its history missing or stale under the window): taken as before, as the research took a missing breadth, and logged. An index whose
+        bar is only late is first waited for up to a minute from when the break was first judged (the next look decides it, inside the fill
+        window; still waiting when the window ends, the break holds its side as below). When even every unknown index breaking could not
+        reach 4, it is refused. R51's Supertrend filter and the R151 picker stay, before it. A break it refuses is kept as a would-be trade
+        that never goes to Zerodha, holds its side and counts in the day's caps, as the picker's skips - on R51's OWN exits (-15% / +30% /
+        30 minutes), as the trade would have been in R202's walk that R209 priced with no re-walk: it never frees a place. Only a would-be
+        with a real live copy (a paper-only refusal sent live) takes V3's exit, as its copy does. The switch is read once per entries pass
+        (gate, trade and copy follow that one value). The five indices' bars are the ones R72's breadth vote already reads (the entries'
+        worker, memory only).
       - The exit (replaces R51's own on these trades): exactly 1 lot (never more than Boss's lots setting; a setting above 1 still buys 1 lot);
         a -30% stop on the fill, resting at Zerodha (SL); R207's step lock (+₹500 a lot once the best price is +₹1,000 a lot GROSS above the
         fill, then ₹500 a lot more for each further ₹500 a lot; earned from the highs after the fill, the entry minute's only when the fill was
-        its open; from the next minute; never down); no target; out 45 minutes after the fill; the square-offs as before. R51's -15% stop,
+        its open; from the next minute; never down; as V4 / V5's, it may also rise inside a minute from checked prices now - checked stream
+        trades or the sane bid - which can only exit earlier); no target; out 45 minutes after the fill; the square-offs as before. R51's -15% stop,
         +30% target, L25 / R64 ladder, 30-minute exit and Boss's exit rule V4 / V5 do not apply to these trades. The live copy works its step
         lock out on its own fill, lot and checked best price (as V4 / V5's rule trades; the paper trade's lock is never handed over) and its
-        -30% from the paper stop by its share; the SL is modified up, never two exits. Its live copy is never detached: Boss's paper reset or
-        hand close sells it with the paper trade. The cheaper-strike exception may still change its live strike (its lock is then on the
-        cheaper option's own fill and highs). Open trades keep the rule they entered with.
+        -30% from the paper stop by its share; the SL is modified up, never two exits; its lock sale is booked "R51 V3 step lock", apart
+        from V5's "step lock". Its live copy is never detached: Boss's paper reset or hand close sells it with the paper trade, and the
+        confirm words say so. The cheaper-strike exception may still change its live strike (its lock is then on the cheaper option's own
+        fill and highs). Known gaps, as for R52's step lock and V5: a cheaper-strike copy rebuilt from Zerodha does not match its paper trade
+        (another strike), so it is rebuilt with V4 / V5's rule (the tighter side) and not R51 V3's; and a copy rebuilt as "recovered:" does
+        not follow its paper trade's 45-minute exit (it keeps its own stop, rule stop and the 15:15 square-off). Open trades keep the rule
+        they entered with.
       - Its record: R209 follow-up (research/hunt/r209_r51_enhance/live_variants.py, row V3; branch research/r196-pr19-reproduce), 2x costs,
         1 lot, 20 Nov 2024 - 13 Nov 2026: 1,680 trades, 69.0% won, +₹2,46,321; Apr 2025 - Nov 2026 won 70.2% / 71.4% / 69.0%, +₹2.97 lakh,
         max drawdown ₹37.9k; Nov 2024 - Mar 2025 -₹50,781; whole-window max drawdown ₹1.12 lakh; worst trade -₹12.5k; a ₹50,000 account
-        fell to ₹25,000 in 32% of its Monte Carlo runs (whole window).
+        fell to ₹25,000 in 32% of its Monte Carlo runs (whole window). Paired p against R51 today 0.056 (471 days). It is one of 6 rows
+        picked in-sample after the window had been read, with no Benjamini-Hochberg pass. About 40 of its counted entries (31 in Apr 2025 -
+        Nov 2026) start while the same index's earlier 45-minute hold is still open, so the app (one position a side) may take fewer.
+      - Its failure, told whole: R210 (research/experiments/entries/r210-r51-unseen.yaml, branch research/r196-pr19-reproduce) on the unseen
+        years 2 Aug 2021 - 31 Oct 2024: R51 itself lost every year, 6,954 trades, -₹7.09 lakh at 2x; its breadth gate (B15) lost less but was
+        no better than 200 random skips of the same count (twin p on net 0.76) and still lost every year. The exact V3 combination (lock 45,
+        -30% stop, breadth15) was never run on those years.
       - Every live gate still applies: PIN, Live, "AI trades go live", R51's own Trade live switch, the guard, the daily loss limit, the kill
         switch, the day lock, Stop for today, the funds rules, the lost-sale / who-cancelled-a-stop rules and the R51 / R72 stale-history rule.
       - Its Bot settings switch ("R51 V3: step lock 45 + breadth gate (failed gates, Boss's exception, 1 Dec)") is OFF by default; on takes
@@ -329,7 +346,7 @@ notes; match the surrounding code.
   replaced only with the switch on (off, the first one kept stays for the day and is pinned on the phone, as before, and a better
   read is only logged). Its Bot settings switch "Hold R51 / R72 breaks on a stale history" is off by default (shadow: taken as
   before, logged "would have skipped (stale history)"); on, such a break waits in its fill window and is let go when the window
-  ends, paper and live; a break let go that the arm would have taken holds its side (up to its 30-minute time stop; R51's 45 with R51 V3 on) and counts in
+  ends, paper and live; a break let go that the arm would have taken holds its side (up to its 30-minute time stop, with R51 V3 on too) and counts in
   the day's caps, as the trade would have, so it never frees a place. On and off both take the PIN (on also lets a better history
   replace the one in use, which can change live breaks). A picker score made from part of its inputs is never reused as whole; the
   first score that decides a break (skip or take) fixes that decision for the day (kept in the book across a restart). R51 / R72
