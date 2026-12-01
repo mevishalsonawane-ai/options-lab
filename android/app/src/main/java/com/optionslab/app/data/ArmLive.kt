@@ -1854,9 +1854,18 @@ object ArmLive {
         if (!ruled(p)) return null
         // (Every other rule trade - Liquidity 15+5 - as before: the quote's last price.)
         if (!checkedBest(p)) return q?.last?.takeIf { it > 0 }
-        val entrySec = p.entryTime.withSecond(0).withNano(0).atZone(com.optionslab.engine.IST).toEpochSecond()
+        return checkedPx("${p.exchange}:${p.symbol}", p.entryTime, q)
+    }
+
+    /**
+     * The checked price now of the contract [key] ("EXCHANGE:SYMBOL") held since [entryTime] ([bestPx]'s rule, shared since 1 Dec 2026 with
+     * Liquidity K75's live trades, [OrbArms]): the stream's last trade only when it passes the price-now checks and traded after the entry
+     * minute, else the sane book's bid; not streamed, Zerodha's quote [q] as the live stop judges it. Memory only.
+     */
+    internal fun checkedPx(key: String, entryTime: java.time.LocalDateTime, q: Broker.Quote?): Double? {
+        val entrySec = entryTime.withSecond(0).withNano(0).atZone(com.optionslab.engine.IST).toEpochSecond()
         // (The token from memory only: never the day's list built from its file on the stream's look.)
-        val t = runCatching { Broker.tokenKnown("${p.exchange}:${p.symbol}")?.let { KiteStream.freshTick(it) } }.getOrNull()
+        val t = runCatching { Broker.tokenKnown(key)?.let { KiteStream.freshTick(it) } }.getOrNull()
         if (t != null) {
             val ts = t.lastTradeTime
             val book = com.optionslab.ira.PriceNow.bookBid(t.bid, t.ask)

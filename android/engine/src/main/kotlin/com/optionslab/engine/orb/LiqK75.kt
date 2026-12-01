@@ -84,18 +84,20 @@ object LiqK75 {
         "after the fill; Liquidity's −15% stop, index exits, 20-minute exit and V4 / V5 are off for these trades; paper and live"
     const val RECORD = "R213 C (C-K75-FK-SLR-1lot-rw), 1 lot, 2x costs, Apr 2025 - 13 Nov 2026, re-walked: 591 trades, 74.6% won (T1 78.0% / " +
         "T2 69.4% / T3 75.3%), +₹1,96,136 (T1 ₹87,789 / T2 ₹66,650 / T3 ₹41,697), max drawdown ₹24,237, against Liquidity today's ₹1,24,347 " +
-        "(1,072 trades, 47.5%); its wins are small - payoff 0.63, so it needs about 61-63% wins to break even (C's -nr row: payoff 0.60, 62.5%). " +
+        "(1,072 trades, 47.5%) - its gain is all in T1 and T2: on T3 ₹41,697 against Liquidity's ₹41,657, on T2 ₹66,650 against -₹3,036; its wins are small - payoff 0.63, so it needs about 61-63% wins to break even (C's -nr row: payoff 0.60, 62.5%). " +
         "It FAILED the gates: paired p 0.20, joint q 0.90, its neighbours fail (lock 500/500, a 15-minute exit); the joint " +
         "Benjamini-Hochberg over 21,849 rows had no finalist; the walk-forward Goal-65 version fails T2 (59.8%); on unseen 2021 - 24 the " +
         "closest version that could be priced (lock 1000/250 + the gate, not re-walked) won 49.8% and lost ₹51,176 while Liquidity today made " +
         "+₹23,949 there; the gate's and the skip's thresholds were chosen on the same years they are judged on"
-    /** R213 Y (the app-exact re-pricing, research/hunt/r213_liq_enhance/Y/r213y.py): the row as the phone runs it. */
-    const val PHONE_RECORD = "R213 Y re-priced it as the phone runs it (re-walked, 1 lot, 2x costs, Apr 2025 - 13 Nov 2026): with T3's threshold, " +
-        "model and cut on every day (T1 and T2 then in-sample) 615 trades, 74.8% won (77.2 / 70.7 / 75.3%), +₹1,95,975, max drawdown ₹15,525; " +
-        "with the phone's own inputs as well - its Black-76 ATM IV (about 1% above the data vendor's) and the 7 cross-index inputs " +
-        "median-filled - 622 trades, 74.1% won (77.3 / 70.3 / 73.1%), +₹1,95,799 (T1 ₹90,902 / T2 ₹63,640 / T3 ₹41,257), max drawdown " +
-        "₹16,407, payoff 0.65 (breakeven win 60.7%), paired p 0.19; its gate agrees with the research's on 96.9% of the 1,077 signals and " +
-        "its skip on 93.9%"
+    /** R213 Y (the app-exact re-pricing, research/hunt/r213_liq_enhance/Y/r213y.py, on the research branch): the row as the phone runs it. */
+    const val PHONE_RECORD = "R213 Y re-priced it as the phone runs it (re-walked, 1 lot, 2x costs, Apr 2025 - 13 Nov 2026). The phone runs T3's " +
+        "frozen threshold, model and cut on every day, so T1 and T2 are in-sample for it and T3 is the only unseen block. With its own " +
+        "inputs - its Black-76 ATM IV (about 1% above the data vendor's), the 7 cross-index inputs median-filled, the 09:20 straddle missing " +
+        "on 904 of 1,299 rows (70%) - 622 trades, 74.1% won (77.3 / 70.3 / 73.1%), +₹1,95,799 (T1 ₹90,902 / T2 ₹63,640 / T3 ₹41,257), max " +
+        "drawdown ₹16,407, payoff 0.65 (breakeven win 60.7%), paired p 0.19. On T3, the only unseen block, it made ₹41,257 (171 trades) " +
+        "against Liquidity today's ₹41,657: no money edge on unseen data; the gain comes from T1 and T2 (T2 ₹63,640 against -₹3,036). " +
+        "Against the frozen-T3 row on the vendor's data (615 trades, 74.8%, ₹1,95,975) its gate agrees on 96.9% of the 1,077 signals and " +
+        "its skip on 93.9%; 36 rows (2.8%) with no ATM print at the signal minute were taken by Y and are refused by the phone"
     /** R213 Y: the -80% disaster stop priced in E's engine (stop_f 0.80). */
     const val STOP_RECORD = "with the −80% disaster stop resting from the entry: none of the 1,303 candidates reached it within its 30 " +
         "minutes, so every figure is the same as with no stop (591 trades, +₹1,96,136; as the phone runs it 622, +₹1,95,799)"
@@ -538,8 +540,25 @@ object LiqK75 {
                        /** Why: taken, the gate, the skip, the options read (failed or not in within the fill window), or a failure in the app. */
                        val kind: Kind)
 
-    /** A verdict's kind ([Verdict.kind]): counted apart on Bot settings' card, never told apart by its words. */
-    enum class Kind { TAKEN, GATE, SKIP, READ, FAILED }
+    /**
+     * A verdict's kind ([Verdict.kind]): counted apart on Bot settings' card, never told apart by its words. [DAY]: a day the research never
+     * had ([EXPIRY_DAY], [SHORT_SESSION]).
+     */
+    enum class Kind { TAKEN, GATE, SKIP, READ, FAILED, DAY }
+
+    /** Why a signal on the index's own expiry day is refused: R199's candidates (the research's) never included that day. */
+    const val EXPIRY_DAY = "$DIAG: expiry day, never researched (R199's candidates excluded the index's own expiry day), so the signal is refused"
+    /** Why a signal in a session that can no longer reach 300 index minutes is refused (R199's candidates: sessions of 300 minutes or more). */
+    const val SHORT_SESSION = "$DIAG: a short session, never researched (R199's candidates were sessions of 300 index minutes or more), so the " +
+        "signal is refused"
+    /** R199's least session, in index minutes, of the 375 a regular session has. */
+    const val MIN_SESSION = 300
+
+    /**
+     * Whether a session whose signal minute is [row] (0 = 09:15) and which has [have] of the minutes 0..[row] printed may still reach
+     * [MIN_SESSION] minutes: false once more than 375 - 300 = 75 are missing already. Pure.
+     */
+    fun sessionMayReach(row: Int, have: Int): Boolean = (row + 1 - have) <= 375 - MIN_SESSION
 
     /**
      * The gate, then the skip, on [x] ([chainRead] false: the options read failed or timed out - a failure, never "missing": refused, the

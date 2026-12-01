@@ -16,11 +16,12 @@ import kotlin.test.assertTrue
  * code (android/tools/liq_k75_fixture.py, from branch research/r196-pr19-reproduce):
  *  - the skip model ([LiqK75Model]): its numbers against the JSON, the score against L's T3 fit on 200 real R199 rows to 1e-9 (all 56 inputs,
  *    and the 49 the phone computes with the 7 cross-index ones median-filled), the cut and unscored;
- *  - the gate: the semi-volatility and Parkinson RV against R199's functions on 60 real signals and synthetic minutes, the phone's ATM IV
- *    against the generator's Black-76, fk_semi30 and the threshold;
+ *  - the gate: the semi-volatility and Parkinson RV against R199's functions on 49 real signals and synthetic minutes, the phone's ATM IV
+ *    against the generator's Black-76, fk_semi30 and the threshold (its verdict against R199's own on the 34 both know);
  *  - the exit ([LiqK75.simulate]) against R213 E's `simulate` with the K75 shape, with no stop and with the -80% disaster stop, on 60 real
  *    1-ITM paths and 30 synthetic ones (gaps, missing minutes, a crash, an early square-off);
- *  - the phone's own inputs computed from 6 real signals' minutes against R199 / R200's values.
+ *  - the phone's own inputs computed from 40 real signals' minutes (every book, each side, T1 / T2 / T3) against R199 / R200's values, and its
+ *    IV-based inputs against R213 Y's own phone IV and semi-volatility and the data vendor's IV (R199's atm_iv).
  */
 class LiqK75Test {
     @Suppress("UNCHECKED_CAST")
@@ -129,8 +130,9 @@ class LiqK75Test {
             val rf = d(r["research_fk"])
             if (rf.isFinite() && fk.isFinite()) { bothKnown++; if ((rf >= LiqK75.GATE) == (fk >= LiqK75.GATE)) agreeResearch++ }
         }
-        // the phone's IV is not the data vendor's (about 1% above it): its gate agrees with the research's on most real signals
-        assertTrue(agreeResearch >= bothKnown * 0.85, "$agreeResearch of $bothKnown")
+        // the phone's IV is not the data vendor's (about 1% above it): its gate agrees with the research's on 33 of the 34 real signals both know
+        assertEquals(34, bothKnown, "signals whose fk_semi30 both know")
+        assertTrue(agreeResearch >= 33, "$agreeResearch of $bothKnown")
         for ((i, r) in (f["synthetic"] as List<Map<String, Any?>>).withIndex()) {
             val t = (r["t"] as Double).toInt(); val side = (r["side"] as Double).toInt()
             same(LiqK75.semiVolPct(arr(r["c"]), t, side), d(r["semi"]), 1e-12, "synthetic semi $i")
@@ -264,8 +266,16 @@ class LiqK75Test {
         assertEquals(LiqK75Model.FEATURES, names)
         val ivBased = setOf("atm_iv", "atm_iv_chg", "fk_semi30", "fk_park30", "strad_vs_0920")
         val rows = f["rows"] as List<Map<String, Any?>>
-        assertEquals(6, rows.size)
+        assertEquals(40, rows.size)
+        // every book (FINNIFTY's 30-minute one with its 60-minute frame), each side, each of T1 / T2 / T3
+        val books = rows.map { Triple(it["und"] as String, (it["tf"] as Double).toInt(), it["block"] as String) }.toSet()
+        for (b in LiquidityRules.BOOKS) for (blk in listOf("T1", "T2", "T3"))
+            assertTrue(Triple(LiquidityRules.underlyingOf(b), LiquidityRules.minutesOf(b), blk) in books, "${b.source} $blk")
+        assertEquals(setOf(1, -1), rows.map { (it["side"] as Double).toInt() }.toSet())
+        val ivAt = names.indexOf("atm_iv"); val fkAt = names.indexOf("fk_semi30")
+        var yKnown = 0; var yAgree = 0; var vKnown = 0; var vClose = 0
         val agree = HashMap<String, Int>()
+        val off = HashMap<String, MutableList<Int>>()
         for ((i, r) in rows.withIndex()) {
             val got = LiqK75.features(input(r))
             val research = arr(r["research"], 0)
@@ -275,15 +285,35 @@ class LiqK75Test {
                     n in LiqK75.APP_MISSING -> assertTrue(got[k].isNaN(), "$n is median-filled")
                     n in ivBased -> same(got[k], d(phone[n]), 1e-6, "row $i $n (the phone's IV, its ATM from the index close)")
                     else -> if (if (got[k].isNaN() || research[k].isNaN()) got[k].isNaN() == research[k].isNaN() else abs(got[k] - research[k]) <= 1e-9 * maxOf(1.0, abs(research[k])))
-                        agree.merge(n, 1, Int::plus) else agree.merge(n, 0, Int::plus)
+                        agree.merge(n, 1, Int::plus) else { agree.merge(n, 0, Int::plus); off.getOrPut(n) { ArrayList() } += i }
                 }
             }
+            // R213 Y's own values for the row (its phone IV over the last 3 rows, at the vendor's ATM strike; its semi-volatility): the same
+            val y = r["y"] as Map<String, Any?>
+            val t = (r["t"] as Double).toInt()
+            same(LiqK75.semiVolPct(arr(r["c"]), t, (r["side"] as Double).toInt()), d(y["semi"]), 1e-9, "row $i semi against Y")
+            same(LiqK75.parkinsonRvPct(arr(r["h"]), arr(r["l"]), t), d(y["park"]), 1e-9, "row $i Parkinson against Y")
+            if (got[ivAt].isFinite() && d(y["iv_last"]).isFinite()) { yKnown++; if (abs(got[ivAt] - d(y["iv_last"])) <= 1e-6 * maxOf(1.0, d(y["iv_last"]))) yAgree++ }
+            // and beside the data vendor's IV the research used (R199's atm_iv)
+            if (got[ivAt].isFinite() && research[ivAt].isFinite()) { vKnown++; if (abs(got[ivAt] / research[ivAt] - 1) < 0.05) vClose++ }
+            if (got[fkAt].isFinite()) assertTrue(got[fkAt] > 0, "row $i fk")
             // only rows up to the signal's last minute are read
             assertEquals(got.toList(), LiqK75.features(input(r, scramble = true)).toList(), "row $i: later minutes change nothing")
             val sc = LiqK75.score(got)
             assertTrue(sc.isFinite())
         }
+        // Every input the phone computes is the research's on every row, but for the two 30-minute OI changes on row 18 (FINNIFTY, 1 Feb 2026,
+        // the Budget-day session): the research's OI arrays come from its own OI source (R199's liqdata.oi_arrays), which has the 27,050
+        // strike's OI 30 minutes back; the lake's WEEK file this fixture reads lacks it, so the phone's sum is unknown there (the fixture's
+        // data, not the phone's maths; every other OI input agrees on every row).
         val wrong = agree.filter { it.value < rows.size }
-        assertTrue(wrong.isEmpty(), "inputs that differ from the research on some rows: $wrong")
+        assertEquals(setOf("oi_chg30_own", "oi_chg30_opp"), wrong.keys, "inputs that differ from the research on some rows: $wrong (rows $off)")
+        for (n in wrong.keys) assertEquals<List<Int>?>(listOf(18), off[n], "$n differs only on row 18")
+        // Y's phone IV: the same on all 40 rows
+        assertEquals(40, yKnown); assertEquals(40, yAgree, "$yAgree of $yKnown against Y")
+        // the vendor's IV: within 5% on 38 of 40 (the phone's is about 1% above it); the other two are FINNIFTY rows (18 Mar and 14 Aug 2026)
+        // where R199's sessions-to-expiry put the expiry a month after the option file's series - the phone reads its expiry from the
+        // instrument list, so that is the research's, not the app's
+        assertEquals(40, vKnown); assertEquals(38, vClose, "$vClose of $vKnown within 5% of the vendor's IV")
     }
 }

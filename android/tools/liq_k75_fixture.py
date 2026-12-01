@@ -1,6 +1,8 @@
 """Liquidity K75's model and parity fixtures ("Liquidity K75: lock 750/250 + options-data gate + score skip, 1 lot", Boss's exception, 1 Dec
 2026), from the research's own code on branch research/r196-pr19-reproduce (R213, research/hunt/r213_liq_enhance):
 
+<checkout>: a checkout of the research branch research/r196-pr19-reproduce (R213, with its Y folder - research/hunt/r213_liq_enhance/Y,
+committed there on 1 Dec 2026 - which `features` imports; it is not on the app's branches), and R213 G's lake under ~/.cache/iraalgo.
 Run each with OMP_NUM_THREADS=1 (BLAS threads change the refit's last digits; pinned, a rerun reproduces the files):
 
     OMP_NUM_THREADS=1 python3 android/tools/liq_k75_fixture.py <checkout> model    > android/engine/src/test/resources/liqk75/model.json
@@ -20,7 +22,8 @@ medians (a missing input takes its median), means, scales, the clip (6), the coe
 score: 200 real R199 rows of the app's three indices from 20 Nov 2024 (every 6th, in date order), each with its 56 research inputs, the
 T3 model's score from all 56 and from the 49 the phone computes (the 7 cross-index inputs median-filled), and whether each is skipped.
 
-gate: the phone's fk_semi30 on 60 real signals (R199's rows of the app's three indices): the index's minutes of the day (R213 G's lake),
+gate: the phone's fk_semi30 on 49 real signals (every 25th of R199's rows of the app's three indices, 20 Nov 2024 - 30 Sep 2026, the first 60
+taken, those without a session's expiry dropped): the index's minutes of the day (R213 G's lake),
 the ATM call's and put's closes at the signal minute (the WEEK option file's offset 0), the expiry (the session `dte` sessions on), the
 research's semi-volatility and Parkinson RV (R199's liqfeatures functions), the phone's IV (Black-76, r = 0, years to 15:30 on the expiry
 / 365; the Python solver below) and R199's own fk_semi30 beside (the data vendor's IV); plus synthetic minutes with gaps and the day start.
@@ -31,11 +34,15 @@ paths (C's cands.npz rounded to the paisa, each at its own fill row and square-o
 synthetic paths with missing minutes, gaps through the lock and
 an expiry-day square-off.
 
-features: 6 real signals (one per index and side where found), every input the phone computes, from the research's data: the index's minutes
+features: 40 real signals - every book the app trades (BANKNIFTY 5 / 15, FINNIFTY 5 / 30 with its 60-minute frame, MIDCPNIFTY 5 / 15), each
+side, one from each of T1, T2 and T3 (R213's blocks), and one more call from T3 per book where there is one - every input the phone computes, from the
+research's data (kept to 40 rows: the fixture is market data, so only as much as the check needs): the index's minutes
 and the book's bars folded from the 10 calendar days before (h4's fold, as R199), the VIX minutes and daily closes, the six option legs' closes,
 volumes and OI (the ATM strike at the signal and one either side), the expiries and sessions; with R199's / R200's own values beside, and the
 phone's own values computed here where its data differs (the ATM IV by Black-76, the ATM strike and the
-straddle from the index close, not the vendor's spot column).
+straddle from the index close, not the vendor's spot column), and R213 Y's own values for the same rows (Y/r213y.py's phone_iv_inputs: its
+phone IV at t and over the last 3 rows, the vendor's exact ATM IV, its semi-volatility and Parkinson RV) - an independent check of the
+IV-based inputs beside the vendor's (R199's atm_iv).
 
 Plain-English notes, 1 Dec 2026.
 """
@@ -47,7 +54,7 @@ from datetime import date, datetime, timedelta
 repo = sys.argv[1]
 what = sys.argv[2] if len(sys.argv) > 2 else "model"
 R213 = repo + "/research/hunt/r213_liq_enhance"
-for p in (repo, repo + "/research", R213 + "/L", R213 + "/C", R213 + "/E", R213 + "/G", repo + "/research/hunt/r199_ml_signals/data",
+for p in (repo, repo + "/research", R213 + "/L", R213 + "/C", R213 + "/E", R213 + "/G", R213 + "/Y", repo + "/research/hunt/r199_ml_signals/data",
           repo + "/research/hunt/h4"):
     sys.path.insert(0, p)
 
@@ -361,13 +368,25 @@ def features_fixture():
             a[g.m.values[ok]] = g.close.values[ok]
             vix[dd] = a
     vdays = sorted(vix)
-    want = [("BANKNIFTY", "C"), ("BANKNIFTY", "P"), ("FINNIFTY", "C"), ("FINNIFTY", "P"), ("MIDCPNIFTY", "C"), ("MIDCPNIFTY", "P")]
-    for und, side in want:
-        g = raw[(raw.und == und) & (raw.side == side) & (raw.day >= date(2025, 6, 1)) & (raw.day <= date(2026, 9, 30)) & raw.fk_semi30.notna()
-                & raw.oi_chg30_own.notna() & (raw.t >= 60)]
-        r = g.iloc[len(g) // 2]
+    blocks = (("T1", date(2025, 4, 1), date(2025, 12, 31)), ("T2", date(2026, 1, 1), date(2026, 6, 30)), ("T3", date(2026, 7, 1), date(2026, 11, 13)))
+    books = (("BANKNIFTY", 5), ("BANKNIFTY", 15), ("FINNIFTY", 5), ("FINNIFTY", 30), ("MIDCPNIFTY", 5), ("MIDCPNIFTY", 15))
+    picks = []
+    for und, tf_ in books:
+        for side in ("C", "P"):
+            for bn, b0, b1 in blocks:
+                g = raw[(raw.und == und) & (raw.minutes == tf_) & (raw.side == side) & (raw.day >= b0) & (raw.day <= b1)
+                        & raw.oi_chg30_own.notna() & raw.dte.notna() & (raw.t >= 60)]
+                if len(g) == 0:
+                    continue
+                for j in sorted({len(g) // 2, (2 * len(g)) // 3} if (bn == "T3" and side == "C") else {len(g) // 2}):
+                    picks.append((bn, int(raw.index.get_loc(g.index[j]))))
+    import r213y as Y
+    yv = Y.phone_iv_inputs(raw.iloc[[i for _, i in picks]])
+    for bn, i in picks:
+        r = raw.iloc[i]
+        und, side = r.und, r.side
         d, t, tf = r.day, int(r.t), int(r.minutes)
-        i = int(np.flatnonzero((raw.day == d) & (raw.und == und) & (raw.t == t) & (raw.side == side) & (raw.minutes == tf))[0])
+        yr = yv.loc[raw.index[i]]
         a, legs = lake_day(und, d)
         # the earlier sessions (the 10 calendar days before, as R199 / R200's ones_for) from the lake
         idxd =pd.read_parquet(LAKE / f"index_1m_{und}_{d.year}.parquet", columns=["ts", "open", "high", "low", "close"])
@@ -387,6 +406,8 @@ def features_fixture():
         sessions = sorted(set(pd.to_datetime(idxd.ts).dt.tz_localize(None).dt.date))
         si = sessions.index(d)
         ex = sessions[si + int(r.dte)] if si + int(r.dte) < len(sessions) else None
+        if ex is None:
+            continue
         step = STEP[und]
         k0 = atm(a[3][t], step)
         chain = {f"{s}|{k}": [[full(x) for x in legs[(s, k)][j][:t + 1]] for j in range(3)] for s in ("C", "P") for k in (k0 - step, k0, k0 + step)
@@ -430,7 +451,8 @@ def features_fixture():
             k0=full(k0), step=step, expiry=str(ex), chain=chain,
             expiries=[str(ex)],
             sessions=[str(x) for x in sessions[max(0, si - 5):si + 40]],
-            research=[full(v) for v in X[i]], phone=phone))
+            research=[full(v) for v in X[i]], phone=phone, block=bn,
+            y=dict(iv_t=full(yr.ivp_t), iv_last=full(yr.ivp_l), iv_vendor=full(yr.ivv), semi=full(yr.semi), park=full(yr.park))))
     return out
 
 

@@ -219,7 +219,7 @@ class LiqK75AppTest : RobolectricTest() {
         assertTrue("no trade", r.today.isEmpty())
         assertNull("nothing waits for an approval", r.pending)
         assertTrue("no paper order", Paper.state.orders.none { it.symbol.startsWith("BANKNIFTY-K75") })
-        assertTrue("its options were read before the lock", OrbArms.k75ReadsForTest.get() > 0)
+        assertTrue("its options were read for the signal", OrbArms.k75ReadsForTest.get() > 0)
         assertEquals("one refusal by the gate", listOf(1, 0, 0, 0), LiqK75Exit.countsForTest())
         val said = OrbArms.liquidityDecisions(day).map { it.verdict }
         assertTrue(said.toString(), said.any { it.startsWith("refused: ${LiqK75.DIAG}: the options-data gate refused it") })
@@ -257,6 +257,113 @@ class LiqK75AppTest : RobolectricTest() {
         tick(LocalTime.of(13, 6))
         assertEquals(1, seen)
         assertTrue(row().today.single().k75)
+    }
+
+    /** Review, 1 Dec: an option's minute that lands a few seconds after the index's is asked again within the same pass - decided at 13:05, not 13:06. */
+    @Test fun anOptionsMinuteThatLandsSecondsLaterIsDecidedInTheSamePass() {
+        LiqK75Exit.resetForTest(on = true)
+        OrbArms.k75LaterMsForTest = 5_000L to 10L
+        val foCalls = java.util.concurrent.atomic.AtomicInteger()
+        // the first ask's six option reads still end at 13:03 (no 13:04 print yet); the next ones have it
+        OrbArms.testK75Bars = { key, t ->
+            if (key.startsWith("NSE_FO|") && foCalls.getAndIncrement() < 6) chainFeed(key, t.minusMinutes(1)) else chainFeed(key, t)
+        }
+        var seen = 0
+        OrbArms.testK75Verdict = { _, read -> seen++; assertTrue(read); taken() }
+        armPaper()
+        passes(LocalTime.of(13, 0), LocalTime.of(13, 4))
+        assertEquals("no signal, no options read", 0, foCalls.get())
+        tick(LocalTime.of(13, 5))
+        assertTrue("asked again in the pass: ${foCalls.get()}", foCalls.get() > 6)
+        assertEquals("decided once, in the same pass", 1, seen)
+        assertTrue(row().today.single().k75)
+    }
+
+    /** Review, 1 Dec: switched off while its options reads go, the signal is not decided as K75; the next pass decides it as the switch says. */
+    @Test fun switchedOffWhileItsReadsGoItIsNeverDecidedAsK75() {
+        LiqK75Exit.resetForTest(on = true)
+        OrbArms.testK75Verdict = { _, _ -> taken() }
+        OrbArms.testK75Bars = { key, t -> LiqK75Exit.set(false, log = false); chainFeed(key, t) }
+        armPaper()
+        passes(LocalTime.of(13, 0), LocalTime.of(13, 5))
+        assertTrue("nothing decided after Boss's off", row().today.isEmpty())
+        assertEquals("nothing counted as K75's", listOf(0, 0, 0, 0), LiqK75Exit.countsForTest())
+        tick(LocalTime.of(13, 6))
+        val p = row().today.single()
+        assertFalse("Liquidity's own entry, within its fill window", p.k75)
+        assertEquals(LiquidityRules.stopTrigger(p.entry)!!, p.stopTrigger!!, 1e-9)
+    }
+
+    /** Review, 1 Dec: the options read is made only for a signal - a pass with no Liquidity signal reads nothing. */
+    @Test fun noSignalNoOptionsRead() {
+        LiqK75Exit.resetForTest(on = true)
+        armPaper()
+        passes(LocalTime.of(12, 50), LocalTime.of(12, 59))
+        assertEquals(0, OrbArms.k75ReadsForTest.get())
+    }
+
+    /** Review, 1 Dec: the reads took the clock past the signal's fill window - the decision after them uses the fresh clock: refused. */
+    @Test fun aReadThatRunsPastTheFillWindowIsRefusedNeverBoughtLate() {
+        LiqK75Exit.resetForTest(on = true)
+        var seen = 0
+        OrbArms.testK75Verdict = { _, _ -> seen++; taken() }
+        OrbArms.testK75Bars = { key, t -> at(LocalTime.of(13, 8)); chainFeed(key, t) }
+        armPaper()
+        passes(LocalTime.of(13, 0), LocalTime.of(13, 5))
+        assertTrue("never bought late", row().today.isEmpty())
+        assertEquals("never decided past its window", 0, seen)
+        assertEquals("one refusal for the read", listOf(0, 0, 1, 0), LiqK75Exit.countsForTest())
+        assertTrue(OrbArms.liquidityDecisions(day).any { it.verdict == "refused: ${OrbArms.K75_LATE}" })
+    }
+
+    /** Review, 1 Dec: the clock is read again at the decision itself; a taken signal past its window is refused (counted once, as the read). */
+    @Test fun aTakenSignalPastItsWindowAtTheDecisionIsRefused() {
+        LiqK75Exit.resetForTest(on = true)
+        OrbArms.testK75Verdict = { _, _ -> at(LocalTime.of(13, 8)); taken() }
+        armPaper()
+        passes(LocalTime.of(13, 0), LocalTime.of(13, 5))
+        assertTrue(row().today.isEmpty())
+        assertTrue("no paper order", Paper.state.orders.none { it.symbol.startsWith("BANKNIFTY-K75") })
+        assertEquals(listOf(0, 0, 1, 0), LiqK75Exit.countsForTest())
+    }
+
+    /**
+     * Review, 1 Dec: R199's candidates never had the index's own expiry day. On it K75 refuses the signal before reading anything - with the app's
+     * own expiry choice, the entry would have bought the next series.
+     */
+    @Test fun onTheIndexsOwnExpiryDayItRefusesWithoutReading() {
+        AutomationSupport.contracts(context, listOf(
+            Upstox.Contract("BANKNIFTY", day, 54_000.0, Right.CE, 30, "NSE_FO|K75T540C", "BANKNIFTY-K75T-54000CE"),
+            Upstox.Contract("BANKNIFTY", day, 54_000.0, Right.PE, 30, "NSE_FO|K75T540P", "BANKNIFTY-K75T-54000PE"),
+            Upstox.Contract("BANKNIFTY", expiry, 54_000.0, Right.CE, 30, ceKey, "BANKNIFTY-K75-54000CE"),
+            Upstox.Contract("BANKNIFTY", expiry, 54_000.0, Right.PE, 30, "NSE_FO|K75P540", "BANKNIFTY-K75-54000PE")))
+        assertEquals("the app's own choice on its expiry day: the next series", expiry,
+            com.optionslab.engine.orb.OrbRules.expiryAfter(day, listOf(day, expiry)))
+        LiqK75Exit.resetForTest(on = true)
+        var seen = 0
+        OrbArms.testK75Verdict = { _, _ -> seen++; taken() }
+        armPaper()
+        passes(LocalTime.of(13, 0), LocalTime.of(13, 6))
+        assertTrue(row().today.isEmpty())
+        assertEquals(0, seen)
+        assertEquals("nothing read", 0, OrbArms.k75ReadsForTest.get())
+        assertEquals(1, LiqK75Exit.dayForTest())
+        assertTrue(OrbArms.liquidityDecisions(day).any { it.verdict == "refused: ${LiqK75.EXPIRY_DAY}" })
+    }
+
+    /** Review, 1 Dec: a session already missing more than 75 of its index minutes by the signal can no longer reach R199's 300: refused. */
+    @Test fun aSessionThatCanNoLongerReach300MinutesIsRefused() {
+        fun minutes(from: Int) = (from..229).map { r ->
+            val s = day.atTime(9, 15).plusMinutes(r.toLong()); com.optionslab.engine.orb.Bar(s, 1.0, 1.0, 1.0, 1.0)
+        }
+        val last = com.optionslab.engine.orb.Bar(day.atTime(13, 0), 1.0, 1.0, 1.0, 1.0)
+        assertNull("75 missing: it may still reach 300", OrbArms.k75DayRefusal("BANKNIFTY", day, minutes(75), last, 5))
+        assertEquals("76 missing", LiqK75.SHORT_SESSION, OrbArms.k75DayRefusal("BANKNIFTY", day, minutes(76), last, 5))
+        // an earlier session's minutes never count for today
+        val yesterday = (0..100).map { r -> com.optionslab.engine.orb.Bar(day.minusDays(1).atTime(9, 15).plusMinutes(r.toLong()), 1.0, 1.0, 1.0, 1.0) }
+        assertEquals(LiqK75.SHORT_SESSION, OrbArms.k75DayRefusal("BANKNIFTY", day, yesterday + minutes(76), last, 5))
+        assertEquals("the expiry day first", LiqK75.EXPIRY_DAY, OrbArms.k75DayRefusal("BANKNIFTY", expiry, minutes(0).map { it.copy(start = it.start.plusDays(7)) },
+            last.copy(start = last.start.plusDays(7)), 5))
     }
 
     @Test fun aRefusedSignalByTheScoreIsCountedAsTheSkip() {
@@ -347,6 +454,18 @@ class LiqK75AppTest : RobolectricTest() {
         assertEquals(p.entryTime.toLocalDate().atTime(13, 35), LiqK75.timeDueAt(p.entryTime))
     }
 
+    /** Review, 1 Dec: its 30-minute exit reads no index candles - a dead index feed never holds it (the 15-second look sells it). */
+    @Test fun theThirtyMinuteExitNeedsNoIndexRead() {
+        entered()
+        val asked = java.util.concurrent.atomic.AtomicInteger()
+        OrbArms.testIndexBars = { asked.incrementAndGet(); throw java.io.IOException("index feed down") }
+        at(LocalTime.of(13, 35))
+        runBlocking { OrbArms.priceCheckOnly() }
+        val closed = row().today.single()
+        assertFalse("out at its 30th minute with the index feed down (asked ${asked.get()} times)", closed.open)
+        assertEquals(LiqK75.WHY_TIME, closed.why)
+    }
+
     @Test fun theDisasterStopsFillIsBookedAsSuch() {
         val p = entered()
         priced(LiqK75.disasterStop(p.entry)!! - 0.5, LocalTime.of(13, 7))
@@ -422,6 +541,16 @@ class LiqK75AppTest : RobolectricTest() {
         val words = OrbArms.approvalText("BANKNIFTY", 5, day.atTime(13, 0), 1, true, "1 lot", day.atTime(13, 10), cheaperOn = false, k75 = true)
         assertTrue(words, words.contains(OrbArms.K75_ON_APPROVAL) && words.contains("1 lot"))
         assertFalse(OrbArms.approvalText("BANKNIFTY", 5, day.atTime(13, 0), 1, true, "2 lots", day.atTime(13, 10), cheaperOn = false).contains("K75"))
+        // Home's approval card says the same: 1 lot (not the setting's 2) and K75's exit
+        val card = com.optionslab.app.ui.screens.approvalLine(pd, 2, true, k75On = true)
+        assertTrue(card, card.contains("1 lot") && !card.contains("2 lots") && card.contains(OrbArms.K75_ON_APPROVAL) &&
+            card.contains("−80% disaster stop") && card.contains("+₹750") && card.contains("30 minutes"))
+        val off = com.optionslab.app.ui.screens.approvalLine(pd, 2, true, k75On = false)
+        assertTrue(off, off.contains("1 lot") && off.contains("switched off") && off.contains("Liquidity's own exits"))
+        val plain = com.optionslab.app.ui.screens.approvalLine(pd.copy(k75 = false), 2, true, k75On = true)
+        assertTrue(plain, plain.contains("2 lots") && !plain.contains("K75"))
+        val unread = com.optionslab.app.ui.screens.approvalLine(pd, 2, true, k75On = null)
+        assertTrue(unread, unread.contains("1 lot") && unread.contains("still being read"))
     }
 }
 
@@ -463,6 +592,8 @@ class LiqK75LiveTest : RobolectricTest() {
     @After fun down() {
         StepTrailExits.resetForTest(on = false)
         LiqK75Exit.resetForTest(on = false)
+        KiteStream.resetForTest()
+        kotlinx.coroutines.runBlocking { RuleHighs.settleForTest() }; RuleHighs.clear()
         AutomationSupport.realClocks()
         kite.close()
         assertEquals("no test may reach the internet", emptyList<String>(), NetworkGuard.blocked.toList())
@@ -488,6 +619,7 @@ class LiqK75LiveTest : RobolectricTest() {
 
     private fun approved(lots: Int = 2): OrbArms.Position {
         StepTrailExits.resetForTest(on = true)
+        LiqK75Exit.resetForTest(on = true)
         state(lots)
         assertEquals("Entered at Zerodha (live).", runBlocking { OrbArms.approve("liquidity", pinConfirmed = true) })
         return row().open!!
@@ -551,11 +683,63 @@ class LiqK75LiveTest : RobolectricTest() {
 
     @Test fun withoutItsVerdictTheApprovalTakesLiquiditysOwnRules() {
         StepTrailExits.resetForTest(on = true)
+        // (Never the reverse: a signal judged with the switch off stays Liquidity's own, even with the switch on at the approval.)
+        LiqK75Exit.resetForTest(on = true)
         state(1, k75 = false)
         assertEquals("Entered at Zerodha (live).", runBlocking { OrbArms.approve("liquidity", pinConfirmed = true) })
         val p = row().open!!
         assertFalse(p.k75); assertTrue(p.fixed)
         assertEquals(LiquidityRules.stopTrigger(p.entry)!!, p.stopTrigger!!, 1e-9)
         assertTrue(StepTrail.covers("liquidity5"))
+    }
+
+    /** Review, 1 Dec: switched off before Boss approves, a K75 signal takes Liquidity's own exits (lower risk) - still 1 lot, as its notice said. */
+    @Test fun switchedOffBeforeTheApprovalItTakesLiquiditysOwnExitsStillOneLot() {
+        StepTrailExits.resetForTest(on = true)
+        LiqK75Exit.resetForTest(on = false)
+        state(2, k75 = true)
+        assertEquals("Entered at Zerodha (live).", runBlocking { OrbArms.approve("liquidity", pinConfirmed = true) })
+        val p = row().open!!
+        assertFalse("not K75 once switched off", p.k75)
+        assertEquals("still 1 lot, as the notice said", 30, p.qty)
+        assertEquals("30", kite.placed.first { it.form["transaction_type"] == "BUY" }.form["quantity"])
+        assertEquals("Liquidity's own stop", LiquidityRules.stopTrigger(p.entry)!!, p.stopTrigger!!, 1e-9)
+    }
+
+    /** Review, 1 Dec: right after a start, before K75's switch is read, a K75 signal's approval waits - never entered on a guess. */
+    @Test fun anApprovalBeforeTheSwitchIsReadWaits() {
+        StepTrailExits.resetForTest(on = true)
+        LiqK75Exit.resetForTest(on = true, loaded = false)
+        state(2, k75 = true)
+        val said = runBlocking { OrbArms.approve("liquidity", pinConfirmed = true) }
+        assertTrue(said, said.contains("still being read"))
+        assertTrue("nothing bought", kite.placed.none { it.form["transaction_type"] == "BUY" })
+        assertNotNull("the signal keeps waiting", row().pending)
+        LiqK75Exit.resetForTest(on = true)
+        assertEquals("Entered at Zerodha (live).", runBlocking { OrbArms.approve("liquidity", pinConfirmed = true) })
+        assertTrue(row().open!!.k75)
+    }
+
+    /**
+     * Review, 1 Dec (CLAUDE.md, the R51 / R72 checked best): one stray stream print far above a sane book never arms the step lock at Zerodha;
+     * a real trade at the lock's level does.
+     */
+    @Test fun oneStrayHighPrintDoesNotArmTheLock() {
+        val p = approved(2)
+        val first = LiqK75.firstTrigger(p.entry, 30)
+        val entrySec = p.entryTime.withSecond(0).withNano(0).atZone(com.optionslab.engine.IST).toEpochSecond()
+        fun fed(last: Double, bid: Double, ask: Double, tradedAt: Long) = KiteStream.feedForTest(listOf(com.optionslab.engine.KiteTicks.Tick(22_000_001L,
+            last, bid = bid, ask = ask, exchangeTime = System.currentTimeMillis() / 1000, bidQty = 30, askQty = 30, lastTradeTime = tradedAt)))
+        // a print 20% over a book that sits at the fill, traded after the entry minute: far outside the book - not the price now
+        fed(p.entry * 1.2, p.entry - 0.05, p.entry + 0.05, entrySec + 120)
+        runBlocking { OrbArms.priceCheckOnly() }
+        assertTrue("no lock armed by one stray print", modifies.isEmpty())
+        assertTrue("its best never took the stray print", (row().open!!.peak ?: p.entry) < first)
+        assertEquals(LiqK75.disasterStop(p.entry)!!, row().open!!.stopTrigger!!, 1e-9)
+        // a real trade inside its book at the lock's level: armed
+        fed(first + 0.05, first, first + 0.10, entrySec + 180)
+        runBlocking { OrbArms.priceCheckOnly() }
+        assertEquals(1, modifies.size)
+        assertEquals(LiqK75.lockLevel(p.entry, first + 0.05, 30)!!, row().open!!.stopTrigger!!, 1e-9)
     }
 }

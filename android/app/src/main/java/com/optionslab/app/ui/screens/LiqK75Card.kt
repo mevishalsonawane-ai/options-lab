@@ -60,10 +60,12 @@ internal fun LiqK75CardFlow(view: LiqK75Exit.View, said: String?, onOff: () -> U
         if (!view.loaded) Note("Reading the switch...", Modifier.padding(top = 4.dp))
         else ToggleRow(LiqK75.SWITCH, if (view.on) "On: Liquidity's new signals take it (1 lot; paper and live, every live gate applies)"
             else "Off: Liquidity's new signals keep its own entries and exits", view.on, keepSub = true) { want -> if (want) askPin = true else onOff() }
-        if (view.on && (view.takenToday + view.gateToday + view.skipToday + view.readToday + view.failedToday) > 0)
+        if (view.on && (view.takenToday + view.gateToday + view.skipToday + view.readToday + view.failedToday + view.dayToday) > 0)
             Note("Today: ${view.takenToday} taken, ${view.gateToday} refused by the gate, ${view.skipToday} by the score" +
-                (if (view.readToday > 0) ", ${view.readToday} refused because the options data could not be read in time" else "") +
-                (if (view.failedToday > 0) ", ${view.failedToday} refused for a failure working out its inputs" else "") + ".", Modifier.padding(top = 2.dp))
+                (if (view.readToday > 0) ", ${view.readToday} refused because its options data or its decision came too late for its fill window" else "") +
+                (if (view.failedToday > 0) ", ${view.failedToday} refused for a failure working out its inputs" else "") +
+                (if (view.dayToday > 0) ", ${view.dayToday} refused on a day it was never researched on (expiry day, short session)" else "") + ".",
+                Modifier.padding(top = 2.dp))
         Note("On takes your PIN (no rule stop, only the −80% disaster stop); off is one tap. Open trades keep the exit they entered with. Each " +
             "change is in the change timeline. Jarvis and voice can never switch it on.", Modifier.padding(top = 2.dp))
         said?.let { Note(it, Modifier.padding(top = 4.dp)) }

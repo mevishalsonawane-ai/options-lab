@@ -343,11 +343,13 @@ notes; match the surrounding code.
         C/frozen_rules.json; the research's own per block: T1 0.9720, T2 0.8414, T3 0.8128) the signal is refused. Unknown (under 15
         returns today, an IV that cannot be solved): taken, as the research did (about 30% of signals). The phone solves the ATM IV itself
         (Black-76 on the ATM call's and put's closes, forward = the index close, r = 0, calendar time to 15:30 on the expiry; about 1% above
-        the data vendor's IV the research used) from the six options it reads before the arms' lock (the ATM strike at the signal minute and
-        one either side, both rights; every Liquidity index at once, 8 s at most, only for a bar whose fill window outlasts the read) with
-        India VIX. A read that fails, times out, or runs ahead of the option's own minute (no ATM print at the signal minute yet) is never
-        taken as missing data: the signal waits (memory) and is decided again by the next look within its fill window, then refused (never
-        bought late).
+        the data vendor's IV the research used) from six options and India VIX, read only for a signal that needs them, after the pass's
+        exits and decisions, off the arms' lock, in a job of its own that nothing waits for (the ATM strike at the signal minute and one
+        either side, both rights); a minute the option's feed has not shown yet is asked again every 3 s for up to 15 s, then the signal is
+        decided with a fresh clock - and only while the switch is still on (switched off meanwhile, the next pass decides it as Liquidity's).
+        A read that fails, times out, or never shows the ATM's print at the signal minute is never taken as missing data: the signal waits
+        (memory) and is decided again within its fill window, then refused (never bought late); the clock is read again just before the
+        entry or its approval, and a signal past its window is refused.
       - The skip (L's L_skip_lr_r15_app): a standardised logistic regression on 56 inputs, trained on the app's own 1,004 Liquidity trades
         before 23 Jun 2026 (label: the 1-ITM up 15 minutes after the entry, net of 2x costs), T3's fit; a score under 0.37124351891599044
         (L's T3 cut, q 0.20 of its out-of-fold scores) is refused; unscored: taken. Its numbers are in the engine (LiqK75Model.kt, written by
@@ -357,11 +359,18 @@ notes; match the surrounding code.
       - Both act BEFORE the walk, as the research's re-walk ("rw"): a refused signal holds nothing, so its book takes the next signal - as the
         app's own Liquidity refusals (the fresh-bar check, the opposing-wick filter) already leave it (the bar is spent; logged and counted;
         never sent to Zerodha). They judge after those filters, the list wait, the expiry-day rule and the room filter (as each is set).
+      - Days the research never had (review, 1 Dec): R199's candidates excluded the index's own expiry day and sessions of under 300 index
+        minutes. On the index's expiry day (the instrument list's expiries), or in a session already missing more than 75 of its index
+        minutes by the signal (it can no longer reach 300), K75 refuses the signal, logged "...: expiry day, never researched" or "...: a
+        short session, never researched" and counted - a lower-risk refusal (on an expiry day the app's expiry choice would also read next
+        month's series).
       - The exit (replaces Liquidity's own on these trades): R207's rupee step lock at Rs 750 / Rs 250 a LOT gross - +Rs 750 a lot locks
         +Rs 500 a lot (the lock is Rs 250 under the step, as the research's code: arm - step + k x step), then Rs 250 a lot more per further
-        Rs 250 a lot; from the best price after the fill (the stream's prices in the entry minute, the candles' highs after it), acting from
-        the next look, never down, resting at Zerodha and modified up; no target; out at the close of its 30th minute from the fill minute
-        (sold at market); the 1-ITM strike; the square-offs as Liquidity's. The research had NO stop; a live position must never be naked at
+        Rs 250 a lot; from the best price after the fill (paper: the paper price and the candles' highs; live: only checked prices, as the
+        R51 / R72 live copies' - a stream trade after the entry minute inside a sane book, else the book's bid - and the closed minutes'
+        highs, so one stray print never arms the lock), acting from the next look, never down, resting at Zerodha and modified up; no
+        target; out at the close of its 30th minute from the fill minute (sold at market; checked on every look, before and without any
+        index read); the 1-ITM strike; the square-offs as Liquidity's. The research had NO stop; a live position must never be naked at
         Zerodha, so the app's -80% disaster stop rests there from the entry (paper alike), booked "disaster stop"; the lock's sale is booked
         "Liquidity K75 step lock" and the time exit "Liquidity K75 30-minute exit", apart from V5's, R51 V3's and the R72 combo's.
         Liquidity's -15% stop, index stop, next-level target, failed-break and new-liquidity exits, its 20-minute time stop, Boss's exit
@@ -370,28 +379,41 @@ notes; match the surrounding code.
       - The size: always 1 lot - Liquidity's lots setting is not used for these trades (never more than it: its least is 1); the cheaper
         strike stays 1 lot and keeps K75's rule.
       - Approve mode: the signal is judged when it is seen and keeps the verdict with its approval (kept across a restart); the notice says
-        K75 applies (1 lot, the disaster stop, the lock, 30 minutes) and the approved entry takes K75's rule whatever the switch says then.
+        K75 applies (1 lot, the disaster stop, the lock, 30 minutes). The approved entry takes K75's rule only while the switch is still on:
+        switched off before the approval, it takes Liquidity's own exits (lower risk), still 1 lot as its notice said. A signal judged with
+        the switch off never becomes K75. Right after a start, before the switch is read, its approval waits (said; the signal keeps
+        waiting). Home's approval card says the same as the notice (1 lot, K75's exit, or that it was switched off since).
       - Its record: R213 C, re-walked, 1 lot, 2x costs, Apr 2025 - 13 Nov 2026: 591 trades, 74.6% won (T1 78.0% / T2 69.4% / T3 75.3%),
         +Rs 1,96,136 (T1 Rs 87,789 / T2 Rs 66,650 / T3 Rs 41,697), max drawdown Rs 24,237, against Liquidity today's Rs 1,24,347 (1,072
         trades, 47.5%) over the same blocks; its wins are small: payoff 0.63, breakeven win 61.3% (C's not-re-walked row: payoff 0.60,
-        breakeven 62.5%), so a fall of a dozen points in its win rate turns it into a loser.
+        breakeven 62.5%), so a fall of a dozen points in its win rate turns it into a loser. Its gain is all in T1 and T2: on T3 it made
+        Rs 41,697 (158 trades) against Liquidity today's Rs 41,657 there; on T2 Rs 66,650 against Liquidity's -Rs 3,036.
       - Its failure, told whole: paired p 0.20, joint q 0.90, and its neighbours fail (lock 500/500, a 15-minute exit); the joint
         Benjamini-Hochberg over 21,849 rows (E, G, L and C) had no finalist; the walk-forward Goal-65 version fails T2 (59.8%); on unseen
         2021 - 24 the closest version that could be priced (lock 1000/250 + the gate, 1 lot, not re-walked; the skip and K75's exact lock not
         priceable there) won 49.8% on 837 trades and lost Rs 51,176, while Liquidity today made +Rs 23,949 there (1,228 trades, 43.1%); the
         gate's threshold and the skip's cut were chosen on the same years they are judged on.
-      - As the phone runs it (R213 Y, research/hunt/r213_liq_enhance/Y/r213y.py, kept out of git): with T3's threshold, model and cut on
-        every day (T1 and T2 then in-sample), 615 trades, 74.8% won (77.2 / 70.7 / 75.3%), +Rs 1,95,975, max drawdown Rs 15,525; with the
-        phone's own IV and the 7 median-filled inputs as well, 622 trades, 74.1% (77.3 / 70.3 / 73.1%), +Rs 1,95,799 (T1 Rs 90,902 / T2
-        Rs 63,640 / T3 Rs 41,257), max drawdown Rs 16,407, payoff 0.65 (breakeven win 60.7%), paired p 0.19; its gate agrees with the
-        research's on 96.9% of the 1,077 T1 - T3 signals and its skip on 93.9%; fk_semi30 is unknown (taken) on 32.6% of them (the
-        research: 30.4%).
+      - As the phone runs it (R213 Y, research/hunt/r213_liq_enhance/Y/r213y.py, committed on the research branch): the phone runs T3's
+        FROZEN threshold, model and cut on every day, so T1 and T2 are in-sample for it and T3 (1 Jul - 13 Nov 2026; its model was fitted
+        on trades before 23 Jun) is the only unseen block. With the vendor's inputs (frozen T3, row F): 615 trades, 74.8% won (77.2 / 70.7 / 75.3%), +Rs 1,95,975, max drawdown
+        Rs 15,525. With the phone's own inputs as well (row A: its Black-76 IV, the 7 median-filled inputs, the 09:20 straddle missing on
+        904 of 1,299 rows - 70% - because the 09:20 ATM is not one of the three strikes it reads): 622 trades, 74.1% (77.3 / 70.3 / 73.1%),
+        +Rs 1,95,799 (T1 Rs 90,902 / T2 Rs 63,640 / T3 Rs 41,257), max drawdown Rs 16,407, payoff 0.65 (breakeven win 60.7%), paired
+        p 0.19. On T3, the only unseen block, K75 as the phone runs it made Rs 41,257 (171 trades) against Liquidity today's Rs 41,657:
+        NO money edge on unseen data; the headline gain comes from T1 and T2 (T2: Rs 63,640 against Liquidity's -Rs 3,036). Row A's gate
+        agrees with row F's (frozen T3, not C's per-block rules) on 96.9% of the 1,077 T1 - T3 signals and its skip on 93.9%; fk_semi30 is
+        unknown (taken) on 32.6% of them (F: 30.4%). 36 of the 1,299 rows (2.8%; 24 of them with the semi-volatility known) have no ATM
+        print at the signal minute: Y took them as missing data, the app waits and then refuses them. On 23 FINNIFTY rows in T2 / T3 (Mar,
+        Jul and Aug 2026), R199's sessions-to-expiry put the expiry a month after the option file's series, so Y's row A solved the phone's IV
+        with too long a time (under 0.75 of the vendor's IV there; the app reads its expiry from the instrument list) - row A is slightly
+        off on those rows; not re-priced.
       - The disaster stop's effect (R213 Y, E's engine with stop_f 0.80): none of the 1,303 candidates reached -80% within its 30 minutes;
         every figure is the same as with no stop (591 trades, Rs 1,96,136; as the phone runs it 622, Rs 1,95,799).
       - Where the phone cannot match the research: one model, threshold and cut (T3's) for every day, where the research refitted per block;
         the 7 median-filled inputs; its own Black-76 ATM IV and the ATM strike from the index close (not the vendor's IV and spot column);
         the 09:20 straddle and IV only when the 09:20 ATM strike is one of the three it reads (else missing: median-filled); an options read
-        that fails or never shows the ATM's print at the signal minute within the fill window refuses (the research took a missing IV); the lock is measured from the app's own fill (slippage included), not the raw open; the time
+        that fails or never shows the ATM's print at the signal minute within the fill window refuses (the research took a missing IV: 36
+        of 1,299 rows); a short session is judged by the minutes missing so far (the research by the whole day's count); the lock is measured from the app's own fill (slippage included), not the raw open; the time
         exit sells at market at the 30th minute's close (the research took that close); the app's own filters judge first, as set (the
         research's candidates were the app's pricing chain of R202, without the later shadow switches); paper and live take the app's own
         fills, not the research's 2x model.
@@ -401,8 +423,9 @@ notes; match the surrounding code.
       - Its Bot settings switch ("Liquidity K75: lock 750/250 + options-data gate + score skip, 1 lot (failed gates, Boss's exception, 1 Dec)")
         is OFF by default and read once per Liquidity pass; on takes the PIN (the gate and skip only refuse, but the exit adds live risk: no
         rule stop, only the -80% disaster stop), off is one tap; every flip is in the Autopilot change timeline with an Undo (an Undo that
-        turns it on takes the PIN); a backup carries only its "off"; an erase leaves it off; Jarvis and voice can never turn it on (they only
-        say it). It is labelled "failed gates, Boss's exception" wherever it is shown (Bot settings, Liquidity's row and dialog, the
+        turns it on takes the PIN); a backup carries only its "off"; an erase leaves it off; Jarvis and voice can never turn it on (every
+        route from them - Autopilot's offers, the timeline's automatic undo - passes no PIN, and on without the PIN changes nothing; they
+        only say it). It is labelled "failed gates, Boss's exception" wherever it is shown (Bot settings, Liquidity's row and dialog, the
         open-position popup, the trade lines, the shared settings, Jarvis's Liquidity words), its trades are kept out of the plain-rules
         record, and it is the one exception to "anything new that could skip or add live risk starts in shadow" for Liquidity, by Boss's
         choice on 1 Dec.

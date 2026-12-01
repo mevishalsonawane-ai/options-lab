@@ -123,7 +123,10 @@ class LiqK75EdgesTest {
             gated.expiries, gated.isSession, 30)
         val u = LiqK75.decide(noIv, chainRead = true)
         assertTrue(u.fk.isNaN()); assertNotNull(u.score)
-        if (u.taken) assertTrue(u.words.contains("fk_semi30 unknown")) else assertTrue(u.words.contains("score skip refused"))
+        // (its verdict is the score's alone: taken exactly when the score is not under the cut, and its words say which)
+        assertEquals(!LiqK75.skipped(u.score), u.taken, "score ${u.score}")
+        assertTrue(u.words.contains(if (u.taken) "fk_semi30 unknown" else "score skip refused"), u.words)
+        assertEquals(if (u.taken) LiqK75.Kind.TAKEN else LiqK75.Kind.SKIP, u.kind)
         // across many signals every verdict is consistent with its numbers and says them
         for (case in 0 until 200) {
             val v = LiqK75.decide(input(Random(case), case), chainRead = true)
@@ -328,6 +331,108 @@ class LiqK75EdgesTest {
         val l2 = l.copyOf().also { it[105] = 5.0 }
         val d = LiqK75.simulate(o2, h, l2, c, 100, 350, 30)!!
         assertEquals(LiqK75.WHY_STOP, d.why); assertEquals(20.0, d.exit); assertEquals(105, d.exitRow)
+    }
+
+    /** Review, 1 Dec: the days R199 never had, and the small pieces' last branches. */
+    @Test fun theDaysNeverResearchedAndTheLastBranches() {
+        // a session may still reach 300 minutes while no more than 75 are missing
+        assertTrue(LiqK75.sessionMayReach(229, 230)); assertTrue(LiqK75.sessionMayReach(229, 155)); assertFalse(LiqK75.sessionMayReach(229, 154))
+        assertTrue(LiqK75.sessionMayReach(0, 0), "the first minute missing: 1 of 75"); assertFalse(LiqK75.sessionMayReach(374, 299))
+        for (w in listOf(LiqK75.EXPIRY_DAY, LiqK75.SHORT_SESSION)) { assertTrue(w.startsWith(LiqK75.DIAG) && w.contains("never researched"), w); assertFalse(w.contains("₹")) }
+        assertEquals(6, LiqK75.Kind.values().size); assertEquals(LiqK75.Kind.DAY, LiqK75.Kind.valueOf("DAY"))
+        // lastValid: none, a row past the end, the day's start, only positives
+        assertTrue(LiqK75.lastValid(null, 5, 3, false).isNaN())
+        assertTrue(LiqK75.lastValid(doubleArrayOf(1.0), -1, 3, false).isNaN())
+        assertEquals(2.0, LiqK75.lastValid(doubleArrayOf(1.0, 2.0), 10, 20, false))
+        assertTrue(LiqK75.lastValid(doubleArrayOf(1.0, 2.0), 10, 3, false).isNaN(), "the rows looked back at are past its end")
+        assertEquals(1.0, LiqK75.lastValid(doubleArrayOf(1.0, 0.0, Double.NaN), 2, 3, true))
+        assertEquals(0.0, LiqK75.lastValid(doubleArrayOf(1.0, 0.0, Double.NaN), 2, 3, false))
+        // the ATM IV and the straddle: a row before the day or past it, no index price, a strike not read, one side missing
+        val k = 54_000.0
+        val leg = LiqK75.Leg(DoubleArray(375) { 300.0 }, DoubleArray(375) { 1.0 }, DoubleArray(375) { 1.0 })
+        val both = LiqK75.Chain(k, 100.0, day.plusDays(7), mapOf(("C" to k) to leg, ("P" to k) to leg))
+        val callOnly = LiqK75.Chain(k, 100.0, day.plusDays(7), mapOf(("C" to k) to leg))
+        val closes = DoubleArray(375) { k }
+        for (row in listOf(-1, 375, 400)) { assertTrue(LiqK75.atmIvAt(both, closes, day, row).isNaN()); assertTrue(LiqK75.straddleAt(both, closes, row).isNaN()) }
+        val holes = DoubleArray(375) { if (it == 10) Double.NaN else if (it == 11) 0.0 else if (it == 12) 60_000.0 else k }
+        for (row in 10..12) { assertTrue(LiqK75.atmIvAt(both, holes, day, row).isNaN(), "row $row"); assertTrue(LiqK75.straddleAt(both, holes, row).isNaN(), "row $row") }
+        assertTrue(LiqK75.straddleAt(callOnly, closes, 50).isNaN(), "no put: no straddle")
+        assertTrue(LiqK75.straddleAt(LiqK75.Chain(k, 100.0, day.plusDays(7), mapOf(("P" to k) to leg)), closes, 50).isNaN(), "no call: no straddle")
+        assertTrue(LiqK75.atmIvAt(callOnly, closes, day, 50).isFinite(), "the call alone gives the IV")
+        assertEquals(600.0 / k * 100.0, LiqK75.straddleAt(both, closes, 50), 1e-12)
+        val nanPut = LiqK75.Chain(k, 100.0, day.plusDays(7), mapOf(("C" to k) to leg, ("P" to k) to LiqK75.Leg(DoubleArray(375) { Double.NaN }, DoubleArray(375), DoubleArray(375))))
+        assertTrue(LiqK75.straddleAt(nanPut, closes, 50).isNaN())
+        // the volatility pieces' unknowns
+        assertTrue(LiqK75.semiVolPct(closes, 50, 0).isNaN()); assertTrue(LiqK75.semiVolPct(closes, -1, 1).isNaN())
+        assertTrue(LiqK75.semiVolPct(DoubleArray(375) { Double.NaN }.also { it[3] = 1.0 }, 100, 1).isNaN())
+        assertTrue(LiqK75.parkinsonRvPct(closes, closes, -1).isNaN())
+        assertTrue(LiqK75.parkinsonRvPct(DoubleArray(375) { 1.0 }, DoubleArray(375) { 2.0 }, 100).isNaN(), "a high under its low is no minute")
+        // the inputs at the day's first minutes: no completed higher-frame bar yet, the minutes all unprinted
+        val x = input(Random(11), 10)
+        val dark = PassedArms.DayBars(day, DoubleArray(375) { Double.NaN }, DoubleArray(375) { Double.NaN }, DoubleArray(375) { Double.NaN }, DoubleArray(375) { Double.NaN })
+        for (t in listOf(0, 1, 14, 29, 60)) {
+            val f = LiqK75.features(LiqK75.Input(x.und, x.date, 30, 1, t, x.bars, x.level, x.target, dark, x.prevClose, x.prevHigh, x.prevLow,
+                x.vixToday, x.vixPrevClose, x.vixDaily, x.chain, x.expiries, x.isSession, x.lotQty))
+            assertEquals(LiqK75Model.FEATURES.size, f.size)
+            assertTrue(LiqK75.score(f).isFinite(), "unknown inputs take their medians: scored")
+        }
+        // the exit's square-off: its own open, the next printed within 3 minutes, or none (the last close) - and a square-off past the day
+        val n = 375
+        val o = DoubleArray(n) { 100.0 }; val h = DoubleArray(n) { 100.2 }; val l = DoubleArray(n) { 99.8 }; val c = DoubleArray(n) { 100.0 }
+        assertEquals("square_off", LiqK75.simulate(o, h, l, c, 100, 110, 30)!!.why)
+        assertEquals(100.0, LiqK75.simulate(o, h, l, c, 100, 110, 30)!!.exit)
+        val oGap = o.copyOf().also { it[110] = Double.NaN; it[111] = Double.NaN; it[112] = Double.NaN; it[113] = 97.0 }
+        assertEquals(97.0, LiqK75.simulate(oGap, h, l, c, 100, 110, 30)!!.exit, "the third printed open after the square-off")
+        val short = LiqK75.simulate(DoubleArray(20) { 50.0 }, DoubleArray(20) { 50.1 }, DoubleArray(20) { 49.9 }, DoubleArray(20) { 50.0 }, 2, 20, 30)!!
+        assertEquals("missing", short.why); assertEquals(20, short.exitRow)
+        // the stop's and the lock's edges
+        for (bad in listOf(0.0, -5.0, Double.NaN, Double.POSITIVE_INFINITY)) assertNull(LiqK75.disasterStop(bad))
+        assertNull(LiqK75.disasterStop(0.1), "a premium too cheap for a stop a tick under 20% of it")
+        assertNull(LiqK75.lockLevel(100.0, null, 30)); assertNull(LiqK75.lockLevel(100.0, 110.0, 30), "+300 a lot: not yet")
+        assertEquals(LiqK75.WHY_STOP, LiqK75.whyAt(null, 100.0, 200.0, 30))
+        assertEquals(LiqK75.WHY_LOCK, LiqK75.whyAt(100.0, 100.0, null, 30), "a stop at the fill is a lock's")
+        assertEquals(LiqK75.WHY_STOP, LiqK75.whyAt(20.0, 100.0, null, 30))
+        assertEquals("${LiqK75.WHY_TIME} (${LiqK75.STATUS})", LiqK75.whyWords(LiqK75.WHY_TIME))
+        assertEquals("${LiqK75.WHY_STOP} (${LiqK75.STATUS})", LiqK75.whyWords(LiqK75.WHY_STOP))
+        assertEquals(LiqK75.disasterStop(100.0), LiqK75.stopAt(100.0, null, 30))
+        assertEquals(LiqK75.lockLevel(100.0, 130.0, 30), LiqK75.stopAt(100.0, 130.0, 30))
+    }
+
+    /** Review, 1 Dec: each unknown of the bar pieces and the day's levels, one at a time. */
+    @Test fun eachBarUnknownAndEachDayLevelUnknown() {
+        val bar = Bar(day.atTime(10, 0), 100.0, 103.0, 99.0, 101.0)
+        assertEquals((103.0 - 101.0) / 4.0, LiqK75.opposingWick(bar, 1), 1e-12)
+        assertEquals((100.0 - 99.0) / 4.0, LiqK75.opposingWick(bar, -1), 1e-12)
+        assertTrue(LiqK75.opposingWick(bar, 0).isNaN())
+        for (b in listOf(bar.copy(open = Double.NaN), bar.copy(high = Double.NaN), bar.copy(low = Double.NaN), bar.copy(close = Double.NaN),
+            bar.copy(high = 99.0))) assertTrue(LiqK75.opposingWick(b, 1).isNaN(), "$b")
+        val flat = (0..20).map { Bar(day.atTime(9, 15).plusMinutes(it * 5L), 100.0, 100.0, 100.0, 100.0) }
+        assertTrue(LiqK75.bookAtr(flat).isNaN(), "a zero range: unknown")
+        assertTrue(LiqK75.bookAtr(flat.take(10)).isNaN(), "too few bars")
+        assertTrue(LiqK75.volRatio(Double.NaN, 10.0).isNaN()); assertTrue(LiqK75.volRatio(10.0, Double.POSITIVE_INFINITY).isNaN())
+        assertFalse(LiqK75.skipped(null)); assertFalse(LiqK75.skipped(Double.NaN)); assertTrue(LiqK75.skipped(LiqK75Model.CUT - 1e-9))
+        assertFalse(LiqK75.skipped(LiqK75Model.CUT))
+        assertEquals(LiqK75.WHY_LOCK, LiqK75.whyAt(105.0, 100.0, 200.0, 30), "over the fill though under the lock earned: a lock's")
+        assertEquals(LiqK75.WHY_STOP, LiqK75.whyAt(90.0, 100.0, 200.0, 30))
+        val pf = LiqK75.poolFacts(flat + flat.map { it.copy(start = it.start.plusDays(1)) } + flat.map { it.copy(start = it.start.plusDays(2)) }, 1, 12_345.0)
+        assertEquals(0.0, pf[4], "no pool at that level"); assertTrue(pf[0].isNaN())
+        // the day's levels: each unknown alone leaves its own input unknown and the rest known
+        val x = input(Random(11), 10)
+        fun with(level: Double = x.level, prevClose: Double = x.prevClose, prevHigh: Double = x.prevHigh, prevLow: Double = x.prevLow,
+                 lot: Int = x.lotQty, daily: List<Double> = x.vixDaily, expiries: List<LocalDate> = x.expiries) =
+            LiqK75.features(LiqK75.Input(x.und, x.date, x.tf, x.side, x.t, x.bars, level, x.target, x.today, prevClose, prevHigh, prevLow, x.vixToday,
+                x.vixPrevClose, daily, x.chain, expiries, x.isSession, lot))
+        fun at(f: DoubleArray, n: String) = f[LiqK75Model.FEATURES.indexOf(n)]
+        val base = with()
+        assertTrue(at(base, "break_atr").isFinite() && at(base, "prev_range").isFinite() && at(base, "gap_dir").isFinite())
+        assertTrue(at(with(level = Double.NaN), "break_atr").isNaN())
+        for (f in listOf(with(prevHigh = Double.NaN), with(prevLow = Double.NaN), with(prevClose = Double.NaN), with(prevClose = 0.0)))
+            assertTrue(at(f, "prev_range").isNaN())
+        assertTrue(at(with(prevClose = -1.0), "gap_dir").isNaN())
+        assertTrue(at(with(daily = (1..9).map { 13.0 }), "vix_regime").isNaN(), "under 10 earlier sessions")
+        assertTrue(at(with(daily = (1..30).map { if (it % 2 == 0) Double.NaN else 13.0 }), "vix_regime").isFinite(), "15 known of 30")
+        assertTrue(at(with(lot = 0), "opt_vol5_lots").isNaN())
+        assertTrue(at(with(expiries = listOf(day.minusDays(3))), "monthly_expiry").isNaN(), "no expiry from today on")
     }
 
     @Test fun moreUnknownsOnTheMinutesAndTheOptions() {

@@ -246,9 +246,8 @@ internal fun OrbRowsContent(
         }
         a.pending?.let { pd ->
             Column(Modifier.fillMaxWidth().padding(bottom = 10.dp).background(p.amber.copy(alpha = 0.12f), RoundedCornerShape(12.dp)).padding(12.dp)) {
-                Text("Breakout on the %02d:%02d bar: BUY ${pd.right}, ${a.lots?.let { com.optionslab.engine.orb.LiquidityLots.words(it) } ?: "1 lot"}, ${if (live) "LIVE on Zerodha" else "paper"}. Lapses at %02d:%02d."
-                    .format(pd.signalBar.hour, pd.signalBar.minute, pd.expires.hour, pd.expires.minute),
-                    style = Type.bodySmall.copy(color = p.ink, fontWeight = FontWeight.SemiBold))
+                Text(approvalLine(pd, a.lots, live, com.optionslab.app.data.LiqK75Exit.isOn().takeIf { com.optionslab.app.data.LiqK75Exit.isLoaded() }),
+                    style = Type.bodySmall.copy(color = p.ink, fontWeight = FontWeight.SemiBold), modifier = Modifier.testTag("orb-approval:${a.arm.source}"))
                 Row(Modifier.padding(top = 8.dp)) {
                     BrassButton(if (live) "Approve with PIN" else "Approve entry", Modifier.weight(1f), tone = if (live) p.oxblood else p.verdigris) {
                         if (live) reauthFor = a.arm.source else actions.approve(a.arm.source, false)
@@ -409,6 +408,25 @@ internal fun orbStatusLine(a: OrbArms.ArmView, view: OrbArms.View): String = a.o
     a.arm.liquidity -> "Watching " + com.optionslab.engine.orb.LiquidityRules.UNDERLYINGS.filter { it !in a.parked }.joinToString(", ")
     a.arm.hero -> OrbArms.describe(a.status)
     else -> OrbArms.describe(a.status, a.arm) + (view.range?.let { r -> " Range ${px(r.second)}–${px(r.first)}." } ?: "")
+}
+
+/**
+ * Home's approval card line for a waiting signal [pd]: the bar, the side, the size ([lots]: Boss's Liquidity lots; null: 1 lot), the account
+ * ([live]) and when it lapses. 1 Dec 2026 (review): a signal Liquidity K75 took says 1 lot and K75's exit, as its notice ([OrbArms.approvalText])
+ * - and, if the switch ([k75On]) went off since, that the approval takes Liquidity's own exits (still 1 lot); null: the switch not read yet
+ * after a start (the approval waits for it). Pure.
+ */
+internal fun approvalLine(pd: com.optionslab.app.data.OrbArms.Pending, lots: Int?, live: Boolean, k75On: Boolean?): String {
+    val size = if (pd.k75) com.optionslab.engine.orb.LiquidityLots.words(com.optionslab.engine.orb.LiqK75.LOTS)
+        else lots?.let { com.optionslab.engine.orb.LiquidityLots.words(it) } ?: "1 lot"
+    val k75 = when {
+        !pd.k75 -> ""
+        k75On == null -> " ${com.optionslab.app.data.OrbArms.K75_ON_APPROVAL}. (Its switch is still being read after the start: approve in a moment.)"
+        k75On -> " ${com.optionslab.app.data.OrbArms.K75_ON_APPROVAL}."
+        else -> " Liquidity K75 was switched off since this signal: approved, it takes Liquidity's own exits (still 1 lot)."
+    }
+    return "Breakout on the %02d:%02d bar: BUY ${pd.right}, $size, ${if (live) "LIVE on Zerodha" else "paper"}. Lapses at %02d:%02d."
+        .format(pd.signalBar.hour, pd.signalBar.minute, pd.expires.hour, pd.expires.minute) + k75
 }
 
 /**

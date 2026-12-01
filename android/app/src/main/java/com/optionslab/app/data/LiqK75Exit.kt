@@ -48,7 +48,9 @@ object LiqK75Exit {
 
     /** Bot settings' card: the switch, whether it was read, and today's refusals (memory). */
     data class View(val on: Boolean = false, val loaded: Boolean = false, val gateToday: Int = 0, val skipToday: Int = 0,
-                    val readToday: Int = 0, val takenToday: Int = 0, val failedToday: Int = 0)
+                    val readToday: Int = 0, val takenToday: Int = 0, val failedToday: Int = 0,
+                    /** 1 Dec 2026 (review): refused on a day the research never had (the index's expiry day, a short session). */
+                    val dayToday: Int = 0)
     private val _view = MutableStateFlow(View())
     val view: StateFlow<View> = _view
 
@@ -56,7 +58,8 @@ object LiqK75Exit {
      * Today's counts (memory only; a new day starts again): refused by the gate, by the skip, for an options read that failed or was not in
      * within the fill window, for a failure working out the inputs; taken.
      */
-    private class Counts(val day: LocalDate, var gate: Int = 0, var skip: Int = 0, var read: Int = 0, var taken: Int = 0, var failed: Int = 0)
+    private class Counts(val day: LocalDate, var gate: Int = 0, var skip: Int = 0, var read: Int = 0, var taken: Int = 0, var failed: Int = 0,
+                         var notResearched: Int = 0)
     @Volatile private var counts: Counts? = null
 
     fun init(@Suppress("UNUSED_PARAMETER") context: Context) {
@@ -80,6 +83,9 @@ object LiqK75Exit {
     /** The switch now, from memory (off until the start's read lands: Liquidity's own entries and exits). */
     fun isOn(): Boolean = on
 
+    /** Whether the switch has been read since the start (an approval of a K75 signal waits until it is: [OrbArms]). */
+    fun isLoaded(): Boolean = loaded
+
     /** The Liquidity pass's one read of the switch ([OrbArms.tick]): memory, counted for the tests. */
     fun forPass(): Boolean { passReads.incrementAndGet(); return on }
 
@@ -88,7 +94,7 @@ object LiqK75Exit {
 
     private fun publish() {
         val c = counts?.takeIf { it.day == runCatching { Market.today() }.getOrNull() }
-        runCatching { _view.value = View(on, loaded, c?.gate ?: 0, c?.skip ?: 0, c?.read ?: 0, c?.taken ?: 0, c?.failed ?: 0) }
+        runCatching { _view.value = View(on, loaded, c?.gate ?: 0, c?.skip ?: 0, c?.read ?: 0, c?.taken ?: 0, c?.failed ?: 0, c?.notResearched ?: 0) }
     }
 
     /**
@@ -104,6 +110,7 @@ object LiqK75Exit {
                 LiqK75.Kind.SKIP -> c.skip++
                 LiqK75.Kind.READ -> c.read++
                 LiqK75.Kind.FAILED -> c.failed++
+                LiqK75.Kind.DAY -> c.notResearched++
             }
         }
         runCatching { Diag.record("liqk75", "$label: ${v.words}") }
@@ -116,7 +123,7 @@ object LiqK75Exit {
         on -> "on - Liquidity's new signals need the options-data gate (semi-volatility over ATM IV at 0.8128 or more) and a score of 0.3712 " +
             "or more; 1 lot; step lock from plus 750 a lot, steps of 250; only the minus 80 percent disaster stop; out after 30 minutes" +
             (counts?.let { c -> " (today: ${c.taken} taken, ${c.gate} refused by the gate, ${c.skip} by the score, ${c.read} for the options data, " +
-                "${c.failed} for a failure)" } ?: "")
+                "${c.failed} for a failure, ${c.notResearched} on a day never researched)" } ?: "")
         else -> "off - Liquidity's new signals keep its own entries and exits"
     }
 
@@ -163,4 +170,7 @@ object LiqK75Exit {
 
     /** TEST ONLY: today's failures working out the inputs. */
     internal fun failedForTest(): Int = counts?.failed ?: 0
+
+    /** TEST ONLY: today's refusals on a day the research never had. */
+    internal fun dayForTest(): Int = counts?.notResearched ?: 0
 }
