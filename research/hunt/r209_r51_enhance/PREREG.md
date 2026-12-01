@@ -66,3 +66,60 @@ R51 as the app runs it:
 - **lookahead:** scramble tests.
 - **survivorship:** n/a.
 - **paper_forward:** shadow only.
+
+## Amendment L (1 Dec 2026, family L: learned scores and the neural network; written before any variant's number)
+
+Seen before this amendment, while checking the join only: the join count and the baseline's pooled 1x win rate (62.4% of
+3,014 trades). No score, threshold or block result had been computed.
+
+1. **Baseline at 1x and 2x.** The app's R51 trades are `~/.cache/iraalgo/r202/trades.json` key "R51" (R202, R186's engine,
+   R151 picker, 1-ITM, V4 / V5 with the Rs 500 step lock, 1 lot). The 2x net of each trade is R186's engine at 2x: the
+   same trade (entry row, side, strike) repriced by R198's `Engine.price` (APP exit, V5 lock L500, R186's engine) with
+   the engine's SLIP2, exactly as R198's `walked` makes `net2`. Script `L/r209lbase.py`, own process, output cached in
+   `~/.cache/iraalgo/r209/L/base2x.parquet`; 1x parity against trades.json is reported. A trade the engine cannot reprice
+   keeps its 1x net minus the 1x-to-2x gap of the median joined trade of its index (counted and reported).
+2. **Join.** App trades to R200's dataset (plus R200's `newfeat.parquet`) on (und, day, er, side), er = minutes after
+   09:15 of the entry row. The join rate is reported. A trade that does not join has no score: it is taken as before
+   (skip use) and sized at the normal size (sizing use), the way the app's picker takes a break it cannot score.
+3. **Features.** R200's "new" design: R199's 31 numeric features, five index flags, side, and R200's ten causal features
+   (`r51search.design(df, "new")`). Nothing else.
+4. **Labels (5).** `app`: the app exit's 2x net > 0 (app trades: the trade's own 2x net; raw rows: R200's `ref_app_2x_itm1`,
+   known from 20 Nov 2024 only; rows without it are not used for this label). `r15` / `r30`: `ret15_itm1` / `ret30_itm1`
+   > 0 (the app's 1-ITM strike; ATM `ret15` / `ret30` where the 1-ITM is missing). `bx1`: a barrier label, R29's X1
+   (-30%, Rs 1,000 lock, 60 minutes) on the 1-ITM, 2x net > 0 (`ref_x1_2x_itm1`, ATM fallback). `tb`: R200's own-exit
+   label, R51's own exit (-15% / +30% / 30 min) on R29's engine, `ref_own_2x` > 0.
+5. **Training sets (2).** `raw` (option A): every R200 raw break from Aug 2021 with the label known, day before the
+   block's cut-off. `app` (option B): only the app's own joined trades before the cut-off (from 20 Nov 2024).
+6. **Models (4).** `lr`: standardised logistic regression, C = 0.05 (L2). `hgb`: HistGradientBoosting, 150 trees, learning
+   rate 0.05, 15 leaves, min 80 rows a leaf (min 20 for `app` training), L2 1.0, no early stopping. `nn`: R197's ResMLP
+   (`r197nn.ResMLP`, d -> 48 -> 48 + skip -> 1), 3 seeds, L2 1e-2, Adam 1e-3, batch 256, at most 60 epochs, early stop
+   (patience 10) on the AUC of the last 15% of the training days (by date, after a 5-day gap), seeds averaged. `ens`:
+   the mean of the three models' ranks, each rank being the share of that model's own training-row scores below the
+   score (so a row's ensemble score never depends on other test rows). n_jobs = 1 everywhere.
+7. **Blocks and folds.** T1 = 1 Apr - 31 Dec 2025, T2 = 1 Jan - 30 Jun 2026, T3 = 1 Jul - 13 Nov 2026. Cut-off = the
+   5th trading day before the block's first day (trading days = the dataset's distinct days); training rows are dated
+   before the cut-off. Each block's model and threshold are fixed before it.
+8. **Out-of-fold scores for the threshold.** The threshold and the sizing cut are read only from training rows: the app
+   trades in the training span are split into 3 consecutive day groups; each group is scored by the same recipe trained
+   on the training rows outside that group (+/- 5 trading days). These out-of-fold scores of the training app trades
+   (with their 2x nets) choose the cut.
+9. **Uses (2).** `skip`: scan the out-of-fold quantile q = 0.10, 0.15, ..., 0.60; take the first q whose kept training
+   trades win >= max(the training baseline's win rate, 60%) at 2x; if none does, the q with the highest training win
+   rate (ties to the smaller q), flagged `train_target_missed`. The cut is that quantile of the out-of-fold scores; a
+   block trade scoring below it is skipped (dropped from the app's list; nothing else changes, as the app's picker keeps
+   a skipped break's place). A block row keeping more than 95% of the block's trades is flagged `no_filtering`.
+   `size`: 2 lots, 1 lot below the out-of-fold 1/3 quantile; compared with the baseline at the same average lots in the
+   block. Lots scale the 1-lot 2x net linearly on both sides of the comparison (flat brokerage not halved, the larger
+   order's slippage bucket not modelled: the same approximation on both sides, stated as a limit). Per-lot win rate = the
+   lower of the two lots' win rates (each lot exits with the trade); the goal is judged on it.
+10. **Variants.** 5 labels x 2 training sets x 4 models x 2 uses = 80 rows in `L/registry.csv`, each with per-block
+    trades, per-lot win rate and net at 2x and 1x, the baseline beside it, pooled net per lot, PF, max drawdown, payoff
+    ratio and breakeven win rate, the paired one-sided day sign-flip p (row minus the baseline at the same lots, 2x, over
+    the blocks' days; `robust.sign_flip_p`), and `goal` (every block: win >= max(baseline's, 60%) and net > baseline's).
+    BH is done once across every family at the end (PREREG); a family-only q is reported beside it for reference.
+11. **Neighbours.** A skip row's neighbours are the same score with each block's chosen q moved by -0.05 and +0.05; a
+    size row's are the cut at the 1/4 and 5/12 quantiles. Both must meet the goal.
+12. **AUC.** For each recipe, AUC on the block trades of its own label and of the app's 2x outcome, pooled over the three
+    blocks (each block scored by its own model), with a 95% day-cluster bootstrap CI (2,000 draws, `r197nn.boot_auc`).
+13. **Guards (tests in `L/test_r209l.py`).** Fold leak: no training row on or after the cut-off. Permuting a block's
+    labels leaves its predictions unchanged. The threshold is a function of training rows only. The join.
