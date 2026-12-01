@@ -299,3 +299,28 @@ def test_r200_variant_lots():
         ri = tr.ri.values[S._mask(tr, lo, hi)]
         exp = np.where(ri < 0, 2, np.where(sc[np.maximum(ri, 0)] < 1 / 3, 1, 2))
         assert np.array_equal(per[blk]["lots"], exp)
+
+
+# ------------------------------------------------------------------------------------------------ Addendum B (Goal 65)
+def test_choose_skip65_q_reads_training_only_and_needs_positive_net():
+    rng = np.random.default_rng(7)
+    oof = rng.normal(size=500)
+    net = np.where(oof + rng.normal(size=500) * 0.6 > 0.3, 100.0, -100.0)
+    q, cut, met = S.choose_skip65_q(oof, net, np.array([]))
+    kept = net[oof >= cut]
+    if met:
+        assert (kept > 0).mean() >= 0.65 and kept.sum() > 0
+        assert q == min(x for x in S.QS65 if (lambda k: (k > 0).mean() >= 0.65 and k.sum() > 0)(net[oof >= np.quantile(oof, x)]))
+    q2, _, met2 = S.choose_skip65_q(oof, -np.abs(net), np.array([]))
+    assert not met2 and q2 == S.QS65[0]
+
+
+def test_keep_rows_use_fixed_quantile_and_skip_lots():
+    raw, tr = synth()
+    cal = S.calendar(raw.day)
+    fits = _fake_fits(tr, cal)
+    for use, q in S.KEEP_Q.items():
+        per = S.variant(tr, fits, "raw", "r30", "lr", use)
+        for blk in S.BLOCKS:
+            assert per[blk]["q"] == q and set(np.unique(per[blk]["lots"])) <= {0, 1}
+            assert per[blk]["cut"] == float(np.quantile(fits[f"raw|r30|{blk}"]["oof"]["lr"], q))
