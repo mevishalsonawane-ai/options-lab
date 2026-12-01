@@ -1,0 +1,38 @@
+id: r207-r52-winrate65
+title: 'R207: R52 Open outside value at a 65%+ win rate and still profitable (trade shape, rules, learned selectivity), 20 Nov 2024 - 13 Nov 2026'
+family: trade-management
+date: '2026-12-01'
+doc: research/hunt/r207_r52_winrate65/summary.md
+hypothesis: Some trade shape, rule or learned filter makes R52 win >= 65% of its trades AND make money at 2x cost in each of three walk-forward blocks of Boss's window.
+data_version: R206 R52 dataset (Drive lake copied 29 Nov 2026), rows 20 Nov 2024 - 13 Nov 2026; no data after 13 Nov 2026
+period:
+  design: 'Boss''s window only (Amendment B): blocks T1 Apr - Dec 2025, T2 Jan - Jun 2026, T3 Jul - 13 Nov 2026; learned parts trained before each block with a 5-day embargo; shapes and rules chosen across the window'
+  holdout: none left (2026 had already been read by R206's holdout and earlier R52 studies)
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (previous session''s value area and the 09:20 open); buy the option'
+- gap to value area, value-area width, VIX, ATM IV, first 5 minutes, breadth, weekday, DTE, opposite-signal flag
+model_or_rule: 'targets / stops / time stops / breakeven / step locks / 2-lot partial exits, ATM / 1-ITM / 2-ITM; single and paired rules; logistic / HGB / ResMLP / ensemble thresholds set on training rows'
+settings: research/hunt/r207_r52_winrate65/finalists.json
+prereg: research/hunt/r207_r52_winrate65/PREREG.md
+variants_tried: 2265
+results:
+  summary: '958 variants reach 65% wins in every block; 445 also make money in every block (A 272, B 153, C 14, D 6). Baseline (app exit, 1 lot): 859 trades, 42.7%, +Rs 97,244, DD Rs 41,888. Finalist 1 (2 lots: lot 1 +Rs 750, lot 2 trail 10% after +10%, no stop, 60 min, no opposite signal, logistic): 76.0% / 68.0% / 78.0% wins, +Rs 4.92 lakh, DD Rs 60.5k, twin p 0.005, sign-flip p 0.0008. Best 1-lot step lock (L1000/500, T1500, -30%, 30 min): 70.3% / 68.1% / 72.6%, +Rs 1.67 lakh, DD Rs 34.4k, q 0.036. Plain 60-minute hold: +Rs 3.60 lakh at 53 - 56%.'
+  costs: R29 fills at 1x and 2x half-spread (2x primary), dated Zerodha charges, dated lot sizes
+holdout_read: false
+verdict: inconclusive
+validation:
+  costs: 'pass: 2x primary for every row; finalists stay positive in every block at 2x'
+  walk_forward: 'fail: shapes and rules chosen in sample across Boss''s window; no locked holdout left; before the window the 60-minute hold behind the edge lost (2023 -Rs 14.8k, 2024 -Rs 83.9k, R206 registry)'
+  monte_carlo: 'fail: chance of a losing year 0.7 - 1.2% (baseline 20%), but the Rs 1.6 lakh floor on a Rs 2 lakh start is hit in 16 - 19% of resamples (baseline 30.5%)'
+  permutation: 'pass: sign-flip p 0.0008 - 0.0016; 200 random-entry twins with the same shape: twin p 0.005 for net and win rate (twins average about 62% wins but lose money)'
+  overfitting: 'fail: 2,265 variants; finalists'' base 2-lot setups fail the neighbour check (looser trail: T2 wins about 62%); learned models AUC 0.44 - 0.51 (no skill)'
+  lookahead: 'pass: test_r207.py scramble and threshold guards; fills at the next minute''s open'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: not proposed for the app yet; the only clean test left is a logged-only shadow on new days'
+notes: 'Research only. The sturdier candidates are the 1-lot step locks (31 pass the whole rule on their own grid, about 70% wins in every block with a smaller drawdown than the baseline). Boss asked for >= 65% wins on Nov 2024 - Nov 2026; that is met in sample, not proven.'
