@@ -6,7 +6,7 @@ doc: research/hunt/r207_r52_winrate65/summary.md
 hypothesis: Some trade shape, rule or learned filter makes R52 win >= 65% of its trades AND make money at 2x cost in each of three walk-forward blocks of Boss's window.
 data_version: R206 R52 dataset (Drive lake copied 29 Nov 2026), rows 20 Nov 2024 - 13 Nov 2026; no data after 13 Nov 2026
 period:
-  design: 'Boss''s window only (Amendment B): blocks T1 Apr - Dec 2025, T2 Jan - Jun 2026, T3 Jul - 13 Nov 2026; learned parts trained before each block with a 5-day embargo; shapes and rules chosen across the window'
+  design: 'Boss''s window only (Amendment B): blocks T1 Apr - Dec 2025, T2 Jan - Jun 2026, T3 Jul - 13 Nov 2026; learned parts trained before each block with a 5-day embargo; Amendment C: B / C / D rules, models and carried geometries chosen per block on its training rows; the fixed family-A shapes are scored across the window'
   holdout: none left (2026 had already been read by R206's holdout and earlier R52 studies)
 instruments:
 - NIFTY
@@ -20,19 +20,19 @@ features:
 model_or_rule: 'targets / stops / time stops / breakeven / step locks / 2-lot partial exits, ATM / 1-ITM / 2-ITM; single and paired rules; logistic / HGB / ResMLP / ensemble thresholds set on training rows'
 settings: research/hunt/r207_r52_winrate65/finalists.json
 prereg: research/hunt/r207_r52_winrate65/PREREG.md
-variants_tried: 2265
+variants_tried: 2273
 results:
-  summary: '958 variants reach 65% wins in every block; 445 also make money in every block (A 272, B 153, C 14, D 6). Baseline (app exit, 1 lot): 859 trades, 42.7%, +Rs 97,244, DD Rs 41,888. Finalist 1 (2 lots: lot 1 +Rs 750, lot 2 trail 10% after +10%, no stop, 60 min, no opposite signal, logistic): 76.0% / 68.0% / 78.0% wins, +Rs 4.92 lakh, DD Rs 60.5k, twin p 0.005, sign-flip p 0.0008. Best 1-lot step lock (L1000/500, T1500, -30%, 30 min): 70.3% / 68.1% / 72.6%, +Rs 1.67 lakh, DD Rs 34.4k, q 0.036. Plain 60-minute hold: +Rs 3.60 lakh at 53 - 56%.'
-  costs: R29 fills at 1x and 2x half-spread (2x primary), dated Zerodha charges, dated lot sizes
+  summary: 'Amendment C rerun (code-review fixes; the first run is registry_v1.csv, superseded). 707 variants reach 65% wins in every block (the lower lot''s rate for 2 lots); 216 also make money in every block (A 192, B 19, C 5, D 0), all 1 lot: no 2-lot row meets the goal (lot 2''s trail wins 61 - 69%). No finalist: the best paired test against R52 today gives q 0.996 after BH over 2,273 rows (lowest p 0.005); 30 goal rows also pass neighbours and drawdown. Baseline (app exit, 1 lot): 859 trades, 42.7%, +Rs 97,244, DD Rs 41,888. Best 1-lot row meeting the goal: step lock +Rs 1,000 at +Rs 1,500 (steps 500), target Rs 3,000, -30%, 60 min, 1-ITM: 69.5% / 65.1% / 69.1% wins, +Rs 2.61 lakh, DD Rs 50.4k (above the baseline''s), neighbours fail, paired p 0.035. Earlier best step lock (L1000/500, T1500, -30%, 30 min): 70.3% / 68.1% / 72.6%, +Rs 1.60 lakh (was 1.67), DD Rs 34.8k, neighbours and drawdown pass, paired p 0.23. Old finalist 1 (2-lot D row) re-scored: lot 2 wins 58 - 67% and T1 loses; old finalists 2 - 3 (2-lot, not Tuesday): lot 2 58 - 70%. Closest 2-lot row (ATM, lot 1 +Rs 1,500, lot 2 trail 10% after +10%, no stop, 60 min): lot 1 67.0 / 65.1 / 67.7%, lot 2 62.0 / 60.6 / 68.9%, +Rs 4.55 lakh (Rs 2.28 lakh a lot), DD Rs 77.3k.'
+  costs: 'R29 fills at 1x and 2x half-spread (2x primary), dated Zerodha charges, dated lot sizes; Amendment C: a target fills only when traded through by a tick, at the target x 0.9995 less the sale''s ticks; a 2-lot buy''s slippage on 2 x qty'
 holdout_read: false
 verdict: inconclusive
 validation:
-  costs: 'pass: 2x primary for every row; finalists stay positive in every block at 2x'
-  walk_forward: 'fail: shapes and rules chosen in sample across Boss''s window; no locked holdout left; before the window the 60-minute hold behind the edge lost (2023 -Rs 14.8k, 2024 -Rs 83.9k, R206 registry)'
-  monte_carlo: 'fail: chance of a losing year 0.7 - 1.2% (baseline 20%), but the Rs 1.6 lakh floor on a Rs 2 lakh start is hit in 16 - 19% of resamples (baseline 30.5%)'
-  permutation: 'pass: sign-flip p 0.0008 - 0.0016; 200 random-entry twins with the same shape: twin p 0.005 for net and win rate (twins average about 62% wins but lose money)'
-  overfitting: 'fail: 2,265 variants; finalists'' base 2-lot setups fail the neighbour check (looser trail: T2 wins about 62%); learned models AUC 0.44 - 0.51 (no skill)'
-  lookahead: 'pass: test_r207.py scramble and threshold guards; fills at the next minute''s open'
+  costs: 'pass: 2x primary for every row (targets fill only when traded through, less a sale''s slippage; 2-lot entries on 2 x qty); the best 1-lot goal row makes +Rs 2.61 lakh at 2x and +Rs 2.68 lakh at 1x'
+  walk_forward: 'fail: blocks T1 / T2 / T3; B / C / D choices now made per block on training rows only, and the geometries chosen differ in every block (T1 ATM step locks, 30 min; T2 1-ITM Rs 2,000 targets, 120 min; T3 1-ITM step locks, 60 min); fixed shapes are still chosen across the window; no locked holdout left'
+  monte_carlo: 'fail: best 1-lot goal row: losing-year chance 1.2% (baseline 20%), Rs 1.6 lakh floor hit in 7.7% of resamples (baseline 30.5%); closest 2-lot row: 1.8% and 25.7%'
+  permutation: 'pass: sign-flip p 0.002 (1 lot) and 0.004 (2 lots); 200 random-entry twins with the same shapes: twin p 0.005 for net and for the lower-lot win rate'
+  overfitting: 'fail: 2,273 variants; paired day test against R52 today at the same lots, BH: lowest q 0.996, none <= 0.10; the best 1-lot goal row fails neighbours; every B / C / D goal row fails its inherited neighbour check; 16 learned rows keep > 95% of a block (no filtering); C AUC 0.47 - 0.58'
+  lookahead: 'pass: test_r207.py scramble and threshold guards, plus Amendment C''s train-only choice test (scrambled test labels leave the rule and geometry choices unchanged); fills at the next minute''s open'
   survivorship: 'n/a: index options only'
-  paper_forward: 'n/a: not proposed for the app yet; the only clean test left is a logged-only shadow on new days'
-notes: 'Research only. The sturdier candidates are the 1-lot step locks (31 pass the whole rule on their own grid, about 70% wins in every block with a smaller drawdown than the baseline). Boss asked for >= 65% wins on Nov 2024 - Nov 2026; that is met in sample, not proven.'
+  paper_forward: 'n/a: not proposed for the app; the only clean test left is a logged-only shadow on new days'
+notes: 'Research only. Amendment C (1 Dec 2026, after a code review, Boss: fix and rerun): targets fill only when traded through by a tick, at the target less a sale''s slippage; 2-lot rows judged on each lot''s own win rate (the lower one per block) and ranked by net per lot; q from a paired day test against R52 today at the same lots; B / C / D rules, models and carried geometries chosen per block on training rows only; B / C / D rows inherit their base cells'' neighbour check; learned thresholds start at the 10% quantile and a row keeping > 95% is no_filtering; 2-lot entry slippage on 2 x qty. Result: the 65% goal is met in sample only by 1-lot shapes (216 rows), none beats R52 today after multiple testing, and the earlier 2-lot finalists no longer reach 65% on lot 2. The sturdiest 1-lot step lock (L1000/500, T1500, -30%, 30 min) passes the goal, neighbours and drawdown but not q.'

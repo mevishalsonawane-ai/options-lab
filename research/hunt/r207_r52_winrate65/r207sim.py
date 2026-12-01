@@ -5,6 +5,10 @@ simulate(...) is r206sim.simulate line for line plus `be_rs`: once the best high
 fill ((peak - real fill) x qty), the lock rises to breakeven (the fill plus the round trip's charges), acting from the next
 minute like every other lock. With be_rs <= 0 it returns r206sim.simulate's numbers exactly (test_r207.py checks it).
 
+Amendment C (1 Dec 2026): the target fills only when traded through by a tick, less a market sale's slippage (fix 1); a
+2-lot buy's entry slippage reads its own size, 2 x qty (fix 7); each lot's own net (fix 2). Both pricing settings are off
+with price(..., amend_c=False), which is R206's engine again.
+
 Partial exits (A4): 2 lots bought in one order. Lot 1: the target T (net per lot) and the shared stop / time stop; lot 2:
 no target, a % trail, the same stop / time stop. Charges: one buy of 2 lots, one sale per lot.
 Pure: numba / numpy. Plain-English notes, 1 Dec 2026.
@@ -28,9 +32,15 @@ LADDERS = S6.LADDERS
 
 @njit(cache=True)
 def simulate(C, e, sq, stop_f, stop_abs, tgt_f, tgt_abs, steps, be, rs_arm, rs_step, tr_arm, tr_gap, tmax, np_m, np_g,
-             qty, tk, be_rs):
-    """r206sim.simulate + the rupee breakeven move (be_rs > 0). Returns (E, real entry, real exit, fill row, exit row,
-    reason)."""
+             qty, tk, be_rs, tgt_thru, eq_mult):
+    """r206sim.simulate + the rupee breakeven move (be_rs > 0) + Amendment C's two settings:
+    - tgt_thru > 0 (fix 1): the target fills only when a minute's high is at least the target plus one tick, at the
+      target x FS less tk x the half-spread ticks of a market sale (the ticks read from the volume up to the minute before,
+      as the stop's are); tgt_thru = 0: R206's fill at the target price on a touch.
+    - eq_mult (fix 7): the entry order's size in lots for the entry's volume bucket (2 for A4's 2-lot buy; 1 otherwise).
+      Every sale is one lot.
+    With be_rs = 0, tgt_thru = 0 and eq_mult = 1 it is r206sim.simulate exactly. Returns (E, real entry, real exit, fill
+    row, exit row, reason)."""
     o, h, l, c, v = C[0], C[1], C[2], C[3], C[4]
     nan = np.nan
     n = o.shape[0]
@@ -42,7 +52,7 @@ def simulate(C, e, sq, stop_f, stop_abs, tgt_f, tgt_abs, steps, be, rs_arm, rs_s
     if ef < 0:
         return nan, nan, nan, -1, -1, R_NOFILL
     E_ = float(o[ef])
-    real_e = _r2(E_ * FB) + tk * _ticks(_vol5(v, ef - 1, qty)) * TICK
+    real_e = _r2(E_ * FB) + tk * _ticks(_vol5(v, ef - 1, qty * eq_mult)) * TICK
     stop = E_ * (1.0 - stop_f) if stop_f >= 0 else -1.0
     if stop_abs > 0:
         stop = stop_abs
@@ -68,7 +78,10 @@ def simulate(C, e, sq, stop_f, stop_abs, tgt_f, tgt_abs, steps, be, rs_arm, rs_s
             px = o[m] if (o[m] == o[m] and o[m] < lvl) else lvl
             rs = R_LOCK if lock >= stop and lock > 0 else R_STOP
             return E_, real_e, max(_r2(px * FST) - 2.0 * tk * _ticks(_vol5(v, m - 1, qty)) * TICK, 0.0), ef, m, rs
-        if h[m] >= tgt:
+        if tgt_thru > 0:
+            if h[m] >= tgt + TICK - 1e-9:          # traded through by at least a tick (1 Dec 2026, Amendment C fix 1)
+                return E_, real_e, max(_r2(tgt * FS) - tk * _ticks(_vol5(v, m - 1, qty)) * TICK, 0.0), ef, m, R_TARGET
+        elif h[m] >= tgt:
             return E_, real_e, tgt, ef, m, R_TARGET
         last = c[m]
         if h[m] > peak:
@@ -120,23 +133,23 @@ def simulate(C, e, sq, stop_f, stop_abs, tgt_f, tgt_abs, steps, be, rs_arm, rs_s
 
 
 @njit(cache=True)
-def _entries(P, e, sq, qty, tk):
+def _entries(P, e, sq, qty, tk, eq_mult):
     n = P.shape[0]
     out = np.full((n, 4), np.nan)
     for i in range(n):
-        a, b, c, d = S6.entry_fill(P[i], e, sq, qty[i], tk)
+        a, b, c, d = S6.entry_fill(P[i], e, sq, qty[i] * eq_mult, tk)
         out[i, 0], out[i, 1], out[i, 2], out[i, 3] = a, b, c, d
     return out
 
 
 @njit(cache=True)
 def _sim_all(P, e, sq, stop_f, sabs, tgt_f, tabs, steps, be, rs_arm, rs_step, tr_arm, tr_gap, tmax, np_m, np_g, qty, tk,
-             be_rs):
+             be_rs, tgt_thru, eq_mult):
     n = P.shape[0]
     out = np.full((n, 6), np.nan)
     for i in range(n):
         a, b, c, d, f, g = simulate(P[i], e, sq, stop_f, sabs[i], tgt_f, tabs[i], steps, be[i], rs_arm, rs_step, tr_arm,
-                                    tr_gap, tmax, np_m, np_g, qty[i], tk, be_rs)
+                                    tr_gap, tmax, np_m, np_g, qty[i], tk, be_rs, tgt_thru, eq_mult)
         out[i, 0], out[i, 1], out[i, 2], out[i, 3], out[i, 4], out[i, 5] = a, b, c, d, f, g
     return out
 
@@ -144,6 +157,9 @@ def _sim_all(P, e, sq, stop_f, sabs, tgt_f, tabs, steps, be, rs_arm, rs_step, tr
 # ------------------------------------------------------------------------------------------------ the geometry spec
 BASE = dict(money=1, stop_f=0.30, tgt_rs=0.0, steps="L25", be_rs=0.0, rs_arm=0.0, rs_step=0.0, tr_arm=-1.0, tr_gap=0.0,
             tmax=60, np_m=5, np_g=0.05, partial=None)
+# Amendment C (1 Dec 2026): the search prices every row with the target filled only when traded through (fix 1) and a
+# 2-lot buy's entry slippage on 2 x qty (fix 7). price(..., amend_c=False) keeps R206's engine (parity tests).
+AMEND_C = True
 PLAIN = dict(BASE, stop_f=-1.0, steps="NONE", np_m=0, np_g=0.0)   # family A's start: no ladder, no no-progress exit
 
 
@@ -160,15 +176,20 @@ def baseline(money: int = 1) -> dict:
     return dict(BASE, money=money)
 
 
-def price(P, qty, days, bse, g: dict, tk: float, e: int = 5, sq: int = 355) -> dict:
+def price(P, qty, days, bse, g: dict, tk: float, e: int = 5, sq: int = 355, amend_c: bool | None = None) -> dict:
     """Price every row of P ((n, 5, 375); NaN paths give no fill) under the geometry g at tk x the half-spread. Returns
-    real_e, real_x (lot 1; for a partial also real_x2 for lot 2), why, net (the trade: 1 lot, or 2 lots for a partial)."""
+    real_e, real_x (lot 1; for a partial also real_x2 for lot 2), why, net (the trade: 1 lot, or 2 lots for a partial) and
+    lot_nets (a list with each lot's own net: [net] for 1 lot; [lot 1, lot 2] for a partial, split as lot_nets() does).
+    amend_c (default AMEND_C): the target trades through (fix 1) and a partial's entry slippage reads 2 x qty (fix 7)."""
     n = len(P)
     qty = np.asarray(qty, float)
     dn = S6.dn_of(days)
     bse = np.asarray(bse, bool)
     P = np.ascontiguousarray(P, dtype=np.float64) if P.dtype != np.float64 else P
-    ent = _entries(P, e, sq, qty, tk) if n else np.zeros((0, 4))
+    ac = AMEND_C if amend_c is None else bool(amend_c)
+    thru = 1.0 if ac else 0.0
+    eqm = 2.0 if (ac and g.get("partial")) else 1.0
+    ent = _entries(P, e, sq, qty, tk, eqm) if n else np.zeros((0, 4))
     ok = np.isfinite(ent[:, 1])
     re_ = np.where(ok, ent[:, 1], 1.0)
     be = np.where(ok, S6.breakeven(re_, qty, dn, bse), 0.0)
@@ -179,17 +200,19 @@ def price(P, qty, days, bse, g: dict, tk: float, e: int = 5, sq: int = 355) -> d
     steps = LADDERS[g["steps"]] if isinstance(g["steps"], str) else np.asarray(g["steps"], float).reshape(-1, 2)
     rs_step = float(g["rs_step"]) or 1.0
     out = _sim_all(P, e, sq, float(g["stop_f"]), sabs, -1.0, tabs, steps, be, float(g["rs_arm"]), rs_step, float(g["tr_arm"]),
-                   float(g["tr_gap"]), int(g["tmax"]), int(g["np_m"]), float(g["np_g"]), qty, tk, float(g["be_rs"]))
+                   float(g["tr_gap"]), int(g["tmax"]), int(g["np_m"]), float(g["np_g"]), qty, tk, float(g["be_rs"]), thru, eqm)
     r = dict(real_e=out[:, 1], real_x=out[:, 2], why=np.nan_to_num(out[:, 5], nan=0).astype(int))
     if not g.get("partial"):
         r["net"] = S6.net(r["real_e"], r["real_x"], qty, dn, bse)
+        r["lot_nets"] = [r["net"]]
         return r
     pt = g["partial"]
     out2 = _sim_all(P, e, sq, float(g["stop_f"]), sabs, -1.0, np.full(n, -1.0), steps, be, float(g["rs_arm"]), rs_step,
                     float(pt["tr_arm"]), float(pt["tr_gap"]), int(g["tmax"]), int(g["np_m"]), float(g["np_g"]), qty, tk,
-                    float(g["be_rs"]))
+                    float(g["be_rs"]), thru, eqm)
     r["real_x2"] = out2[:, 2]
     r["net"] = partial_net(r["real_e"], r["real_x"], r["real_x2"], qty, dn, bse)
+    r["lot_nets"] = list(lot_nets(r["real_e"], r["real_x"], r["real_x2"], qty, dn, bse))
     return r
 
 
@@ -209,3 +232,23 @@ def partial_net(real_e, x1, x2, qty, dn, bse) -> np.ndarray:
                      + C.charge(False, b[k], qty[k], dn[k], bb))
     out = (a - e) * qty + (b - e) * qty - ch
     return np.where(ok, out, np.nan)
+
+
+def lot_nets(real_e, x1, x2, qty, dn, bse):
+    """Each lot's own net of a 2-lot partial (Amendment C fix 2): the buy's charges on 2q shared equally by the two lots,
+    each sale's charges on its own lot. lot 1 + lot 2 = partial_net. NaN where no fill."""
+    real_e, x1, x2 = (np.asarray(a, float) for a in (real_e, x1, x2))
+    qty, dn, bse = np.asarray(qty, float), np.asarray(dn), np.asarray(bse, bool)
+    ok = np.isfinite(real_e) & np.isfinite(x1) & np.isfinite(x2)
+    e, a, b = (np.where(ok, z, 0.0) for z in (real_e, x1, x2))
+    C = S6.costs()
+    buy, s1, s2 = np.zeros(len(e)), np.zeros(len(e)), np.zeros(len(e))
+    for bb in (False, True):
+        k = bse == bb
+        if k.any():
+            buy[k] = C.charge(True, e[k], 2 * qty[k], dn[k], bb)
+            s1[k] = C.charge(False, a[k], qty[k], dn[k], bb)
+            s2[k] = C.charge(False, b[k], qty[k], dn[k], bb)
+    n1 = (a - e) * qty - buy / 2.0 - s1
+    n2 = (b - e) * qty - buy / 2.0 - s2
+    return np.where(ok, n1, np.nan), np.where(ok, n2, np.nan)

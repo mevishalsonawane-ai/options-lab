@@ -1,42 +1,60 @@
 # R207: R52 "Open outside value" at 65%+ win rate, 20 Nov 2024 - 13 Nov 2026
 
-Written 1 Dec 2026 for Boss. Research only: nothing in the app changes. The plan is `PREREG.md`, with Amendments A and B
-written before any number; Amendment B is Boss's window. The numbers are in `results/search.json`, and every variant is in
-`registry.csv`.
+Written 1 Dec 2026 for Boss and re-run the same day after a code review (Amendment C). Research only: nothing in the app
+changes. The plan is `PREREG.md`: Amendments A and B were written before any number, and Amendment C lists the review's
+seven fixes. The numbers are in `results/search.json`, every variant is in `registry.csv`, and the first run is kept as
+`registry_v1.csv` (superseded).
 
 **Test blocks:** T1 = Apr - Dec 2025 (387 trades), T2 = Jan - Jun 2026 (304), T3 = Jul - 13 Nov 2026 (168). All money is at
 2x cost.
 
-**The goal:** a win rate of 65% or more and a profit in every block.
+**The goal:** a win rate of 65% or more and a profit in every block. For 2 lots, each lot must reach 65% on its own.
 
-- **2,265 variants tried.** 958 reach 65% in every block. 445 of those also make money in every block. 513 reach 65% but
-  lose money in at least one block; their small targets and wide stops risk far more than they win.
-- **R52 today** (the app's exit, 1 lot): 859 trades, 42.7% won, +Rs 97,244, max DD Rs 41,888.
-- **The plain 60-minute hold, no stop:** 53-56% won, +Rs 3.60 lakh. Most of the gain comes from not stopping out early.
+## What the review changed
+1. **Targets:** a target fills only when the price trades at least one tick through it, at the target less exit slippage.
+2. **2-lot trades:** each lot is judged on its own, and the goal reads the lower lot's win rate.
+3. **Ranking:** rows are ranked by net per lot. q comes from a paired day test against R52 today at the same lots.
+4. **No in-sample picking:** the rules, pairs and trade shapes carried into B / C / D are chosen per block on training rows
+   only.
+5. **Neighbours:** every B / C / D row must pass the neighbour check of the trade shape it builds on.
+6. **Learned filters must filter:** the threshold starts at the 10% quantile, and a learned row keeping more than 95% of a
+   block is labelled "no filtering".
+7. **2-lot slippage:** the entry slippage of a 2-lot buy is read for its full size.
 
-## The best versions
+## Results after the fixes
+- **2,273 variants tried.** 707 reach 65% in every block, and 216 of those also make money in every block. All 216 are
+  1-lot shapes.
+- **No 2-lot version meets the goal.** The trailed second lot wins only 61 - 69%.
+- **No finalist.** The best paired test against R52 today gives p 0.005, which becomes q 0.996 once all 2,273 variants are
+  counted.
+- **R52 today:** 859 trades, 42.7% won, +Rs 97,244, max DD Rs 41,888.
 
 | Version | T1 | T2 | T3 | Total | Max DD |
 |---|---|---|---|---|---|
-| 2 lots: lot 1 sells at +Rs 750, lot 2 trails 10% once +10%, no stop, 60 min; skip when an opposite signal is present | 76.0% / +1.89 lakh | 68.0% / +1.38 lakh | 78.0% / +1.66 lakh | +Rs 4.92 lakh | Rs 60.5k |
-| Same, lot 1 at +Rs 1,000; not Tuesday | 74.3% / +1.91 lakh | 66.5% / +1.33 lakh | 75.7% / +1.53 lakh | +Rs 4.77 lakh | Rs 65.5k |
-| 1 lot, step lock (+Rs 1,000 locks +Rs 500), target Rs 1,500, -30% stop, 30 min | 70.3% | 68.1% | 72.6% | +Rs 1.67 lakh | Rs 34.4k |
+| Best 1 lot meeting the goal: step lock (+Rs 1,500 locks +Rs 1,000, steps Rs 500), target Rs 3,000, -30% stop, 60 min | 69.5% / +1.07 lakh | 65.1% / +72k | 69.1% / +81k | +Rs 2.61 lakh | Rs 50.4k (above today's; neighbours fail) |
+| Earlier 1-lot step lock (+Rs 1,000 locks +Rs 500), target Rs 1,500, -30%, 30 min | 70.3% / +74k | 68.1% / +26k | 72.6% / +60k | +Rs 1.60 lakh | Rs 34.8k (neighbours pass) |
+| Closest 2-lot version, ATM: lot 1 at +Rs 1,500, lot 2 trails 10% after +10%, no stop, 60 min (misses the goal) | lot 1 67.0% / lot 2 62.0% | 65.1% / 60.6% | 67.7% / 68.9% | +Rs 4.55 lakh (Rs 2.28 lakh a lot) | Rs 77.3k |
 
-**The luck tests pass.** Against 200 random entries with the same trade shape, R52's direction wins clearly (twin p 0.005).
-The random entries win about 62% too, because of the shape, but they lose money. Sign-flip p is 0.001 - 0.002.
+The earlier 2-lot finalists all fail now. Their second lot wins 57 - 70%, and the first one's logistic filter had been
+keeping nearly every trade.
 
-## Why this is not yet proven
-- **The trade shape and the rules were chosen on this same window.** Only the learned parts were trained before each block.
-- **The learned models had no skill** (AUC 0.44 - 0.51). Their part in finalist 1 is noise.
-- **The 2-lot setups fail their own neighbour check.** With a looser trail, T2's win rate falls to about 62%.
-- **They break even at about 62 - 64% wins.** They sit only a few points above it: average wins are about 0.55 - 0.6 of
-  the average loss.
-- **The edge depends on the period.** Before Boss's window, the 60-minute hold behind it lost money in 2023 (-Rs 14.8k)
-  and 2024 (-Rs 83.9k) (R206's registry).
-- **No locked data is left.** 2026 had already been read. The only clean test now is a logged-only shadow on new days.
-- **The Rs 1.6 lakh floor:** on a Rs 2 lakh start, the 2-lot finalists still hit it in 16 - 19% of Monte Carlo
-  resamples.
+## Luck tests (for information)
+- **R52's direction beats random entries:** twin p 0.005.
+- **The best 1-lot row:** sign-flip p 0.002; a losing year in 1.2% of resamples; the Rs 1.6 lakh floor on a Rs 2 lakh start
+  is hit in 7.7% of resamples.
+- **R52 today:** a losing year in 20% of resamples; the floor is hit in 30.5%.
+- **What is not shown:** that the new exits beat today's exit by more than luck once all variants are counted.
 
-## Sturdier choice
-The 1-lot step locks: 31 pass the whole rule on their own grid. An example is the step-lock row in the table above: about
-70% wins in every block, +Rs 1.67 lakh, and a smaller drawdown than today's R52.
+## Why this is not proven
+- The trade shapes are chosen on the same window.
+- When chosen on training rows only, the best shape changes in every block, so the choice is unstable.
+- The learned filters have no skill (AUC 0.47 - 0.58).
+- No locked data is left. The only clean test is a logged-only shadow on new days.
+
+## Sturdiest choice
+The earlier 1-lot step lock (+Rs 1,000 locks +Rs 500, target Rs 1,500, -30% stop, 30 minutes):
+- about 70% wins in every block;
+- its neighbours also work;
+- its drawdown is smaller than today's.
+
+It fails only the multiple-testing bar (paired p 0.23).
