@@ -1,0 +1,139 @@
+{
+ "finalists": [
+  {
+   "id": "C_E_TR30_20+G_WICK0.5",
+   "desc": "trail 20% under the best once +30% + first bar's opposing wick < 50%",
+   "recipe": {
+    "exit": {
+     "spec": {
+      "stop_f": 0.3,
+      "stop_rs": 0.0,
+      "tgt_f": -1.0,
+      "tgt_rs": 0.0,
+      "steps": "L25",
+      "rs_arm": 0.0,
+      "rs_step": 0.0,
+      "tr_arm": 0.3,
+      "tr_gap": 0.2,
+      "tmax": 60,
+      "np_m": 5,
+      "np_g": 0.05
+     }
+    },
+    "gate": [
+     "f_f5_wick",
+     "<",
+     0.5
+    ]
+   },
+   "entry_point": "research/hunt/r206_r52_enhance/r206search.py:apply_recipe(recipe, train_df, train_P, test_df, test_P)",
+   "how": "train_df / train_P: every baseline-eligible row (not on its index's expiry day) dated up to 31 Dec 2025, from r206cfg's dataset and r52_paths.npz, with columns bse = und == SENSEX; test_df / test_P: the 2026 rows (r52_paths_2026.npz), the same columns. Compare net2x with the baseline recipe {'exit': {'spec': r206sim.exit_spec()}} at the same lots (1 lot(s) on every trade).",
+   "baseline_lots": 1,
+   "walk_forward": {
+    "d2023": 13574,
+    "d2024": 30958,
+    "d2025": 20160,
+    "day_t": 3.273,
+    "q": 0.029852256420214184,
+    "sys_win": 0.3904,
+    "base_win": 0.3859
+   }
+  },
+  {
+   "id": "C_E_TR30_20+G_WICK0.5+S_resmlp_r30_skip",
+   "desc": "trail 20% under the best once +30% + first bar's opposing wick < 50% + resmlp on r30: the weakest third skipped",
+   "recipe": {
+    "exit": {
+     "spec": {
+      "stop_f": 0.3,
+      "stop_rs": 0.0,
+      "tgt_f": -1.0,
+      "tgt_rs": 0.0,
+      "steps": "L25",
+      "rs_arm": 0.0,
+      "rs_step": 0.0,
+      "tr_arm": 0.3,
+      "tr_gap": 0.2,
+      "tmax": 60,
+      "np_m": 5,
+      "np_g": 0.05
+     }
+    },
+    "gate": [
+     "f_f5_wick",
+     "<",
+     0.5
+    ],
+    "score": {
+     "model": "resmlp",
+     "label": "r30",
+     "use": "skip"
+    }
+   },
+   "entry_point": "research/hunt/r206_r52_enhance/r206search.py:apply_recipe(recipe, train_df, train_P, test_df, test_P)",
+   "how": "train_df / train_P: every baseline-eligible row (not on its index's expiry day) dated up to 31 Dec 2025, from r206cfg's dataset and r52_paths.npz, with columns bse = und == SENSEX; test_df / test_P: the 2026 rows (r52_paths_2026.npz), the same columns. Compare net2x with the baseline recipe {'exit': {'spec': r206sim.exit_spec()}} at the same lots (1 lot(s) on every trade).",
+   "baseline_lots": 1,
+   "walk_forward": {
+    "d2023": 30291,
+    "d2024": 70243,
+    "d2025": 53695,
+    "day_t": 3.228,
+    "q": 0.029852256420214184,
+    "sys_win": 0.4033,
+    "base_win": 0.3859
+   }
+  },
+  {
+   "id": "E_TR30_20",
+   "desc": "trail 20% under the best once +30%",
+   "recipe": {
+    "exit": {
+     "spec": {
+      "stop_f": 0.3,
+      "stop_rs": 0.0,
+      "tgt_f": -1.0,
+      "tgt_rs": 0.0,
+      "steps": "L25",
+      "rs_arm": 0.0,
+      "rs_step": 0.0,
+      "tr_arm": 0.3,
+      "tr_gap": 0.2,
+      "tmax": 60,
+      "np_m": 5,
+      "np_g": 0.05
+     }
+    }
+   },
+   "entry_point": "research/hunt/r206_r52_enhance/r206search.py:apply_recipe(recipe, train_df, train_P, test_df, test_P)",
+   "how": "train_df / train_P: every baseline-eligible row (not on its index's expiry day) dated up to 31 Dec 2025, from r206cfg's dataset and r52_paths.npz, with columns bse = und == SENSEX; test_df / test_P: the 2026 rows (r52_paths_2026.npz), the same columns. Compare net2x with the baseline recipe {'exit': {'spec': r206sim.exit_spec()}} at the same lots (1 lot(s) on every trade).",
+   "baseline_lots": 1,
+   "walk_forward": {
+    "d2023": 7642,
+    "d2024": 14950,
+    "d2025": 1216,
+    "day_t": 3.113,
+    "q": 0.029852256420214184,
+    "sys_win": 0.3859,
+    "base_win": 0.3859
+   }
+  }
+ ],
+ "note": "at most 3, ranked by pooled day t",
+ "checks": [
+  {
+   "id": "C_E_TR30_20+G_WICK0.5",
+   "reproduces_2025": true,
+   "net_2025_2x": 47128
+  },
+  {
+   "id": "C_E_TR30_20+G_WICK0.5+S_resmlp_r30_skip",
+   "reproduces_2025": true,
+   "net_2025_2x": 80663
+  },
+  {
+   "id": "E_TR30_20",
+   "reproduces_2025": true,
+   "net_2025_2x": 28184
+  }
+ ]
+}
