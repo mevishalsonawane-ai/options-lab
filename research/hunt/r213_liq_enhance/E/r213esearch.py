@@ -305,7 +305,7 @@ def run():
              "beats_net_all", "net", "net_per_trade", "trades", "win", "pf", "max_dd", "payoff", "be_win", "avg_win",
              "avg_loss", "t_vs_base", "p", "p_t", "p_k2", "q_within_E", "days", "net1x", "net_tk", "net_k2", "nofill",
              "overlaps_book", "overlaps_index", "min_win", "min_win_gain", "min_net_gain"]
-            + [f"{b}_{k}" for b in D.BLOCK_NAMES for k in ("trades", "win", "net", "net1x", "goal")]
+            + [f"{b}_{k}" for b in D.BLOCK_NAMES for k in ("trades", "win", "net", "net1x", "goal", "beats_net")]
             + [f"tk_{b}_{k}" for b in D.BLOCK_NAMES for k in ("win", "net")]
             + [f"k2_{b}_{k}" for b in D.BLOCK_NAMES for k in ("win", "net")]
             + ["axes", "cell"])
