@@ -1,0 +1,19 @@
+R206 locked holdout (1 Jan - 13 Nov 2026), notes. Written 1 Dec 2026.
+
+- HOLDOUT_READ was created (2026-12-01T12:05:59Z) before anything touched the 2026 rows; it did not exist before.
+- The read: results/r206holdout.py, run once (python3 -I research/hunt/r206_r52_enhance/results/r206holdout.py). It loads
+  the dataset with both path files (r52_paths.npz before 2026, r52_paths_2026.npz for 2026, aligned by row_id), keeps the
+  baseline-eligible rows (not on the index's expiry day) up to 13 Nov 2026, and splits with
+  robust.walk_forward_folds(days, [2026], 5): train = 1,892 rows, 2 Aug 2021 - 19 Dec 2025 (the last 5 trading days of 2025
+  embargoed, as the search's folds); test = 472 rows, 2 Jan - 13 Nov 2026 (456 Jan - Oct, 16 in 1 - 13 Nov).
+- Each finalist and the baseline ({'exit': {'spec': r206sim.exit_spec()}}) went through r206search.apply_recipe unchanged.
+  The ResMLP (finalist 2) was fitted on the train rows only, 5 seeds, the recipe's settings.
+- Mechanical fixes: none were needed. No recipe crashed; nothing in r206search / r206sim / r206cfg was changed.
+- Checks made after the read, changing nothing: the design matrix's missing values are filled with the training median by
+  r197nn.Scaler (so no ResMLP score is NaN); a diagnostic run of the same recipes on the same rows counted the trades the
+  trail changed (18 of 472) and the rows the gate and the score removed (77; then 25 more). Recorded in holdout.json
+  "diagnostics". Nothing was chosen from them.
+- The pass bar (PREREG) is applied on the total 1 Jan - 13 Nov 2026 at 2x: beats the baseline, day t of the day
+  difference >= 2.0, win rate >= the baseline's, max drawdown no worse. All three finalists FAIL on the day t alone.
+- Caveat (PREREG): Jan - Oct 2026 of R52 had been read by earlier studies (R52, R106, R142); only 1 - 13 Nov 2026 is fully
+  unseen, and it holds 16 trades on 7 days.

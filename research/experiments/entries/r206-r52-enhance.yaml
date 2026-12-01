@@ -1,0 +1,38 @@
+id: r206-r52-enhance
+title: 'R206: enhancing R52 "Open outside value" (exits, rule gates, learned scores incl. ResMLP), walk-forward 2023 - 2025 and the locked holdout 1 Jan - 13 Nov 2026'
+family: trade-management
+date: '2026-12-01'
+doc: research/hunt/r206_r52_enhance/PREREG.md
+hypothesis: 'Boss, 1 Dec 2026 ("start with R52, and do the best using tests/neuronetwork enhance the strategy with max profit and winrate"): an exit, a rule gate at 09:20 or a learned score (logistic, boosted trees, R197''s ResMLP, rank ensemble) raises R52''s net at 2x cost without lowering its win rate or deepening its drawdown, against the app''s exit (R57 Solo -30% stop, R64 A4 + L25 lock, R142 NP5, 60-minute time stop), 1 lot.'
+data_version: 'R206 dataset (R199 seg_a / seg_b and R196 option tables, R199 index_minutes_all), built 1 Dec 2026: 3,506 raw signals, 2,876 kept (558 no contract rows, 72 no fill 09:20 - 09:22); 1,910 baseline-eligible rows Aug 2021 - Dec 2025, 472 in 2026; no data after 13 Nov 2026'
+period:
+  design: 2 Aug 2021 - 31 Dec 2025 (walk-forward test years 2023, 2024, 2025; expanding folds, 5-trading-day embargo)
+  holdout: 1 Jan - 13 Nov 2026, read once on 1 Dec 2026 (results/HOLDOUT_READ); Jan - Oct 2026 had been read by R52 / R106 / R142, only 1 - 13 Nov 2026 unseen
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (the previous session''s TPO value area and the 09:20 open / first 5-minute bar, OovArm); the 1-ITM option is bought'
+- 'gate and score inputs: 09:15 - 09:19 features (gap / ATR, value-area width, prior day, first bar return / wick / body, VIX, ATM IV, straddle, option volume, days to expiry, weekday, breadth, index, side)'
+model_or_rule: 'Finalists (finalists.json): (1) trail 20% under the best once +30% + first bar''s opposing wick < 50% gate; (2) the same + R197 ResMLP (width 16, L2 0.01, 5 seeds) on ret30 > 0, the weakest third skipped; (3) trail 30 / 20 alone. Baseline: the app''s exit, 1 lot.'
+settings: research/hunt/r206_r52_enhance/r206search.py (search), research/hunt/r206_r52_enhance/results/r206holdout.py (holdout)
+prereg: research/hunt/r206_r52_enhance/PREREG.md
+variants_tried: 119
+results:
+  summary: 'Walk-forward 2023 - 2025 (1,508 baseline trades, 2x): baseline -Rs 55,158, 38.6% won, DD Rs 1,31,657. Finalists: (1) +Rs 9,534, 39.0%, DD Rs 1,08,998, diff day t 3.27, q 0.030; (2) +Rs 99,071, 40.3%, DD Rs 50,056, t 3.23, q 0.030; (3) -Rs 31,349, 38.6%, DD Rs 1,19,988, t 3.11, q 0.030. Locked holdout 1 Jan - 13 Nov 2026 at 2x (baseline 472 trades, 42.4% won, +Rs 90,085, PF 1.29, DD Rs 33,690, worst month Oct -Rs 17,358, day t 1.31): (1) 395 trades, 44.3%, +Rs 1,18,495, PF 1.46, DD Rs 33,690, diff +Rs 28,410, diff day t 1.53; (2) 370 trades, 43.2%, +Rs 99,122, PF 1.42, DD Rs 32,879, diff +Rs 9,037, t 0.33; (3) 472 trades, 42.4%, +Rs 90,789, diff +Rs 704, t 0.19. 1 - 13 Nov 2026 alone (16 trades, 7 days): baseline +Rs 1,591, all three +Rs 2,202 (diff +Rs 610). Every finalist beat the baseline, kept or raised the win rate and kept the drawdown, but none reached day t 2.0: all three FAIL the PREREG''s holdout bar. Sign-flip on the 2026 day differences: p 0.069 / 0.376 / 0.437. The trail changed 18 of 472 holdout trades; the ResMLP skipped 25 of 395 gate-passed rows in 2026 (about a third by design in the walk-forward).'
+  costs: R29 fills (next minute's open, half-spread ticks from volume, stop fill x 0.999 less twice the ticks), dated Zerodha charges and lots, at 1x and 2x (half-spread ticks doubled); 2x is the primary measure
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'pass: every row priced at 1x and 2x with dated charges. Holdout 2026 total, 1x / 2x: baseline +Rs 93,724 / +Rs 90,085; (1) +Rs 1,21,537 / +Rs 1,18,495; (2) +Rs 1,01,971 / +Rs 99,122; (3) +Rs 94,441 / +Rs 90,789. The ranking holds at 2x'
+  walk_forward: 'fail: the walk-forward passed (2023 / 2024 / 2025 differences at 2x: (1) +13,574 / +30,958 / +20,160; (2) +30,291 / +70,243 / +53,695; (3) +7,642 / +14,950 / +1,216), but the locked holdout 1 Jan - 13 Nov 2026 failed for all three: differences +Rs 28,410 (day t 1.53), +Rs 9,037 (t 0.33), +Rs 704 (t 0.19) on 164 days, under the bar of 2.0; win rate and drawdown held'
+  monte_carlo: 'fail: 2026 at 2x, 10,000 day resamples, Rs 2 lakh start, Rs 1.6 lakh floor: baseline chance of a loss 9.1%, 95% DD Rs 83,585, floor hit 14.2%; (1) 2.5%, Rs 59,648, 4.3%; (2) 3.5%, Rs 58,050, 4.4%; (3) 8.9%, Rs 83,749, 13.9%. Walk-forward 2023 - 2025: baseline loss chance 71%, floor 82%; (1) 47%, 63%; (2) 11%, 22%; (3) 63%, 76%. No finalist keeps the floor risk under 5% on both spans'
+  permutation: 'fail: sign-flip on the finalist-minus-baseline day differences, 2026 at 2x: p 0.069 / 0.376 / 0.437 (walk-forward 0.0003 / 0.0009 / 0.0006). Own day P&L 2026: baseline p 0.098; finalists 0.030 / 0.045 / 0.096. Random-entry twins (walk-forward only, 200 twins): baseline -Rs 55,158 vs twin mean -Rs 1,44,512, p 0.109; twins not run on 2026 (the twin pool stops at 31 Dec 2025)'
+  overfitting: 'fail: 119 variants counted, BH across all (7 rows q <= 0.10, the three finalists q 0.030), parameter neighbours positive for all three; but the gains shrank on the holdout (finalist 2''s walk-forward +Rs 1,54,228 became +Rs 9,037), the sign of a selection effect'
+  lookahead: 'pass: the study''s scramble tests (test_r206.py) on every feature, the signal and real rows: scrambling every minute after 09:19 / 09:20 changes nothing; fills at the next minute''s open, never at the signal bar''s close'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: not proposed for the app yet (no finalist passed the holdout)'
+notes: 'Research only; nothing in the app changes. Win rate: finalist 1 raised it on the holdout (42.4% -> 44.3%, +1.9 points, by skipping 77 wide-opposing-wick rows that lost Rs 27,968 at 42.4% -> 32.5% won), finalist 2 by 0.9 points, finalist 3 not at all (the trail touched 18 trades). The baseline itself made +Rs 90,085 in 2026 after losing in the walk-forward years, so 2026 was a good year for R52 that had already been read by earlier studies. No mechanical fixes were needed (results/holdout_notes.txt). All numbers: results/holdout.json.'
