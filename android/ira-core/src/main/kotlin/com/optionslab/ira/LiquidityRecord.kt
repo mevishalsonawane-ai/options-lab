@@ -262,6 +262,10 @@ object LiquidityRecord {
         "operator_stop" -> "stopped for the day"
         "closed_by_you" -> "closed by you"
         "backstop_square_off" -> "backstop square-off"
+        // 1 Dec 2026 (Boss's exception): Liquidity K75's exits.
+        com.optionslab.engine.orb.LiqK75.WHY_LOCK -> "K75 step lock (${com.optionslab.engine.orb.LiqK75.STATUS})"
+        com.optionslab.engine.orb.LiqK75.WHY_TIME -> "K75 30-minute exit (${com.optionslab.engine.orb.LiqK75.STATUS})"
+        com.optionslab.engine.orb.LiqK75.WHY_STOP -> "K75 disaster stop (${com.optionslab.engine.orb.LiqK75.STATUS})"
         else -> why.replace('_', ' ')
     }
 

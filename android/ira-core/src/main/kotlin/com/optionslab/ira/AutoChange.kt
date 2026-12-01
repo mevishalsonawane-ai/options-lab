@@ -367,6 +367,8 @@ object AutoChange {
                 else if (c.target == R51_V3_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
                 // 1 Dec 2026: the R72 combo ([R72_COMBO_TARGET]) buys 2 lots with no rule stop, held up to 90 minutes: on raises live risk.
                 else if (c.target == R72_COMBO_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
+                // 1 Dec 2026: Liquidity K75 ([LIQ_K75_TARGET]) has no rule stop (only the -80% disaster stop): on raises live risk.
+                else if (c.target == LIQ_K75_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
                 else if (c.target == W20_TARGET) Risk.NEUTRAL_SHADOW
                 else if (c.target == BOOK_PRICE_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER } else if (c.to == ON) Risk.LOWER else Risk.RAISE
             // 18 Oct: an arm's own live switch on lets its live entries go (adds live risk); off keeps it on paper.
@@ -1123,6 +1125,23 @@ object AutoChange {
 
     /** 1 Dec 2026: the target of the R72 combo, lock 1500/1000 90 + 5-min move gate + 2/1 lots ([r72Combo]). */
     const val R72_COMBO_TARGET = "filter:r72_combo"
+
+    /** 1 Dec 2026: the target of Liquidity K75, lock 750/250 + options-data gate + score skip, 1 lot ([liqK75]). */
+    const val LIQ_K75_TARGET = "filter:liq_k75"
+
+    /**
+     * 1 Dec 2026 (Boss's exception, failed gates: "Highest win rate, 1 lot use this"): Liquidity 15+5's new signals, every book, paper and
+     * live, are refused when R213's options-data gate (fk_semi30 under 0.8128) or its score skip (under 0.3712) refuses them; those taken buy
+     * 1 lot with only a -80% disaster stop and R207's step lock (+Rs 500 a lot once +Rs 750 a lot gross, then up Rs 250 a step), no target, out
+     * after 30 minutes - switched [on], or off again. The gate and skip only refuse, but the exit adds live risk (no rule stop): on raises it
+     * (the PIN, and so its Undo of an off); off lowers it (one tap, and the Undo of an on).
+     */
+    fun liqK75(on: Boolean): Change = Change(Kind.PAPER_FILTER, LIQ_K75_TARGET, if (on) SWITCHED_OFF else ON, if (on) ON else SWITCHED_OFF,
+        if (on) "your choice (1 Dec, \"Highest win rate, 1 lot use this\"): ${com.optionslab.engine.orb.LiqK75.RULE}. Failed gates, Boss's " +
+            "exception: " + com.optionslab.engine.orb.LiqK75.RECORD
+        else "Liquidity 15+5's new signals keep its own entries, lots and exits (paper and live)",
+        Evidence(0, 0.0, AgentLessons.Confidence.WEAK), if (on) Risk.RAISE else Risk.LOWER, Scope.LIVE,
+        what = "Liquidity K75: lock 750/250 + options-data gate + score skip, 1 lot, paper and live (failed gates, Boss's exception, 1 Dec)")
 
     /**
      * 1 Dec 2026 (Boss's exception, failed gates: "Live, owner exception, 2/1 lots"): R72 Breadth Donchian's new breaks, paper and live, are

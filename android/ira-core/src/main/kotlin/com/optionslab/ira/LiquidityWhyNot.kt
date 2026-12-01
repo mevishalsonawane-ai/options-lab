@@ -166,6 +166,10 @@ object LiquidityWhyNot {
         "new_liquidity" -> "new liquidity forming"
         "session_end" -> "the 15:10 exit"
         "closed_by_you", "operator_stop" -> "your close"
+        // 1 Dec 2026 (Boss's exception): Liquidity K75's exits.
+        com.optionslab.engine.orb.LiqK75.WHY_LOCK -> "K75's step lock (${com.optionslab.engine.orb.LiqK75.STATUS})"
+        com.optionslab.engine.orb.LiqK75.WHY_TIME -> "K75's 30-minute exit (${com.optionslab.engine.orb.LiqK75.STATUS})"
+        com.optionslab.engine.orb.LiqK75.WHY_STOP -> "K75's −80% disaster stop (${com.optionslab.engine.orb.LiqK75.STATUS})"
         null -> "an exit"
         else -> why.replace('_', ' ')
     }

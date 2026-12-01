@@ -44,6 +44,9 @@ class UpkeepTest {
         // 1 Dec 2026: the R72 combo's switch is never carried (on takes the PIN); only its "off" is.
         assertFalse(Upkeep.carried("r72Combo.on"))
         assertTrue(Upkeep.carried("armsR72ComboOff"))
+        // 1 Dec 2026: Liquidity K75's switch is never carried (on takes the PIN); only its "off" is.
+        assertFalse(Upkeep.carried("liqK75.on"))
+        assertTrue(Upkeep.carried("armsLiqK75Off"))
     }
 
     @Test fun theDayLockNeverTravels() {

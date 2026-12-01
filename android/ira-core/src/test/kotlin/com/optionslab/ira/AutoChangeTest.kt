@@ -784,4 +784,27 @@ class AutoChangeTest {
         val u2 = AutoChange.undo(book2, e2.id)!!
         assertEquals(AutoChange.SWITCHED_OFF, u2.inverse.to); assertFalse(u2.needsPin)
     }
+
+    /**
+     * 1 Dec 2026 (Boss's exception): Liquidity K75 - on raises live risk (no rule stop, only the -80% disaster stop), off lowers it; the Undo of an
+     * off turns it back on (the PIN), the Undo of an on is free; labelled as Boss's exception, with its record and its failure.
+     */
+    @Test fun liquidityK75OnRaisesLiveRiskAndItsUndoOfAnOffTakesThePin() {
+        val on = AutoChange.liqK75(true)
+        val off = AutoChange.liqK75(false)
+        assertEquals(AutoChange.LIQ_K75_TARGET, on.target)
+        assertTrue(AutoChange.LIQ_K75_TARGET != AutoChange.R72_COMBO_TARGET && AutoChange.LIQ_K75_TARGET != AutoChange.R51_V3_TARGET)
+        assertEquals(AutoChange.Risk.RAISE, AutoChange.riskOf(on))
+        assertEquals(AutoChange.Risk.LOWER, AutoChange.riskOf(off))
+        assertEquals(AutoChange.Risk.RAISE, AutoChange.riskOf(on.copy(risk = AutoChange.Risk.LOWER)), "a LOWER claim is never trusted")
+        assertEquals(AutoChange.Scope.LIVE, on.scope)
+        assertTrue(AutoChange.undoNeedsPin(off), "undoing an off turns it on: the PIN")
+        assertFalse(AutoChange.undoNeedsPin(on), "undoing an on only lowers risk")
+        assertTrue(on.what.contains("failed gates, Boss's exception, 1 Dec"))
+        assertTrue(on.reason.contains("0.8128") && on.reason.contains("591 trades") && on.reason.contains("21,849 rows") &&
+            on.reason.contains("₹51,176"), on.reason)
+        val (book, e) = AutoChange.record(AutoChange.Book(), off, AutoChange.Status.KEPT, 0L, LocalDate.of(2026, 12, 1), by = "your choice", note = "")
+        val u = AutoChange.undo(book, e.id)!!
+        assertEquals(AutoChange.ON, u.inverse.to); assertTrue(u.needsPin)
+    }
 }

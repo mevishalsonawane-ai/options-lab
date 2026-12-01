@@ -412,6 +412,15 @@ internal fun orbStatusLine(a: OrbArms.ArmView, view: OrbArms.View): String = a.o
 }
 
 /**
+ * 1 Dec 2026 (Boss's exception, failed gates): Liquidity's row while Liquidity K75 ([com.optionslab.engine.orb.LiqK75]) is on for its new signals -
+ * its rule, record and the phone's own figures, labelled - or null while it is off (V4 / V5's line then, as before).
+ */
+internal fun k75Line(on: Boolean): String? = if (!on) null else with(com.optionslab.engine.orb.LiqK75) {
+    "$LABEL on for new signals: $RULE. $RECORD. As the phone runs it: $PHONE_RECORD. $STOP_RECORD. V4 / V5 do not act on these trades; " +
+        "switch it off in Bot settings (one tap)."
+}
+
+/**
  * What an arm's name opens (15 Oct, compact rows): its rules and exits, its profit lock, its research record and park, its signal
  * source (the Hero arm's is not the default), Liquidity's books' states, sizes, parked indices and pre-registered candidates, its
  * best shadow, and its charges with the re-entry cap. One paragraph each.
@@ -423,7 +432,9 @@ internal fun orbExplanation(a: OrbArms.ArmView, view: OrbArms.View): List<String
         a.arm.liquidity -> {
             out += LIQ_DESCRIPTION + "."
             // 15 Nov (Boss's exception, CLAUDE.md): the breakeven rule on its new trades, when on (Bot settings).
-            stepTrailLine(src, com.optionslab.app.data.StepTrailExits.isOn(), com.optionslab.app.data.StepTrailExits.lockOn())?.let { out += it }
+            // 1 Dec 2026 (Boss's exception): Liquidity K75 on its new signals, when on (Bot settings) - in place of V4 / V5 for them.
+            k75Line(com.optionslab.app.data.LiqK75Exit.isOn())?.let { out += it }
+                ?: stepTrailLine(src, com.optionslab.app.data.StepTrailExits.isOn(), com.optionslab.app.data.StepTrailExits.lockOn())?.let { out += it }
             if (a.armed && a.status.isNotBlank()) out += a.status
             a.lots?.let { out += com.optionslab.engine.orb.LiquidityLots.line(it, a.lotSizes) }
             a.parked.forEach { idx -> out += "$idx parked on your OK (${com.optionslab.engine.orb.ParkedArms.record(idx)}): its books stay off with the switch." }
