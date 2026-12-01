@@ -231,3 +231,45 @@ its own items and q <= 0.10 hold.
   top-20% accuracy.
 - **The money test:** fills, exits capped at 15:10 / 15:05, one trade at a time, the twin.
 - **The gates:** each item fails alone.
+
+## Amendment A (1 Dec 2026, while building the layers; before any label was scored or model fitted)
+
+Choices the code had to make that sections 1 - 8 did not spell out, written before any outcome was computed:
+
+1. **Trading days:** NIFTY sessions with at least 300 index minutes. The Sunday muhurat hour of 8 Nov 2026 is not a
+   trading day. This gives 1,262 sessions, 1 Oct 2021 - 13 Nov 2026.
+2. **Expiries:**
+   - NIFTY and BANKNIFTY: the actual option expiries in NSE's bhavcopies, from the lake to 13 Oct 2026 and from the
+     UDiFF F&O bhavcopies fetched from NSE's archive for 14 Oct - 13 Nov 2026. Section 6 had said "the exchange's rule"
+     after 13 Oct; actual dates are better, and the rule stays in the code only as a fallback.
+   - SENSEX (not in NSE's files): the repo's `research/brain/calendar_data/expiries.csv` to 8 Oct 2026, then the
+     Thursday rule.
+   - The nearest expiry of a day is the first expiry on or after it.
+3. **Participant OI:** 21 of 23 weekdays in 14 Oct - 13 Nov 2026 were fetched from NSE's archive. 20 Oct and 10 Nov
+   were not served (holidays) and are simply absent. A day reads the latest earlier file.
+   - FPI (NSDL) after 13 Oct 2026 could not be fetched, so `fpi_z` repeats the last known row's value under the "latest
+     row on or before two sessions back" rule. It is not missing.
+   - SENSEX has no NSE bhavcopy, so its `pcr_bhav` is missing.
+4. **Foreign hourly bars:** a bar counts only if it started within 18 hours before the session's 09:15, so a Friday bar is
+   never read as fresh news on Monday.
+5. **H1** uses the y30 label and the standard trade of decision point 14:40 (e = 325), which is exactly 14:40 -> 15:10
+   (capped at 15:05 on expiry days).
+6. **H3 / H4:**
+   - In the design, the top-20% threshold comes from 2022, and the design is scored from 1 Jan 2023.
+   - On the holdout, the threshold comes from 3 Jan 2022 - 31 Mar 2026.
+   - Their trades, and H6's, follow "one trade at a time per index".
+7. **T2's thresholds** are the confidence quantiles of each fit's own training rows, scored in-sample, as section 7
+   says. For the holdout, the final fit's.
+8. **Missing values:** a constituent value-weighted input is missing before the first 20 sessions of stock data
+   (inside the warm-up, before 3 Jan 2022).
+9. **Days to expiry** (and so gamma) are missing when no listed expiry is within 45 days. This only affects SENSEX before
+   its options were relaunched in May 2023, a span with no chain at all.
+
+## Amendment B (1 Dec 2026, after timing the networks on synthetic data; before any model was fitted)
+
+On this 4-core machine M5-SEQ as written takes about 0.7 s per batch of 1,024. That is about 6 hours for its 24 fits:
+8 refits (7 walk-forward and the final one) x 3 seeds.
+- **A max-pool of 4 is added between the convolution stack and the GRU**, so the GRU reads 30 steps of 4 minutes
+  instead of 120 single minutes. This roughly halves the time. The convolutions still see every minute.
+- Nothing else in section 5 changes.
+- The networks run beside the linear and tree models, with 2 threads each (`R211_THREADS`).
