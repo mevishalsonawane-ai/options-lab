@@ -98,3 +98,20 @@ index exits IX = {kept (`ix`), dropped (`noix`)}. Each family below is crossed w
   the fill), as R186 / the app (CLAUDE.md, Boss's exit rule: "padded for the stop sale's slippage"). With it APPX is
   Rs 1,32,571 at 2x (98% within Rs 50, total gap -Rs 10,740: the app's V5 trigger is +Rs 1,000 net, R207's gross), Rs 2,24,885
   at 1x (98%). The rupee step lock stays R207's gross lock (not a breakeven). Nothing else changes.
+
+## Addendum 2 (1 Dec 2026, Boss's Goal 65, PREREG.md Amendment B; written before reading any variant's number)
+- Seen before this addendum: the data build and the APPX parity row (Addendum 1); the grid of 11,280 rows was priced and a
+  first scoring run wrote `E/registry.csv` and then failed on a bug in the parity summary (no results.json); a second run was
+  stopped when this request came. Only progress lines (row counts, seconds) were printed; no registry row, block figure, win
+  rate or variant net was opened or printed. The baseline's own totals were seen (Addendum 1), not its block win rates.
+- Goal 65 (beside the original goal, which stays and is reported): win >= 65 % (per lot, primary 2x, 1 lot) in EVERY block
+  T1 / T2 / T3 and net > 0 in every block; ranked by pooled net per lot. If none: the rows with the highest lowest-block win
+  that keep net > 0 in every block. Each with payoff, breakeven win, max DD, paired sign-flip p against the baseline and
+  neighbours (`g65_neighbours_ok`: the cell and its one-step neighbours meet Goal 65, per (family, strike, IX) grid). Also at
+  2 lots (`k2_g65`) and ticks-only (`tk_g65`). BH within E over every row as before (the cross-family BH at the end).
+- Grid extension **E6** (for a high win rate; every row counted, in the same registry and BH): target {Rs 150, 250, 350, 500,
+  750 net a lot; 5, 10, 15 % of the raw fill} (filled only when traded through) x quick protection {none; breakeven (padded)
+  once +Rs 150 gross; breakeven once +Rs 300 gross; rupee step lock arm Rs 300 / step Rs 150 (keeps +Rs 150 gross)} x stop
+  {30, 50 %, none} x time {5, 10, 15, 30, 60 min} x strike x IX: 8 x 4 x 3 x 5 x 3 x 2 = **2,880 rows**. Total 14,160 rows.
+- Walk-forward for Goal 65 (**E-WF-65**): per block, among rows whose training win >= 65 % and training net > 0, the highest
+  training net (none: the highest training win with training net > 0); the block is scored with it only.

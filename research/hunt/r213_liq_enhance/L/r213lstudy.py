@@ -58,6 +58,10 @@ SIZE_Q = 1.0 / 3.0
 SIZE_NB = (0.25, 5.0 / 12.0)
 N_OOF = 3
 N_RANDOM = 1000
+QS65 = tuple(round(0.10 + 0.05 * k, 2) for k in range(13))   # 0.10 ... 0.70 (Addendum B)
+KEEP_Q = {"keep50": 0.50, "keep40": 0.60, "keep30": 0.70}
+USES65 = ("skip65",) + tuple(KEEP_Q)
+WIN65 = 0.65
 R200_ROWS = ("SC_lr_c001_app29_pos_F0_size", "SC_hgb_app29_pos_F2_size", "SC_lr_app29_pos_F0_size")
 
 
@@ -244,7 +248,32 @@ def choose_skip_q(oof, net2_scored, net2_unscored, qs=QS, bar=WIN_BAR) -> tuple:
     return best[0], best[1], False
 
 
+def choose_skip65_q(oof, net2_scored, net2_unscored, qs=QS65, bar=WIN65) -> tuple:
+    """Addendum B: (q, cut, met) from training rows only: the first q whose kept training trades win >= 65% with net > 0;
+    else the q with the best training win among those with training net > 0 (else the best win of all; ties: smaller q)."""
+    best, best_any = None, None
+    for q in qs:
+        cut = float(np.quantile(oof, q))
+        kept = np.r_[net2_scored[oof >= cut], net2_unscored]
+        wr = float((kept > 0).mean()) if len(kept) else 0.0
+        pos = bool(kept.sum() > 0)
+        if wr >= bar and pos:
+            return q, cut, True
+        if pos and (best is None or wr > best[2] + 1e-12):
+            best = (q, cut, wr)
+        if best_any is None or wr > best_any[2] + 1e-12:
+            best_any = (q, cut, wr)
+    b = best or best_any
+    return b[0], b[1], False
+
+
+def kind(use: str) -> str:
+    """Every skip flavour takes 1 lot and skips below its cut."""
+    return "size" if use == "size" else "skip"
+
+
 def lots_for(use: str, scores, cut: float) -> np.ndarray:
+    use = kind(use)
     s = np.asarray(scores, float)
     if use == "skip":
         return np.where(np.isnan(s) | (s >= cut), 1, 0)
@@ -294,6 +323,7 @@ def _mask(tr, lo, hi):
 def evaluate(tr, per, use, cost="2", draws=False) -> dict:
     """Per block and pooled at `cost` ("2" = primary 2x, "1" = 1x). Same-lots baseline: 1 lot (skip) or the random
     placement's expectation (size)."""
+    use = kind(use)
     out, vd_l, bd_l, vn_l, vl_l, b2_l = {}, [], [], [], [], []
     rnd_tot = np.zeros(N_RANDOM) if draws else None
     for blk, (lo, hi) in BLOCKS.items():
@@ -306,6 +336,7 @@ def evaluate(tr, per, use, cost="2", draws=False) -> dict:
                  base2_net=float(n_2.sum()), base2_win=float((n_2 > 0).mean()), kept_share=float((lots > 0).mean()),
                  no_filtering=bool(use == "skip" and (lots > 0).mean() > 0.95))
         e["goal"] = bool(e["win"] >= max(e["base_win"], WIN_BAR) and e["net"] > e["base_net"])
+        e["goal65"] = bool(e["win"] >= WIN65 and e["net"] > 0)
         e["win_up_net_kept"] = bool(e["win"] >= e["base_win"] + 0.03 and e["net"] >= 0.95 * e["base_net"])
         if draws and use == "size":
             r = random_draws(n_1, n_2, e["n_two"], seed=213 + list(BLOCKS).index(blk))
@@ -335,6 +366,9 @@ def evaluate(tr, per, use, cost="2", draws=False) -> dict:
         out["pooled"]["random_pct"] = float((rnd_tot < vn.sum()).mean())
         out["pooled"]["random_mean"] = float(rnd_tot.mean())
     out["goal"] = all(out[b]["goal"] for b in BLOCKS)
+    out["goal65"] = all(out[b]["goal65"] for b in BLOCKS)
+    out["net_pos_all"] = all(out[b]["net"] > 0 for b in BLOCKS)
+    out["min_win"] = min(out[b]["win"] for b in BLOCKS)
     out["win_up_net_kept"] = all(out[b]["win_up_net_kept"] for b in BLOCKS)
     return out
 
@@ -347,8 +381,11 @@ def variant(tr, fits, trainset, lab, model, use, shift=0.0) -> dict:
         oof = r["oof"][model]
         net_sc = trn.set_index("i").loc[r["train_i"], "net2"].values
         net_un = trn[trn.ri < 0].net2.values
-        if use == "skip":
-            q, cut, met = choose_skip_q(oof, net_sc, net_un)
+        if use in KEEP_Q:
+            q, met = round(KEEP_Q[use] + shift, 2), None
+            cut = float(np.quantile(oof, q))
+        elif use in ("skip", "skip65"):
+            q, cut, met = (choose_skip_q if use == "skip" else choose_skip65_q)(oof, net_sc, net_un)
             if shift:
                 q = round(q + shift, 2)
                 cut = float(np.quantile(oof, q))
@@ -492,7 +529,9 @@ def make_row(tr, name, per, nb, use, meta) -> dict:
     net_all = all(ev2[b]["net"] > ev2[b]["base_net"] for b in BLOCKS)
     row = dict(variant=name, family="L", use=use, **meta, goal=ev2["goal"], neighbours_ok=nb_ok,
                win_up_net_kept=ev2["win_up_net_kept"], net_beats_base_every_block=net_all,
-               neighbours_net_ok=all(e[b]["net"] > e[b]["base_net"] for e in nbe for b in BLOCKS))
+               neighbours_net_ok=all(e[b]["net"] > e[b]["base_net"] for e in nbe for b in BLOCKS),
+               goal65=ev2["goal65"], net_pos_every_block=ev2["net_pos_all"], min_block_win=round(ev2["min_win"], 4),
+               neighbours_goal65=all(e["goal65"] for e in nbe))
     for blk in BLOCKS:
         e, e1 = ev2[blk], ev1[blk]
         row.update({f"{blk}_trades": e["trades"], f"{blk}_two_lot": e["n_two"], f"{blk}_win": round(e["win"], 4),
@@ -558,11 +597,11 @@ def cmd_report():
     for trainset in TRAINSETS:
         for lab in LABELS:
             for model in MODELS:
-                for use in USES:
+                for use in USES + USES65:
                     name = f"L_{use}_{model}_{lab}_{trainset}"
                     per = variant(tr, fits, trainset, lab, model, use)
                     nb = [variant(tr, fits, trainset, lab, model, use, shift=x)
-                          for x in ((-0.05, 0.05) if use == "skip" else SIZE_NB)]
+                          for x in ((-0.05, 0.05) if use != "size" else SIZE_NB)]
                     rows.append(make_row(tr, name, per, nb, use, dict(model=model, label=lab, trainset=trainset)))
                     recipes[name] = dict(use=use, model=model, label=lab, trainset=trainset, features="R200 F1",
                                          blocks={b: dict(train_before=per[b]["cut_day"], q=per[b]["q"], cut=per[b]["cut"],
@@ -617,6 +656,11 @@ def cmd_report():
                label_known_raw={k: int(np.isfinite(v).sum()) for k, v in ylab.items()},
                goal_rows=json.loads(goal.to_json(orient="records")),
                blocks_met=reg[[f"{b}_goal" for b in BLOCKS]].sum().to_dict(),
+               goal65=dict(rows=json.loads(reg[reg.goal65].sort_values("net_per_lot", ascending=False)
+                                           .to_json(orient="records")),
+                           best_win_net_pos=json.loads(reg[reg.net_pos_every_block].sort_values(
+                               "min_block_win", ascending=False).head(10).to_json(orient="records")),
+                           variants_by_use=reg.use.value_counts().to_dict()),
                win_up_net_kept=reg[reg.win_up_net_kept & ~reg.no_filtering_any].variant.tolist(),
                r200_named=dict(raw_test=r200_raw, auc_app2x=r200_auc),
                auc=auc_rows,

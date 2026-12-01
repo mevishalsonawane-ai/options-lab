@@ -93,3 +93,19 @@ bought; option-chain columns (OI change, PCR, IV) are context only.
     drawdown (`robust.mc_days`), the paired permutation test, BH and neighbours, look-ahead (R200's features were
     scramble-tested by R200; the fold-leak tests here), survivorship (the app's own trade list, every index it trades),
     paper / shadow before live. Unseen 2021 - 24 pricing is family U's. A fail is reported as a fail.
+
+## Addendum B (1 Dec 2026, PREREG Amendment B "Goal 65"; written after the 83 rows above were computed, before any row below)
+Seen before this addendum: the whole 83-row registry. No row met the original goal; per-lot win rates of every row were at
+most ~55% in any block, and T2's best skip row won 45.5% (baseline 42.3%). Baseline 2x 1 lot: T1 51.2%, T2 42.3%, T3 47.5%.
+So a 65% row is not expected from these scores; the scan below is run to report that honestly.
+1. **Goal 65** flagged on every row: per-lot win >= 65% at 2x in every block T1 / T2 / T3 and net > 0 in every block; ranked
+   by pooled net per lot. If none, the row with the highest min-block win among rows with net > 0 in every block is reported.
+   The original goal stays as written.
+2. **Stricter skip rows** (1 lot), for each of the 40 recipes (5 labels x 2 training sets x 4 models):
+   - `skip65`: q chosen on training rows only (out-of-fold scores of the training app trades, as item 8) from 0.10, 0.15, ...,
+     0.70: the first q whose kept training trades win >= 65% with net > 0; else the q with the best training win among those
+     with training net > 0 (flag `met_on_train` false). Neighbours: q -/+ 0.05.
+   - `keep50`, `keep40`, `keep30`: keep only the top 50% / 40% / 30% of each block's training out-of-fold score quantile
+     (q = 0.50 / 0.60 / 0.70, a fixed cut, no outcome read). Neighbours: q -/+ 0.05.
+   160 rows added (243 in all), every one in `L/registry.csv` and the family BH. Same scorer, same paired test vs the
+   1-lot baseline, same 2x (levels at SLIP2).

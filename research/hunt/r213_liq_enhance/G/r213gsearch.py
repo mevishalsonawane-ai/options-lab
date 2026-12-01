@@ -201,6 +201,51 @@ def pair_rank(df: pd.DataFrame, tr: np.ndarray, ids: list[str], gates: dict) -> 
     return out
 
 
+MIN_KEEP65 = 0.10
+GOAL65 = 0.65
+
+
+def best8_win(rank: list[dict], gates: dict) -> list[str]:
+    """Goal 65 (Addendum): keep >= MIN_KEEP65 and training net > 0, ranked by training win rate then net; one per feature."""
+    ok = [r for r in rank if r["keep"] >= MIN_KEEP65 and r["n"] > 0 and r["net"] > 0]
+    ok.sort(key=lambda r: (-r["win"], -r["net"], r["id"]))
+    out, seen = [], set()
+    for r in ok:
+        f = feature_of(gates[r["id"]])
+        if f in seen:
+            continue
+        seen.add(f)
+        out.append(r["id"])
+        if len(out) == TOP:
+            break
+    return out
+
+
+def pair_rank_win(df: pd.DataFrame, tr: np.ndarray, ids: list[str], gates: dict) -> list[dict]:
+    T = df[tr]
+    net = T["net2"].to_numpy(float)
+    ms = {i: keep(gates[i], T, threshold(gates[i], T)) for i in ids}
+    out = []
+    for a, b in itertools.combinations(ids, 2):
+        m = ms[a] & ms[b]
+        s = summ(net[m])
+        out.append(dict(pair=[a, b], keep=float(m.mean()), **s))
+    out.sort(key=lambda r: (r["keep"] < MIN_KEEP65 or not r["net"] > 0, -np.nan_to_num(r["win"]), -r["net"], r["pair"]))
+    return out
+
+
+def choose65(df: pd.DataFrame, F: dict, gates: list[dict]) -> dict:
+    G = {g["id"]: g for g in gates}
+    out = {}
+    for b, (tr, _) in F.items():
+        rk = train_rank(df, tr, gates)
+        b8 = best8_win(rk, G)
+        rkd = {r["id"]: r for r in rk}
+        out[b] = dict(best8=[dict(id=i, train=_r(rkd[i])) for i in b8],
+                      pairs=[dict(pair=p["pair"], train=_r(p)) for p in pair_rank_win(df, tr, b8, G)])
+    return out
+
+
 def choose(df: pd.DataFrame, F: dict, gates: list[dict]) -> dict:
     """Per block: the training ranking's best 8 and their 28 pairs (training rows only)."""
     G = {g["id"]: g for g in gates}
@@ -296,6 +341,15 @@ def run():
     for k in range(npair):
         per = {b: [G[i] for i in ch[b]["pairs"][k]["pair"]] if k < len(ch[b]["pairs"]) else [] for b in F}
         add(f"P-WF-{k + 1}", "wf_pair", " / ".join(f"{b}:{'+'.join(g['id'] for g in per[b])}" for b in F), per, "P-WF", k)
+    ch65 = choose65(df, F, gates)
+    for k in range(TOP):
+        per = {b: [G[ch65[b]["best8"][k]["id"]]] if k < len(ch65[b]["best8"]) else [] for b in F}
+        add(f"S65-WF-{k + 1}", "wf65_single", " / ".join(f"{b}:{'+'.join(g['id'] for g in per[b])}" for b in F), per,
+            "S65-WF", k)
+    for k in range(max(len(ch65[b]["pairs"]) for b in F)):
+        per = {b: [G[i] for i in ch65[b]["pairs"][k]["pair"]] if k < len(ch65[b]["pairs"]) else [] for b in F}
+        add(f"P65-WF-{k + 1}", "wf65_pair", " / ".join(f"{b}:{'+'.join(g['id'] for g in per[b])}" for b in F), per,
+            "P65-WF", k)
     common = [i for i in ch["T1"]["best8"] if all(i["id"] in {x["id"] for x in ch[b]["best8"]} for b in F)]
     common = [c["id"] for c in common]
     fix_pairs = []
@@ -356,6 +410,19 @@ def run():
     reg["win_up"] = (reg["win"] >= b0["win"] + WIN_UP - 1e-12) & (reg["net2"] >= b0["net2"])
     reg["q_family_2l"] = np.nan
     reg.loc[v, "q_family_2l"] = RB.bh(reg.loc[v, "p_2l"].to_numpy(float))
+    # Goal 65 (Addendum): win >= 65% and net > 0 in every block (2x, 1 lot)
+    wins = reg[["T1_win", "T2_win", "T3_win"]].astype(float)
+    nets = reg[["T1_net", "T2_net", "T3_net"]].astype(float)
+    reg["min_block_win"] = wins.min(axis=1)
+    reg["all_blocks_pos"] = (nets > 0).all(axis=1)
+    reg["goal65"] = reg["all_blocks_pos"] & (reg["min_block_win"] >= GOAL65 - 1e-12)
+    g65 = {}
+    for r in reg.itertuples():
+        if isinstance(r.axis, str):
+            g65.setdefault(r.axis, {})[(int(r.pos),)] = 1.0 if r.goal65 else 0.0
+    reg["neighbours_ok65"] = [RB.neighbours_ok(g65[r.axis], (int(r.pos),), ok=lambda x: x > 0.5)
+                              if isinstance(r.axis, str) and r.family != "fix_pair" else bool(r.goal65)
+                              for r in reg.itertuples()]
     reg["p"] = reg["p"].round(5)
     reg["q_family"] = reg["q_family"].round(5)
     reg.to_csv(HERE / "registry.csv", index=False)
@@ -386,6 +453,12 @@ def run():
                posthoc_goal_nofloor_neighbours=int(((reg.family != "base") & reg.goal_nofloor & reg.neighbours_ok_nofloor).sum()),
                posthoc_nofloor_top10=clean(reg[(reg.family != "base") & reg.goal_nofloor].sort_values("net2", ascending=False)
                                            .head(10)).to_dict(orient="records"),
+               goal65_rows=int(((reg.family != "base") & reg.goal65).sum()),
+               goal65_top=clean(reg[(reg.family != "base") & reg.goal65].sort_values("net2", ascending=False).head(20))
+               .to_dict(orient="records"),
+               best_min_block_win_all_pos=clean(reg[(reg.family != "base") & reg.all_blocks_pos]
+                                                .sort_values(["min_block_win", "net2"], ascending=False).head(15))
+               .to_dict(orient="records"),
                win_up_rows=int(((reg.family != "base") & reg.win_up).sum()),
                win_up_top10=clean(reg[(reg.family != "base") & reg.win_up].sort_values("win", ascending=False).head(10))
                .to_dict(orient="records"),
@@ -394,11 +467,11 @@ def run():
                features_in_goal_rows=dict(sorted(feat_count.items(), key=lambda kv: -kv[1])),
                top20=top)
     (HERE / "results.json").write_text(json.dumps(res, indent=1, default=_js))
-    (HERE / "recipes.json").write_text(json.dumps(dict(per_block_choice=ch, rows=recipes,
+    (HERE / "recipes.json").write_text(json.dumps(dict(per_block_choice=ch, per_block_choice65=ch65, rows=recipes,
                                                        folds={b: dict(train_rows=int(tr.sum()), test_rows=int(te.sum()))
                                                               for b, (tr, te) in F.items()}), indent=1, default=_js))
     print(json.dumps({k: res[k] for k in ("variants", "meeting_goal", "meeting_goal_tk", "meeting_goal_and_neighbours",
-                                          "q_le_010_and_goal", "meeting_goal_2l", "win_up_rows")}))
+                                          "q_le_010_and_goal", "meeting_goal_2l", "win_up_rows", "goal65_rows")}))
 
 
 def _js(o):

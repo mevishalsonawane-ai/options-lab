@@ -87,3 +87,16 @@ pool on the index's 15- and 5-minute bars; FINNIFTY's books are 5 and 30). Only 
   unchanged when a block's labels or every row from the cut-off are scrambled; the look-ahead scramble
   (`robust.scramble_guard`) of a gate decision, of `app_counts`, `cross_counts` and the R200 row features.
 - A fail is reported as a fail. A pass leads at most to a logged-only shadow switch (no locked data is left).
+
+## Addendum: Goal 65 (1 Dec 2026, PREREG Amendment B; written after the 620-row search had run)
+- Seen before this addendum: the whole 620-row registry at the original goal (no goal row; the baseline per block, T1 51.2%,
+  T2 42.3%, T3 47.5%; the best T2 win rates about 51%; no row near 65% in T2 was looked for or computed). The original goal
+  and selection stay as written and are reported unchanged.
+- Goal 65 (reported beside it): win >= 65% per lot at 2x in EVERY block and net > 0 in every block; ranked by pooled net.
+  Reported with payoff, breakeven win, max DD, paired p (1 lot) and the trades kept per block. If none reaches it: the row
+  with the highest minimum block win rate among rows with net > 0 in every block.
+- Added variants (counted in the same registry and family BH), chosen on training rows only, aimed at win rate: per block,
+  singles keeping >= 10% of the training trades with training 2x net > 0, ranked by training win rate (then net), best 8
+  (one per feature) -> rows `S65-WF-k` (k = 1..8); their 28 pairs keeping >= 10% (ranked by training win rate; a pair below
+  10% or with net <= 0 ranks last) -> rows `P65-WF-k` (k = 1..28). Neighbours k +- 1. 36 rows; 656 in all.
+- A Goal-65 row is never called a pass on the win rate alone (BH, neighbours, walk-forward, unseen years still apply).

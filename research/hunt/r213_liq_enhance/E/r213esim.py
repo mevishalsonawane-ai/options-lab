@@ -263,6 +263,12 @@ LOCK_PAIRS = ((500.0, 250.0), (500.0, 500.0), (750.0, 250.0), (750.0, 500.0), (1
               (1000.0, 1000.0), (1500.0, 250.0), (1500.0, 500.0), (1500.0, 1000.0), (2000.0, 250.0), (2000.0, 500.0),
               (2000.0, 1000.0))
 IXN = {1: "ix", 0: "noix"}
+# E6 (Addendum 2, Boss's Goal 65): small targets x quick protection x wide stops x short times
+E6_TGTS = (("rs", 150.0), ("rs", 250.0), ("rs", 350.0), ("rs", 500.0), ("rs", 750.0), ("pc", 0.05), ("pc", 0.10),
+           ("pc", 0.15))
+E6_QUICK = (("none", {}), ("be150", dict(be_rs=150.0)), ("be300", dict(be_rs=300.0)),
+            ("lock300/150", dict(rs_arm=300.0, rs_step=150.0)))
+E6_TIMES = (5, 10, 15, 30, 60)
 NAMED = {"R209-V3 (R51 V3)": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM|noix",
          "R209-V3 (R51 V3) +ix": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM|ix",
          "R52": "E3|lock 1000/500 tgt none stop 30% time 90|1ITM|noix",
@@ -320,4 +326,11 @@ def grid() -> list:
             for (i, s), (k, tm) in itertools.product(enumerate(STOPS), enumerate(E5_TIMES)):
                 add("E5", ("stop", "time"), (i, k), f"app BE10+BE Rs1000 need 5% stop {_s(s)} time {tm}",
                     dict(APPX, money=m, ix=ix, stop_f=s, tmax=tm))
+            for (a, tg), (b, (qn, qk)), (i, s), (k, tm) in itertools.product(
+                    enumerate(E6_TGTS), enumerate(E6_QUICK), enumerate((0.30, 0.50, -1.0)), enumerate(E6_TIMES)):
+                kw = dict(tgt_rs=tg[1]) if tg[0] == "rs" else dict(tgt_f=tg[1])
+                tdesc = f"Rs{int(tg[1])}" if tg[0] == "rs" else f"{int(round(tg[1] * 100))}%"
+                add("E6", ("tgt", "quick", "stop", "time"), (a, b, i, k),
+                    f"g65 tgt {tdesc} quick {qn} stop {_s(s)} time {tm}",
+                    shape(money=m, ix=ix, stop_f=s, tmax=tm, **kw, **qk))
     return rows

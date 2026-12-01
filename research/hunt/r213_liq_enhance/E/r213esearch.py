@@ -33,6 +33,7 @@ REGISTRY = HERE / "registry.csv"
 RESULTS = HERE / "results.json"
 RECIPES = HERE / "recipes.json"
 GOAL_WIN = 0.50
+G65 = 0.65                                # Addendum 2 (Boss's Goal 65): win >= 65% and net > 0 in every block
 FRONTIER = (0.50, 0.55, 0.60, 0.65)
 NFLIP, SEED = 10_000, 2
 
@@ -60,6 +61,27 @@ def block_stats(net2, net1, blk, base2, pre="") -> dict:
         goal &= ok
     out[f"{pre}goal"] = bool(goal)
     return out
+
+
+def g65(r: dict, pre: str = "") -> bool:
+    """Goal 65 on a scored row's block columns: every block's win >= 65% and net > 0."""
+    return all((r[f"{pre}{b}_win"] or 0.0) >= G65 - 1e-12 and r[f"{pre}{b}_net"] > 0 for b in D.BLOCK_NAMES)
+
+
+def g65_pick(vids: list, nets2: dict, tr) -> str:
+    """E-WF-65 (Addendum 2), training rows only: among rows with training win >= 65% and training net > 0, the highest
+    training net; none: the highest training win with training net > 0 (none at all: the highest training net)."""
+    best, best_q = None, None
+    for vid in vids:
+        x = nets2[vid][tr]
+        x = x[np.isfinite(x)]
+        if not len(x):
+            continue
+        s, w = float(x.sum()), float((x > 0).mean())
+        q = (int(s > 0) + int(s > 0 and w >= G65 - 1e-12), s if w >= G65 - 1e-12 else w, s)
+        if best_q is None or q > best_q:
+            best, best_q = vid, q
+    return best
 
 
 def flip_signs(n_days: int, n: int = NFLIP, seed: int = SEED) -> np.ndarray:
@@ -237,28 +259,33 @@ def run():
         r["min_win_gain"] = round(min((r[f"{b}_win"] or 0.0) - base_row[f"{b}_win"] for b in D.BLOCK_NAMES), 4)
         r["min_net_gain"] = min(r[f"{b}_net"] - base_row[f"{b}_net"] for b in D.BLOCK_NAMES)
         r["beats_net_all"] = all(r[f"{b}_beats_net"] for b in D.BLOCK_NAMES)
+        r["g65"], r["tk_g65"], r["k2_g65"] = g65(r), g65(r, "tk_"), g65(r, "k2_")
+        r["pos_all"] = all(r[f"{b}_net"] > 0 for b in D.BLOCK_NAMES)
         return r
 
     reg = [base_row]
     goal_grid: dict = {}
+    g65_grid: dict = {}
     for j, (vid, fam, axes, cell, desc, g) in enumerate(G):
         r = dict(vid=vid, fam=fam, desc=desc, money=D.MONEY_NAME[g["money"]], ix=S.IXN[g["ix"]], axes="/".join(axes),
                  cell=json.dumps(cell), named=named.get(vid, ""))
         r.update(score(N1[j].astype(float), N2[j], NT[j].astype(float), N2K[j].astype(float), X2[j].astype(int)))
         goal_grid.setdefault((fam, g["money"], g["ix"]), {})[cell] = 1.0 if r["goal"] else 0.0
+        g65_grid.setdefault((fam, g["money"], g["ix"]), {})[cell] = 1.0 if r["g65"] else 0.0
         reg.append(r)
         if j % 2000 == 0:
             print(j, round(time.time() - t0), flush=True)
     for r, (vid, fam, axes, cell, desc, g) in zip(reg[1:], G):
         r["neighbours_ok"] = bool(RB.neighbours_ok(goal_grid[(fam, g["money"], g["ix"])], cell))
+        r["g65_neighbours_ok"] = bool(RB.neighbours_ok(g65_grid[(fam, g["money"], g["ix"])], cell))
     # the walk-forward picks: each block scored with the variant chosen on its training span only (primary 2x, 1 lot)
     picks = {}
-    for tag, by in (("E-WF", "net"), ("E-WF-W", "win")):
+    for tag, by in (("E-WF", "net"), ("E-WF-W", "win"), ("E-WF-65", "g65")):
         pick = {}
         a1, a2, at, ak = (np.full(len(df), np.nan) for _ in range(4))
         ax = np.full(len(df), -1)
         for name, tr, te in D.folds(days):
-            v = train_pick(vids, nets2, base2, tr, by)
+            v = g65_pick(vids, nets2, tr) if by == "g65" else train_pick(vids, nets2, base2, tr, by)
             pick[name] = v
             j = vix[v]
             a1[te], a2[te], at[te], ak[te], ax[te] = N1[j][te], N2[j][te], NT[j][te], N2K[j][te], X2[j][te]
@@ -266,6 +293,7 @@ def run():
                  ix="", axes="", cell="", named="")
         w.update(score(a1, a2, at, ak, ax))
         w["neighbours_ok"] = None
+        w["g65_neighbours_ok"] = None
         reg.append(w)
         picks[tag] = pick
     R = pd.DataFrame(reg)
@@ -273,6 +301,7 @@ def run():
     R["q_within_E"] = np.nan
     R.loc[tested, "q_within_E"] = RB.bh(R.loc[tested, "p"].values)
     cols = (["vid", "fam", "money", "ix", "named", "desc", "goal", "tk_goal", "k2_goal", "neighbours_ok", "dd_ok",
+             "g65", "tk_g65", "k2_g65", "g65_neighbours_ok", "pos_all",
              "beats_net_all", "net", "net_per_trade", "trades", "win", "pf", "max_dd", "payoff", "be_win", "avg_win",
              "avg_loss", "t_vs_base", "p", "p_t", "p_k2", "q_within_E", "days", "net1x", "net_tk", "net_k2", "nofill",
              "overlaps_book", "overlaps_index", "min_win", "min_win_gain", "min_net_gain"]
@@ -284,13 +313,13 @@ def run():
     R.to_csv(REGISTRY, index=False)
     appx = {k: z[k + "_appx"].astype(float) for k in ("n1", "ntk", "ns2", "ns2k2")}
     par = parity(appx, {"n1": base1, "ntk": base2t, "ns2": base2, "ns2k2": base2k}, blk)
-    var = R[tested & ~R.fam.isin(["E-WF", "E-WF-W"])]
+    var = R[tested & ~R.fam.isin(["E-WF", "E-WF-W", "E-WF-65"])]
     meet = var[var.goal].sort_values("net", ascending=False)
 
     def brief(r):
         keep = ["vid", "named", "net", "net_per_trade", "trades", "win", "pf", "max_dd", "payoff", "be_win", "p", "p_t",
                 "p_k2", "q_within_E", "goal", "tk_goal", "k2_goal", "neighbours_ok", "dd_ok", "net1x", "net_tk", "net_k2",
-                "overlaps_book", "overlaps_index", "nofill"]
+                "overlaps_book", "overlaps_index", "nofill", "g65", "tk_g65", "k2_g65", "g65_neighbours_ok", "min_win"]
         out = {k: (None if pd.isna(r[k]) else (r[k].item() if hasattr(r[k], "item") else r[k])) for k in keep}
         out["vs_base"] = int(r["net"] - base_row["net"])
         out["blocks"] = {b: dict(trades=int(r[f"{b}_trades"]), win=r[f"{b}_win"], net=int(r[f"{b}_net"]),
@@ -303,6 +332,8 @@ def run():
     for lv in FRONTIER:
         ok = var[np.all([var[f"{b}_win"].fillna(0) >= lv - 1e-12 for b in D.BLOCK_NAMES], axis=0)]
         front[f"win_{int(lv * 100)}"] = brief(ok.sort_values("net", ascending=False).iloc[0]) if len(ok) else None
+    m65 = var[var.g65].sort_values("net", ascending=False)
+    posw = var[var.pos_all].sort_values(["min_win", "net"], ascending=False)
     beat = var[var.beats_net_all].sort_values(["min_win", "net"], ascending=False)
     lift = var[(var.min_win_gain >= 0.10 - 1e-12) & (var.net >= base_row["net"])].sort_values(["min_win", "net"],
                                                                                                 ascending=False)
@@ -320,7 +351,7 @@ def run():
                            win_k2=base_row[f"k2_{b}_win"], net_k2=int(base_row[f"k2_{b}_net"]))
                    for b in D.BLOCK_NAMES}
     # the one-per-book diagnostic on the goal rows and the top win rows (PREREG_E)
-    diag_vids = list(dict.fromkeys(list(meet.vid) + list(beat.head(15).vid) + list(lift.head(15).vid)
+    diag_vids = list(dict.fromkeys(list(meet.vid) + list(m65.head(15).vid) + list(posw.head(10).vid) + list(beat.head(15).vid) + list(lift.head(15).vid)
                                    + list(S.NAMED.values())))
     diag = {}
     for v in diag_vids:
@@ -344,7 +375,12 @@ def run():
         meeting_goal_with_neighbours=int(meet.neighbours_ok.sum()),
         meeting_goal_neighbours_dd=int((meet.neighbours_ok & meet.dd_ok).sum()),
         meeting_goal_one_per_book=int(sum(diag[v]["goal"] for v in meet.vid)),
-        beat_net_every_block=int(len(beat)), lift_10pt_keep_net=int(len(lift)),
+        beat_net_every_block=int(len(beat)),
+        goal65=dict(rows=int(len(m65)), rows_tk=int(var.tk_g65.sum()), rows_k2=int(var.k2_g65.sum()),
+                    with_neighbours=int(m65.g65_neighbours_ok.sum()) if len(m65) else 0,
+                    top=[brief(r) for _, r in m65.head(15).iterrows()],
+                    highest_min_win_positive_every_block=[brief(r) for _, r in posw.head(15).iterrows()],
+                    by_family={f: int(var[var.fam == f].g65.sum()) for f in sorted(var.fam.unique())}), lift_10pt_keep_net=int(len(lift)),
         min_p=float(var.p.min()), min_q_within_E=float(R.loc[tested, "q_within_E"].min()),
         baseline=dict(blocks=base_blocks, pooled={k: base_row[k] for k in ("trades", "net", "net_per_trade", "win", "pf",
                                                                              "max_dd", "payoff", "be_win")},
