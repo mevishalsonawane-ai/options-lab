@@ -1,0 +1,359 @@
+{
+ "R52 today": {
+  "T1": {
+   "trades": 387,
+   "win": 0.4341,
+   "net": 7545
+  },
+  "T2": {
+   "trades": 304,
+   "win": 0.4309,
+   "net": 95992
+  },
+  "T3": {
+   "trades": 168,
+   "win": 0.4048,
+   "net": -6294
+  },
+  "blocks": {
+   "trades": 859,
+   "win": 0.4272,
+   "net": 97244,
+   "pf": 1.169,
+   "max_dd": 41888,
+   "worst_day": -23509,
+   "worst_month": [
+    "2025-04",
+    -39594
+   ],
+   "day_t": 1.067
+  },
+  "account_50k_whole_window": {
+   "final": 194870,
+   "max_dd": 40091,
+   "low": 42319,
+   "skipped": 55,
+   "trades": 981,
+   "win": 0.422
+  },
+  "account_mc": {
+   "n": 10000,
+   "final_p5": -13130,
+   "final_p50": 144270,
+   "final_p95": 306586,
+   "p_loss": 0.0672,
+   "dd_p50": 62588,
+   "dd_p95": 119100,
+   "dd_p99": 159130,
+   "dd_actual": 40091,
+   "p_hit_floor": 0.3912
+  },
+  "max_premium_cost": 63790
+ },
+ "Step lock Tnone M60": {
+  "T1": {
+   "trades": 387,
+   "win": 0.7494,
+   "net": 104084
+  },
+  "T2": {
+   "trades": 304,
+   "win": 0.7039,
+   "net": 46671
+  },
+  "T3": {
+   "trades": 168,
+   "win": 0.7381,
+   "net": 81765
+  },
+  "blocks": {
+   "trades": 859,
+   "win": 0.7311,
+   "net": 232520,
+   "pf": 1.469,
+   "max_dd": 50153,
+   "worst_day": -17053,
+   "worst_month": [
+    "2026-06",
+    -32530
+   ],
+   "day_t": 3.033
+  },
+  "account_50k_whole_window": {
+   "final": 270935,
+   "max_dd": 50153,
+   "low": 34331,
+   "skipped": 97,
+   "trades": 939,
+   "win": 0.7284
+  },
+  "account_mc": {
+   "n": 10000,
+   "final_p5": 87671,
+   "final_p50": 222068,
+   "final_p95": 349904,
+   "p_loss": 0.0036,
+   "dd_p50": 43179,
+   "dd_p95": 77312,
+   "dd_p99": 99509,
+   "dd_actual": 50153,
+   "p_hit_floor": 0.157
+  },
+  "max_premium_cost": 63790
+ },
+ "Step lock Tnone M90": {
+  "T1": {
+   "trades": 387,
+   "win": 0.7752,
+   "net": 124020
+  },
+  "T2": {
+   "trades": 304,
+   "win": 0.727,
+   "net": 39498
+  },
+  "T3": {
+   "trades": 168,
+   "win": 0.75,
+   "net": 73466
+  },
+  "blocks": {
+   "trades": 859,
+   "win": 0.7532,
+   "net": 236984,
+   "pf": 1.467,
+   "max_dd": 54023,
+   "worst_day": -14738,
+   "worst_month": [
+    "2026-06",
+    -31388
+   ],
+   "day_t": 3.058
+  },
+  "account_50k_whole_window": {
+   "final": 262057,
+   "max_dd": 57669,
+   "low": 23706,
+   "skipped": 123,
+   "trades": 913,
+   "win": 0.7481
+  },
+  "account_mc": {
+   "n": 10000,
+   "final_p5": 78400,
+   "final_p50": 212487,
+   "final_p95": 345707,
+   "p_loss": 0.005,
+   "dd_p50": 45630,
+   "dd_p95": 83034,
+   "dd_p99": 107588,
+   "dd_actual": 57669,
+   "p_hit_floor": 0.1797
+  },
+  "max_premium_cost": 63790
+ },
+ "Step lock Tnone M120": {
+  "T1": {
+   "trades": 387,
+   "win": 0.7804,
+   "net": 124135
+  },
+  "T2": {
+   "trades": 304,
+   "win": 0.7401,
+   "net": 35506
+  },
+  "T3": {
+   "trades": 168,
+   "win": 0.75,
+   "net": 64999
+  },
+  "blocks": {
+   "trades": 859,
+   "win": 0.7602,
+   "net": 224640,
+   "pf": 1.43,
+   "max_dd": 55709,
+   "worst_day": -16213,
+   "worst_month": [
+    "2026-06",
+    -28732
+   ],
+   "day_t": 2.857
+  },
+  "account_50k_whole_window": {
+   "final": 246965,
+   "max_dd": 55709,
+   "low": 27340,
+   "skipped": 118,
+   "trades": 918,
+   "win": 0.7582
+  },
+  "account_mc": {
+   "n": 10000,
+   "final_p5": 59585,
+   "final_p50": 195972,
+   "final_p95": 332415,
+   "p_loss": 0.0102,
+   "dd_p50": 48666,
+   "dd_p95": 89647,
+   "dd_p99": 115710,
+   "dd_actual": 55709,
+   "p_hit_floor": 0.2155
+  },
+  "max_premium_cost": 63790
+ },
+ "Step lock T3000 M60": {
+  "T1": {
+   "trades": 387,
+   "win": 0.7519,
+   "net": 113774
+  },
+  "T2": {
+   "trades": 304,
+   "win": 0.7072,
+   "net": 41077
+  },
+  "T3": {
+   "trades": 168,
+   "win": 0.7381,
+   "net": 79995
+  },
+  "blocks": {
+   "trades": 859,
+   "win": 0.7334,
+   "net": 234847,
+   "pf": 1.474,
+   "max_dd": 48710,
+   "worst_day": -17053,
+   "worst_month": [
+    "2026-06",
+    -31733
+   ],
+   "day_t": 3.103
+  },
+  "account_50k_whole_window": {
+   "final": 248945,
+   "max_dd": 48710,
+   "low": 28598,
+   "skipped": 134,
+   "trades": 902,
+   "win": 0.7239
+  },
+  "account_mc": {
+   "n": 10000,
+   "final_p5": 71330,
+   "final_p50": 199817,
+   "final_p95": 324789,
+   "p_loss": 0.0054,
+   "dd_p50": 43506,
+   "dd_p95": 78256,
+   "dd_p99": 101386,
+   "dd_actual": 48710,
+   "p_hit_floor": 0.176
+  },
+  "max_premium_cost": 63790
+ },
+ "Step lock T3000 M90": {
+  "T1": {
+   "trades": 387,
+   "win": 0.7778,
+   "net": 132977
+  },
+  "T2": {
+   "trades": 304,
+   "win": 0.7303,
+   "net": 33722
+  },
+  "T3": {
+   "trades": 168,
+   "win": 0.75,
+   "net": 70682
+  },
+  "blocks": {
+   "trades": 859,
+   "win": 0.7555,
+   "net": 237381,
+   "pf": 1.469,
+   "max_dd": 52580,
+   "worst_day": -14738,
+   "worst_month": [
+    "2026-06",
+    -30592
+   ],
+   "day_t": 3.105
+  },
+  "account_50k_whole_window": {
+   "final": 255795,
+   "max_dd": 53866,
+   "low": 23710,
+   "skipped": 124,
+   "trades": 912,
+   "win": 0.75
+  },
+  "account_mc": {
+   "n": 10000,
+   "final_p5": 74600,
+   "final_p50": 206353,
+   "final_p95": 336110,
+   "p_loss": 0.0054,
+   "dd_p50": 45503,
+   "dd_p95": 83421,
+   "dd_p99": 107371,
+   "dd_actual": 53866,
+   "p_hit_floor": 0.1851
+  },
+  "max_premium_cost": 63790
+ },
+ "Step lock T3000 M120": {
+  "T1": {
+   "trades": 387,
+   "win": 0.7829,
+   "net": 133093
+  },
+  "T2": {
+   "trades": 304,
+   "win": 0.7434,
+   "net": 31634
+  },
+  "T3": {
+   "trades": 168,
+   "win": 0.75,
+   "net": 62214
+  },
+  "blocks": {
+   "trades": 859,
+   "win": 0.7625,
+   "net": 226942,
+   "pf": 1.435,
+   "max_dd": 54266,
+   "worst_day": -16213,
+   "worst_month": [
+    "2026-06",
+    -27935
+   ],
+   "day_t": 2.926
+  },
+  "account_50k_whole_window": {
+   "final": 252440,
+   "max_dd": 54266,
+   "low": 28714,
+   "skipped": 113,
+   "trades": 923,
+   "win": 0.7595
+  },
+  "account_mc": {
+   "n": 10000,
+   "final_p5": 67925,
+   "final_p50": 202947,
+   "final_p95": 335589,
+   "p_loss": 0.0068,
+   "dd_p50": 46971,
+   "dd_p95": 86257,
+   "dd_p99": 111376,
+   "dd_actual": 54266,
+   "p_hit_floor": 0.1978
+  },
+  "max_premium_cost": 63790
+ }
+}
