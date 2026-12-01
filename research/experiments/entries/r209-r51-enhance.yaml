@@ -1,0 +1,40 @@
+id: r209-r51-enhance
+title: 'R209: R51 Donchian 20 for more profit and a higher win rate (exits, gates, learned scores, combinations; one joint selection), 20 Nov 2024 - 13 Nov 2026'
+family: trade-management
+date: '2026-12-01'
+doc: research/hunt/r209_r51_enhance/results/summary.json
+hypothesis: 'Some exit shape, entry gate, learned skip / sizing, or a combination of them makes R51 Donchian 20 win at least as often as the app''s R51 (and >= 60%) AND make more money than it, at 2x cost, in each of three walk-forward blocks of Boss''s window, beyond what the number of versions tried explains.'
+data_version: 'R202''s R51 trades (R186 engine, R151 picker, app walk, 1-ITM, V5 L500), the lake joined to 13 Nov 2026 (r186ext_nov); R200''s R51 dataset and causal features; no data after 13 Nov 2026'
+period:
+  design: 'Boss''s window 20 Nov 2024 - 13 Nov 2026; blocks T1 Apr - Dec 2025, T2 Jan - Jun 2026, T3 Jul - 13 Nov 2026; every per-block choice (exit, gate, threshold, model, skip) fixed on that block''s training rows (expanding from 20 Nov 2024, 5-trading-day embargo); C''s five fixed combinations are in-sample picks'
+  holdout: none left (the window was already read for R51 by R186, R195, R200, R202 and R203)
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (each index''s own 5-minute Donchian-20 break); the option is bought'
+- 'E: stops, targets, rupee and % trails, step locks, breakeven moves, time stops 15 - 90 min, ATM / 1-ITM / 2-ITM'
+- 'G: break strength, channel width / ATR, wick, breadth (5 / 15 min), NIFTY and own returns, VIX, DTE, time of day, index, side, OI / IV context, the R151 picker score'
+- 'L: R200''s R51 features + causal features; logistic, boosted trees, ResMLP (3 seeds), rank ensemble; skip or 2 lots / 1 lot'
+model_or_rule: 'E 1,746 exit shapes + E-WF; G 502 gates (singles, walk-forward singles and pairs); L 80 learned skip / sizing rows; C 65 combinations (8 walk-forward, 18 walk-forward neighbours, 5 fixed, 34 fixed neighbours); one BH across all 2,394 rows'
+settings: research/hunt/r209_r51_enhance/C/results.json
+prereg: research/hunt/r209_r51_enhance/PREREG.md
+variants_tried: 2394
+results:
+  summary: 'No finalist. Primary 2x = R186''s SLIP2 for every family (Amendment C); L had priced its baseline 2x with R198''s Engine.price, whose breakeven / L500 levels stay at 1x padding, so 92 breakeven exits turned into ~Rs 15 losses (T1 win 57.9% vs 61.7%); L was re-scored at the primary and E repriced through its own code at SLIP2 (with a found E cache bug fixed: 846 rows carried another index''s BSE flag). Baseline (R51 today, 1 lot, T1 / T2 / T3 at SLIP2): 61.7% / 64.7% / 62.3% wins, Rs 57,166 / 52,414 / 63,906, pooled Rs 1.73 lakh, DD Rs 73,099. 86 of 2,394 rows meet the goal in every block (E 2, G 40, L 19 - 16 of them 2-lot sizing rows whose win rate only equals the baseline''s, C 25); none has joint q <= 0.10 (lowest 0.137; the sign-flip p floor of 1/10,001 limits q over 2,394 rows; a Student-t p gives lowest q 0.125, also no pass). Best leads (for information): G nifty_ret15 >= q20 (64.8 / 65.8 / 64.2%, Rs 1.26 / 0.60 / 0.79 lakh, Rs 2.65 lakh, DD Rs 60.8k, neighbours pass, q 0.137); L size ens r15 raw (2 lots, 1 lot on the weakest third: win = baseline, Rs 4.50 lakh at 1.67 lots, q 0.137); C lock 1000/500 30 min + NIFTY 15-min return >= q33 (66.7 / 67.6 / 68.2%, Rs 1.46 / 0.92 / 1.22 lakh, Rs 3.60 lakh, DD Rs 54.3k, q 0.137, a neighbour row). Highest win rate with a profit every block: lock 1000/500 45 min + breadth15 >= 4 + LR ret30 skip: 77.1 / 71.5 / 71.6%, Rs 3.22 lakh, DD Rs 41.1k, q 0.47. Walk-forward combinations (C-WF) all fail the goal (T1 / T2 weak; E-WF loses Rs 39.5k).'
+  costs: 'Primary 2x = R186 engine at SLIP2 (2x bps and 2x half-spread ticks, levels at that SLIP), dated Zerodha charges; ticks-only 2x and 1x beside every row (60 rows meet the goal at ticks-only 2x)'
+holdout_read: false
+verdict: inconclusive
+validation:
+  costs: 'pass: every row at 1x, ticks-only 2x and SLIP2 (primary); leads keep the goal at both 2x columns: nifty q20 Rs 3.44 / 3.24 / 2.65 lakh (1x / ticks / SLIP2), lock + nifty q33 Rs 4.26 / 4.09 / 3.60 lakh, L sizing Rs 6.10 / 5.67 / 4.50 lakh'
+  walk_forward: 'fail: blocks T1 / T2 / T3 with per-block training-only choices; the walk-forward picks fail (E-WF -Rs 39.5k; all 8 C-WF rows miss the goal, mostly in T1 / T2); the leads are fixed identities (G quantile gate re-read per block; C fixed rows are in-sample picks); no locked holdout left'
+  monte_carlo: 'fail: Rs 50,000 start at 1 lot, chance of touching Rs 25,000 over T1 - T3: baseline 39.0%, nifty q20 20.8%, lock + nifty q33 11.5%, L sizing 41.5%, highest-win row 7.4%; losing-year chance baseline 8.4%, leads 0.2 - 2.0%'
+  permutation: 'pass: sign-flip p against the baseline 0.0004 for each lead; 200 random-entry twins (same contracts, random entry rows, same exit, E''s engine at SLIP2) p 0.005 on net and win for every lead and the baseline; for information, random-selection twins (same count and lots per block) p 0.005 on net for every lead (on win too, except the sizing row, whose win equals the baseline''s)'
+  overfitting: 'fail: 2,394 rows, one BH on the paired sign-flip p: lowest q 0.137, none <= 0.10; 86 goal rows; neighbours: E''s two goal rows fail (arm 500 / 1500, time 45), every C fixed row fails a neighbour (lock arm 500 or 1500, or T2), G''s nifty q20 and 24 G goal rows pass; 0 finalists'
+  lookahead: 'pass: C/test_r209c.py (exit, gate and skip choices, independent and sequential, unchanged when T2 or T3 labels are scrambled), the families'' scramble guards (E exit rows, G features, L fold leak and label permutation); fills at the next minute'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: not proposed for the app; at most a logged-only shadow on new days (NIFTY 15-minute return / breadth15 gate, step lock 1000/500)'
+notes: 'Research only; nothing in the app changes. Amendment C (written before any C number) fixed the single 2x, the uniform scorer, C''s rows and the joint selection; two corrections before any C number (lock neighbour count; E cache BSE flags) and one clarification after the first run (net per lot = pooled net / average lots; no finalist either way). Visual: research/hunt/r209_r51_enhance/visual/r209.html (R51 today, the first lead L sizing, the highest-win combination).'

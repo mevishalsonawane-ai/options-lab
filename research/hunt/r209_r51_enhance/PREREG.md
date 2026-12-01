@@ -269,3 +269,124 @@ What the plan leaves open for family G, fixed now. Nothing here changes after a 
   scrambled; the per-block best-8 choice unchanged when the block's and later rows' nets are scrambled; and the
   look-ahead scramble (`robust.scramble_guard`) of R200's new features used here (n_same_today, since_same, ch_atr,
   twap_dist) on a synthetic bar series.
+
+## Amendment C (1 Dec 2026, family C and the joint selection; written before any C number and before E was repriced)
+
+What the plan leaves open for family C and the joint selection, fixed now. Nothing here changes after a result.
+
+### Before this amendment
+- Seen: the E, G and L registries and results as their agents wrote them (E: 2 goal rows at ticks-only 2x, both R207's
+  rupee lock 1000/500, 30 minutes, 1-ITM, no stop / -30%; G: 40 goal rows, best family q 0.18, leads breadth15 >= 4,
+  NIFTY 15-minute return, breadth5 >= 3; L: 0 goal rows, best near-miss "skip LR ret30, raw").
+- To find why the families' baselines disagree, the baseline's own per-trade 2x nets of G (`net2`, `net2t`) and of L
+  (`base2x.parquet`) were compared trade by trade. Nothing else: no C row, no E row at SLIP2, no combination.
+
+### 1. One 2x for every family (the reconciliation)
+- **Primary 2x = R186's engine at the R51 engine's SLIP2** (1.001 / 0.999 / 0.998, two half-spread ticks; charges
+  unchanged; the V4 breakeven and V5 L500 levels built at that SLIP, as R186's code does when `E.SLIP = SLIP2`): G's
+  `net2`. **Secondary 2x = ticks doubled, bps unchanged** (G's `net2t`, equal to E's own baseline 2x). Every row reports
+  both (`*_slip2` and `*_tk` columns, `goal` and `goal_tk`); the goal, the paired test, BH and the finalists use the primary.
+- **Why L's baseline differs from G's although both say SLIP2.** Same 3,014 trades in the same order, same win definition
+  (2x net > 0), same 1x nets. The difference is in the levels: L's `r209lbase.py` reprices with R198's `Engine.price(...,
+  slip=SLIP2)`, which passes SLIP2 only to the fill simulation; the breakeven level (`r106engine.stop_price(..., E.SLIP[2],
+  E.SLIP[3])`) and the L500 lock levels (`r186engine.lock_levels`, same call) read the engine's module `E.SLIP`, which stays
+  SLIP1. So in L's 2x the breakeven stop rests at a level padded for one tick and 0.999, and its 2x stop sale nets about
+  -Rs 15 instead of about +Rs 1: 92 of the 3,014 trades (all breakeven / lock exits at 1x) turn from small wins into small
+  losses (47 of T1's 1,231: G 61.7%, L 57.9%), and the lower lock levels change a few step-lock and time exits (T1 net: G
+  Rs 57,166, L Rs 47,615; whole window G Rs 1,11,318, L Rs 1,18,867). G's construction is the one R186's code makes at
+  SLIP2, so it is the primary.
+- **L re-scored at the primary.** L's 80 rows are rebuilt with L's own code (`r209lstudy.variant` / `evaluate`, imported,
+  not edited) on L's trade table with `net2` replaced by G's `net2` (same trade index). Every training-row choice is made
+  again on those nets (each block's skip q, the sizing cut is unchanged by construction). The three `app|app` fits (label =
+  the trade's own 2x net > 0) are refitted on the primary labels with L's `block_fit`; every other fit's label does not read
+  the baseline net and is reused from L's `fits.pkl`. L's original numbers stay beside each row (`L_r198_*`). Parity: the
+  same code with L's own `net2` and L's own fits must reproduce L's registry (every row's block wins / nets, goal, p).
+- **E repriced at the primary through E's own code.** `r209esim.Pricer.price(shape, tk=2)` with `r206sim`'s fill
+  multipliers set to SLIP2's (FB 1.001, FS 0.999, FST 0.998) before anything is compiled, in its own process with an
+  empty numba cache directory (the numba functions read those module constants when they compile; `r207sim` imports them
+  from `r206sim`). No E file is edited. Every E shape (1,746) is priced at 1x, ticks-only 2x (unpatched, E's own numbers)
+  and SLIP2. Parity: the unpatched run reproduces E's registry row for row (1x and ticks-only 2x nets, block wins, goal).
+  E-WF is re-picked per block at SLIP2 with E's own `train_pick` (baseline = the primary). E's goal rows and top rows are
+  reported at both 2x columns.
+
+### 2. One scorer for every row (E, G, L, C)
+- A row = per trade: lots (0 skip / 1 / 2) and the per-lot nets of the exit it uses at 1x, ticks-only 2x and SLIP2 (a no
+  fill is not a trade). Per block: trades, per-lot win (a sizing row: the lower of the two lots' win rates, as L), net;
+  the baseline at the same average lots in that block (1 for every 1-lot row). Goal: every block at the primary 2x, win
+  >= max(the baseline's win there, 60%) and net > the baseline's net at the same lots; `goal_tk` the same at ticks-only.
+- Pooled over T1 - T3 at the primary: trades, lots, net, net per lot, PF, max drawdown of day P&L, payoff, breakeven win.
+  DD check: the row's max drawdown <= the baseline's at the same lots (Rs 73,099 class for a 1-lot row; measured).
+- **The paired test for every row** (PREREG: "the one-sided paired day test"): `robust.sign_flip_p` (10,000 flips, seed 2,
+  one-sided, row better) on the day P&L of (row - baseline at the same lots) over every T1 - T3 day with a baseline
+  trade; a no fill is 0. This is G's and L's test; E's Student-t p is kept beside it (`p_t_E`) for reference.
+
+### 3. Family C rows (every one in `C/registry.csv` and in the joint BH)
+- Training rows and folds: E / G's folds (from 20 Nov 2024, before the 5th-last trading day before the block; L's own
+  fits keep L's cut-off). Components:
+  - **E (exit):** the 1,746 E shapes at the primary, ranked on the block's training rows by (training goal met, training
+    net) - E's `train_pick` key; rank 1 = E-WF's pick.
+  - **G (gate):** G's own per-block best 8 singles (G's `choose`); rank 1 = its first.
+  - **L (skip):** the 40 L skip recipes; each one's training q from its out-of-fold training scores (L's
+    `choose_skip_q`), its kept training trades (OOF score >= cut, plus unscored) ranked by (training goal met, training
+    net).
+- **Walk-forward rows `C-WF-<combo>-<mode>`**, combo in {EG, EL, GL, EGL}, mode:
+  - `ind`: each component chosen as above on its own (G and L against the baseline exit), then combined;
+  - `seq`: exit first; then the gate ranked on training rows priced with the chosen exit (G's `train_rank` / `best8` on
+    those nets, no-fill rows dropped); then the skip chosen on training rows priced with that exit and passing that gate.
+  8 rows. **Neighbours:** each component's rank-1 choice replaced by its rank 2 in every block (later components re-chosen
+  in `seq`), one registry row each (`C-WF-...-nbE` / `-nbG` / `-nbL`): 18 rows. A WF row's neighbours pass when all of its
+  neighbour rows meet the goal.
+- **Fixed rows (fixed identity, flagged `in_sample_pick`: chosen after reading E / G / L across the whole window):**
+  - `C-FX1` lock = `E3|lock 1000/500 tgt none stop none time 30|1ITM` + `F:b15_ge:4`;
+  - `C-FX2` lock + `Q:nifty_ret15:ge:q50` (threshold per block from training rows, G's `threshold`);
+  - `C-FX3` lock + `L_skip_lr_r30_raw` (its per-block cut as rebuilt at the primary);
+  - `C-FX4` `F:b15_ge:4` + `L_skip_lr_r30_raw` (the app's exit);
+  - `C-FX5` lock + `F:b15_ge:4` + `L_skip_lr_r30_raw`.
+  **Neighbours** (one registry row each, `C-FXk-nb...`): the lock moved one step on each E3 axis (arm 500 / 1500, target
+  Rs 1,500, stop -30%, time 45; 4 rows), each gate one step on its own axis (b15 >= 3 / 5; nifty_ret15 q33 / q67; 2 rows),
+  the skip's q -0.05 / +0.05 in every block (2 rows). FX1 / FX2 / FX3: 6 each, FX4: 4, FX5: 8; 30 rows. A fixed row's
+  neighbours pass when all its neighbour rows meet the goal.
+- C = 26 + 35 = 61 rows. Lots: 1 (no C row sizes).
+
+### 4. The joint selection
+- BH (`robust.bh`) once across every row: E 1,747 (1,746 shapes + E-WF, at SLIP2), G 502, L 80 (at SLIP2), C 61; the
+  baselines are not rows.
+- Finalist: the goal in every block at the primary 2x; joint q <= 0.10; max drawdown <= the baseline's at the same lots;
+  neighbours meeting the goal at the primary, by each family's own rule (E: `robust.neighbours_ok` on its grid at the same
+  strike, E-WF has none and cannot be a finalist; G: its axis rule, rows without an axis judged alone, P-FIX by its singles'
+  steps; L: q -/+0.05, sizing cut at 1/4 and 5/12; C: as in 3). At most 3, ranked by pooled net per lot. None is a result.
+- **Leads (only if there is no finalist), "for information":** rows meeting the goal at the primary in every block; at
+  most one per family (E, G, L, C); ranked by the number of the other three finalist checks they pass, then joint q, then
+  net per lot; the best 3.
+
+### 5. The eight tests for each finalist (or lead), and for the baseline for reference
+- costs: `robust.stats` at 1x, ticks-only 2x and SLIP2.
+- walk_forward: the per-block rows (with the in-sample caveat; fixed rows are in-sample picks).
+- monte_carlo: `robust.mc_days` (10,000 resamples of T1 - T3 day P&L at 1 lot) with start Rs 50,000 and floor Rs 25,000;
+  the losing-year chance as R207 (`p_losing_year`: 10,000 draws of n_year days, n_year = traded days x 252 / trading days
+  in T1 - T3, seed 7).
+- permutation: the paired sign-flip p against the baseline, and 200 random-entry twins: each taken trade's own contract
+  (the row's strike) on its day, entry row uniform in [5, square-off row - 31] (seed 209), priced by the row's own exit
+  at SLIP2 through E's engine (the app's exit as E's parity row APPX); the real side is the same trades priced by the same
+  engine at their own fill rows, so only the entry differs. `robust.twin_p` on net and on win rate.
+- overfitting: joint BH and neighbours. lookahead: `C/test_r209c.py` (per-block choices unchanged when a test block's
+  labels are scrambled) and the families' scramble guards. survivorship: n/a (indices). paper_forward: shadow only.
+
+### 6. The visual (three versions; daily totals only in the HTML, trade lists in ~/.cache/iraalgo/r209/)
+- R51 today (the baseline at the primary 2x); the best finalist (else the first lead); the highest pooled win rate among
+  every row with net > 0 in every block at the primary. A fixed-identity row is shown over the whole window (20 Nov 2024 -
+  13 Nov 2026, as R207); a row with per-block choices only in its blocks.
+- Correction to item 3, written before any C number (counting error found while coding): the lock has 5 one-step
+  neighbours, not 4 (arm 500 and arm 1500 are both one step from 1000). So the fixed rows have 34 neighbour rows (FX1 /
+  FX2 / FX3 7 each, FX4 4, FX5 9) and C has 26 + 5 + 34 = 65 rows.
+- Correction 2, written before any C number (found by the C code's key check): E's path cache `r51_paths.npz` stores
+  `und` and `side` grouped by index (E's build appends them in its per-index loop) while every other column is in R202's
+  order, so 846 of the 3,014 rows carry another trade's index and BSE flag, and E priced their charges with that flag
+  (the paths, strikes, rows, days and baseline nets are in line). E's files are not edited. C prices every E shape with
+  the index and side taken from R202's trades (G's `trades.parquet`, same order; checked on strike, row and 1x net), so
+  the charges are right; E's own flags are kept in a separate pricing (`enets_std_asE`) only to show parity with E's
+  registry. The E rows in the joint selection use the corrected prices.
+- Clarification 3, written after the first full C run (it changes no finalist: there is none either way): "pooled net per
+  lot" (the finalists' and leads' ranking) is the pooled net divided by the average lots of a taken trade, i.e. the
+  pooled net for every 1-lot row, as E and G read it. The first run had used L's registry column `net_per_lot` (pooled net
+  / total lots, a per-trade average that favours rows taking few trades); it is kept beside as `net_per_lot_trade`.

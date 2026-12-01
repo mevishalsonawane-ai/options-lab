@@ -1,0 +1,6917 @@
+{
+ "study": "R209 family C (combinations)",
+ "written": "1 Dec 2026",
+ "rows": 65,
+ "by_kind": {
+  "fixed_nb": 34,
+  "wf_nb": 18,
+  "wf": 8,
+  "fixed": 5
+ },
+ "goal": 25,
+ "goal_tk": 19,
+ "rows_detail": [
+  {
+   "id": "C-FX2-nb:E3|lock 1500/500 tgt none stop none time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1500/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q50 / T2: E3|lock 1500/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q50 / T3: E3|lock 1500/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q50",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 415986,
+   "net_tk": 457307,
+   "net_1x": 472129,
+   "net_per_lot": 415986,
+   "net_per_lot_trade": 253.7,
+   "trades": 1640,
+   "win": 0.6348,
+   "pf": 1.402,
+   "max_dd": 43010,
+   "base_max_dd": 73099,
+   "payoff": 0.807,
+   "be_win": 0.5535,
+   "p": 0.00019998000199980003,
+   "q_joint": 0.13678632136786323,
+   "p_t": 0.0001973546769429819,
+   "q_t_info": 0.12483817412131704,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 702,
+      "win": 0.6467,
+      "net": 164492,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 702,
+      "win": 0.6496,
+      "net": 181745,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 533,
+      "win": 0.6229,
+      "net": 103515,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 533,
+      "win": 0.6266,
+      "net": 118899,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 405,
+      "win": 0.6296,
+      "net": 147980,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 405,
+      "win": 0.6296,
+      "net": 156663,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX1-nb:E3|lock 1500/500 tgt none stop none time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1500/500 tgt none stop none time 30|1ITM + F:b15_ge:4 / T2: E3|lock 1500/500 tgt none stop none time 30|1ITM + F:b15_ge:4 / T3: E3|lock 1500/500 tgt none stop none time 30|1ITM + F:b15_ge:4",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 395563,
+   "net_tk": 428336,
+   "net_1x": 440037,
+   "net_per_lot": 395563,
+   "net_per_lot_trade": 293.2,
+   "trades": 1349,
+   "win": 0.6264,
+   "pf": 1.513,
+   "max_dd": 34269,
+   "base_max_dd": 73099,
+   "payoff": 0.903,
+   "be_win": 0.5256,
+   "p": 0.000999900009999,
+   "q_joint": 0.17098290170982902,
+   "p_t": 0.0006438001349447506,
+   "q_t_info": 0.14878209752910893,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 614,
+      "win": 0.627,
+      "net": 143172,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 614,
+      "win": 0.6303,
+      "net": 157144,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 406,
+      "win": 0.6404,
+      "net": 117310,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 406,
+      "win": 0.6404,
+      "net": 129187,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 329,
+      "win": 0.6079,
+      "net": 135080,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": false
+     },
+     "tk": {
+      "trades": 329,
+      "win": 0.6109,
+      "net": 142005,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX5-nb:E3|lock 1500/500 tgt none stop none time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1500/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.4 / T2: E3|lock 1500/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.1 / T3: E3|lock 1500/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 383053,
+   "net_tk": 407937,
+   "net_1x": 417240,
+   "net_per_lot": 383053,
+   "net_per_lot_trade": 377.0,
+   "trades": 1016,
+   "win": 0.6565,
+   "pf": 1.676,
+   "max_dd": 35556,
+   "base_max_dd": 73099,
+   "payoff": 0.877,
+   "be_win": 0.5328,
+   "p": 0.0033996600339966003,
+   "q_joint": 0.23290643908582115,
+   "p_t": 0.0027354357267127313,
+   "q_t_info": 0.21972747292625863,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 341,
+      "win": 0.6979,
+      "net": 139826,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 341,
+      "win": 0.7009,
+      "net": 147623,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 365,
+      "win": 0.6411,
+      "net": 97700,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 365,
+      "win": 0.6411,
+      "net": 108132,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 310,
+      "win": 0.629,
+      "net": 145527,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 310,
+      "win": 0.6323,
+      "net": 152182,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX2-nb:Q:nifty_ret15:ge:q33",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q33 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q33 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q33",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 360088,
+   "net_tk": 408607,
+   "net_1x": 426070,
+   "net_per_lot": 360088,
+   "net_per_lot_trade": 193.3,
+   "trades": 1863,
+   "win": 0.6731,
+   "pf": 1.375,
+   "max_dd": 54285,
+   "base_max_dd": 73099,
+   "payoff": 0.668,
+   "be_win": 0.5995,
+   "p": 0.00039996000399960006,
+   "q_joint": 0.13678632136786323,
+   "p_t": 0.00027800963007135334,
+   "q_t_info": 0.12483817412131704,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 847,
+      "win": 0.6671,
+      "net": 146169,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 847,
+      "win": 0.6718,
+      "net": 167674,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 567,
+      "win": 0.6755,
+      "net": 91786,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 567,
+      "win": 0.679,
+      "net": 108725,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 449,
+      "win": 0.6815,
+      "net": 122132,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 449,
+      "win": 0.6837,
+      "net": 132207,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX2",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q50 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q50 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q50",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 351323,
+   "net_tk": 394511,
+   "net_1x": 409953,
+   "net_per_lot": 351323,
+   "net_per_lot_trade": 214.2,
+   "trades": 1640,
+   "win": 0.6835,
+   "pf": 1.411,
+   "max_dd": 54463,
+   "base_max_dd": 73099,
+   "payoff": 0.653,
+   "be_win": 0.6048,
+   "p": 0.0012998700129987,
+   "q_joint": 0.20745925407459254,
+   "p_t": 0.0014626887162011678,
+   "q_t_info": 0.20598098744621152,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 702,
+      "win": 0.6838,
+      "net": 134812,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 702,
+      "win": 0.6895,
+      "net": 152832,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 533,
+      "win": 0.6792,
+      "net": 90286,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 533,
+      "win": 0.6829,
+      "net": 106292,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 405,
+      "win": 0.6889,
+      "net": 126225,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 405,
+      "win": 0.6889,
+      "net": 135387,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX3-nb:E3|lock 1500/500 tgt none stop none time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1500/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.4 / T2: E3|lock 1500/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.1 / T3: E3|lock 1500/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 340811,
+   "net_tk": 383646,
+   "net_1x": 400164,
+   "net_per_lot": 340811,
+   "net_per_lot_trade": 191.5,
+   "trades": 1780,
+   "win": 0.6129,
+   "pf": 1.304,
+   "max_dd": 40545,
+   "base_max_dd": 73099,
+   "payoff": 0.824,
+   "be_win": 0.5484,
+   "p": 0.007599240075992401,
+   "q_joint": 0.3568879475688794,
+   "p_t": 0.006134714559430398,
+   "q_t_info": 0.29972462561788515,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 694,
+      "win": 0.6311,
+      "net": 147925,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 694,
+      "win": 0.6326,
+      "net": 163990,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 575,
+      "win": 0.607,
+      "net": 60880,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 575,
+      "win": 0.6087,
+      "net": 76775,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 511,
+      "win": 0.5949,
+      "net": 132006,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": false
+     },
+     "tk": {
+      "trades": 511,
+      "win": 0.5969,
+      "net": 142881,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX2-nb:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop 30% time 30|1ITM + Q:nifty_ret15:ge:q50 / T2: E3|lock 1000/500 tgt none stop 30% time 30|1ITM + Q:nifty_ret15:ge:q50 / T3: E3|lock 1000/500 tgt none stop 30% time 30|1ITM + Q:nifty_ret15:ge:q50",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 339896,
+   "net_tk": 383226,
+   "net_1x": 398770,
+   "net_per_lot": 339896,
+   "net_per_lot_trade": 207.3,
+   "trades": 1640,
+   "win": 0.6829,
+   "pf": 1.393,
+   "max_dd": 55983,
+   "base_max_dd": 73099,
+   "payoff": 0.647,
+   "be_win": 0.6072,
+   "p": 0.0024997500249975004,
+   "q_joint": 0.22341765823417659,
+   "p_t": 0.0029370422446283527,
+   "q_t_info": 0.21972747292625863,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 702,
+      "win": 0.6823,
+      "net": 128961,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 702,
+      "win": 0.688,
+      "net": 147053,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 533,
+      "win": 0.6792,
+      "net": 90821,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 533,
+      "win": 0.6829,
+      "net": 106861,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 405,
+      "win": 0.6889,
+      "net": 120114,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 405,
+      "win": 0.6889,
+      "net": 129312,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX5-nb:F:b15_ge:3",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:3 + L_skip_lr_r30_raw q0.4 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:3 + L_skip_lr_r30_raw q0.1 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:3 + L_skip_lr_r30_raw q0.1",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 333804,
+   "net_tk": 365252,
+   "net_1x": 377031,
+   "net_per_lot": 333804,
+   "net_per_lot_trade": 264.7,
+   "trades": 1261,
+   "win": 0.7002,
+   "pf": 1.561,
+   "max_dd": 45629,
+   "base_max_dd": 73099,
+   "payoff": 0.668,
+   "be_win": 0.5994,
+   "p": 0.0105989401059894,
+   "q_joint": 0.4013069281307164,
+   "p_t": 0.009344102548815403,
+   "q_t_info": 0.3667470060726726,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 463,
+      "win": 0.7257,
+      "net": 135553,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 463,
+      "win": 0.73,
+      "net": 146488,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 424,
+      "win": 0.684,
+      "net": 84984,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 424,
+      "win": 0.684,
+      "net": 97144,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 374,
+      "win": 0.6872,
+      "net": 113266,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 374,
+      "win": 0.6898,
+      "net": 121620,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX1-nb:F:b15_ge:3",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:3 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:3 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:3",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 330940,
+   "net_tk": 373335,
+   "net_1x": 388596,
+   "net_per_lot": 330940,
+   "net_per_lot_trade": 193.5,
+   "trades": 1710,
+   "win": 0.6637,
+   "pf": 1.395,
+   "max_dd": 44342,
+   "base_max_dd": 73099,
+   "payoff": 0.706,
+   "be_win": 0.586,
+   "p": 0.0026997300269973002,
+   "q_joint": 0.22341765823417659,
+   "p_t": 0.002487628084615229,
+   "q_t_info": 0.21972747292625863,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 837,
+      "win": 0.6571,
+      "net": 124974,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 837,
+      "win": 0.6595,
+      "net": 144679,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 475,
+      "win": 0.6758,
+      "net": 103907,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 475,
+      "win": 0.6758,
+      "net": 117858,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 398,
+      "win": 0.6633,
+      "net": 102058,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 398,
+      "win": 0.6658,
+      "net": 110798,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX5-nb:skip_q+0.05",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.45 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.15 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.15",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 329379,
+   "net_tk": 354045,
+   "net_1x": 363262,
+   "net_per_lot": 329379,
+   "net_per_lot_trade": 343.5,
+   "trades": 959,
+   "win": 0.7185,
+   "pf": 1.783,
+   "max_dd": 45220,
+   "base_max_dd": 73099,
+   "payoff": 0.699,
+   "be_win": 0.5886,
+   "p": 0.015398460153984602,
+   "q_joint": 0.4166064162814488,
+   "p_t": 0.01563165866416816,
+   "q_t_info": 0.4273920759332817,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 300,
+      "win": 0.77,
+      "net": 119473,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 300,
+      "win": 0.7767,
+      "net": 126697,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 353,
+      "win": 0.6884,
+      "net": 82743,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 353,
+      "win": 0.6884,
+      "net": 93273,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 306,
+      "win": 0.7026,
+      "net": 127163,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 306,
+      "win": 0.7059,
+      "net": 134075,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX5",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.4 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.1 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.1",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 328372,
+   "net_tk": 354398,
+   "net_1x": 364102,
+   "net_per_lot": 328372,
+   "net_per_lot_trade": 323.2,
+   "trades": 1016,
+   "win": 0.7106,
+   "pf": 1.72,
+   "max_dd": 45220,
+   "base_max_dd": 73099,
+   "payoff": 0.7,
+   "be_win": 0.5881,
+   "p": 0.0165983401659834,
+   "q_joint": 0.4166064162814488,
+   "p_t": 0.015816090967400165,
+   "q_t_info": 0.4273920759332817,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 341,
+      "win": 0.7419,
+      "net": 112714,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 341,
+      "win": 0.7478,
+      "net": 120874,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 365,
+      "win": 0.6904,
+      "net": 87761,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 365,
+      "win": 0.6904,
+      "net": 98608,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 310,
+      "win": 0.7,
+      "net": 127898,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 310,
+      "win": 0.7032,
+      "net": 134916,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX1",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:4 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:4 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:4",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 328085,
+   "net_tk": 362464,
+   "net_1x": 374666,
+   "net_per_lot": 328085,
+   "net_per_lot_trade": 243.2,
+   "trades": 1349,
+   "win": 0.6775,
+   "pf": 1.513,
+   "max_dd": 43593,
+   "base_max_dd": 73099,
+   "payoff": 0.72,
+   "be_win": 0.5814,
+   "p": 0.007999200079992,
+   "q_joint": 0.3568879475688794,
+   "p_t": 0.007857238877908564,
+   "q_t_info": 0.35490999761722836,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 614,
+      "win": 0.6726,
+      "net": 106665,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 614,
+      "win": 0.6759,
+      "net": 121323,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 406,
+      "win": 0.6897,
+      "net": 105238,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 406,
+      "win": 0.6897,
+      "net": 117641,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 329,
+      "win": 0.6717,
+      "net": 116182,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 329,
+      "win": 0.6748,
+      "net": 123500,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX5-nb:skip_q-0.05",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.35 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.05 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.05",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 324321,
+   "net_tk": 352181,
+   "net_1x": 362467,
+   "net_per_lot": 324321,
+   "net_per_lot_trade": 296.2,
+   "trades": 1095,
+   "win": 0.6986,
+   "pf": 1.639,
+   "max_dd": 44963,
+   "base_max_dd": 73099,
+   "payoff": 0.707,
+   "be_win": 0.5858,
+   "p": 0.0165983401659834,
+   "q_joint": 0.4166064162814488,
+   "p_t": 0.015888844928179647,
+   "q_t_info": 0.4273920759332817,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 388,
+      "win": 0.7191,
+      "net": 107059,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 388,
+      "win": 0.7242,
+      "net": 116124,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 386,
+      "win": 0.6917,
+      "net": 98334,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 386,
+      "win": 0.6917,
+      "net": 109926,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 321,
+      "win": 0.6822,
+      "net": 118928,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 321,
+      "win": 0.6854,
+      "net": 126131,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX2-nb:Q:nifty_ret15:ge:q67",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q67 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q67 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q67",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 323638,
+   "net_tk": 362023,
+   "net_1x": 375663,
+   "net_per_lot": 323638,
+   "net_per_lot_trade": 224.6,
+   "trades": 1441,
+   "win": 0.6891,
+   "pf": 1.43,
+   "max_dd": 53623,
+   "base_max_dd": 73099,
+   "payoff": 0.645,
+   "be_win": 0.6079,
+   "p": 0.011398860113988602,
+   "q_joint": 0.4013069281307164,
+   "p_t": 0.010538385431513515,
+   "q_t_info": 0.38813684189297465,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 618,
+      "win": 0.6812,
+      "net": 117122,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 618,
+      "win": 0.6877,
+      "net": 133296,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 450,
+      "win": 0.6889,
+      "net": 74572,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 450,
+      "win": 0.6911,
+      "net": 88300,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 373,
+      "win": 0.7024,
+      "net": 131944,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 373,
+      "win": 0.7024,
+      "net": 140428,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX1-nb:E3|lock 1000/500 tgt none stop none time 45|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 45|1ITM + F:b15_ge:4 / T2: E3|lock 1000/500 tgt none stop none time 45|1ITM + F:b15_ge:4 / T3: E3|lock 1000/500 tgt none stop none time 45|1ITM + F:b15_ge:4",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 322706,
+   "net_tk": 358122,
+   "net_1x": 370782,
+   "net_per_lot": 322706,
+   "net_per_lot_trade": 239.2,
+   "trades": 1349,
+   "win": 0.7057,
+   "pf": 1.469,
+   "max_dd": 37778,
+   "base_max_dd": 73099,
+   "payoff": 0.613,
+   "be_win": 0.6201,
+   "p": 0.020497950204979503,
+   "q_joint": 0.4342663078824861,
+   "p_t": 0.01982638138178445,
+   "q_t_info": 0.431120544113848,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 614,
+      "win": 0.7068,
+      "net": 124103,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 614,
+      "win": 0.7085,
+      "net": 139327,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 406,
+      "win": 0.7143,
+      "net": 97946,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 406,
+      "win": 0.7167,
+      "net": 110650,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 329,
+      "win": 0.693,
+      "net": 100657,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 329,
+      "win": 0.693,
+      "net": 108145,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX5-nb:E3|lock 1000/500 tgt none stop none time 45|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 45|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.4 / T2: E3|lock 1000/500 tgt none stop none time 45|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.1 / T3: E3|lock 1000/500 tgt none stop none time 45|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.1",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 322130,
+   "net_tk": 348826,
+   "net_1x": 358861,
+   "net_per_lot": 322130,
+   "net_per_lot_trade": 317.1,
+   "trades": 1016,
+   "win": 0.7343,
+   "pf": 1.651,
+   "max_dd": 41101,
+   "base_max_dd": 73099,
+   "payoff": 0.597,
+   "be_win": 0.626,
+   "p": 0.029197080291970802,
+   "q_joint": 0.46966189457003665,
+   "p_t": 0.03014389578804566,
+   "q_t_info": 0.47541816418632843,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 341,
+      "win": 0.7713,
+      "net": 120141,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 341,
+      "win": 0.7742,
+      "net": 128550,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 365,
+      "win": 0.7151,
+      "net": 86067,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 365,
+      "win": 0.7178,
+      "net": 97163,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 310,
+      "win": 0.7161,
+      "net": 115922,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 310,
+      "win": 0.7161,
+      "net": 123113,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX2-nb:E3|lock 1000/500 tgt none stop none time 45|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 45|1ITM + Q:nifty_ret15:ge:q50 / T2: E3|lock 1000/500 tgt none stop none time 45|1ITM + Q:nifty_ret15:ge:q50 / T3: E3|lock 1000/500 tgt none stop none time 45|1ITM + Q:nifty_ret15:ge:q50",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 320865,
+   "net_tk": 365170,
+   "net_1x": 381084,
+   "net_per_lot": 320865,
+   "net_per_lot_trade": 195.6,
+   "trades": 1640,
+   "win": 0.7159,
+   "pf": 1.342,
+   "max_dd": 46276,
+   "base_max_dd": 73099,
+   "payoff": 0.533,
+   "be_win": 0.6525,
+   "p": 0.020397960203979604,
+   "q_joint": 0.4342663078824861,
+   "p_t": 0.020042450889063246,
+   "q_t_info": 0.431120544113848,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 702,
+      "win": 0.7322,
+      "net": 151356,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 702,
+      "win": 0.7365,
+      "net": 169880,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 533,
+      "win": 0.7073,
+      "net": 79730,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 533,
+      "win": 0.7111,
+      "net": 96127,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 405,
+      "win": 0.6988,
+      "net": 89779,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 405,
+      "win": 0.7012,
+      "net": 99162,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX5-nb:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop 30% time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.4 / T2: E3|lock 1000/500 tgt none stop 30% time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.1 / T3: E3|lock 1000/500 tgt none stop 30% time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.1",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 317283,
+   "net_tk": 343373,
+   "net_1x": 353120,
+   "net_per_lot": 317283,
+   "net_per_lot_trade": 312.3,
+   "trades": 1016,
+   "win": 0.7096,
+   "pf": 1.68,
+   "max_dd": 44985,
+   "base_max_dd": 73099,
+   "payoff": 0.687,
+   "be_win": 0.5926,
+   "p": 0.023697630236976304,
+   "q_joint": 0.45587058941164704,
+   "p_t": 0.023595097959450872,
+   "q_t_info": 0.44576683630329245,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 341,
+      "win": 0.739,
+      "net": 103779,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 341,
+      "win": 0.7449,
+      "net": 111965,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 365,
+      "win": 0.6904,
+      "net": 89087,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 365,
+      "win": 0.6904,
+      "net": 99946,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 310,
+      "win": 0.7,
+      "net": 124417,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 310,
+      "win": 0.7032,
+      "net": 131463,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX1-nb:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop 30% time 30|1ITM + F:b15_ge:4 / T2: E3|lock 1000/500 tgt none stop 30% time 30|1ITM + F:b15_ge:4 / T3: E3|lock 1000/500 tgt none stop 30% time 30|1ITM + F:b15_ge:4",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 313374,
+   "net_tk": 347839,
+   "net_1x": 360099,
+   "net_per_lot": 313374,
+   "net_per_lot_trade": 232.3,
+   "trades": 1349,
+   "win": 0.6768,
+   "pf": 1.479,
+   "max_dd": 43358,
+   "base_max_dd": 73099,
+   "payoff": 0.706,
+   "be_win": 0.586,
+   "p": 0.0160983901609839,
+   "q_joint": 0.4166064162814488,
+   "p_t": 0.015718562086363384,
+   "q_t_info": 0.4273920759332817,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 614,
+      "win": 0.671,
+      "net": 93696,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 614,
+      "win": 0.6743,
+      "net": 108397,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 406,
+      "win": 0.6897,
+      "net": 106564,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 406,
+      "win": 0.6897,
+      "net": 118978,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 329,
+      "win": 0.6717,
+      "net": 113114,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 329,
+      "win": 0.6748,
+      "net": 120463,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX4-nb:skip_q+0.05",
+   "family": "C",
+   "recipe": "T1: app exit + F:b15_ge:4 + L_skip_lr_r30_raw q0.45 / T2: app exit + F:b15_ge:4 + L_skip_lr_r30_raw q0.15 / T3: app exit + F:b15_ge:4 + L_skip_lr_r30_raw q0.15",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 293616,
+   "net_tk": 323430,
+   "net_1x": 340466,
+   "net_per_lot": 293616,
+   "net_per_lot_trade": 306.2,
+   "trades": 959,
+   "win": 0.6997,
+   "pf": 1.619,
+   "max_dd": 42617,
+   "base_max_dd": 73099,
+   "payoff": 0.695,
+   "be_win": 0.59,
+   "p": 0.0374962503749625,
+   "q_joint": 0.5028234606706927,
+   "p_t": 0.03829844154541323,
+   "q_t_info": 0.5046776966308674,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 300,
+      "win": 0.74,
+      "net": 114333,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 300,
+      "win": 0.7467,
+      "net": 121451,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 353,
+      "win": 0.6827,
+      "net": 78035,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 353,
+      "win": 0.6799,
+      "net": 91431,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 306,
+      "win": 0.6797,
+      "net": 101248,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 306,
+      "win": 0.6765,
+      "net": 110549,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX4-nb:F:b15_ge:3",
+   "family": "C",
+   "recipe": "T1: app exit + F:b15_ge:3 + L_skip_lr_r30_raw q0.4 / T2: app exit + F:b15_ge:3 + L_skip_lr_r30_raw q0.1 / T3: app exit + F:b15_ge:3 + L_skip_lr_r30_raw q0.1",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 292635,
+   "net_tk": 327387,
+   "net_1x": 345076,
+   "net_per_lot": 292635,
+   "net_per_lot_trade": 232.1,
+   "trades": 1261,
+   "win": 0.6883,
+   "pf": 1.455,
+   "max_dd": 47146,
+   "base_max_dd": 73099,
+   "payoff": 0.659,
+   "be_win": 0.6029,
+   "p": 0.025597440255974404,
+   "q_joint": 0.45587058941164704,
+   "p_t": 0.02583865420521109,
+   "q_t_info": 0.45866557334951485,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 463,
+      "win": 0.7149,
+      "net": 140705,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 463,
+      "win": 0.7192,
+      "net": 151463,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 424,
+      "win": 0.6769,
+      "net": 65620,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 424,
+      "win": 0.6745,
+      "net": 80024,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 374,
+      "win": 0.6684,
+      "net": 86310,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 374,
+      "win": 0.6658,
+      "net": 95900,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX4",
+   "family": "C",
+   "recipe": "T1: app exit + F:b15_ge:4 + L_skip_lr_r30_raw q0.4 / T2: app exit + F:b15_ge:4 + L_skip_lr_r30_raw q0.1 / T3: app exit + F:b15_ge:4 + L_skip_lr_r30_raw q0.1",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 290891,
+   "net_tk": 321963,
+   "net_1x": 338798,
+   "net_per_lot": 290891,
+   "net_per_lot_trade": 286.3,
+   "trades": 1016,
+   "win": 0.6939,
+   "pf": 1.573,
+   "max_dd": 42617,
+   "base_max_dd": 73099,
+   "payoff": 0.694,
+   "be_win": 0.5904,
+   "p": 0.0390960903909609,
+   "q_joint": 0.5059245426808671,
+   "p_t": 0.03988964387400013,
+   "q_t_info": 0.5052688224040016,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 341,
+      "win": 0.7214,
+      "net": 111760,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 341,
+      "win": 0.7273,
+      "net": 119868,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 365,
+      "win": 0.6822,
+      "net": 77041,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 365,
+      "win": 0.6795,
+      "net": 90611,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 310,
+      "win": 0.6774,
+      "net": 102090,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 310,
+      "win": 0.6742,
+      "net": 111483,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX3-nb:skip_q+0.05",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.45 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.15 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.15",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 289439,
+   "net_tk": 331971,
+   "net_1x": 348287,
+   "net_per_lot": 289439,
+   "net_per_lot_trade": 171.8,
+   "trades": 1685,
+   "win": 0.6718,
+   "pf": 1.333,
+   "max_dd": 53456,
+   "base_max_dd": 73099,
+   "payoff": 0.651,
+   "be_win": 0.6056,
+   "p": 0.0287971202879712,
+   "q_joint": 0.46966189457003665,
+   "p_t": 0.028481295504562083,
+   "q_t_info": 0.4717399395818295,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 628,
+      "win": 0.6895,
+      "net": 130905,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 628,
+      "win": 0.6959,
+      "net": 146186,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 554,
+      "win": 0.6625,
+      "net": 49309,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 554,
+      "win": 0.6643,
+      "net": 65235,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 503,
+      "win": 0.66,
+      "net": 109225,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 503,
+      "win": 0.662,
+      "net": 120550,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX4-nb:skip_q-0.05",
+   "family": "C",
+   "recipe": "T1: app exit + F:b15_ge:4 + L_skip_lr_r30_raw q0.35 / T2: app exit + F:b15_ge:4 + L_skip_lr_r30_raw q0.05 / T3: app exit + F:b15_ge:4 + L_skip_lr_r30_raw q0.05",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 284244,
+   "net_tk": 319771,
+   "net_1x": 334965,
+   "net_per_lot": 284244,
+   "net_per_lot_trade": 259.6,
+   "trades": 1095,
+   "win": 0.6822,
+   "pf": 1.51,
+   "max_dd": 41098,
+   "base_max_dd": 73099,
+   "payoff": 0.703,
+   "be_win": 0.5871,
+   "p": 0.04329567043295671,
+   "q_joint": 0.5259019552590196,
+   "p_t": 0.044882584016948,
+   "q_t_info": 0.5333694208322811,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 388,
+      "win": 0.6985,
+      "net": 105715,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 388,
+      "win": 0.7036,
+      "net": 117356,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 386,
+      "win": 0.6839,
+      "net": 85164,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 386,
+      "win": 0.6839,
+      "net": 99480,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 321,
+      "win": 0.6604,
+      "net": 93366,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 321,
+      "win": 0.6573,
+      "net": 102935,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX3",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.4 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.1 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 280821,
+   "net_tk": 325722,
+   "net_1x": 342972,
+   "net_per_lot": 280821,
+   "net_per_lot_trade": 157.8,
+   "trades": 1780,
+   "win": 0.6657,
+   "pf": 1.303,
+   "max_dd": 55084,
+   "base_max_dd": 73099,
+   "payoff": 0.654,
+   "be_win": 0.6045,
+   "p": 0.0374962503749625,
+   "q_joint": 0.5028234606706927,
+   "p_t": 0.03614318460076284,
+   "q_t_info": 0.5046776966308674,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 694,
+      "win": 0.6787,
+      "net": 129675,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 694,
+      "win": 0.6844,
+      "net": 146611,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 575,
+      "win": 0.6591,
+      "net": 45079,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 575,
+      "win": 0.6609,
+      "net": 61566,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 511,
+      "win": 0.6556,
+      "net": 106067,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 511,
+      "win": 0.6575,
+      "net": 117545,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX3-nb:skip_q-0.05",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.35 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.05 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.05",
+   "goal": true,
+   "goal_tk": false,
+   "net_s2": 275565,
+   "net_tk": 324104,
+   "net_1x": 342609,
+   "net_per_lot": 275565,
+   "net_per_lot_trade": 142.3,
+   "trades": 1936,
+   "win": 0.656,
+   "pf": 1.273,
+   "max_dd": 55039,
+   "base_max_dd": 73099,
+   "payoff": 0.667,
+   "be_win": 0.5997,
+   "p": 0.036396360363963605,
+   "q_joint": 0.5028234606706927,
+   "p_t": 0.036866934078518786,
+   "q_t_info": 0.5046776966308674,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 791,
+      "win": 0.6625,
+      "net": 125579,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 791,
+      "win": 0.6675,
+      "net": 144587,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 610,
+      "win": 0.6557,
+      "net": 52619,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 610,
+      "win": 0.6574,
+      "net": 70279,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 535,
+      "win": 0.6467,
+      "net": 97367,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 535,
+      "win": 0.6486,
+      "net": 109239,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX3-nb:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop 30% time 30|1ITM + L_skip_lr_r30_raw q0.4 / T2: E3|lock 1000/500 tgt none stop 30% time 30|1ITM + L_skip_lr_r30_raw q0.1 / T3: E3|lock 1000/500 tgt none stop 30% time 30|1ITM + L_skip_lr_r30_raw q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 270085,
+   "net_tk": 315119,
+   "net_1x": 332470,
+   "net_per_lot": 270085,
+   "net_per_lot_trade": 151.7,
+   "trades": 1780,
+   "win": 0.6652,
+   "pf": 1.288,
+   "max_dd": 56603,
+   "base_max_dd": 73099,
+   "payoff": 0.648,
+   "be_win": 0.6066,
+   "p": 0.056394360563943605,
+   "q_joint": 0.543199526201226,
+   "p_t": 0.05344467475247907,
+   "q_t_info": 0.5420594972659053,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 694,
+      "win": 0.6772,
+      "net": 124926,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 694,
+      "win": 0.683,
+      "net": 141930,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 575,
+      "win": 0.6591,
+      "net": 45615,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 575,
+      "win": 0.6609,
+      "net": 62135,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 511,
+      "win": 0.6556,
+      "net": 99544,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 511,
+      "win": 0.6575,
+      "net": 111053,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX1-nb:F:b15_ge:5",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:5 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:5 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:5",
+   "goal": true,
+   "goal_tk": false,
+   "net_s2": 259493,
+   "net_tk": 283717,
+   "net_1x": 292538,
+   "net_per_lot": 259493,
+   "net_per_lot_trade": 292.2,
+   "trades": 888,
+   "win": 0.7038,
+   "pf": 1.627,
+   "max_dd": 32987,
+   "base_max_dd": 73099,
+   "payoff": 0.685,
+   "be_win": 0.5935,
+   "p": 0.12618738126187382,
+   "q_joint": 0.7706443641350151,
+   "p_t": 0.12583939390273696,
+   "q_t_info": 0.7665636361403366,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 374,
+      "win": 0.6952,
+      "net": 67892,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 374,
+      "win": 0.6979,
+      "net": 77654,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 297,
+      "win": 0.7037,
+      "net": 82357,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 297,
+      "win": 0.7037,
+      "net": 91998,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 217,
+      "win": 0.7189,
+      "net": 109245,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 217,
+      "win": 0.7189,
+      "net": 114065,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX2-nb:E3|lock 500/500 tgt none stop none time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 500/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q50 / T2: E3|lock 500/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q50 / T3: E3|lock 500/500 tgt none stop none time 30|1ITM + Q:nifty_ret15:ge:q50",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 259152,
+   "net_tk": 304642,
+   "net_1x": 320892,
+   "net_per_lot": 259152,
+   "net_per_lot_trade": 158.0,
+   "trades": 1640,
+   "win": 0.489,
+   "pf": 1.417,
+   "max_dd": 42222,
+   "base_max_dd": 73099,
+   "payoff": 1.481,
+   "be_win": 0.4031,
+   "p": 0.11798820117988201,
+   "q_joint": 0.7413746814294949,
+   "p_t": 0.11358533737869517,
+   "q_t_info": 0.723200259799458,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 702,
+      "win": 0.5057,
+      "net": 114821,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 702,
+      "win": 0.5114,
+      "net": 133749,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 533,
+      "win": 0.4559,
+      "net": 51606,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 533,
+      "win": 0.4578,
+      "net": 68482,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 405,
+      "win": 0.5037,
+      "net": 92725,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": false
+     },
+     "tk": {
+      "trades": 405,
+      "win": 0.5037,
+      "net": 102411,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX5-nb:E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.4 / T2: E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.1 / T3: E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.1",
+   "goal": true,
+   "goal_tk": false,
+   "net_s2": 258490,
+   "net_tk": 280074,
+   "net_1x": 288374,
+   "net_per_lot": 258490,
+   "net_per_lot_trade": 254.4,
+   "trades": 1016,
+   "win": 0.7195,
+   "pf": 1.584,
+   "max_dd": 41845,
+   "base_max_dd": 73099,
+   "payoff": 0.618,
+   "be_win": 0.6182,
+   "p": 0.131986801319868,
+   "q_joint": 0.791920807919208,
+   "p_t": 0.1320780702212651,
+   "q_t_info": 0.7885159603733384,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 341,
+      "win": 0.7507,
+      "net": 114999,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 341,
+      "win": 0.7566,
+      "net": 122549,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 365,
+      "win": 0.7014,
+      "net": 57390,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 365,
+      "win": 0.7014,
+      "net": 66312,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 310,
+      "win": 0.7065,
+      "net": 86101,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 310,
+      "win": 0.7097,
+      "net": 91213,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX5-nb:F:b15_ge:5",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:5 + L_skip_lr_r30_raw q0.4 / T2: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:5 + L_skip_lr_r30_raw q0.1 / T3: E3|lock 1000/500 tgt none stop none time 30|1ITM + F:b15_ge:5 + L_skip_lr_r30_raw q0.1",
+   "goal": true,
+   "goal_tk": false,
+   "net_s2": 255849,
+   "net_tk": 274901,
+   "net_1x": 282191,
+   "net_per_lot": 255849,
+   "net_per_lot_trade": 360.9,
+   "trades": 709,
+   "win": 0.7292,
+   "pf": 1.816,
+   "max_dd": 37335,
+   "base_max_dd": 73099,
+   "payoff": 0.675,
+   "be_win": 0.5972,
+   "p": 0.1503849615038496,
+   "q_joint": 0.8431170868927094,
+   "p_t": 0.14885896704682233,
+   "q_t_info": 0.824926775717807,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 228,
+      "win": 0.7632,
+      "net": 77211,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 228,
+      "win": 0.7675,
+      "net": 83093,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 270,
+      "win": 0.6963,
+      "net": 61999,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 270,
+      "win": 0.6963,
+      "net": 70442,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 211,
+      "win": 0.7346,
+      "net": 116638,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 211,
+      "win": 0.7346,
+      "net": 121366,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX2-nb:E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM + Q:nifty_ret15:ge:q50 / T2: E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM + Q:nifty_ret15:ge:q50 / T3: E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM + Q:nifty_ret15:ge:q50",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 250010,
+   "net_tk": 283761,
+   "net_1x": 296343,
+   "net_per_lot": 250010,
+   "net_per_lot_trade": 152.4,
+   "trades": 1640,
+   "win": 0.6909,
+   "pf": 1.298,
+   "max_dd": 52151,
+   "base_max_dd": 73099,
+   "payoff": 0.581,
+   "be_win": 0.6326,
+   "p": 0.1161883811618838,
+   "q_joint": 0.7345497640209594,
+   "p_t": 0.113011064602559,
+   "q_t_info": 0.723200259799458,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 702,
+      "win": 0.6909,
+      "net": 119437,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 702,
+      "win": 0.6966,
+      "net": 133603,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 533,
+      "win": 0.6904,
+      "net": 43572,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 533,
+      "win": 0.6923,
+      "net": 56427,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 405,
+      "win": 0.6914,
+      "net": 87002,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 405,
+      "win": 0.6914,
+      "net": 93730,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX3-nb:E3|lock 1000/500 tgt none stop none time 45|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt none stop none time 45|1ITM + L_skip_lr_r30_raw q0.4 / T2: E3|lock 1000/500 tgt none stop none time 45|1ITM + L_skip_lr_r30_raw q0.1 / T3: E3|lock 1000/500 tgt none stop none time 45|1ITM + L_skip_lr_r30_raw q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 249305,
+   "net_tk": 295327,
+   "net_1x": 313156,
+   "net_per_lot": 249305,
+   "net_per_lot_trade": 140.1,
+   "trades": 1780,
+   "win": 0.6904,
+   "pf": 1.244,
+   "max_dd": 49771,
+   "base_max_dd": 73099,
+   "payoff": 0.558,
+   "be_win": 0.642,
+   "p": 0.15208479152084792,
+   "q_joint": 0.8447586795844777,
+   "p_t": 0.1474770878524984,
+   "q_t_info": 0.8236267251256454,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 694,
+      "win": 0.7176,
+      "net": 146640,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 694,
+      "win": 0.7233,
+      "net": 163971,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 575,
+      "win": 0.68,
+      "net": 26167,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 575,
+      "win": 0.6817,
+      "net": 43078,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 511,
+      "win": 0.6654,
+      "net": 76499,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 511,
+      "win": 0.6673,
+      "net": 88277,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX1-nb:E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM + F:b15_ge:4 / T2: E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM + F:b15_ge:4 / T3: E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM + F:b15_ge:4",
+   "goal": true,
+   "goal_tk": false,
+   "net_s2": 244957,
+   "net_tk": 272994,
+   "net_1x": 283292,
+   "net_per_lot": 244957,
+   "net_per_lot_trade": 181.6,
+   "trades": 1349,
+   "win": 0.6857,
+   "pf": 1.391,
+   "max_dd": 42076,
+   "base_max_dd": 73099,
+   "payoff": 0.638,
+   "be_win": 0.6106,
+   "p": 0.1441855814418558,
+   "q_joint": 0.8303357164283572,
+   "p_t": 0.14526621498035086,
+   "q_t_info": 0.82125532001092,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 614,
+      "win": 0.6808,
+      "net": 110347,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 614,
+      "win": 0.684,
+      "net": 122940,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 406,
+      "win": 0.6995,
+      "net": 60224,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 406,
+      "win": 0.6995,
+      "net": 70257,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 329,
+      "win": 0.6778,
+      "net": 74385,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 329,
+      "win": 0.6809,
+      "net": 79798,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-GL-seq-nbL",
+   "family": "C",
+   "recipe": "T1: app exit + Q:f_dist_low:le:q33 + L_skip_nn_bx1_raw q0.1 / T2: app exit + Q:nifty_ret15:ge:q80 + L_skip_ens_bx1_raw q0.1 / T3: app exit + Q:rel_ret15:le:q20 + L_skip_lr_r15_raw q0.1",
+   "goal": true,
+   "goal_tk": false,
+   "net_s2": 236962,
+   "net_tk": 261985,
+   "net_1x": 270105,
+   "net_per_lot": 236962,
+   "net_per_lot_trade": 234.2,
+   "trades": 1012,
+   "win": 0.6877,
+   "pf": 1.469,
+   "max_dd": 47081,
+   "base_max_dd": 73099,
+   "payoff": 0.667,
+   "be_win": 0.6,
+   "p": 0.20317968203179682,
+   "q_joint": 1.0,
+   "p_t": 0.19716888184838557,
+   "q_t_info": 0.97929938411833,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 324,
+      "win": 0.6698,
+      "net": 67862,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 324,
+      "win": 0.6759,
+      "net": 72788,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 372,
+      "win": 0.6909,
+      "net": 60759,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 372,
+      "win": 0.6855,
+      "net": 73386,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 316,
+      "win": 0.7025,
+      "net": 108340,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 316,
+      "win": 0.6994,
+      "net": 115812,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-GL-ind-nbL",
+   "family": "C",
+   "recipe": "T1: app exit + Q:f_dist_low:le:q33 + L_skip_hgb_r30_app q0.1 / T2: app exit + Q:nifty_ret15:ge:q80 + L_skip_lr_r15_raw q0.1 / T3: app exit + Q:rel_ret15:le:q20 + L_skip_ens_r15_app q0.25",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 229500,
+   "net_tk": 258509,
+   "net_1x": 267858,
+   "net_per_lot": 229500,
+   "net_per_lot_trade": 212.5,
+   "trades": 1080,
+   "win": 0.6769,
+   "pf": 1.428,
+   "max_dd": 50159,
+   "base_max_dd": 73099,
+   "payoff": 0.682,
+   "be_win": 0.5946,
+   "p": 0.2288771122887711,
+   "q_joint": 1.0,
+   "p_t": 0.22062568523769394,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 390,
+      "win": 0.6385,
+      "net": 52258,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 390,
+      "win": 0.6436,
+      "net": 59784,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 388,
+      "win": 0.6933,
+      "net": 72062,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 388,
+      "win": 0.6881,
+      "net": 86171,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 302,
+      "win": 0.7053,
+      "net": 105181,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 302,
+      "win": 0.702,
+      "net": 112554,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-GL-seq",
+   "family": "C",
+   "recipe": "T1: app exit + Q:f_dist_low:le:q33 + L_skip_lr_bx1_raw q0.1 / T2: app exit + Q:nifty_ret15:ge:q80 + L_skip_lr_bx1_raw q0.1 / T3: app exit + Q:rel_ret15:le:q20 + L_skip_ens_bx1_raw q0.15",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 229270,
+   "net_tk": 255482,
+   "net_1x": 263686,
+   "net_per_lot": 229270,
+   "net_per_lot_trade": 221.9,
+   "trades": 1033,
+   "win": 0.6834,
+   "pf": 1.438,
+   "max_dd": 47099,
+   "base_max_dd": 73099,
+   "payoff": 0.666,
+   "be_win": 0.6001,
+   "p": 0.2338766123387661,
+   "q_joint": 1.0,
+   "p_t": 0.22458916247041782,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 379,
+      "win": 0.6544,
+      "net": 54398,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 379,
+      "win": 0.6596,
+      "net": 60878,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 366,
+      "win": 0.6858,
+      "net": 53160,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 366,
+      "win": 0.6803,
+      "net": 65735,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 288,
+      "win": 0.7188,
+      "net": 121712,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 288,
+      "win": 0.7153,
+      "net": 128869,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX4-nb:F:b15_ge:5",
+   "family": "C",
+   "recipe": "T1: app exit + F:b15_ge:5 + L_skip_lr_r30_raw q0.4 / T2: app exit + F:b15_ge:5 + L_skip_lr_r30_raw q0.1 / T3: app exit + F:b15_ge:5 + L_skip_lr_r30_raw q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 228205,
+   "net_tk": 255483,
+   "net_1x": 270213,
+   "net_per_lot": 228205,
+   "net_per_lot_trade": 321.9,
+   "trades": 709,
+   "win": 0.7137,
+   "pf": 1.654,
+   "max_dd": 38610,
+   "base_max_dd": 73099,
+   "payoff": 0.664,
+   "be_win": 0.6011,
+   "p": 0.23277672232776722,
+   "q_joint": 1.0,
+   "p_t": 0.23088633743660225,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 228,
+      "win": 0.7412,
+      "net": 88439,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 228,
+      "win": 0.75,
+      "net": 93710,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 270,
+      "win": 0.6852,
+      "net": 50426,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 270,
+      "win": 0.6815,
+      "net": 63851,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 211,
+      "win": 0.7204,
+      "net": 89340,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 211,
+      "win": 0.7109,
+      "net": 97923,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX5-nb:E3|lock 500/500 tgt none stop none time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 500/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.4 / T2: E3|lock 500/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.1 / T3: E3|lock 500/500 tgt none stop none time 30|1ITM + F:b15_ge:4 + L_skip_lr_r30_raw q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 219039,
+   "net_tk": 246320,
+   "net_1x": 256472,
+   "net_per_lot": 219039,
+   "net_per_lot_trade": 215.6,
+   "trades": 1016,
+   "win": 0.503,
+   "pf": 1.634,
+   "max_dd": 31272,
+   "base_max_dd": 73099,
+   "payoff": 1.615,
+   "be_win": 0.3824,
+   "p": 0.29817018298170184,
+   "q_joint": 1.0,
+   "p_t": 0.29084228523040095,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 341,
+      "win": 0.5513,
+      "net": 107102,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 341,
+      "win": 0.5572,
+      "net": 115674,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 365,
+      "win": 0.4658,
+      "net": 39860,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 365,
+      "win": 0.4658,
+      "net": 51178,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 310,
+      "win": 0.4935,
+      "net": 72077,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": false
+     },
+     "tk": {
+      "trades": 310,
+      "win": 0.4968,
+      "net": 79469,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EGL-seq",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + Q:f_prev_range:le:q50 + L_skip_ens_tb_raw q0.1 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + Q:nifty_ret15:ge:q80 + L_skip_ens_bx1_raw q0.1 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + Q:rel_ret15:le:q20 + L_skip_hgb_tb_app q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 213798,
+   "net_tk": 248595,
+   "net_1x": 261438,
+   "net_per_lot": 213798,
+   "net_per_lot_trade": 150.7,
+   "trades": 1419,
+   "win": 0.6505,
+   "pf": 1.213,
+   "max_dd": 55295,
+   "base_max_dd": 73099,
+   "payoff": 0.652,
+   "be_win": 0.6054,
+   "p": 0.3397660233976602,
+   "q_joint": 1.0,
+   "p_t": 0.3330005065458183,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 751,
+      "win": 0.6099,
+      "net": 15189,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 751,
+      "win": 0.6178,
+      "net": 37019,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 356,
+      "win": 0.6713,
+      "net": 74547,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 356,
+      "win": 0.677,
+      "net": 80343,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 312,
+      "win": 0.7244,
+      "net": 124061,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 312,
+      "win": 0.7276,
+      "net": 131233,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-GL-ind",
+   "family": "C",
+   "recipe": "T1: app exit + Q:f_dist_low:le:q33 + L_skip_lr_app_raw q0.1 / T2: app exit + Q:nifty_ret15:ge:q80 + L_skip_nn_bx1_raw q0.1 / T3: app exit + Q:rel_ret15:le:q20 + L_skip_hgb_r15_app q0.35",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 203558,
+   "net_tk": 227942,
+   "net_1x": 236671,
+   "net_per_lot": 203558,
+   "net_per_lot_trade": 193.5,
+   "trades": 1052,
+   "win": 0.6663,
+   "pf": 1.379,
+   "max_dd": 47997,
+   "base_max_dd": 73099,
+   "payoff": 0.691,
+   "be_win": 0.5915,
+   "p": 0.3478652134786521,
+   "q_joint": 1.0,
+   "p_t": 0.34159762896815943,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 402,
+      "win": 0.6219,
+      "net": 37718,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 402,
+      "win": 0.6269,
+      "net": 45474,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 394,
+      "win": 0.6904,
+      "net": 72575,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 394,
+      "win": 0.6853,
+      "net": 87032,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 256,
+      "win": 0.6992,
+      "net": 93265,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 256,
+      "win": 0.6953,
+      "net": 95436,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX1-nb:E3|lock 500/500 tgt none stop none time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 500/500 tgt none stop none time 30|1ITM + F:b15_ge:4 / T2: E3|lock 500/500 tgt none stop none time 30|1ITM + F:b15_ge:4 / T3: E3|lock 500/500 tgt none stop none time 30|1ITM + F:b15_ge:4",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 202332,
+   "net_tk": 238674,
+   "net_1x": 251523,
+   "net_per_lot": 202332,
+   "net_per_lot_trade": 150.0,
+   "trades": 1349,
+   "win": 0.4744,
+   "pf": 1.42,
+   "max_dd": 28846,
+   "base_max_dd": 73099,
+   "payoff": 1.573,
+   "be_win": 0.3886,
+   "p": 0.36476352364763526,
+   "q_joint": 1.0,
+   "p_t": 0.3523935042378988,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 614,
+      "win": 0.4821,
+      "net": 79130,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 614,
+      "win": 0.4853,
+      "net": 94736,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 406,
+      "win": 0.468,
+      "net": 56763,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 406,
+      "win": 0.468,
+      "net": 69768,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 329,
+      "win": 0.4681,
+      "net": 66439,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": false
+     },
+     "tk": {
+      "trades": 329,
+      "win": 0.4711,
+      "net": 74170,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX3-nb:E3|lock 500/500 tgt none stop none time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 500/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.4 / T2: E3|lock 500/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.1 / T3: E3|lock 500/500 tgt none stop none time 30|1ITM + L_skip_lr_r30_raw q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 196112,
+   "net_tk": 243468,
+   "net_1x": 261678,
+   "net_per_lot": 196112,
+   "net_per_lot_trade": 110.2,
+   "trades": 1780,
+   "win": 0.4764,
+   "pf": 1.285,
+   "max_dd": 48152,
+   "base_max_dd": 73099,
+   "payoff": 1.413,
+   "be_win": 0.4145,
+   "p": 0.39966003399660033,
+   "q_joint": 1.0,
+   "p_t": 0.3845894869910442,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 694,
+      "win": 0.4986,
+      "net": 127752,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 694,
+      "win": 0.5043,
+      "net": 145628,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 575,
+      "win": 0.4487,
+      "net": 8368,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 575,
+      "win": 0.4487,
+      "net": 25715,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 511,
+      "win": 0.4775,
+      "net": 59992,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": false
+     },
+     "tk": {
+      "trades": 511,
+      "win": 0.4795,
+      "net": 72125,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  },
+  {
+   "id": "C-FX3-nb:E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+   "family": "C",
+   "recipe": "T1: E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM + L_skip_lr_r30_raw q0.4 / T2: E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM + L_skip_lr_r30_raw q0.1 / T3: E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM + L_skip_lr_r30_raw q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 195564,
+   "net_tk": 233365,
+   "net_1x": 247642,
+   "net_per_lot": 195564,
+   "net_per_lot_trade": 109.9,
+   "trades": 1780,
+   "win": 0.6713,
+   "pf": 1.214,
+   "max_dd": 50165,
+   "base_max_dd": 73099,
+   "payoff": 0.594,
+   "be_win": 0.6272,
+   "p": 0.3758624137586241,
+   "q_joint": 1.0,
+   "p_t": 0.36987420210121225,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 694,
+      "win": 0.683,
+      "net": 112371,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 694,
+      "win": 0.6888,
+      "net": 127864,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 575,
+      "win": 0.6678,
+      "net": 13940,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 575,
+      "win": 0.6696,
+      "net": 27545,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 511,
+      "win": 0.6595,
+      "net": 69253,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 511,
+      "win": 0.6614,
+      "net": 77956,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EGL-seq-nbL",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + Q:f_prev_range:le:q50 + L_skip_nn_tb_raw q0.15 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + Q:nifty_ret15:ge:q80 + L_skip_nn_r15_raw q0.1 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + Q:rel_ret15:le:q20 + L_skip_lr_app_app q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 166873,
+   "net_tk": 202523,
+   "net_1x": 215800,
+   "net_per_lot": 166873,
+   "net_per_lot_trade": 113.6,
+   "trades": 1469,
+   "win": 0.6508,
+   "pf": 1.154,
+   "max_dd": 103125,
+   "base_max_dd": 73099,
+   "payoff": 0.619,
+   "be_win": 0.6177,
+   "p": 0.5269473052694731,
+   "q_joint": 1.0,
+   "p_t": 0.5224982550423978,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 798,
+      "win": 0.6015,
+      "net": 13613,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 798,
+      "win": 0.609,
+      "net": 36202,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 363,
+      "win": 0.6804,
+      "net": 3224,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 363,
+      "win": 0.686,
+      "net": 9089,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 308,
+      "win": 0.7435,
+      "net": 150036,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 308,
+      "win": 0.7468,
+      "net": 157231,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EGL-seq-nbG",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + Q:f_wick:le:q80 + L_skip_nn_r15_app q0.1 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + Q:f_ret15:ge:q80 + L_skip_nn_r15_raw q0.1 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + Q:nifty_ret15:ge:q80 + L_skip_hgb_tb_app q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 163916,
+   "net_tk": 201982,
+   "net_1x": 216504,
+   "net_per_lot": 163916,
+   "net_per_lot_trade": 107.9,
+   "trades": 1519,
+   "win": 0.6557,
+   "pf": 1.143,
+   "max_dd": 104732,
+   "base_max_dd": 73099,
+   "payoff": 0.6,
+   "be_win": 0.6249,
+   "p": 0.5342465753424658,
+   "q_joint": 1.0,
+   "p_t": 0.5312189932409794,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 827,
+      "win": 0.6094,
+      "net": 2560,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 827,
+      "win": 0.6167,
+      "net": 26913,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 372,
+      "win": 0.6882,
+      "net": 14635,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 372,
+      "win": 0.6935,
+      "net": 20828,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 320,
+      "win": 0.7375,
+      "net": 146722,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 320,
+      "win": 0.7406,
+      "net": 154241,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EGL-ind-nbL",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + Q:f_dist_low:le:q33 + L_skip_hgb_r30_app q0.1 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + Q:nifty_ret15:ge:q80 + L_skip_lr_r15_raw q0.1 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + Q:rel_ret15:le:q20 + L_skip_ens_r15_app q0.25",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 150861,
+   "net_tk": 174386,
+   "net_1x": 183665,
+   "net_per_lot": 150861,
+   "net_per_lot_trade": 141.7,
+   "trades": 1065,
+   "win": 0.6732,
+   "pf": 1.177,
+   "max_dd": 99938,
+   "base_max_dd": 73099,
+   "payoff": 0.571,
+   "be_win": 0.6364,
+   "p": 0.5721427857214278,
+   "q_joint": 1.0,
+   "p_t": 0.5734838056276379,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 390,
+      "win": 0.6205,
+      "net": 15596,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 390,
+      "win": 0.6333,
+      "net": 26020,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 373,
+      "win": 0.6783,
+      "net": 4276,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 373,
+      "win": 0.6836,
+      "net": 10357,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 302,
+      "win": 0.7351,
+      "net": 130989,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 302,
+      "win": 0.7384,
+      "net": 138008,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EGL-ind",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + Q:f_dist_low:le:q33 + L_skip_lr_app_raw q0.1 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + Q:nifty_ret15:ge:q80 + L_skip_nn_bx1_raw q0.1 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + Q:rel_ret15:le:q20 + L_skip_hgb_r15_app q0.35",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 134606,
+   "net_tk": 157662,
+   "net_1x": 166691,
+   "net_per_lot": 134606,
+   "net_per_lot_trade": 129.8,
+   "trades": 1037,
+   "win": 0.6654,
+   "pf": 1.162,
+   "max_dd": 97994,
+   "base_max_dd": 73099,
+   "payoff": 0.584,
+   "be_win": 0.6312,
+   "p": 0.6233376662333766,
+   "q_joint": 1.0,
+   "p_t": 0.6246947559723588,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 402,
+      "win": 0.6095,
+      "net": 8450,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 402,
+      "win": 0.6219,
+      "net": 19319,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 379,
+      "win": 0.6755,
+      "net": 2294,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 379,
+      "win": 0.6807,
+      "net": 8573,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 256,
+      "win": 0.7383,
+      "net": 123862,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 256,
+      "win": 0.7422,
+      "net": 129770,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EG-seq",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + Q:f_prev_range:le:q50 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + Q:nifty_ret15:ge:q80 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + Q:rel_ret15:le:q20",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 132610,
+   "net_tk": 170922,
+   "net_1x": 185355,
+   "net_per_lot": 132610,
+   "net_per_lot_trade": 82.4,
+   "trades": 1610,
+   "win": 0.6416,
+   "pf": 1.11,
+   "max_dd": 97994,
+   "base_max_dd": 73099,
+   "payoff": 0.62,
+   "be_win": 0.6173,
+   "p": 0.6295370462953704,
+   "q_joint": 1.0,
+   "p_t": 0.6360330294509967,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 897,
+      "win": 0.5953,
+      "net": 9407,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 897,
+      "win": 0.6031,
+      "net": 33859,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 384,
+      "win": 0.6771,
+      "net": 3370,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 384,
+      "win": 0.6823,
+      "net": 9731,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 329,
+      "win": 0.7264,
+      "net": 119833,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 329,
+      "win": 0.7295,
+      "net": 127332,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EG-ind",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + Q:f_dist_low:le:q33 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + Q:nifty_ret15:ge:q80 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + Q:rel_ret15:le:q20",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 132115,
+   "net_tk": 157167,
+   "net_1x": 167046,
+   "net_per_lot": 132115,
+   "net_per_lot_trade": 116.2,
+   "trades": 1137,
+   "win": 0.6658,
+   "pf": 1.143,
+   "max_dd": 97994,
+   "base_max_dd": 73099,
+   "payoff": 0.574,
+   "be_win": 0.6354,
+   "p": 0.6255374462553744,
+   "q_joint": 1.0,
+   "p_t": 0.6308869410754732,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 424,
+      "win": 0.6085,
+      "net": 8912,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 424,
+      "win": 0.6203,
+      "net": 20104,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 384,
+      "win": 0.6771,
+      "net": 3370,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 384,
+      "win": 0.6823,
+      "net": 9731,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 329,
+      "win": 0.7264,
+      "net": 119833,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 329,
+      "win": 0.7295,
+      "net": 127332,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-GL-ind-nbG",
+   "family": "C",
+   "recipe": "T1: app exit + F:dte_ge:7 + L_skip_lr_app_raw q0.1 / T2: app exit + F:brk_ge:1.0 + L_skip_nn_bx1_raw q0.1 / T3: app exit + Q:nifty_ret15:ge:q67 + L_skip_hgb_r15_app q0.35",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 128266,
+   "net_tk": 167323,
+   "net_1x": 182166,
+   "net_per_lot": 128266,
+   "net_per_lot_trade": 113.9,
+   "trades": 1126,
+   "win": 0.6456,
+   "pf": 1.198,
+   "max_dd": 52128,
+   "base_max_dd": 73099,
+   "payoff": 0.658,
+   "be_win": 0.6033,
+   "p": 0.7447255274472553,
+   "q_joint": 1.0,
+   "p_t": 0.7411329609925874,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 570,
+      "win": 0.614,
+      "net": 11875,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 570,
+      "win": 0.6193,
+      "net": 34846,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 267,
+      "win": 0.6517,
+      "net": 623,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 267,
+      "win": 0.6442,
+      "net": 13875,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 289,
+      "win": 0.7024,
+      "net": 115768,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 289,
+      "win": 0.6955,
+      "net": 118601,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EG-seq-nbG",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + Q:f_wick:le:q80 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + Q:f_ret15:ge:q80 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + Q:nifty_ret15:ge:q80",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 124991,
+   "net_tk": 167547,
+   "net_1x": 183697,
+   "net_per_lot": 124991,
+   "net_per_lot_trade": 75.5,
+   "trades": 1655,
+   "win": 0.655,
+   "pf": 1.097,
+   "max_dd": 109127,
+   "base_max_dd": 73099,
+   "payoff": 0.578,
+   "be_win": 0.6338,
+   "p": 0.6517348265173483,
+   "q_joint": 1.0,
+   "p_t": 0.652863098512307,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 933,
+      "win": 0.6163,
+      "net": -1408,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 933,
+      "win": 0.6227,
+      "net": 26812,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 387,
+      "win": 0.6796,
+      "net": 2579,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 387,
+      "win": 0.6848,
+      "net": 9126,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 335,
+      "win": 0.7343,
+      "net": 123820,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 335,
+      "win": 0.7373,
+      "net": 131610,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-GL-seq-nbG",
+   "family": "C",
+   "recipe": "T1: app exit + F:dte_ge:7 + L_skip_nn_tb_app q0.45 / T2: app exit + F:brk_ge:1.0 + L_skip_nn_bx1_app q0.1 / T3: app exit + Q:nifty_ret15:ge:q67 + L_skip_ens_r15_app q0.3",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 114667,
+   "net_tk": 148746,
+   "net_1x": 165936,
+   "net_per_lot": 114667,
+   "net_per_lot_trade": 120.3,
+   "trades": 953,
+   "win": 0.6474,
+   "pf": 1.209,
+   "max_dd": 53129,
+   "base_max_dd": 73099,
+   "payoff": 0.658,
+   "be_win": 0.603,
+   "p": 0.7913208679132087,
+   "q_joint": 1.0,
+   "p_t": 0.7851618202781045,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": true,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 393,
+      "win": 0.6005,
+      "net": -8131,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 393,
+      "win": 0.6056,
+      "net": 9625,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 251,
+      "win": 0.6574,
+      "net": 2094,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 251,
+      "win": 0.6494,
+      "net": 13536,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 309,
+      "win": 0.699,
+      "net": 120704,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 309,
+      "win": 0.6926,
+      "net": 125585,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EGL-ind-nbE",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 90|2ITM + Q:f_dist_low:le:q33 + L_skip_lr_app_raw q0.1 / T2: E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM + Q:nifty_ret15:ge:q80 + L_skip_nn_bx1_raw q0.1 / T3: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + Q:rel_ret15:le:q20 + L_skip_hgb_r15_app q0.35",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 95014,
+   "net_tk": 117664,
+   "net_1x": 125741,
+   "net_per_lot": 95014,
+   "net_per_lot_trade": 92.2,
+   "trades": 1030,
+   "win": 0.6456,
+   "pf": 1.107,
+   "max_dd": 97994,
+   "base_max_dd": 73099,
+   "payoff": 0.607,
+   "be_win": 0.6221,
+   "p": 0.7304269573042695,
+   "q_joint": 1.0,
+   "p_t": 0.737216345202083,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 402,
+      "win": 0.6045,
+      "net": 5287,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 402,
+      "win": 0.6169,
+      "net": 18380,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 379,
+      "win": 0.6728,
+      "net": 2135,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 379,
+      "win": 0.6781,
+      "net": 8395,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 249,
+      "win": 0.6707,
+      "net": 87593,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 249,
+      "win": 0.6707,
+      "net": 90889,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EG-ind-nbE",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 90|2ITM + Q:f_dist_low:le:q33 / T2: E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM + Q:nifty_ret15:ge:q80 / T3: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + Q:rel_ret15:le:q20",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 82282,
+   "net_tk": 106278,
+   "net_1x": 114961,
+   "net_per_lot": 82282,
+   "net_per_lot_trade": 72.9,
+   "trades": 1129,
+   "win": 0.6439,
+   "pf": 1.083,
+   "max_dd": 97994,
+   "base_max_dd": 73099,
+   "payoff": 0.599,
+   "be_win": 0.6255,
+   "p": 0.7564243575642435,
+   "q_joint": 1.0,
+   "p_t": 0.7645525989546574,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 424,
+      "win": 0.6038,
+      "net": 5646,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 424,
+      "win": 0.6156,
+      "net": 19082,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 384,
+      "win": 0.6745,
+      "net": 3211,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 384,
+      "win": 0.6797,
+      "net": 9553,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 321,
+      "win": 0.6604,
+      "net": 73425,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 321,
+      "win": 0.6604,
+      "net": 77644,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EL-seq",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + L_skip_lr_tb_raw q0.45 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + L_skip_lr_r15_raw q0.1 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + L_skip_nn_r15_raw q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 81574,
+   "net_tk": 127460,
+   "net_1x": 143453,
+   "net_per_lot": 81574,
+   "net_per_lot_trade": 47.7,
+   "trades": 1710,
+   "win": 0.6532,
+   "pf": 1.054,
+   "max_dd": 152058,
+   "base_max_dd": 73099,
+   "payoff": 0.56,
+   "be_win": 0.6411,
+   "p": 0.7448255174482552,
+   "q_joint": 1.0,
+   "p_t": 0.7480983449145082,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 616,
+      "win": 0.6672,
+      "net": 88698,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": true
+     },
+     "tk": {
+      "trades": 616,
+      "win": 0.6753,
+      "net": 109193,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": true
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 582,
+      "win": 0.6409,
+      "net": -56728,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 582,
+      "win": 0.6478,
+      "net": -43076,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 512,
+      "win": 0.6504,
+      "net": 49603,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": false
+     },
+     "tk": {
+      "trades": 512,
+      "win": 0.6523,
+      "net": 61343,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EGL-ind-nbG",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + F:dte_ge:7 + L_skip_lr_app_raw q0.1 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + F:brk_ge:1.0 + L_skip_nn_bx1_raw q0.1 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + Q:nifty_ret15:ge:q67 + L_skip_hgb_r15_app q0.35",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 59149,
+   "net_tk": 97430,
+   "net_1x": 109749,
+   "net_per_lot": 59149,
+   "net_per_lot_trade": 53.3,
+   "trades": 1110,
+   "win": 0.6739,
+   "pf": 1.065,
+   "max_dd": 113408,
+   "base_max_dd": 73099,
+   "payoff": 0.515,
+   "be_win": 0.6599,
+   "p": 0.8145185481451854,
+   "q_joint": 1.0,
+   "p_t": 0.8209792926607848,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 569,
+      "win": 0.6467,
+      "net": -38142,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 569,
+      "win": 0.6555,
+      "net": -15044,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 252,
+      "win": 0.6627,
+      "net": -37363,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 252,
+      "win": 0.6746,
+      "net": -29055,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 289,
+      "win": 0.737,
+      "net": 134654,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 289,
+      "win": 0.7405,
+      "net": 141529,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EGL-seq-nbE",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 90|2ITM + Q:f_prev_range:le:q50 + L_skip_ens_tb_raw q0.1 / T2: E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM + Q:nifty_ret15:ge:q80 + L_skip_ens_bx1_raw q0.1 / T3: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + Q:f_dte:le:q80 + L_skip_lr_app_raw q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 50507,
+   "net_tk": 86493,
+   "net_1x": 99141,
+   "net_per_lot": 50507,
+   "net_per_lot_trade": 32.8,
+   "trades": 1542,
+   "win": 0.6213,
+   "pf": 1.039,
+   "max_dd": 88085,
+   "base_max_dd": 73099,
+   "payoff": 0.634,
+   "be_win": 0.6121,
+   "p": 0.8756124387561244,
+   "q_joint": 1.0,
+   "p_t": 0.8759959844850277,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 751,
+      "win": 0.6165,
+      "net": 7786,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 751,
+      "win": 0.6218,
+      "net": 32007,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 356,
+      "win": 0.6685,
+      "net": 73562,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": true
+     },
+     "tk": {
+      "trades": 356,
+      "win": 0.6742,
+      "net": 79354,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": true
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 435,
+      "win": 0.5908,
+      "net": -30841,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": false
+     },
+     "tk": {
+      "trades": 435,
+      "win": 0.5908,
+      "net": -24868,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EL-ind-nbL",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + L_skip_hgb_r30_app q0.1 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + L_skip_lr_r15_raw q0.1 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + L_skip_ens_r15_app q0.25",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 39412,
+   "net_tk": 97747,
+   "net_1x": 118719,
+   "net_per_lot": 39412,
+   "net_per_lot_trade": 18.2,
+   "trades": 2167,
+   "win": 0.6299,
+   "pf": 1.023,
+   "max_dd": 152058,
+   "base_max_dd": 73099,
+   "payoff": 0.601,
+   "be_win": 0.6247,
+   "p": 0.8442155784421558,
+   "q_joint": 1.0,
+   "p_t": 0.8468308159966589,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 1145,
+      "win": 0.6079,
+      "net": -6316,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 1145,
+      "win": 0.6157,
+      "net": 28115,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 582,
+      "win": 0.6409,
+      "net": -56728,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 582,
+      "win": 0.6478,
+      "net": -43076,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 440,
+      "win": 0.6727,
+      "net": 102456,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 440,
+      "win": 0.675,
+      "net": 112708,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EG-ind-nbG",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + F:dte_ge:7 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + F:brk_ge:1.0 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + Q:nifty_ret15:ge:q67",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 30397,
+   "net_tk": 70889,
+   "net_1x": 84024,
+   "net_per_lot": 30397,
+   "net_per_lot_trade": 25.2,
+   "trades": 1205,
+   "win": 0.6697,
+   "pf": 1.03,
+   "max_dd": 111250,
+   "base_max_dd": 73099,
+   "payoff": 0.508,
+   "be_win": 0.6632,
+   "p": 0.8677132286771323,
+   "q_joint": 1.0,
+   "p_t": 0.8715728683426751,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 579,
+      "win": 0.6459,
+      "net": -35933,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 579,
+      "win": 0.6546,
+      "net": -12398,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 253,
+      "win": 0.664,
+      "net": -35381,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 253,
+      "win": 0.6759,
+      "net": -27065,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 373,
+      "win": 0.7105,
+      "net": 101711,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 373,
+      "win": 0.7131,
+      "net": 110352,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EL-seq-nbL",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + L_skip_lr_bx1_raw q0.5 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + L_skip_ens_r15_raw q0.1 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + L_skip_lr_app_app q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 12803,
+   "net_tk": 52817,
+   "net_1x": 67162,
+   "net_per_lot": 12803,
+   "net_per_lot_trade": 8.5,
+   "trades": 1514,
+   "win": 0.6513,
+   "pf": 1.009,
+   "max_dd": 159186,
+   "base_max_dd": 73099,
+   "payoff": 0.54,
+   "be_win": 0.6492,
+   "p": 0.8758124187581242,
+   "q_joint": 1.0,
+   "p_t": 0.8765108608081161,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 442,
+      "win": 0.6719,
+      "net": 46458,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 442,
+      "win": 0.6833,
+      "net": 61332,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 566,
+      "win": 0.6325,
+      "net": -85981,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 566,
+      "win": 0.6378,
+      "net": -72493,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 506,
+      "win": 0.6542,
+      "net": 52327,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": false
+     },
+     "tk": {
+      "trades": 506,
+      "win": 0.6561,
+      "net": 63978,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EL-ind",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM + L_skip_lr_app_raw q0.1 / T2: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + L_skip_nn_bx1_raw q0.1 / T3: E3|lock 1500/500 tgt none stop none time 90|1ITM + L_skip_hgb_r15_app q0.35",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 514,
+   "net_tk": 58710,
+   "net_1x": 79518,
+   "net_per_lot": 514,
+   "net_per_lot_trade": 0.2,
+   "trades": 2143,
+   "win": 0.6244,
+   "pf": 1.0,
+   "max_dd": 147266,
+   "base_max_dd": 73099,
+   "payoff": 0.602,
+   "be_win": 0.6243,
+   "p": 0.896010398960104,
+   "q_joint": 1.0,
+   "p_t": 0.9011787582900427,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 1154,
+      "win": 0.6066,
+      "net": -16754,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 1154,
+      "win": 0.6144,
+      "net": 18255,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 603,
+      "win": 0.6401,
+      "net": -64474,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 603,
+      "win": 0.6468,
+      "net": -50106,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 386,
+      "win": 0.6528,
+      "net": 81742,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": true
+     },
+     "tk": {
+      "trades": 386,
+      "win": 0.6554,
+      "net": 90561,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": true
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EG-seq-nbE",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 90|2ITM + Q:f_prev_range:le:q50 / T2: E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM + Q:nifty_ret15:ge:q80 / T3: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + Q:f_dte:le:q80",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": -45101,
+   "net_tk": -5666,
+   "net_1x": 8589,
+   "net_per_lot": -45101,
+   "net_per_lot_trade": -25.8,
+   "trades": 1747,
+   "win": 0.6102,
+   "pf": 0.97,
+   "max_dd": 118279,
+   "base_max_dd": 73099,
+   "payoff": 0.62,
+   "be_win": 0.6174,
+   "p": 0.9559044095590441,
+   "q_joint": 1.0,
+   "p_t": 0.9536558958439941,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 897,
+      "win": 0.5987,
+      "net": -2124,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 897,
+      "win": 0.6042,
+      "net": 24741,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 384,
+      "win": 0.6745,
+      "net": 3211,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 384,
+      "win": 0.6797,
+      "net": 9553,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 466,
+      "win": 0.5794,
+      "net": -46188,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": false
+     },
+     "tk": {
+      "trades": 466,
+      "win": 0.5794,
+      "net": -39960,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EL-seq-nbE",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 90|2ITM + L_skip_lr_bx1_raw q0.55 / T2: E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM + L_skip_lr_r15_raw q0.1 / T3: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + L_skip_ens_r15_raw q0.1",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": -52218,
+   "net_tk": -14252,
+   "net_1x": -2240,
+   "net_per_lot": -52218,
+   "net_per_lot_trade": -35.7,
+   "trades": 1461,
+   "win": 0.6311,
+   "pf": 0.965,
+   "max_dd": 175563,
+   "base_max_dd": 73099,
+   "payoff": 0.564,
+   "be_win": 0.6393,
+   "p": 0.943005699430057,
+   "q_joint": 1.0,
+   "p_t": 0.9406652301559117,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 380,
+      "win": 0.6763,
+      "net": 38729,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 380,
+      "win": 0.6842,
+      "net": 53724,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 582,
+      "win": 0.6392,
+      "net": -55625,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 582,
+      "win": 0.646,
+      "net": -42001,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 499,
+      "win": 0.5872,
+      "net": -35322,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": false
+     },
+     "tk": {
+      "trades": 499,
+      "win": 0.5892,
+      "net": -25974,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  },
+  {
+   "id": "C-WF-EL-ind-nbE",
+   "family": "C",
+   "recipe": "T1: E5|app ladder+BE10+lock 1000/500 stop 10% time 90|2ITM + L_skip_lr_app_raw q0.1 / T2: E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM + L_skip_nn_bx1_raw q0.1 / T3: E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM + L_skip_hgb_r15_app q0.35",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": -61831,
+   "net_tk": -2470,
+   "net_1x": 17202,
+   "net_per_lot": -61831,
+   "net_per_lot_trade": -29.0,
+   "trades": 2133,
+   "win": 0.6156,
+   "pf": 0.966,
+   "max_dd": 147266,
+   "base_max_dd": 73099,
+   "payoff": 0.604,
+   "be_win": 0.6236,
+   "p": 0.9595040495950405,
+   "q_joint": 1.0,
+   "p_t": 0.9567163471627114,
+   "q_t_info": 1.0,
+   "neighbours_ok": false,
+   "dd_ok": false,
+   "blocks": {
+    "T1": {
+     "s2": {
+      "trades": 1154,
+      "win": 0.6109,
+      "net": -29977,
+      "base_win": 0.6174,
+      "base_net": 57166,
+      "goal": false
+     },
+     "tk": {
+      "trades": 1154,
+      "win": 0.617,
+      "net": 7499,
+      "base_win": 0.6223,
+      "base_net": 87153,
+      "goal": false
+     }
+    },
+    "T2": {
+     "s2": {
+      "trades": 603,
+      "win": 0.6385,
+      "net": -63372,
+      "base_win": 0.6472,
+      "base_net": 52414,
+      "goal": false
+     },
+     "tk": {
+      "trades": 603,
+      "win": 0.6451,
+      "net": -49032,
+      "base_win": 0.6488,
+      "base_net": 78047,
+      "goal": false
+     }
+    },
+    "T3": {
+     "s2": {
+      "trades": 376,
+      "win": 0.5931,
+      "net": 31517,
+      "base_win": 0.6234,
+      "base_net": 63906,
+      "goal": false
+     },
+     "tk": {
+      "trades": 376,
+      "win": 0.5957,
+      "net": 39063,
+      "base_win": 0.6216,
+      "base_net": 78038,
+      "goal": false
+     }
+    }
+   }
+  }
+ ],
+ "per_block_choices": {
+  "C-WF-EG-ind": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": "Q:f_dist_low:le:q33",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": "Q:rel_ret15:le:q20",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-WF-EG-ind-nbE": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 90|2ITM",
+    "gate": "Q:f_dist_low:le:q33",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:rel_ret15:le:q20",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-WF-EG-ind-nbG": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": "F:dte_ge:7",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "F:brk_ge:1.0",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": "Q:nifty_ret15:ge:q67",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-WF-EG-seq": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": "Q:f_prev_range:le:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": "Q:rel_ret15:le:q20",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-WF-EG-seq-nbE": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 90|2ITM",
+    "gate": "Q:f_prev_range:le:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:f_dte:le:q80",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-WF-EG-seq-nbG": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": "Q:f_wick:le:q80",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:f_ret15:ge:q80",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-WF-EL-ind": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": null,
+    "skip": "L_skip_lr_app_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.3355796305666743
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": null,
+    "skip": "L_skip_nn_bx1_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.45497584727770507
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": null,
+    "skip": "L_skip_hgb_r15_app",
+    "skip_q": 0.35,
+    "skip_cut": 0.41011944249804283
+   }
+  },
+  "C-WF-EL-ind-nbE": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 90|2ITM",
+    "gate": null,
+    "skip": "L_skip_lr_app_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.3355796305666743
+   },
+   "T2": {
+    "exit": "E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": null,
+    "skip": "L_skip_nn_bx1_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.45497584727770507
+   },
+   "T3": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": null,
+    "skip": "L_skip_hgb_r15_app",
+    "skip_q": 0.35,
+    "skip_cut": 0.41011944249804283
+   }
+  },
+  "C-WF-EL-ind-nbL": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": null,
+    "skip": "L_skip_hgb_r30_app",
+    "skip_q": 0.1,
+    "skip_cut": 0.12990221892365228
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r15_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37200123913549943
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": null,
+    "skip": "L_skip_ens_r15_app",
+    "skip_q": 0.25,
+    "skip_cut": 0.3188489684813538
+   }
+  },
+  "C-WF-EL-seq": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": null,
+    "skip": "L_skip_lr_tb_raw",
+    "skip_q": 0.45,
+    "skip_cut": 0.3782258694355566
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r15_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.3719963221492521
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": null,
+    "skip": "L_skip_nn_r15_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37068254380299925
+   }
+  },
+  "C-WF-EL-seq-nbE": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 90|2ITM",
+    "gate": null,
+    "skip": "L_skip_lr_bx1_raw",
+    "skip_q": 0.55,
+    "skip_cut": 0.5751010951445737
+   },
+   "T2": {
+    "exit": "E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r15_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.3719963221492521
+   },
+   "T3": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": null,
+    "skip": "L_skip_ens_r15_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.38979920085254977
+   }
+  },
+  "C-WF-EL-seq-nbL": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": null,
+    "skip": "L_skip_lr_bx1_raw",
+    "skip_q": 0.5,
+    "skip_cut": 0.566734193025238
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": null,
+    "skip": "L_skip_ens_r15_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.35575717546726
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_app_app",
+    "skip_q": 0.1,
+    "skip_cut": 0.4894246110242396
+   }
+  },
+  "C-WF-GL-ind": {
+   "T1": {
+    "exit": null,
+    "gate": "Q:f_dist_low:le:q33",
+    "skip": "L_skip_lr_app_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.3355796305666743
+   },
+   "T2": {
+    "exit": null,
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": "L_skip_nn_bx1_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.45497584727770507
+   },
+   "T3": {
+    "exit": null,
+    "gate": "Q:rel_ret15:le:q20",
+    "skip": "L_skip_hgb_r15_app",
+    "skip_q": 0.35,
+    "skip_cut": 0.41011944249804283
+   }
+  },
+  "C-WF-GL-ind-nbG": {
+   "T1": {
+    "exit": null,
+    "gate": "F:dte_ge:7",
+    "skip": "L_skip_lr_app_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.3355796305666743
+   },
+   "T2": {
+    "exit": null,
+    "gate": "F:brk_ge:1.0",
+    "skip": "L_skip_nn_bx1_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.45497584727770507
+   },
+   "T3": {
+    "exit": null,
+    "gate": "Q:nifty_ret15:ge:q67",
+    "skip": "L_skip_hgb_r15_app",
+    "skip_q": 0.35,
+    "skip_cut": 0.41011944249804283
+   }
+  },
+  "C-WF-GL-ind-nbL": {
+   "T1": {
+    "exit": null,
+    "gate": "Q:f_dist_low:le:q33",
+    "skip": "L_skip_hgb_r30_app",
+    "skip_q": 0.1,
+    "skip_cut": 0.12990221892365228
+   },
+   "T2": {
+    "exit": null,
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": "L_skip_lr_r15_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37200123913549943
+   },
+   "T3": {
+    "exit": null,
+    "gate": "Q:rel_ret15:le:q20",
+    "skip": "L_skip_ens_r15_app",
+    "skip_q": 0.25,
+    "skip_cut": 0.3188489684813538
+   }
+  },
+  "C-WF-GL-seq": {
+   "T1": {
+    "exit": null,
+    "gate": "Q:f_dist_low:le:q33",
+    "skip": "L_skip_lr_bx1_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.45745647166686715
+   },
+   "T2": {
+    "exit": null,
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": "L_skip_lr_bx1_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.5136981563831386
+   },
+   "T3": {
+    "exit": null,
+    "gate": "Q:rel_ret15:le:q20",
+    "skip": "L_skip_ens_bx1_raw",
+    "skip_q": 0.15,
+    "skip_cut": 0.7263287193302986
+   }
+  },
+  "C-WF-GL-seq-nbG": {
+   "T1": {
+    "exit": null,
+    "gate": "F:dte_ge:7",
+    "skip": "L_skip_nn_tb_app",
+    "skip_q": 0.45,
+    "skip_cut": 0.4935926466831429
+   },
+   "T2": {
+    "exit": null,
+    "gate": "F:brk_ge:1.0",
+    "skip": "L_skip_nn_bx1_app",
+    "skip_q": 0.1,
+    "skip_cut": 0.5624406065555259
+   },
+   "T3": {
+    "exit": null,
+    "gate": "Q:nifty_ret15:ge:q67",
+    "skip": "L_skip_ens_r15_app",
+    "skip_q": 0.3,
+    "skip_cut": 0.4182167103537183
+   }
+  },
+  "C-WF-GL-seq-nbL": {
+   "T1": {
+    "exit": null,
+    "gate": "Q:f_dist_low:le:q33",
+    "skip": "L_skip_nn_bx1_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.42265014420516034
+   },
+   "T2": {
+    "exit": null,
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": "L_skip_ens_bx1_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.7146860324851194
+   },
+   "T3": {
+    "exit": null,
+    "gate": "Q:rel_ret15:le:q20",
+    "skip": "L_skip_lr_r15_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.39762280759596275
+   }
+  },
+  "C-WF-EGL-ind": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": "Q:f_dist_low:le:q33",
+    "skip": "L_skip_lr_app_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.3355796305666743
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": "L_skip_nn_bx1_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.45497584727770507
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": "Q:rel_ret15:le:q20",
+    "skip": "L_skip_hgb_r15_app",
+    "skip_q": 0.35,
+    "skip_cut": 0.41011944249804283
+   }
+  },
+  "C-WF-EGL-ind-nbE": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 90|2ITM",
+    "gate": "Q:f_dist_low:le:q33",
+    "skip": "L_skip_lr_app_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.3355796305666743
+   },
+   "T2": {
+    "exit": "E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": "L_skip_nn_bx1_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.45497584727770507
+   },
+   "T3": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:rel_ret15:le:q20",
+    "skip": "L_skip_hgb_r15_app",
+    "skip_q": 0.35,
+    "skip_cut": 0.41011944249804283
+   }
+  },
+  "C-WF-EGL-ind-nbG": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": "F:dte_ge:7",
+    "skip": "L_skip_lr_app_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.3355796305666743
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "F:brk_ge:1.0",
+    "skip": "L_skip_nn_bx1_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.45497584727770507
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": "Q:nifty_ret15:ge:q67",
+    "skip": "L_skip_hgb_r15_app",
+    "skip_q": 0.35,
+    "skip_cut": 0.41011944249804283
+   }
+  },
+  "C-WF-EGL-ind-nbL": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": "Q:f_dist_low:le:q33",
+    "skip": "L_skip_hgb_r30_app",
+    "skip_q": 0.1,
+    "skip_cut": 0.12990221892365228
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": "L_skip_lr_r15_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37200123913549943
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": "Q:rel_ret15:le:q20",
+    "skip": "L_skip_ens_r15_app",
+    "skip_q": 0.25,
+    "skip_cut": 0.3188489684813538
+   }
+  },
+  "C-WF-EGL-seq": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": "Q:f_prev_range:le:q50",
+    "skip": "L_skip_ens_tb_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.33329261614927763
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": "L_skip_ens_bx1_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.7156723566820171
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": "Q:rel_ret15:le:q20",
+    "skip": "L_skip_hgb_tb_app",
+    "skip_q": 0.1,
+    "skip_cut": 0.2823970114770158
+   }
+  },
+  "C-WF-EGL-seq-nbE": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 90|2ITM",
+    "gate": "Q:f_prev_range:le:q50",
+    "skip": "L_skip_ens_tb_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.33329261614927763
+   },
+   "T2": {
+    "exit": "E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": "L_skip_ens_bx1_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.7156723566820171
+   },
+   "T3": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:f_dte:le:q80",
+    "skip": "L_skip_lr_app_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.44102363709696624
+   }
+  },
+  "C-WF-EGL-seq-nbG": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": "Q:f_wick:le:q80",
+    "skip": "L_skip_nn_r15_app",
+    "skip_q": 0.1,
+    "skip_cut": 0.3541284702576176
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:f_ret15:ge:q80",
+    "skip": "L_skip_nn_r15_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.3767505353071362
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": "L_skip_hgb_tb_app",
+    "skip_q": 0.1,
+    "skip_cut": 0.2830134546247199
+   }
+  },
+  "C-WF-EGL-seq-nbL": {
+   "T1": {
+    "exit": "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+    "gate": "Q:f_prev_range:le:q50",
+    "skip": "L_skip_nn_tb_raw",
+    "skip_q": 0.15,
+    "skip_cut": 0.3510024156442646
+   },
+   "T2": {
+    "exit": "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+    "gate": "Q:nifty_ret15:ge:q80",
+    "skip": "L_skip_nn_r15_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37533318990002035
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+    "gate": "Q:rel_ret15:le:q20",
+    "skip": "L_skip_lr_app_app",
+    "skip_q": 0.1,
+    "skip_cut": 0.5449420650650647
+   }
+  },
+  "C-FX1": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX1-nb:E3|lock 500/500 tgt none stop none time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 500/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 500/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 500/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX1-nb:E3|lock 1500/500 tgt none stop none time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX1-nb:E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX1-nb:E3|lock 1000/500 tgt none stop 30% time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX1-nb:E3|lock 1000/500 tgt none stop none time 45|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 45|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 45|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 45|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX1-nb:F:b15_ge:3": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:3",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:3",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:3",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX1-nb:F:b15_ge:5": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:5",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:5",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:5",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX2": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX2-nb:E3|lock 500/500 tgt none stop none time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 500/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 500/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 500/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX2-nb:E3|lock 1500/500 tgt none stop none time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX2-nb:E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX2-nb:E3|lock 1000/500 tgt none stop 30% time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX2-nb:E3|lock 1000/500 tgt none stop none time 45|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 45|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 45|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 45|1ITM",
+    "gate": "Q:nifty_ret15:ge:q50",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX2-nb:Q:nifty_ret15:ge:q33": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q33",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q33",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q33",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX2-nb:Q:nifty_ret15:ge:q67": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q67",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q67",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "Q:nifty_ret15:ge:q67",
+    "skip": null,
+    "skip_q": null,
+    "skip_cut": null
+   }
+  },
+  "C-FX3": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX3-nb:E3|lock 500/500 tgt none stop none time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 500/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 500/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 500/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX3-nb:E3|lock 1500/500 tgt none stop none time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX3-nb:E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX3-nb:E3|lock 1000/500 tgt none stop 30% time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX3-nb:E3|lock 1000/500 tgt none stop none time 45|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 45|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 45|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 45|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX3-nb:skip_q-0.05": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.35,
+    "skip_cut": 0.3763852129538559
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.05,
+    "skip_cut": 0.3571162241432646
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.05,
+    "skip_cut": 0.36995289047762286
+   }
+  },
+  "C-FX3-nb:skip_q+0.05": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.45,
+    "skip_cut": 0.39153417520710626
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.15,
+    "skip_cut": 0.3852005543395516
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": null,
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.15,
+    "skip_cut": 0.39760466628432095
+   }
+  },
+  "C-FX4": {
+   "T1": {
+    "exit": null,
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": null,
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": null,
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX4-nb:F:b15_ge:3": {
+   "T1": {
+    "exit": null,
+    "gate": "F:b15_ge:3",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": null,
+    "gate": "F:b15_ge:3",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": null,
+    "gate": "F:b15_ge:3",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX4-nb:F:b15_ge:5": {
+   "T1": {
+    "exit": null,
+    "gate": "F:b15_ge:5",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": null,
+    "gate": "F:b15_ge:5",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": null,
+    "gate": "F:b15_ge:5",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX4-nb:skip_q-0.05": {
+   "T1": {
+    "exit": null,
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.35,
+    "skip_cut": 0.3763852129538559
+   },
+   "T2": {
+    "exit": null,
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.05,
+    "skip_cut": 0.3571162241432646
+   },
+   "T3": {
+    "exit": null,
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.05,
+    "skip_cut": 0.36995289047762286
+   }
+  },
+  "C-FX4-nb:skip_q+0.05": {
+   "T1": {
+    "exit": null,
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.45,
+    "skip_cut": 0.39153417520710626
+   },
+   "T2": {
+    "exit": null,
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.15,
+    "skip_cut": 0.3852005543395516
+   },
+   "T3": {
+    "exit": null,
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.15,
+    "skip_cut": 0.39760466628432095
+   }
+  },
+  "C-FX5": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX5-nb:E3|lock 500/500 tgt none stop none time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 500/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 500/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 500/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX5-nb:E3|lock 1500/500 tgt none stop none time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 1500/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX5-nb:E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt Rs1500 stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX5-nb:E3|lock 1000/500 tgt none stop 30% time 30|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX5-nb:E3|lock 1000/500 tgt none stop none time 45|1ITM": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 45|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 45|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 45|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX5-nb:F:b15_ge:3": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:3",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:3",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:3",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX5-nb:F:b15_ge:5": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:5",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.4,
+    "skip_cut": 0.3853855293594237
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:5",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.37527150232929257
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:5",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.1,
+    "skip_cut": 0.387274462959574
+   }
+  },
+  "C-FX5-nb:skip_q-0.05": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.35,
+    "skip_cut": 0.3763852129538559
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.05,
+    "skip_cut": 0.3571162241432646
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.05,
+    "skip_cut": 0.36995289047762286
+   }
+  },
+  "C-FX5-nb:skip_q+0.05": {
+   "T1": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.45,
+    "skip_cut": 0.39153417520710626
+   },
+   "T2": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.15,
+    "skip_cut": 0.3852005543395516
+   },
+   "T3": {
+    "exit": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+    "gate": "F:b15_ge:4",
+    "skip": "L_skip_lr_r30_raw",
+    "skip_q": 0.15,
+    "skip_cut": 0.39760466628432095
+   }
+  }
+ },
+ "e_rank_top3": {
+  "T1": [
+   "E5|app ladder+BE10+lock 1000/500 stop 10% time 60|2ITM",
+   "E5|app ladder+BE10+lock 1000/500 stop 10% time 90|2ITM",
+   "E3|lock 1000/500 tgt Rs3000 stop 15% time 30|2ITM"
+  ],
+  "T2": [
+   "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+   "E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM",
+   "E2|trail 30/20 stop none time 90 tgt Rs2000|2ITM"
+  ],
+  "T3": [
+   "E3|lock 1500/500 tgt none stop none time 90|1ITM",
+   "E2|trail 20/10 stop none time 90 tgt Rs2000|2ITM",
+   "E2|trail 30/10 stop none time 90 tgt Rs2000|2ITM"
+  ]
+ },
+ "g_best8": {
+  "T1": [
+   "Q:f_dist_low:le:q33",
+   "F:dte_ge:7",
+   "Q:f_prev_range:le:q50",
+   "F:b5_le:2",
+   "F:brk_ge:1.2",
+   "Q:nifty_ret15:le:q20",
+   "F:wick_lt:0.35",
+   "Q:f_day_range:le:q33"
+  ],
+  "T2": [
+   "Q:nifty_ret15:ge:q80",
+   "F:brk_ge:1.0",
+   "Q:f_prev_range:le:q67",
+   "Q:rel_ret15:le:q20",
+   "Q:f_gap:ge:q50",
+   "Q:f_ret15:ge:q80",
+   "Q:f_oi_opp_chg15:ge:q80",
+   "Q:f_dist_low:le:q50"
+  ],
+  "T3": [
+   "Q:rel_ret15:le:q20",
+   "Q:nifty_ret15:ge:q67",
+   "F:b15_ge:4",
+   "Q:f_wick:le:q80",
+   "F:b5_ge:3",
+   "Q:f_gap:ge:q33",
+   "Q:f_vix_chg:ge:q33",
+   "Q:f_oi_opp_chg15:ge:q67"
+  ]
+ },
+ "l_rank_top3": {
+  "T1": [
+   [
+    "L_skip_lr_app_raw",
+    0.1,
+    0.3355796305666743
+   ],
+   [
+    "L_skip_hgb_r30_app",
+    0.1,
+    0.12990221892365228
+   ],
+   [
+    "L_skip_ens_app_raw",
+    0.1,
+    0.281746032147096
+   ]
+  ],
+  "T2": [
+   [
+    "L_skip_nn_bx1_raw",
+    0.1,
+    0.45497584727770507
+   ],
+   [
+    "L_skip_lr_r15_raw",
+    0.1,
+    0.37200123913549943
+   ],
+   [
+    "L_skip_ens_bx1_raw",
+    0.1,
+    0.4905592989127472
+   ]
+  ],
+  "T3": [
+   [
+    "L_skip_hgb_r15_app",
+    0.35,
+    0.41011944249804283
+   ],
+   [
+    "L_skip_ens_r15_app",
+    0.25,
+    0.3188489684813538
+   ],
+   [
+    "L_skip_ens_r15_raw",
+    0.1,
+    0.3897870373321059
+   ]
+  ]
+ },
+ "parity": {
+  "order": {
+   "rows": 3014,
+   "same_key": 3014,
+   "e_und_in_line": 631,
+   "e_bse_flag_wrong": 846,
+   "e_base2_eq_net2t": 3014,
+   "e_base1_eq_net1": 3014
+  },
+  "E": {
+   "rows": 1746,
+   "ticks_only_mismatch": 0,
+   "first": [],
+   "bse_fix_net_tk_change": {
+    "mean": -267.9,
+    "min": -4248,
+    "max": 2738
+   },
+   "goal_tk_after_fix": [
+    "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "E3|lock 1000/500 tgt none stop none time 30|1ITM"
+   ],
+   "goal_tk_in_E": [
+    "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "E3|lock 1000/500 tgt none stop none time 30|1ITM"
+   ]
+  },
+  "G": {
+   "rows": 502,
+   "mismatch": 0,
+   "first": []
+  },
+  "L_own_2x": {
+   "rows": 80,
+   "mismatch": 0,
+   "first": []
+  }
+ }
+}
