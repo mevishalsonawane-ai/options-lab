@@ -38,6 +38,9 @@ class UpkeepTest {
         // 1 Dec 2026: the R52 step-lock exit's switch is never carried (on takes the PIN); only its "off" is.
         assertFalse(Upkeep.carried("r52StepLock.on"))
         assertTrue(Upkeep.carried("armsR52StepLockOff"))
+        // 1 Dec 2026: R51 V3's switch is never carried (on takes the PIN); only its "off" is.
+        assertFalse(Upkeep.carried("r51V3.on"))
+        assertTrue(Upkeep.carried("armsR51V3Off"))
     }
 
     @Test fun theDayLockNeverTravels() {

@@ -139,6 +139,8 @@ class IraAlgoApp : Application() {
         com.optionslab.app.data.WickAbsorptionGate.init(this)
         // 1 Dec 2026 (Boss's exception): the R52 step-lock exit's switch (off by default), read in the background.
         com.optionslab.app.data.R52StepLockExit.init(this)
+        // 1 Dec 2026 (Boss's exception): R51 V3's switch (step lock 45 + breadth gate; off by default), read in the background.
+        com.optionslab.app.data.R51V3Exit.init(this)
         // 20 Nov 2026 (audit B5): the order count check on live entries (shadow by default), its switch read in the background.
         com.optionslab.app.data.OrderCountCheck.init(this)
         // 19 Nov (Boss's choice): the four automatic stops on R51, R72 and Liquidity, read in the background (his one-time choice after).

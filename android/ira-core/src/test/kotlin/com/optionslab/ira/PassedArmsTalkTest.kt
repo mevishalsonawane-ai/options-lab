@@ -207,4 +207,14 @@ class PassedArmsTalkTest {
         assertFalse("step-lock exit" in PassedArmsTalk.armWords(oov))
         assertFalse("step-lock exit" in PassedArmsTalk.armWords(arm.copy(r52StepLock = true)))
     }
+
+    /** 1 Dec 2026 (Boss's exception): R51 V3 is said, labelled, while it is on - never for another arm, never when off. */
+    @Test fun r51V3IsSaidLabelledWhileOn() {
+        val on = PassedArmsTalk.armWords(arm.copy(r51V3 = true))
+        assertTrue("failed gates, Boss's exception" in on && com.optionslab.engine.orb.R51V3.RULE in on && com.optionslab.engine.orb.R51V3.RECORD in on, on)
+        val short = PassedArmsTalk.armWords(arm.copy(r51V3 = true), full = false)
+        assertTrue(com.optionslab.engine.orb.R51V3.LABEL in short && com.optionslab.engine.orb.R51V3.RECORD !in short, short)
+        assertFalse("R51 V3" in PassedArmsTalk.armWords(arm))
+        assertFalse("R51 V3" in PassedArmsTalk.armWords(arm.copy(source = OovArm.SOURCE, r51V3 = true)))
+    }
 }

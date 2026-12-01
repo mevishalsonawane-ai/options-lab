@@ -338,4 +338,22 @@ class PassedArmRowsTest {
             org.junit.Assert.assertTrue(passedExplanation(DonchianArm.SOURCE, v).none { "R52 step-lock exit" in it })
         } finally { com.optionslab.app.data.R52StepLockExit.resetForTest(on = false) }
     }
+
+    /** 1 Dec 2026 (Boss's exception): R51's row and dialog say R51 V3, labelled, while it is on - never another arm's. */
+    @Test fun r51sRowAndDialogSayR51V3WhileOn() {
+        val v = PassedArmsHost.View(armed = mapOf(DonchianArm.SOURCE to true))
+        val label = com.optionslab.engine.orb.R51V3.LABEL
+        com.optionslab.app.data.R51V3Exit.resetForTest(on = false)
+        org.junit.Assert.assertTrue(passedExplanation(DonchianArm.SOURCE, v).none { "R51 V3" in it })
+        org.junit.Assert.assertFalse("R51 V3" in passedStatusLine(DonchianArm.SOURCE, v))
+        com.optionslab.app.data.R51V3Exit.resetForTest(on = true)
+        try {
+            org.junit.Assert.assertTrue(passedExplanation(DonchianArm.SOURCE, v).any { label in it && com.optionslab.engine.orb.R51V3.RECORD in it &&
+                "failed gates, Boss's exception" in it })
+            org.junit.Assert.assertTrue(passedStatusLine(DonchianArm.SOURCE, v).endsWith("$label on"))
+            org.junit.Assert.assertFalse("R51 V3" in passedStatusLine(OovArm.SOURCE, v))
+            org.junit.Assert.assertTrue(passedExplanation(OovArm.SOURCE, v).none { "R51 V3" in it })
+            org.junit.Assert.assertTrue(passedExplanation(BreadthDonchianArm.SOURCE, v).none { "R51 V3" in it })
+        } finally { com.optionslab.app.data.R51V3Exit.resetForTest(on = false) }
+    }
 }

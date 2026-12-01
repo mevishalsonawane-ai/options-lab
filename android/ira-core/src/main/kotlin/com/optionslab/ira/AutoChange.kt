@@ -363,6 +363,8 @@ object AutoChange {
                 else if (c.target == CHEAPER_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
                 // 1 Dec 2026: the R52 step-lock exit ([R52_STEP_LOCK_TARGET]) holds live trades past R52's own exits: on raises risk, off lowers it.
                 else if (c.target == R52_STEP_LOCK_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
+                // 1 Dec 2026: R51 V3 ([R51_V3_TARGET]) holds live trades with a wider stop and longer than R51's own exits: on raises risk.
+                else if (c.target == R51_V3_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
                 else if (c.target == W20_TARGET) Risk.NEUTRAL_SHADOW
                 else if (c.target == BOOK_PRICE_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER } else if (c.to == ON) Risk.LOWER else Risk.RAISE
             // 18 Oct: an arm's own live switch on lets its live entries go (adds live risk); off keeps it on paper.
@@ -1099,6 +1101,23 @@ object AutoChange {
         else "R52 Open outside value's new trades keep its own exits (paper and live)",
         Evidence(0, 0.0, AgentLessons.Confidence.WEAK), if (on) Risk.RAISE else Risk.LOWER, Scope.LIVE,
         what = "R52 step-lock exit, paper and live (failed gates, Boss's exception, 1 Dec)")
+
+    /** 1 Dec 2026: the target of R51 V3, step lock 45 + breadth gate ([r51V3]). */
+    const val R51_V3_TARGET = "filter:r51_v3"
+
+    /**
+     * 1 Dec 2026 (Boss's exception, failed gates: "Live, owner exception"): R51 Donchian 20's new breaks, paper and live, are taken only when
+     * 4 of the 5 indices broke the same way in the last 3 bars, and buy 1 lot with a -30% stop and R207's step lock (+Rs 500 a lot once
+     * +Rs 1,000 a lot gross, then up Rs 500 a step), no target, out after 45 minutes - switched [on], or off again. The gate only skips, but
+     * the exit holds live trades with a wider stop and longer than R51's own: on raises live risk (the PIN, and so its Undo of an off); off
+     * lowers it (one tap, and the Undo of an on).
+     */
+    fun r51V3(on: Boolean): Change = Change(Kind.PAPER_FILTER, R51_V3_TARGET, if (on) SWITCHED_OFF else ON, if (on) ON else SWITCHED_OFF,
+        if (on) "your choice (1 Dec, \"Live, owner exception\"): ${com.optionslab.engine.orb.R51V3.RULE}. Failed gates, Boss's exception: " +
+            com.optionslab.engine.orb.R51V3.RECORD
+        else "R51 Donchian 20's new breaks keep its own entries and exits (paper and live)",
+        Evidence(0, 0.0, AgentLessons.Confidence.WEAK), if (on) Risk.RAISE else Risk.LOWER, Scope.LIVE,
+        what = "R51 V3: step lock 45 + breadth gate, paper and live (failed gates, Boss's exception, 1 Dec)")
 
     /** 19 Nov 2026: whether [target] is one of the four automatic stops' switches on R51, R72 and Liquidity ([ArmAutoStops.Rule]). */
     fun isAutoStopTarget(target: String): Boolean = ArmAutoStops.Rule.ofTarget(target) != null
