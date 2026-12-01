@@ -1,0 +1,176 @@
+{
+ "m_total": 4935,
+ "tests": {
+  "T1-LOG": {
+   "model": "M2-LOG",
+   "why": [
+    "holdout AUC 0.5130 < 0.53",
+    "holdout top-20% right 52.2% < 55%",
+    "fresh months (B) top-20% right 49.7% < 53%",
+    "not above the baseline M1-LOG-B (AUC difference +0.0031, p 0.193)",
+    "walk-forward top-20% >= 55% in 7 of 13 quarters < 9",
+    "BH q 1 > 0.1"
+   ],
+   "p": 0.04708109033220442,
+   "q": 1.0,
+   "pass": false
+  },
+  "T1-GBM": {
+   "model": "M3-GBM",
+   "why": [
+    "holdout AUC not above 0.5 (p 0.6548)",
+    "holdout AUC 0.4964 < 0.53",
+    "holdout top-20% right 49.1% < 55%",
+    "fresh months (B) top-20% right 47.5% < 53%",
+    "not above the baseline M1-LOG-B (AUC difference -0.0134, p 0.920)",
+    "walk-forward top-20% >= 55% in 3 of 13 quarters < 9",
+    "BH q 1 > 0.1"
+   ],
+   "p": 0.654812502821043,
+   "q": 1.0,
+   "pass": false
+  },
+  "T1-DEEP": {
+   "model": "M4-DEEP",
+   "why": [
+    "holdout AUC 0.5147 < 0.53",
+    "holdout top-20% right 52.2% < 55%",
+    "fresh months (B) top-20% right 52.3% < 53%",
+    "not above the baseline M1-LOG-B (AUC difference +0.0048, p 0.160)",
+    "walk-forward top-20% >= 55% in 6 of 13 quarters < 9",
+    "BH q 1 > 0.1"
+   ],
+   "p": 0.03545909258262214,
+   "q": 1.0,
+   "pass": false
+  },
+  "T1-SEQ": {
+   "model": "M5-SEQ",
+   "why": [
+    "holdout AUC 0.5205 < 0.53",
+    "holdout top-20% right 53.4% < 55%",
+    "fresh months (B) top-20% right 52.3% < 53%",
+    "walk-forward top-20% >= 55% in 4 of 13 quarters < 9",
+    "BH q 1 > 0.1"
+   ],
+   "p": 0.007229015388566351,
+   "q": 1.0,
+   "pass": false
+  },
+  "T2-MONEY": {
+   "model": "M2-LOG",
+   "x": 0.02,
+   "why": [
+    "net design Rs -40,058 <= 0",
+    "net B Rs -7,373 <= 0",
+    "net > 0 in 6 of 13 design quarters < 8",
+    "BH q 1 > 0.1"
+   ],
+   "p": 0.030484757621189407,
+   "q": 1.0,
+   "pass": false
+  },
+  "T3-H1a": {
+   "why": [
+    "holdout share right 48.5% (p 0.672)",
+    "holdout share right 48.5% < 53%",
+    "design option net Rs -307,224 <= 0",
+    "holdout option net Rs -87,367 <= 0",
+    "BH q 1 > 0.1"
+   ],
+   "p": 0.6719916942975319,
+   "q": 1.0,
+   "pass": false
+  },
+  "T3-H1b": {
+   "why": [
+    "design share right 49.0% (p 0.817)",
+    "holdout share right 50.6% (p 0.410)",
+    "holdout share right 50.6% < 53%",
+    "design option net Rs -244,596 <= 0",
+    "holdout option net Rs -91,979 <= 0",
+    "BH q 1 > 0.1"
+   ],
+   "p": 0.4095041872533014,
+   "q": 1.0,
+   "pass": false
+  },
+  "T3-H2": {
+   "why": [
+    "design share right 40.4% (p 1.000)",
+    "holdout share right 52.1% (p 0.362)",
+    "holdout share right 52.1% < 53%",
+    "design option net Rs -311,119 <= 0",
+    "holdout option net Rs -5,948 <= 0",
+    "BH q 1 > 0.1"
+   ],
+   "p": 0.36221146051935027,
+   "q": 1.0,
+   "pass": false
+  },
+  "T3-H3": {
+   "why": [
+    "design share right 48.9% (p 0.968)",
+    "holdout share right 49.8% (p 0.562)",
+    "holdout share right 49.8% < 53%",
+    "design option net Rs -1,242,849 <= 0",
+    "holdout option net Rs -288,463 <= 0",
+    "BH q 1 > 0.1"
+   ],
+   "p": 0.5621213808645301,
+   "q": 1.0,
+   "pass": false
+  },
+  "T3-H4": {
+   "why": [
+    "holdout share right 52.2% < 53%",
+    "design option net Rs -700,948 <= 0",
+    "holdout option net Rs -62,229 <= 0",
+    "BH q 1 > 0.1"
+   ],
+   "p": 0.043500680159178184,
+   "q": 1.0,
+   "pass": false
+  },
+  "T3-H5": {
+   "why": [
+    "design share right 50.8% (p 0.349)",
+    "holdout share right 50.2% (p 0.482)",
+    "holdout share right 50.2% < 53%",
+    "design option net Rs -144,979 <= 0",
+    "holdout option net Rs -29,786 <= 0",
+    "BH q 1 > 0.1"
+   ],
+   "p": 0.48215423771135035,
+   "q": 1.0,
+   "pass": false
+  },
+  "T3-H6a": {
+   "why": [
+    "design share right 48.8% (p 0.908)",
+    "holdout share right 51.4% (p 0.163)",
+    "holdout share right 51.4% < 53%",
+    "design option net Rs -1,048,142 <= 0",
+    "holdout option net Rs -5,866 <= 0",
+    "BH q 1 > 0.1"
+   ],
+   "p": 0.16340341198261543,
+   "q": 1.0,
+   "pass": false
+  },
+  "T3-H6b": {
+   "why": [
+    "design share right 51.0% (p 0.113)",
+    "holdout share right 50.4% (p 0.405)",
+    "holdout share right 50.4% < 53%",
+    "design option net Rs -566,042 <= 0",
+    "holdout option net Rs -178,294 <= 0",
+    "BH q 1 > 0.1"
+   ],
+   "p": 0.40471578915248374,
+   "q": 1.0,
+   "pass": false
+  }
+ },
+ "passed": []
+}

@@ -1,0 +1,31 @@
+id: r211-t3-h1b
+title: 'R211 T3-H1b: late-day momentum switched by dealer gamma (momentum when GEX < 0, reversal when > 0)'
+family: direction
+date: '2026-12-01'
+doc: research/hunt/r211_direction/results/report.md
+data_version: gdrive:IraAlgo-data-lake (index, VIX, 59 stocks and the nearest-expiry option chain at 1 minute, 1 Oct 2021
+  - 13 Nov 2026; NSE participant OI and bhavcopies; NSDL FPI; Yahoo 1-hour foreign bars from Jul 2024), layers at gdrive:IraAlgo-data-lake/derived/r211
+period:
+  design: 2022-01-03..2026-03-31 (walk-forward quarters 2023 Q1 - 2026 Q1)
+  holdout: A 2026-04-01..2026-10-05 (second look) + B 2026-10-06..2026-11-13 (fresh), read once
+instruments:
+- NIFTY
+- BANKNIFTY
+- SENSEX
+features:
+- 'signal source: the underlying (dealer gamma from the option chain as the switch)'
+hypothesis: share right > 50% (p < 0.05) in the design and the holdout, >= 53% on the holdout, option net > 0 in both
+model_or_rule: late-day momentum switched by dealer gamma (momentum when GEX < 0, reversal when > 0)
+settings: PREREG.md section 6 and Amendment A
+prereg: research/hunt/r211_direction/PREREG.md
+variants_tried: 1
+results:
+  summary: 'Design 2575 calls, 49.0% right (p 0.817), option net Rs -244,596 over 2574 trades. Holdout 462 calls, 50.6% right
+    (p 0.410), net Rs -91,979 over 462 trades. Does not pass: design share right 49.0% (p 0.817); holdout share right 50.6%
+    (p 0.410); holdout share right 50.6% < 53%; design option net Rs -244,596 <= 0; holdout option net Rs -91,979 <= 0; BH
+    q 1 > 0.1'
+  costs: 'real: ''liq'' fills, ''dated'' charges, 1 lot'
+  bh: q 1 over m = 4935
+holdout_read: true
+verdict: rejected
+notes: Research only; nothing in the app changes.

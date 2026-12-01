@@ -1,0 +1,29 @@
+id: r211-t2-money
+title: 'R211 T2: does M2-LOG''s most confident 2% pay an ATM option buyer (30 minutes)?'
+family: options-buy
+date: '2026-12-01'
+doc: research/hunt/r211_direction/results/report.md
+data_version: gdrive:IraAlgo-data-lake (index, VIX, 59 stocks and the nearest-expiry option chain at 1 minute, 1 Oct 2021
+  - 13 Nov 2026; NSE participant OI and bhavcopies; NSDL FPI; Yahoo 1-hour foreign bars from Jul 2024), layers at gdrive:IraAlgo-data-lake/derived/r211
+period:
+  design: 2022-01-03..2026-03-31 (walk-forward quarters 2023 Q1 - 2026 Q1)
+  holdout: A 2026-04-01..2026-10-05 (second look) + B 2026-10-06..2026-11-13 (fresh), read once
+instruments:
+- NIFTY
+- BANKNIFTY
+- SENSEX
+features:
+- 'signal source: the underlying; the trade buys the ATM option of the predicted side'
+hypothesis: net > 0 in the design, A and B; random-side twin p < 0.05; >= 8 of 13 design quarters > 0
+model_or_rule: M2-LOG, confidence in the top 2% of its training rows
+settings: PREREG.md section 7; research/obuy/costs.py ('liq' fills, 'dated' charges); 1 lot
+prereg: research/hunt/r211_direction/PREREG.md
+variants_tried: 1
+results:
+  summary: 'Design 2270 trades, net Rs -40,058; holdout 177 trades, net Rs 8,629 (A Rs 16,002, B Rs -7,373); twin p 0.030.
+    Does not pass: net design Rs -40,058 <= 0; net B Rs -7,373 <= 0; net > 0 in 6 of 13 design quarters < 8; BH q 1 > 0.1'
+  costs: 'real: ''liq'' fills (5 bps + 1 - 4 ticks), ''dated'' charges, 1 lot'
+  bh: q 1 over m = 4935
+holdout_read: true
+verdict: rejected
+notes: Research only; nothing in the app changes.

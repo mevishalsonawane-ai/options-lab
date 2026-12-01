@@ -386,6 +386,25 @@ def test_networks_shapes_prep_and_whole_day_validation():
     assert len([x for x in m.net if isinstance(x, torch.nn.Linear)]) == len(K.DEEP["hidden"]) + 1
 
 
+def test_saved_networks_load_back_from_float16():
+    """The saved files (models/README.md) load into a fresh network and give the same answers, up to float16 rounding."""
+    torch = pytest.importorskip("torch")
+    import io
+    import r211nets as NN
+    torch.manual_seed(0)
+    for net, x, s in ((NN.DeepMLP(5), torch.randn(6, 5), None),
+                      (NN.SeqNet(4, 5), torch.randn(6, 5), torch.randn(6, K.SEQ_LEN, 4))):
+        net.eval()
+        saved = torch.load(io.BytesIO(NN.state_bytes(net)))
+        assert all(v.dtype == torch.float16 for v in saved.values() if v.is_floating_point())
+        fresh = type(net)(5) if s is None else NN.SeqNet(4, 5)
+        fresh.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in saved.items()})
+        fresh.eval()
+        with torch.no_grad():
+            a, b = torch.sigmoid(net(x, s)), torch.sigmoid(fresh(x, s))
+        assert torch.allclose(a, b, atol=0.01)
+
+
 def test_model_trades_and_rules_use_the_side_called():
     import r211study as ST
     D = pd.DataFrame({"und": ["NIFTY"] * 4, "day": [date(2024, 1, 2)] * 4, "e": [100, 110, 200, 325],

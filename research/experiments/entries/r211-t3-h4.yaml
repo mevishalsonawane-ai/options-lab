@@ -1,0 +1,32 @@
+id: r211-t3-h4
+title: 'R211 T3-H4: constituents ahead of the index: the side of stocks'' 5-minute return minus the index''s (top 20%), next
+  30 minutes'
+family: direction
+date: '2026-12-01'
+doc: research/hunt/r211_direction/results/report.md
+data_version: gdrive:IraAlgo-data-lake (index, VIX, 59 stocks and the nearest-expiry option chain at 1 minute, 1 Oct 2021
+  - 13 Nov 2026; NSE participant OI and bhavcopies; NSDL FPI; Yahoo 1-hour foreign bars from Jul 2024), layers at gdrive:IraAlgo-data-lake/derived/r211
+period:
+  design: 2022-01-03..2026-03-31 (walk-forward quarters 2023 Q1 - 2026 Q1)
+  holdout: A 2026-04-01..2026-10-05 (second look) + B 2026-10-06..2026-11-13 (fresh), read once
+instruments:
+- NIFTY
+- BANKNIFTY
+- SENSEX
+features:
+- 'signal source: the underlying'
+hypothesis: share right > 50% (p < 0.05) in the design and the holdout, >= 53% on the holdout, option net > 0 in both
+model_or_rule: 'constituents ahead of the index: the side of stocks'' 5-minute return minus the index''s (top 20%), next 30
+  minutes'
+settings: PREREG.md section 6 and Amendment A
+prereg: research/hunt/r211_direction/PREREG.md
+variants_tried: 1
+results:
+  summary: 'Design 13435 calls, 51.5% right (p 0.001), option net Rs -700,948 over 10715 trades. Holdout 1884 calls, 52.2%
+    right (p 0.044), net Rs -62,229 over 1819 trades. Does not pass: holdout share right 52.2% < 53%; design option net Rs
+    -700,948 <= 0; holdout option net Rs -62,229 <= 0; BH q 1 > 0.1'
+  costs: 'real: ''liq'' fills, ''dated'' charges, 1 lot'
+  bh: q 1 over m = 4935
+holdout_read: true
+verdict: rejected
+notes: Research only; nothing in the app changes.

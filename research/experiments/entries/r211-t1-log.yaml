@@ -1,0 +1,33 @@
+id: r211-t1-log
+title: 'R211 T1-LOG: does logistic regression over every input family predict the index''s 30-minute direction usefully?'
+family: ml
+date: '2026-12-01'
+doc: research/hunt/r211_direction/results/report.md
+data_version: gdrive:IraAlgo-data-lake (index, VIX, 59 stocks and the nearest-expiry option chain at 1 minute, 1 Oct 2021
+  - 13 Nov 2026; NSE participant OI and bhavcopies; NSDL FPI; Yahoo 1-hour foreign bars from Jul 2024), layers at gdrive:IraAlgo-data-lake/derived/r211
+period:
+  design: 2022-01-03..2026-03-31 (walk-forward quarters 2023 Q1 - 2026 Q1)
+  holdout: A 2026-04-01..2026-10-05 (second look) + B 2026-10-06..2026-11-13 (fresh), read once
+instruments:
+- NIFTY
+- BANKNIFTY
+- SENSEX
+features:
+- 'signal source: the underlying (index, stocks, other indices, VIX, daily positioning); option chain only as context (IV,
+  OI, dealer gamma)'
+hypothesis: holdout AUC > 0.5 (p < 0.05) and >= 0.530, top 20% right >= 55% (fresh months >= 53%), above M1-LOG-B, and >=
+  55% in 9 of 13 walk-forward quarters
+model_or_rule: M2-LOG (r211study.SPEC, r211nets)
+settings: research/hunt/r211_direction/r211cfg.py; PREREG.md sections 3 - 5 and Amendments A, B
+prereg: research/hunt/r211_direction/PREREG.md
+variants_tried: 1
+results:
+  summary: 'Walk-forward 170110 points: AUC 0.5278, right 52.2%, top 20% right 54.5%. Holdout 32791 points: AUC 0.5130 (p
+    0.0471), top 20% right 52.2%. Does not pass: holdout AUC 0.5130 < 0.53; holdout top-20% right 52.2% < 55%; fresh months
+    (B) top-20% right 49.7% < 53%; not above the baseline M1-LOG-B (AUC difference +0.0031, p 0.193); walk-forward top-20%
+    >= 55% in 7 of 13 quarters < 9; BH q 1 > 0.1'
+  costs: none (index direction only)
+  bh: q 1 over m = 4935
+holdout_read: true
+verdict: rejected
+notes: Research only; nothing in the app changes.
