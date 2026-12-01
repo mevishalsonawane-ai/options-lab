@@ -11,6 +11,9 @@ and saves each trade's three contracts' (5, 375) O H L C V minutes from the same
 `load()` is the search's one loader: the rows (R202's order) and the paths, nothing outside 20 Nov 2024 - 13 Nov 2026.
 Signal source: the index (each index's own 5-minute Donchian-20 break); only the option is bought.
 Plain-English notes, 1 Dec 2026.
+1 Dec 2026 (fix): `und` and `side` were appended inside the per-index loop, so the cache held them grouped by index while
+every other column is in R202's order (846 of 3,014 rows carried another trade's index and BSE flag). They are now written
+by row (`row_columns`), the cache carries `layout = "by_row"`, and `load()` refuses a cache built before the fix.
 """
 from __future__ import annotations
 
@@ -30,6 +33,7 @@ PATHS = CACHE / "r51_paths.npz"
 TRADES = Path("~/.cache/iraalgo/r202/trades.json").expanduser()
 FROM, TO = date(2024, 11, 20), date(2026, 11, 13)
 EMBARGO = 5
+LAYOUT = "by_row"                         # 1 Dec 2026 fix: und / side stored in R202's row order (see the notes above)
 BLOCKS = (("T1", date(2025, 4, 1), date(2025, 12, 31)),
           ("T2", date(2026, 1, 1), date(2026, 6, 30)),
           ("T3", date(2026, 7, 1), date(2026, 11, 13)))
@@ -47,6 +51,16 @@ def strike_of(strike_1itm: float, side: str, money: int, step: float) -> float:
     """1-ITM is the trade's own strike. ATM is one step out of the money from it, 2-ITM one step further in."""
     s = 1.0 if side == "C" else -1.0
     return float(strike_1itm + s * (1 - money) * step)
+
+
+def row_columns(walked: list) -> tuple:
+    """(und, side) arrays in the walked trades' own order (R202's), whatever order the build visits them in."""
+    n = len(walked)
+    und = np.empty(n, dtype="U12")
+    side = np.empty(n, dtype="U1")
+    for i, t in enumerate(walked):
+        und[i], side[i] = t["und"], t["side"]
+    return und, side
 
 
 def block_of(d: date) -> str:
@@ -75,6 +89,8 @@ def load():
     (1-ITM), er (fill row), sq (square-off row), qty, bse, dn (days since 1970), net1 / net2 (the baseline at 1x / 2x),
     xr1 / xr2 (its exit rows), block."""
     z = np.load(PATHS, allow_pickle=False)
+    assert "layout" in z.files and str(z["layout"]) == LAYOUT, \
+        f"{PATHS} was built before the 1 Dec 2026 fix (und / side grouped by index): run `r209edata.py build` again"
     df = pd.DataFrame({k: z[k] for k in ("und", "side", "strike", "er", "sq", "qty", "dn", "net1", "net2", "xr1", "xr2",
                                          "er_sig", "expiry")})
     df["day"] = [date.fromordinal(int(x) + date(1970, 1, 1).toordinal()) for x in df.dn]
@@ -124,7 +140,8 @@ def cmd_build():
             cand[(key[0], str(key[1]), int(c["er"]), c["side"])] = c
     old = E.SLIP
     n = len(walked)
-    out = dict(und=[], side=[], strike=np.zeros(n), er=np.zeros(n, np.int64), sq=np.zeros(n, np.int64), qty=np.zeros(n),
+    und, side = row_columns(walked)          # by row: the loop below visits the trades grouped by index
+    out = dict(und=und, side=side, strike=np.zeros(n), er=np.zeros(n, np.int64), sq=np.zeros(n, np.int64), qty=np.zeros(n),
                dn=np.zeros(n, np.int64), net1=np.zeros(n), net2=np.zeros(n), xr1=np.zeros(n, np.int64),
                xr2=np.zeros(n, np.int64), er_sig=np.zeros(n, np.int64), expiry=np.zeros(n, bool))
     Pth = np.full((n, 3, 5, 375), np.nan, np.float32)
@@ -145,8 +162,7 @@ def cmd_build():
                 E.SLIP = old
             assert t2 is not None and int(t2["er"]) == int(t["er"]), (t, t2)
             sq = int(E.sq_row(D, ex))
-            out["und"].append(u)
-            out["side"].append(t["side"])
+            assert out["und"][i] == u and out["side"][i] == t["side"]
             out["strike"][i] = float(t["strike"])
             out["er"][i] = int(t["er"])
             out["sq"][i] = sq
@@ -167,10 +183,8 @@ def cmd_build():
         M["r51data"]._CACHE.pop(u, None)
         E._STACKS.clear()
         print(u, len(idx), flush=True)
-    out["und"] = np.array(out["und"], dtype="U12")
-    out["side"] = np.array(out["side"], dtype="U1")
     CACHE.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(PATHS, P=Pth, **out)
+    np.savez_compressed(PATHS, P=Pth, layout=np.array(LAYOUT), **out)
     has = {MONEY_NAME[m]: int(np.isfinite(Pth[:, m, 0]).any(axis=1).sum()) for m in MONEY}
     meta = dict(rows=n, has_path=has, sum_net1=round(float(out["net1"].sum())), built="1 Dec 2026")
     (CACHE / "r51_paths_meta.json").write_text(json.dumps(meta, indent=1))

@@ -106,6 +106,46 @@ def test_cache_matches_r202_trades():
     assert (df.net2.values <= df.net1.values + 1.0).mean() > 0.97
 
 
+def test_row_columns_keep_row_order_when_visited_by_index():
+    # 1 Dec 2026 fix: the build visits trades grouped by index; und / side must still land on their own rows
+    walked = [dict(und="NIFTY", side="C"), dict(und="SENSEX", side="P"), dict(und="NIFTY", side="P"),
+              dict(und="BANKNIFTY", side="C"), dict(und="SENSEX", side="C")]
+    und, side = D.row_columns(walked)
+    assert list(und) == ["NIFTY", "SENSEX", "NIFTY", "BANKNIFTY", "SENSEX"]
+    assert list(side) == ["C", "P", "P", "C", "C"]
+    und0, side0 = D.row_columns([])
+    assert len(und0) == 0 and len(side0) == 0
+
+
+def test_load_refuses_a_cache_built_before_the_fix(tmp_path, monkeypatch):
+    z = dict(und=np.array(["NIFTY"]), side=np.array(["C"]), strike=np.array([23350.0]), er=np.array([10]),
+             sq=np.array([360]), qty=np.array([75.0]), dn=np.array([(date(2025, 6, 2) - date(1970, 1, 1)).days]),
+             net1=np.array([1.0]), net2=np.array([0.5]), xr1=np.array([20]), xr2=np.array([20]), er_sig=np.array([9]),
+             expiry=np.array([False]), P=np.full((1, 3, 5, N), np.nan, np.float32))
+    old = tmp_path / "old.npz"
+    np.savez_compressed(old, **z)
+    monkeypatch.setattr(D, "PATHS", old)
+    with pytest.raises(AssertionError, match="before the 1 Dec 2026 fix"):
+        D.load()
+    new = tmp_path / "new.npz"
+    np.savez_compressed(new, layout=np.array(D.LAYOUT), **z)
+    monkeypatch.setattr(D, "PATHS", new)
+    df, _ = D.load()
+    assert list(df.und) == ["NIFTY"] and not df.bse.any()
+
+
+@pytest.mark.skipif(not CACHE_OK, reason="the family E cache is built outside git")
+def test_cache_und_side_match_r202_trades_row_by_row():
+    # every row's index, side (and so its BSE flag), day, strike and fill row are R202's own, in R202's order
+    df, _ = D.load()
+    ref = json.loads(D.TRADES.read_text())["R51"]
+    assert len(df) == len(ref)
+    bad = [i for i, (u, s, d, k, e, t) in enumerate(zip(df.und, df.side, df.day, df.strike, df.er, ref))
+           if (u, s, str(d), float(k), int(e)) != (t["und"], t["side"], t["day"], float(t["strike"]), int(t["er"]))]
+    assert not bad, f"{len(bad)} rows out of line, first {bad[:5]}"
+    assert (df.bse.values == np.array([t["und"] in D.BSE for t in ref])).all()
+
+
 # ------------------------------------------------------------------------------------------------ parity with R207's own pricing
 def test_per_row_engine_equals_r207_price_at_one_entry_row():
     rng = np.random.default_rng(5)
