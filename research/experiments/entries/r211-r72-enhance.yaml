@@ -1,0 +1,37 @@
+id: r211-r72-enhance
+title: 'R211: enhancing R72 Breadth Donchian (exits, gates, learned scores incl. ResMLP, combinations, unseen 2021-24)'
+family: trade-management
+date: '2026-12-01'
+doc: research/hunt/r211_r72_enhance/C/summary.md
+hypothesis: 'An exit, entry gate, learned score (incl. R197''s ResMLP) or combination raises R72''s win rate (>= the baseline''s and >= 60%) and net above the app''s R72 in every block (Apr - Dec 2025, Jan - Jun 2026, Jul - 13 Nov 2026) at 2x, passing a joint BH (q <= 0.10) across every family, drawdown no worse and neighbours agreeing.'
+data_version: 'R202''s 2,315 R72 trades (R186 engine, R151 R72 picker, app walk, 1-ITM, V4 / V5 step lock) rebuilt and matched trade by trade; R199 / R200 R72 features and raw breaks; R198 / R199 / lake stores for 2021 - 2024'
+period:
+  design: '20 Nov 2024 - 13 Nov 2026 (blocks T1 / T2 / T3; pre-T1 for training), already read by R186 - R202'
+  holdout: 'unseen 2 Aug 2021 - 19 Nov 2024 for the baseline and 3 frozen rules (family U), read once'
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (R72''s breadth Donchian break on 5-minute bars); only the option is bought; gates on index features (5-minute return, breadth, wick, time, VIX, DTE ...); exits on the option premium'
+model_or_rule: 'Families E (exits, 4,372 rows), G (gates, 663), L (lr / hgb / ResMLP / ensemble scores for skip and 2/1-lot sizing, 81), C (combinations, re-walked twins, neighbours, walk-forward; 564), U (unseen years, 4)'
+settings: research/hunt/r211_r72_enhance/PREREG.md
+prereg: research/hunt/r211_r72_enhance/PREREG.md
+variants_tried: 5684
+results:
+  summary: 'Baseline at 2x (R186 SLIP2, levels at SLIP2): 1,819 block trades, 65.4%, Rs 3,34,454, DD Rs 49,299. 364 of 5,680 rows meet the goal in every block, but the joint BH min q is 0.148: no finalist. Best in-sample stack (lock 1500/1000 no stop 90 min + f_ret5 gate + LR r15 2/1-lot sizing): 1,298 trades, 72.8%, Rs 13.09 L vs Rs 6.18 L at the same ~1.84 lots, p 0.0004; its walk-forward version fails T1. Unseen 2021 - 2024: R72 itself lost every year, 2,934 trades, 50.2%, -Rs 3.24 lakh at 2x; R51-V3 exit, R52 exit and R195 wick all fail there (q 0.94 / 0.94 / 0.39). The ResMLP was not the best scorer (AUC 0.50 - 0.54).'
+  costs: '1x = R186 SLIP1; 2x primary = SLIP2 with breakeven / lock levels at SLIP2 (L''s 1x-level variant reconciled in C step 0); dated Zerodha charges'
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'pass: in the design window the top rows stay positive at 1x / ticks-only 2x / 2x (top C row Rs 13.98 / 13.74 / 13.09 L); fail on unseen years: the baseline loses -Rs 2.78 L (1x) / -3.24 L (2x)'
+  walk_forward: 'fail: walk-forward picks fail (E-WF loses T1 net, G S-WF / P-WF lose T1, C-WF fails T1); unseen 2021 - 2024: the baseline and every frozen rule lose every year'
+  monte_carlo: 'fail: Rs 50,000 start, chance of touching Rs 25,000: baseline 20.2%, top C row 24.8%, L sizing 31.6%, G gate 12.9% (design window); on the unseen years the floor is always hit'
+  permutation: 'fail: joint BH min q 0.148 over 5,680 rows; top C row beats 200 random-entry twins (p 0.005) in-sample; the R195 wick on unseen years is no better than random skips (twin p 0.67)'
+  overfitting: 'fail: 5,684 variants, joint BH no pass; best E / G rows fail their neighbours; the best stack sits at the 90-minute edge of the time grid'
+  lookahead: 'pass: scramble and fold-leak tests in E / G / L / C / U (64 + 13 + 17 + 14 + 14 pass)'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: nothing goes to the app; at most a logged-only shadow comparison, not proposed while R72 loses on 2021 - 2024'
+notes: 'Research only. BANKNIFTY (506 of 2,315 trades) has no R199 / R200 feature rows, so G / C gates and L scores take it as before. Lots scale 1-lot nets linearly in sizing rows (stated limit).'

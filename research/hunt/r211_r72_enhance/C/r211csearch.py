@@ -281,6 +281,7 @@ def e_rows() -> list:
 
 def g_rows() -> list:
     reg = pd.read_csv(STUDY / "G" / "registry.csv")
+    reg = reg[reg.id != "BASE"]                      # G's registry carries the baseline as a row: not a variant
     out = []
     for _, r in reg.iterrows():
         out.append(dict(id=r.id, family="G", kind=r.family, goal=bool(r.goal), goal_tk=bool(r.goal_tk), net_s2=r.net2,
@@ -549,7 +550,12 @@ def run():
             data[rid] = (u.base_lots(), n, False, {b: rid for b in BN})
         elif fam == "G":
             data[rid] = (u.base_lots() * C.gate_lots(u, rid), u.base, False, {b: None for b in BN})
-    tests_ids = ["BASE"] + [i for i in sel if i in data]
+        elif fam == "L" and rid in ("L_size_lr_r15_raw", "L_size_ens_r15_raw"):
+            sk = "SLR" if "_lr_" in rid else "SEN"          # L's lots (stored scores = the refit's, parity 0)
+            data[rid] = (u.base_lots() * W.size_lots(sk), u.base, True, {b: None for b in BN})
+    extra = [i.replace("-nr", "-rw") for i in sel if i.startswith("C-") and i.endswith("-nr")
+             and i.replace("-nr", "-rw") in data]          # the re-walked twin of a C row, for reference
+    tests_ids = ["BASE"] + [i for i in sel if i in data] + extra
     Jt = pd.concat([J, pd.DataFrame([base])], ignore_index=True)
     tests = eight_tests(W, tests_ids, data, Jt)
     print("tests", round(time.time() - t0), flush=True)
@@ -594,8 +600,16 @@ def run():
         counts=dict(total_rows=int(len(J)), by_family=counts, goal=int(J.goal.sum()), q_le_010=int((J.q_joint <= 0.10).sum()),
                     min_q_joint=float(J.q_joint.min()), finalists=int(len(fin))),
         finalists=[brief(i) for i in fin.id], top_rows_for_information=[brief(i) for i in top],
-        c_parent_rows=[brief(i) for i in cpar.sort_values("net_per_lot", ascending=False).id],
-        c_goal_rows=[brief(i) for i in Cr[Cr.goal].sort_values("net_per_lot", ascending=False).id],
+        c_parent_rows=[{k: v for k, v in brief(i).items() if k in ("id", "goal", "net_s2", "net_per_lot", "win", "max_dd",
+                                                                     "base_max_dd", "p", "q_joint", "neighbours_ok",
+                                                                     "nb_failing", "new_trades", "dropped_base")}
+                       for i in cpar.sort_values("net_per_lot", ascending=False).id],
+        c_goal_rows_top20=[brief(i) for i in Cr[Cr.goal].sort_values("net_per_lot", ascending=False).head(20).id],
+        c_goal_row_ids=list(Cr[Cr.goal].sort_values("net_per_lot", ascending=False).id),
+        leads_rescored_at_primary={i: dict(brief(i), **({k: jr.loc[i, k] for k in jr.columns if k.startswith("L_r198")}
+                                                         if jr.loc[i, "family"] == "L" else {}))
+                                   for i in list(C.EXITS.values()) + ["E-WF", "Q:f_ret5:ge:q20", "Q:f_ret5:ge:q33",
+                                                                       "L_size_lr_r15_raw", "L_size_ens_r15_raw"]},
         lowest_q_joint=[brief(i) for i in J.sort_values("q_joint").head(10).id],
         wf_rank_top5={b: rank[b][:5] for b in BN}, wf_shapes_E=W.wf,
         l_primary_goal_rows=[r["id"] for r in lrows if r["goal"]],
@@ -656,15 +670,37 @@ def frozen(W: World, sel: list, crec: dict, jr) -> None:
             spec["lots"] = dict(size)
             lim.append("sizing by L's r15 model: trained on raw rows from Aug 2021, so it cannot be scored on unseen "
                        "2021 - 2024 (as U-d); U prices it at 1 lot only")
-        if bool(r.get("rewalked")):
+        if r.get("rewalked") is True:
             lim.append("re-walked: U prices the baseline's walked trades without a re-walk (its convention); the -nr twin "
                        "of this row is what U measures")
         spec["note"] = "; ".join(lim) if lim else "fully expressible"
         spec["c_row"] = dict(family=r.family, goal=bool(r.goal), net_s2=r.net_s2, p=r.p, q_joint=r.q_joint)
         out.append(spec)
+    # the part of each top C row U can price as it is: its exit and gate at 1 lot, not re-walked (and the exit alone)
+    cores = []
+    for rid in sel:
+        rec = crec.get(rid)
+        if not (rid.startswith("C-") and rec and isinstance(rec.get("exit"), dict)):
+            continue
+        ex = rec["exit"]["T3"]
+        for tag, gate in (("exit+gate", rec.get("gate")), ("exit", None)):
+            sid = f"R211C:core:{ex}" + (f"+{gate}" if gate else "")
+            if ex is None or any(c["id"] == sid for c in cores):
+                continue
+            g = gate.split(":") if gate else None
+            thr = C.gate_thresholds(W.u, gate) if gate else None
+            cores.append(dict(id=sid, of=rid, part=tag, exit={"recipe": dict(W.E.shape[ex]), "e_vid": ex},
+                              keep=None if not g else {"column": g[1], "op": ">=" if g[2] == "ge" else "<=",
+                                                       "thr": thr["T3"], "nan": "take"},
+                              note="1 lot, not re-walked; gate threshold frozen at T3's training value"
+                                   + ("" if not g else f" (T1 {thr['T1']:.6g}, T2 {thr['T2']:.6g}, T3 {thr['T3']:.6g})")))
     (HERE / "frozen_rules.json").write_text(json.dumps(_clean(dict(
-        written="1 Dec 2026", format="family U's price_rule(spec) (research/hunt/r211_r72_enhance/U/u_price.py)",
-        rules=out)), indent=1, default=str))
+        written="1 Dec 2026", format="family U's price_rule(spec) (research/hunt/r211_r72_enhance/U/u_price.py): id, "
+        "exit ('app' or {'recipe': r209esim / r211esim shape, money 1 = the trade's own 1-ITM path}), keep (None or "
+        "{column, op, thr, nan}); 'lots' and 'note' are extra keys U ignores (U prices 1 lot, no re-walk); the shapes "
+        "carry r211esim's tgt_f = -1 (no % target), a key r209esim's Pricer does not read",
+        status="candidates only: no finalist (joint BH q >= 0.148); each id is read on the unseen years once by U",
+        rules=out, u_priceable_cores=cores)), indent=1, default=str))
 
 
 if __name__ == "__main__":
