@@ -162,9 +162,8 @@ def train_pick(vids: list, nets2: dict, base2, tr, by: str = "net") -> str:
 
 def parity(appx, base, blk) -> dict:
     out = {}
-    for tag, (a, b) in appx.items():
+    for tag, a in appx.items():
         b = base[tag]
-        a = appx[tag]
         ok = np.isfinite(a) & np.isfinite(b)
         d = a[ok] - b[ok]
         out[tag] = dict(rows=int(len(b)), filled=int(ok.sum()), r213_net=round(float(a[ok].sum())),
