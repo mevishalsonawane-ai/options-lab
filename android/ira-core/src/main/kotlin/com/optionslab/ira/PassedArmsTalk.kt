@@ -79,6 +79,10 @@ object PassedArmsTalk {
         val wouldBe: Int = 0, val wouldBeNet: Double = 0.0,
         /** 1 Dec 2026 (Boss's exception): R52's step-lock exit is on for its new trades (false for the other arms). */
         val r52StepLock: Boolean = false,
+        /** 1 Dec 2026 (Boss's exception): R51 V3 (step lock 45 + breadth gate) is on for its new breaks (false for the other arms). */
+        val r51V3: Boolean = false,
+        /** 1 Dec 2026 (Boss's exception): the R72 combo (lock 1500/1000 90 + 5-min move gate + 2/1 lots) is on for its new breaks (R72 only). */
+        val r72Combo: Boolean = false,
     )
 
     /** 19 Oct: a passed arm set to record only, in words (its row, the diagnostics, Jarvis). */
@@ -159,6 +163,16 @@ object PassedArmsTalk {
         if (a.r52StepLock && a.source == OovArm.SOURCE) {
             append("${com.optionslab.engine.orb.R52StepLock.LABEL} is on for new trades: ${com.optionslab.engine.orb.R52StepLock.RULE}. ")
             if (full) append(com.optionslab.engine.orb.R52StepLock.RECORD).append(". ")
+        }
+        // 1 Dec 2026 (Boss's exception): R51 V3, labelled, while it is on (its record in the full answer).
+        if (a.r51V3 && a.source == DonchianArm.SOURCE) {
+            append("${com.optionslab.engine.orb.R51V3.LABEL} is on for new breaks: ${com.optionslab.engine.orb.R51V3.RULE}. ")
+            if (full) append(com.optionslab.engine.orb.R51V3.RECORD).append(". ")
+        }
+        // 1 Dec 2026 (Boss's exception): the R72 combo, labelled, while it is on (its record in the full answer). Said only: Jarvis never turns it on.
+        if (a.r72Combo && a.source == com.optionslab.engine.orb.BreadthDonchianArm.SOURCE) {
+            append("${com.optionslab.engine.orb.R72Combo.LABEL} is on for new breaks: ${com.optionslab.engine.orb.R72Combo.RULE}. ")
+            if (full) append(com.optionslab.engine.orb.R72Combo.RECORD).append(". ").append(com.optionslab.engine.orb.R72Combo.STOP_RECORD).append(". ")
         }
         if (a.stOn && a.source == DonchianArm.SOURCE && a.stUnjudged > 0)
             append("Today Supertrend could not judge ${a.stUnjudged} break${if (a.stUnjudged == 1) "" else "s"} (no earlier session in), so ${if (a.stUnjudged == 1) "it was" else "they were"} not taken. ")

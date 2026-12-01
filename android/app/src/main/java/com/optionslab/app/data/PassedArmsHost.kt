@@ -11,6 +11,8 @@ import com.optionslab.engine.orb.DonchianArm
 import com.optionslab.engine.orb.StepTrail
 import com.optionslab.engine.orb.HeroRules
 import com.optionslab.engine.orb.OovArm
+import com.optionslab.engine.orb.R51V3
+import com.optionslab.engine.orb.R72Combo
 import com.optionslab.engine.orb.R52StepLock
 import com.optionslab.engine.orb.OrbRules
 import com.optionslab.engine.orb.PassedArms
@@ -106,7 +108,7 @@ object PassedArmsHost {
         if (cache == null) return null
         val v = _view.value
         // (19 Nov 2026, audit batch 2: a would-be trade whose live copy was asked is that copy's paper trade too: [Pos.copied].)
-        return (v.open + v.today.filter { !it.open }).filter { it.mirrored }.map { ArmLive.PaperLeg(mirrorRef(it), it.arm, if (it.open) it.qty else 0, fixed = it.fx, symbol = it.symbol, lock = it.fx && it.sl, s52 = it.s52) }
+        return (v.open + v.today.filter { !it.open }).filter { it.mirrored }.map { ArmLive.PaperLeg(mirrorRef(it), it.arm, if (it.open) it.qty else 0, fixed = it.fx, symbol = it.symbol, lock = it.fx && it.sl, s52 = it.s52, s51 = it.s51, s72 = it.c72) }
     }
 
     /** [p]'s own stop on the premium at its entry (-15% and the like); null for S1 (its stop is on the index). */
@@ -296,6 +298,25 @@ object PassedArmsHost {
          * exit or Solo layer. A trade keeps the exit it entered with (persisted).
          */
         val s52: Boolean = false,
+        /**
+         * 1 Dec 2026 (Boss's exception, failed gates; [R51V3]): an R51 trade that entered with R51 V3 (its switch, [R51V3Exit], on then): 1 lot,
+         * -30% stop, R207's step lock, no target, out after 45 minutes; none of R51's -15% stop, +30% target, L25 / R64 ladder, 30-minute exit
+         * or V4 / V5. A trade keeps the exit it entered with (persisted).
+         */
+        val s51: Boolean = false,
+        /**
+         * 1 Dec 2026 (Boss's exception, failed gates; [R72Combo]): an R72 trade that entered with the R72 combo (its switch, [R72ComboExit], on
+         * when its break was decided): R207's step lock at Rs 1,500 / Rs 1,000 a lot, the -80% disaster stop only, no target, out after 90
+         * minutes; none of R72's -15% stop, +30% target, L25 / R64 ladder, 30-minute exit or V4 / V5. A trade keeps the exit it entered with
+         * (persisted).
+         */
+        val c72: Boolean = false,
+        /**
+         * 1 Dec 2026 ([R72Combo.Size]): with [c72], the lots the combo's sizing chose for the break (2, or 1 under its cut) - its LIVE copy's
+         * size (never more than Boss's lots setting, then the free-cash cut). The paper trade itself stays 1 lot (the arms' paper caps, guard
+         * and risk rules count 1-lot trades), labelled with these lots. Null: not a combo trade (persisted).
+         */
+        val cl: Int? = null,
     ) {
         val open: Boolean get() = exit == null
         val day: LocalDate get() = entryTime.toLocalDate()
@@ -368,6 +389,25 @@ object PassedArmsHost {
         fun copy(): Book = Book(HashMap(armed), ArrayList(positions), HashSet(decided), status.copyMap(), ArrayList(log), HashSet(migrated), HashMap(base),
             soloBase, HashMap(acted), HashMap(paused), ArrayList(scores), HashMap(marks), HashMap(locks), lockOn, l25On, stOn, breadthSince, HashSet(recordOnly), wideOn, np5On, pickOn, w20On,
             refusalLiveOn, staleOn)
+
+        /**
+         * 1 Dec 2026 (R51 V3, review): its switch ([R51V3Exit]) as this entries pass read it ONCE ([tick], on the pass's copy) - its gate, its
+         * real trades' exit and a copied would-be's exit all follow this one value, so a flip mid-pass never buys an ungated break with V3's
+         * exit. Memory only, never saved: the book itself (the exits' lane) keeps false, and no entry is made on it.
+         */
+        var v3On: Boolean = false
+
+        /**
+         * 1 Dec 2026 (R72 combo, as [v3On]): its switch ([R72ComboExit]) as this entries pass read it ONCE ([tick]) - its gate, its sizing, its
+         * real trades' exit and a copied would-be's exit all follow this one value. Memory only, never saved.
+         */
+        var comboOn: Boolean = false
+
+        /**
+         * 1 Dec 2026 (R72 combo): the lots its sizing chose for the R72 break being bought right now ([breaks] sets it around its [buy]; null
+         * otherwise, so no other buy and no refused break takes the combo). Memory only, the entries' worker.
+         */
+        var comboLots: Int? = null
 
         /**
          * [source]'s entries run this pass. 30 Oct (Boss: "If i switch any arm off, it should be always run in shadow and record
@@ -684,7 +724,8 @@ object PassedArmsHost {
             p.optString("shadow").ifEmpty { null }, p.optBoolean("np5", false), d("pick"),
             if (p.has("w20")) p.getBoolean("w20") else null, p.optBoolean("step500", false),
                 p.optInt("lot500", 0).takeIf { it > 0 }, p.optBoolean("stepLock", false), p.optBoolean("copied", false),
-            wb = p.optString("wb").ifEmpty { null }, s52 = p.optBoolean("r52StepLock", false))
+            wb = p.optString("wb").ifEmpty { null }, s52 = p.optBoolean("r52StepLock", false), s51 = p.optBoolean("r51V3", false),
+            c72 = p.optBoolean("r72Combo", false), cl = p.optInt("comboLots", 0).takeIf { it > 0 })
     }
 
     private fun writePos(p: Pos): JSONObject = JSONObject().put("arm", p.arm).put("index", p.index).put("symbol", p.symbol).put("right", p.right)
@@ -708,6 +749,9 @@ object PassedArmsHost {
             if (p.copied) put("copied", true)
             p.wb?.let { put("wb", it) }
             if (p.s52) put("r52StepLock", true)
+            if (p.s51) put("r51V3", true)
+            if (p.c72) put("r72Combo", true)
+            p.cl?.let { put("comboLots", it) }
         }
 
     private val written = Vault.LastWrite()
@@ -833,7 +877,11 @@ object PassedArmsHost {
         return com.optionslab.ira.ArmExits.Entry("passed", label(p.arm), false, p.symbol, stop, PassedArms.targetLevel(p.entry, x), at,
             listOfNotNull(step?.takeIf { x.steps.isNotEmpty() }, noProgressWords(x), fixedWords(p),
                 // 1 Dec 2026 (Boss's exception): the R52 step-lock exit, labelled, with its lock words ("lock held" once earned).
-                if (p.s52 && R52StepLock.covers(p.arm)) R52StepLock.words(p.entry, p.qty.coerceAtLeast(1)) + (if (held != null) "; lock held" else "") else null)
+                if (p.s52 && R52StepLock.covers(p.arm)) R52StepLock.words(p.entry, p.qty.coerceAtLeast(1)) + (if (held != null) "; lock held" else "") else null,
+                // 1 Dec 2026 (Boss's exception): R51 V3's exit, labelled, with its lock words ("lock held" once earned).
+                if (p.s51 && R51V3.covers(p.arm)) R51V3.words(p.entry, p.qty.coerceAtLeast(1)) + (if (held != null) "; lock held" else "") else null,
+                // 1 Dec 2026 (Boss's exception): the R72 combo's exit, labelled, with its lots and lock words ("lock held" once earned).
+                if (p.c72 && R72Combo.covers(p.arm)) R72Combo.words(p.entry, lotOf(p), p.cl ?: 1) + comboPaperWords(p) + (if (held != null) "; lock held" else "") else null)
                 .joinToString("; ").ifEmpty { null })
     }
 
@@ -1946,7 +1994,7 @@ object PassedArmsHost {
         return (m - (9 * 60 + 15)) % 5 <= 2 || m in 12 * 60 until 12 * 60 + 4
     }
 
-    private suspend fun reads(now: LocalDateTime, v: View): Reads {
+    private suspend fun reads(now: LocalDateTime, v: View, comboOn: Boolean = false): Reads {
         val want = SOURCES.filter { v.on(it) || v.recording(it) }.flatMap { underlyings(it) }.distinct()
         val minute = now.withSecond(0).withNano(0)
         // 16 Oct ("Signal to order took up to 6.5 s"): the underlyings' minutes and the VIX are read side by side, not one
@@ -1961,7 +2009,8 @@ object PassedArmsHost {
                 }
             }
             val vix = async(kotlinx.coroutines.Dispatchers.IO) {
-                if (v.on(Solo2.SOURCE) || v.recording(Solo2.SOURCE)) runCatching { minutes(Upstox.INDEX_KEYS.getValue("INDIAVIX"), now) }.getOrNull() else null
+                // (1 Dec 2026: and for the R72 combo's sizing, which reads VIX's minute at the break - while its switch is on.)
+                if (v.on(Solo2.SOURCE) || v.recording(Solo2.SOURCE) || comboOn) runCatching { minutes(Upstox.INDEX_KEYS.getValue("INDIAVIX"), now) }.getOrNull() else null
             }
             val out = HashMap<String, List<Bar>?>()
             for ((u, d) in reads) out[u] = d.await()
@@ -2015,9 +2064,16 @@ object PassedArmsHost {
         if (!entryMinute(now.toLocalTime())) { plannedRetry = null; return }
         if (!entryLock.tryLock()) return
         try {
-            val reads = runCatching { reads(now, v) }.getOrNull() ?: return
+            // 1 Dec 2026 (R72 combo, review): its switch read ONCE for the whole pass, before the reads, so VIX's read and every decision of
+            // the pass follow the same value ([Book.comboOn]).
+            val comboOn = R72ComboExit.isOn()
+            val reads = runCatching { reads(now, v, comboOn) }.getOrNull() ?: return
             val gen = wipes
             val (work, n0, log0, sc0) = lock.withLock { val b = book(); Quad(b.copy(), b.positions.size, b.log.size, b.scores.size) }
+            // 1 Dec 2026 (R51 V3, review): its switch read once for the whole pass ([Book.v3On]).
+            work.v3On = R51V3Exit.isOn()
+            // 1 Dec 2026 (R72 combo, as R51 V3): its switch read once for the whole pass ([Book.comboOn]).
+            work.comboOn = comboOn
             // 25 Oct: R72's due breaks noted first, so the cap keeps its place only for a break it really has ([placeKeptFor]).
             runCatching { noteR72Due(work, now, reads) }
             // 19 Oct: an arm set to record only runs here too (its breaks become would-be trades in [buyOne]).
@@ -2111,6 +2167,13 @@ object PassedArmsHost {
 
     /** TEST SEAM: true in the JVM tests' app (a planned retry is kept in [plannedRetry], never launched). Debug builds only. */
     @Volatile internal var testNoRetry: Boolean = false
+        set(v) { check(com.optionslab.app.BuildConfig.DEBUG) { "the test seam exists only in debug builds" }; field = v }
+
+    /**
+     * TEST SEAM (1 Dec 2026, R51 V3 review): run in a Donchian break's pass between its gates and its buy - a test flips a switch there to
+     * show the pass keeps the value it read once ([Book.v3On]). Null in the app; its setter throws in a release build.
+     */
+    @Volatile internal var testBeforeBuy: (() -> Unit)? = null
         set(v) { check(com.optionslab.app.BuildConfig.DEBUG) { "the test seam exists only in debug builds" }; field = v }
 
     /**
@@ -2317,7 +2380,9 @@ object PassedArmsHost {
      */
     private suspend fun buy(b: Book, arm: String, u: String, side: Int, strikes: List<Int>, now: LocalDateTime, setup: String? = null,
                             idx: Double? = null, atr: Double? = null, keys: List<String> = emptyList(), breadth: Boolean? = null,
-                            pickSkip: String? = null): Pair<Pos?, String> {
+                            pickSkip: String? = null,
+                            /** 1 Dec 2026: the would-be kind of a [pickSkip] ([SHADOW_PICK]; [SHADOW_BREADTH] for R51 V3's breadth gate). */
+                            skipKind: String = SHADOW_PICK): Pair<Pos?, String> {
         val today = now.toLocalDate()
         val right = if (side > 0) Right.CE else Right.PE
         val expiry = OrbRules.expiryAfter(today, listed(u).map { it.expiry }.distinct()) ?: return null to "no $u expiry after today is listed"
@@ -2346,7 +2411,7 @@ object PassedArmsHost {
                 else b.positions.firstOrNull { it.open && it.shadow == null && it.symbol == c.symbol && mayShare(arm, it.arm) }
                     ?: _view.value.open.firstOrNull { it.shadow == null && it.symbol == c.symbol && mayShare(arm, it.arm) }
             // 19 Oct (order speed): each order timed from its own decision ([OrderTiming.ownDecision]), not the run's first.
-            val step = OrderTiming.ownDecision { buyOne(b, arm, u, c, right, now, setup, idx, atr, keys, breadth, twin, held, pickSkip) }
+            val step = OrderTiming.ownDecision { buyOne(b, arm, u, c, right, now, setup, idx, atr, keys, breadth, twin, held, pickSkip, skipKind) }
             why = step.why
             if (step.pos != null || step.stop) return step.pos to step.why
             if (step.noPrice && unpriced == null) unpriced = c
@@ -2390,7 +2455,8 @@ object PassedArmsHost {
      * may refuse it: a would-be trade), and the trade booked at once. Run as its own decision ([buy]).
      */
     private suspend fun buyOne(b: Book, arm: String, u: String, c: Paper.Contract, right: Right, now: LocalDateTime, setup: String?, idx: Double?,
-                               atr: Double?, keys: List<String>, breadth: Boolean?, twin: Pos?, held: Pos? = null, pickSkip: String? = null): BuyStep {
+                               atr: Double?, keys: List<String>, breadth: Boolean?, twin: Pos?, held: Pos? = null, pickSkip: String? = null,
+                               skipKind: String = SHADOW_PICK): BuyStep {
         // 19 Oct: the price read in the last few seconds when there is one ([prewarm] read this bar's options side by side before
         // the entries); the fill itself is priced fresh in Paper.place (2 s at most), as before.
         val q = runCatching { Paper.recentQuote(c, Paper.PLACE_REUSE_MS) }.getOrNull()
@@ -2407,8 +2473,9 @@ object PassedArmsHost {
                 "switched off, it runs in shadow"), "would-be", true)
         // 6 Nov (Boss's exception): R151's picker skipped it - a would-be trade at the ask, nothing bought, never copied live. (After the
         // arm-off check: an arm that is off keeps every break as its own would-be, so its record stays whole.)
+        // (1 Dec 2026: R51 V3's breadth gate refused it the same way, [skipKind] [SHADOW_BREADTH].)
         if (pickSkip != null)
-            return BuyStep(wouldBe(b, arm, u, c, right, q?.ask?.takeIf { it > 0 } ?: ref, now, setup, idx, atr, keys, breadth, SHADOW_PICK, pickSkip),
+            return BuyStep(wouldBe(b, arm, u, c, right, q?.ask?.takeIf { it > 0 } ?: ref, now, setup, idx, atr, keys, breadth, skipKind, pickSkip),
                 "would-be", true)
         // 22 Oct: another of these arms holds this option (not R51 / R72's twin): a would-be trade at the ask (a buyer pays it), else
         // the last price, as the cap's; the line names the arm.
@@ -2434,6 +2501,13 @@ object PassedArmsHost {
         // 1 Dec 2026 (Boss's exception, [R52StepLock]): a new R52 trade takes the step-lock exit while its switch is on (memory only), and then
         // none of R52's L25 / R64 lock, 09:25 exit or Solo layer.
         val s52 = R52StepLock.covers(arm) && R52StepLockExit.isOn()
+        // 1 Dec 2026 (Boss's exception, [R51V3]): a new R51 trade takes R51 V3's exit while its switch is on (memory only), and then none of
+        // R51's L25 / R64 ladder or V4 / V5 (its -15% stop, +30% target and 30 minutes are replaced: [exitsOf]). (Review: the switch as this
+        // pass read it once, [Book.v3On] - the same value its gate used.)
+        val s51 = R51V3.covers(arm) && b.v3On
+        // 1 Dec 2026 (Boss's exception, [R72Combo]): a new R72 trade takes the combo's exit while its switch is on - as this pass read it once
+        // ([Book.comboOn]) and only for the break [breaks] sized ([Book.comboLots]) - and then none of R72's ladder or V4 / V5.
+        val c72 = R72Combo.covers(arm) && b.comboOn && b.comboLots != null
         val np5LiveCopy = arm == OovArm.SOURCE && b.np5On && !s52 && mayCopyLive(arm)
         // 16 Oct: the account guard's view shares prices read in the last [Paper.SHARED_QUOTE_MS] (it re-read every held
         // symbol before each entry); the fill itself is priced fresh in Paper.place (2 s at most).
@@ -2472,9 +2546,10 @@ object PassedArmsHost {
                 null
             } else {
                 val charges = Paper.state.trades.filter { it.orderId == r.orderId }.sumOf { it.charges.toDouble() }
-                val pos = Pos(arm, u, c.symbol, right.name, fill.quantity, fill.price, now, r.orderId, setup, ref, idx, atr, charges = charges, lock = b.lockOn && !s52,
-                    l25 = b.lockOn && b.l25On && !s52, breadth = breadth, st = arm == DonchianArm.SOURCE && b.stOn,
-                    np5 = arm == OovArm.SOURCE && b.np5On && !np5LiveCopy && !s52, fx = StepTrailExits.forEntry(arm), lot = c.lotSize.takeIf { it > 0 }, s52 = s52)
+                val pos = Pos(arm, u, c.symbol, right.name, fill.quantity, fill.price, now, r.orderId, setup, ref, idx, atr, charges = charges, lock = b.lockOn && !s52 && !s51 && !c72,
+                    l25 = b.lockOn && b.l25On && !s52 && !s51 && !c72, breadth = breadth, st = arm == DonchianArm.SOURCE && b.stOn,
+                    np5 = arm == OovArm.SOURCE && b.np5On && !np5LiveCopy && !s52, fx = StepTrailExits.forEntry(arm) && !s51 && !c72, lot = c.lotSize.takeIf { it > 0 }, s52 = s52,
+                    s51 = s51, c72 = c72, cl = if (c72) b.comboLots else null)
                     // 16 Nov: a new trade with the rule takes its fourth version (the step lock) too while that is on (Bot settings).
                     .let { it.copy(sl = it.fx && StepTrailExits.lockOn()) }
                 b.positions += pos
@@ -2492,7 +2567,7 @@ object PassedArmsHost {
                 // trades on, its own "Trade live" on and every guard clear (memory only here; the order goes on a worker).
                 // 15 Nov: [Pos.fx] goes with it - the live trade takes its own breakeven rule on ITS fill, lots and best price.
                 runCatching { ArmLive.entered(ArmLive.Ask(arm, mirrorRef(pos), c, 1, pos.qty, pos.entry, stop = premiumStop(pos), fixed = pos.fx, lock = pos.fx && pos.sl,
-                    wick = WickAbsorptionGate.absorbed(keys), stepLock = pos.s52)) }
+                    wick = WickAbsorptionGate.absorbed(keys), stepLock = pos.s52, r51V3 = pos.s51, r72Combo = pos.c72, comboLots = pos.cl ?: 1)) }
                 // 22 Oct: the time machine's reality check (shadow only; background): the arm's premium stop and target, out by its square-off.
                 runCatching {
                     val x = exitsOf(pos)
@@ -2532,6 +2607,18 @@ object PassedArmsHost {
     const val SHADOW_GUARD = "guard"
     /** 19 Nov 2026 (audit batch 2): no fresh paper price for the entry (a would-be trade at Zerodha's price; its live copy asked). */
     const val SHADOW_NOPRICE = "noprice"
+    /**
+     * 1 Dec 2026 (Boss's exception, failed gates; [R51V3]): R51 V3's breadth gate refused the break (fewer than 4 of the five indices broke
+     * that way in the last 3 bars), on paper and so never copied live; kept as a would-be trade that holds its side and counts in the caps,
+     * as the picker's skips ([SHADOW_PICK]) - on R51's OWN exits (-15% / +30% / 30 minutes), as R202's walk that R209 priced held it.
+     */
+    const val SHADOW_BREADTH = "breadth15"
+    /**
+     * 1 Dec 2026 (Boss's exception, failed gates; [R72Combo]): the R72 combo's 5-minute move gate refused the break (f_ret5 under its frozen
+     * threshold), on paper and so never copied live; kept as a would-be trade that holds its side and counts in the caps, as the picker's
+     * skips ([SHADOW_PICK]) - on R72's OWN exits (-15% / +30% / 30 minutes), as R202's walk that R211 priced held it.
+     */
+    const val SHADOW_COMBO = "r72combo"
 
     /** Why a would-be trade was not bought, in words. */
     fun shadowWords(p: Pos): String = (when (p.shadow) {
@@ -2547,6 +2634,8 @@ object PassedArmsHost {
         SHADOW_HELD -> "would-be: another arm already held this option"
         SHADOW_RULE -> "would-be: refused by a risk rule (account or weekly stop, opposite bets or the 2% cap)"
         SHADOW_PICK -> "would-be: skipped by R151's picker (failed gates, Boss's exception)"
+        SHADOW_BREADTH -> "would-be: refused by R51 V3's breadth gate (failed gates, Boss's exception)"
+        SHADOW_COMBO -> "would-be: refused by the R72 combo's 5-minute move gate (failed gates, Boss's exception)"
         else -> ""
     }
 
@@ -2561,9 +2650,18 @@ object PassedArmsHost {
         runCatching { Paper.rememberContract(c) }
         // (1 Dec 2026: a would-be R52 trade takes the step-lock exit as a real one would, [R52StepLock].)
         val s52 = R52StepLock.covers(arm) && R52StepLockExit.isOn()
-        val pos = Pos(arm, u, c.symbol, right.name, c.lotSize, ref, now, null, setup, ref, idx, atr, lock = b.lockOn && !s52, l25 = b.lockOn && b.l25On && !s52,
+        // (1 Dec 2026, review: a would-be R51 trade takes R51 V3's exit only when it has a real live copy ([copied]: that copy follows it, as
+        // a real V3 trade's). Every other would-be - its breadth gate's refusals, the picker's skips, a twin, the guard, the arm off - keeps
+        // R51's OWN exits (-15% / +30% / 30 minutes), as R202's walk that R209 priced did: a refused or skipped break was an R51 trade on R51's
+        // own exits there, so it holds its side no longer than that. The switch as this pass read it once, [Book.v3On].)
+        val s51 = R51V3.covers(arm) && b.v3On && copied
+        // (1 Dec 2026: the same for the R72 combo - only a would-be with a real live copy, of a break [breaks] sized ([Book.comboLots]): its
+        // gate's refusals and the picker's skips keep R72's OWN exits, as R202's walk that R211 priced held them.)
+        val c72 = R72Combo.covers(arm) && b.comboOn && copied && b.comboLots != null
+        val pos = Pos(arm, u, c.symbol, right.name, c.lotSize, ref, now, null, setup, ref, idx, atr, lock = b.lockOn && !s52 && !s51 && !c72,
+            l25 = b.lockOn && b.l25On && !s52 && !s51 && !c72,
             breadth = breadth, st = arm == DonchianArm.SOURCE && b.stOn, shadow = kind, np5 = arm == OovArm.SOURCE && b.np5On && !copied && !s52, s52 = s52,
-            fx = StepTrailExits.forEntry(arm), lot = c.lotSize.takeIf { it > 0 }, copied = copied,
+            s51 = s51, c72 = c72, cl = if (c72) b.comboLots else null, fx = StepTrailExits.forEntry(arm) && !s51 && !c72, lot = c.lotSize.takeIf { it > 0 }, copied = copied,
             // (22 Nov 2026, B6 review, item 6: its own id - its live copy's reference, never shared with another would-be trade of the pass.)
             wb = java.util.UUID.randomUUID().toString()).let { it.copy(sl = it.fx && StepTrailExits.lockOn()) }
         b.positions += pos
@@ -2582,7 +2680,7 @@ object PassedArmsHost {
      */
     private fun askLive(arm: String, c: Paper.Contract, pos: Pos, keys: List<String>) {
         runCatching { ArmLive.entered(ArmLive.Ask(arm, mirrorRef(pos), c, 1, pos.qty, pos.entry, stop = premiumStop(pos), fixed = pos.fx, lock = pos.fx && pos.sl,
-            wick = WickAbsorptionGate.absorbed(keys), stepLock = pos.s52)) }
+            wick = WickAbsorptionGate.absorbed(keys), stepLock = pos.s52, r51V3 = pos.s51, r72Combo = pos.c72, comboLots = pos.cl ?: 1)) }
     }
 
     /**
@@ -2641,6 +2739,8 @@ object PassedArmsHost {
 
     private fun exitWordsOwn(p: Pos): String = when {
         p.s52 && R52StepLock.covers(p.arm) -> R52StepLock.words(p.entry, p.qty.coerceAtLeast(1)) + ", square-off ${exitsOf(p).squareOff}"
+        p.s51 && R51V3.covers(p.arm) -> R51V3.words(p.entry, p.qty.coerceAtLeast(1)) + ", square-off ${exitsOf(p).squareOff}"
+        p.c72 && R72Combo.covers(p.arm) -> R72Combo.words(p.entry, lotOf(p), p.cl ?: 1) + comboPaperWords(p) + ", square-off ${exitsOf(p).squareOff}"
         p.setup == Solo2.Setup.S1.key -> "Out on SoloMidday's index stop, at breakeven or at 14:30" +
             if (p.lock) "; on the premium, ${com.optionslab.ira.PassedArmsTalk.ladderWords(p.l25)}" else ""
         p.lock -> exitsOf(p).let { x ->
@@ -2671,7 +2771,13 @@ object PassedArmsHost {
     private fun exitsOf(p: Pos): PassedArms.PremiumExits =
         // 1 Dec 2026 (Boss's exception, [R52StepLock]): an R52 trade that entered with the step-lock exit has only it - its -30% stop, the step
         // lock on its own quantity, out after 90 minutes, the square-off - none of the layers below.
-        if (p.s52 && R52StepLock.covers(p.arm)) R52StepLock.exits(p.qty) else exitsOfOwn(p)
+        if (p.s52 && R52StepLock.covers(p.arm)) R52StepLock.exits(p.qty)
+        // 1 Dec 2026 (Boss's exception, [R51V3]): so too an R51 trade that entered with R51 V3 - its -30% stop, the step lock on its own
+        // quantity, out after 45 minutes, the square-off 15:15; none of R51's -15% / +30% / 30 minutes, ladder or V4 / V5.
+        else if (p.s51 && R51V3.covers(p.arm)) R51V3.exits(p.qty)
+        // 1 Dec 2026 (Boss's exception, [R72Combo]): so too an R72 trade that entered with the R72 combo - its step lock PER LOT ([lotOf]: the
+        // same premium levels at 1 and 2 lots), the -80% disaster stop only, out after 90 minutes, the square-off 15:15; none of R72's own.
+        else if (p.c72 && R72Combo.covers(p.arm)) R72Combo.exits(lotOf(p)) else exitsOfOwn(p)
 
     private fun exitsOfOwn(p: Pos): PassedArms.PremiumExits = when (p.arm) {
         DonchianArm.SOURCE -> DonchianArm.EXITS
@@ -2740,10 +2846,63 @@ object PassedArmsHost {
             val histStale: ((DonchianArm.Signal) -> String?)? = stale?.let { why -> { x: DonchianArm.Signal ->
                 if (readsHistory(s, today, x.bar.b)) "$u's earlier sessions are not whole ($why)" else null } }
             changed = breaks(b, src, u, sigs, now, gate, stPending = stPending,
-                confirm = { x -> confirmed?.let { Triple(u, x.bar.b, x.side) in it } }, pickSkip = pickSkipR51(b, today, sigs, gate, reads), histStale = histStale) || changed
+                confirm = { x -> confirmed?.let { Triple(u, x.bar.b, x.side) in it } }, pickSkip = pickSkipR51(b, today, sigs, gate, reads), histStale = histStale,
+                v3Skip = v3Gate(b, now, all, staleOf)) || changed
         }
         return changed
     }
+
+    /**
+     * 1 Dec 2026 (Boss's exception, failed gates; [R51V3]): R51 V3's breadth gate for this pass, while its switch is on ([R51V3Exit]; null:
+     * off) - why a break is refused (kept as a would-be trade, [SHADOW_BREADTH]), or null to take it. breadth15 is counted on the five
+     * indices' series this pass already built ([seriesAll]: the same reads R72's breadth vote uses; memory only, the entries' worker, never
+     * the order or tick path). An index whose earlier sessions do not stand ([staleOf]) while the window's channel reads them counts as
+     * unknown. Unknown and undecided ([R51V3.Breadth.passes] null): taken as before, said once in the notes - except (review) while an
+     * index's bar is only late (its series is read but its bar has not reached the phone yet) in the break's first [V3_LATE_WAIT_S] seconds:
+     * then it waits for the next look ([V3.wait]; a look comes at least once a minute, inside the 3-minute fill window), so a bar a few
+     * seconds late never lets through a break its count would refuse. After that, unknown is taken as before. (Review: the [V3_LATE_WAIT_S]
+     * are counted from when this phone first judged the break ([v3Seen], memory only), so a break whose own bar came late still gets its wait;
+     * one still waiting when its fill window ends holds its side as the trade unknown would have taken ([breaks], [STALE_HELD]).) On only
+     * as this pass read the switch ([Book.v3On]).
+     */
+    private fun v3Gate(b: Book, now: LocalDateTime, all: Map<String, List<PassedArms.Bar5>>, staleOf: Map<String, String?>): ((DonchianArm.Signal) -> V3?)? {
+        if (!b.v3On) return null
+        val today = now.toLocalDate()
+        if (v3Seen.size > TRIED_KEPT) v3Seen.keys.removeAll { !it.startsWith("$today|") }
+        return { x: DonchianArm.Signal ->
+            val from = maxOf(0, x.bar.b - R51V3.SPAN + 1)
+            val known = all.filter { (i, s) -> staleOf[i] == null || !readsHistory(s, today, from) }
+            val br = R51V3.breadth15(known, x.side, today, x.bar.b)
+            when (br.passes) {
+                false -> V3(refuse = R51V3.refusedWords(br))
+                true -> null
+                null -> {
+                    // Read, but its bar b not in yet: late (or its feed down today).
+                    val late = br.unknown.filter { u -> known[u]?.none { it.date == today && it.b == x.bar.b } == true }
+                    val seen = v3Seen.getOrPut("$today|${DonchianArm.SOURCE}|${x.underlying}|${x.bar.b}|${x.side}") { now }
+                    if (late.isNotEmpty() && now.isBefore(seen.plusSeconds(V3_LATE_WAIT_S)))
+                        V3(wait = "$V3_WAIT_TRIED for ${late.joinToString(", ")}'s ${x.entryTime.toLocalTime()} bar " +
+                            "(${br.known} known; judged on the next look, taken as before if it is still not in)")
+                    else {
+                        val k = "$today|${DonchianArm.SOURCE}|${x.underlying}|${x.bar.b}|${x.side}|v3unknown"
+                        if (b.decided.add(k)) note(b, "${DonchianArm.LABEL} ${x.underlying} ${x.entryTime.toLocalTime()} ${if (x.side > 0) "call" else "put"} " +
+                            "break: ${R51V3.unknownWords(br)}")
+                        null
+                    }
+                }
+            }
+        }
+    }
+
+    /** 1 Dec 2026 (R51 V3): what its breadth gate says of a break - refused ([refuse]: kept as a would-be trade), or waiting ([wait]). */
+    private class V3(val refuse: String? = null, val wait: String? = null)
+
+    /** 1 Dec 2026 (R51 V3, review): how long after it was first judged a break waits for another index's late bar before unknown is taken. */
+    private const val V3_LATE_WAIT_S = 60L
+    /** 1 Dec 2026 (R51 V3, review): the start of a late-bar wait's words ([breaks]' tried): a break still waiting at its window's end is held. */
+    private const val V3_WAIT_TRIED = "R51 V3's breadth gate is waiting"
+    /** 1 Dec 2026 (R51 V3, review): when each break was first judged by its gate (its decision key), for [V3_LATE_WAIT_S]. Memory only. */
+    private val v3Seen = java.util.concurrent.ConcurrentHashMap<String, LocalDateTime>()
 
     /**
      * R72 Breadth Donchian ([BreadthDonchianArm]): the same five series Donchian reads (no extra read), its breadth signals,
@@ -2758,16 +2917,101 @@ object PassedArmsHost {
         val all = seriesAll(today, reads)
         val sigs = BreadthDonchianArm.signals(all, today).groupBy { it.underlying }
         val pickSkip = pickSkipR72(b, today, sigs, reads)
+        // 1 Dec 2026 (Boss's exception): the R72 combo while its switch is on, as this pass read it ([Book.comboOn]).
+        val combo = comboRule(b, now, reads, all, sigs)
         val histStale: ((DonchianArm.Signal) -> String?)? = if (staleBy.isEmpty()) null else { x: DonchianArm.Signal ->
             staleBy.firstOrNull { (i, _) -> all[i]?.let { readsHistory(it, today, x.bar.b) } == true }?.let { (i, why) -> "$i's earlier sessions are not whole ($why)" } }
         var changed = false
         for (u in BreadthDonchianArm.UNDERLYINGS) {
             if (reads.bars[u] == null) continue
             val (skip, noted) = wideSkip(b, src, u, today, sigs[u].orEmpty().isNotEmpty())
-            changed = breaks(b, src, u, sigs[u].orEmpty(), now, skipRule = skip, pickSkip = pickSkip, histStale = histStale) || noted || changed
+            changed = breaks(b, src, u, sigs[u].orEmpty(), now, skipRule = skip, pickSkip = pickSkip, histStale = histStale, combo = combo) || noted || changed
         }
         return changed
     }
+
+    /**
+     * 1 Dec 2026 (Boss's exception, failed gates; [R72Combo]): what the R72 combo says of a break - refused by its 5-minute move gate
+     * ([refuse]: kept as a would-be trade), else taken at [lots] (its sizing), with its [words] for the notes.
+     */
+    internal class ComboJudged(val refuse: String? = null, val lots: Int = R72Combo.MAX_LOTS, val words: String = "")
+
+    /**
+     * 1 Dec 2026 (Boss's exception, failed gates; [R72Combo]): the R72 combo for this pass while its switch is on ([Book.comboOn]; null: off).
+     * Each break is judged once a day ([comboJudged], memory only) from what this pass already holds - the five indices' minutes and series
+     * ([all]: the same reads R72's own signals use), VIX's minutes when read, VIX's last close from the picker's history, the index's listed
+     * expiries and the market calendar, and today's R72 breaks ([sigs]) as R200's raw candidates. Memory only, the entries' worker; never the
+     * order or tick path. Its gate: R199's f_ret5 under [R72Combo.GATE] refuses; unknown takes. Its sizing: [R72Combo.Size] (unscored: 2).
+     */
+    private fun comboRule(b: Book, now: LocalDateTime, reads: Reads, all: Map<String, List<PassedArms.Bar5>>,
+                          sigs: Map<String, List<DonchianArm.Signal>>): ((DonchianArm.Signal) -> ComboJudged)? {
+        if (!b.comboOn) return null
+        val today = now.toLocalDate()
+        if (comboJudged.keys.any { !it.startsWith("$today|") }) comboJudged.keys.removeAll { !it.startsWith("$today|") }
+        val bars by lazy { BreadthDonchianArm.UNDERLYINGS.associateWith { todayBars(it, today, reads) } }
+        val vix by lazy { reads.vix?.let { PassedArms.DayBars.of(today, it) } }
+        val raw by lazy { sigs.values.flatten().filter { it.underlying in R72Combo.Size.MODEL_INDICES }.map { R72Combo.Cand(it.underlying, it.bar.entryRow, it.side) } }
+        val prev by lazy { previousSession(today) }
+        // (Second review: a stale VIX history's close is not used - NaN, median-filled, and the reads not whole.)
+        val vixPrev by lazy { pickReady(VIX, today)?.takeIf { it.stale == null }?.prevClose ?: Double.NaN }
+        return { x ->
+            val key = "$today|${BreadthDonchianArm.SOURCE}|${x.underlying}|${x.bar.b}|${x.side}"
+            comboJudged[key] ?: run {
+                val er = x.bar.entryRow
+                val r5 = R72Combo.ret5(bars[x.underlying], er, x.side)
+                // (Review: a judgement is kept for the day only when it was made from whole reads - the five indices' and VIX's minute at the
+                // signal minute and VIX's last close. Exactly: a gate refusal is always final (kept as a would-be at once; it only lowers risk);
+                // a sizing from reads not whole is used for the buy on that same look; only when that buy fails is the break judged again on
+                // the next look inside its fill window.)
+                val t = er - 1
+                val whole = BreadthDonchianArm.UNDERLYINGS.all { bars[it]?.c?.getOrNull(t)?.isFinite() == true } &&
+                    vix?.c?.getOrNull(t)?.isFinite() == true && vixPrev.isFinite()
+                val j = when (R72Combo.gatePasses(r5)) {
+                    false -> ComboJudged(refuse = R72Combo.refusedWords(r5))
+                    else -> {
+                        val seam = testComboScore
+                        val scored = runCatching {
+                            if (seam != null) seam(x)
+                            else R72Combo.Size.scoreOf(R72Combo.SizeInput(x.underlying, today, er, x.side, all, bars, vix, vixPrev,
+                                listed(x.underlying).map { it.expiry }.distinct(),
+                                { d -> runCatching { Market.isTradingDay(d) }.getOrDefault(d.dayOfWeek.value <= 5) }, raw, prevSession = prev))
+                        }
+                        val sc = scored.getOrNull()
+                        val failed = scored.exceptionOrNull()
+                        // (Review: a scoring that FAILED - a feed gap ([R72Combo.Size.FeedGap]) or any error, not a break the research could not
+                        // score (BANKNIFTY) - buys 1 lot, the lower-risk side, and says so.)
+                        val lots = if (failed != null) 1 else R72Combo.Size.lots(sc)
+                        val sized = if (failed != null) "R72 combo's sizing failed (${failed.message ?: failed.javaClass.simpleName}): 1 lot, the lower-risk side"
+                            else R72Combo.Size.words(sc)
+                        val gate = if (r5.isFinite()) "its 5-minute move %+.3f%% passed the gate".format(Locale.ENGLISH, r5 * 100) else R72Combo.UNKNOWN_WORDS
+                        ComboJudged(lots = lots, words = "${R72Combo.LABEL}: $gate; $sized (the live copy's lots, never more than your lots " +
+                            "setting; the paper trade is 1 lot)" + (if (whole) "" else "; from reads not whole (judged again only if this buy fails)"))
+                    }
+                }
+                if (whole || j.refuse != null || testComboScore != null) comboJudged[key] = j
+                j
+            }
+        }
+    }
+
+    /**
+     * TEST SEAM (1 Dec 2026, R72 combo): a break's sizing score in place of the model's (a test plants a high or a low one). Null in the app;
+     * its setter throws in a release build.
+     */
+    @Volatile internal var testComboScore: ((DonchianArm.Signal) -> Double?)? = null
+        set(v) { check(com.optionslab.app.BuildConfig.DEBUG) { "the test seam exists only in debug builds" }; field = v }
+
+    /** TEST ONLY: forget the R72 combo's judgements (each break is judged once a day). Memory only. */
+    internal fun forgetComboForTest() = comboJudged.clear()
+
+    /**
+     * 1 Dec 2026 (R72 combo): each break's judgement, by its decision key, so a break is judged once a day ([comboRule]). Memory only; cleared
+     * by [wipe].
+     */
+    private val comboJudged = java.util.concurrent.ConcurrentHashMap<String, ComboJudged>()
+
+    /** 1 Dec 2026 (R72 combo): a combo trade's lots in words - the paper trade is 1 lot; its sizing's lots go to the live copy. */
+    private fun comboPaperWords(p: Pos): String = p.cl?.let { if (it > 1) " (sizing: $it lots, the live copy's; the paper trade is 1 lot)" else " (sizing: 1 lot)" }.orEmpty()
 
     /**
      * 1 Nov (R140 FB-R72-A10, Boss: "Make the change the arms"): R72's wide-day skip for [u] today, as [breaks]' skip - the reason a
@@ -2844,7 +3088,17 @@ object PassedArmsHost {
                                 * 20 Nov 2026 (audit B5, item 1): why a break's channel reads an earlier session that does not stand ([staleWhy]);
                                 * null: it does not (or none is in). On ([Book.staleOn]) such a break waits; off it is logged in shadow.
                                 */
-                               histStale: ((DonchianArm.Signal) -> String?)? = null): Boolean {
+                               histStale: ((DonchianArm.Signal) -> String?)? = null,
+                               /**
+                                * 1 Dec 2026 (Boss's exception; R51's only, while its switch is on): R51 V3's breadth gate ([v3Gate]) - why a
+                                * break is refused (kept as a would-be trade, [SHADOW_BREADTH]) or waits; null to take it.
+                                */
+                               v3Skip: ((DonchianArm.Signal) -> V3?)? = null,
+                               /**
+                                * 1 Dec 2026 (Boss's exception; R72's only, while its switch is on): the R72 combo ([comboRule]) - its 5-minute
+                                * move gate (a refused break is kept as a would-be trade, [SHADOW_COMBO]) and its sizing's lots; null: off.
+                                */
+                               combo: ((DonchianArm.Signal) -> ComboJudged)? = null): Boolean {
         val today = now.toLocalDate()
         val key = "$src|$u"
         var changed = false
@@ -2869,7 +3123,14 @@ object PassedArmsHost {
                 // Supertrend, the wide-day skip and the caps.)
                 if (b.staleOn && "$dk|$STALE_WAIT" in b.decided && tried[dk].let { it == null || it.startsWith(STALE_TRIED) } && (gate == null || runCatching { gate(s) }.getOrNull() == true) &&
                     runCatching { skipRule?.invoke(s) }.getOrNull() == null &&
-                    DonchianArm.mayTake(s, openSides(b, src, u, today, sigs, s), takenToday(b, src, u, today)) == null) b.decided += "$dk|$STALE_HELD"
+                    DonchianArm.mayTake(s, openSides(b, src, u, today, sigs, s), takenToday(b, src, u, today)) == null) {
+                    // (1 Dec 2026, R51 V3: R51's own 30 minutes whatever its switch - as R202's walk, which R209 priced, held it.)
+                    b.decided += "$dk|$STALE_HELD"
+                }
+                // 1 Dec 2026 (R51 V3, review): a break its breadth gate was still waiting on (another index's late bar) when the window ended
+                // would have been taken as unknown: it holds its side and counts in the caps the same way ([STALE_HELD]; R51's own 30
+                // minutes), so the wait never frees a place. (Memory only: after a restart the wait is not known.)
+                if (tried[dk]?.startsWith(V3_WAIT_TRIED) == true) b.decided += "$dk|$STALE_HELD"
                 b.decided += dk; changed = say(b, key, DonchianArm.missedWhy(s, tried.remove(dk), looksOf(u), othersOf(src, u)), final = true) || changed; continue
             }
             // 20 Nov 2026 (audit B5, item 1: the history was never checked for yesterday; an old one made false breaks from 09:20 to 10:55,
@@ -2933,7 +3194,45 @@ object PassedArmsHost {
                     (if (p != null) " (kept as a would-be trade)" else "; its would-be trade is tried again ($why)"), final = p != null) || changed
                 continue
             }
+            // 1 Dec 2026 (Boss's exception, failed gates; [R51V3]): R51 V3's breadth gate, after the day's caps and the picker (Supertrend
+            // before them, as always), on paper and live alike. A break it refuses is kept as a would-be trade ([SHADOW_BREADTH]) that holds
+            // its side and counts in the caps as the picker's skips, on R51's own exits (as R202's walk, which R209 priced without re-walking):
+            // it only ever REMOVES a trade the arm would have made (the research never re-filled the places it freed). Unknown: taken as
+            // before ([v3Gate] says it once), after waiting a look for another index's late bar (not decided meanwhile: the next look inside
+            // its fill window judges it; still waiting at the window's end, it holds its side).
+            val v3 = if (skip != null) null else runCatching { v3Skip?.invoke(s) }.getOrNull()
+            if (v3?.wait != null) {
+                tried[dk] = v3.wait
+                changed = say(b, key, "${s.entryTime.toLocalTime()} ${if (s.side > 0) "call" else "put"} break: ${v3.wait}") || changed
+                continue
+            }
+            val v3Why = v3?.refuse
+            if (v3Why != null) {
+                val (p, why) = buy(b, src, u, s.side, listOf(s.strike), now, keys = listOf(dk), breadth = confirm(s), pickSkip = v3Why, skipKind = SHADOW_BREADTH)
+                if (p != null) { b.decided += dk; tried.remove(dk) } else tried[dk] = why
+                changed = say(b, key, "${s.entryTime.toLocalTime()} ${if (s.side > 0) "call" else "put"} break refused: $v3Why" +
+                    (if (p != null) " (kept as a would-be trade)" else "; its would-be trade is tried again ($why)"), final = p != null) || changed
+                continue
+            }
             if (skip != null) { b.decided += dk; changed = say(b, key, "${s.entryTime.toLocalTime()} break skipped: $skip") || changed; continue }
+            // 1 Dec 2026 (Boss's exception, failed gates; [R72Combo]): the R72 combo, after the caps, the wide-day skip and the picker, on paper
+            // and live alike. Its 5-minute move gate refuses a break whose index moved under the frozen threshold its way: kept as a would-be
+            // trade ([SHADOW_COMBO]) that holds its side and counts in the caps, as the picker's skips, on R72's OWN exits (R211 priced R202's
+            // walk without re-walking) - it only ever REMOVES a trade the arm would have made. Unknown: taken. (Review: before the stale-history
+            // note and the opposing-wick mark, so neither counts a break that is never entered.) A taken break carries its sizing's lots to the
+            // buy ([Book.comboLots]: the trade's exit and its live copy's lots), never to any other buy.
+            // (Review: a judgement that fails outright never lets the break through ungated: it is refused - kept as a would-be trade, never
+            // bought - the lower-risk side, and said.)
+            val cmb = combo?.let { f -> runCatching { f(s) }.getOrElse { e ->
+                ComboJudged(refuse = "the R72 combo could not judge it (${e.javaClass.simpleName}), so it is not bought (the lower-risk side; " +
+                    "${R72Combo.STATUS})") } }
+            if (cmb?.refuse != null) {
+                val (p, why) = buy(b, src, u, s.side, listOf(s.strike), now, keys = listOf(dk), breadth = confirm(s), pickSkip = cmb.refuse, skipKind = SHADOW_COMBO)
+                if (p != null) { b.decided += dk; tried.remove(dk) } else tried[dk] = why
+                changed = say(b, key, "${s.entryTime.toLocalTime()} ${if (s.side > 0) "call" else "put"} break refused: ${cmb.refuse}" +
+                    (if (p != null) " (kept as a would-be trade)" else "; its would-be trade is tried again ($why)"), final = p != null) || changed
+                continue
+            }
             staleShadow?.let { b.decided += "$dk|stale"; note(b, it); changed = true }
             // 29 Nov 2026 (R195, PR 19): the opposing-wick filter ([WickAbsorptionGate]) on R72 - here, after the caps and the picker, so only a
             // break really bought is marked. An absorbed one (its wick against the break 35%+ of the bar) is said once and marked by [dk]; the
@@ -2941,7 +3240,11 @@ object PassedArmsHost {
             if (src == BreadthDonchianArm.SOURCE) runCatching {
                 WickAbsorptionGate.markR72(dk, "${label(src)} $u", s.entryTime, BreadthDonchianArm.passesAbsorptionGate(s.bar, s.side))
             }.getOrNull()?.let { note(b, it); changed = true }
-            val (p, why) = buy(b, src, u, s.side, listOf(s.strike), now, keys = listOf(dk), breadth = confirm(s))
+            // (1 Dec 2026, R72 combo: the sizing's words, once.)
+            if (cmb != null && b.decided.add("$dk|comboSized")) { note(b, "${label(src)} $u ${s.entryTime.toLocalTime()} ${if (s.side > 0) "call" else "put"} break: ${cmb.words}"); changed = true }
+            testBeforeBuy?.invoke()
+            b.comboLots = cmb?.lots
+            val (p, why) = try { buy(b, src, u, s.side, listOf(s.strike), now, keys = listOf(dk), breadth = confirm(s)) } finally { b.comboLots = null }
             changed = true
             if (p != null) { b.decided += dk; tried.remove(dk); say(b, key, takenWords(p, "${s.entryTime.toLocalTime()} break")) }
             else { tried[dk] = why; say(b, key, "${s.entryTime.toLocalTime()} break: $why; tried again until ${s.entryTime.plusMinutes(DonchianArm.FILL_SLACK_MINUTES).toLocalTime()}") }
@@ -2959,7 +3262,8 @@ object PassedArmsHost {
     /**
      * The sides [src] holds on [u] for today's break [s]: its open trades', and (20 Nov 2026, audit B5) each earlier break the stale-history
      * check let go ([STALE_HELD]) while the trade it would have been could still be open - up to its time stop ([DonchianArm.EXITS]), the
-     * longest it could have run. Memory and the book only.
+     * longest it could have run (1 Dec 2026: R51's own 30 minutes with R51 V3 on too, as R202's walk that R209 priced). Memory and the book
+     * only.
      */
     private fun openSides(b: Book, src: String, u: String, today: LocalDate, sigs: List<DonchianArm.Signal>, s: DonchianArm.Signal): Set<Int> {
         val open = b.positions.filter { it.arm == src && it.index == u && it.open }.map { it.side }.toMutableSet()
@@ -3278,7 +3582,11 @@ object PassedArmsHost {
         if (p.mirrored) runCatching {             // (19 Nov 2026, audit batch 2: and a would-be trade's live copy: [Pos.copied])
             // (Review: the arm's own lock comes from the same one walk ([PassedArms.Walk.ownLock]), remembered apart ([ownLockKey]) so a
             // restart or a short read never hands over less than it had.)
-            val paperLock = if (ownRule) { if (p.lock) listOfNotNull(ownWalked, knownOwn?.second).maxOrNull() else null }
+            // 1 Dec 2026 (R51 V3, Boss's exception): its live copy works the step lock out itself, on its own fill, lot and best price
+            // ([ArmLive.ruleStop], as V4 / V5's) - only the -30% stop is handed over, never the paper trade's step lock on the paper fill.
+            // (1 Dec 2026: an R72 combo trade's likewise - only its -80% disaster stop is handed over.)
+            val paperLock = if ((p.s51 && R51V3.covers(p.arm)) || (p.c72 && R72Combo.covers(p.arm))) null
+                else if (ownRule) { if (p.lock) listOfNotNull(ownWalked, knownOwn?.second).maxOrNull() else null }
                 else b.locks[lockKey(p)]?.substringAfter('|')?.toDoubleOrNull()
             ArmLive.level(mirrorRef(p), listOfNotNull(premiumStop(p), paperLock).maxOrNull())
         }
@@ -3532,7 +3840,9 @@ object PassedArmsHost {
                 stUnjudged = if (s == DonchianArm.SOURCE) v.stUnjudged else 0,
                 live = runCatching { ArmLive.armLine(s) }.getOrNull(), recordOnly = v.recording(s),
                 wouldBe = wb.size, wouldBeNet = wb.sumOf { it.net ?: 0.0 },
-                r52StepLock = s == OovArm.SOURCE && R52StepLockExit.isOn())
+                r52StepLock = s == OovArm.SOURCE && R52StepLockExit.isOn(),
+                r51V3 = s == DonchianArm.SOURCE && R51V3Exit.isOn(),
+                r72Combo = s == BreadthDonchianArm.SOURCE && R72ComboExit.isOn())
         }
         val w = runCatching { WatchlistHost.cards() }.getOrDefault(emptyList()).map { com.optionslab.engine.orb.Watchlist.line(it) }
         return com.optionslab.ira.PassedArmsTalk.Facts(arms, w, runCatching { WatchlistHost.on() }.getOrNull(), v.modelLoaded,
@@ -3547,7 +3857,11 @@ object PassedArmsHost {
 
     /** The ladder a trade entered with, labelled so each record stays separable (the research exits, A4, A4 + L25). */
     private fun lockTag(p: Pos): String = (if (!p.lock) "" else if (p.l25) " · 30-60-100 lock + L25" else " · 30-60-100 lock") +
-        (if (p.st) " · Supertrend filter" else "") + (if (p.fx) " · ${StepTrail.labelOf(lockOf(p))}" else "") + (if (p.shadow != null) " · ${shadowWords(p)}" else "")
+        (if (p.st) " · Supertrend filter" else "") + (if (p.fx) " · ${StepTrail.labelOf(lockOf(p))}" else "") +
+        // 1 Dec 2026 (Boss's exception): an R51 V3 trade labelled, so its record stays separable.
+        (if (p.s51 && R51V3.covers(p.arm)) " · ${R51V3.LABEL}" else "") +
+        // 1 Dec 2026 (Boss's exception): an R72 combo trade labelled with its lots, so its record stays separable.
+        (if (p.c72 && R72Combo.covers(p.arm)) " · ${R72Combo.LABEL}" + comboPaperWords(p) else "") + (if (p.shadow != null) " · ${shadowWords(p)}" else "")
 
     /** Bumped by [wipe] (under [writeLock]): a read, a save or a pass's entries under way when the erase came are not kept. */
     @Volatile private var wipes = 0
@@ -3563,7 +3877,7 @@ object PassedArmsHost {
             pendingBytes.set(null)
             written.forget()
         }
-        cache = null; _view.value = View(); hist.clear(); histRead.clear(); histTried = null; staleReadAt = null; pickHist.clear(); pickTried = null; pickScores.clear(); pickDecisions.clear(); saneHighs.clear(); histWould.clear(); w20Labels.clear(); r51Scores.clear(); lastRead.clear(); looks.clear(); tried.clear(); r72Due = emptyMap(); r72DueBar = null
+        cache = null; _view.value = View(); hist.clear(); histRead.clear(); histTried = null; staleReadAt = null; pickHist.clear(); pickTried = null; pickScores.clear(); pickDecisions.clear(); saneHighs.clear(); histWould.clear(); w20Labels.clear(); r51Scores.clear(); lastRead.clear(); looks.clear(); tried.clear(); v3Seen.clear(); comboJudged.clear(); r72Due = emptyMap(); r72DueBar = null
         runCatching { com.optionslab.ira.ArmExits.set("passed", emptyList()) }
         // 26 Oct: the exit looks' kept minutes and the entry retry are memory too.
         exitReads.clear(); exitBars.clear(); retryJob?.cancel(); retryJob = null; plannedRetry = null; retriesOf = null to 0

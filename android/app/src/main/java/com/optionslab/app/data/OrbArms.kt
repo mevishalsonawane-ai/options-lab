@@ -248,6 +248,14 @@ object OrbArms {
          * taken back after a restart ([restoreLost]), which gives the row a new id.
          */
         val lostId: Long? = null,
+        /**
+         * 1 Dec 2026 (Boss's exception, failed gates: [LiqK75]): a Liquidity 15+5 trade (paper or live) that entered under Liquidity K75 - 1 lot,
+         * its -80% disaster stop resting from the entry and moved up by the rupee step lock (+Rs 750 a lot locks +Rs 500, then Rs 250 steps),
+         * out 30 minutes after the fill minute; none of Liquidity's own exits (the -15% stop, the index exits, the 20-minute time stop) nor
+         * V4 / V5, the trail or the breakeven. A trade keeps the rule it entered with: persisted, and kept by every copy of the row (a split,
+         * a lost exit's restore, a settled entry). A label too: kept out of the plain-rules record ([ownExits]).
+         */
+        val k75: Boolean = false,
     ) {
         val open: Boolean get() = exit == null
         /** 20 Nov 2026: "bought 2 of 3 lots (free cash)" or "(part filled)" when this entry bought fewer lots than asked ([askedLots]); else null. */
@@ -266,13 +274,15 @@ object OrbArms {
          * trail or breakeven ([ownRules]) or the breakeven rule ([fixed]). The plain-rules records leave these out; the
          * BANKNIFTY stop rule still counts every live trade ([ownRules] alone, unchanged).
          */
-        val ownExits: Boolean get() = ownRules || fixed
+        val ownExits: Boolean get() = ownRules || fixed || k75
         /**
          * 15 Nov: the label of the exits it ran on when [ownExits] - Boss's trail / breakeven ([LiquidityBreakeven.label]),
          * the breakeven rule ([com.optionslab.engine.orb.StepTrail.LABEL]), or both joined; null: the plain rules.
          */
         val ownExitsLabel: String? get() = listOfNotNull(if (ownRules) LiquidityBreakeven.label(trail, be) else null,
-            if (fixed) com.optionslab.engine.orb.StepTrail.labelOf(if (lock) com.optionslab.engine.orb.StepTrail.lockFor(arm) else null) else null)
+            if (fixed) com.optionslab.engine.orb.StepTrail.labelOf(if (lock) com.optionslab.engine.orb.StepTrail.lockFor(arm) else null) else null,
+            // 1 Dec 2026 (Boss's exception): Liquidity K75, labelled.
+            if (k75) com.optionslab.engine.orb.LiqK75.LABEL else null)
             .joinToString(" and ").ifEmpty { null }
         val day: LocalDate get() = entryTime.toLocalDate()
         val points: Double? get() = exit?.let { it - entry }
@@ -302,7 +312,13 @@ object OrbArms {
                         * Liquidity 15+5: the account its approval notice named (true: Zerodha); the approval enters on it or not at all
                         * ([ArmAccount.approval], review G2-1). Null for the ORB arms and a signal saved before it was kept.
                         */
-                       val live: Boolean? = null)
+                       val live: Boolean? = null,
+                       /**
+                        * 1 Dec 2026 (Boss's exception, [LiqK75]): the signal was judged and taken by Liquidity K75 (its switch on at the signal):
+                        * its approval enters it as a K75 trade (1 lot, K75's exit) while the switch is still on; switched off since, Liquidity's
+                        * own exits, still 1 lot (review, 1 Dec: lower risk). Persisted.
+                        */
+                       val k75: Boolean = false)
 
     data class Legs(val day: LocalDate, val strike: Int, val expiry: LocalDate, val ce: Paper.Contract, val pe: Paper.Contract)
 
@@ -450,7 +466,7 @@ object OrbArms {
             entryQty = p.optInt("entryQty", 0).takeIf { it > 0 }, stopByYou = p.optBoolean("stopByYou", false),
             appCancelled = p.optBoolean("appCancelled", false), stepFrom = p.optString("stepFrom").ifEmpty { null },
             askedLots = p.optInt("askedLots", 0).takeIf { it > 0 },
-            sentLots = p.optInt("sentLots", 0).takeIf { it > 0 }).let { pos ->
+            sentLots = p.optInt("sentLots", 0).takeIf { it > 0 }, k75 = p.optBoolean("k75", false)).let { pos ->
             p.optJSONObject("lostExit")?.takeIf { pos.open && pos.live }?.let { l -> runCatching { pos.copy(lostId = restoreLost(pos, l, gen)) }.getOrNull() } ?: pos
         }
 
@@ -593,7 +609,7 @@ object OrbArms {
                             if (p.has("strike")) p.getInt("strike") else null, if (p.has("level")) p.getDouble("level") else null,
                             if (p.has("target")) p.getDouble("target") else null, if (p.has("near")) p.getBoolean("near") else null,
                             if (p.has("volSkip")) p.getBoolean("volSkip") else null, if (p.has("strong")) p.getBoolean("strong") else null,
-                            if (p.has("live")) p.getBoolean("live") else null) } }
+                            if (p.has("live")) p.getBoolean("live") else null, k75 = p.optBoolean("k75", false)) } }
                 }
                 part("status") { o.optJSONObject("status")?.let { m -> m.keys().forEach { b.status[key(it)] = m.getString(it) } } }
                 part("replays") { o.optJSONObject("replays")?.let { m -> m.keys().forEach { b.replays[it] = m.getJSONObject(it) } } }
@@ -1407,6 +1423,7 @@ object OrbArms {
                         p.entryQty?.let { put("entryQty", it) }; if (p.stopByYou) put("stopByYou", true); if (p.appCancelled) put("appCancelled", true)
                         p.stepFrom?.let { put("stepFrom", it) }
                         p.askedLots?.let { put("askedLots", it) }; p.sentLots?.let { put("sentLots", it) }
+                        if (p.k75) put("k75", true)
                         // (20 Nov 2026: its lost exit sale, so a restart keeps the hold, the others' wait and the 2-minute window.)
                         p.lostId?.takeIf { p.open && p.live }?.let { lostExits[it] }?.takeIf { !it.notFound }?.let { l -> put("lostExit", JSONObject()
                             .put("why", l.why).put("qty", l.order.quantity).put("type", l.order.orderType).put("tag", l.order.tag)
@@ -1416,7 +1433,7 @@ object OrbArms {
         })
         o.put("pending", JSONObject().apply { b.pending.forEach { (k, p) -> put(k, JSONObject().put("right", p.right).put("bar", p.signalBar.toString()).put("expires", p.expires.toString())
             .apply { p.strike?.let { put("strike", it) }; p.level?.let { put("level", it) }; p.target?.let { put("target", it) }; p.near?.let { put("near", it) }
-                p.volSkip?.let { put("volSkip", it) }; p.strong?.let { put("strong", it) }; p.live?.let { put("live", it) } }) } })
+                p.volSkip?.let { put("volSkip", it) }; p.strong?.let { put("strong", it) }; p.live?.let { put("live", it) }; if (p.k75) put("k75", true) }) } })
         o.put("status", JSONObject(b.status as Map<*, *>))
         o.put("replays", JSONObject().apply { b.replays.entries.toList().takeLast(120).forEach { (k, v) -> put(k, v) } })
         o.put("liqReplays", JSONObject().apply { b.liqReplays.entries.toList().takeLast(60).forEach { (k, v) -> put(k, v) } })
@@ -1446,9 +1463,10 @@ object OrbArms {
                 if (p.sold > 0) "half sold at 5×, stop on a 1-minute close" else "half at 5×, the rest at 20×, stop on a 1-minute close")
             arm.liquidity -> {
                 val lp = liqParams(p)
-                val check = if (p.timed) null else lp.timeStopMinutes.let { mins ->
+                // (1 Dec 2026: a Liquidity K75 trade has no index target nor the 20-minute check: its own words, [fixedWords].)
+                val check = if (p.timed || p.k75) null else lp.timeStopMinutes.let { mins ->
                     p.entryTime.plusMinutes(mins).let { "%d-minute check at %02d:%02d".format(java.util.Locale.ENGLISH, mins, it.hour, it.minute) } }
-                TradeManagerHost.exitsOf("orb", m, listOfNotNull(p.target?.takeIf { lp.nextLevelTarget }?.let { "target on the index at %.2f".format(java.util.Locale.ENGLISH, it) }, check,
+                TradeManagerHost.exitsOf("orb", m, listOfNotNull(p.target?.takeIf { lp.nextLevelTarget && !p.k75 }?.let { "target on the index at %.2f".format(java.util.Locale.ENGLISH, it) }, check,
                     // 15 Nov (Boss's exception): the breakeven rule it entered with, labelled, at its stop now. The label holds a "%"
                     // ("+5%"), so it is joined after the number is formatted, never put into the format pattern.
                     fixedWords(p))
@@ -1519,8 +1537,22 @@ object OrbArms {
      * 15 Nov: [p]'s stop-rule stop now (null: not a stop-rule Liquidity trade, or no level), on the [tick]: the breakeven
      * once its best price ([Position.peak]) was 10% up.
      */
-    internal fun fixedStopOf(p: Position, tick: Double = OrbRules.TICK): Double? =
-        if (!p.fixed || !FIXED.covers(p.arm)) null else FIXED.levelOf(p.entry, lotOf(p), p.peak, tick, ladderOf(p, tick))
+    internal fun fixedStopOf(p: Position, tick: Double = OrbRules.TICK): Double? = when {
+        // 1 Dec 2026 (Boss's exception): a Liquidity K75 trade's rule stop is its step lock once earned (its -80% disaster stop is its own
+        // first stop, [k75Stop]); per lot of ONE lot's quantity (K75 buys 1 lot).
+        p.k75 -> com.optionslab.engine.orb.LiqK75.lockLevel(p.entry, p.peak, lotOf(p), tick)
+        !p.fixed || !FIXED.covers(p.arm) -> null
+        else -> FIXED.levelOf(p.entry, lotOf(p), p.peak, tick, ladderOf(p, tick))
+    }
+
+    /** 1 Dec 2026: [p] runs on a rule stop the app moves up (V4 / V5's breakeven and lock, or Liquidity K75's step lock). */
+    private fun ruled(p: Position): Boolean = p.fixed || p.k75
+
+    /**
+     * 1 Dec 2026: the first (own) stop's fraction under the fill of a Liquidity trade [p]: K75's -80% disaster stop ([com.optionslab.engine.orb.LiqK75.DISASTER_STOP]),
+     * else its day's and account's own (-15%).
+     */
+    private fun liqStopPct(p: Position): Double = if (p.k75) com.optionslab.engine.orb.LiqK75.DISASTER_STOP else liqParams(p).stopPct
 
     /**
      * 16 Nov: [p]'s quantity at the entry ([Position.entryQty]; an older trade's: what it holds plus any part sold early), for the lock's
@@ -1545,6 +1577,10 @@ object OrbArms {
      * breakeven starts (the rule sets no stop at the entry). Joined after formatting: the label must never sit in a format pattern.
      */
     private fun fixedWords(p: Position): String? {
+        if (p.k75) return com.optionslab.engine.orb.LiqK75.LABEL + ": " + (fixedStopOf(p)?.let { "stop " + "%.2f".format(java.util.Locale.ENGLISH, it) + " (its step lock)" }
+            ?: ("disaster stop " + (p.stopTrigger?.let { "%.2f".format(java.util.Locale.ENGLISH, it) } ?: "-") + "; +₹500 a lot locked from " +
+                "%.2f".format(java.util.Locale.ENGLISH, com.optionslab.engine.orb.LiqK75.firstTrigger(p.entry, lotOf(p))))) +
+            "; out at %02d:%02d".format(java.util.Locale.ENGLISH, com.optionslab.engine.orb.LiqK75.timeDueAt(p.entryTime).hour, com.optionslab.engine.orb.LiqK75.timeDueAt(p.entryTime).minute)
         if (!p.fixed || !FIXED.covers(p.arm)) return null
         val en = java.util.Locale.ENGLISH
         val label = FIXED.labelOf(lockOf(p))
@@ -1555,16 +1591,23 @@ object OrbArms {
     }
 
     /** 15 Nov: the reason a sale at [fixedStopOf] is booked with: "breakeven lock" once the breakeven is earned, else the entry stop's word (unused since V4: no entry stop). */
-    internal fun ruleWhy(p: Position, tick: Double = OrbRules.TICK): String =
-        if (FIXED.trailLevel(p.entry, lotOf(p), p.peak, tick, ladderOf(p, tick)) != null) FIXED.WHY_TRAIL else FIXED.WHY_STOP
+    internal fun ruleWhy(p: Position, tick: Double = OrbRules.TICK): String = when {
+        p.k75 -> com.optionslab.engine.orb.LiqK75.WHY_LOCK
+        FIXED.trailLevel(p.entry, lotOf(p), p.peak, tick, ladderOf(p, tick)) != null -> FIXED.WHY_TRAIL
+        else -> FIXED.WHY_STOP
+    }
 
     /** 15 Nov: whether the price now [ltp] is at or under [p]'s stop-rule stop while its stop (resting or watched) is lower. */
     internal fun fixedBelow(p: Position, ltp: Double, tick: Double = OrbRules.TICK): Boolean =
         fixedStopOf(p, tick)?.let { fs -> fs > (p.stopTrigger ?: Double.NEGATIVE_INFINITY) + 1e-9 && FIXED.stopHit(ltp, fs) } == true
 
     /** 15 Nov: what [p]'s resting stop is under the stop rule - "₹500 stop" (older records), "breakeven lock" - or null (its own, or not a rule trade). */
-    internal fun fixedWhy(p: Position): String? = if (!p.fixed || !FIXED.covers(p.arm)) null
-        else FIXED.whyAt(p.stopTrigger, p.entry, lotOf(p), ladder = ladderOf(p), best = p.peak)
+    internal fun fixedWhy(p: Position): String? = when {
+        // 1 Dec 2026: a K75 trade's resting stop is its step lock (at or above the fill) or its -80% disaster stop - each its own word.
+        p.k75 -> com.optionslab.engine.orb.LiqK75.whyAt(p.stopTrigger, p.entry, p.peak, lotOf(p))
+        !p.fixed || !FIXED.covers(p.arm) -> null
+        else -> FIXED.whyAt(p.stopTrigger, p.entry, lotOf(p), ladder = ladderOf(p), best = p.peak)
+    }
 
     /**
      * 15 Nov: the first stop of a Liquidity entry filled at [fill] on a contract of [lot] - its own [own] (-15%); with the rule ([fixed]) the tighter of that
@@ -1572,6 +1615,9 @@ object OrbArms {
      */
     private fun firstStop(own: Double?, fill: Double, lot: Int, fixed: Boolean, tick: Double = OrbRules.TICK): Double? =
         if (!fixed) own else FIXED.tighterStop(own, FIXED.stopLevel(fill, lot, tick))
+
+    /** 1 Dec 2026: a Liquidity K75 trade's first stop - its -80% disaster stop, on the [tick] ([com.optionslab.engine.orb.LiqK75.disasterStop]). */
+    private fun k75Stop(fill: Double, tick: Double = OrbRules.TICK): Double? = com.optionslab.engine.orb.LiqK75.disasterStop(fill, tick)
 
     /**
      * 22 Oct: was [p]'s resting stop put where it is by Boss's paper breakeven at +10% ([LiquidityBreakeven])? Its trigger is the
@@ -1870,6 +1916,8 @@ object OrbArms {
         val ownLabel = trailed.mapNotNull { it.ownExitsLabel }.distinct().let { l -> l.singleOrNull() ?: if (l.isEmpty()) "on your own exit rules" else "on your own exit rules (${l.joinToString("; ")})" }
         val ownNote = when {
             ownLabel == LiquidityTrail.TRAILED -> LiquidityTrail.NOTE
+            // 1 Dec 2026: Liquidity K75's trades alone (Boss's exception) with R213's record.
+            trailed.all { it.k75 && !it.ownRules } -> "your 1 Dec choice; ${com.optionslab.engine.orb.LiqK75.RECORD}"
             // 16 Nov: the fourth version's trades (breakeven at +₹1,000 too) with R186's record.
             trailed.all { it.fixed && !it.ownRules } -> fixedNote(trailed)
             trailed.none { it.fixed } -> LiquidityBreakeven.NOTE
@@ -2456,6 +2504,9 @@ object OrbArms {
         val b = book()
         val key = (if (source == LiquidityRules.ARM.source) liquidityBook(b) else source) ?: return "Nothing is waiting for approval."
         val waiting = b.pending[key] ?: return "Nothing is waiting for approval."
+        // (1 Dec 2026, review: a K75 signal's approval right after a start, before K75's switch is read, waits a moment - never entered on a guess.)
+        if (waiting.k75 && !runCatching { LiqK75Exit.isLoaded() }.getOrDefault(false))
+            return "Liquidity K75's switch is still being read after the start; approve again in a moment (the signal keeps waiting)."
         val live = ArmAccount.approval(armOf(waiting.arm), liveNow(), liqToPaper(b, armOf(waiting.arm)), waiting.live)
         // A live entry is sent only after the owner's PIN or fingerprint (the UI asks first); the signal keeps waiting for it.
         if (live == true && !pinConfirmed) return "The app is in Live: approve with your PIN on Home → Strategies."
@@ -2470,7 +2521,11 @@ object OrbArms {
             return describe(msg)
         }
         val signal = LiquidityRules.Signal(if (p.right == "CE") 1 else -1, p.level ?: return "The signal lost its level; a new break will ask again.", p.target)
-        val msg = enterLiquidity(b, armOf(p.arm), signal, p.signalBar, p.strike ?: return "The signal lost its strike.", live, p.near, p.volSkip, p.strong)
+        // 1 Dec 2026 (review): a K75 signal is entered as K75 only while the switch is still on (the pass's memory, [LiqK75Exit.isOn]); switched off
+        // before the approval, it takes Liquidity's own exits - still 1 lot, as its notice said. A signal judged with the switch off never becomes K75.
+        val k75Now = p.k75 && runCatching { LiqK75Exit.isOn() }.getOrDefault(false)
+        val msg = enterLiquidity(b, armOf(p.arm), signal, p.signalBar, p.strike ?: return "The signal lost its strike.", live, p.near, p.volSkip, p.strong,
+            k75 = k75Now, oneLot = p.k75)
         b.status[p.arm] = msg; save(b); return describe(msg)
     }
 
@@ -2504,8 +2559,15 @@ object OrbArms {
         // while an arm decides BANKNIFTY and each armed Liquidity book's index - and the instrument list loaded if it is not yet
         // ([warmContracts]). Under the lock only memory is read. Which indices: the book as last saved ([bookNow]), never a wait.
         val reads = runCatching { passReads(t) }.getOrElse { IndexData.Reads() }
+        // 1 Dec 2026 (Boss's exception, [com.optionslab.engine.orb.LiqK75]): Liquidity K75's switch, read ONCE for the whole pass (memory). Its
+        // options data is never read before the decisions (review, 1 Dec: that read ran on every bar close and held the pass): a K75 signal
+        // whose data is not in memory waits ([liquidityCycle]) and asks for it; [k75Later] reads it AFTER the pass's exits and decisions, off
+        // the lock, in a job of its own ([k75LaterSoon]), and decides those signals again with a fresh clock - nothing waits for it, this pass
+        // neither.
+        val k75On = runCatching { LiqK75Exit.forPass() }.getOrDefault(false)
         try {
-            tickLocked(t, appLive, reads)
+            tickLocked(t, appLive, reads, if (k75On) k75PassNow(t.toLocalDate()) else K75Pass.OFF)
+            if (k75On) runCatching { k75LaterSoon(appLive, reads) }
             // 19 Nov 2026 (audit batch 2): candidate (f)'s record-only option reads, after the pass and off the lock (never before an order).
             runCatching { strongLater() }
         } finally {
@@ -2550,13 +2612,14 @@ object OrbArms {
         }
     }
 
-    private suspend fun tickLocked(t: LocalDateTime, appLive: Boolean?, reads: IndexData.Reads<List<Upstox.Bar>>) {
+    private suspend fun tickLocked(t: LocalDateTime, appLive: Boolean?, reads: IndexData.Reads<List<Upstox.Bar>>, k75: K75Pass = K75Pass.OFF) {
         // 19 Nov 2026 (audit batch 2: one lock covered every decision, entry and exit, and the pass held it for minutes): the open positions'
         // exits first, then each armed arm's decision in its own short hold of the lock - an exit check (the 15-second look, the stream's)
         // waits at most for one arm's step, never for the whole pass. The candles were read before ([reads]); nothing here reads them.
         val decide = lock.withLock {
             val b = book()
             runCatching { priceCheck(b, t) }
+            runCatching { k75TimeExits(b, t) }
             runCatching { liquidityExits(b, t, reads) }
             runCatching { liquidityNotices(b, t) }
             runCatching { heroKillCheck(b) }
@@ -2580,14 +2643,28 @@ object OrbArms {
         // (30 Oct: [reads] is made by [tick] for this pass, so the switched-off shadow after the lock shares it.)
         // (19 Nov 2026, audit batch 2: read before the lock - [passReads]; this only takes them from [reads].)
         val bars = runCatching { indexBars(t, reads, offline = true) }.getOrNull()
-        for (arm in ALL_ARMS) lock.withLock {
+        for (arm in ALL_ARMS) lock.withLock { decideArm(book(), arm, t, bars, appLive, reads, k75) }
+        lock.withLock {
             val b = book()
-            if (b.armed[arm.source] != true) return@withLock
+            // Again after the decisions: an entry made in this pass is told now, not a minute later (told once either way).
+            runCatching { liquidityNotices(b, t) }
+            save(b)
+        }
+    }
+
+    /**
+     * One armed arm's decision on this pass, under the arms' lock (its own short hold of it): its verdict kept as its status, and said once to
+     * the diagnostics. [bars]: the BANKNIFTY bars the ORB family decides on (null: not read; a Liquidity book reads its own index from [reads]).
+     */
+    private suspend fun decideArm(b: Book, arm: Arm, t: LocalDateTime, bars: List<Bar>?, appLive: Boolean?, reads: IndexData.Reads<List<Upstox.Bar>>,
+                                  k75: K75Pass) {
+        run {
+            if (b.armed[arm.source] != true) return
             // A book stops only when ITS index has no candles (13 Oct audit fix: one BANKNIFTY failure used to stop every book,
             // the FINNIFTY and MIDCPNIFTY ones too). The Hero arm reads its own NIFTY data; a Liquidity book reads its own
             // index when it decides ([liquidityCycle], from [reads]); the ORB family decides on the BANKNIFTY bars above.
             val none = if (arm.liquidity || bars != null) null else IndexData.bookIndex(arm.hero, null)?.let(IndexData::none)
-            val s = none ?: runCatching { cycle(b, arm, t, bars.orEmpty(), appLive, reads) }.getOrElse { "error: ${it.message}" }
+            val s = none ?: runCatching { cycle(b, arm, t, bars.orEmpty(), appLive, reads, k75) }.getOrElse { "error: ${it.message}" }
             // Liquidity's verdict between its decision bars, kept for Jarvis's words only (a bar's own was kept by its cycle).
             if (arm.liquidity && s != "no_decision_bar") runCatching { noteLiquidity(t, arm.source, s) }
             // Hero's verdict between its decision minutes, kept for Jarvis's words only (a minute's own was kept by its cycle).
@@ -2604,12 +2681,6 @@ object OrbArms {
                 }
                 b.status[arm.source] = s
             }
-        }
-        lock.withLock {
-            val b = book()
-            // Again after the decisions: an entry made in this pass is told now, not a minute later (told once either way).
-            runCatching { liquidityNotices(b, t) }
-            save(b)
         }
     }
 
@@ -2636,6 +2707,8 @@ object OrbArms {
             // Zerodha's orders and positions as last read ([Broker.ordersRecon]); only an order goes over REST.
             val before = if (fast) untracked(b) else null
             runCatching { priceCheck(b, t, stream = fast && stream, regular = !fast) }
+            // (1 Dec 2026 review: Liquidity K75's 30-minute exit reads no index candles, so it never waits for them - on every look.)
+            runCatching { k75TimeExits(b, t) }
             val unds = liquidityIndicesOpen(b)
             runCatching { liqFoldPlan = liquidityChartsOpen(b) }
             val mem = unds.mapNotNull { u -> minutesInMemory(u, t)?.let { u to it } }.toMap()
@@ -2710,7 +2783,7 @@ object OrbArms {
      * index reads, shared by the books on each index.
      */
     private suspend fun cycle(b: Book, arm: Arm, t: LocalDateTime, bars: List<Bar>, appLive: Boolean? = null,
-                              reads: IndexData.Reads<List<Upstox.Bar>>? = null): String {
+                              reads: IndexData.Reads<List<Upstox.Bar>>? = null, k75: K75Pass = K75Pass.OFF): String {
         val day = t.toLocalDate()
         val watchKey = "${arm.source}|$day"
         // Holding a position or waiting for the owner's approval is running, not paused: re-entries keep their rules.
@@ -2727,7 +2800,7 @@ object OrbArms {
         // 25 Oct (h14's capped limit, paper): a signal waiting for its price to come back under the cap is worked first, until its
         // 3 minutes are up (never chased: the cap never moves).
         if (arm.liquidity) capWaits[arm.source]?.let { w -> watching(); return capStep(b, arm, w, t, appLive) }
-        if (arm.liquidity) return liquidityCycle(b, arm, t, appLive, reads)
+        if (arm.liquidity) return liquidityCycle(b, arm, t, appLive, reads, k75)
         // The account this arm's new entries go to (review G2-3): the app's Live switch (the paper-only arms: paper). The
         // signal's parameters, the order and the position's stamped exits all use it - never one account's entry rule with
         // another's exits. The parameters are the arm's constants unless the lab promoted a variant for that account from a
@@ -3020,7 +3093,7 @@ object OrbArms {
             // after the entry minute), so a spike between two looks still earns its breakeven or lock, as the research's minute highs.
             val highs0 = if (ladderTarget(cur) != null || cur.trail != null || cur.be != null) bestSince(cur, c, t, mayRead = regular) else Highs(null, null)
             // (Review: a rule trade's highs read in the background ([RuleHighs]), never on the look itself; the look takes the last found.)
-            val ruleHi = if (cur.fixed) { if (regular) RuleHighs.ask("paper:${managerId(cur)}", c, cur.entryTime); RuleHighs.peek("paper:${managerId(cur)}") } else null
+            val ruleHi = if (ruled(cur)) { if (regular) RuleHighs.ask("paper:${managerId(cur)}", c, cur.entryTime); RuleHighs.peek("paper:${managerId(cur)}") } else null
             val highs = if (ruleHi == null) highs0 else highs0.copy(lock = listOfNotNull(highs0.lock, ruleHi).maxOrNull())
             val (laddered, locked) = ladder(cur, ltp, highs.lock)
             // The trail's give-back from the best price BEFORE this look (a new best counts from the next look, as the ladder).
@@ -3244,7 +3317,7 @@ object OrbArms {
      */
     private fun raisePaperStop(p: Position, ltp: Double): Position {
         val target = ladderTarget(p)
-        if (target == null && p.trail == null && p.be == null && !p.fixed) return p
+        if (target == null && p.trail == null && p.be == null && !ruled(p)) return p
         val id = p.stopOrderId ?: return p
         // The higher of the ladder's lock, Boss's paper give-back trail ([LiquidityTrail.raise]) and, 22 Oct, Boss's paper breakeven
         // at +10% ([LiquidityBreakeven.raise]): up only, below the price.
@@ -3256,7 +3329,7 @@ object OrbArms {
                 ?.let { it to "breakeven at +10%" },
             // 15 Nov (Boss's exception): the rule's stop - breakeven once the option is 10% up - up only,
             // under the price now.
-            fixedStopOf(p)?.takeIf { it > (p.stopTrigger ?: Double.NEGATIVE_INFINITY) + 1e-9 && it < ltp - 1e-9 }?.let { it to "breakeven" },
+            fixedStopOf(p)?.takeIf { it > (p.stopTrigger ?: Double.NEGATIVE_INFINITY) + 1e-9 && it < ltp - 1e-9 }?.let { it to (if (p.k75) com.optionslab.engine.orb.LiqK75.WHY_LOCK else "breakeven") },
         )
         val (to, rule) = asks.maxByOrNull { it.first } ?: return p
         val r = runCatching { Paper.modify(id, null, null, to) }
@@ -3287,6 +3360,16 @@ object OrbArms {
     }
 
     /**
+     * 1 Dec 2026 (review): a live Liquidity K75 trade's best and worst premium: the worst from [ltp], the best only from [checked] - a checked price
+     * ([ArmLive.checkedPx]; null: none now, the best stays) - so a stray print never raises its step lock.
+     */
+    private fun k75Held(p: Position, ltp: Double, checked: Double?): Position {
+        val lo = minOf(p.low ?: p.entry, ltp)
+        val hi = maxOf(p.peak ?: p.entry, checked?.takeIf { it.isFinite() && it > 0 } ?: Double.NEGATIVE_INFINITY)
+        return if (hi == p.peak && lo == p.low) p else p.copy(peak = hi, low = lo)
+    }
+
+    /**
      * The profit-lock ladder ([ProfitLock], its breakeven after charges) for a laddered position at [ltp]: the position with
      * its best price updated from [ltp] and [high] (the highest price traded since the entry: every stream tick, else the
      * 1-minute candles' highs, F2), and whether [ltp] gave back to the lock its best BEFORE this look had earned (a rung
@@ -3308,7 +3391,7 @@ object OrbArms {
      * stream tick, else the 1-minute candles' highs), as the ladder's ([ladder]). Every other position comes back as it is.
      */
     private fun trailPeak(p: Position, ltp: Double, high: Double?): Position {
-        if (p.trail == null && p.be == null && !p.fixed) return p           // 22 Oct: Boss's paper breakeven reads the best too; 15 Nov: the stop rule
+        if (p.trail == null && p.be == null && !ruled(p)) return p          // 22 Oct: Boss's paper breakeven reads the best too; 15 Nov: the stop rule; 1 Dec: K75
         val before = p.peak ?: p.entry
         val peak = ProfitLock.nextPeak(before, ltp, high)
         return if (peak > before) p.copy(peak = peak) else p
@@ -3881,10 +3964,10 @@ object OrbArms {
      * fill. Only reached after the owner approved with the PIN (see [approve]).
      */
     private suspend fun enterLive(b: Book, arm: Arm, c: Paper.Contract, signalBar: LocalDateTime, liquidity: LiquidityRules.Signal? = null,
-                                  near: Boolean? = null, volSkip: Boolean? = null, strong: Boolean? = null, lots: Int = 1): String {
+                                  near: Boolean? = null, volSkip: Boolean? = null, strong: Boolean? = null, lots: Int = 1, k75: Boolean = false): String {
         // 18 Nov 2026 (review): counted while on its way, until its fill is in the book: the arms' live copies never take it for a lost entry's.
         entering.incrementAndGet()
-        try { return enterLiveNow(b, arm, c, signalBar, liquidity, near, volSkip, strong, lots) } finally { entering.decrementAndGet() }
+        try { return enterLiveNow(b, arm, c, signalBar, liquidity, near, volSkip, strong, lots, k75 = k75) } finally { entering.decrementAndGet() }
     }
 
     /** 18 Nov 2026: live entries of these arms on their way now (memory only; [entryInFlight]). */
@@ -3896,7 +3979,9 @@ object OrbArms {
     private suspend fun enterLiveNow(b: Book, arm: Arm, c: Paper.Contract, signalBar: LocalDateTime, liquidity: LiquidityRules.Signal?,
                                      near: Boolean?, volSkip: Boolean?, strong: Boolean?, lots: Int,
                                      /** 20 Nov 2026 (Boss's exception, [CheaperStrike]): this entry is the cheaper strike [c] it chose (every gate again, 1 lot). */
-                                     step: CheaperStrike.Pick? = null, t0: Long = System.nanoTime()): String {
+                                     step: CheaperStrike.Pick? = null, t0: Long = System.nanoTime(),
+                                     /** 1 Dec 2026 (Boss's exception, [com.optionslab.engine.orb.LiqK75]): a Liquidity K75 entry - its -80% stop, K75's exit, no V4 / V5. */
+                                     k75: Boolean = false): String {
         runCatching { OrderTiming.decided() }
         // (20 Nov 2026: whether the cheaper strike was already tried for this entry - never twice.)
         var stepTried = step != null
@@ -4005,17 +4090,25 @@ object OrbArms {
         // gate refused the cheaper one before it went: this entry goes on exactly as before (the funds check below included).
         if (liquidity != null && !stepTried && com.optionslab.engine.orb.LiveMirror.shortOfOneLot(limitPx * ins.lotSize, Broker.keptFreeCash())) {
             stepTried = true
-            liqStep(b, arm, c, sym, signalBar, liquidity, near, volSkip, strong, t0, want, Broker.keptFreeCash(), CheaperStrike.Trigger.PRE_SEND)?.let { return it }
+            liqStep(b, arm, c, sym, signalBar, liquidity, near, volSkip, strong, t0, want, Broker.keptFreeCash(), CheaperStrike.Trigger.PRE_SEND, k75 = k75)?.let { return it }
         }
         FundsCheck.check(arm.label, sym, buyLots, limitPx * ins.lotSize, Broker.keptFreeCash(), limitPx)?.let { return it }
         val known = knownKite(b)
         // 15 Nov (Boss's exception): a Liquidity live entry enters with the breakeven rule while the switch is on (memory only); 16 Nov:
         // a new one with the fourth version's breakeven at +₹1,000 a lot too ([Position.lock]).
-        val fixed = liquidity != null && StepTrailExits.forEntry(arm.source)
+        // 1 Dec 2026 (Boss's exception): a Liquidity K75 entry runs K75's exit only - never V4 / V5 beside it.
+        val k75Entry = k75 && liquidity != null
+        // 1 Dec 2026 (review): a K75 entry's fill window once more, right before its order is written down and sent - the account, funds and
+        // cheaper-strike reads above can take seconds; past the window it is refused (never bought late; nothing went to Zerodha).
+        if (k75Entry && LiquidityRules.window(signalBar, LiquidityRules.minutesOf(arm), now()) == LiquidityRules.Window.LATE) {
+            runCatching { Diag.record("orb", "${arm.label}: $K75_ORDER_LATE") }
+            return "refused: $K75_ORDER_LATE"
+        }
+        val fixed = liquidity != null && !k75Entry && StepTrailExits.forEntry(arm.source)
         val lockNew = fixed && StepTrailExits.lockOn()
         val armKey = if (liquidity != null) FlowShadow.liquidityKey(c.underlying) else arm.source
         // 22 Oct: the checks above cleared THIS order: stamped with its fingerprint (and the stop it rests), recomputed at the door.
-        val liveStop = if (liquidity == null) OrbRules.stopTrigger(last, lp.stopPoints) else LiquidityRules.stopTrigger(last, lq.stopPct)
+        val liveStop = if (liquidity == null) OrbRules.stopTrigger(last, lp.stopPoints) else if (k75Entry) k75Stop(last) else LiquidityRules.stopTrigger(last, lq.stopPct)
         // (25 Oct: dated by the market clock, the one the door ([Broker.placeOrder]) reads back; in the app both clocks are the same.)
         val verdict = OrderVerdicts.cleared(OrderVerdicts.liveFields(o, Market.today(), armKey, stop = liveStop), "ORB live checks")
         // 15 Nov (audit: rejected live orders shown with no arm): the arm's label noted before the order goes, memory only
@@ -4028,9 +4121,9 @@ object OrbArms {
         // Here the intent row becomes the trade: dropped when nothing went, kept unconfirmed (its order id in) when Zerodha has not said.
         val sent = ArmOrderLabels.sending(o, owner, runCatching { Market.now().toInstant().toEpochMilli() }.getOrDefault(System.currentTimeMillis()))
         val intent = stamped(Position(arm.source, c.symbol, c.right.name, o.quantity, last, now(), signalBar, null, null, null,
-            live = true, kite = sym, unconfirmed = true, level = liquidity?.level, target = liquidity?.target, ladder = ladderOn(arm, today0, true),
+            live = true, kite = sym, unconfirmed = true, level = liquidity?.level, target = liquidity?.target, ladder = !k75Entry && ladderOn(arm, today0, true),
             near = near, volSkip = volSkip, strong = strong, lot = ins.lotSize.takeIf { liquidity != null && it > 0 }, fixed = fixed, lock = lockNew,
-            stepFrom = step?.req?.let { stepFromName(it) }, askedLots = asked, sentLots = asked?.let { buyLots }))
+            stepFrom = step?.req?.let { stepFromName(it) }, askedLots = asked, sentLots = asked?.let { buyLots }, k75 = k75Entry))
         b.positions += intent
         // (19 Nov 2026, second review: written on the book's writer thread, so the order below never waits on the disk; any later save
         // of the book writes after it, never under it - [saveSoon].)
@@ -4062,7 +4155,7 @@ object OrbArms {
                     stepTried = true
                     // (The free cash read fresh: the kept figure is what let the refused order go. Unknown: no step.)
                     liqStep(b, arm, c, sym, signalBar, liquidity, near, volSkip, strong, t0, want, CheaperStrike.freshFreeCash(),
-                        CheaperStrike.Trigger.REJECTED)?.let { return it }
+                        CheaperStrike.Trigger.REJECTED, k75 = k75)?.let { return it }
                 }
                 // (A refusal at the app's own door is said once, by [liqStep], which lets the arm's own entry go on.)
                 if (!CheaperStrike.appRefused(e)) step?.let { CheaperStrike.notBought(it, e.message ?: "Zerodha refused it") }
@@ -4112,7 +4205,7 @@ object OrbArms {
             if (f.status == "REJECTED" && liquidity != null && !stepTried && CheaperStrike.fundsRefused(f.message)) {
                 stepTried = true
                 liqStep(b, arm, c, sym, signalBar, liquidity, near, volSkip, strong, t0, want, CheaperStrike.freshFreeCash(),
-                    CheaperStrike.Trigger.REJECTED)?.let { return it }
+                    CheaperStrike.Trigger.REJECTED, k75 = k75)?.let { return it }
             }
             step?.let { CheaperStrike.notBought(it, "Zerodha ${f.status.lowercase()}") }
             return "order_refused: Zerodha ${f.status.lowercase()}" + (f.message.takeIf { it.isNotBlank() }?.let { ": $it" } ?: "")
@@ -4120,16 +4213,17 @@ object OrbArms {
         val fill = f.avgPrice.takeIf { it > 0 } ?: last
         // 15 Nov (Boss's exception): a Liquidity live entry's stop rests at Zerodha at its -15% ([firstLiveStop]; the rule sets no entry stop since
         // V4, its breakeven moves the stop up later), so a dead phone still sells there.
+        // (1 Dec 2026: a Liquidity K75 entry's first stop is its -80% disaster stop, resting from the entry.)
         val (stopId, trigger) = if (liquidity != null) firstLiveStop(arm.label, sym, f.filled, ins.lotSize, ins.tickSize, fill, known + listOfNotNull(id),
-                fixed, lp.stopPoints, lq.stopPct)
+                fixed, lp.stopPoints, if (k75Entry) com.optionslab.engine.orb.LiqK75.DISASTER_STOP else lq.stopPct)
             else placeStop(arm.label, sym, f.filled, ins.lotSize, ins.tickSize, fill, known + listOfNotNull(id), liquidity = false,
                 points = lp.stopPoints, pct = lq.stopPct).let { (a, b, _) -> a to b }
         // (B5: the stop placed and the trade booked first - in the intent's place - then the fill's notice, which can never stop either.)
         putIntent(stamped(Position(arm.source, c.symbol, c.right.name, f.filled, fill, now(), signalBar, id, stopId, trigger,
             charges = kiteCharge("BUY", fill, f.filled), live = true, kite = sym, level = liquidity?.level, target = liquidity?.target,
-            ladder = ladderOn(arm, today0, true), near = near, volSkip = volSkip, strong = strong,
+            ladder = !k75Entry && ladderOn(arm, today0, true), near = near, volSkip = volSkip, strong = strong,
             lot = ins.lotSize.takeIf { liquidity != null && it > 0 }, fixed = fixed, lock = lockNew, entryQty = f.filled,
-            stepFrom = step?.req?.let { stepFromName(it) },
+            stepFrom = step?.req?.let { stepFromName(it) }, k75 = k75Entry,
             // (20 Nov 2026: fewer lots than asked - the free-cash cut, or a part fill - kept with the lots sent, for the trade's words.)
             askedLots = wantAll.takeIf { liquidity != null && (buyLots < it || f.filled < buyLots * ins.lotSize) },
             sentLots = buyLots.takeIf { liquidity != null && (buyLots < wantAll || f.filled < buyLots * ins.lotSize) })))
@@ -4156,10 +4250,16 @@ object OrbArms {
      * cheaper strike is on, that a cheaper strike may be bought; the time it lapses.
      */
     internal fun approvalText(und: String, tf: Int, bar: LocalDateTime, side: Int, live: Boolean, lotWords: String, expires: LocalDateTime,
-                              cheaperOn: Boolean = CheaperStrike.isOn()): String =
+                              cheaperOn: Boolean = CheaperStrike.isOn(), k75: Boolean = false): String =
         "The $und ${tf}-minute ${hhmm(bar)} bar took a liquidity pool ${if (side > 0) "above" else "below"}. " +
             (if (live) "LIVE on Zerodha, $lotWords: approve it on Home in the app" + (if (cheaperOn) ". $CHEAPER_ON_APPROVAL" else "")
-            else "Paper account, $lotWords") + ". Approve by ${hhmm(expires)} or it lapses."
+            else "Paper account, $lotWords") + (if (k75) ". $K75_ON_APPROVAL" else "") + ". Approve by ${hhmm(expires)} or it lapses."
+
+    /** 1 Dec 2026 (Boss's exception): what an approval notice says for a signal Liquidity K75 judged and took ([com.optionslab.engine.orb.LiqK75]). */
+    internal const val K75_ON_APPROVAL = "Liquidity K75 applies (failed gates, Boss's exception): it passed the options-data gate and the score; " +
+        "1 lot, whatever your lots setting; only a −80% disaster stop, a lock from +₹750 a lot (+₹500 kept, then ₹250 steps), out 30 minutes " +
+        "after the fill; Liquidity's own stop, index exits and V4 / V5 do not apply (switched off before you approve: Liquidity's own exits, " +
+        "still 1 lot)"
 
     /** 20 Nov 2026 (Boss's choice): what an approval notice in Live says while the cheaper strike is on. */
     internal const val CHEAPER_ON_APPROVAL = "If funds are short, a strike up to 300 points cheaper may be bought"
@@ -4175,7 +4275,9 @@ object OrbArms {
      * its order went; null when none was chosen or a gate refused it before it went (the arm's own entry then goes on as before).
      */
     private suspend fun liqStep(b: Book, arm: Arm, c: Paper.Contract, fromSym: String, signalBar: LocalDateTime, liquidity: LiquidityRules.Signal,
-                                near: Boolean?, volSkip: Boolean?, strong: Boolean?, t0: Long, askedLots: Int, free: Double?, trigger: CheaperStrike.Trigger): String? {
+                                near: Boolean?, volSkip: Boolean?, strong: Boolean?, t0: Long, askedLots: Int, free: Double?, trigger: CheaperStrike.Trigger,
+                                /** 1 Dec 2026: the signal is a Liquidity K75 entry - the cheaper strike's trade keeps K75's rule. */
+                                k75: Boolean = false): String? {
         if (!CheaperStrike.isOn() || !CheaperStrike.covers(arm.source)) return null
         val pick = CheaperStrike.find(CheaperStrike.Req(arm.label, arm.source, c.underlying, c.expiry, c.right, c.strike, fromSym, "NFO", "MIS", free,
             trigger, t0, now(), needContract = true, fromName = c.symbol, askedLots = askedLots)) ?: return null
@@ -4196,7 +4298,7 @@ object OrbArms {
         }
         // (Arms' lock: a refusal for funds ends the first order's wait at once - its REJECTED is a finished state - so the cheaper strike's own
         // entry adds no more than one ordinary entry's wait to the lock.)
-        val r = enterLiveNow(b, arm, c2, signalBar, liquidity, near, volSkip, strong, 1, pick, t0)
+        val r = enterLiveNow(b, arm, c2, signalBar, liquidity, near, volSkip, strong, 1, pick, t0, k75 = k75)
         if (pick.sent) return r
         CheaperStrike.notBought(pick, "refused before it went ($r)")
         return null
@@ -4217,7 +4319,7 @@ object OrbArms {
         suspend fun kept(oid: String?, filled: Int, fill: Double): Position {
             val spec = runCatching { Broker.spec("NFO", sym) }.getOrNull()
             val liq = armOf(p.arm).liquidity
-            val pts0 = paramsOf(p).stopPoints; val pct0 = liqParams(p).stopPct
+            val pts0 = paramsOf(p).stopPoints; val pct0 = liqStopPct(p)
             val mine = known + listOfNotNull(oid)
             // 19 Nov 2026 (second review: a restart between the first stop's placement and the booked row's save placed a SECOND stop
             // here): a stop of these arms already resting on the contract since the entry that no trade claims is this entry's - taken
@@ -4467,7 +4569,7 @@ object OrbArms {
                     !byExchange -> "It looks cancelled by you (in Kite), so the app does not put it back: it watches $level " +
                         "itself and sells there. Set a stop at Zerodha yourself if you want one there."
                     // (Review: no level it could rest at - no trigger, no lock: nothing is placed again.)
-                    p.stopTrigger == null && !p.fixed && lockOrStop(p) == null -> "The app now watches the stop itself."
+                    p.stopTrigger == null && !ruled(p) && lockOrStop(p) == null -> "The app now watches the stop itself."
                     else -> "The app watches $level itself and places it again at Zerodha on its next check while the price allows it to rest " +
                         "there (not with Stop for today, at the square-off, or while you are exiting it by hand: those sell it)."
                 }, "ORB live")
@@ -4571,11 +4673,16 @@ object OrbArms {
             // 16 Nov (review): a live Liquidity rule trade's best price also takes the option's highs after its entry minute (the shared
             // [bestSince]: the stream's kept ticks, else the candles - those only on the regular pass), as the R51 / R72 live copies do.
             // (Review: never a read on the look itself: [RuleHighs] reads in the background, one at a time, and the look takes its last high.)
-            val ruleHigh = if (cur.fixed) {
-                if (regular) runCatching { Paper.contractOf(cur.symbol) }.getOrNull()?.let { pc -> RuleHighs.ask("orb:${managerId(cur)}", pc, cur.entryTime) }
+            // (1 Dec 2026, review: a Liquidity K75 trade's best - which arms and raises its step lock at Zerodha - counts only checked prices, as the
+            // R51 / R72 live copies' ([ArmLive.checkedPx]: a stream trade after the entry minute inside a sane book, else the book's bid) and the
+            // closed minutes' highs ([RuleHighs.askClosed]) - one stray print never arms the lock. Every other trade as before.)
+            val ruleHigh = if (ruled(cur)) {
+                if (regular) runCatching { Paper.contractOf(cur.symbol) }.getOrNull()?.let { pc ->
+                    if (cur.k75) RuleHighs.askClosed("orb:${managerId(cur)}", pc, cur.entryTime) else RuleHighs.ask("orb:${managerId(cur)}", pc, cur.entryTime) }
                 RuleHighs.peek("orb:${managerId(cur)}")
             } else null
-            val seen = heldRange(laddered, ltp).let { s0 -> ruleHigh?.takeIf { it > (s0.peak ?: s0.entry) }?.let { s0.copy(peak = it) } ?: s0 }
+            val seen = (if (cur.k75) k75Held(laddered, ltp, runCatching { ArmLive.checkedPx("NFO:$sym", cur.entryTime, q["NFO:$sym"]) }.getOrNull())
+                else heldRange(laddered, ltp)).let { s0 -> ruleHigh?.takeIf { it > (s0.peak ?: s0.entry) }?.let { s0.copy(peak = it) } ?: s0 }
             if (seen !== cur) b.positions[i] = seen
             val why = when {
                 stopped -> "operator_stop"
@@ -5108,7 +5215,9 @@ object OrbArms {
      * 18 Nov 2026 (audit: B2): the exits that are neither at a stop's level nor a square-off - a target, Liquidity's time stop and its
      * index exits on a new level: Boss's own sell order in Kite covering the lot is never cancelled for one of these ([exitLive]).
      */
-    private val TAKE_EXITS = setOf("target", "time_stop", "failed_break", "new_liquidity", "next_liquidity")
+    private val TAKE_EXITS = setOf("target", "time_stop", "failed_break", "new_liquidity", "next_liquidity",
+        // 1 Dec 2026: Liquidity K75's 30-minute exit, as Liquidity's time stop.
+        com.optionslab.engine.orb.LiqK75.WHY_TIME)
 
     /** 19 Nov 2026 (review): by the stop put back after a refused Stop-for-today or 15:10 sale, when (market-clock ms). Memory only. */
     private val refusedAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
@@ -5795,9 +5904,9 @@ object OrbArms {
         // (the app sells at the higher level itself).
         // Every other position as before (the lock or its trigger, only while the price is above it).
         // A stop-rule trade already at or under its rule's stop is not re-rested (its trigger kept): the same look sells it.
-        if (p.fixed && fixedStopOf(p, tick)?.let { ltp <= it + 1e-9 } == true) return null
-        val level = if (!p.fixed) (lockOrStop(p, tick) ?: p.stopTrigger ?: return null).takeIf { ltp > it + tick } ?: return null
-            else listOfNotNull(lockOrStop(p, tick), p.stopTrigger, LiquidityRules.stopTrigger(p.entry, liqParams(p).stopPct))
+        if (ruled(p) && fixedStopOf(p, tick)?.let { ltp <= it + 1e-9 } == true) return null
+        val level = if (!ruled(p)) (lockOrStop(p, tick) ?: p.stopTrigger ?: return null).takeIf { ltp > it + tick } ?: return null
+            else listOfNotNull(lockOrStop(p, tick), p.stopTrigger, if (p.k75) k75Stop(p.entry, tick) else LiquidityRules.stopTrigger(p.entry, liqParams(p).stopPct))
                 .filter { ltp > it + tick }.maxOrNull() ?: return null
         val spec = runCatching { Broker.spec("NFO", sym) }.getOrNull() ?: return null
         // (Review: a refusal said once until a stop of the trade rests again ([restRefusedSaid]), not at every try; each try counted
@@ -6907,12 +7016,13 @@ object OrbArms {
      * [reads]: the pass's index reads; when this book's index could not be read, "no_index_data" naming it (13 Oct audit fix).
      */
     private suspend fun liquidityCycle(b: Book, arm: Arm, t: LocalDateTime, appLive: Boolean? = null,
-                                       reads: IndexData.Reads<List<Upstox.Bar>>? = null): String {
+                                       reads: IndexData.Reads<List<Upstox.Bar>>? = null, k75Pass: K75Pass = K75Pass.OFF): String {
         val tf = LiquidityRules.minutesOf(arm)
         val und = LiquidityRules.underlyingOf(arm)
         val ones = try {
             // (19 Nov 2026, audit batch 2: from the pass's reads made before the arms' lock - never a read here.)
-            liquidityMinutes(t, und, reads = reads, offline = true)
+            // (1 Dec 2026, review: the K75 job's decisions ([K75Pass.job]) never keep their read as the minute's - it was made a minute earlier.)
+            liquidityMinutes(t, und, keep = !k75Pass.job, reads = reads, offline = true)
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: HistoryNotKept) {
@@ -6939,6 +7049,11 @@ object OrbArms {
             if (late) {
                 if (!barWaits.remove(waitKey, waited)) return "no_decision_bar"
                 val verdict = if (waited == WAIT_LIST) "no_contract"
+                    // (1 Dec 2026: a Liquidity K75 signal whose options data did not come in within its fill window: refused, counted.)
+                    else if (waited == WAIT_K75) "refused: $K75_LATE".also {
+                        runCatching { LiqK75Exit.judged(arm.label, day, com.optionslab.engine.orb.LiqK75.Verdict(false, Double.NaN, null, K75_LATE,
+                            com.optionslab.engine.orb.LiqK75.Kind.READ)) }
+                    }
                     else "refused: stale bar - its fill window passed while it waited for fresh candles (fresh-bar check on; never bought late)"
                 runCatching { noteLiquidity(t, arm.source, verdict, last.start, null, last.close) }
                 runCatching { Diag.record("orb", "${arm.label}: the ${hhmm(last.start)} bar's waiting signal: $verdict") }
@@ -7029,6 +7144,48 @@ object OrbArms {
             if (WickAbsorptionGate.judge(arm.label, last.start, passed = false, live = wickLive))
                 return kept("refused: opposing wick >= 35% on the signal candle (opposing-wick filter on)", s)
         }
+        // 1 Dec 2026 (Boss's exception, failed gates: [com.optionslab.engine.orb.LiqK75]): with Liquidity K75 on for this pass, R213's options-data
+        // gate (fk_semi30 under its T3 threshold: refused; unknown: taken) and its score skip (under T3's cut: refused; unscored: taken) judge
+        // the signal BEFORE the walk, as the research's re-walk: a refused signal is kept as this bar's verdict (the bar is spent, as every
+        // refusal here) and holds nothing, so the book takes the next signal. Logged and counted ([LiqK75Exit.judged]); nothing goes to
+        // Zerodha. Its options data not in (a read that failed, timed out or ran ahead of the option's minute): it waits within its fill window,
+        // then is refused (a failure, never taken as missing data; never bought late). Judged after the fresh-bar check, the list wait, the
+        // expiry day, the room filter and the opposing-wick filter: only a signal that would really enter is counted. Paper and live alike.
+        val k75 = k75Pass.on && com.optionslab.engine.orb.LiqK75.covers(arm.source)
+        if (k75) {
+            // (Review, 1 Dec: R199's candidates - the research's - never include the index's own expiry day nor a session of under 300 index
+            // minutes; on such a day K75 refuses the signal (a lower-risk refusal: there it would also have read next month's series). The
+            // expiry from the same list the read uses; a session already missing more than 75 of its minutes by the signal can no longer reach 300.)
+            k75DayRefusal(und, day, ones, last, tf)?.let { why ->
+                runCatching { LiqK75Exit.judged(arm.label, day, com.optionslab.engine.orb.LiqK75.Verdict(false, Double.NaN, null, why, com.optionslab.engine.orb.LiqK75.Kind.DAY)) }
+                return kept("refused: $why", s)
+            }
+            // (Its options data not in for this bar yet - not read, the read failed or timed out, or it went before the option's minute was in:
+            // within its fill window the signal waits (memory) and asks for it ([k75Asks]); [k75Later] reads it after the pass and decides it
+            // again; past the window the bar is spent, refused.)
+            val read = k75ReadOf(arm, last, k75Pass)
+            if (read == null || !read.ok || !read.inYet) {
+                if (!late) {
+                    waits(WAIT_K75)
+                    k75Asks[arm.source] = K75Ask(und, day, last.start.hour * 60 + last.start.minute - (9 * 60 + 15) + tf - 1)
+                    return K75_WAITING
+                }
+                runCatching { LiqK75Exit.judged(arm.label, day, com.optionslab.engine.orb.LiqK75.Verdict(false, Double.NaN, null, K75_LATE,
+                    com.optionslab.engine.orb.LiqK75.Kind.READ)) }
+                return kept("refused: $K75_LATE", s)
+            }
+            val v = runCatching { k75Verdict(arm, last, s, ones, bars, k75Pass) }.getOrElse { e ->
+                com.optionslab.engine.orb.LiqK75.Verdict(false, Double.NaN, null, "${com.optionslab.engine.orb.LiqK75.DIAG}: its inputs could not be " +
+                    "worked out (${e.javaClass.simpleName}), so the signal is refused (a failure, the lower-risk side)", com.optionslab.engine.orb.LiqK75.Kind.FAILED)
+            }
+            // (Review, 1 Dec: the clock again just before a K75 entry or its approval - its reads and decision may have taken seconds; a taken
+            // signal past its fill window is refused and counted as such, never bought late. A live entry's window is checked once more at
+            // the order door ([enterLiveNow]): the account and funds reads between here and the order can take seconds.)
+            val pastWindow = v.taken && LiquidityRules.window(last.start, tf, now()) == LiquidityRules.Window.LATE
+            runCatching { LiqK75Exit.judged(arm.label, day, if (pastWindow) com.optionslab.engine.orb.LiqK75.Verdict(false, v.fk, v.score, K75_DECIDED_LATE, com.optionslab.engine.orb.LiqK75.Kind.READ) else v) }
+            if (pastWindow) return kept("refused: $K75_DECIDED_LATE", s)
+            if (!v.taken) return kept("refused: ${v.words}", s)
+        }
         val strike = LiquidityRules.entryStrike(s.side, last.close, und)
         // Candidate (a)'s shadow (pre-registered 06 Oct): recorded with the trade, never acted on (with the room filter on,
         // entered trades no longer carry it).
@@ -7061,14 +7218,283 @@ object OrbArms {
             val expires = approvalExpiry(last.start, tf)
             // The order flow at the signal, logged while it waits (decided at the approval, if Boss approves).
             FlowGate.outcome(FlowGate.gate(FlowShadow.liquidityKey(und), und, s.side, live, last.start.toString(), arm.source, decide = false), "awaiting_approval")
-            b.pending[arm.source] = Pending(arm.source, right, last.start, expires, strike, s.level, s.target, near, volSkip, strong, live = live)
+            b.pending[arm.source] = Pending(arm.source, right, last.start, expires, strike, s.level, s.target, near, volSkip, strong, live = live, k75 = k75)
             Notifier.post(app, 6960 + ALL_ARMS.indexOf(arm), Notifier.APPROVAL, "${LiquidityRules.ARM.label}: approve BUY $und $strike $right",
                 // (20 Nov 2026, Boss's choice: in Live, while the cheaper strike is on, it says a cheaper strike may be bought: [approvalText].)
-                approvalText(und, tf, last.start, s.side, live, LiquidityLots.words(lotsOf(b)), expires), "almanac", approve = "orb")
+                // (1 Dec 2026: a signal Liquidity K75 took says so - 1 lot and K75's exit - whatever the lots setting is.)
+                approvalText(und, tf, last.start, s.side, live, LiquidityLots.words(if (k75) com.optionslab.engine.orb.LiqK75.LOTS else lotsOf(b)), expires,
+                    k75 = k75), "almanac", approve = "orb")
             return kept("awaiting_approval", s)
         }
-        return kept(enterLiquidity(b, arm, s, last.start, strike, live, near, volSkip, strong), s)
+        return kept(enterLiquidity(b, arm, s, last.start, strike, live, near, volSkip, strong, k75 = k75), s)
     }
+
+    // ---- 1 Dec 2026 (Boss's exception, failed gates): Liquidity K75's options data, read before the arms' lock -------------------------
+
+    /**
+     * One index's options data for Liquidity K75 ([com.optionslab.engine.orb.LiqK75]) at the signal minute [row] of [day]: the ATM strike at
+     * that minute and one either side, each right's minutes ([chain]; a strike not in today's list is missing, as the research's), India VIX's
+     * minutes today, its last close before today and the closes of the sessions before ([vixPrevClose], [vixDaily]), and the trading sessions
+     * from today on ([sessions]). [ok] false: a read failed or timed out - a failure, never "missing" (the signal is refused, the lower-risk
+     * side). Memory only.
+     */
+    internal class K75Read(val und: String, val day: LocalDate, val row: Int, val ok: Boolean, val chain: com.optionslab.engine.orb.LiqK75.Chain?,
+                           val vix: DoubleArray?, val vixPrevClose: Double, val vixDaily: List<Double>, val sessions: Set<LocalDate>,
+                           /**
+                            * The ATM call or put printed at the signal minute: the feed has that minute (a read that went before the option's
+                            * minute was in is read again by the next look within the fill window, never taken as "no IV").
+                            */
+                           val inYet: Boolean = true)
+
+    /**
+     * The pass's Liquidity K75 switch - read ONCE per pass ([tick]), so every book of a pass decides by the same answer - and today's reads, by
+     * "index|signal minute" ([k75Key]).
+     */
+    internal class K75Pass(val on: Boolean, val reads: Map<String, K75Read> = emptyMap(),
+                           /** 1 Dec 2026 (review): the decisions of [k75Later]'s job, after the pass (its index read kept as it was, never stored again). */
+                           val job: Boolean = false) {
+        companion object { val OFF = K75Pass(false) }
+    }
+
+    /** India VIX's feed key (the Upstox one the phone's index reads use). */
+    private val VIX_KEY: String = Upstox.INDEX_KEYS["INDIAVIX"] ?: "NSE_INDEX|India VIX"
+    /** India VIX's daily closes of the sessions before today, read once a day (memory). */
+    @Volatile private var k75VixDaily: Pair<LocalDate, List<Double>>? = null
+    /** Today's reads already made, by index and signal minute ([k75Key]): a bar decided again within its window takes the same data (memory). */
+    private val k75Kept = java.util.concurrent.ConcurrentHashMap<String, K75Read>()
+
+    /** 1 Dec 2026 (review): an index's minutes kept in memory ([minutesInMemory]) as the feed's bars, for [k75Read] (no volume or OI needed). */
+    private fun k75UpstoxBars(bars: List<Bar>): List<Upstox.Bar> =
+        bars.map { Upstox.Bar(it.start.atZone(com.optionslab.engine.IST).toEpochSecond(), it.open, it.high, it.low, it.close, 0, 0) }
+
+    /** An index's or option's minutes today as 375 rows of (close, volume, open interest); NaN where none printed. */
+    private fun k75Rows(bars: List<Upstox.Bar>, day: LocalDate): Triple<DoubleArray, DoubleArray, DoubleArray> {
+        val c = DoubleArray(375) { Double.NaN }; val v = DoubleArray(375) { Double.NaN }; val oi = DoubleArray(375) { Double.NaN }
+        for (x in bars) {
+            val at = java.time.Instant.ofEpochSecond(x.epochSecond).atZone(com.optionslab.engine.IST).toLocalDateTime()
+            if (at.toLocalDate() != day) continue
+            val r = at.hour * 60 + at.minute - (9 * 60 + 15)
+            if (r !in 0 until 375) continue
+            c[r] = x.close; v[r] = x.volume.toDouble(); oi[r] = x.oi.toDouble()
+        }
+        return Triple(c, v, oi)
+    }
+
+    /** One feed key's minutes today for K75 (the test feed in tests; [Net.intradayQuick] in the app). */
+    private suspend fun k75Minutes(key: String, t: LocalDateTime): List<Upstox.Bar> {
+        val testing = testIndexBars != null || testHistoryBars != null || testOtherIndexBars != null || testOptionBars != null || testK75Bars != null
+        return if (testing) testK75Bars?.invoke(key, t).orEmpty() else Net.intradayQuick(key)
+    }
+
+    /**
+     * TEST ONLY: a feed key's 1-minute candles (with volume and OI) for Liquidity K75's options reads, and India VIX's (its daily closes under
+     * the key "<VIX>|daily"). Null in the app, always; its setter throws unless BuildConfig.DEBUG.
+     */
+    @Volatile internal var testK75Bars: ((String, LocalDateTime) -> List<Upstox.Bar>)? = null
+        set(v) { check(com.optionslab.app.BuildConfig.DEBUG) { "the test feed exists only in debug builds" }; field = v }
+
+    /** TEST ONLY: how many K75 option / VIX reads were asked (memory). */
+    internal val k75ReadsForTest = java.util.concurrent.atomic.AtomicInteger()
+
+    /** 1 Dec 2026 (review): a K75 signal waiting for its options data - its index and signal minute ([liquidityCycle] asks, [k75Later] reads). */
+    internal data class K75Ask(val und: String, val day: LocalDate, val row: Int)
+    /** The books' asks, by book (memory; [k75Later] takes them). */
+    private val k75Asks = java.util.concurrent.ConcurrentHashMap<String, K75Ask>()
+    /** How long [k75Later] keeps asking for a minute the option's feed has not shown yet, and how often (off the lock, after the pass). */
+    internal const val K75_LATER_MS = 15_000L
+    internal const val K75_RETRY_MS = 3_000L
+    /** TEST ONLY: [K75_LATER_MS] and [K75_RETRY_MS] for the tests (null in the app). */
+    @Volatile internal var k75LaterMsForTest: Pair<Long, Long>? = null
+        set(v) { check(com.optionslab.app.BuildConfig.DEBUG) { "test only" }; field = v }
+
+    private fun k75Key(und: String, row: Int) = "$und|$row"
+
+    /** 1 Dec 2026 (review): one [k75Later] at a time; asks made meanwhile wait for the next pass (within their fill window). */
+    private val k75Running = java.util.concurrent.atomic.AtomicBoolean(false)
+    /** The running [k75Later] job, if any (a test's reset ends it: [forgetMemoryForTest]). */
+    @Volatile private var k75Job: kotlinx.coroutines.Job? = null
+
+    /**
+     * 1 Dec 2026 (review: the pass waited up to 15 s for [k75Later], past its arms round's wait): [k75Later] in a job of its own, off the arms'
+     * lock - the pass returns at once, so the open positions' next regular pass is never late for it. A test waits for it (its feed set).
+     */
+    private suspend fun k75LaterSoon(appLive: Boolean?, reads: IndexData.Reads<List<Upstox.Bar>>) {
+        if (k75Asks.isEmpty() || !k75Running.compareAndSet(false, true)) return
+        val job = offLock.launch { try { k75Later(appLive, reads) } finally { k75Running.set(false) } }
+        k75Job = job
+        if (testK75Bars != null) job.join()
+    }
+
+    /** The pass's K75 switch (on) and today's reads made so far, by index and signal minute (memory). */
+    private fun k75PassNow(day: LocalDate): K75Pass = K75Pass(true, k75Kept.filterValues { it.day == day })
+
+    /** Whether K75 refuses the signal on [day] for its day: the index [und]'s own expiry day, or a session too short (R199's candidates had neither). */
+    internal fun k75DayRefusal(und: String, day: LocalDate, ones: List<Bar>, last: Bar, tf: Int): String? {
+        val expiries = listedNow()?.filter { it.underlying == und }?.map { it.expiry }?.toSet()
+        if (expiries != null && day in expiries) return com.optionslab.engine.orb.LiqK75.EXPIRY_DAY
+        val row = last.start.hour * 60 + last.start.minute - (9 * 60 + 15) + tf - 1
+        val have = ones.count { it.start.toLocalDate() == day && (it.start.hour * 60 + it.start.minute - (9 * 60 + 15)) in 0..row }
+        return if (!com.optionslab.engine.orb.LiqK75.sessionMayReach(row, have)) com.optionslab.engine.orb.LiqK75.SHORT_SESSION else null
+    }
+
+    /**
+     * 1 Dec 2026 (review: the options reads ran on every bar close, before the decisions, and held them): AFTER the pass's exits and decisions,
+     * off the arms' lock, the options data of the K75 signals that asked for it ([k75Asks]) - each index's ATM strike at the signal minute (from
+     * this pass's index read, [reads]) and one either side, both rights, and India VIX. A minute the option's feed has not shown yet (its candle
+     * is a few seconds behind the index's) is asked again every [K75_RETRY_MS] up to [K75_LATER_MS] in all, so the signal is decided in this
+     * pass, not a minute later. Then those signals are decided again with a fresh clock (their fill window checked again: never bought late).
+     * A read still not in leaves the signal waiting for the next pass, within its window.
+     */
+    private suspend fun k75Later(appLive: Boolean?, reads: IndexData.Reads<List<Upstox.Bar>>) {
+        val asks = HashMap<String, K75Ask>()
+        for (k in k75Asks.keys.toList()) k75Asks.remove(k)?.let { asks[k] = it }
+        if (asks.isEmpty()) return
+        val day = now().toLocalDate()
+        k75Kept.values.removeIf { it.day != day }
+        val want = asks.values.filter { it.day == day }.distinctBy { k75Key(it.und, it.row) }
+        // (Only an index this pass already read, taken here before the reads below run side by side: the pass's reads are not shared across threads.)
+        val todays = want.map { it.und }.distinct().associateWith { und ->
+            (if (und in reads.fetched) runCatching { reads.read(und) { error("not read") } }.getOrNull() else null)
+                // (1 Dec 2026, review: this pass's read of it failed or was not made - its minutes kept in memory, so the retries are not wasted.)
+                ?: runCatching { minutesInMemory(und, now())?.let { k75UpstoxBars(it) } }.getOrNull()
+        }
+        // (A test feed asks again quickly unless the test sets its own; never in the app, where the feeds are null.)
+        val (budget, every) = k75LaterMsForTest ?: if (testK75Bars != null) (300L to 30L) else (K75_LATER_MS to K75_RETRY_MS)
+        kotlinx.coroutines.withTimeoutOrNull(budget) {
+            var left = want.filter { k75Kept[k75Key(it.und, it.row)] == null }
+            var first = true
+            while (left.isNotEmpty()) {
+                if (!first) kotlinx.coroutines.delay(every)
+                first = false
+                kotlinx.coroutines.coroutineScope {
+                    for (a in left) launch {
+                        val got = runCatching { k75Read(a.und, day, a.row, todays[a.und], now()) }.getOrNull()
+                        if (got != null && got.ok && got.inYet) k75Kept[k75Key(a.und, a.row)] = got
+                    }
+                }
+                left = left.filter { k75Kept[k75Key(it.und, it.row)] == null }
+            }
+        }
+        val ready = asks.filterValues { a -> a.day == day && k75Kept[k75Key(a.und, a.row)] != null }.keys
+        if (ready.isEmpty()) return
+        // (Review, 1 Dec: the switch again, from memory - Boss may have switched K75 off while the reads went (one tap, lower risk): then nothing
+        // is decided here; the next pass decides the waiting signal by the switch as it is then, within its fill window.)
+        if (!runCatching { LiqK75Exit.isOn() }.getOrDefault(false)) return
+        // (A fresh clock for these decisions - the reads took seconds.)
+        val t = now()
+        val pass = K75Pass(true, k75Kept.filterValues { it.day == day }, job = true)
+        for (arm in ALL_ARMS) {
+            if (arm.source !in ready) continue
+            // (Review, 1 Dec: the app's Live switch and "AI trades go live" read again now, off the lock as the pass reads them - Boss may
+            // have gone to Paper or switched AI-live off while the reads went; never the pass's old answer. Unreadable: the decision reads it.)
+            val liveAgain = runCatching { liveNow() }.getOrNull()
+            lock.withLock {
+                // (And K75's switch again for each book, under the lock: switched off meanwhile, this signal is left to the next pass, which
+                // decides it as Liquidity's within its fill window.)
+                if (!runCatching { LiqK75Exit.isOn() }.getOrDefault(false)) return@withLock
+                decideArm(book(), arm, t, null, liveAgain, reads, pass)
+            }
+        }
+        lock.withLock {
+            val b = book()
+            runCatching { liquidityNotices(b, t) }
+            save(b)
+        }
+    }
+
+    /** One index's K75 read (see [k75Later]); a failed read: [K75Read.ok] false. */
+    private suspend fun k75Read(und: String, day: LocalDate, row: Int, today: List<Upstox.Bar>?, t: LocalDateTime): K75Read = kotlinx.coroutines.coroutineScope {
+        fun failed() = K75Read(und, day, row, false, null, null, Double.NaN, emptyList(), emptySet())
+        val close = today?.let { k75Rows(it, day).first[row] }?.takeIf { it.isFinite() && it > 0 } ?: return@coroutineScope failed()
+        val step = LiquidityRules.strikeStep(und).toDouble()
+        val k0 = com.optionslab.engine.orb.LiqK75.atm(close, step)
+        val listed = listedNow()?.filter { it.underlying == und } ?: return@coroutineScope failed()
+        val expiry = OrbRules.expiryAfter(day, listed.map { it.expiry }.distinct()) ?: return@coroutineScope failed()
+        val legs = listOf(k0 - step, k0, k0 + step).flatMap { k -> listOf(Right.CE, Right.PE).mapNotNull { r -> contractNow(und, expiry, k, r)?.let { Triple(k, r, it) } } }
+        val asks = legs.map { (k, r, c) -> async { (if (r == Right.CE) "C" else "P") to k to runCatching { k75ReadsForTest.incrementAndGet(); k75Minutes(c.feedKey, t) } } }
+        val vixAsk = async { runCatching { k75ReadsForTest.incrementAndGet(); k75Minutes(VIX_KEY, t) } }
+        val daily = k75VixDaily?.takeIf { it.first == day }?.second ?: run {
+            // (A test reads its own feed - never the network - as [k75Minutes].)
+            val testing = testIndexBars != null || testHistoryBars != null || testOtherIndexBars != null || testOptionBars != null || testK75Bars != null
+            val got = runCatching {
+                if (testing) testK75Bars?.invoke("$VIX_KEY|daily", t).orEmpty() else Net.daily(VIX_KEY, day.minusDays(45), day.minusDays(1))
+            }.getOrNull()
+            got?.let { l ->
+                val closes = l.sortedBy { it.epochSecond }.filter { java.time.Instant.ofEpochSecond(it.epochSecond).atZone(com.optionslab.engine.IST).toLocalDate().isBefore(day) }
+                    .map { it.close }.filter { it.isFinite() && it > 0 }
+                closes.also { if (it.isNotEmpty()) k75VixDaily = day to it }
+            }
+        } ?: return@coroutineScope failed()
+        val got = asks.map { it.await() }
+        if (got.any { it.second.isFailure }) return@coroutineScope failed()
+        val vix = vixAsk.await().getOrNull() ?: return@coroutineScope failed()
+        val chain = got.associate { (key, r) ->
+            val (c, v, oi) = k75Rows(r.getOrThrow(), day)
+            key to com.optionslab.engine.orb.LiqK75.Leg(c, v, oi)
+        }
+        val sessions = (0L..90L).map { day.plusDays(it) }.filter { runCatching { Market.isTradingDay(it) }.getOrDefault(false) }.toSet()
+        // (The ATM call or put printed at the minute: the option's feed has caught up with the index's.)
+        val inYet = listOf("C", "P").any { r -> chain[r to k0]?.close?.getOrNull(row)?.let { it.isFinite() && it > 0 } == true }
+        K75Read(und, day, row, true, com.optionslab.engine.orb.LiqK75.Chain(k0, step, expiry, chain), k75Rows(vix, day).first,
+            daily.lastOrNull() ?: Double.NaN, daily, sessions, inYet)
+    }
+
+    /**
+     * 1 Dec 2026 (Boss's exception): Liquidity K75's verdict on signal [s] of the book [arm] on its last bar [last] ([bars]: the book's completed
+     * bars with the earlier sessions'; [ones]: the index's minutes, earlier sessions and today's) from the pass's options read ([k75]). Memory
+     * only; pure maths ([com.optionslab.engine.orb.LiqK75.decide]).
+     */
+    private fun k75Verdict(arm: Arm, last: Bar, s: LiquidityRules.Signal, ones: List<Bar>, bars: List<Bar>, k75: K75Pass): com.optionslab.engine.orb.LiqK75.Verdict {
+        val und = LiquidityRules.underlyingOf(arm)
+        val tf = LiquidityRules.minutesOf(arm)
+        val day = last.start.toLocalDate()
+        val row = last.start.hour * 60 + last.start.minute - (9 * 60 + 15) + tf - 1
+        val read = k75ReadOf(arm, last, k75)
+        val o = DoubleArray(375) { Double.NaN }; val h = DoubleArray(375) { Double.NaN }; val l = DoubleArray(375) { Double.NaN }; val c = DoubleArray(375) { Double.NaN }
+        for (x in ones) {
+            if (x.start.toLocalDate() != day) continue
+            val r = x.start.hour * 60 + x.start.minute - (9 * 60 + 15)
+            if (r !in 0..row) continue
+            o[r] = x.open; h[r] = x.high; l[r] = x.low; c[r] = x.close
+        }
+        val prevDay = ones.map { it.start.toLocalDate() }.filter { it.isBefore(day) }.maxOrNull()
+        val prev = ones.filter { it.start.toLocalDate() == prevDay }
+        val listed = listedNow()?.filter { it.underlying == und }?.map { it.expiry }?.distinct().orEmpty()
+        val lot = listedNow()?.firstOrNull { it.underlying == und && it.expiry == read?.chain?.expiry }?.lotSize ?: 0
+        val x = com.optionslab.engine.orb.LiqK75.Input(und, day, tf, s.side, row, bars, s.level, s.target, com.optionslab.engine.orb.PassedArms.DayBars(day, o, h, l, c),
+            prev.lastOrNull()?.close ?: Double.NaN, prev.maxOfOrNull { it.high } ?: Double.NaN, prev.minOfOrNull { it.low } ?: Double.NaN,
+            read?.vix, read?.vixPrevClose ?: Double.NaN, read?.vixDaily.orEmpty(), read?.chain, listed, { d -> read?.sessions?.contains(d) == true }, lot)
+        testK75Verdict?.invoke(x, read?.ok == true)?.let { return it }
+        return com.optionslab.engine.orb.LiqK75.decide(x, chainRead = read?.ok == true)
+    }
+
+    /** 1 Dec 2026: the pass's options read for the book [arm]'s bar [last] (its index, its signal minute), or null: none this pass. */
+    private fun k75ReadOf(arm: Arm, last: Bar, k75: K75Pass): K75Read? {
+        val tf = LiquidityRules.minutesOf(arm)
+        val row = last.start.hour * 60 + last.start.minute - (9 * 60 + 15) + tf - 1
+        return k75.reads[k75Key(LiquidityRules.underlyingOf(arm), row)]?.takeIf { it.day == last.start.toLocalDate() && it.row == row }
+    }
+
+    /** 1 Dec 2026: a Liquidity K75 signal waiting for its options data within its fill window (decided again; [liquidityCycle]). */
+    internal const val K75_WAITING = "liquidity_k75_options_waiting"
+    private const val WAIT_K75 = "k75"
+    /** 1 Dec 2026: why a Liquidity K75 signal whose options data never came in within its fill window is refused (never bought late). */
+    internal const val K75_LATE = "${com.optionslab.engine.orb.LiqK75.DIAG}: its options data did not come in within the signal's fill window, so " +
+        "the signal is refused (never bought late; a failed or late read is never taken as missing data)"
+    /** 1 Dec 2026 (review): why a K75 live entry whose fill window passed while its order was prepared is refused, at the order door. */
+    internal const val K75_ORDER_LATE = "${com.optionslab.engine.orb.LiqK75.DIAG}: the signal's fill window passed while its live order was " +
+        "prepared, so it is refused at the order door (never bought late; nothing went to Zerodha)"
+    /** 1 Dec 2026 (review): why a K75 signal taken only after its fill window had passed (its reads and decision took that long) is refused. */
+    internal const val K75_DECIDED_LATE = "${com.optionslab.engine.orb.LiqK75.DIAG}: taken, but only after the signal's fill window had passed (its " +
+        "options read and decision took that long), so it is refused (never bought late)"
+
+    /**
+     * TEST ONLY: Liquidity K75's verdict on a signal's inputs and whether its options read went (null: the rule's own). Null in the app, always;
+     * its setter throws unless BuildConfig.DEBUG. (The rule's maths is the engine's, held to the research in LiqK75Test.)
+     */
+    @Volatile internal var testK75Verdict: ((com.optionslab.engine.orb.LiqK75.Input, Boolean) -> com.optionslab.engine.orb.LiqK75.Verdict?)? = null
+        set(v) { check(com.optionslab.app.BuildConfig.DEBUG) { "test only" }; field = v }
+
 
     /** 19 Nov 2026 (audit batch 2): a signal whose candidate (f) flag is read after the pass ([strongLater]): its book, read and bar. */
     private class StrongAsk(val arm: String, val und: String, val s: LiquidityRules.Signal, val close: Double, val strike: Int, val t: LocalDateTime,
@@ -7132,7 +7558,11 @@ object OrbArms {
      * the fill. [near], [volSkip]: candidates (a)'s and (c)'s shadow flags, kept with the position.
      */
     private suspend fun enterLiquidity(b: Book, arm: Arm, s: LiquidityRules.Signal, signalBar: LocalDateTime, strike: Int, liveAsked: Boolean,
-                                       near: Boolean? = null, volSkip: Boolean? = null, strong: Boolean? = null): String {
+                                       near: Boolean? = null, volSkip: Boolean? = null, strong: Boolean? = null,
+                                       /** 1 Dec 2026 (Boss's exception, [com.optionslab.engine.orb.LiqK75]): taken by Liquidity K75 - 1 lot, K75's exit. */
+                                       k75: Boolean = false,
+                                       /** 1 Dec 2026: 1 lot whatever the setting (a K75 approval whose switch went off meanwhile: its notice said 1 lot). */
+                                       oneLot: Boolean = k75): String {
         runCatching { OrderTiming.decided() }
         val decidedMs = System.currentTimeMillis()
         // Liquidity BANKNIFTY's live stop rule (12 Oct): once reached, a new entry goes to the paper account only until Boss
@@ -7172,10 +7602,11 @@ object OrbArms {
             if (applied) return "${com.optionslab.ira.LiquidityTwin.SKIPPED}: $words".also { FlowGate.outcome(flow, it) }
         }
         // Boss's size (1, 2 or 3 lots of this contract's own lot): read at the entry, so a change applies to new entries only.
-        val lots = lotsOf(b)
+        // 1 Dec 2026 (Boss's exception, "1 lot"): a Liquidity K75 entry buys 1 lot whatever the setting says (never more than it: its least is 1).
+        val lots = if (k75 || oneLot) minOf(com.optionslab.engine.orb.LiqK75.LOTS, lotsOf(b)).coerceAtLeast(1) else lotsOf(b)
         if (live) {
             val sentMs = System.currentTimeMillis()
-            return enterLive(b, arm, c, signalBar, liquidity = s, near = near, volSkip = volSkip, strong = strong, lots = lots)
+            return enterLive(b, arm, c, signalBar, liquidity = s, near = near, volSkip = volSkip, strong = strong, lots = lots, k75 = k75)
                 .also { FlowGate.outcome(flow, it) }
                 .also { r ->
                     if (r == "entered_live") runCatching {
@@ -7187,7 +7618,7 @@ object OrbArms {
                     }
                 }
         }
-        return liquidityPaperBuy(b, arm, s, signalBar, strike, c, lots, flow, atSignal, barCloseMs, near, volSkip, strong, null)
+        return liquidityPaperBuy(b, arm, s, signalBar, strike, c, lots, flow, atSignal, barCloseMs, near, volSkip, strong, null, k75 = k75)
     }
 
     // ---- 25 Oct: research h14's capped limit on Liquidity's paper entries (Boss's decision on the app audit, E1) -------------
@@ -7195,7 +7626,7 @@ object OrbArms {
     /** A Liquidity paper signal waiting up to 3 minutes for its option to come back under the cap (memory only: a restart lets it go). */
     internal class CapWait(val arm: String, val signal: LiquidityRules.Signal, val signalBar: LocalDateTime, val strike: Int, val contract: Paper.Contract,
                            val lots: Int, val flow: FlowGate.Ticket, val atSignal: Paper.BookNow?, val barCloseMs: Long, val near: Boolean?,
-                           val volSkip: Boolean?, val strong: Boolean?, val cap: Double, val until: LocalDateTime)
+                           val volSkip: Boolean?, val strong: Boolean?, val cap: Double, val until: LocalDateTime, val k75: Boolean = false)
 
     private val capWaits = java.util.concurrent.ConcurrentHashMap<String, CapWait>()
 
@@ -7225,7 +7656,7 @@ object OrbArms {
         }
         // (19 Nov 2026, audit batch 2: candidate (f)'s flag as read after the signal's pass, when it was - [strongLater].)
         return liquidityPaperBuy(b, arm, w.signal, w.signalBar, w.strike, w.contract, w.lots, w.flow, w.atSignal, w.barCloseMs, w.near, w.volSkip,
-            w.strong ?: strongKept["${w.arm}|${w.signalBar}"], w)
+            w.strong ?: strongKept["${w.arm}|${w.signalBar}"], w, k75 = w.k75 && runCatching { LiqK75Exit.isOn() }.getOrDefault(false))
     }
 
     /**
@@ -7236,7 +7667,7 @@ object OrbArms {
      */
     private suspend fun liquidityPaperBuy(b: Book, arm: Arm, s: LiquidityRules.Signal, signalBar: LocalDateTime, strike: Int, c: Paper.Contract,
                                           lots: Int, flow: FlowGate.Ticket, atSignal: Paper.BookNow?, barCloseMs: Long, near: Boolean?, volSkip: Boolean?,
-                                          strong: Boolean?, wait: CapWait?): String {
+                                          strong: Boolean?, wait: CapWait?, k75: Boolean = false): String {
         // 22 Oct: the option's price at the signal ([entryQuote]: one more read if the first finds none), handed to the fill.
         val price = entryQuote(c, mayRetryPrice(b))
         val q = price.quote ?: return if (wait != null) CAP_WAITING else noQuote(c, price)
@@ -7246,7 +7677,7 @@ object OrbArms {
         if (cap != null && !com.optionslab.ira.BossRisk.underCap(q.ask.takeIf { it > 0 } ?: ltp, cap)) {
             if (wait == null) {
                 capWaits[arm.source] = CapWait(arm.source, s, signalBar, strike, c, lots, flow, atSignal, barCloseMs, near, volSkip, strong, cap,
-                    now().plusMinutes(com.optionslab.ira.BossRisk.CAP_WAIT_MIN))
+                    now().plusMinutes(com.optionslab.ira.BossRisk.CAP_WAIT_MIN), k75 = k75)
                 runCatching { BossRiskHost.cappedNote(arm.label, c.symbol, "capped limit (h14): %s at %.2f is over the cap %.2f; waiting up to 3 minutes, never chasing".format(Locale.ENGLISH, c.symbol, q.ask.takeIf { it > 0 } ?: ltp, cap)) }
             }
             return CAP_WAITING
@@ -7265,7 +7696,7 @@ object OrbArms {
         // within its 3 minutes, never chasing. A refusal (a rule, the guard) ends the wait.
         if (cap != null && entry.fill == null && buy.ok) {
             if (wait == null) capWaits[arm.source] = CapWait(arm.source, s, signalBar, strike, c, lots, flow, atSignal, barCloseMs, near, volSkip, strong, cap,
-                now().plusMinutes(com.optionslab.ira.BossRisk.CAP_WAIT_MIN))
+                now().plusMinutes(com.optionslab.ira.BossRisk.CAP_WAIT_MIN), k75 = k75)
             return CAP_WAITING
         }
         capWaits.remove(arm.source)
@@ -7283,12 +7714,13 @@ object OrbArms {
         val lq = liqParamsOf(arm.source, now().toLocalDate(), live = false)
         // 15 Nov (Boss's exception, failed gates): the breakeven rule when the switch is on - its stop rests at the -15% and moves to breakeven
         // once the option is 10% up (memory only: the switch was read in the background); with no lot size known it is not used.
-        val fixed = StepTrailExits.forEntry(arm.source) && c.lotSize > 0
-        val trigger = firstStop(LiquidityRules.stopTrigger(fill.price, lq.stopPct), fill.price, c.lotSize, fixed)
+        // 1 Dec 2026 (Boss's exception): a Liquidity K75 entry rests its -80% disaster stop and runs K75's exit only (no V4 / V5, trail or breakeven).
+        val fixed = !k75 && StepTrailExits.forEntry(arm.source) && c.lotSize > 0
+        val trigger = if (k75) k75Stop(fill.price) else firstStop(LiquidityRules.stopTrigger(fill.price, lq.stopPct), fill.price, c.lotSize, fixed)
         // Boss's own give-back trail (R19b / R19c failed: their opt-in switch, off by default): paper entries only, from +Rs 1,000 a lot.
         // Only with the contract's lot known (13 Oct review): without it the trail has no points and the trade would run on plain
         // rules while labelled "with ₹500 trail" and kept out of the plain-rules record.
-        val trail = LiquidityTrail.forEntry(arm, live = false, switchOn = runCatching { LiquidityTest.trailOn() }.getOrDefault(false), lot = c.lotSize)
+        val trail = if (k75) null else LiquidityTrail.forEntry(arm, live = false, switchOn = runCatching { LiquidityTest.trailOn() }.getOrDefault(false), lot = c.lotSize)
         var stopId: String? = null
         if (trigger != null) {
             val stop = Paper.place(c, "SELL", (fill.quantity / c.lotSize.coerceAtLeast(1)).coerceAtLeast(1), "SL-M", "MIS", null, trigger)
@@ -7296,11 +7728,12 @@ object OrbArms {
         }
         b.positions += stamped(Position(arm.source, c.symbol, c.right.name, fill.quantity, fill.price, now(), signalBar, buy.orderId, stopId, trigger,
             charges = chargesOf(buy.orderId), level = s.level, target = s.target, near = near, volSkip = volSkip, strong = strong,
-            lot = c.lotSize.takeIf { it > 0 }, ladder = lq.lockPct > 0,
+            lot = c.lotSize.takeIf { it > 0 }, ladder = !k75 && lq.lockPct > 0,
             trail = trail, trailFrom = LiquidityTrail.forEntryFrom(trail),
             // 22 Oct: Boss's own breakeven at +10% (R100 A4 did not pass: their opt-in switch, off by default): paper entries only.
-            be = LiquidityBreakeven.forEntry(arm, live = false, switchOn = runCatching { LiquidityTest.breakevenOn() }.getOrDefault(false)),
-            priceRetry = price.retried || entry.retried, capped = cap, fixed = fixed, lock = fixed && StepTrailExits.lockOn(), entryQty = fill.quantity))
+            be = if (k75) null else LiquidityBreakeven.forEntry(arm, live = false, switchOn = runCatching { LiquidityTest.breakevenOn() }.getOrDefault(false)),
+            priceRetry = price.retried || entry.retried, capped = cap, fixed = fixed, lock = fixed && StepTrailExits.lockOn(), entryQty = fill.quantity,
+            k75 = k75))
         marks[c.symbol] = fill.price
         // 22 Oct: the time machine's reality check (shadow only; background): the index stop and the level-to-target distance in index points.
         runCatching { TimeMachineHost.afterEntry(TimeMachineHost.Entry(arm.source, LiquidityRules.ARM.label, "orb:${arm.source}:${buy.orderId ?: now()}", c.underlying,
@@ -7486,6 +7919,46 @@ object OrbArms {
     }
 
     /**
+     * 1 Dec 2026 (Boss's exception, [com.optionslab.engine.orb.LiqK75]): Liquidity K75's own exit - at the close of its 30th minute from the fill
+     * minute, sold at market - on every look and pass, under the arms' lock, BEFORE and without any index read (review, 1 Dec: it waited behind
+     * the open positions' index reads). It has none of Liquidity's index exits nor its 20-minute time stop; its stop and step lock rest as its
+     * stop ([priceCheck], [priceCheckLive]); 15:10 and Stop for today as every trade.
+     */
+    private suspend fun k75TimeExits(b: Book, t: LocalDateTime) {
+        val why = com.optionslab.engine.orb.LiqK75.WHY_TIME
+        for (i in b.positions.indices) {
+            val p = b.positions[i]
+            if (!p.open || p.unconfirmed || !p.k75 || !com.optionslab.engine.orb.LiqK75.timeDue(p.entryTime, t)) continue
+            try {
+                if (p.live) {
+                    if (!Broker.loggedIn) continue
+                    val (done, rest) = exitLive(b, p, p.kite ?: continue, why)
+                    b.positions[i] = done
+                    rest?.let { b.positions += it }
+                } else {
+                    val c = Paper.contractOf(p.symbol) ?: continue
+                    b.positions[i] = exit(p, c, why)
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // (Said once a minute per trade: this runs on every look, several a second on the stream's.)
+                val key = "${p.symbol}|${p.entryTime}"
+                val nowMs = System.currentTimeMillis()
+                if ((k75ExitSaid[key] ?: 0L) + 60_000L <= nowMs) {
+                    if (k75ExitSaid.size > 200) k75ExitSaid.clear()
+                    k75ExitSaid[key] = nowMs
+                    runCatching { Diag.record("orb", "${com.optionslab.engine.orb.LiqK75.DIAG}: its 30-minute exit of ${p.symbol} failed " +
+                        "(${e.javaClass.simpleName}); tried again on the next look") }
+                }
+            }
+        }
+    }
+
+    /** When each K75 trade's failed time exit was last said (memory; [k75TimeExits]). */
+    private val k75ExitSaid = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
+    /**
      * Next liquidity touched, the break failed, or new liquidity formed: the open liquidity positions are sold.
      * 19 Nov 2026 (audit batch 2): under the arms' lock, so it reads no candles itself - each index's minutes come from [pre] (kept in
      * memory for this minute) or [reads] (read before the lock); an index in neither is a failed read for this look ([indexReadFailed]).
@@ -7502,6 +7975,9 @@ object OrbArms {
         // zones, which need the earlier sessions) waits for them. Entries keep waiting for the earlier sessions.
         val todayOnly = HashSet<String>()
         for ((i, p) in open) try {
+            // 1 Dec 2026 (Boss's exception, [com.optionslab.engine.orb.LiqK75]): a Liquidity K75 trade has none of Liquidity's index exits, nor its
+            // 20-minute time stop: its own 30-minute exit is [k75TimeExits]' (no index read).
+            if (p.k75) continue
             val und = LiquidityRules.underlyingOf(armOf(p.arm))
             // 22 Oct (R100 audit A): one index's failed candle read used to escape this loop, so every Liquidity position after it
             // (other indices too) got no index exit and no time stop on that pass. Now a failed read stops only the index exits of
@@ -8442,6 +8918,7 @@ object OrbArms {
         s == "liquidity_history_loading" -> "Loading the last days' index candles for the liquidity levels."
         s == LIST_WAITING -> "A liquidity break waits for today's instrument list (still loading); decided again within its fill window."
         s == STALE_WAITING -> "A liquidity break on a late or stale bar is not entered live (fresh-bar check on); decided again if fresh candles land in time."
+        s == K75_WAITING -> "A liquidity break waits for its options data (Liquidity K75 on); decided again within its fill window, never bought late."
         s == "liquidity_outside_entry_hours" -> "No new entries now (liquidity entries 09:20-14:00)."
         s == FlowGate.SKIPPED -> "Skipped by the order flow (CONFIRM): the flow did not agree with this entry at the decision."
         s.startsWith(com.optionslab.ira.LiquidityTwin.SKIPPED) -> "Not bought (a would-be trade, counted apart): " +
@@ -8472,6 +8949,8 @@ object OrbArms {
         synchronized(ownCancels) { ownCancels.clear() }; exitMarks.clear(); lostExits.clear(); exitSales.clear(); barWaits.clear(); liqFolds.clear()
         forgetStopSaid(); lostSweepAgeMsForTest = null; synchronized(sweepCancels) { sweepCancels.clear() }; sweepTries.clear()
         sweepDays.clear(); ownCancelsRestored.clear(); ownCancelsUnsure.clear(); exitMarksRestored.clear(); salesBooked.clear()
+        k75Job?.let { j -> kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(5_000L) { j.cancel(); j.join() } } }; k75Job = null
+        k75Kept.clear(); k75Asks.clear(); k75VixDaily = null; k75ReadsForTest.set(0); k75LaterMsForTest = null; k75Running.set(false); k75ExitSaid.clear()
     }
 
     /**
@@ -8482,6 +8961,10 @@ object OrbArms {
      */
     @Synchronized fun wipe() {
         synchronized(ownCancels) { ownCancels.clear() }; exitMarks.clear(); lostExits.clear(); exitSales.clear(); barWaits.clear(); liqFolds.clear()
+        // (1 Dec 2026: Liquidity K75's options reads of today, memory only.)
+        // (A running K75 options job is cancelled - never joined here: its decisions would go to the erased book; the next pass starts afresh.)
+        k75Job?.cancel(); k75Job = null
+        k75Kept.clear(); k75Asks.clear(); k75VixDaily = null
         // (22 Nov 2026, B6 review: the marks taken back with the erased book go with it. The closed trades' stops still being cancelled
         // ([sweepCancels], their days and tries) are NOT dropped: they are orders resting at Zerodha, not the book's record - forgotten, one
         // could rest unwatched on a contract still held (Boss's own lots) and sell them, or open a short; nothing else would take it out

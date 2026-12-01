@@ -274,6 +274,10 @@ object BotTrades {
             StepTrail.WHY_LOCK -> "out at its ₹500 step lock (${StepTrail.STATUS}), $sold"
             StepTrail.WHY_STOP -> "out at its ₹500-a-lot stop (${StepTrail.STATUS}), $sold"
             StepTrail.OLD_WHY_TRAIL -> "out at its ₹500 step trail (${StepTrail.STATUS}), $sold"
+            // 1 Dec 2026 (Boss's exception, failed gates): Liquidity K75's exits.
+            com.optionslab.engine.orb.LiqK75.WHY_LOCK -> "out at its K75 step lock (${com.optionslab.engine.orb.LiqK75.STATUS}), $sold"
+            com.optionslab.engine.orb.LiqK75.WHY_TIME -> "out at its K75 30-minute exit (${com.optionslab.engine.orb.LiqK75.STATUS}), $sold"
+            com.optionslab.engine.orb.LiqK75.WHY_STOP -> "out at its K75 −80% disaster stop (${com.optionslab.engine.orb.LiqK75.STATUS}), $sold"
             null -> sold
             else -> "out (${t.why.replace('_', ' ')}), $sold"
         }

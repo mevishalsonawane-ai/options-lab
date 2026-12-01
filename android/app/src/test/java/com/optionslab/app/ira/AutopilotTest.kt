@@ -526,6 +526,84 @@ class AutopilotTest : RobolectricTest() {
         sl.resetForTest(on = false)
     }
 
+    /**
+     * 1 Dec 2026 (Boss's exception): each flip of R51 V3 is in the timeline; the Undo of an on is one tap (it lowers risk), the Undo of an
+     * off turns it back on only with the PIN.
+     */
+    @Test fun theR51V3FlipsAreLoggedAndItsUndoOfAnOffTakesThePin() {
+        val v3 = com.optionslab.app.data.R51V3Exit
+        v3.resetForTest(on = false)
+        assertTrue(v3.set(true, pinConfirmed = true).startsWith("On:"))
+        waitUntil("the on in the timeline") { Autopilot.book.value.entries.any { it.change.target == AutoChange.R51_V3_TARGET && it.change.to == AutoChange.ON } }
+        val on = Autopilot.book.value.entries.last { it.change.target == AutoChange.R51_V3_TARGET }
+        assertTrue(on.change.what.contains("failed gates, Boss's exception"))
+        assertFalse("undoing an on lowers risk: no PIN", Autopilot.undoNeedsPin(on.id))
+        assertTrue(Autopilot.undo(on.id).startsWith("Undone"))
+        assertFalse(v3.isOn())
+        v3.set(true, pinConfirmed = true)
+        v3.set(false)
+        waitUntil("the off in the timeline") { Autopilot.book.value.entries.any { it.change.target == AutoChange.R51_V3_TARGET && it.change.to == AutoChange.SWITCHED_OFF } }
+        val off = Autopilot.book.value.entries.last { it.change.target == AutoChange.R51_V3_TARGET && it.change.to == AutoChange.SWITCHED_OFF }
+        assertTrue(Autopilot.undoNeedsPin(off.id))
+        assertEquals(Autopilot.PIN_UNDO, Autopilot.undo(off.id))
+        assertFalse("never on without the PIN", v3.isOn())
+        assertTrue(Autopilot.undo(off.id, pinConfirmed = true).startsWith("Undone"))
+        assertTrue(v3.isOn())
+        v3.resetForTest(on = false)
+    }
+
+    /**
+     * 1 Dec 2026 (Boss's exception): each flip of the R72 combo is in the timeline; the Undo of an on is one tap (it lowers risk), the Undo of
+     * an off turns it back on only with the PIN.
+     */
+    @Test fun theR72ComboFlipsAreLoggedAndItsUndoOfAnOffTakesThePin() {
+        val cb = com.optionslab.app.data.R72ComboExit
+        cb.resetForTest(on = false)
+        assertTrue(cb.set(true, pinConfirmed = true).startsWith("On:"))
+        waitUntil("the on in the timeline") { Autopilot.book.value.entries.any { it.change.target == AutoChange.R72_COMBO_TARGET && it.change.to == AutoChange.ON } }
+        val on = Autopilot.book.value.entries.last { it.change.target == AutoChange.R72_COMBO_TARGET }
+        assertTrue(on.change.what.contains("failed gates, Boss's exception"))
+        assertFalse("undoing an on lowers risk: no PIN", Autopilot.undoNeedsPin(on.id))
+        assertTrue(Autopilot.undo(on.id).startsWith("Undone"))
+        assertFalse(cb.isOn())
+        cb.set(true, pinConfirmed = true)
+        cb.set(false)
+        waitUntil("the off in the timeline") { Autopilot.book.value.entries.any { it.change.target == AutoChange.R72_COMBO_TARGET && it.change.to == AutoChange.SWITCHED_OFF } }
+        val off = Autopilot.book.value.entries.last { it.change.target == AutoChange.R72_COMBO_TARGET && it.change.to == AutoChange.SWITCHED_OFF }
+        assertTrue(Autopilot.undoNeedsPin(off.id))
+        assertEquals(Autopilot.PIN_UNDO, Autopilot.undo(off.id))
+        assertFalse("never on without the PIN", cb.isOn())
+        assertTrue(Autopilot.undo(off.id, pinConfirmed = true).startsWith("Undone"))
+        assertTrue(cb.isOn())
+        cb.resetForTest(on = false)
+    }
+
+    /**
+     * 1 Dec 2026 (Boss's exception): each flip of Liquidity K75 is in the timeline; the Undo of an on is one tap (it lowers risk), the Undo of
+     * an off turns it back on only with the PIN.
+     */
+    @Test fun liquidityK75FlipsAreLoggedAndItsUndoOfAnOffTakesThePin() {
+        val k = com.optionslab.app.data.LiqK75Exit
+        k.resetForTest(on = false)
+        assertTrue(k.set(true, pinConfirmed = true).startsWith("On:"))
+        waitUntil("the on in the timeline") { Autopilot.book.value.entries.any { it.change.target == AutoChange.LIQ_K75_TARGET && it.change.to == AutoChange.ON } }
+        val on = Autopilot.book.value.entries.last { it.change.target == AutoChange.LIQ_K75_TARGET }
+        assertTrue(on.change.what.contains("failed gates, Boss's exception"))
+        assertFalse("undoing an on lowers risk: no PIN", Autopilot.undoNeedsPin(on.id))
+        assertTrue(Autopilot.undo(on.id).startsWith("Undone"))
+        assertFalse(k.isOn())
+        k.set(true, pinConfirmed = true)
+        k.set(false)
+        waitUntil("the off in the timeline") { Autopilot.book.value.entries.any { it.change.target == AutoChange.LIQ_K75_TARGET && it.change.to == AutoChange.SWITCHED_OFF } }
+        val off = Autopilot.book.value.entries.last { it.change.target == AutoChange.LIQ_K75_TARGET && it.change.to == AutoChange.SWITCHED_OFF }
+        assertTrue(Autopilot.undoNeedsPin(off.id))
+        assertEquals(Autopilot.PIN_UNDO, Autopilot.undo(off.id))
+        assertFalse("never on without the PIN", k.isOn())
+        assertTrue(Autopilot.undo(off.id, pinConfirmed = true).startsWith("Undone"))
+        assertTrue(k.isOn())
+        k.resetForTest(on = false)
+    }
+
     /** 22 Nov 2026 (B6-E, round 3): the cheaper strike's one-time mark is written only once its entry is in the saved timeline. */
     @Test fun theCheaperStrikesOnceMarkWaitsForItsEntrysSave() {
         val enc = savedThenUnloaded()

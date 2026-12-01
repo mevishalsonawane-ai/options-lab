@@ -700,6 +700,27 @@ class PersonalStoresTest {
             check(com.optionslab.app.data.R52StepLockExit.holdsForErase())
             com.optionslab.app.security.SecurePrefs.flush()
         },
+        s("R51V3Exit") {
+            // 1 Dec 2026 (Boss's exception): off by default; switched on by Boss with his PIN, a setting to erase (an erase leaves it off).
+            com.optionslab.app.data.R51V3Exit.resetForTest(on = false)
+            com.optionslab.app.data.R51V3Exit.set(true, pinConfirmed = true, log = false)
+            check(com.optionslab.app.data.R51V3Exit.holdsForErase())
+            com.optionslab.app.security.SecurePrefs.flush()
+        },
+        s("R72ComboExit") {
+            // 1 Dec 2026 (Boss's exception): off by default; switched on by Boss with his PIN, a setting to erase (an erase leaves it off).
+            com.optionslab.app.data.R72ComboExit.resetForTest(on = false)
+            com.optionslab.app.data.R72ComboExit.set(true, pinConfirmed = true, log = false)
+            check(com.optionslab.app.data.R72ComboExit.holdsForErase())
+            com.optionslab.app.security.SecurePrefs.flush()
+        },
+        s("LiqK75Exit") {
+            // 1 Dec 2026 (Boss's exception): off by default; switched on by Boss with his PIN, a setting to erase (an erase leaves it off).
+            com.optionslab.app.data.LiqK75Exit.resetForTest(on = false)
+            com.optionslab.app.data.LiqK75Exit.set(true, pinConfirmed = true, log = false)
+            check(com.optionslab.app.data.LiqK75Exit.holdsForErase())
+            com.optionslab.app.security.SecurePrefs.flush()
+        },
         s("OrderCountCheck") {
             // 20 Nov 2026: off by default: switched on by Boss, a setting to erase.
             com.optionslab.app.data.OrderCountCheck.resetForTest(on = false)

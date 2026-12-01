@@ -152,6 +152,8 @@ internal fun OrbRowsContent(
     raiseAsksPin: () -> Boolean = { live },
 ) {
     val p = LocalPalette.current
+    // (1 Dec 2026, review: Liquidity K75's switch as a state, so the approval card and the row's words follow it.)
+    val k75View by com.optionslab.app.data.LiqK75Exit.view.collectAsState(kotlinx.coroutines.Dispatchers.Main.immediate)
     var choosing by remember { mutableStateOf<String?>(null) }
     var detail by remember { mutableStateOf(false) }
     var reauthFor by remember { mutableStateOf<String?>(null) }
@@ -184,7 +186,7 @@ internal fun OrbRowsContent(
                 // with only this arm's details - its rules, books, size (the lots control), parked indices, paper test, record,
                 // what-ifs, charges and labels - and OK. A tap elsewhere on the row opens the day's detail.
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    ExplainedName(a.arm.label, orbExplanation(a, view), extra = {
+                    ExplainedName(a.arm.label, orbExplanation(a, view, k75View.on), extra = {
                         OrbDialogExtras(a, onLots = { n, pick ->
                             if (com.optionslab.engine.orb.LiquidityLots.raises(n, pick)) lotsConfirm = n to pick else if (pick != n || a.lotsAsk != null) actions.lots(pick, false)
                         }, onUnpark = { actions.unpark(it) }, onSwitchOn = { switchOn(a) },
@@ -246,9 +248,8 @@ internal fun OrbRowsContent(
         }
         a.pending?.let { pd ->
             Column(Modifier.fillMaxWidth().padding(bottom = 10.dp).background(p.amber.copy(alpha = 0.12f), RoundedCornerShape(12.dp)).padding(12.dp)) {
-                Text("Breakout on the %02d:%02d bar: BUY ${pd.right}, ${a.lots?.let { com.optionslab.engine.orb.LiquidityLots.words(it) } ?: "1 lot"}, ${if (live) "LIVE on Zerodha" else "paper"}. Lapses at %02d:%02d."
-                    .format(pd.signalBar.hour, pd.signalBar.minute, pd.expires.hour, pd.expires.minute),
-                    style = Type.bodySmall.copy(color = p.ink, fontWeight = FontWeight.SemiBold))
+                Text(approvalLine(pd, a.lots, live, k75View.on.takeIf { k75View.loaded }),
+                    style = Type.bodySmall.copy(color = p.ink, fontWeight = FontWeight.SemiBold), modifier = Modifier.testTag("orb-approval:${a.arm.source}"))
                 Row(Modifier.padding(top = 8.dp)) {
                     BrassButton(if (live) "Approve with PIN" else "Approve entry", Modifier.weight(1f), tone = if (live) p.oxblood else p.verdigris) {
                         if (live) reauthFor = a.arm.source else actions.approve(a.arm.source, false)
@@ -412,18 +413,48 @@ internal fun orbStatusLine(a: OrbArms.ArmView, view: OrbArms.View): String = a.o
 }
 
 /**
+ * Home's approval card line for a waiting signal [pd]: the bar, the side, the size ([lots]: Boss's Liquidity lots; null: 1 lot), the account
+ * ([live]) and when it lapses. 1 Dec 2026 (review): a signal Liquidity K75 took says 1 lot and K75's exit, as its notice ([OrbArms.approvalText])
+ * - and, if the switch ([k75On]) went off since, that the approval takes Liquidity's own exits (still 1 lot); null: the switch not read yet
+ * after a start (the approval waits for it). Pure.
+ */
+internal fun approvalLine(pd: com.optionslab.app.data.OrbArms.Pending, lots: Int?, live: Boolean, k75On: Boolean?): String {
+    val size = if (pd.k75) com.optionslab.engine.orb.LiquidityLots.words(com.optionslab.engine.orb.LiqK75.LOTS)
+        else lots?.let { com.optionslab.engine.orb.LiquidityLots.words(it) } ?: "1 lot"
+    val k75 = when {
+        !pd.k75 -> ""
+        k75On == null -> " ${com.optionslab.app.data.OrbArms.K75_ON_APPROVAL}. (Its switch is still being read after the start: approve in a moment.)"
+        k75On -> " ${com.optionslab.app.data.OrbArms.K75_ON_APPROVAL}."
+        else -> " Liquidity K75 was switched off since this signal: approved, it takes Liquidity's own exits (still 1 lot)."
+    }
+    return "Breakout on the %02d:%02d bar: BUY ${pd.right}, $size, ${if (live) "LIVE on Zerodha" else "paper"}. Lapses at %02d:%02d."
+        .format(pd.signalBar.hour, pd.signalBar.minute, pd.expires.hour, pd.expires.minute) + k75
+}
+
+/**
+ * 1 Dec 2026 (Boss's exception, failed gates): Liquidity's row while Liquidity K75 ([com.optionslab.engine.orb.LiqK75]) is on for its new signals -
+ * its rule, record and the phone's own figures, labelled - or null while it is off (V4 / V5's line then, as before).
+ */
+internal fun k75Line(on: Boolean): String? = if (!on) null else with(com.optionslab.engine.orb.LiqK75) {
+    "$LABEL on for new signals: $RULE. $RECORD. As the phone runs it: $PHONE_RECORD. $STOP_RECORD. V4 / V5 do not act on these trades; " +
+        "switch it off in Bot settings (one tap)."
+}
+
+/**
  * What an arm's name opens (15 Oct, compact rows): its rules and exits, its profit lock, its research record and park, its signal
  * source (the Hero arm's is not the default), Liquidity's books' states, sizes, parked indices and pre-registered candidates, its
  * best shadow, and its charges with the re-entry cap. One paragraph each.
  */
-internal fun orbExplanation(a: OrbArms.ArmView, view: OrbArms.View): List<String> {
+internal fun orbExplanation(a: OrbArms.ArmView, view: OrbArms.View, k75On: Boolean = com.optionslab.app.data.LiqK75Exit.isOn()): List<String> {
     val out = ArrayList<String>()
     val src = a.arm.source
     when {
         a.arm.liquidity -> {
             out += LIQ_DESCRIPTION + "."
             // 15 Nov (Boss's exception, CLAUDE.md): the breakeven rule on its new trades, when on (Bot settings).
-            stepTrailLine(src, com.optionslab.app.data.StepTrailExits.isOn(), com.optionslab.app.data.StepTrailExits.lockOn())?.let { out += it }
+            // 1 Dec 2026 (Boss's exception): Liquidity K75 on its new signals, when on (Bot settings) - in place of V4 / V5 for them.
+            k75Line(k75On)?.let { out += it }
+                ?: stepTrailLine(src, com.optionslab.app.data.StepTrailExits.isOn(), com.optionslab.app.data.StepTrailExits.lockOn())?.let { out += it }
             if (a.armed && a.status.isNotBlank()) out += a.status
             a.lots?.let { out += com.optionslab.engine.orb.LiquidityLots.line(it, a.lotSizes) }
             a.parked.forEach { idx -> out += "$idx parked on your OK (${com.optionslab.engine.orb.ParkedArms.record(idx)}): its books stay off with the switch." }
