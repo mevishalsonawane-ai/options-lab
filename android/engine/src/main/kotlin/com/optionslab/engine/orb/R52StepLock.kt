@@ -10,9 +10,11 @@ package com.optionslab.engine.orb
  *   stop      -30% of the fill ([STOP]), resting at Zerodha (SL).
  *   lock      R207's rupee step lock ([PassedArms.RsLock]): once the best price since the fill is worth +Rs 1,000 a lot GROSS
  *             ((best high - fill) x qty >= 1,000), the stop rises to the fill + 500 / qty (+Rs 500 a lot gross); then Rs 500 a lot more for
- *             each further Rs 500 a lot of gross gain - lv = E + (1,000 - 500 + k x 500) / qty, k = floor((gross - 1,000) / 500). On the
- *             fill, as the research's raw fill E (the minute's open). It acts from the minute after the high that earned it, never moves
- *             down, and rests at Zerodha, modified up.
+ *             each further Rs 500 a lot of gross gain - lv = E + (1,000 - 500 + k x 500) / qty, k = floor((gross - 1,000) / 500). The
+ *             research's E is its raw fill (the minute's open); the app's E is the trade's own fill (the paper fill, or the live copy's),
+ *             which includes the entry slippage, so in the app the lock arms slightly later and sits slightly higher, by that slippage. It
+ *             is earned from the highs after the fill (the entry minute's high only when the fill was its open), acts from the minute after
+ *             the high that earned it, never moves down, and rests at Zerodha, modified up.
  *   no target; out 90 minutes after the fill ([TMAX], at that minute's close); square-off 15:10 and the expiry rules as R52's.
  *   not on it R52's L25 / R64 lock, the 09:25 no-progress exit (R142), R57's Solo layer, Boss's exit rule V4 / V5.
  *
@@ -52,15 +54,8 @@ object R52StepLock {
     fun exits(qty: Int): PassedArms.PremiumExits = PassedArms.PremiumExits(stop = STOP, target = null, tmaxMinutes = TMAX, steps = emptyList(),
         squareOff = OovArm.SQUARE_OFF, rsLock = PassedArms.RsLock(ARM, STEP, qty.coerceAtLeast(1)))
 
-    /** The lock for a trade filled at [entry] on [qty] whose best price so far is [best] (null: not earned yet). */
-    fun lockLevel(entry: Double, qty: Int, best: Double?): Double? =
-        best?.let { PassedArms.RsLock(ARM, STEP, qty.coerceAtLeast(1)).level(entry, it) }
-
     /** The best price at which the first lock is earned (+Rs 1,000 a lot gross) for a fill at [entry] on [qty]. */
     fun firstTrigger(entry: Double, qty: Int): Double = entry + ARM / qty.coerceAtLeast(1)
-
-    /** The lots it buys out of Boss's setting [setLots] and what the free cash fits [fitLots]: 1 when at least one fits, else 0. */
-    fun lots(setLots: Int, fitLots: Int): Int = if (setLots >= 1 && fitLots >= 1) LOTS else 0
 
     /** Whether the arm [source] is the one it covers: R52 Open outside value, by source (never by name). */
     fun covers(source: String): Boolean = source == OovArm.SOURCE

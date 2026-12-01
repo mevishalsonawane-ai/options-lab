@@ -175,7 +175,7 @@ class R52StepLockAppTest : RobolectricTest() {
         assertEquals("1 lot", 65, p.qty)
         assertFalse("no R64 / L25 lock", p.lock || p.l25)
         assertFalse("no 09:25 exit", p.np5)
-        val lock = R52StepLock.lockLevel(p.entry, p.qty, p.entry + 1000.0 / 65 + 2)!!
+        val lock = R52StepLock.exits(p.qty).rsLock!!.level(p.entry, p.entry + 1000.0 / 65 + 2)!!
         // 09:25 - 09:29 up 20 (the high +1,300 a lot gross: +500 locked); 09:30 on at 105 (low 104, under the lock): sold by the lock.
         val call: (LocalTime) -> Double = { t -> when { t.isBefore(LocalTime.of(9, 25)) -> 100.0; t.isBefore(LocalTime.of(9, 30)) -> 120.0; else -> 105.0 } }
         market(LocalTime.of(9, 30), call)
@@ -246,7 +246,7 @@ class R52StepLockAppTest : RobolectricTest() {
         kite.quote("NFO:$sym", 120.0, 119.95, 120.05)
         at(LocalTime.of(9, 27)); runBlocking { PassedArmsHost.manageOnly() }
         runBlocking { ArmLive.watch() }
-        val paperLock = R52StepLock.lockLevel(p.entry, p.qty, 121.0)!!
+        val paperLock = R52StepLock.exits(p.qty).rsLock!!.level(p.entry, 121.0)!!
         val now = ArmLive.view.value.open.single()
         val want = com.optionslab.engine.Kite.onTick(now.entry + (paperLock - p.entry), 0.05, com.optionslab.engine.Kite.Side.SELL)
         assertEquals("the SL modified up, never a second exit", want, kite.order(now.stopOrderId!!).trigger, 1e-9)
@@ -278,5 +278,75 @@ class R52StepLockAppTest : RobolectricTest() {
         assertFalse(realOpen().single().s52)
         assertEquals("Boss's 2 lots, as before", "130", kite.placed.first().form["quantity"])
         assertFalse(ArmLive.view.value.open.single().r52Lock)
+    }
+
+    private val sym = "NIFTY26OCT25050CE"
+
+    /** Live, R52 out of shadow, Boss's lots at [lots], the contract listed at Zerodha at 100. */
+    private fun goLive(lots: Int = 3) {
+        AppSettings.save(AppSettings.load().copy(armLiveLots = lots, maxLotsPerOrder = 5, guardMaxLots = 10))
+        ArmLive.testDefaultOff = false
+        ArmLive.testSync = true
+        runBlocking { ArmLive.setShadow(OovArm.SOURCE, false, pinConfirmed = true, log = false) }
+        kite.instruments += FakeKite.Ins(26_000_001, sym, "NIFTY", day.plusDays(7), 25_050.0, "CE", 65)
+        kite.quote("NFO:$sym", 100.0, 99.95, 100.05)
+        File(context.filesDir, "kite_instruments.json").delete()
+        runBlocking { Broker.instruments() }
+        kite.requests.clear()
+    }
+
+    /** Review (1 Dec 2026): a live book damaged and rebuilt from Zerodha keeps the step-lock exit its paper trade entered with. */
+    @Test fun aRebuiltLiveCopyKeepsTheStepLockExitOfItsPaperTrade() {
+        R52StepLockExit.resetForTest(on = true)
+        goLive()
+        market(LocalTime.of(9, 20)); tick(LocalTime.of(9, 20))
+        val live = ArmLive.view.value.open.single()
+        assertTrue(live.r52Lock)
+        assertTrue("its paper leg says so", ArmLive.paperLegsNow().values.flatten().single { it.key == OovArm.SOURCE }.s52)
+        val spec = com.optionslab.engine.orb.LiveMirror.spec(OovArm.SOURCE)!!
+        assertTrue("matched by contract", ArmLive.rebuiltR52(spec, sym))
+        assertFalse("no confident match: not taken", ArmLive.rebuiltR52(spec, "NIFTY26OCT99999CE"))
+        assertFalse("never another arm", ArmLive.rebuiltR52(com.optionslab.engine.orb.LiveMirror.spec(com.optionslab.engine.orb.DonchianArm.SOURCE)!!, sym))
+        // Its stop gone at Zerodha and the book damaged: rebuilt from Zerodha's position.
+        kite.reject(live.stopOrderId!!, message = "cancelled", status = "CANCELLED")
+        val f = File(context.noBackupFilesDir, "arm_live.vault")
+        val bytes = f.readBytes(); bytes[bytes.size / 2] = (bytes[bytes.size / 2].toInt() xor 0x5A).toByte(); f.writeBytes(bytes)
+        ArmLive.forgetMemoryForTest()
+        runBlocking { ArmLive.watch() }
+        runBlocking { ArmLive.watch() }
+        val rebuilt = (ArmLive.view.value.closed + ArmLive.view.value.open).single { it.ref.startsWith("recovered:") }
+        assertTrue("the paper trade's step-lock exit", rebuilt.r52Lock)
+    }
+
+    /**
+     * Review (1 Dec 2026): a step-lock copy is never detached (its lock and 90-minute exit are its paper trade's): Boss's paper reset or hand
+     * close sells it with the paper trade, the lower-risk side.
+     */
+    @Test fun aStepLockCopyIsNeverDetachedItIsSoldWithItsPaperTrade() {
+        R52StepLockExit.resetForTest(on = true)
+        goLive()
+        market(LocalTime.of(9, 20)); tick(LocalTime.of(9, 20))
+        val live = ArmLive.view.value.open.single()
+        assertTrue(live.r52Lock)
+        assertTrue("a hand close never detaches it", ArmLive.detachPaperSymbol(live.paperSymbol!!, "paper row closed by hand").isEmpty())
+        ArmLive.detach(live.ref, "paper reset by you")
+        runBlocking { ArmLive.applyDetached() }
+        assertFalse(ArmLive.view.value.open.single().detached)
+        ArmLive.closed(live.ref, com.optionslab.engine.orb.LiveMirror.PAPER_CLOSED_ELSEWHERE)
+        at(LocalTime.of(9, 22))
+        runBlocking { ArmLive.watch() }
+        assertTrue("sold with its paper trade", ArmLive.view.value.open.isEmpty())
+        assertFalse(ArmLive.view.value.closed.single().detached)
+        assertEquals("flat at Zerodha, never short", 0, kite.positions["NFO:$sym:MIS"]?.first ?: 0)
+    }
+
+    /** Review (1 Dec 2026): the open-position popup says the exit, labelled. */
+    @Test fun thePopupSaysTheStepLockExitLabelled() {
+        R52StepLockExit.resetForTest(on = true)
+        market(LocalTime.of(9, 20)); tick(LocalTime.of(9, 20))
+        val p = realOpen().single()
+        val e = PassedArmsHost.exitsOf(p, null)
+        assertTrue(e.toString(), e.toString().contains("failed gates, Boss's exception") && e.toString().contains("then up ₹500 a lot a step"))
+        assertNull("no target", e.target)
     }
 }

@@ -333,7 +333,9 @@ object ArmLive {
                         /** 15 Nov: the paper contract's symbol, so a rebuilt live trade finds ITS paper trade (null: not given). */
                         val symbol: String? = null,
                         /** 16 Nov: the paper trade entered with the fourth version's step lock too (a rebuilt live trade reads it). */
-                        val lock: Boolean = false)
+                        val lock: Boolean = false,
+                        /** 1 Dec 2026: the paper trade entered with the R52 step-lock exit (a rebuilt live trade reads it: [Pos.r52Lock]). */
+                        val s52: Boolean = false)
 
     private val hosts = java.util.concurrent.ConcurrentHashMap<String, Host>()
 
@@ -465,7 +467,8 @@ object ArmLive {
      */
     fun detachPaperSymbol(paperSymbol: String, why: String, product: String? = null): List<Pos> {
         // (B2-B: only a copy with its own 15:15 square-off is detached; a carried or MCX one goes with its paper trade, as before.)
-        val hit = _view.value.open.filter { it.paperSymbol == paperSymbol && !it.detached && (product == null || it.product == product) &&
+        // (1 Dec 2026: never an R52 step-lock copy - its lock and 90-minute exit come from its paper trade, so it is sold with it: [paperSide].)
+        val hit = _view.value.open.filter { it.paperSymbol == paperSymbol && !it.detached && !it.r52Lock && (product == null || it.product == product) &&
             LiveMirror.ownSquareOff(it.exchange, it.product) }
         hit.forEach { detach(it.ref, why) }
         return hit
@@ -498,7 +501,7 @@ object ArmLive {
             val hit = ArrayList<Pos>()
             for (i in b.positions.indices) {
                 val p = b.positions[i]
-                if (p.open && !p.detached && detachNotes.containsKey(p.ref)) { b.positions[i] = p.copy(detached = true); hit += b.positions[i] }
+                if (p.open && !p.detached && !p.r52Lock && detachNotes.containsKey(p.ref)) { b.positions[i] = p.copy(detached = true); hit += b.positions[i] }
             }
             // (Not said for one an exit of its arm's own rules is about to sell: [ruleExit].)
             if (hit.isNotEmpty()) { save(b); hit.forEach { if (!it.shadow && closedWhy(it.ref)?.let { w -> !LiveMirror.paperEndKeepsLive(w) } != true) saidDetached(it) } }
@@ -1824,6 +1827,14 @@ object ArmLive {
         return true to lock
     }
 
+    /**
+     * 1 Dec 2026 (review): whether a live trade of [spec] rebuilt from Zerodha's [symbol] copies a paper trade that entered with the R52
+     * step-lock exit ([Pos.r52Lock]): only R52, only on a confident match with its own paper trade ([rebuiltLeg]). No match: false - its
+     * stop then follows the paper level by its share, as any R52 copy's (memory only).
+     */
+    internal fun rebuiltR52(spec: LiveMirror.Spec, symbol: String): Boolean =
+        com.optionslab.engine.orb.R52StepLock.covers(spec.key) && rebuiltLeg(spec, symbol)?.s52 == true
+
     /** Zerodha's order time [placedAt] ("yyyy-MM-dd HH:mm:ss", IST) as a time (null: not given or not read). */
     internal fun placedTime(placedAt: String?): LocalDateTime? =
         placedAt?.trim()?.takeIf { it.isNotEmpty() }?.let { runCatching { LocalDateTime.parse(it.replace(' ', 'T')) }.getOrNull() }
@@ -3079,7 +3090,9 @@ object ArmLive {
     // its own 15:15 square-off) follows no paper book any more: a missing or emptied paper trade, and the paper's own "closed elsewhere"
     // that follows, sell nothing - its own stop, rule stop and square-off remain. An exit of the arm's own rules told afterwards still sells it.
     private fun paperSide(p: Pos, legs: List<PaperLeg>?, fresh: Boolean = true): Triple<Pos, Int, String?> {
-        if (p.detached || detachNotes.containsKey(p.ref)) {
+        // 1 Dec 2026 (review): an R52 step-lock copy ([Pos.r52Lock]) is never detached - its step lock and 90-minute exit are its paper
+        // trade's, so a paper reset or hand close sells it with the paper trade (the lower-risk side), as every automatic paper end does.
+        if (!p.r52Lock && (p.detached || detachNotes.containsKey(p.ref))) {
             val q = if (p.detached) p else p.copy(detached = true)
             val ruleExit = closedWhy(p.ref)?.takeIf { !LiveMirror.paperEndKeepsLive(it) }
             return Triple(q, if (ruleExit != null) q.qty else 0, ruleExit)
@@ -4443,7 +4456,9 @@ object ArmLive {
         val base = Pos(host.key, ref, sym, exch, product, 1, takeQ, takeQ, lot, tick, (net.firstOrNull()?.multiplier?.toInt() ?: 1).coerceAtLeast(1), fill,
             (if (unmatched) null else placedTime(newest.placedAt)?.takeIf { it.toLocalDate() == today }) ?: now(), fill, takeQ,
             runCatching { (Broker.cachedInstruments().orEmpty() + Broker.cachedBfoOptions().orEmpty()).firstOrNull { it.tradingSymbol == sym }?.expiry }.getOrNull(),
-            newestId, seen = leg != null && !unmatched, heldSeen = true, stopKind = SAFETY, fixed = rule.first, lock = rule.second)
+            newestId, seen = leg != null && !unmatched, heldSeen = true, stopKind = SAFETY, fixed = rule.first, lock = rule.second,
+            // (1 Dec 2026: the R52 step-lock exit its paper trade entered with - its matched leg's.)
+            r52Lock = spec != null && !unmatched && com.optionslab.engine.orb.R52StepLock.covers(spec.key) && leg?.second?.s52 == true)
         val (lv, kind) = if (spec != null && !unmatched) firstStop(spec, base) else (null to SAFETY)
         val level = lv ?: LiveMirror.safetyLevel(fill, 1, tick)
         val ltp = runCatching { Broker.stopQuotes(listOf("$exch:$sym"))["$exch:$sym"]?.last }.getOrNull()?.takeIf { it > 0 } ?: fill
@@ -4522,7 +4537,9 @@ object ArmLive {
                 seen = false, heldSeen = true, stopKind = SAFETY,
                 // 15 Nov: an R51 / R72 trade taken back from Zerodha keeps the breakeven rule its paper trade entered
                 // with, when the paper book shows exactly one open trade of that arm; else the switch now (it only lowers risk).
-                fixed = rule.first, lock = rule.second)
+                fixed = rule.first, lock = rule.second,
+                // 1 Dec 2026: the R52 step-lock exit its paper trade entered with, when that paper trade is matched ([rebuiltR52]).
+                r52Lock = side > 0 && rebuiltR52(spec, pos.symbol))
             // A stop of this path's own still resting on it is kept as its stop; else the safety stop rests.
             // (Never one that would sell more than is taken back: that could sell Boss's lot too - this path's own SL is brought down to it.)
             val so = orders.filter { it.working && it.tag == LiveMirror.TAG && it.symbol == pos.symbol && it.product == pos.product &&

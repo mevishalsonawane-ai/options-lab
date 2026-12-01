@@ -152,7 +152,9 @@ object PassedArms {
     /**
      * 1 Dec 2026 ([R52StepLock]): R207's rupee step lock (research/hunt/r207_r52_winrate65/r207sim.py, its `rs_arm` / `rs_step` branch).
      * Once the best price is worth [arm] rupees GROSS on [qty] ((best - fill) x qty), the stop rises to the fill plus ([arm] - [step]) / qty,
-     * then [step] / qty more for each further [step] rupees of gross gain. On the fill itself (the research's raw fill E), no charges.
+     * then [step] / qty more for each further [step] rupees of gross gain; no charges. The research measures it from its raw fill E (the
+     * minute's open); the app from the trade's own fill (the paper fill, or the live copy's), which includes the entry slippage - so in the
+     * app it arms slightly later and sits slightly higher, by that slippage.
      */
     data class RsLock(val arm: Double, val step: Double, val qty: Int) {
         /** The lock for a trade filled at [entry] whose best price so far is [peak]; null: not earned yet (or nothing to tell). */
@@ -268,6 +270,10 @@ object PassedArms {
         val ladder = st?.lock?.let { StepTrail.ladder(entry, st.lot, st.qty, it, st.tick) }
         val stop = own
         var stepPeak = entry
+        // 1 Dec 2026 (review): the best price the rupee step lock ([PremiumExits.rsLock]) is earned from - as [stepPeak], only the minutes
+        // after the entry minute (that minute's high may have printed before a mid-minute fill), unless the fill IS the entry minute's open
+        // (then all of that minute traded after it, as in the research, which fills at the open).
+        var rsPeak = entry
         // The exit kind of a stop at the stops [stopB] with [lock] earned: the rule's breakeven, the lock, or the arm's own stop.
         fun kindOf(stopB: Double?, lk: Double?): ExitKind = when {
             lk != null && lk >= (stopB ?: -1.0) ->
@@ -317,9 +323,12 @@ object PassedArms {
                 if (ownLock == null || l > ownLock!!) ownLock = l
             }
             // 1 Dec 2026 ([R52StepLock]): R207's rupee step lock, from the best high, acting from the next minute (as the steps).
-            x.rsLock?.level(entry, peak)?.let { l ->
-                if (lock == null || l > lock!!) lock = l
-                if (ownLock == null || l > ownLock!!) ownLock = l
+            if (x.rsLock != null && (!first || (b.open.isFinite() && abs(b.open - entry) < EPS)) && b.high > rsPeak) {
+                rsPeak = b.high
+                x.rsLock.level(entry, rsPeak)?.let { l ->
+                    if (lock == null || l > lock!!) lock = l
+                    if (ownLock == null || l > ownLock!!) ownLock = l
+                }
             }
             // 15 Nov ([StepTrail]): the breakeven from the best high after the entry minute, from the next minute on (as the lock).
             // 16 Nov (review): worked out only when the high is a new best (the level depends on the best alone).
@@ -347,7 +356,10 @@ object PassedArms {
                     if (lock == null || l > lock!!) lock = l
                     if (ownLock == null || l > ownLock!!) ownLock = l
                 }
-                x.rsLock?.level(entry, peak)?.let { l ->
+            }
+            if (x.rsLock != null && high > rsPeak) {
+                rsPeak = high
+                x.rsLock.level(entry, rsPeak)?.let { l ->
                     if (lock == null || l > lock!!) lock = l
                     if (ownLock == null || l > ownLock!!) ownLock = l
                 }

@@ -197,4 +197,14 @@ class PassedArmsTalkTest {
         assertEquals(AutoChange.ON, AutoChange.inverse(c, "").to)
         assertEquals(AutoChange.SWITCHED_OFF, AutoChange.inverse(AutoChange.passedArmRecordOnly(OovArm.SOURCE, OovArm.LABEL, AutoChange.SWITCHED_OFF, "your choice"), "").to)
     }
+
+    /** 1 Dec 2026 (Boss's exception): R52's step-lock exit is said, labelled, while it is on - never for another arm, never when off. */
+    @Test fun r52sStepLockExitIsSaidLabelledWhileOn() {
+        val oov = arm.copy(source = OovArm.SOURCE)
+        val on = PassedArmsTalk.armWords(oov.copy(r52StepLock = true))
+        assertTrue("failed gates, Boss's exception" in on && com.optionslab.engine.orb.R52StepLock.RULE in on && com.optionslab.engine.orb.R52StepLock.RECORD in on, on)
+        assertTrue(com.optionslab.engine.orb.R52StepLock.LABEL in PassedArmsTalk.armWords(oov.copy(r52StepLock = true), full = false))
+        assertFalse("step-lock exit" in PassedArmsTalk.armWords(oov))
+        assertFalse("step-lock exit" in PassedArmsTalk.armWords(arm.copy(r52StepLock = true)))
+    }
 }

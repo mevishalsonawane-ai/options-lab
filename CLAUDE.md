@@ -192,10 +192,14 @@ notes; match the surrounding code.
       - The rule: exactly R52's size, at most 1 lot (never more than Boss's lots setting; a setting above 1 still buys 1 lot); R52's own
         1-ITM strike; a -30% stop on the fill, resting at Zerodha (SL). Once the best price since the fill is worth +₹1,000 a lot GROSS
         ((best high - fill) x qty), the stop rises to fill + 500 / qty, then ₹500 a lot more for each further ₹500 a lot of gross gain
-        (R207's step lock, r207sim `rs_arm` 1,000 / `rs_step` 500, on the fill as the research's raw fill E). It acts from the minute
-        after the high that earned it, never moves down, and rests at Zerodha, modified up. No target; out 90 minutes after the fill
+        (R207's step lock, r207sim `rs_arm` 1,000 / `rs_step` 500). The research measures it from its raw fill E (the minute's open); the
+        app measures it from the trade's own fill (the paper fill, or the live copy's), which includes the entry slippage, so in the app
+        it arms slightly later and sits slightly higher, by that slippage. It is earned from the highs after the fill (the entry minute's
+        high only when the fill was that minute's open), acts from the minute after the high that earned it, never moves down, and rests at
+        Zerodha, modified up. No target; out 90 minutes after the fill
         (that minute's close); the square-off and expiry rules as before. R52's L25 lock, the 09:25 no-progress exit, R57's Solo layer and
-        V4 / V5 do not apply to these trades. Open trades keep the exit they entered with.
+        V4 / V5 do not apply to these trades. Open trades keep the exit they entered with. Its live copy is never detached: Boss's paper
+        reset or hand close sells it with the paper trade (its lock and 90-minute exit are the paper trade's; this lowers risk).
       - Its record: R207 follow-up (research/hunt/r207_r52_winrate65/one_lot_50k.py, branch research/r196-pr19-reproduce; neighbours
         A3_1ITM_L1000_500_Tnone_S30_M60 / _M120), 2x costs, Apr 2025 - Nov 2026: won 77.5% / 72.7% / 75.0% in the three blocks, net
         +₹2.37 lakh, max drawdown ₹54k. On Boss's ₹50,000 account (R52 alone, 1 lot, 20 Nov 2024 - 13 Nov 2026) it ends at ₹2.62 lakh,
@@ -227,7 +231,8 @@ notes; match the surrounding code.
 - PAPER ENDS AND LIVE COPIES (20 Nov audit). Every automatic paper end (square-off, loss limit, sweeper, expiry exit, an unreadable book)
   sells the live copy, as before. Only Boss's own paper reset or hand close (in Trade, or Jarvis closing one paper position Boss names, by
   name, number or nickname) leaves a live copy running, and only an NSE intraday (MIS)
-  copy, which keeps its own Zerodha stop, its rule exits and the 15:15 square-off; Night (NRML) and MCX copies are sold with the paper.
+  copy, which keeps its own Zerodha stop, its rule exits and the 15:15 square-off; Night (NRML) and MCX copies, and R52 step-lock copies
+  (1 Dec 2026), are sold with the paper.
   A paper-only refusal (another arm holds the option on paper, the paper guard, no paper price) still skips live: it is logged "would
   have gone live", and its Bot settings switch (off by default, on takes the PIN) would send the live copy.
 - WHO CANCELLED A STOP (20 Nov audit, Boss's 16 Nov rule). An SL that comes back cancelled during market hours with no mark of the app's

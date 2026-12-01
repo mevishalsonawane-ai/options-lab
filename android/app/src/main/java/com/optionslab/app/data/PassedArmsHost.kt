@@ -106,7 +106,7 @@ object PassedArmsHost {
         if (cache == null) return null
         val v = _view.value
         // (19 Nov 2026, audit batch 2: a would-be trade whose live copy was asked is that copy's paper trade too: [Pos.copied].)
-        return (v.open + v.today.filter { !it.open }).filter { it.mirrored }.map { ArmLive.PaperLeg(mirrorRef(it), it.arm, if (it.open) it.qty else 0, fixed = it.fx, symbol = it.symbol, lock = it.fx && it.sl) }
+        return (v.open + v.today.filter { !it.open }).filter { it.mirrored }.map { ArmLive.PaperLeg(mirrorRef(it), it.arm, if (it.open) it.qty else 0, fixed = it.fx, symbol = it.symbol, lock = it.fx && it.sl, s52 = it.s52) }
     }
 
     /** [p]'s own stop on the premium at its entry (-15% and the like); null for S1 (its stop is on the index). */
@@ -831,7 +831,10 @@ object PassedArmsHost {
         val step = if (held == null) firstStepWords(x) else "lock held"
         // 1 Nov (R142 NP5-52): an R52 trade that entered with the 09:25 exit says it beside its ladder.
         return com.optionslab.ira.ArmExits.Entry("passed", label(p.arm), false, p.symbol, stop, PassedArms.targetLevel(p.entry, x), at,
-            listOfNotNull(step?.takeIf { x.steps.isNotEmpty() }, noProgressWords(x), fixedWords(p)).joinToString("; ").ifEmpty { null })
+            listOfNotNull(step?.takeIf { x.steps.isNotEmpty() }, noProgressWords(x), fixedWords(p),
+                // 1 Dec 2026 (Boss's exception): the R52 step-lock exit, labelled, with its lock words ("lock held" once earned).
+                if (p.s52 && R52StepLock.covers(p.arm)) R52StepLock.words(p.entry, p.qty.coerceAtLeast(1)) + (if (held != null) "; lock held" else "") else null)
+                .joinToString("; ").ifEmpty { null })
     }
 
     /** The ladder's first step in words. R64's keeps breakeven (NaN: the fill plus the charges) there: worded so, never "+NaN%". */
@@ -3528,7 +3531,8 @@ object PassedArmsHost {
                 if (s == Solo2.SOURCE) v.scores else emptyList(), stOn = s == DonchianArm.SOURCE && v.stOn,
                 stUnjudged = if (s == DonchianArm.SOURCE) v.stUnjudged else 0,
                 live = runCatching { ArmLive.armLine(s) }.getOrNull(), recordOnly = v.recording(s),
-                wouldBe = wb.size, wouldBeNet = wb.sumOf { it.net ?: 0.0 })
+                wouldBe = wb.size, wouldBeNet = wb.sumOf { it.net ?: 0.0 },
+                r52StepLock = s == OovArm.SOURCE && R52StepLockExit.isOn())
         }
         val w = runCatching { WatchlistHost.cards() }.getOrDefault(emptyList()).map { com.optionslab.engine.orb.Watchlist.line(it) }
         return com.optionslab.ira.PassedArmsTalk.Facts(arms, w, runCatching { WatchlistHost.on() }.getOrNull(), v.modelLoaded,

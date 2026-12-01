@@ -107,21 +107,23 @@ class R52StepLockTest {
     private fun bar(min: Int, o: Double, h: Double, l: Double, c: Double) = Bar(entryMin.plusMinutes(min.toLong()), o, h, l, c)
     private fun flat(from: Int, to: Int, p: Double) = (from..to).map { bar(it, p, p, p, p) }
 
+    private fun lockLevel(entry: Double, q: Int, best: Double?): Double? = best?.let { R52StepLock.exits(q).rsLock!!.level(entry, it) }
+
     @Test fun theLockStepsAreR207s() {
         val q = 75
-        assertNull(R52StepLock.lockLevel(100.0, q, 100.0 + 999.0 / q), "under +1,000 gross: no lock")
-        assertEquals(100.0 + 500.0 / q, R52StepLock.lockLevel(100.0, q, 100.0 + 1000.0 / q)!!, 1e-9, "+1,000 locks +500")
-        assertEquals(100.0 + 500.0 / q, R52StepLock.lockLevel(100.0, q, 100.0 + 1499.0 / q)!!, 1e-9, "+1,499 still +500")
-        assertEquals(100.0 + 1000.0 / q, R52StepLock.lockLevel(100.0, q, 100.0 + 1500.0 / q)!!, 1e-9, "+1,500 locks +1,000")
-        assertEquals(100.0 + 2500.0 / q, R52StepLock.lockLevel(100.0, q, 100.0 + 3000.0 / q)!!, 1e-9, "+3,000 locks +2,500")
+        assertNull(lockLevel(100.0, q, 100.0 + 999.0 / q), "under +1,000 gross: no lock")
+        assertEquals(100.0 + 500.0 / q, lockLevel(100.0, q, 100.0 + 1000.0 / q)!!, 1e-9, "+1,000 locks +500")
+        assertEquals(100.0 + 500.0 / q, lockLevel(100.0, q, 100.0 + 1499.0 / q)!!, 1e-9, "+1,499 still +500")
+        assertEquals(100.0 + 1000.0 / q, lockLevel(100.0, q, 100.0 + 1500.0 / q)!!, 1e-9, "+1,500 locks +1,000")
+        assertEquals(100.0 + 2500.0 / q, lockLevel(100.0, q, 100.0 + 3000.0 / q)!!, 1e-9, "+3,000 locks +2,500")
         // The research's formula exactly, on a spread of bests.
         for (g in listOf(1000.0, 1234.5, 2000.0, 7777.0)) {
             val k = floor((g - 1000.0) / 500.0 + 1e-9)
-            assertEquals(100.0 + (1000.0 - 500.0 + k * 500.0) / q, R52StepLock.lockLevel(100.0, q, 100.0 + g / q)!!, 1e-9)
+            assertEquals(100.0 + (1000.0 - 500.0 + k * 500.0) / q, lockLevel(100.0, q, 100.0 + g / q)!!, 1e-9)
         }
-        assertNull(R52StepLock.lockLevel(100.0, q, null), "no best: no lock")
-        assertNull(R52StepLock.lockLevel(0.0, q, 120.0), "no fill: nothing")
-        assertNull(R52StepLock.lockLevel(100.0, q, Double.NaN), "a stale or missing price: nothing")
+        assertNull(lockLevel(100.0, q, null), "no best: no lock")
+        assertNull(lockLevel(0.0, q, 120.0), "no fill: nothing")
+        assertNull(lockLevel(100.0, q, Double.NaN), "a stale or missing price: nothing")
         assertEquals(100.0 + 1000.0 / q, R52StepLock.firstTrigger(100.0, q), 1e-9)
     }
 
@@ -139,14 +141,30 @@ class R52StepLockTest {
         assertTrue(R52StepLock.covers(OovArm.SOURCE))
         assertTrue(!R52StepLock.covers(DonchianArm.SOURCE) && !R52StepLock.covers(BreadthDonchianArm.SOURCE))
         assertTrue(R52StepLock.SWITCH.contains("failed gates, Boss's exception, 1 Dec"))
+        assertEquals(1, R52StepLock.LOTS, "one lot")
     }
 
-    @Test fun oneLotAlwaysNeverMoreThanTheSetting() {
-        assertEquals(1, R52StepLock.lots(setLots = 1, fitLots = 1))
-        assertEquals(1, R52StepLock.lots(setLots = 3, fitLots = 3), "a setting above 1 still buys 1 lot")
-        assertEquals(1, R52StepLock.lots(setLots = 3, fitLots = 1))
-        assertEquals(0, R52StepLock.lots(setLots = 2, fitLots = 0), "not even one lot fits: none (the funds rules decide)")
-        assertEquals(0, R52StepLock.lots(setLots = 0, fitLots = 2))
+    /**
+     * Review (1 Dec 2026): the entry minute's high earns the lock only when the fill is that minute's open (the research's fill, so all of
+     * the minute traded after it); a mid-minute fill (a late one, up to 09:22) earns it only from the next minute - the entry minute's high
+     * may have printed before the fill.
+     */
+    @Test fun theEntryMinutesHighEarnsTheLockOnlyWhenTheFillIsItsOpen() {
+        val q = 75
+        val spike = 100.0 + 1200.0 / q            // +1,200 a lot gross on a fill at 100
+        // Filled at the open (100): the entry minute's high counts - locked from the next minute.
+        val atOpen = listOf(bar(0, 100.0, spike, 99.5, 101.0), bar(1, 101.0, 101.5, 100.5, 101.0))
+        assertEquals(100.0 + 500.0 / q, PassedArms.exitOnBars(100.0, entryMin, atOpen, null, entryMin.plusMinutes(2), R52StepLock.exits(q)).lock!!, 1e-9)
+        // Filled mid-minute at 100 (the minute opened at 98): its high may be from before the fill - no lock from it.
+        val midMinute = listOf(bar(0, 98.0, spike, 97.5, 100.5), bar(1, 100.5, 101.0, 100.0, 100.5))
+        val w = PassedArms.exitOnBars(100.0, entryMin, midMinute, null, entryMin.plusMinutes(2), R52StepLock.exits(q))
+        assertNull(w.lock, "the entry minute's high never arms it after a mid-minute fill")
+        assertNull(w.exit)
+        // The next minute's high does.
+        val later = midMinute + bar(2, 100.5, spike, 100.0, 110.0)
+        assertEquals(100.0 + 500.0 / q, PassedArms.exitOnBars(100.0, entryMin, later, null, entryMin.plusMinutes(3), R52StepLock.exits(q)).lock!!, 1e-9)
+        // And the price-now high (another source of the best) raises it as a minute's high would.
+        assertEquals(100.0 + 500.0 / q, PassedArms.exitOnBars(100.0, entryMin, midMinute, null, entryMin.plusMinutes(2), R52StepLock.exits(q), high = spike).lock!!, 1e-9)
     }
 
     @Test fun theLockActsOnlyFromTheNextMinute() {
