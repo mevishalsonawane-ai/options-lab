@@ -167,3 +167,26 @@ Boss (1 Dec 2026, through the coordinator): use only 20 Nov 2024 - 13 Nov 2026, 
   The only evidence left after this is a forward shadow on new days. finalists.json still holds exact recipes (for a future
   shadow), each checked to reproduce its T3 block exactly.
 - The Monte Carlo's "one year's worth of days" stays as in Amendment A.
+
+## Amendment C (1 Dec 2026, after the first results and a code review; Boss: "fix and rerun")
+
+The first run's results were read before this amendment. These fixes come from the code review, not from the numbers.
+The rerun replaces the first registry, which is kept as `registry_v1.csv` and marked superseded.
+
+1. **Targets fill only when traded through.** A target counts as filled only when a minute's high is at least the target
+   plus one tick. The fill is at the target less the same exit slippage a market sale would pay (x FS, less tk x ticks).
+2. **Win rates per lot.** For 2-lot rows, each lot's own win rate is reported. The 65% goal is judged on the **lower** of
+   the two lots' win rates in each block. The combined-position rate is reported beside it, labelled.
+3. **Ranking per lot.** Rows are ranked by net per lot. The q value comes from a paired one-sided day-level test of (row
+   minus the R52 baseline at the same lots), with BH across all rows.
+4. **Rules and geometries chosen on training data only.** For each block, B's rules and pairs, and the geometries carried
+   into B / C / D, are picked on that block's training span (the same expanding folds). The block is then scored with
+   them. Rows built the old way are dropped.
+5. **Neighbours for every row.** A B / C / D row inherits the neighbour result of its base A-grid cell, and must pass it.
+6. **Learned thresholds must filter.** The threshold search starts at the 10% quantile of the out-of-fold scores. A
+   learned row that keeps more than 95% of its block's rows is labelled "no filtering" and cannot be a finalist as
+   "learned".
+7. **2-lot orders.** Entry slippage for 2 lots uses the order's own quantity (2 x qty) in the volume bucket.
+
+Everything else in the plan stands: the window, the blocks, 2x as primary, the finalist rule (with 2 - 6 applied), and the
+eight tests.
