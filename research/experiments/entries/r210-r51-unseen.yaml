@@ -1,0 +1,39 @@
+id: r210-r51-unseen
+title: 'R210: R209''s four R51 leads, frozen, on the unseen years (2 Aug 2021 - 31 Oct 2024)'
+family: trade-management
+date: '2026-12-01'
+doc: research/hunt/r210_r51_unseen/results/r210.json
+hypothesis: 'R209''s best R51 Donchian 20 leads (LOCK+NQ33, NQ20, B15, LOCK30), frozen exactly as R209 fixed them, beat R51''s baseline (the app''s walk and exit) on years they were never chosen on, at 2x cost: paired day test p <= 0.05, BH q <= 0.10 over the 4, win rate and drawdown no worse, and more net in at least 2 of 2022 / 2023 / 2024.'
+data_version: 'R200''s R51 raw-break dataset and causal features (r51_dataset.parquet, newfeat.parquet); 1-ITM option minutes from R200''s era tables (R198 lake 2021 - 2023 with BANKNIFTY from bn_lake, R199 h1 / seg_b Jan - Jun 2024, R196 from Jul 2024 on lake_joined); no data after 31 Oct 2024 read for results'
+period:
+  design: 'none here: the leads were chosen by R209 on 20 Nov 2024 - 13 Nov 2026 and are frozen (thresholds q20 = 0.000726, q33 = 0.001073, R209''s T3 values; breadth15 >= 4; lock 1000/500, 30 min, 1-ITM)'
+  holdout: 'unseen years 2 Aug 2021 - 31 Oct 2024 (never used to choose any lead), read once; UNSEEN_READ 2026-12-01T14:53:57Z written before any pricing on them'
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (each index''s own 5-minute Donchian-20 break, Supertrend (10, 3) on the same bars); the 1-ITM option is bought'
+- 'gates: NIFTY''s 15-minute return in the trade''s direction (R200 nifty_ret15), breadth15 (R200 f_breadth15); a missing feature is taken'
+- 'exits: the app''s R51 exit (R186: -15%, L25 ladder, 30 min, 15:15, V4 breakeven at +10%, V5 L500 net lock) and R207''s gross rupee lock 1000/500, 30 min, no stop'
+model_or_rule: 'Baseline = R200 raw breaks, Supertrend-kept, walked with R106''s side2 walk (one position a side per index, 2 a side a day, 09:20 - 15:10, no expiry day), priced on R186''s engine (R151 picker omitted: its feature stores are not in this environment). Leads act on the same walked trades (no re-walk): LOCK+NQ33 (lock exit + nifty_ret15 >= 0.001073), NQ20 (app exit + nifty_ret15 >= 0.000726), B15 (app exit + breadth15 >= 4), LOCK30 (lock exit).'
+settings: research/hunt/r210_r51_unseen/PREREG.md
+prereg: research/hunt/r210_r51_unseen/PREREG.md
+variants_tried: 4
+results:
+  summary: 'R51 itself loses on every unseen year. Baseline at 2x (SLIP2): 6,954 walked trades, 49.4% wins, -Rs 7.09 lakh, PF 0.74, max DD Rs 7.15 lakh (2021 Aug-Dec -Rs 66k, 2022 -Rs 2.37 lakh, 2023 -Rs 1.84 lakh, 2024 Jan-Oct -Rs 2.22 lakh), in line with R143''s published -Rs 4.0 lakh on Dec 2022 - Nov 2024. Leads at 2x pooled: B15 3,621 trades, 49.6%, -Rs 4.09 lakh, paired p 0.0001, q 0.0004, better in 2022 / 2023 / 2024 -> PASS on the frozen relative bar, but no better than 200 random selections of the same count per year (twin p net 0.76, win 0.36) and still a loss every year; LOCK+NQ33 4,939 trades, 47.5%, -Rs 4.63 lakh, p 0.0017, q 0.0034 -> FAIL (win rate below the baseline''s), twin p net 0.43; NQ20 5,743 trades, 50.3%, -Rs 6.37 lakh, p 0.054, q 0.072 -> FAIL (p > 0.05), twin p net 0.91; LOCK30 6,954 trades, 45.7%, -Rs 6.61 lakh, p 0.22, q 0.22 -> FAIL. Every row loses money in every year at 1x and 2x; Monte Carlo floor and losing-year chances are ~100%. The pass bar is relative to a losing baseline, so a gate that only cuts trades of a losing rule passes it mechanically; the random-selection twins show that is what B15 does.'
+  costs: '1x = R186 SLIP1; 2x (primary) = SLIP2 (1.001 / 0.999 / 0.998 and two half-spread ticks: bps and ticks doubled; for the baseline the breakeven / L500 levels also at SLIP2; for the lock, r206sim FB / FS / FST patched before compiling, tk 2); dated Zerodha charges and lots. Engine parity: R202''s 3,014 trades reproduced to Rs 0.00 at 1x and SLIP2; R209''s lock prices to Rs 0.00 at 1x and SLIP2; path source (R29 tables vs R186 stores) within Re 1 on 99.4% of 3,735 seen-window breaks'
+holdout_read: true
+verdict: inconclusive
+validation:
+  costs: 'fail: every row loses at both costs, every year; baseline -Rs 6.10 / -7.09 lakh (1x / 2x), B15 -3.55 / -4.09, LOCK+NQ33 -4.01 / -4.63, NQ20 -5.57 / -6.37, LOCK30 -5.76 / -6.61 lakh'
+  walk_forward: 'fail: unseen years read once (2021 Aug-Dec, 2022, 2023, 2024 Jan-Oct): the baseline and every lead are negative in all four; B15 and LOCK+NQ33 lose less than the baseline in 2022, 2023 and 2024, NQ20 in 2022 and 2024, LOCK30 in 2022 and 2023'
+  monte_carlo: 'fail: Rs 50,000 start at 1 lot, chance of touching Rs 25,000: 100% for the baseline and every lead; losing-year chance 99.1% (LOCK+NQ33) to 99.98% (baseline, NQ20)'
+  permutation: 'fail: paired sign-flip vs the baseline p B15 0.0001, LOCK+NQ33 0.0017, NQ20 0.054, LOCK30 0.22; 200 random-selection twins (same trades per year from the baseline''s walk, the lead''s own exit): p on net 0.76 / 0.43 / 0.91 / 1.0 (LOCK30 is its own twin), on win 0.36 / 0.005 / 0.010 / 1.0 - no lead makes more money than random skipping of the same count'
+  overfitting: 'pass: the four leads were frozen from R209 (thresholds not recomputed), BH over 4 on the paired p: q 0.0004 (B15), 0.0034 (LOCK+NQ33), 0.072 (NQ20), 0.224 (LOCK30); the T1 / T2 threshold values (information only) move nothing'
+  lookahead: 'pass: test_r210.py scrambles every index minute after the signal: breadth15, NIFTY 15-minute return and Supertrend at the signal bar unchanged; gate decisions read only their own row; fills at the next minute (R186 / R207 engines)'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: nothing goes to the app; B15 met the frozen relative bar, which by the PREREG allows at most a logged-only shadow switch, but it loses money every year and does no better than random skipping, so none is proposed'
+notes: 'Research only; nothing in the app changes. Amendment A (written before any number): Supertrend computed on R200''s bars (parity with R186''s candidates: recall 1.000, precision 0.9993); R151 picker omitted (its R51 day stores / R143 old store are not here; R209''s leads were measured on picker-kept trades, so this tests them on the un-picked walk); the primary baseline is the app''s real exit (L25 ladder, no target) and the PREREG''s literal -15% / +30% shape is reported for information (it lost less: -Rs 6.34 lakh, p 0.009 vs the app exit); the q20 / q33 thresholds are R209''s T3 values. Correction 1 (before any number): FINNIFTY 2021 - Oct 2022 and MIDCPNIFTY 2022 - mid 2023 list wider strikes, so their 1-ITM is the nearest listed in-the-money strike (482 of the 6,954 walked trades). nifty_ret15 is missing (taken) on 1,679 walked trades.'

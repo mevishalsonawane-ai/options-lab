@@ -1,0 +1,1380 @@
+{
+ "study": "R210: R209's R51 leads, frozen, on the unseen years (2 Aug 2021 - 31 Oct 2024)",
+ "written": "2026-12-01T14:58:14.070788+00:00",
+ "unseen_read": "2026-12-01T14:53:57.168288+00:00",
+ "data": {
+  "written": "2026-12-01T14:49:08.635474+00:00",
+  "rows": 25196,
+  "by_window": {
+   "unseen": 21461,
+   "parity": 3735
+  },
+  "unseen_rows": 21461,
+  "unseen_st_kept": 20089,
+  "unseen_st_zero": 0,
+  "unseen_no_path": 219,
+  "unseen_itm_fallback": {
+   "FINNIFTY": 1413,
+   "MIDCPNIFTY": 311,
+   "SENSEX": 1
+  },
+  "supertrend_parity": {
+   "available": true,
+   "span": [
+    "2024-11-21",
+    "2026-11-13"
+   ],
+   "r200_rows": 19274,
+   "r186_cands": 18185,
+   "r186_in_r200_rows": 18023,
+   "mine_kept": 18036,
+   "both": 18023,
+   "recall_of_r186": 1.0,
+   "precision_vs_r186": 0.9993
+  }
+ },
+ "parity": {
+  "app": {
+   "r202_engine": {
+    "trades": 3014,
+    "x1_within_1": 3014,
+    "x1_max_abs": 0.0,
+    "slip2_within_1": 3014,
+    "slip2_max_abs": 0.0,
+    "x1_sum_mine": 226092,
+    "x1_sum_r202": 226092,
+    "slip2_sum_mine": 111318,
+    "slip2_sum_g": 111318
+   },
+   "parity_window_lots_equal": true,
+   "path_source_seen_window": {
+    "window": "2024-11-20 .. 2025-03-31",
+    "rows": 3735,
+    "compared": 3735,
+    "within_1": 0.9941,
+    "within_50": 0.9944,
+    "mean_abs_gap": 23.9,
+    "sum_mine": -775761,
+    "sum_r186_stores": -709750,
+    "same_sign": 0.9981,
+    "note": "every raw break of the window priced alone (no walk), 1x; differences come from the path source only"
+   }
+  },
+  "lock": {
+   "std": {
+    "cost": "std",
+    "trades": 3014,
+    "within_1": 3014,
+    "max_abs": 0.0,
+    "nan_equal": true,
+    "sum_mine": 263865,
+    "sum_r209": 263865
+   },
+   "slip2": {
+    "cost": "slip2",
+    "trades": 3014,
+    "within_1": 3014,
+    "max_abs": 0.0,
+    "nan_equal": true,
+    "sum_mine": 159632,
+    "sum_r209": 159632
+   }
+  }
+ },
+ "walk": {
+  "raw_breaks": 21461,
+  "supertrend_kept": 20089,
+  "kept_with_path": 19890,
+  "filled": 19478,
+  "walked": 6954,
+  "walked_itm_fallback": 482,
+  "walked_by_index": {
+   "NIFTY": 1889,
+   "BANKNIFTY": 1820,
+   "FINNIFTY": 1584,
+   "SENSEX": 834,
+   "MIDCPNIFTY": 827
+  },
+  "walked_by_year": {
+   "2021": 566,
+   "2022": 1684,
+   "2023": 2351,
+   "2024": 2353
+  },
+  "no_fill_rows": 412,
+  "trading_days": 794
+ },
+ "baseline": {
+  "name": "app exit (R186 XL + V4 BE10 + V5 L500)",
+  "1x": {
+   "2021": {
+    "trades": 566,
+    "win": 0.5159,
+    "net": -57397,
+    "pf": 0.772,
+    "max_dd": 76191,
+    "worst_day": -11063,
+    "worst_month": [
+     "2021-10",
+     -19474
+    ],
+    "day_t": -1.774
+   },
+   "2022": {
+    "trades": 1684,
+    "win": 0.4869,
+    "net": -208889,
+    "pf": 0.758,
+    "max_dd": 215100,
+    "worst_day": -33496,
+    "worst_month": [
+     "2022-03",
+     -51087
+    ],
+    "day_t": -2.776
+   },
+   "2023": {
+    "trades": 2351,
+    "win": 0.487,
+    "net": -152719,
+    "pf": 0.786,
+    "max_dd": 159069,
+    "worst_day": -10878,
+    "worst_month": [
+     "2023-11",
+     -27727
+    ],
+    "day_t": -3.222
+   },
+   "2024": {
+    "trades": 2353,
+    "win": 0.5028,
+    "net": -190999,
+    "pf": 0.774,
+    "max_dd": 213098,
+    "worst_day": -10826,
+    "worst_month": [
+     "2024-03",
+     -39794
+    ],
+    "day_t": -3.103
+   },
+   "pooled": {
+    "trades": 6954,
+    "win": 0.4947,
+    "net": -610004,
+    "pf": 0.772,
+    "max_dd": 615922,
+    "worst_day": -33496,
+    "worst_month": [
+     "2022-03",
+     -51087
+    ],
+    "day_t": -5.41
+   }
+  },
+  "s2": {
+   "2021": {
+    "trades": 566,
+    "win": 0.5141,
+    "net": -66270,
+    "pf": 0.741,
+    "max_dd": 81099,
+    "worst_day": -11222,
+    "worst_month": [
+     "2021-10",
+     -20788
+    ],
+    "day_t": -2.057
+   },
+   "2022": {
+    "trades": 1684,
+    "win": 0.4857,
+    "net": -236796,
+    "pf": 0.73,
+    "max_dd": 242643,
+    "worst_day": -33664,
+    "worst_month": [
+     "2022-03",
+     -53736
+    ],
+    "day_t": -3.153
+   },
+   "2023": {
+    "trades": 2351,
+    "win": 0.4853,
+    "net": -183740,
+    "pf": 0.747,
+    "max_dd": 189144,
+    "worst_day": -11096,
+    "worst_month": [
+     "2023-11",
+     -31109
+    ],
+    "day_t": -3.932
+   },
+   "2024": {
+    "trades": 2353,
+    "win": 0.5032,
+    "net": -221940,
+    "pf": 0.741,
+    "max_dd": 241307,
+    "worst_day": -10967,
+    "worst_month": [
+     "2024-03",
+     -43089
+    ],
+    "day_t": -3.658
+   },
+   "pooled": {
+    "trades": 6954,
+    "win": 0.4938,
+    "net": -708747,
+    "pf": 0.739,
+    "max_dd": 714520,
+    "worst_day": -33664,
+    "worst_month": [
+     "2022-03",
+     -53736
+    ],
+    "day_t": -6.337
+   }
+  },
+  "exits": {
+   "time": 2284,
+   "stop": 1926,
+   "step_lock": 1380,
+   "lock": 1124,
+   "squareoff": 219,
+   "missing": 21
+  },
+  "monte_carlo": {
+   "n": 10000,
+   "final_p5": -899744,
+   "final_p50": -709921,
+   "final_p95": -523211,
+   "p_loss": 1.0,
+   "dd_p50": 722372,
+   "dd_p95": 908442,
+   "dd_p99": 980148,
+   "dd_actual": 714520,
+   "p_hit_floor": 1.0,
+   "p_losing_year": 0.9998,
+   "sign_flip_own_p": 1.0
+  },
+  "by_index_s2": {
+   "BANKNIFTY": -171822,
+   "FINNIFTY": -241008,
+   "MIDCPNIFTY": -68782,
+   "NIFTY": -154725,
+   "SENSEX": -72410
+  }
+ },
+ "baseline_literal_info": {
+  "name": "PREREG-literal: -15% / +30% / 30 min + BE10 + L500 (no ladder)",
+  "1x": {
+   "2021": {
+    "trades": 566,
+    "win": 0.523,
+    "net": -34654,
+    "pf": 0.862,
+    "max_dd": 66288,
+    "worst_day": -11063,
+    "worst_month": [
+     "2021-10",
+     -16725
+    ],
+    "day_t": -0.923
+   },
+   "2022": {
+    "trades": 1684,
+    "win": 0.4911,
+    "net": -146906,
+    "pf": 0.828,
+    "max_dd": 159461,
+    "worst_day": -33496,
+    "worst_month": [
+     "2022-03",
+     -36736
+    ],
+    "day_t": -1.988
+   },
+   "2023": {
+    "trades": 2351,
+    "win": 0.4879,
+    "net": -151810,
+    "pf": 0.786,
+    "max_dd": 161724,
+    "worst_day": -10878,
+    "worst_month": [
+     "2023-06",
+     -25579
+    ],
+    "day_t": -3.31
+   },
+   "2024": {
+    "trades": 2353,
+    "win": 0.5032,
+    "net": -204835,
+    "pf": 0.757,
+    "max_dd": 227832,
+    "worst_day": -10826,
+    "worst_month": [
+     "2024-07",
+     -39795
+    ],
+    "day_t": -3.813
+   },
+   "pooled": {
+    "trades": 6954,
+    "win": 0.4967,
+    "net": -538205,
+    "pf": 0.798,
+    "max_dd": 544314,
+    "worst_day": -33496,
+    "worst_month": [
+     "2024-07",
+     -39795
+    ],
+    "day_t": -4.947
+   }
+  },
+  "s2": {
+   "2021": {
+    "trades": 566,
+    "win": 0.5212,
+    "net": -44004,
+    "pf": 0.828,
+    "max_dd": 70796,
+    "worst_day": -11222,
+    "worst_month": [
+     "2021-10",
+     -17936
+    ],
+    "day_t": -1.194
+   },
+   "2022": {
+    "trades": 1684,
+    "win": 0.4899,
+    "net": -174912,
+    "pf": 0.799,
+    "max_dd": 185108,
+    "worst_day": -33664,
+    "worst_month": [
+     "2022-03",
+     -39288
+    ],
+    "day_t": -2.364
+   },
+   "2023": {
+    "trades": 2351,
+    "win": 0.4862,
+    "net": -179869,
+    "pf": 0.752,
+    "max_dd": 187509,
+    "worst_day": -11096,
+    "worst_month": [
+     "2023-06",
+     -27490
+    ],
+    "day_t": -3.954
+   },
+   "2024": {
+    "trades": 2353,
+    "win": 0.5036,
+    "net": -234989,
+    "pf": 0.726,
+    "max_dd": 254813,
+    "worst_day": -10967,
+    "worst_month": [
+     "2024-07",
+     -41751
+    ],
+    "day_t": -4.416
+   },
+   "pooled": {
+    "trades": 6954,
+    "win": 0.4958,
+    "net": -633773,
+    "pf": 0.766,
+    "max_dd": 639678,
+    "worst_day": -33664,
+    "worst_month": [
+     "2024-07",
+     -41751
+    ],
+    "day_t": -5.855
+   }
+  },
+  "paired_vs_baseline": {
+   "days": 775,
+   "mean_diff": 96.74,
+   "p": 0.009299070092990702,
+   "p_t_info": 0.01013896279372739,
+   "day_t": 2.326
+  }
+ },
+ "leads": {
+  "LOCK+NQ33": {
+   "r209_id": "C-FX2-nb:Q:nifty_ret15:ge:q33",
+   "exit": "lock",
+   "gate": {
+    "feature": "nifty_ret15",
+    "op": ">=",
+    "threshold": 0.001073,
+    "nan": "taken"
+   },
+   "kept": 4939,
+   "kept_share": 0.7102,
+   "gate_nan_taken": 1679,
+   "1x": {
+    "2021": {
+     "trades": 437,
+     "win": 0.5149,
+     "net": -34999,
+     "pf": 0.839,
+     "max_dd": 50085,
+     "worst_day": -8673,
+     "worst_month": [
+      "2021-11",
+      -15766
+     ],
+     "day_t": -0.974
+    },
+    "2022": {
+     "trades": 1303,
+     "win": 0.5196,
+     "net": -50754,
+     "pf": 0.921,
+     "max_dd": 67421,
+     "worst_day": -17049,
+     "worst_month": [
+      "2022-01",
+      -24837
+     ],
+     "day_t": -0.791
+    },
+    "2023": {
+     "trades": 1476,
+     "win": 0.4546,
+     "net": -122762,
+     "pf": 0.784,
+     "max_dd": 128190,
+     "worst_day": -23703,
+     "worst_month": [
+      "2023-09",
+      -41915
+     ],
+     "day_t": -2.293
+    },
+    "2024": {
+     "trades": 1723,
+     "win": 0.4614,
+     "net": -192058,
+     "pf": 0.77,
+     "max_dd": 209472,
+     "worst_day": -16217,
+     "worst_month": [
+      "2024-06",
+      -38421
+     ],
+     "day_t": -2.89
+    },
+    "pooled": {
+     "trades": 4939,
+     "win": 0.4794,
+     "net": -400573,
+     "pf": 0.823,
+     "max_dd": 407452,
+     "worst_day": -23703,
+     "worst_month": [
+      "2023-09",
+      -41915
+     ],
+     "day_t": -3.555
+    }
+   },
+   "s2": {
+    "2021": {
+     "trades": 437,
+     "win": 0.508,
+     "net": -41278,
+     "pf": 0.812,
+     "max_dd": 54021,
+     "worst_day": -8823,
+     "worst_month": [
+      "2021-11",
+      -17047
+     ],
+     "day_t": -1.153
+    },
+    "2022": {
+     "trades": 1303,
+     "win": 0.515,
+     "net": -71744,
+     "pf": 0.889,
+     "max_dd": 80507,
+     "worst_day": -17362,
+     "worst_month": [
+      "2022-01",
+      -26630
+     ],
+     "day_t": -1.12
+    },
+    "2023": {
+     "trades": 1476,
+     "win": 0.4499,
+     "net": -138160,
+     "pf": 0.76,
+     "max_dd": 143079,
+     "worst_day": -23879,
+     "worst_month": [
+      "2023-09",
+      -43163
+     ],
+     "day_t": -2.578
+    },
+    "2024": {
+     "trades": 1723,
+     "win": 0.4591,
+     "net": -211354,
+     "pf": 0.749,
+     "max_dd": 226620,
+     "worst_day": -16471,
+     "worst_month": [
+      "2024-06",
+      -40388
+     ],
+     "day_t": -3.184
+    },
+    "pooled": {
+     "trades": 4939,
+     "win": 0.4754,
+     "net": -462536,
+     "pf": 0.798,
+     "max_dd": 468426,
+     "worst_day": -23879,
+     "worst_month": [
+      "2023-09",
+      -43163
+     ],
+     "day_t": -4.11
+    }
+   },
+   "paired_vs_baseline": {
+    "days": 775,
+    "mean_diff": 317.69,
+    "p": 0.0016998300169983002,
+    "p_t_info": 0.002126393494205958,
+    "day_t": 2.867
+   },
+   "paired_vs_literal_info": {
+    "days": 775,
+    "mean_diff": 220.95,
+    "p": 0.026197380261973803,
+    "p_t_info": 0.02567222426530713,
+    "day_t": 1.952
+   },
+   "monte_carlo": {
+    "n": 10000,
+    "final_p5": -648544,
+    "final_p50": -462586,
+    "final_p95": -283006,
+    "p_loss": 1.0,
+    "dd_p50": 483324,
+    "dd_p95": 662853,
+    "dd_p99": 740538,
+    "dd_actual": 468426,
+    "p_hit_floor": 1.0,
+    "p_losing_year": 0.9909,
+    "days_per_year": 244
+   },
+   "selection_twins": {
+    "n": 200,
+    "seed": 210,
+    "real_net": -462536,
+    "twin_net_mean": -468839,
+    "twin_net_p95": -402535,
+    "p_net": 0.42786069651741293,
+    "real_win": 0.4754,
+    "twin_win_mean": 0.4588,
+    "twin_win_p95": 0.4649,
+    "p_win": 0.004975124378109453,
+    "note": ""
+   },
+   "by_index_s2": {
+    "BANKNIFTY": -195797,
+    "FINNIFTY": -87708,
+    "MIDCPNIFTY": -34451,
+    "NIFTY": -102131,
+    "SENSEX": -42450
+   },
+   "exits": {
+    "time": 3318,
+    "lock": 1380,
+    "squareoff": 217,
+    "missing": 24
+   },
+   "bh_q": 0.0034,
+   "pass_bar": {
+    "passed": false,
+    "checks": {
+     "p_le_0.05": true,
+     "bh_q_le_0.10": true,
+     "win_ge_baseline": false,
+     "dd_le_baseline": true,
+     "beats_2_of_3_full_years": true
+    },
+    "full_years_better": [
+     2022,
+     2023,
+     2024
+    ],
+    "fails": [
+     "win_ge_baseline"
+    ]
+   }
+  },
+  "NQ20": {
+   "r209_id": "Q:nifty_ret15:ge:q20",
+   "exit": "app",
+   "gate": {
+    "feature": "nifty_ret15",
+    "op": ">=",
+    "threshold": 0.000726,
+    "nan": "taken"
+   },
+   "kept": 5743,
+   "kept_share": 0.8259,
+   "gate_nan_taken": 1679,
+   "1x": {
+    "2021": {
+     "trades": 491,
+     "win": 0.5295,
+     "net": -35744,
+     "pf": 0.828,
+     "max_dd": 60218,
+     "worst_day": -7490,
+     "worst_month": [
+      "2021-11",
+      -17828
+     ],
+     "day_t": -1.174
+    },
+    "2022": {
+     "trades": 1466,
+     "win": 0.4986,
+     "net": -206309,
+     "pf": 0.732,
+     "max_dd": 208584,
+     "worst_day": -33232,
+     "worst_month": [
+      "2022-01",
+      -59628
+     ],
+     "day_t": -3.051
+    },
+    "2023": {
+     "trades": 1829,
+     "win": 0.4899,
+     "net": -160570,
+     "pf": 0.725,
+     "max_dd": 165973,
+     "worst_day": -10878,
+     "worst_month": [
+      "2023-09",
+      -35489
+     ],
+     "day_t": -4.075
+    },
+    "2024": {
+     "trades": 1957,
+     "win": 0.513,
+     "net": -154599,
+     "pf": 0.783,
+     "max_dd": 171823,
+     "worst_day": -9893,
+     "worst_month": [
+      "2024-03",
+      -33243
+     ],
+     "day_t": -2.739
+    },
+    "pooled": {
+     "trades": 5743,
+     "win": 0.5034,
+     "net": -557223,
+     "pf": 0.755,
+     "max_dd": 562919,
+     "worst_day": -33232,
+     "worst_month": [
+      "2022-01",
+      -59628
+     ],
+     "day_t": -5.514
+    }
+   },
+   "s2": {
+    "2021": {
+     "trades": 491,
+     "win": 0.5275,
+     "net": -41840,
+     "pf": 0.802,
+     "max_dd": 63175,
+     "worst_day": -7604,
+     "worst_month": [
+      "2021-11",
+      -18844
+     ],
+     "day_t": -1.374
+    },
+    "2022": {
+     "trades": 1466,
+     "win": 0.498,
+     "net": -230920,
+     "pf": 0.705,
+     "max_dd": 233104,
+     "worst_day": -33366,
+     "worst_month": [
+      "2022-01",
+      -62720
+     ],
+     "day_t": -3.423
+    },
+    "2023": {
+     "trades": 1829,
+     "win": 0.4893,
+     "net": -183843,
+     "pf": 0.69,
+     "max_dd": 188469,
+     "worst_day": -11096,
+     "worst_month": [
+      "2023-09",
+      -36796
+     ],
+     "day_t": -4.708
+    },
+    "2024": {
+     "trades": 1957,
+     "win": 0.5141,
+     "net": -180252,
+     "pf": 0.751,
+     "max_dd": 193844,
+     "worst_day": -10025,
+     "worst_month": [
+      "2024-03",
+      -36279
+     ],
+     "day_t": -3.243
+    },
+    "pooled": {
+     "trades": 5743,
+     "win": 0.5032,
+     "net": -636854,
+     "pf": 0.724,
+     "max_dd": 640592,
+     "worst_day": -33366,
+     "worst_month": [
+      "2022-01",
+      -62720
+     ],
+     "day_t": -6.346
+    }
+   },
+   "paired_vs_baseline": {
+    "days": 775,
+    "mean_diff": 92.76,
+    "p": 0.053894610538946106,
+    "p_t_info": 0.05815457573769145,
+    "day_t": 1.572
+   },
+   "paired_vs_literal_info": {
+    "days": 775,
+    "mean_diff": -3.98,
+    "p": 0.5255474452554745,
+    "p_t_info": 0.5231892727207209,
+    "day_t": -0.058
+   },
+   "monte_carlo": {
+    "n": 10000,
+    "final_p5": -805857,
+    "final_p50": -637594,
+    "final_p95": -470770,
+    "p_loss": 1.0,
+    "dd_p50": 647681,
+    "dd_p95": 814282,
+    "dd_p99": 890894,
+    "dd_actual": 640592,
+    "p_hit_floor": 1.0,
+    "p_losing_year": 0.9998,
+    "days_per_year": 245
+   },
+   "selection_twins": {
+    "n": 200,
+    "seed": 210,
+    "real_net": -636854,
+    "twin_net_mean": -590548,
+    "twin_net_p95": -531955,
+    "p_net": 0.9104477611940298,
+    "real_win": 0.5032,
+    "twin_win_mean": 0.494,
+    "twin_win_p95": 0.4987,
+    "p_win": 0.009950248756218905,
+    "note": ""
+   },
+   "by_index_s2": {
+    "BANKNIFTY": -145801,
+    "FINNIFTY": -238218,
+    "MIDCPNIFTY": -63642,
+    "NIFTY": -130958,
+    "SENSEX": -58234
+   },
+   "bh_q": 0.0719,
+   "pass_bar": {
+    "passed": false,
+    "checks": {
+     "p_le_0.05": false,
+     "bh_q_le_0.10": true,
+     "win_ge_baseline": true,
+     "dd_le_baseline": true,
+     "beats_2_of_3_full_years": true
+    },
+    "full_years_better": [
+     2022,
+     2024
+    ],
+    "fails": [
+     "p_le_0.05"
+    ]
+   }
+  },
+  "B15": {
+   "r209_id": "F:b15_ge:4",
+   "exit": "app",
+   "gate": {
+    "feature": "f_breadth15",
+    "op": ">=",
+    "threshold": 4.0,
+    "nan": "taken"
+   },
+   "kept": 3621,
+   "kept_share": 0.5207,
+   "gate_nan_taken": 0,
+   "1x": {
+    "2021": {
+     "trades": 283,
+     "win": 0.5088,
+     "net": -16238,
+     "pf": 0.875,
+     "max_dd": 34451,
+     "worst_day": -8309,
+     "worst_month": [
+      "2021-10",
+      -9080
+     ],
+     "day_t": -0.67
+    },
+    "2022": {
+     "trades": 1009,
+     "win": 0.4975,
+     "net": -141178,
+     "pf": 0.749,
+     "max_dd": 145145,
+     "worst_day": -32145,
+     "worst_month": [
+      "2022-01",
+      -48231
+     ],
+     "day_t": -2.317
+    },
+    "2023": {
+     "trades": 1233,
+     "win": 0.5028,
+     "net": -76168,
+     "pf": 0.799,
+     "max_dd": 78839,
+     "worst_day": -8989,
+     "worst_month": [
+      "2023-06",
+      -18582
+     ],
+     "day_t": -2.024
+    },
+    "2024": {
+     "trades": 1096,
+     "win": 0.4909,
+     "net": -121668,
+     "pf": 0.713,
+     "max_dd": 136891,
+     "worst_day": -10953,
+     "worst_month": [
+      "2024-07",
+      -23334
+     ],
+     "day_t": -2.518
+    },
+    "pooled": {
+     "trades": 3621,
+     "win": 0.4982,
+     "net": -355252,
+     "pf": 0.762,
+     "max_dd": 358746,
+     "worst_day": -32145,
+     "worst_month": [
+      "2022-01",
+      -48231
+     ],
+     "day_t": -3.962
+    }
+   },
+   "s2": {
+    "2021": {
+     "trades": 283,
+     "win": 0.5088,
+     "net": -19592,
+     "pf": 0.852,
+     "max_dd": 36173,
+     "worst_day": -8424,
+     "worst_month": [
+      "2021-10",
+      -9781
+     ],
+     "day_t": -0.805
+    },
+    "2022": {
+     "trades": 1009,
+     "win": 0.4975,
+     "net": -161900,
+     "pf": 0.717,
+     "max_dd": 165554,
+     "worst_day": -32245,
+     "worst_month": [
+      "2022-01",
+      -50701
+     ],
+     "day_t": -2.666
+    },
+    "2023": {
+     "trades": 1233,
+     "win": 0.4988,
+     "net": -93205,
+     "pf": 0.758,
+     "max_dd": 94133,
+     "worst_day": -9183,
+     "worst_month": [
+      "2023-06",
+      -19443
+     ],
+     "day_t": -2.522
+    },
+    "2024": {
+     "trades": 1096,
+     "win": 0.4881,
+     "net": -134482,
+     "pf": 0.688,
+     "max_dd": 148115,
+     "worst_day": -11102,
+     "worst_month": [
+      "2024-07",
+      -24196
+     ],
+     "day_t": -2.787
+    },
+    "pooled": {
+     "trades": 3621,
+     "win": 0.496,
+     "net": -409179,
+     "pf": 0.731,
+     "max_dd": 412550,
+     "worst_day": -32245,
+     "worst_month": [
+      "2022-01",
+      -50701
+     ],
+     "day_t": -4.585
+    }
+   },
+   "paired_vs_baseline": {
+    "days": 775,
+    "mean_diff": 386.54,
+    "p": 9.999000099990002e-05,
+    "p_t_info": 1.4844188248597234e-06,
+    "day_t": 4.708
+   },
+   "paired_vs_literal_info": {
+    "days": 775,
+    "mean_diff": 289.8,
+    "p": 0.0004999500049995,
+    "p_t_info": 0.0005534342873491083,
+    "day_t": 3.274
+   },
+   "monte_carlo": {
+    "n": 10000,
+    "final_p5": -554324,
+    "final_p50": -410147,
+    "final_p95": -263825,
+    "p_loss": 1.0,
+    "dd_p50": 423596,
+    "dd_p95": 566412,
+    "dd_p99": 626228,
+    "dd_actual": 412550,
+    "p_hit_floor": 1.0,
+    "p_losing_year": 0.9944,
+    "days_per_year": 228
+   },
+   "selection_twins": {
+    "n": 200,
+    "seed": 210,
+    "real_net": -409179,
+    "twin_net_mean": -380826,
+    "twin_net_p95": -313545,
+    "p_net": 0.7562189054726368,
+    "real_win": 0.496,
+    "twin_win_mean": 0.4929,
+    "twin_win_p95": 0.5021,
+    "p_win": 0.3582089552238806,
+    "note": ""
+   },
+   "by_index_s2": {
+    "BANKNIFTY": -97235,
+    "FINNIFTY": -165435,
+    "MIDCPNIFTY": -40647,
+    "NIFTY": -70069,
+    "SENSEX": -35792
+   },
+   "bh_q": 0.0004,
+   "pass_bar": {
+    "passed": true,
+    "checks": {
+     "p_le_0.05": true,
+     "bh_q_le_0.10": true,
+     "win_ge_baseline": true,
+     "dd_le_baseline": true,
+     "beats_2_of_3_full_years": true
+    },
+    "full_years_better": [
+     2022,
+     2023,
+     2024
+    ],
+    "fails": []
+   }
+  },
+  "LOCK30": {
+   "r209_id": "E3|lock 1000/500 tgt none stop none time 30|1ITM",
+   "exit": "lock",
+   "gate": null,
+   "kept": 6954,
+   "kept_share": 1.0,
+   "gate_nan_taken": 0,
+   "1x": {
+    "2021": {
+     "trades": 566,
+     "win": 0.4982,
+     "net": -47526,
+     "pf": 0.825,
+     "max_dd": 59349,
+     "worst_day": -10180,
+     "worst_month": [
+      "2021-10",
+      -16116
+     ],
+     "day_t": -1.245
+    },
+    "2022": {
+     "trades": 1684,
+     "win": 0.4929,
+     "net": -136637,
+     "pf": 0.839,
+     "max_dd": 145947,
+     "worst_day": -30449,
+     "worst_month": [
+      "2022-03",
+      -43817
+     ],
+     "day_t": -1.752
+    },
+    "2023": {
+     "trades": 2351,
+     "win": 0.4453,
+     "net": -148965,
+     "pf": 0.82,
+     "max_dd": 163174,
+     "worst_day": -23703,
+     "worst_month": [
+      "2023-11",
+      -33716
+     ],
+     "day_t": -2.332
+    },
+    "2024": {
+     "trades": 2353,
+     "win": 0.4467,
+     "net": -242940,
+     "pf": 0.771,
+     "max_dd": 268010,
+     "worst_day": -16217,
+     "worst_month": [
+      "2024-06",
+      -50649
+     ],
+     "day_t": -3.37
+    },
+    "pooled": {
+     "trades": 6954,
+     "win": 0.4616,
+     "net": -576068,
+     "pf": 0.809,
+     "max_dd": 579656,
+     "worst_day": -30449,
+     "worst_month": [
+      "2024-06",
+      -50649
+     ],
+     "day_t": -4.444
+    }
+   },
+   "s2": {
+    "2021": {
+     "trades": 566,
+     "win": 0.4929,
+     "net": -55533,
+     "pf": 0.798,
+     "max_dd": 65463,
+     "worst_day": -10322,
+     "worst_month": [
+      "2021-10",
+      -17839
+     ],
+     "day_t": -1.46
+    },
+    "2022": {
+     "trades": 1684,
+     "win": 0.4875,
+     "net": -162741,
+     "pf": 0.811,
+     "max_dd": 166808,
+     "worst_day": -30595,
+     "worst_month": [
+      "2022-03",
+      -46545
+     ],
+     "day_t": -2.089
+    },
+    "2023": {
+     "trades": 2351,
+     "win": 0.4398,
+     "net": -173222,
+     "pf": 0.794,
+     "max_dd": 185198,
+     "worst_day": -23879,
+     "worst_month": [
+      "2023-11",
+      -35486
+     ],
+     "day_t": -2.714
+    },
+    "2024": {
+     "trades": 2353,
+     "win": 0.4441,
+     "net": -269199,
+     "pf": 0.749,
+     "max_dd": 291661,
+     "worst_day": -16471,
+     "worst_month": [
+      "2024-06",
+      -53309
+     ],
+     "day_t": -3.739
+    },
+    "pooled": {
+     "trades": 6954,
+     "win": 0.4571,
+     "net": -660696,
+     "pf": 0.783,
+     "max_dd": 663672,
+     "worst_day": -30595,
+     "worst_month": [
+      "2024-06",
+      -53309
+     ],
+     "day_t": -5.103
+    }
+   },
+   "paired_vs_baseline": {
+    "days": 775,
+    "mean_diff": 62.0,
+    "p": 0.22367763223677634,
+    "p_t_info": 0.22352009368211645,
+    "day_t": 0.761
+   },
+   "paired_vs_literal_info": {
+    "days": 775,
+    "mean_diff": -34.74,
+    "p": 0.6522347765223477,
+    "p_t_info": 0.6551838959652472,
+    "day_t": -0.4
+   },
+   "monte_carlo": {
+    "n": 10000,
+    "final_p5": -877115,
+    "final_p50": -664320,
+    "final_p95": -446533,
+    "p_loss": 1.0,
+    "dd_p50": 682432,
+    "dd_p95": 889417,
+    "dd_p99": 972780,
+    "dd_actual": 663672,
+    "p_hit_floor": 1.0,
+    "p_losing_year": 0.9982,
+    "days_per_year": 246
+   },
+   "selection_twins": {
+    "n": 200,
+    "seed": 210,
+    "real_net": -660696,
+    "twin_net_mean": -660696,
+    "twin_net_p95": -660696,
+    "p_net": 0.9950248756218906,
+    "real_win": 0.4571,
+    "twin_win_mean": 0.4571,
+    "twin_win_p95": 0.4571,
+    "p_win": 1.0,
+    "note": "itself by construction (keeps every trade): p = 1"
+   },
+   "by_index_s2": {
+    "BANKNIFTY": -246298,
+    "FINNIFTY": -129110,
+    "MIDCPNIFTY": -65234,
+    "NIFTY": -162079,
+    "SENSEX": -57974
+   },
+   "exits": {
+    "time": 4880,
+    "lock": 1708,
+    "squareoff": 333,
+    "missing": 33
+   },
+   "bh_q": 0.2237,
+   "pass_bar": {
+    "passed": false,
+    "checks": {
+     "p_le_0.05": false,
+     "bh_q_le_0.10": false,
+     "win_ge_baseline": false,
+     "dd_le_baseline": true,
+     "beats_2_of_3_full_years": true
+    },
+    "full_years_better": [
+     2022,
+     2023
+    ],
+    "fails": [
+     "p_le_0.05",
+     "bh_q_le_0.10",
+     "win_ge_baseline"
+    ]
+   }
+  }
+ },
+ "threshold_info": {
+  "LOCK+NQ33@T1": {
+   "threshold": 0.001335,
+   "s2": {
+    "trades": 4312,
+    "win": 0.4835,
+    "net": -386302,
+    "pf": 0.81,
+    "max_dd": 391374,
+    "worst_day": -23879,
+    "worst_month": [
+     "2023-09",
+     -39207
+    ],
+    "day_t": -3.57
+   },
+   "paired": {
+    "days": 775,
+    "mean_diff": 416.06,
+    "p": 0.00019998000199980003,
+    "p_t_info": 0.00013921228944890895,
+    "day_t": 3.651
+   }
+  },
+  "LOCK+NQ33@T2": {
+   "threshold": 0.001011,
+   "s2": {
+    "trades": 5094,
+    "win": 0.4751,
+    "net": -481871,
+    "pf": 0.795,
+    "max_dd": 487761,
+    "worst_day": -23879,
+    "worst_month": [
+     "2024-06",
+     -42904
+    ],
+    "day_t": -4.252
+   },
+   "paired": {
+    "days": 775,
+    "mean_diff": 292.74,
+    "p": 0.0029997000299970002,
+    "p_t_info": 0.0038822008392142004,
+    "day_t": 2.669
+   }
+  },
+  "NQ20@T1": {
+   "threshold": 0.000897,
+   "s2": {
+    "trades": 5368,
+    "win": 0.5073,
+    "net": -575816,
+    "pf": 0.735,
+    "max_dd": 580185,
+    "worst_day": -33366,
+    "worst_month": [
+     "2022-01",
+     -62720
+    ],
+    "day_t": -5.812
+   },
+   "paired": {
+    "days": 775,
+    "mean_diff": 171.52,
+    "p": 0.0015998400159984002,
+    "p_t_info": 0.0035261885818937966,
+    "day_t": 2.702
+   }
+  },
+  "NQ20@T2": {
+   "threshold": 0.000706,
+   "s2": {
+    "trades": 5793,
+    "win": 0.5034,
+    "net": -631829,
+    "pf": 0.728,
+    "max_dd": 635207,
+    "worst_day": -33366,
+    "worst_month": [
+     "2022-01",
+     -62676
+    ],
+    "day_t": -6.256
+   },
+   "paired": {
+    "days": 775,
+    "mean_diff": 99.25,
+    "p": 0.0382961703829617,
+    "p_t_info": 0.043394502082363506,
+    "day_t": 1.715
+   }
+  }
+ },
+ "verdict": {
+  "LOCK+NQ33": "FAIL",
+  "NQ20": "FAIL",
+  "B15": "PASS",
+  "LOCK30": "FAIL"
+ }
+}
