@@ -1,0 +1,35 @@
+id: r213-liq-enhance
+title: 'R213: enhancing Liquidity 15+5 (exits, gates, learned scores incl. ResMLP, combinations, Goal 65, unseen 2021-24)'
+family: trade-management
+date: '2026-12-01'
+doc: research/hunt/r213_liq_enhance/C/summary.md
+hypothesis: 'An exit, entry gate, learned score (incl. R197''s ResMLP) or combination lifts Liquidity 15+5 at 2x in every block (Apr - Dec 2025, Jan - Jun 2026, Jul - 13 Nov 2026): the plan''s goal (win >= the baseline''s and >= 50%, net above the app''s at the same whole lots) and Boss''s Goal 65 (win >= 65% and net > 0 in every block, Amendment B), passing a joint BH (q <= 0.10) across every family, drawdown no worse, neighbours agreeing and a passing walk-forward version.'
+data_version: 'R202''s 1,296 Liquidity trades (R186 engine, app walk, every book, 1-ITM, V4 / V5 breakeven, LBE) rebuilt and matched trade by trade (= R212''s 2x); 1,303 candidates for re-walks; R199 / R200 Liquidity features and raw signals; R198 / R211 U stores for 2021 - 2024'
+period:
+  design: '20 Nov 2024 - 13 Nov 2026 (blocks T1 / T2 / T3; pre-T1 for training), already read by R186 - R212'
+  holdout: 'unseen 2 Aug 2021 - 19 Nov 2024 for the baseline, 3 frozen U rules and 3 frozen C rules (family U''s price_rule), each read once'
+instruments:
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+features:
+- 'signal source: the index (each book''s sweep / reclaim of a liquidity pool on its 15- / 30- and 5-minute index bars); only the option is bought; gates on index features (prior-day range, fk_semi30, opposing wick) and the option''s 5-minute volume as context; exits on the option premium'
+model_or_rule: 'Families E (exits, 14,160 + 3 walk-forward), G (gates, 656), L (lr / hgb / ResMLP / ensemble scores for skips and 2/1 whole-lot sizing, 243), U (unseen years, 3), C (combinations nr and re-walked with gates / skips before the walk, whole lots, neighbours, C-WF and C-WF-65; 6,787 rows)'
+settings: research/hunt/r213_liq_enhance/PREREG_C.md
+prereg: research/hunt/r213_liq_enhance/PREREG.md
+variants_tried: 21855
+results:
+  summary: 'Baseline 2x (R186 SLIP2, levels at SLIP2, = R212): T1 - T3 1,072 trades, 47.5%, Rs 1,24,347, DD Rs 66,469; all E / G / L baselines identical trade by trade. Joint BH over 21,849 rows: 1,663 rows meet the original goal and 1,749 Goal 65 (C 1,551 / 1,731); min joint q 0.018; no finalist (no walk-forward version passes: C-WF 51.7% overall but 47.9% in T2). Best original-goal row C-TR-FK-noskip-ZNN-nr (% trail 10/10 2-ITM 30 min + fk_semi30 >= median + ResMLP 2/1 lots): 612 trades, 59.0% (63.8 / 53.7 / 57.5%), Rs 9,01,795 vs Rs 2,04,466 same lots and Rs 2,88,040 at 2 lots every trade, DD 59,097, p 0.0001, q 0.018, neighbours pass. Best Goal-65 row C-K10L-FK-SLR-ZNN-nr: 577, 75.7% (78.0 / 75.7 / 71.2%), Rs 3,49,937 vs 2,02,205, payoff 0.50, p 0.10, q 0.61. Best 1-lot Goal-65 row C-K75-FK-SLR-1lot-rw: 591, 74.6%, Rs 1,96,136 vs 1,24,347, p 0.20, q 0.90, neighbours fail. Unseen 2021 - 24 (1 lot, frozen; the 2-ITM top rows cannot be priced there): baseline 1,228 trades, 43.1%, +Rs 23,949; lock 2000/1000 + fk + lr skip 803 / 43.6% / -Rs 25,759; lock 1000/250 + fk 837 / 49.8% / -Rs 51,176; lock 2000/1000 + fk 837 / 44.0% / -Rs 11,208 (paired p 0.73 - 0.90).'
+  costs: '1x = R186 SLIP1; 2x primary = SLIP2 with breakeven / lock levels at SLIP2; ticks-only 2x at 1 lot; whole lots priced at the k-lot quantity with brokerage per order; dated Zerodha charges'
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'pass in-sample: top 3 rows Rs 9.43 / 9.02 L, 4.00 / 3.50 L, 10.15 / 9.73 L at 1x / 2x (baseline 1.97 / 1.24 L); fail on unseen years: the three priceable frozen rules lose at 2x (-Rs 11k to -Rs 51k), the baseline makes +Rs 24k'
+  walk_forward: 'fail: C-WF-nr 650 trades, 51.7%, Rs 5.76 L but T2 47.9% (< 50% bar); C-WF-rw T2 46.3%; C-WF-65-nr T2 59.8% (< 65%); E-WF, G walk-forward rows fail; unseen 2021 - 24: no frozen rule meets the goal in any full year'
+  monte_carlo: 'fail: in-sample: Rs 50,000 start, chance of touching Rs 25,000: top rows 11.2% / 13.2% / 12.7% vs baseline 26.1%; ruin 1.7 / 2.7 / 2.3% vs 6.9%; unseen: P(touch Rs 25k) 76% / 87% / 72% for the three frozen rules'
+  permutation: 'fail: in-sample: paired day sign flip p 0.0001 / 0.10 / 0.0001; 200 random-entry twins p 0.005 on net and win for all three; unseen paired p 0.81 / 0.90 / 0.73: fail'
+  overfitting: 'fail: 21,855 variants in one BH; min q 0.018 in-sample but no row passes the walk-forward requirement; the Goal-65 parent rows have joint q >= 0.30 (lowest C-X1-PR-K30-ZNN-nr: 67.1%, min block 65.2%, p 0.034; one neighbour row q 0.084); neighbours pass for 33 goal and 16 Goal-65 C parents only; the leads were picked after reading the whole window'
+  lookahead: 'pass: C/test_r213c.py 18 pass (thresholds, cuts, E-WF and C-WF keys unchanged when later rows are scrambled; the re-walk decides from earlier exits only; refits end before each cut-off) plus E / G / L / U guards (20 / 15 / 21 / 16 pass)'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: nothing goes to the app; at most a logged-only shadow of one rule on new days, not proposed while the priceable rules lose on 2021 - 2024'
+notes: 'Research only. Goal 65 is reachable in-sample only by small rupee locks (payoff ~0.5 - 0.6) plus gates / skips, and the priceable versions win ~44 - 50% on unseen years. The top original-goal rows use a 2-ITM % trail that U cannot price on 2021 - 24 (1-ITM paths only). Twin trades (one signal taken by two books, 11 with different index-exit rows) are mapped by book in C; E''s build took the other book''s candidate for those, which touches only E''s index-exits-kept rows. Unseen reads were logged in U''s ledger (U/results/reads.json).'
