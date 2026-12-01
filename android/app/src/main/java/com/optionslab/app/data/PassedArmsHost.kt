@@ -11,6 +11,7 @@ import com.optionslab.engine.orb.DonchianArm
 import com.optionslab.engine.orb.StepTrail
 import com.optionslab.engine.orb.HeroRules
 import com.optionslab.engine.orb.OovArm
+import com.optionslab.engine.orb.R52StepLock
 import com.optionslab.engine.orb.OrbRules
 import com.optionslab.engine.orb.PassedArms
 import com.optionslab.engine.orb.ProfitLock
@@ -105,7 +106,7 @@ object PassedArmsHost {
         if (cache == null) return null
         val v = _view.value
         // (19 Nov 2026, audit batch 2: a would-be trade whose live copy was asked is that copy's paper trade too: [Pos.copied].)
-        return (v.open + v.today.filter { !it.open }).filter { it.mirrored }.map { ArmLive.PaperLeg(mirrorRef(it), it.arm, if (it.open) it.qty else 0, fixed = it.fx, symbol = it.symbol, lock = it.fx && it.sl) }
+        return (v.open + v.today.filter { !it.open }).filter { it.mirrored }.map { ArmLive.PaperLeg(mirrorRef(it), it.arm, if (it.open) it.qty else 0, fixed = it.fx, symbol = it.symbol, lock = it.fx && it.sl, s52 = it.s52) }
     }
 
     /** [p]'s own stop on the premium at its entry (-15% and the like); null for S1 (its stop is on the index). */
@@ -289,6 +290,12 @@ object PassedArmsHost {
          * ([mirrorRef]) in place of a paper order id it never had. Null: a real paper trade, or a would-be one saved before.
          */
         val wb: String? = null,
+        /**
+         * 1 Dec 2026 (Boss's exception, failed gates; [R52StepLock]): an R52 trade that entered with the R52 step-lock exit (its switch,
+         * [R52StepLockExit], on then): 1 lot, -30% stop, R207's step lock, no target, out after 90 minutes; none of R52's L25 / R64 lock, 09:25
+         * exit or Solo layer. A trade keeps the exit it entered with (persisted).
+         */
+        val s52: Boolean = false,
     ) {
         val open: Boolean get() = exit == null
         val day: LocalDate get() = entryTime.toLocalDate()
@@ -677,7 +684,7 @@ object PassedArmsHost {
             p.optString("shadow").ifEmpty { null }, p.optBoolean("np5", false), d("pick"),
             if (p.has("w20")) p.getBoolean("w20") else null, p.optBoolean("step500", false),
                 p.optInt("lot500", 0).takeIf { it > 0 }, p.optBoolean("stepLock", false), p.optBoolean("copied", false),
-            wb = p.optString("wb").ifEmpty { null })
+            wb = p.optString("wb").ifEmpty { null }, s52 = p.optBoolean("r52StepLock", false))
     }
 
     private fun writePos(p: Pos): JSONObject = JSONObject().put("arm", p.arm).put("index", p.index).put("symbol", p.symbol).put("right", p.right)
@@ -700,6 +707,7 @@ object PassedArmsHost {
             if (p.sl) put("stepLock", true)
             if (p.copied) put("copied", true)
             p.wb?.let { put("wb", it) }
+            if (p.s52) put("r52StepLock", true)
         }
 
     private val written = Vault.LastWrite()
@@ -823,7 +831,10 @@ object PassedArmsHost {
         val step = if (held == null) firstStepWords(x) else "lock held"
         // 1 Nov (R142 NP5-52): an R52 trade that entered with the 09:25 exit says it beside its ladder.
         return com.optionslab.ira.ArmExits.Entry("passed", label(p.arm), false, p.symbol, stop, PassedArms.targetLevel(p.entry, x), at,
-            listOfNotNull(step?.takeIf { x.steps.isNotEmpty() }, noProgressWords(x), fixedWords(p)).joinToString("; ").ifEmpty { null })
+            listOfNotNull(step?.takeIf { x.steps.isNotEmpty() }, noProgressWords(x), fixedWords(p),
+                // 1 Dec 2026 (Boss's exception): the R52 step-lock exit, labelled, with its lock words ("lock held" once earned).
+                if (p.s52 && R52StepLock.covers(p.arm)) R52StepLock.words(p.entry, p.qty.coerceAtLeast(1)) + (if (held != null) "; lock held" else "") else null)
+                .joinToString("; ").ifEmpty { null })
     }
 
     /** The ladder's first step in words. R64's keeps breakeven (NaN: the fill plus the charges) there: worded so, never "+NaN%". */
@@ -2420,7 +2431,10 @@ object PassedArmsHost {
         // 1 Nov (R142 NP5-52; CLAUDE.md's LIVE rule): R52's 09:25 exit goes on a trade only while it cannot be copied live - its
         // paper exit would sell the live copy early too. A trade that may be copied live keeps the plain exits; the early exit is
         // only logged for it (live in shadow, [np5Shadow]). Memory only (the live flags already read).
-        val np5LiveCopy = arm == OovArm.SOURCE && b.np5On && mayCopyLive(arm)
+        // 1 Dec 2026 (Boss's exception, [R52StepLock]): a new R52 trade takes the step-lock exit while its switch is on (memory only), and then
+        // none of R52's L25 / R64 lock, 09:25 exit or Solo layer.
+        val s52 = R52StepLock.covers(arm) && R52StepLockExit.isOn()
+        val np5LiveCopy = arm == OovArm.SOURCE && b.np5On && !s52 && mayCopyLive(arm)
         // 16 Oct: the account guard's view shares prices read in the last [Paper.SHARED_QUOTE_MS] (it re-read every held
         // symbol before each entry); the fill itself is priced fresh in Paper.place (2 s at most).
         val snap = runCatching { Paper.snapshot(reuseQuotesMs = Paper.SHARED_QUOTE_MS) }.getOrNull()
@@ -2458,9 +2472,9 @@ object PassedArmsHost {
                 null
             } else {
                 val charges = Paper.state.trades.filter { it.orderId == r.orderId }.sumOf { it.charges.toDouble() }
-                val pos = Pos(arm, u, c.symbol, right.name, fill.quantity, fill.price, now, r.orderId, setup, ref, idx, atr, charges = charges, lock = b.lockOn,
-                    l25 = b.lockOn && b.l25On, breadth = breadth, st = arm == DonchianArm.SOURCE && b.stOn,
-                    np5 = arm == OovArm.SOURCE && b.np5On && !np5LiveCopy, fx = StepTrailExits.forEntry(arm), lot = c.lotSize.takeIf { it > 0 })
+                val pos = Pos(arm, u, c.symbol, right.name, fill.quantity, fill.price, now, r.orderId, setup, ref, idx, atr, charges = charges, lock = b.lockOn && !s52,
+                    l25 = b.lockOn && b.l25On && !s52, breadth = breadth, st = arm == DonchianArm.SOURCE && b.stOn,
+                    np5 = arm == OovArm.SOURCE && b.np5On && !np5LiveCopy && !s52, fx = StepTrailExits.forEntry(arm), lot = c.lotSize.takeIf { it > 0 }, s52 = s52)
                     // 16 Nov: a new trade with the rule takes its fourth version (the step lock) too while that is on (Bot settings).
                     .let { it.copy(sl = it.fx && StepTrailExits.lockOn()) }
                 b.positions += pos
@@ -2478,7 +2492,7 @@ object PassedArmsHost {
                 // trades on, its own "Trade live" on and every guard clear (memory only here; the order goes on a worker).
                 // 15 Nov: [Pos.fx] goes with it - the live trade takes its own breakeven rule on ITS fill, lots and best price.
                 runCatching { ArmLive.entered(ArmLive.Ask(arm, mirrorRef(pos), c, 1, pos.qty, pos.entry, stop = premiumStop(pos), fixed = pos.fx, lock = pos.fx && pos.sl,
-                    wick = WickAbsorptionGate.absorbed(keys))) }
+                    wick = WickAbsorptionGate.absorbed(keys), stepLock = pos.s52)) }
                 // 22 Oct: the time machine's reality check (shadow only; background): the arm's premium stop and target, out by its square-off.
                 runCatching {
                     val x = exitsOf(pos)
@@ -2545,8 +2559,10 @@ object PassedArmsHost {
                                 /** 19 Nov 2026 (audit batch 2): its live copy is asked ([Pos.copied]; no R52 09:25 exit then, as a real copied trade). */
                                 copied: Boolean = false): Pos {
         runCatching { Paper.rememberContract(c) }
-        val pos = Pos(arm, u, c.symbol, right.name, c.lotSize, ref, now, null, setup, ref, idx, atr, lock = b.lockOn, l25 = b.lockOn && b.l25On,
-            breadth = breadth, st = arm == DonchianArm.SOURCE && b.stOn, shadow = kind, np5 = arm == OovArm.SOURCE && b.np5On && !copied,
+        // (1 Dec 2026: a would-be R52 trade takes the step-lock exit as a real one would, [R52StepLock].)
+        val s52 = R52StepLock.covers(arm) && R52StepLockExit.isOn()
+        val pos = Pos(arm, u, c.symbol, right.name, c.lotSize, ref, now, null, setup, ref, idx, atr, lock = b.lockOn && !s52, l25 = b.lockOn && b.l25On && !s52,
+            breadth = breadth, st = arm == DonchianArm.SOURCE && b.stOn, shadow = kind, np5 = arm == OovArm.SOURCE && b.np5On && !copied && !s52, s52 = s52,
             fx = StepTrailExits.forEntry(arm), lot = c.lotSize.takeIf { it > 0 }, copied = copied,
             // (22 Nov 2026, B6 review, item 6: its own id - its live copy's reference, never shared with another would-be trade of the pass.)
             wb = java.util.UUID.randomUUID().toString()).let { it.copy(sl = it.fx && StepTrailExits.lockOn()) }
@@ -2566,7 +2582,7 @@ object PassedArmsHost {
      */
     private fun askLive(arm: String, c: Paper.Contract, pos: Pos, keys: List<String>) {
         runCatching { ArmLive.entered(ArmLive.Ask(arm, mirrorRef(pos), c, 1, pos.qty, pos.entry, stop = premiumStop(pos), fixed = pos.fx, lock = pos.fx && pos.sl,
-            wick = WickAbsorptionGate.absorbed(keys))) }
+            wick = WickAbsorptionGate.absorbed(keys), stepLock = pos.s52)) }
     }
 
     /**
@@ -2624,6 +2640,7 @@ object PassedArmsHost {
     private fun exitWords(p: Pos): String = listOfNotNull(exitWordsOwn(p), fixedWords(p)).joinToString("; ")
 
     private fun exitWordsOwn(p: Pos): String = when {
+        p.s52 && R52StepLock.covers(p.arm) -> R52StepLock.words(p.entry, p.qty.coerceAtLeast(1)) + ", square-off ${exitsOf(p).squareOff}"
         p.setup == Solo2.Setup.S1.key -> "Out on SoloMidday's index stop, at breakeven or at 14:30" +
             if (p.lock) "; on the premium, ${com.optionslab.ira.PassedArmsTalk.ladderWords(p.l25)}" else ""
         p.lock -> exitsOf(p).let { x ->
@@ -2651,7 +2668,12 @@ object PassedArmsHost {
     /** S1's premium backstop when its index cannot be read: the Solo layer's -30% stop, SoloMidday's 14:30. */
     private val S1_BACKSTOP = PassedArms.PremiumExits(0.30, null, null, emptyList(), SoloMidday.EXIT)
 
-    private fun exitsOf(p: Pos): PassedArms.PremiumExits = when (p.arm) {
+    private fun exitsOf(p: Pos): PassedArms.PremiumExits =
+        // 1 Dec 2026 (Boss's exception, [R52StepLock]): an R52 trade that entered with the step-lock exit has only it - its -30% stop, the step
+        // lock on its own quantity, out after 90 minutes, the square-off - none of the layers below.
+        if (p.s52 && R52StepLock.covers(p.arm)) R52StepLock.exits(p.qty) else exitsOfOwn(p)
+
+    private fun exitsOfOwn(p: Pos): PassedArms.PremiumExits = when (p.arm) {
         DonchianArm.SOURCE -> DonchianArm.EXITS
         BreadthDonchianArm.SOURCE -> BreadthDonchianArm.EXITS
         OovArm.SOURCE -> OovArm.EXITS
@@ -3509,7 +3531,8 @@ object PassedArmsHost {
                 if (s == Solo2.SOURCE) v.scores else emptyList(), stOn = s == DonchianArm.SOURCE && v.stOn,
                 stUnjudged = if (s == DonchianArm.SOURCE) v.stUnjudged else 0,
                 live = runCatching { ArmLive.armLine(s) }.getOrNull(), recordOnly = v.recording(s),
-                wouldBe = wb.size, wouldBeNet = wb.sumOf { it.net ?: 0.0 })
+                wouldBe = wb.size, wouldBeNet = wb.sumOf { it.net ?: 0.0 },
+                r52StepLock = s == OovArm.SOURCE && R52StepLockExit.isOn())
         }
         val w = runCatching { WatchlistHost.cards() }.getOrDefault(emptyList()).map { com.optionslab.engine.orb.Watchlist.line(it) }
         return com.optionslab.ira.PassedArmsTalk.Facts(arms, w, runCatching { WatchlistHost.on() }.getOrNull(), v.modelLoaded,

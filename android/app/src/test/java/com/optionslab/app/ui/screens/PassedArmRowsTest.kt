@@ -323,4 +323,19 @@ class PassedArmRowsTest {
         org.junit.Assert.assertTrue(passedExplanation(BreadthDonchianArm.SOURCE, on).none { com.optionslab.engine.orb.W20Rule.LABEL in it })
         org.junit.Assert.assertTrue(passedExplanation(DonchianArm.SOURCE, PassedArmsHost.View()).none { com.optionslab.engine.orb.W20Rule.LABEL in it })
     }
+
+    /** 1 Dec 2026 (Boss's exception): R52's row and dialog say its step-lock exit, labelled, while it is on - never another arm's. */
+    @Test fun r52sRowAndDialogSayItsStepLockExitWhileOn() {
+        val v = PassedArmsHost.View(armed = mapOf(OovArm.SOURCE to true))
+        com.optionslab.app.data.R52StepLockExit.resetForTest(on = false)
+        org.junit.Assert.assertTrue(passedExplanation(OovArm.SOURCE, v).none { "step-lock exit" in it })
+        org.junit.Assert.assertFalse("step-lock exit" in passedStatusLine(OovArm.SOURCE, v))
+        com.optionslab.app.data.R52StepLockExit.resetForTest(on = true)
+        try {
+            org.junit.Assert.assertTrue(passedExplanation(OovArm.SOURCE, v).any { com.optionslab.engine.orb.R52StepLock.LABEL in it && com.optionslab.engine.orb.R52StepLock.RECORD in it })
+            org.junit.Assert.assertTrue(passedStatusLine(OovArm.SOURCE, v).endsWith("${com.optionslab.engine.orb.R52StepLock.LABEL} on"))
+            org.junit.Assert.assertFalse("step-lock exit" in passedStatusLine(DonchianArm.SOURCE, v))
+            org.junit.Assert.assertTrue(passedExplanation(DonchianArm.SOURCE, v).none { "R52 step-lock exit" in it })
+        } finally { com.optionslab.app.data.R52StepLockExit.resetForTest(on = false) }
+    }
 }

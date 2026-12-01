@@ -77,6 +77,8 @@ object PassedArmsTalk {
         val recordOnly: Boolean = false,
         /** 19 Oct: of [closed], the would-be trades (never bought: record only, the twin rule or the same-direction cap), and their net. */
         val wouldBe: Int = 0, val wouldBeNet: Double = 0.0,
+        /** 1 Dec 2026 (Boss's exception): R52's step-lock exit is on for its new trades (false for the other arms). */
+        val r52StepLock: Boolean = false,
     )
 
     /** 19 Oct: a passed arm set to record only, in words (its row, the diagnostics, Jarvis). */
@@ -153,6 +155,11 @@ object PassedArmsTalk {
         // both say the breaks it could not judge today.
         if (full) append(rules(a.source, a.stOn)).append(". ").append(PassedArms.SIGNAL_INDEX).append(". ")
         else if (a.stOn && a.source == DonchianArm.SOURCE) append("Its Supertrend (10, 3) filter is on for new breaks (paper only). ")
+        // 1 Dec 2026 (Boss's exception): R52's step-lock exit, labelled, while it is on (its record in the full answer).
+        if (a.r52StepLock && a.source == OovArm.SOURCE) {
+            append("${com.optionslab.engine.orb.R52StepLock.LABEL} is on for new trades: ${com.optionslab.engine.orb.R52StepLock.RULE}. ")
+            if (full) append(com.optionslab.engine.orb.R52StepLock.RECORD).append(". ")
+        }
         if (a.stOn && a.source == DonchianArm.SOURCE && a.stUnjudged > 0)
             append("Today Supertrend could not judge ${a.stUnjudged} break${if (a.stUnjudged == 1) "" else "s"} (no earlier session in), so ${if (a.stUnjudged == 1) "it was" else "they were"} not taken. ")
         append(if (a.todayLines.isEmpty()) "No trade today." else "Today: " + a.todayLines.joinToString("; ") + ".")
