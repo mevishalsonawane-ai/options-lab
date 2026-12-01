@@ -186,6 +186,28 @@ notes; match the surrounding code.
         (Bot settings). Off restores the arms' own exits for new trades (open trades keep the rule they entered with); it adds live
         risk, so off and the Undo take the PIN. The fourth version has its own switch under it, logged as V4 -> V5: its off and its
         Undo go back to V4 alone (the +10% breakeven kept), with the PIN.
+    - A sixth exception, chosen by Boss on 1 Dec 2026 ("Live now, owner exception", then "make it only 1 lot, and capital as 50k"): the
+      R52 step-lock exit acts on R52 Open outside value's trades (paper and its live copy, every index R52 trades) although it failed the
+      gates (in sample only: R207 / R208 searched the same window; no better than R52 today after Benjamini-Hochberg).
+      - The rule: exactly R52's size, at most 1 lot (never more than Boss's lots setting; a setting above 1 still buys 1 lot); R52's own
+        1-ITM strike; a -30% stop on the fill, resting at Zerodha (SL). Once the best price since the fill is worth +₹1,000 a lot GROSS
+        ((best high - fill) x qty), the stop rises to fill + 500 / qty, then ₹500 a lot more for each further ₹500 a lot of gross gain
+        (R207's step lock, r207sim `rs_arm` 1,000 / `rs_step` 500, on the fill as the research's raw fill E). It acts from the minute
+        after the high that earned it, never moves down, and rests at Zerodha, modified up. No target; out 90 minutes after the fill
+        (that minute's close); the square-off and expiry rules as before. R52's L25 lock, the 09:25 no-progress exit, R57's Solo layer and
+        V4 / V5 do not apply to these trades. Open trades keep the exit they entered with.
+      - Its record: R207 follow-up (research/hunt/r207_r52_winrate65/one_lot_50k.py, branch research/r196-pr19-reproduce; neighbours
+        A3_1ITM_L1000_500_Tnone_S30_M60 / _M120), 2x costs, Apr 2025 - Nov 2026: won 77.5% / 72.7% / 75.0% in the three blocks, net
+        +₹2.37 lakh, max drawdown ₹54k. On Boss's ₹50,000 account (R52 alone, 1 lot, 20 Nov 2024 - 13 Nov 2026) it ends at ₹2.62 lakh,
+        its low is ₹23.7k, and 123 trades are skipped for cash. The app has no capital setting: the free cash and the funds rules decide
+        whether the one lot is affordable.
+      - Every live gate still applies: PIN, Live, "AI trades go live", R52's own Trade live switch, the guard, the daily loss limit, the kill
+        switch, the day lock, Stop for today, the funds rules and the lost-sale / who-cancelled-a-stop rules.
+      - Its Bot settings switch ("R52 step-lock exit (failed gates, Boss's exception, 1 Dec)") is OFF by default; on takes the PIN (it
+        can hold a live trade longer than R52's own exits), off is one tap; every flip is in the Autopilot change timeline with an Undo
+        (an Undo that turns it on takes the PIN); a backup carries only its "off"; an erase leaves it off. It is labelled "failed gates,
+        Boss's exception" wherever it is shown, and it is the one exception to "anything new that could add live risk starts in shadow"
+        for R52, by Boss's choice on 1 Dec.
     - No other failed idea may use these exceptions.
   - Paper changes never carry over to live by themselves.
 - No bypass of: PIN, lock, Live, AI-live, guard, kill switch, day lock, Google speech.

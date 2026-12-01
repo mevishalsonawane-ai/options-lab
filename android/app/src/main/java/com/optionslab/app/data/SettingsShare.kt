@@ -247,6 +247,8 @@ object SettingsShare {
         out += line("Liquidity fresh-bar check") { LiquidityFreshBar.view.value.let { v -> if (!v.loaded) "not read yet (off)" else
             "fresh-bar check ${onOff(v.on)} (${v.wouldSkipToday} would-skips, ${v.skippedToday} skipped today) · list wait ${onOff(v.listOn)} " +
                 "(${v.listWouldWaitToday} would-waits today)" } }
+        // 1 Dec 2026 (Boss's exception): the R52 step-lock exit on R52's new trades (off until Boss switches it on, with the PIN).
+        out += line("R52 step-lock exit") { R52StepLockExit.line() }
         // 29 Nov 2026 (R195): the opposing-wick filter on R72 and Liquidity's live entries (shadow until on).
         out += line("Opposing-wick filter") { WickAbsorptionGate.view.value.let { v -> if (!v.loaded) "not read yet (off)" else
             "${onOff(v.on)} (${v.wouldSkipToday} would-skips, ${v.skippedToday} skipped today)" } }

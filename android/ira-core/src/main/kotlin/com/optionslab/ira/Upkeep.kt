@@ -74,6 +74,9 @@ object Upkeep {
         // 20 Nov 2026 (Boss's exception, the cheaper strike): its switch adds live trades (on takes the PIN, so a file must never switch
         // it on), its record is this phone's, and its one-time timeline mark must never come back from a backup.
         "cheaperStrike.",
+        // 1 Dec 2026 (Boss's exception, the R52 step-lock exit): its switch's on takes the PIN, so a file must never switch it on (its "off" is
+        // carried apart, under a key outside this prefix).
+        "r52StepLock.",
         // 22 Nov 2026 (B6 review): the arms' live copies' second copy of each arm's Trade live / Shadow switch (ArmLive; a file must never
         // switch an arm's live copy on or take it out of shadow), and the order flow's modes (FlowGate: its CONFIRM skips live entries,
         // and a file must never put one back to SHADOW).

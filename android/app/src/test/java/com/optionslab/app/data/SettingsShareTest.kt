@@ -71,7 +71,9 @@ class SettingsShareTest : RobolectricTest() {
         // Every arm the live path copies, the stops and the saved settings.
         for (w in listOf("R51 Donchian 20 [", "R72 Breadth Donchian", "Gates: ", "A live entry now: ", "Arms' live-copies account stop",
                 "Daily loss limit:", "Day lock:", "Liquidity's live stop rule", "Weekly loss stop", "liveMarkets: ", "armLiveLots: ",
-                "Exit coordinator", "R151 picker", "Paper refusals go live", "Funds check", "Order count check", "Trade manager modes"))
+                "Exit coordinator", "R151 picker", "Paper refusals go live", "Funds check", "Order count check", "Trade manager modes",
+                // 1 Dec 2026 (Boss's exception): the R52 step-lock exit's switch, labelled.
+                "R52 step-lock exit (failed gates, Boss's exception): off"))
             assertTrue(w, text.contains(w))
         // 22 Nov 2026 (B6 review): the guard's enforced limits by their own names; the old order limits never said as limits.
         val s = AppSettings.load()

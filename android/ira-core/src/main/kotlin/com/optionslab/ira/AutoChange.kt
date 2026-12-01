@@ -361,6 +361,8 @@ object AutoChange {
             // 20 Nov 2026: the cheaper strike ([CHEAPER_TARGET]) adds live trades: on raises risk, off lowers it.
             Kind.PAPER_FILTER -> if (c.target == STEP_LOCK_TARGET) { if (c.to == V5_LOCK || c.to == ON) Risk.LOWER else Risk.RAISE }
                 else if (c.target == CHEAPER_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
+                // 1 Dec 2026: the R52 step-lock exit ([R52_STEP_LOCK_TARGET]) holds live trades past R52's own exits: on raises risk, off lowers it.
+                else if (c.target == R52_STEP_LOCK_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
                 else if (c.target == W20_TARGET) Risk.NEUTRAL_SHADOW
                 else if (c.target == BOOK_PRICE_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER } else if (c.to == ON) Risk.LOWER else Risk.RAISE
             // 18 Oct: an arm's own live switch on lets its live entries go (adds live risk); off keeps it on paper.
@@ -1081,6 +1083,22 @@ object AutoChange {
         else "an R51, R72 or Liquidity live buy the cash cannot pay for is no longer moved to a cheaper strike (it goes, or is skipped, as before)",
         Evidence(0, 0.0, AgentLessons.Confidence.WEAK), if (on) Risk.RAISE else Risk.LOWER, Scope.LIVE,
         what = "cheaper strike when funds are short, live (R51, R72, Liquidity; Boss's exception, 20 Nov)")
+
+    /** 1 Dec 2026: the target of the R52 step-lock exit ([r52StepLock]). */
+    const val R52_STEP_LOCK_TARGET = "filter:r52_step_lock"
+
+    /**
+     * 1 Dec 2026 (Boss's exception, failed gates: "make it only 1 lot, and capital as 50k"): R52 Open outside value's new trades, paper and
+     * live, take 1 lot with a -30% stop and R207's step lock (+Rs 500 a lot once +Rs 1,000 a lot gross, then up Rs 500 a step), no target, out
+     * after 90 minutes - switched [on], or off again. It can hold live trades longer than R52's own exits: on raises live risk (the PIN, and
+     * so its Undo of an off); off lowers it (one tap, and the Undo of an on).
+     */
+    fun r52StepLock(on: Boolean): Change = Change(Kind.PAPER_FILTER, R52_STEP_LOCK_TARGET, if (on) SWITCHED_OFF else ON, if (on) ON else SWITCHED_OFF,
+        if (on) "your choice (1 Dec, \"make it only 1 lot, and capital as 50k\"): ${com.optionslab.engine.orb.R52StepLock.RULE}. Failed gates, " +
+            "Boss's exception: ${com.optionslab.engine.orb.R52StepLock.RECORD}"
+        else "R52 Open outside value's new trades keep its own exits (paper and live)",
+        Evidence(0, 0.0, AgentLessons.Confidence.WEAK), if (on) Risk.RAISE else Risk.LOWER, Scope.LIVE,
+        what = "R52 step-lock exit, paper and live (failed gates, Boss's exception, 1 Dec)")
 
     /** 19 Nov 2026: whether [target] is one of the four automatic stops' switches on R51, R72 and Liquidity ([ArmAutoStops.Rule]). */
     fun isAutoStopTarget(target: String): Boolean = ArmAutoStops.Rule.ofTarget(target) != null

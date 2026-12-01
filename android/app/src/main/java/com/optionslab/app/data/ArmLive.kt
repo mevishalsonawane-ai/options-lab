@@ -165,6 +165,12 @@ object ArmLive {
         val askedLots: Int? = null,
         /** 20 Nov 2026: with [askedLots], the lots sent after the free-cash cut (a part fill bought fewer). Null: as many as bought. Persisted. */
         val sentLots: Int? = null,
+        /**
+         * 1 Dec 2026 (Boss's exception, failed gates; [com.optionslab.engine.orb.R52StepLock]): an R52 live (or shadow) copy whose paper trade
+         * entered with the R52 step-lock exit: one lot, and its Zerodha stop follows the paper trade's step lock by the same rupees a unit on
+         * this trade's own fill ([wanted]; the -30% stop by its share, as before). Persisted.
+         */
+        val r52Lock: Boolean = false,
     ) {
         val open: Boolean get() = exit == null
         val day: LocalDate get() = entryTime.toLocalDate()
@@ -396,7 +402,9 @@ object ArmLive {
                    /** 20 Nov 2026: when the paper fill asked it ([System.nanoTime]): the cheaper strike's 60 s are counted from here ([CheaperStrike]). */
                    val atNanos: Long = System.nanoTime(),
                    /** 29 Nov 2026 (R195): an R72 break marked absorbed (opposing wick 35%+, [WickAbsorptionGate.markR72]): not sent while its switch is on. */
-                   val wick: Boolean = false)
+                   val wick: Boolean = false,
+                   /** 1 Dec 2026 (Boss's exception): the paper trade entered with the R52 step-lock exit ([Pos.r52Lock]; only R52 ever sets it). */
+                   val stepLock: Boolean = false)
 
     /** The paper trade [ref]'s stop or lock is at [paperLevel] now: the live stop follows on the next look (memory only). */
     fun level(ref: String, paperLevel: Double?) {
@@ -751,7 +759,7 @@ object ArmLive {
             p.optBoolean("heldSeen", !p.has("heldSeen")), if (p.has("zeroSince")) p.getLong("zeroSince") else null, p.optInt("stopBooked", 0),
             s("paperSymbol"), p.optBoolean("step500", false), d("best"), p.optBoolean("stepLock", false),
             p.optBoolean("detached", false), p.optBoolean("stopByYou", false), s("stepFrom"), s("liveContract"),
-            p.optInt("askedLots", 0).takeIf { it > 0 }, p.optInt("sentLots", 0).takeIf { it > 0 })
+            p.optInt("askedLots", 0).takeIf { it > 0 }, p.optInt("sentLots", 0).takeIf { it > 0 }, p.optBoolean("r52StepLock", false))
     }
 
     private fun writePos(p: Pos): JSONObject = JSONObject().put("key", p.key).put("ref", p.ref).put("symbol", p.symbol).put("exchange", p.exchange)
@@ -764,7 +772,7 @@ object ArmLive {
         .apply { p.stopQty?.let { put("stopQty", it) }; p.zeroSinceMs?.let { put("zeroSince", it) }; p.paperSymbol?.let { put("paperSymbol", it) } }
         .put("stopBooked", p.stopBooked).apply { if (p.fixed) put("step500", true); p.best?.let { put("best", it) }; if (p.lock) put("stepLock", true) }
         .apply { if (p.detached) put("detached", true); if (p.stopByYou) put("stopByYou", true); p.askedLots?.let { put("askedLots", it) }; p.sentLots?.let { put("sentLots", it) } }
-        .apply { p.stepFrom?.let { put("stepFrom", it) }; p.liveContract?.let { put("liveContract", it) } }
+        .apply { p.stepFrom?.let { put("stepFrom", it) }; p.liveContract?.let { put("liveContract", it) }; if (p.r52Lock) put("r52StepLock", true) }
 
     /**
      * The book written (and shown). 18 Nov 2026 (audit: a failed write was swallowed): false when it could not be written - Boss is told
@@ -1266,7 +1274,14 @@ object ArmLive {
         if (qty <= 0) { notMirrored(a, "the paper trade is under one lot"); return@withLock }
         // (20 Nov 2026, Boss: "lots first, then strikes": on the cheaper strike, one lot - never more than their setting.)
         if (step != null) qty = minOf(qty, ins.lot)
-        var cut = LiveMirror.cutWords(lots, qty, ins.lot, s.armLiveLots)
+        // 1 Dec 2026 (Boss's exception, [com.optionslab.engine.orb.R52StepLock]: "make it only 1 lot"): an R52 copy of a paper trade that entered
+        // with the step-lock exit buys exactly one lot, whatever the lots setting (never more than it); the free-cash fit below then has
+        // nothing to cut, and the funds check decides whether that one lot is affordable, as for every entry.
+        val r52 = a.stepLock && a.side > 0 && com.optionslab.engine.orb.R52StepLock.covers(a.key)
+        val r52Cut = r52 && qty > ins.lot * com.optionslab.engine.orb.R52StepLock.LOTS
+        if (r52) qty = minOf(qty, ins.lot * com.optionslab.engine.orb.R52StepLock.LOTS)
+        var cut = LiveMirror.cutWords(lots, qty, ins.lot, s.armLiveLots) +
+            (if (r52) " · ${com.optionslab.engine.orb.R52StepLock.LABEL}" + (if (r52Cut) ": 1 lot (your lots setting ${s.armLiveLots})" else "") else "")
         val qkey = "${ins.exchange}:${ins.symbol}"
         // (B5 merge review, 20 Nov 2026: first in the entries' lane for 2 s at most - behind any held stop's read waiting for the same quote
         // turn - and, only when no turn came, in the stop checks' lane, as before the quote queue: it never times out and skips the live
@@ -1339,7 +1354,8 @@ object ArmLive {
             fixed = a.fixed && a.side > 0 && com.optionslab.engine.orb.StepTrail.covers(a.key),
             lock = a.fixed && a.lock && a.side > 0 && com.optionslab.engine.orb.StepTrail.lockFor(a.key) != null,
             stepFrom = step?.req?.fromSymbol, liveContract = step?.contract?.symbol,
-            askedLots = wantAll.takeIf { optionBuy && qty / ins.lot < it }, sentLots = (qty / ins.lot).takeIf { optionBuy && it < wantAll })
+            askedLots = wantAll.takeIf { optionBuy && qty / ins.lot < it }, sentLots = (qty / ins.lot).takeIf { optionBuy && it < wantAll },
+            r52Lock = r52)
         // Shadow read again right before anything is sent (review: Shadow turned on while this entry was on its way).
         // 3 Nov (Boss): an index not selected in Bot settings → Indices stays in shadow (recorded, never sent).
         // (Read again here, just before anything is sent: a change made while this entry was on its way counts.)
@@ -1640,9 +1656,20 @@ object ArmLive {
     private fun wanted(p: Pos): Double? {
         val spec = LiveMirror.spec(p.key) ?: return null
         if (spec.closeStop) return null
-        val scaled = levelOf(p.ref)?.let { LiveMirror.level(p.paperEntry, it, p.entry, spec.scale, p.side, p.tick) }
+        val scaled = levelOf(p.ref)?.let { r52Level(p, it) ?: LiveMirror.level(p.paperEntry, it, p.entry, spec.scale, p.side, p.tick) }
         return com.optionslab.engine.orb.StepTrail.tighterStop(scaled, ruleStop(p))
     }
+
+    /**
+     * 1 Dec 2026 (Boss's exception, [com.optionslab.engine.orb.R52StepLock]): an R52 step-lock copy's level for its paper trade's [paperLevel].
+     * The step lock is rupees a unit above the fill (fill + 500 k / qty), so a lock (a level at or above the paper fill) moves by the same
+     * rupees a unit on this trade's own fill ([LiveMirror.Scale.POINTS]; one lot on both sides). Null otherwise: the -30% stop by its share
+     * ([LiveMirror.Scale.PCT]), as before. Pure.
+     */
+    internal fun r52Level(p: Pos, paperLevel: Double): Double? =
+        if (p.r52Lock && p.side > 0 && paperLevel >= p.paperEntry - 1e-9)
+            LiveMirror.level(p.paperEntry, paperLevel, p.entry, LiveMirror.Scale.POINTS, p.side, p.tick)
+        else null
 
     /** 15 Nov: [p]'s lot size for the stop rule (per lot: Zerodha's lot, in units for an option). */
     private fun ruleLot(p: Pos): Int = (p.lot * p.multiplier.coerceAtLeast(1)).coerceAtLeast(1)
