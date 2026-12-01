@@ -342,11 +342,15 @@ def run():
     Lreg = pd.read_csv(STUDY / "L" / "registry.csv").set_index("variant")
     par = dict(order=order)
     bad = []
-    for vid in E.vids:                      # E's own pricing (its BSE flags) reproduces E's registry
+    # E's own pricing (its BSE flags) reproduces E's registry. 1 Dec 2026 (E's cache fix): a block net within Rs 1, as the
+    # 1x net already was - C sums with zeros in place of no-fills, E only the filled rows, so a sum at exactly x.5 can
+    # round either way (two rows do on the rebuilt cache: T2 Rs 1,99,536.5 and Rs 22,824.5).
+    for vid in E.vids:
         r = C.score(df, C.ones(df), E.nets_asE(vid), with_p=False)
         e = Ereg.loc[vid]
         if not (r["net_tk"] == e.net and r["goal_tk"] == bool(e.goal) and abs(r["net_1x"] - e.net1x) <= 1
-                and all(r[f"{b}_net_tk"] == e[f"{b}_net"] and r[f"{b}_trades_tk"] == e[f"{b}_trades"] for b in BN)):
+                and all(abs(r[f"{b}_net_tk"] - e[f"{b}_net"]) <= 1 and r[f"{b}_trades_tk"] == e[f"{b}_trades"]
+                        for b in BN)):
             bad.append(vid)
     ecorr = pd.DataFrame(erows).set_index("id")
     shift = (ecorr.loc[E.vids, "net_tk"].to_numpy(float) - Ereg.loc[E.vids, "net"].to_numpy(float))

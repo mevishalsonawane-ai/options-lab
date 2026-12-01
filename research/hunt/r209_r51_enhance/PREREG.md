@@ -390,3 +390,22 @@ What the plan leaves open for family C and the joint selection, fixed now. Nothi
   lot" (the finalists' and leads' ranking) is the pooled net divided by the average lots of a taken trade, i.e. the
   pooled net for every 1-lot row, as E and G read it. The first run had used L's registry column `net_per_lot` (pooled net
   / total lots, a per-trade average that favours rows taking few trades); it is kept beside as `net_per_lot_trade`.
+- Fix 4, written 1 Dec 2026 after every R209 number (it changes no plan, row, choice, finalist or lead): E's path cache
+  is fixed at its source (Correction 2's bug). `E/r209edata.py` now writes `und` and `side` in R202's row order, the cache
+  carries `layout = "by_row"`, and `load()` refuses a cache built before the fix. `E/test_r209e.py` checks every cached
+  row's index, side, day, strike, fill row and BSE flag against `~/.cache/iraalgo/r202/trades.json`. The caches were rebuilt
+  from the Drive lake in a fresh container, each step reproducing its committed numbers: R195, R202 (3,014 R51 trades,
+  Rs 2,26,092 at 1x), G's walk (2x Rs 1,11,318), R196 / R198 / R199 / R200, and L's fit and report (byte for byte).
+  - E re-run on the fixed cache (ticks-only 2x, E's own scoring): the same 2 goal rows (`E3|lock 1000/500 tgt none stop
+    none / 30% time 30|1ITM`, now Rs 3,07,834 / 2,94,283, q within E 0.759 / 0.917). Pooled net moves by -Rs 268 a row on
+    average (-Rs 4,248 to +Rs 2,738). The `overlaps` column (counted per index) falls from a mean of 1,671 to 217 trades
+    a row. `dd_ok` flips on 2 rows, neither a goal row. The parity row APPX sits closer to R186's nets at 1x (trades
+    within Rs 1: 42.8% -> 49.3%). Lowest q within E: 0.548 -> 0.554. `recipes.json` is unchanged.
+  - C re-run on the rebuilt caches: `C/registry.csv`, `results/joint.csv`, the joint BH (lowest q 0.137), the finalists
+    (none), the leads and the visual are unchanged. C had already priced E with R202's index (Correction 2), so only
+    the parity block moves (E's index in line on 3,014 rows, 0 wrong BSE flags, BSE-fix shift 0). `enets_std_asE` now
+    equals `enets_std`.
+  - One parity tolerance in `C/r209csearch.py`: E's block nets must match within Rs 1, as its 1x net already did. On the
+    rebuilt cache, two rows' T2 sums are exactly Rs x.5 (Rs 1,99,536.5 and Rs 22,824.5). C sums with zeros in place of
+    no-fills and E sums only the filled rows, so they round to different sides. With the tolerance, E, G and L parity
+    are all 0 mismatches.

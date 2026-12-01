@@ -114,8 +114,9 @@ def test_trade_table_order_and_the_2x_reconciliation(world):
     df, F, E = world
     o = C.check_e_order(df)
     assert o["same_key"] == len(df) == 3014 and o["e_base2_eq_net2t"] == len(df) and o["e_base1_eq_net1"] == len(df)
-    # E's cache carries und / side grouped by index (Amendment C, correction 2): C reprices with R202's own index
-    assert o["e_bse_flag_wrong"] == 846
+    # E's cache carried und / side grouped by index (Amendment C, correction 2: 846 wrong BSE flags); fixed in E's build
+    # on 1 Dec 2026 (PREREG fix 4), so every row's index is now in line. C still reprices with R202's own index.
+    assert o["e_bse_flag_wrong"] == 0 and o["e_und_in_line"] == len(df)
     sp = E.ns2[E.ix[C.LOCK]]
     assert np.isfinite(sp).sum() > 3000
     flip = (df.net2 > 0) & (df.net2L <= 0)

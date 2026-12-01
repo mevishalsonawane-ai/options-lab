@@ -1040,8 +1040,8 @@
   "order": {
    "rows": 3014,
    "same_key": 3014,
-   "e_und_in_line": 631,
-   "e_bse_flag_wrong": 846,
+   "e_und_in_line": 3014,
+   "e_bse_flag_wrong": 0,
    "e_base2_eq_net2t": 3014,
    "e_base1_eq_net1": 3014
   },
@@ -1050,9 +1050,9 @@
    "ticks_only_mismatch": 0,
    "first": [],
    "bse_fix_net_tk_change": {
-    "mean": -267.9,
-    "min": -4248,
-    "max": 2738
+    "mean": 0.0,
+    "min": 0,
+    "max": 0
    },
    "goal_tk_after_fix": [
     "E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
@@ -4111,5 +4111,5 @@
   "fixed C rows are in-sample picks (chosen after reading E / G / L over the whole window)",
   "no locked data is left: a pass leads at most to a logged-only shadow switch"
  ],
- "seconds": 124
+ "seconds": 197
 }
