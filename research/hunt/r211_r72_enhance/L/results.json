@@ -104,6 +104,9 @@
    "base_net_1x": 699769,
    "net_per_lot_1x": 253.2,
    "no_filtering_any": false,
+   "mc_dd_p95": 157923.0,
+   "base_mc_dd_p95": 166269.0,
+   "mc_p_loss": 0.0005,
    "q_family": 0.0243,
    "nb": 2
   },
@@ -171,6 +174,9 @@
    "base_net_1x": 694357,
    "net_per_lot_1x": 252.2,
    "no_filtering_any": false,
+   "mc_dd_p95": 154948.0,
+   "base_mc_dd_p95": 164152.0,
+   "mc_p_loss": 0.0,
    "q_family": 0.0486,
    "nb": 2
   },
@@ -238,6 +244,9 @@
    "base_net_1x": 396723,
    "net_per_lot_1x": 249.1,
    "no_filtering_any": false,
+   "mc_dd_p95": null,
+   "base_mc_dd_p95": null,
+   "mc_p_loss": null,
    "q_family": 0.9965,
    "nb": 2
   },
@@ -305,6 +314,9 @@
    "base_net_1x": 705822,
    "net_per_lot_1x": 243.4,
    "no_filtering_any": false,
+   "mc_dd_p95": 162071.0,
+   "base_mc_dd_p95": 165644.0,
+   "mc_p_loss": 0.0005,
    "q_family": 0.19575,
    "nb": 2
   },
@@ -372,6 +384,9 @@
    "base_net_1x": 689785,
    "net_per_lot_1x": 239.3,
    "no_filtering_any": false,
+   "mc_dd_p95": 162163.0,
+   "base_mc_dd_p95": 166095.0,
+   "mc_p_loss": 0.0015,
    "q_family": 0.2719285714,
    "nb": 2
   },
@@ -439,6 +454,9 @@
    "base_net_1x": 672809,
    "net_per_lot_1x": 239.3,
    "no_filtering_any": false,
+   "mc_dd_p95": 164070.0,
+   "base_mc_dd_p95": 168923.0,
+   "mc_p_loss": 0.001,
    "q_family": 0.188325,
    "nb": 2
   },
@@ -506,6 +524,9 @@
    "base_net_1x": 709769,
    "net_per_lot_1x": 237.9,
    "no_filtering_any": false,
+   "mc_dd_p95": 170298.0,
+   "base_mc_dd_p95": 168101.0,
+   "mc_p_loss": 0.0015,
    "q_family": 0.30915,
    "nb": 2
   },
@@ -573,6 +594,9 @@
    "base_net_1x": 717453,
    "net_per_lot_1x": 235.8,
    "no_filtering_any": false,
+   "mc_dd_p95": 171538.0,
+   "base_mc_dd_p95": 170196.0,
+   "mc_p_loss": 0.002,
    "q_family": 0.3222064286,
    "nb": 2
   },
@@ -640,6 +664,9 @@
    "base_net_1x": 709668,
    "net_per_lot_1x": 235.9,
    "no_filtering_any": false,
+   "mc_dd_p95": 171211.0,
+   "base_mc_dd_p95": 169367.0,
+   "mc_p_loss": 0.0015,
    "q_family": 0.3109153846,
    "nb": 2
   },
@@ -707,6 +734,9 @@
    "base_net_1x": 733672,
    "net_per_lot_1x": 234.8,
    "no_filtering_any": false,
+   "mc_dd_p95": 170658.0,
+   "base_mc_dd_p95": 175667.0,
+   "mc_p_loss": 0.0015,
    "q_family": 0.30915,
    "nb": 2
   },
@@ -774,6 +804,9 @@
    "base_net_1x": 702507,
    "net_per_lot_1x": 234.4,
    "no_filtering_any": false,
+   "mc_dd_p95": 172409.0,
+   "base_mc_dd_p95": 170493.0,
+   "mc_p_loss": 0.0015,
    "q_family": 0.30915,
    "nb": 2
   },
@@ -841,6 +874,9 @@
    "base_net_1x": 396723,
    "net_per_lot_1x": 233.3,
    "no_filtering_any": false,
+   "mc_dd_p95": null,
+   "base_mc_dd_p95": null,
+   "mc_p_loss": null,
    "q_family": 0.9965,
    "nb": 2
   },
@@ -908,6 +944,9 @@
    "base_net_1x": 718866,
    "net_per_lot_1x": 234.2,
    "no_filtering_any": false,
+   "mc_dd_p95": 172213.0,
+   "base_mc_dd_p95": 173260.0,
+   "mc_p_loss": 0.0015,
    "q_family": 0.30915,
    "nb": 2
   },
@@ -975,6 +1014,9 @@
    "base_net_1x": 698694,
    "net_per_lot_1x": 232.7,
    "no_filtering_any": false,
+   "mc_dd_p95": 176268.0,
+   "base_mc_dd_p95": 173379.0,
+   "mc_p_loss": 0.0015,
    "q_family": 0.30915,
    "nb": 2
   },
@@ -1042,6 +1084,9 @@
    "base_net_1x": 694761,
    "net_per_lot_1x": 232.4,
    "no_filtering_any": false,
+   "mc_dd_p95": 161961.0,
+   "base_mc_dd_p95": 169697.0,
+   "mc_p_loss": 0.0015,
    "q_family": 0.444906,
    "nb": 2
   },
@@ -1109,6 +1154,9 @@
    "base_net_1x": 692905,
    "net_per_lot_1x": 231.8,
    "no_filtering_any": false,
+   "mc_dd_p95": null,
+   "base_mc_dd_p95": null,
+   "mc_p_loss": null,
    "q_family": 0.62289,
    "nb": 2
   },
@@ -1176,6 +1224,9 @@
    "base_net_1x": 705574,
    "net_per_lot_1x": 230.7,
    "no_filtering_any": false,
+   "mc_dd_p95": 170248.0,
+   "base_mc_dd_p95": 166449.0,
+   "mc_p_loss": 0.002,
    "q_family": 0.5669295652,
    "nb": 2
   },
@@ -1243,6 +1294,9 @@
    "base_net_1x": 717279,
    "net_per_lot_1x": 229.5,
    "no_filtering_any": false,
+   "mc_dd_p95": 171308.0,
+   "base_mc_dd_p95": 172011.0,
+   "mc_p_loss": 0.002,
    "q_family": 0.4883895,
    "nb": 2
   },
@@ -1310,6 +1364,9 @@
    "base_net_1x": 709624,
    "net_per_lot_1x": 229.2,
    "no_filtering_any": false,
+   "mc_dd_p95": 173016.0,
+   "base_mc_dd_p95": 172817.0,
+   "mc_p_loss": 0.002,
    "q_family": 0.4883895,
    "nb": 2
   },
@@ -1377,6 +1434,9 @@
    "base_net_1x": 699190,
    "net_per_lot_1x": 227.6,
    "no_filtering_any": false,
+   "mc_dd_p95": 176533.0,
+   "base_mc_dd_p95": 173886.0,
+   "mc_p_loss": 0.001,
    "q_family": 0.4883895,
    "nb": 2
   }
