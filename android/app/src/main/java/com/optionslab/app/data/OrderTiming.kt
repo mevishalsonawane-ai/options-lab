@@ -165,13 +165,15 @@ object OrderTiming {
      * the run's [Trigger] when there is one; the price's age from [exchSec] (the stamp of the tick the order used) or the
      * trigger's. Returns the start time for [answered].
      */
-    suspend fun sending(live: Boolean, exchSec: Long? = null): Long {
+    suspend fun sending(live: Boolean, exchSec: Long? = null,
+                        /** 2 Dec 2026: an exit's order: its decision → sent goes to [OrderSpeed.Step.EXIT_SENT], apart from the entries'. */
+                        exit: Boolean = false): Long {
         val now = System.currentTimeMillis()
         val t = currentCoroutineContext()[Trigger]
         if (t != null) {
             val decided = (if (t.decidedAt > 0L) t.decidedAt else t.startedAt).coerceIn(t.triggerMs, now)
             add(OrderSpeed.Step.SIGNAL_DECISION, live, decided - t.triggerMs, keep = true)
-            add(OrderSpeed.Step.DECISION_SENT, live, now - decided, keep = true)
+            add(if (exit) OrderSpeed.Step.EXIT_SENT else OrderSpeed.Step.DECISION_SENT, live, now - decided, keep = true)
             add(OrderSpeed.Step.SIGNAL_SENT, live, now - t.triggerMs, keep = true)
         }
         val stamp = exchSec?.let { it * 1000 } ?: t?.exchMs

@@ -70,6 +70,32 @@ class ProtectionsLiveTest : RobolectricTest() {
         assertEquals("only the first stop was ever sent", 1, kite.placed.size)
     }
 
+    /**
+     * 2 Dec 2026 (Boss's diagnostics, 1 Dec: "Not protected: Trigger price f..." on NIFTY26D0126050CE; "Protection's order rejected (85
+     * times on 7 days)"): the stop is checked against the price read just before it goes - at or through the last price, nothing is
+     * placed or cancelled (an old stop stays), and the words say why.
+     */
+    @Test fun aStopAtOrNearTheLastPriceIsNotSentAndTheOldStopStays() {
+        kite.login()
+        assertTrue(protect(stop = 90.0, target = null).startsWith("Protected"))
+        val before = runBlocking { Protections.active() }.single()
+        kite.requests.clear()
+        kite.quote("NFO:$sym", 95.0, 94.95, 95.05)
+        val near = runBlocking { Protections.protectLive(sym, "NFO", "NRML", 75, 100.0, 95.0, null, null) }
+        assertTrue(near, near.startsWith("Not protected: $sym is at 95.00 now, at or past the stop of 95.00, so Zerodha would refuse it"))
+        assertTrue(com.optionslab.ira.Rescue.mayRetry(near))
+        kite.quote("NFO:$sym", 80.0, 79.95, 80.05)
+        val through = runBlocking { Protections.protectLive(sym, "NFO", "NRML", 75, 100.0, 90.0, null, null) }
+        assertTrue(through, through.startsWith("Not protected: $sym is at 80.00 now"))
+        assertEquals("nothing placed or cancelled", emptyList<String>(), kite.requests.filter { it.method != "GET" }.map { "${it.method} ${it.path}" })
+        assertTrue(kite.placed.isEmpty())
+        assertEquals("the old stop stays", before, runBlocking { Protections.active() }.single())
+        // One tick over the stop: Zerodha takes it - placed as before (the old one replaced).
+        kite.quote("NFO:$sym", 95.05, 95.0, 95.1)
+        val ok = runBlocking { Protections.protectLive(sym, "NFO", "NRML", 75, 100.0, 95.0, null, null) }
+        assertTrue(ok, ok.startsWith("Protected"))
+    }
+
     @Test fun placesAStopWithALimitAndATarget() {
         kite.login()
         val msg = protect()

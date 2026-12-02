@@ -103,6 +103,22 @@ class OrderSpeedTest {
         assertTrue("Ticks arrive after the exchange's stamp: by 300 ms (typical; network delay and Zerodha's batching, not the phone's clock)" in OrderSpeed.lines(ahead))
     }
 
+    /** 2 Dec 2026 (Boss's diagnostics: "live ds 850/46654/46654ms n5" mixed entries and exits): an exit's decision → sent is said apart. */
+    @Test fun anExitsDecisionToSentIsSaidApartFromTheEntries() {
+        val b = OrderSpeed.Book("2026-12-02")
+        b.add(OrderSpeed.Step.DECISION_SENT, true, 850)
+        b.add(OrderSpeed.Step.EXIT_SENT, true, 46_654)
+        val l = OrderSpeed.lines(b)
+        assertTrue("Live · Decision → order sent: p50 850 ms, p95 850 ms, 1 time" in l, l.toString())
+        assertTrue("Live · Exit decision → order sent: p50 47 s, p95 47 s, 1 time" in l, l.toString())
+        val d = OrderSpeed.diagLine(b)
+        assertTrue("live ds 850/850/850ms n1" in d && "live xs 46654/46654/46654ms n1" in d, d)
+        assertEquals(OrderSpeed.Step.EXIT_SENT, OrderSpeed.Step.of("xs"))
+        // Kept and read back by its key.
+        val back = OrderSpeed.decode(b.encode(), "2026-12-02")
+        assertEquals(listOf(46_654L), back.of(OrderSpeed.Step.EXIT_SENT, true))
+    }
+
     @Test fun theClockIsMeasuredAgainstZerodhasServerWithTheRoundTripAllowedFor() {
         // Sent at 10.000 s, answered at 10.200 s, dated second 10 (its middle 10.500 s): the phone is 400 ms behind.
         assertEquals(-400L, OrderSpeed.offsetFromDate(10_000, 10_200, 10))

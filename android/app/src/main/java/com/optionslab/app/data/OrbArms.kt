@@ -28,6 +28,7 @@ import com.optionslab.engine.orb.SweepRules
 import com.optionslab.ira.DayStop
 import com.optionslab.ira.FlowShadow
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -1388,7 +1389,8 @@ object OrbArms {
         o.put("liveOk", JSONObject(b.liveOk as Map<*, *>))
         b.legs?.let { l -> o.put("legs", JSONObject().put("day", l.day.toString()).put("strike", l.strike).put("expiry", l.expiry.toString())
             .put("ce", contractJson(l.ce)).put("pe", contractJson(l.pe))) }
-        b.range?.let { o.put("range", JSONArray().put(it.first).put(it.second).put(b.rangeDay.toString())) }
+        // (2 Dec 2026: kept only with its day - a range without one would load as nothing anyway.)
+        b.range?.let { r -> b.rangeDay?.let { d -> o.put("range", JSONArray().put(r.first).put(r.second).put(d.toString())) } }
         // Only today's decided bars matter; older days are dropped.
         val day = today().toString()
         o.put("decided", JSONObject().apply { b.decided.filterKeys { it.endsWith(day) }.forEach { (k, v) -> put(k, JSONArray(v.toList())) } })
@@ -2656,6 +2658,14 @@ object OrbArms {
      * One armed arm's decision on this pass, under the arms' lock (its own short hold of it): its verdict kept as its status, and said once to
      * the diagnostics. [bars]: the BANKNIFTY bars the ORB family decides on (null: not read; a Liquidity book reads its own index from [reads]).
      */
+    /**
+     * 2 Dec 2026 (Boss's diagnostics): the opening range a diagnostics line shows on [day] - the ORB family's ([orbFamily]) own, and
+     * only when it was set today ([rangeDay]); null for a Liquidity or Hero book, and for a range kept from an earlier day (the book
+     * keeps the last one it set, which the arms never decide on: they work today's out on every pass). Pure.
+     */
+    internal fun diagRange(range: Pair<Double, Double>?, rangeDay: LocalDate?, orbFamily: Boolean, day: LocalDate): Pair<Double, Double>? =
+        if (!orbFamily) null else range?.takeIf { rangeDay == day }
+
     private suspend fun decideArm(b: Book, arm: Arm, t: LocalDateTime, bars: List<Bar>?, appLive: Boolean?, reads: IndexData.Reads<List<Upstox.Bar>>,
                                   k75: K75Pass) {
         run {
@@ -2665,6 +2675,10 @@ object OrbArms {
             // index when it decides ([liquidityCycle], from [reads]); the ORB family decides on the BANKNIFTY bars above.
             val none = if (arm.liquidity || bars != null) null else IndexData.bookIndex(arm.hero, null)?.let(IndexData::none)
             val s = none ?: runCatching { cycle(b, arm, t, bars.orEmpty(), appLive, reads, k75) }.getOrElse { "error: ${it.message}" }
+            // 2 Dec 2026 (Boss's diagnostics: "no_index_data" at 11:08:43 for every Liquidity book): the bar is not spent by a failed read
+            // (decided again on the next pass), but the next pass could be a minute away, past its fill window. The watch now looks again
+            // within about 10 s for the next minute ([SmartWorkers.nearLevel], a memory post), so the read is tried again inside the window.
+            if (arm.liquidity && IndexData.isNone(s)) runCatching { SmartWorkers.nearLevel(System.currentTimeMillis() + NO_DATA_RETRY_MS) }
             // Liquidity's verdict between its decision bars, kept for Jarvis's words only (a bar's own was kept by its cycle).
             if (arm.liquidity && s != "no_decision_bar") runCatching { noteLiquidity(t, arm.source, s) }
             // Hero's verdict between its decision minutes, kept for Jarvis's words only (a minute's own was kept by its cycle).
@@ -2673,9 +2687,12 @@ object OrbArms {
             if (s != "no_decision_bar" || b.status[arm.source].isNullOrEmpty()) {
                 // Each bar's verdict goes to the diagnostics once (why it did or did not enter), with the range and the bar.
                 if (s != "no_decision_bar" && s != b.status[arm.source]) runCatching {
-                    val last = bars?.lastOrNull()
-                    Diag.record("orb", "${arm.label}: $s" + (b.range?.let { " · range %.1f-%.1f".format(java.util.Locale.ENGLISH, it.second, it.first) } ?: "") +
-                        (last?.let { " · bar ${it.start.toLocalTime()} close %.1f".format(java.util.Locale.ENGLISH, it.close) } ?: "") +
+                    // 2 Dec 2026 (Boss's diagnostics: every Liquidity line showed "range 55279.0-55630.4 · bar 11:10 close 63433.5"): the
+                    // range is the ORB family's BANKNIFTY opening range and is printed only when it is today's ([diagRange]); the bar is
+                    // BANKNIFTY's and is named so, and only on the ORB family's lines (a Liquidity book decides on its own index's chart).
+                    val last = if (arm.liquidity) null else bars?.lastOrNull()
+                    Diag.record("orb", "${arm.label}: $s" + (diagRange(b.range, b.rangeDay, !arm.liquidity && !arm.hero, t.toLocalDate())?.let { " · range %.1f-%.1f".format(java.util.Locale.ENGLISH, it.second, it.first) } ?: "") +
+                        (last?.let { " · BANKNIFTY bar ${it.start.toLocalTime()} close %.1f".format(java.util.Locale.ENGLISH, it.close) } ?: "") +
                         // 14 Oct: Hero's signal reads the straddle's premium, not the index alone (not the default): said.
                         (if (arm.hero) " · ${HeroRules.SIGNAL_SOURCE}" else ""))
                 }
@@ -8653,6 +8670,8 @@ object OrbArms {
 
     /** 19 Nov 2026 (audit batch 2): how long the arms' pass may read the index candles before its decisions, all indices together. */
     internal const val PASS_READ_MS = 10_000L
+    /** 2 Dec 2026: how long the watch keeps its quick looks after a Liquidity book found no index data ([decideArm]). */
+    internal const val NO_DATA_RETRY_MS = 60_000L
     /** 19 Nov 2026 (audit batch 2): the same for a regular stop look's Liquidity index exits. */
     internal const val LOOK_READ_MS = 5_000L
 
@@ -8681,15 +8700,22 @@ object OrbArms {
     private suspend fun prefetchWithin(t: LocalDateTime, unds: Collection<String>, liq: Set<String>, budgetMs: Long): IndexData.Reads<List<Upstox.Bar>> {
         val reads = IndexData.Reads<List<Upstox.Bar>>()
         val end = System.currentTimeMillis() + budgetMs
-        for (u in unds.distinct()) {
-            val left = end - System.currentTimeMillis()
-            val got: Result<List<Upstox.Bar>> = try {
-                if (left <= 0) Result.failure(java.io.IOException("$u: no time left to read its candles this pass"))
-                else kotlinx.coroutines.withTimeoutOrNull(left) { todayMinutes(u, t, quick = true) }?.let { Result.success(it) }
-                    ?: Result.failure(java.io.IOException("$u: its candles did not come within ${budgetMs / 1000} s"))
-            } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { Result.failure(e) }
-            reads.read(u) { got.getOrThrow() }
+        // 2 Dec 2026 (Boss's diagnostics: "Liquidity ...: no_index_data: BANKNIFTY/FINNIFTY/MIDCPNIFTY" for every book at once, 12 times
+        // after 11:00): the indices were read one after another inside the one budget, so one slow read (or an Upstox 429, which waits
+        // 10 s before its retry) left every index after it "no time left" - all books without data in the same pass. They are read side
+        // by side now, each with the whole budget: the same requests, the same deadline, and one index's slow read never starves another.
+        val got: List<Pair<String, Result<List<Upstox.Bar>>>> = kotlinx.coroutines.coroutineScope {
+            unds.distinct().map { u ->
+                async {
+                    val r: Result<List<Upstox.Bar>> = try {
+                        kotlinx.coroutines.withTimeoutOrNull(budgetMs) { todayMinutes(u, t, quick = true) }?.let { Result.success(it) }
+                            ?: Result.failure(java.io.IOException("$u: its candles did not come within ${budgetMs / 1000} s"))
+                    } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { Result.failure(e) }
+                    u to r
+                }
+            }.awaitAll()
         }
+        for ((u, r) in got) reads.read(u) { r.getOrThrow() }
         // (19 Nov 2026, last round: today's candles of every index first, then the earlier sessions with the time left - one index's slow
         // history never leaves the others without today's candles.)
         for (u in unds.distinct()) {

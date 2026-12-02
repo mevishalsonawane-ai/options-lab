@@ -27,6 +27,11 @@ object OrderSpeed {
     enum class Step(val key: String, val label: String) {
         SIGNAL_DECISION("sd", "Signal → decision"),
         DECISION_SENT("ds", "Decision → order sent"),
+        /**
+         * 2 Dec 2026 (Boss's diagnostics: "live ds 850/46654/46654ms n5" could not tell an entry from an exit): an exit's own decision →
+         * sent, apart from the entries' [DECISION_SENT].
+         */
+        EXIT_SENT("xs", "Exit decision → order sent"),
         SENT_ACK("sa", "Order sent → Zerodha's answer"),
         ACK_FILL("af", "Answer → fill known"),
         SIGNAL_SENT("ss", "Signal → order sent"),
@@ -161,7 +166,7 @@ object OrderSpeed {
         (if (s.max != s.p95) " (slowest ${ms(s.max)})" else "") + ", ${s.n} ${if (s.n == 1) "time" else "times"}"
 
     /** The order steps, each mode apart ("Live" / "Paper"), in the order they happen. */
-    private val ORDER_STEPS = listOf(Step.SIGNAL_DECISION, Step.MARGIN_CHECK, Step.DECISION_SENT, Step.STOP_CANCEL, Step.SENT_ACK, Step.ACK_FILL,
+    private val ORDER_STEPS = listOf(Step.SIGNAL_DECISION, Step.MARGIN_CHECK, Step.DECISION_SENT, Step.EXIT_SENT, Step.STOP_CANCEL, Step.SENT_ACK, Step.ACK_FILL,
         Step.SIGNAL_SENT, Step.PRICE_AGE)
 
     /**

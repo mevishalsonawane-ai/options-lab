@@ -88,8 +88,15 @@ class RootUtilitiesCoverageTest {
         assertFailsWith<IllegalArgumentException> { Upstox.monthChunks(d, d.minusDays(1)) }
         assertEquals(listOf(d to d), Upstox.monthChunks(d, d))
         val ch = Upstox.monthChunks(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 3, 10))
-        assertEquals(listOf(LocalDate.of(2026, 1, 1) to LocalDate.of(2026, 1, 31), LocalDate.of(2026, 2, 1) to LocalDate.of(2026, 3, 3),
-            LocalDate.of(2026, 3, 4) to LocalDate.of(2026, 3, 10)), ch)
+        // (2 Dec 2026: never longer than a calendar month - Upstox refused 1 Feb - 3 Mar with "Invalid date range".)
+        assertEquals(listOf(LocalDate.of(2026, 1, 1) to LocalDate.of(2026, 1, 31), LocalDate.of(2026, 2, 1) to LocalDate.of(2026, 3, 1),
+            LocalDate.of(2026, 3, 2) to LocalDate.of(2026, 3, 10)), ch)
+        // Every window Upstox answered on 2 Dec 2026 (to <= from + 1 month), and the 40-day picker read of 15 Mar.
+        for ((lo, hi) in Upstox.monthChunks(LocalDate.of(2026, 1, 30), LocalDate.of(2026, 12, 31)) +
+            Upstox.monthChunks(LocalDate.of(2026, 2, 3), LocalDate.of(2026, 3, 14))) {
+            assertTrue(!hi.isAfter(lo.plusMonths(1)) && !hi.isAfter(lo.plusDays(Upstox.MAX_WINDOW_DAYS)), "$lo .. $hi")
+        }
+        assertEquals(LocalDate.of(2026, 2, 28), Upstox.monthChunks(LocalDate.of(2026, 1, 30), LocalDate.of(2026, 3, 30)).first().second)
 
         val c = Upstox.Contract("NIFTY", d, 23800.5, Right.PE, 65, "NSE_FO|1", "NIFTY26JAN23800PE")
         assertEquals("NIFTY|2026-01-06|23800.5|PE", c.contractId)

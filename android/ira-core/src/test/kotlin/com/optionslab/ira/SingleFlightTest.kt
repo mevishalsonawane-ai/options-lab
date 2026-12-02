@@ -110,4 +110,43 @@ class SingleFlightTest {
         assertEquals(7, got.value)
         assertFalse(got.joined)
     }
+
+    /**
+     * 2 Dec 2026 (Boss's diagnostics: positions read every 1-2 s while Zerodha was slow): a read of another key (another lane) no longer
+     * takes the first key's place - each key's callers still join their own read.
+     */
+    @Test fun aReadOfAnotherKeyNeverTakesTheFirstOnesPlace() = runBlocking {
+        val f = SingleFlight<Int>()
+        val reads = AtomicInteger()
+        val g = CompletableDeferred<Unit>()
+        val a = async(Dispatchers.IO) { f.run("safety", 5_000) { reads.incrementAndGet(); g.await(); 1 } }
+        while (f.inFlightForTest() < 1) delay(5)
+        val b = async(Dispatchers.IO) { f.run("entry", 5_000) { reads.incrementAndGet(); g.await(); 2 } }
+        while (f.inFlightForTest() < 2) delay(5)
+        val c = async(Dispatchers.IO) { f.run("safety", 5_000) { reads.incrementAndGet(); 3 } }
+        assertTrue(withTimeoutOrNull(10_000) { while (f.joins < 1L) delay(5) } != null, "the second safety caller joined")
+        g.complete(Unit)
+        assertEquals(1, a.await().value); assertEquals(2, b.await().value)
+        val got = c.await()
+        assertEquals(1, got.value); assertTrue(got.joined)
+        assertEquals(2, reads.get(), "two reads for three callers")
+        assertEquals(0, f.inFlightForTest(), "nothing kept after the reads ended")
+    }
+
+    /** 2 Dec 2026: a caller arriving 4 s into a slow read joins it when the window is the read's whole budget (5 s). */
+    @Test fun aSlowReadIsJoinedForItsWholeBudget() = runBlocking {
+        var now = 0L
+        val f = SingleFlight<Int> { now }
+        val g = CompletableDeferred<Unit>()
+        val a = async(Dispatchers.IO) { f.run(1L, 5_000) { g.await(); 1 } }
+        while (f.inFlightForTest() < 1) delay(5)
+        now = 4_000
+        val b = async(Dispatchers.IO) { f.run(1L, 5_000) { 2 } }
+        assertTrue(withTimeoutOrNull(10_000) { while (f.joins < 1L) delay(5) } != null)
+        g.complete(Unit)
+        assertEquals(1, a.await().value); assertEquals(1, b.await().value)
+        // A failed read is not kept either: the next ask reads again.
+        assertFailsWith<IOException> { f.run(2L, 5_000) { throw IOException("down") } }
+        assertEquals(5, f.run(2L, 5_000) { 5 }.value)
+    }
 }
