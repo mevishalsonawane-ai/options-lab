@@ -1,0 +1,55 @@
+id: r214-delta-strike
+title: 'R214: buy the highest-delta option among the top 3 by OI (and other delta strike rules) on R51 V3, R72 combo, Liquidity K75'
+family: option-structure
+date: '2026-12-02'
+doc: research/hunt/r214_delta_strike/visual/r214.html
+hypothesis: 'Boss, 2 Dec 2026: at the same entry minute and side, buying the highest-|delta| strike among the top 3 by OI (+/- 5 strikes of ATM, same expiry) instead of 1-ITM beats 1-ITM''s net and keeps
+  its win rate in every block (T1 Apr - Dec 2025, T2 Jan - Jun 2026, T3 Jul - 13 Nov 2026) at 2x, BH q < 0.05, for each of Boss''s three final strategies.'
+data_version: 'R209 E / R211 C / R213 C rows (R202''s trades; 3,014 R51, 2,315 R72, 1,303 Liquidity candidates) with 15 strikes per row from R186ext_nov''s cleaned day stores and the raw lake''s OI (WEEK
+  files); unseen: R210''s 3,621 breadth-kept R51, R211 U''s 2,934 R72, R213 U''s 1,228 Liquidity trades on R211 U''s day stores and lake. S0 reproduces R209 V3, R211 W (1 and 2 lots) and R213 C K75 (591,
+  Rs 1,96,136) exactly; R212 final''s phones reproduced.'
+period:
+  design: 20 Nov 2024 - 13 Nov 2026 (pre-T1, T1, T2, T3), already read by R186 - R213
+  holdout: unseen 2 Aug 2021 - 19 Nov 2024, every rule priced once after results/UNSEEN_READ (frozen best S3_70 named before)
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (each arm''s own break / sweep, unchanged); the option chain only picks the strike: OI at the last print in er-3 .. er-1, 5-minute volume, Black-76 IV and |delta| (r = 0, forward
+  = the index close, time to 15:30 on expiry)'
+model_or_rule: S0 1-ITM; S1 top 3 by OI in +/- 5 strikes, highest |delta|; S1v ranked by 5-minute volume; S1w3 / S1w7 windows +/- 3 / 7; S2 highest |delta| of ATM / 1-ITM / 2-ITM (= 2-ITM whenever the three
+  IVs exist); S3_60 / S3_70 |delta| nearest 0.60 / 0.70; fallback to 1-ITM when OI / IV missing or no fill (counted)
+settings: research/hunt/r214_delta_strike/PREREG.md; E's engines at R186 SLIP2 (levels at SLIP2) and 1x, whole lots, brokerage per order; R72 2/1 lots priced at 2 lots; Liquidity K75 re-walked per rule
+prereg: research/hunt/r214_delta_strike/PREREG.md
+variants_tried: 42
+results:
+  summary: 'No rule meets the goal for any strategy. T1-T3 at 2x, S0 vs S1: R51 V3 1,349 trades 70.3% Rs 2,97,102 vs 71.9% Rs 3,03,727 (T2 / T3 lower net); R72 combo 1,298 trades 73.0% Rs 13,58,343 vs 74.6%
+    Rs 13,08,763; Liquidity K75 591 trades 74.6% Rs 1,96,136 vs 596 trades 73.3% Rs 1,57,935. S1 pays 14 / 15 / 18% more premium a trade. Highest net: S3_70 (mostly 5-ITM, +29 - 31% premium) R51 V3 Rs 3,61,847
+    (69.0%), R72 combo Rs 17,52,853 (71.4%), Liquidity K75 Rs 2,54,541 (68.3%), lower win rates, q >= 0.05. Two phones (Apr 2025 - Nov 2026, S0 rebuilt on E''s premiums: A Rs 18,61,368, B Rs 17,02,266,
+    DD Rs 93,059): all three on S3_70 A Rs 22,48,577, B Rs 21,60,627, DD Rs 1,21,725 (in-sample). Unseen 2021-24 (exit-only versions, read once): R51 V3 S0 -Rs 4,90,384, S1 -Rs 4,29,731, S3_70 -Rs 5,52,257;
+    R72 combo exit S0 -Rs 3,52,240, S1 -Rs 3,84,240, S3_70 -Rs 5,10,217; K75 exit S0 -Rs 56,048, S1 -Rs 47,504, S3_70 -Rs 53,162. Context (today''s arms, APPX): S1 beats S0 on T1-T3 for R51 / R72 (q 0.93)
+    not Liquidity.'
+  costs: 2x primary R186 SLIP2 with levels at SLIP2; 1x SLIP1; dated Zerodha charges on the k-lot quantity; brokerage once per order
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'fail: no rule beats 1-ITM in every block at 2x or 1x; S1 T1-T3 2x / 1x: R51 V3 Rs 3,03,727 / 3,57,505 vs S0 2,97,102 / 3,45,389; R72 combo 13,08,763 / 14,07,260 vs 13,58,343 / 14,47,724; Liquidity
+    K75 1,57,935 / 1,87,449 vs 1,96,136 / 2,21,726'
+  walk_forward: 'fail: the goal is per block (net > S0 and win >= S0 in T1, T2, T3); 0 of 21 strategy rows and 0 of 21 context rows pass; S1 passes 1/3 blocks on R51 V3 (T1), 1/3 on R72 combo (T3), 0/3
+    on Liquidity K75; the rules have no fitted parameter'
+  monte_carlo: 'pass (no worse than S0, not an edge): T1-T3 day P&L, chance of touching half the start Rs 50k / Rs 1L: R51 V3 S1 15.4% / 2.9% vs S0 16.0% / 3.1%; R72 combo S1 25.1% / 9.3% vs 23.6% / 8.7%;
+    Liquidity K75 S1 1.1% / 0.03% vs 1.3% / 0.01%'
+  permutation: 'fail: paired one-sided day sign flip vs S0 (T1-T3): S1 p 0.45 / 0.73 / 0.83 (R51 V3 / R72 combo / Liquidity K75); lowest any row S3_70 on R72 combo p 0.0012; 200 random-strike twins (a random
+    strike of the same OI top 3): S1 beats them on R51 V3 (p 0.015) and R72 combo (p 0.005), not on Liquidity K75 (p 0.29), i.e. picking the deepest of the top 3 beats a random pick of them but not 1-ITM'
+  overfitting: 'fail: BH over 42 rows (7 rules x 3 strategies + 3 context arms), min q 0.0504 (S3_70 on R72 combo, which fails T1 / T2 / T3 win rates); neighbours of S1 (S1v, S1w3, S1w7) beat S0 on T1-T3:
+    R51 V3 2 of 4 (S1, S1w7), R72 combo 1 of 4 (S1w3), Liquidity K75 0 of 4'
+  lookahead: 'pass: robust.scramble_guard on the chooser, every minute from the fill on replaced by noise, 0 of 600 picks changed (200 per universe); test_r214.py 14 pass (causal OI at er-1 .. er-3 only,
+    the fill minute never read, Black-76 IV/delta parity with R213 Y''s phone method, fallback, whole-lot prices)'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: no rule passes; nothing goes to the app'
+notes: 'Research only, nothing changed in the app. IV from the index as the forward reads calls ~13 - 21% above and puts ~8 - 16% below the vendor''s IV in 2024-26 (carry), so S3''s delta targets land deep.
+  SENSEX 2023 has no OI in the lake (unseen SENSEX rows fall back: 276 of 418 R51 rows). R210''s unseen R51 prices came from uncleaned stores: 3,552 of 3,619 S0 rows agree within Rs 1 (R72 / Liquidity unseen
+  exact). Context rows use E''s APPX, not R186''s own engine (R51 Rs 90,688 vs Rs 1,11,318 whole window).'

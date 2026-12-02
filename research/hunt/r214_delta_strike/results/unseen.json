@@ -1,0 +1,1491 @@
+{
+ "read_at": "2026-12-02T13:43:55.000090+00:00",
+ "frozen_best": {
+  "R51V3": "S3_70",
+  "R72C": "S3_70",
+  "LIQK75": "S3_70"
+ },
+ "note": "exit-only versions: R51 V3 with its breadth15 >= 4 keep (R210's rows); R72 the combo's exit at 1 lot (no gate or sizing); Liquidity K75's exit at 1 lot, not re-walked (no gate or skip)",
+ "rows": {
+  "R51V3": {
+   "S0": {
+    "2021": {
+     "trades": 283,
+     "win": 0.5336,
+     "net": -31244,
+     "net_1x": -26624,
+     "max_dd": 50830,
+     "payoff": 0.723
+    },
+    "2022": {
+     "trades": 1007,
+     "win": 0.5472,
+     "net": -134956,
+     "net_1x": -117705,
+     "max_dd": 139696,
+     "payoff": 0.655
+    },
+    "2023": {
+     "trades": 1233,
+     "win": 0.4663,
+     "net": -105676,
+     "net_1x": -92382,
+     "max_dd": 129494,
+     "payoff": 0.916
+    },
+    "2024": {
+     "trades": 1096,
+     "win": 0.4507,
+     "net": -218508,
+     "net_1x": -205982,
+     "max_dd": 236323,
+     "payoff": 0.787
+    },
+    "pooled": {
+     "trades": 3619,
+     "win": 0.4894,
+     "net": -490384,
+     "max_dd": 498267,
+     "payoff": 0.784,
+     "worst_month": [
+      "2022-01",
+      -50474
+     ],
+     "prem_mean": 6629,
+     "adelta_mean": 0.574
+    },
+    "p_vs_s0": 1.0,
+    "fallback": {
+     "own_pick": 3619
+    },
+    "beats_s0_every_year": null
+   },
+   "S1": {
+    "2021": {
+     "trades": 283,
+     "win": 0.5477,
+     "net": -13061,
+     "net_1x": -8478,
+     "max_dd": 39941,
+     "payoff": 0.757
+    },
+    "2022": {
+     "trades": 1007,
+     "win": 0.5303,
+     "net": -69580,
+     "net_1x": -52854,
+     "max_dd": 94360,
+     "payoff": 0.77
+    },
+    "2023": {
+     "trades": 1233,
+     "win": 0.4631,
+     "net": -90903,
+     "net_1x": -77400,
+     "max_dd": 109159,
+     "payoff": 0.952
+    },
+    "2024": {
+     "trades": 1096,
+     "win": 0.4589,
+     "net": -256187,
+     "net_1x": -242635,
+     "max_dd": 276415,
+     "payoff": 0.711
+    },
+    "pooled": {
+     "trades": 3619,
+     "win": 0.4872,
+     "net": -429731,
+     "max_dd": 443022,
+     "payoff": 0.807,
+     "worst_month": [
+      "2024-06",
+      -73330
+     ],
+     "prem_mean": 6895,
+     "adelta_mean": 0.568
+    },
+    "p_vs_s0": 0.13219,
+    "fallback": {
+     "own_pick": 3311,
+     "iv": 17,
+     "oi": 287,
+     "nofill": 4
+    },
+    "beats_s0_every_year": false
+   },
+   "S1v": {
+    "2021": {
+     "trades": 283,
+     "win": 0.5406,
+     "net": -20947,
+     "net_1x": -16459,
+     "max_dd": 36979,
+     "payoff": 0.742
+    },
+    "2022": {
+     "trades": 1008,
+     "win": 0.5278,
+     "net": -127497,
+     "net_1x": -111243,
+     "max_dd": 129762,
+     "payoff": 0.696
+    },
+    "2023": {
+     "trades": 1233,
+     "win": 0.4663,
+     "net": -103882,
+     "net_1x": -90671,
+     "max_dd": 125983,
+     "payoff": 0.915
+    },
+    "2024": {
+     "trades": 1096,
+     "win": 0.4589,
+     "net": -238776,
+     "net_1x": -225811,
+     "max_dd": 257191,
+     "payoff": 0.73
+    },
+    "pooled": {
+     "trades": 3620,
+     "win": 0.487,
+     "net": -491102,
+     "max_dd": 495547,
+     "payoff": 0.779,
+     "worst_month": [
+      "2024-06",
+      -68332
+     ],
+     "prem_mean": 6586,
+     "adelta_mean": 0.565
+    },
+    "p_vs_s0": 0.50125,
+    "fallback": {
+     "own_pick": 3320,
+     "iv": 9,
+     "nofill": 4,
+     "oi": 287
+    },
+    "beats_s0_every_year": false
+   },
+   "S1w3": {
+    "2021": {
+     "trades": 283,
+     "win": 0.5548,
+     "net": -18277,
+     "net_1x": -13566,
+     "max_dd": 38519,
+     "payoff": 0.715
+    },
+    "2022": {
+     "trades": 1008,
+     "win": 0.5427,
+     "net": -97819,
+     "net_1x": -80537,
+     "max_dd": 102553,
+     "payoff": 0.7
+    },
+    "2023": {
+     "trades": 1233,
+     "win": 0.4736,
+     "net": -95157,
+     "net_1x": -81414,
+     "max_dd": 124291,
+     "payoff": 0.911
+    },
+    "2024": {
+     "trades": 1096,
+     "win": 0.4644,
+     "net": -211628,
+     "net_1x": -198159,
+     "max_dd": 231603,
+     "payoff": 0.767
+    },
+    "pooled": {
+     "trades": 3620,
+     "win": 0.4964,
+     "net": -422881,
+     "max_dd": 430555,
+     "payoff": 0.789,
+     "worst_month": [
+      "2024-06",
+      -46400
+     ],
+     "prem_mean": 7022,
+     "adelta_mean": 0.585
+    },
+    "p_vs_s0": 0.06409,
+    "fallback": {
+     "own_pick": 3308,
+     "iv": 15,
+     "oi": 292,
+     "nofill": 5
+    },
+    "beats_s0_every_year": false
+   },
+   "S1w7": {
+    "2021": {
+     "trades": 283,
+     "win": 0.5336,
+     "net": -28370,
+     "net_1x": -23781,
+     "max_dd": 51549,
+     "payoff": 0.726
+    },
+    "2022": {
+     "trades": 1007,
+     "win": 0.5333,
+     "net": -137871,
+     "net_1x": -120606,
+     "max_dd": 144326,
+     "payoff": 0.673
+    },
+    "2023": {
+     "trades": 1233,
+     "win": 0.4631,
+     "net": -91988,
+     "net_1x": -78506,
+     "max_dd": 111672,
+     "payoff": 0.949
+    },
+    "2024": {
+     "trades": 1096,
+     "win": 0.4535,
+     "net": -253631,
+     "net_1x": -240065,
+     "max_dd": 273842,
+     "payoff": 0.729
+    },
+    "pooled": {
+     "trades": 3619,
+     "win": 0.4852,
+     "net": -511860,
+     "max_dd": 521766,
+     "payoff": 0.777,
+     "worst_month": [
+      "2024-06",
+      -77397
+     ],
+     "prem_mean": 6940,
+     "adelta_mean": 0.565
+    },
+    "p_vs_s0": 0.67503,
+    "fallback": {
+     "own_pick": 3228,
+     "iv": 103,
+     "oi": 284,
+     "nofill": 4
+    },
+    "beats_s0_every_year": false
+   },
+   "S2": {
+    "2021": {
+     "trades": 283,
+     "win": 0.5442,
+     "net": -32573,
+     "net_1x": -27399,
+     "max_dd": 44216,
+     "payoff": 0.689
+    },
+    "2022": {
+     "trades": 1008,
+     "win": 0.5546,
+     "net": -226105,
+     "net_1x": -206528,
+     "max_dd": 231591,
+     "payoff": 0.562
+    },
+    "2023": {
+     "trades": 1233,
+     "win": 0.485,
+     "net": -107486,
+     "net_1x": -92109,
+     "max_dd": 141002,
+     "payoff": 0.865
+    },
+    "2024": {
+     "trades": 1096,
+     "win": 0.4699,
+     "net": -236012,
+     "net_1x": -222217,
+     "max_dd": 255539,
+     "payoff": 0.717
+    },
+    "pooled": {
+     "trades": 3620,
+     "win": 0.5044,
+     "net": -602175,
+     "max_dd": 610815,
+     "payoff": 0.709,
+     "worst_month": [
+      "2022-01",
+      -74943
+     ],
+     "prem_mean": 7883,
+     "adelta_mean": 0.64
+    },
+    "p_vs_s0": 0.9817,
+    "fallback": {
+     "own_pick": 3505,
+     "iv": 110,
+     "nofill": 5
+    },
+    "beats_s0_every_year": false
+   },
+   "S3_60": {
+    "2021": {
+     "trades": 283,
+     "win": 0.5406,
+     "net": -25831,
+     "net_1x": -20990,
+     "max_dd": 46123,
+     "payoff": 0.721
+    },
+    "2022": {
+     "trades": 1008,
+     "win": 0.5496,
+     "net": -149453,
+     "net_1x": -130947,
+     "max_dd": 151076,
+     "payoff": 0.635
+    },
+    "2023": {
+     "trades": 1233,
+     "win": 0.4728,
+     "net": -114882,
+     "net_1x": -100955,
+     "max_dd": 142291,
+     "payoff": 0.88
+    },
+    "2024": {
+     "trades": 1096,
+     "win": 0.469,
+     "net": -241589,
+     "net_1x": -227576,
+     "max_dd": 261932,
+     "payoff": 0.711
+    },
+    "pooled": {
+     "trades": 3620,
+     "win": 0.4983,
+     "net": -531756,
+     "max_dd": 537866,
+     "payoff": 0.743,
+     "worst_month": [
+      "2024-06",
+      -67509
+     ],
+     "prem_mean": 7416,
+     "adelta_mean": 0.599
+    },
+    "p_vs_s0": 0.86631,
+    "fallback": {
+     "own_pick": 3603,
+     "nodelta": 4,
+     "nofill": 13
+    },
+    "beats_s0_every_year": false
+   },
+   "S3_70": {
+    "2021": {
+     "trades": 283,
+     "win": 0.5724,
+     "net": -36896,
+     "net_1x": -31001,
+     "max_dd": 53488,
+     "payoff": 0.603
+    },
+    "2022": {
+     "trades": 1008,
+     "win": 0.5635,
+     "net": -171784,
+     "net_1x": -149420,
+     "max_dd": 177133,
+     "payoff": 0.592
+    },
+    "2023": {
+     "trades": 1233,
+     "win": 0.5085,
+     "net": -91718,
+     "net_1x": -74124,
+     "max_dd": 127263,
+     "payoff": 0.817
+    },
+    "2024": {
+     "trades": 1096,
+     "win": 0.4881,
+     "net": -251858,
+     "net_1x": -235026,
+     "max_dd": 276412,
+     "payoff": 0.675
+    },
+    "pooled": {
+     "trades": 3620,
+     "win": 0.5227,
+     "net": -552257,
+     "max_dd": 560215,
+     "payoff": 0.686,
+     "worst_month": [
+      "2024-06",
+      -74362
+     ],
+     "prem_mean": 9572,
+     "adelta_mean": 0.691
+    },
+    "p_vs_s0": 0.87341,
+    "fallback": {
+     "own_pick": 3597,
+     "nodelta": 4,
+     "nofill": 19
+    },
+    "beats_s0_every_year": false
+   }
+  },
+  "R72C": {
+   "S0": {
+    "2021": {
+     "trades": 221,
+     "win": 0.5023,
+     "net": -51150,
+     "net_1x": -47861,
+     "max_dd": 78132,
+     "payoff": 0.737
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.5165,
+     "net": -152571,
+     "net_1x": -133552,
+     "max_dd": 196654,
+     "payoff": 0.776
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.4835,
+     "net": 464,
+     "net_1x": 8279,
+     "max_dd": 75691,
+     "payoff": 1.07
+    },
+    "2024": {
+     "trades": 804,
+     "win": 0.4565,
+     "net": -148982,
+     "net_1x": -140070,
+     "max_dd": 187169,
+     "payoff": 0.908
+    },
+    "pooled": {
+     "trades": 2934,
+     "win": 0.4908,
+     "net": -352240,
+     "max_dd": 382359,
+     "payoff": 0.866,
+     "worst_month": [
+      "2024-01",
+      -56994
+     ],
+     "prem_mean": 7164,
+     "adelta_mean": 0.57
+    },
+    "p_vs_s0": 1.0,
+    "fallback": {
+     "own_pick": 2934
+    },
+    "beats_s0_every_year": null
+   },
+   "S1": {
+    "2021": {
+     "trades": 221,
+     "win": 0.4932,
+     "net": -86251,
+     "net_1x": -82797,
+     "max_dd": 100996,
+     "payoff": 0.619
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.5114,
+     "net": -126988,
+     "net_1x": -108493,
+     "max_dd": 169491,
+     "payoff": 0.809
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.4904,
+     "net": 6256,
+     "net_1x": 14376,
+     "max_dd": 71268,
+     "payoff": 1.055
+    },
+    "2024": {
+     "trades": 804,
+     "win": 0.4764,
+     "net": -177258,
+     "net_1x": -167242,
+     "max_dd": 224298,
+     "payoff": 0.804
+    },
+    "pooled": {
+     "trades": 2934,
+     "win": 0.4952,
+     "net": -384240,
+     "max_dd": 422337,
+     "payoff": 0.834,
+     "worst_month": [
+      "2024-01",
+      -56311
+     ],
+     "prem_mean": 7577,
+     "adelta_mean": 0.573
+    },
+    "p_vs_s0": 0.72563,
+    "fallback": {
+     "own_pick": 2765,
+     "iv": 11,
+     "oi": 154,
+     "nofill": 4
+    },
+    "beats_s0_every_year": false
+   },
+   "S1v": {
+    "2021": {
+     "trades": 221,
+     "win": 0.4977,
+     "net": -66340,
+     "net_1x": -63060,
+     "max_dd": 87769,
+     "payoff": 0.687
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.5106,
+     "net": -153562,
+     "net_1x": -135610,
+     "max_dd": 198976,
+     "payoff": 0.784
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.4848,
+     "net": -1240,
+     "net_1x": 6487,
+     "max_dd": 72428,
+     "payoff": 1.059
+    },
+    "2024": {
+     "trades": 804,
+     "win": 0.4689,
+     "net": -165150,
+     "net_1x": -155869,
+     "max_dd": 206117,
+     "payoff": 0.838
+    },
+    "pooled": {
+     "trades": 2934,
+     "win": 0.4918,
+     "net": -386292,
+     "max_dd": 418500,
+     "payoff": 0.842,
+     "worst_month": [
+      "2024-01",
+      -53966
+     ],
+     "prem_mean": 7117,
+     "adelta_mean": 0.562
+    },
+    "p_vs_s0": 0.76592,
+    "fallback": {
+     "own_pick": 2769,
+     "nofill": 7,
+     "iv": 4,
+     "oi": 154
+    },
+    "beats_s0_every_year": false
+   },
+   "S1w3": {
+    "2021": {
+     "trades": 221,
+     "win": 0.5113,
+     "net": -69541,
+     "net_1x": -66051,
+     "max_dd": 91817,
+     "payoff": 0.648
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.519,
+     "net": -135620,
+     "net_1x": -116466,
+     "max_dd": 177497,
+     "payoff": 0.78
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.4945,
+     "net": -860,
+     "net_1x": 7343,
+     "max_dd": 75003,
+     "payoff": 1.02
+    },
+    "2024": {
+     "trades": 804,
+     "win": 0.4764,
+     "net": -167377,
+     "net_1x": -157618,
+     "max_dd": 209159,
+     "payoff": 0.82
+    },
+    "pooled": {
+     "trades": 2934,
+     "win": 0.5007,
+     "net": -373397,
+     "max_dd": 406235,
+     "payoff": 0.825,
+     "worst_month": [
+      "2024-01",
+      -57380
+     ],
+     "prem_mean": 7662,
+     "adelta_mean": 0.588
+    },
+    "p_vs_s0": 0.68143,
+    "fallback": {
+     "own_pick": 2757,
+     "iv": 10,
+     "nofill": 7,
+     "oi": 160
+    },
+    "beats_s0_every_year": false
+   },
+   "S1w7": {
+    "2021": {
+     "trades": 221,
+     "win": 0.4977,
+     "net": -81716,
+     "net_1x": -78296,
+     "max_dd": 94490,
+     "payoff": 0.613
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.5106,
+     "net": -175176,
+     "net_1x": -156194,
+     "max_dd": 216608,
+     "payoff": 0.768
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.4848,
+     "net": 772,
+     "net_1x": 8913,
+     "max_dd": 70568,
+     "payoff": 1.065
+    },
+    "2024": {
+     "trades": 804,
+     "win": 0.4751,
+     "net": -180764,
+     "net_1x": -170671,
+     "max_dd": 233637,
+     "payoff": 0.805
+    },
+    "pooled": {
+     "trades": 2934,
+     "win": 0.4935,
+     "net": -436884,
+     "max_dd": 481326,
+     "payoff": 0.819,
+     "worst_month": [
+      "2024-01",
+      -56813
+     ],
+     "prem_mean": 7653,
+     "adelta_mean": 0.573
+    },
+    "p_vs_s0": 0.9757,
+    "fallback": {
+     "own_pick": 2672,
+     "iv": 107,
+     "oi": 149,
+     "nofill": 6
+    },
+    "beats_s0_every_year": false
+   },
+   "S2": {
+    "2021": {
+     "trades": 221,
+     "win": 0.5204,
+     "net": -57481,
+     "net_1x": -53778,
+     "max_dd": 77569,
+     "payoff": 0.675
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.5199,
+     "net": -216658,
+     "net_1x": -194988,
+     "max_dd": 266191,
+     "payoff": 0.717
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.511,
+     "net": 9524,
+     "net_1x": 18732,
+     "max_dd": 78864,
+     "payoff": 0.978
+    },
+    "2024": {
+     "trades": 804,
+     "win": 0.4789,
+     "net": -165846,
+     "net_1x": -156014,
+     "max_dd": 215902,
+     "payoff": 0.815
+    },
+    "pooled": {
+     "trades": 2934,
+     "win": 0.5065,
+     "net": -430461,
+     "max_dd": 471204,
+     "payoff": 0.791,
+     "worst_month": [
+      "2024-01",
+      -57041
+     ],
+     "prem_mean": 8440,
+     "adelta_mean": 0.634
+    },
+    "p_vs_s0": 0.9845,
+    "fallback": {
+     "own_pick": 2818,
+     "iv": 108,
+     "nofill": 8
+    },
+    "beats_s0_every_year": false
+   },
+   "S3_60": {
+    "2021": {
+     "trades": 221,
+     "win": 0.4977,
+     "net": -69653,
+     "net_1x": -66087,
+     "max_dd": 85436,
+     "payoff": 0.679
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.5232,
+     "net": -219236,
+     "net_1x": -198598,
+     "max_dd": 262635,
+     "payoff": 0.698
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.489,
+     "net": 2901,
+     "net_1x": 11152,
+     "max_dd": 80045,
+     "payoff": 1.052
+    },
+    "2024": {
+     "trades": 804,
+     "win": 0.4751,
+     "net": -185161,
+     "net_1x": -175174,
+     "max_dd": 230741,
+     "payoff": 0.795
+    },
+    "pooled": {
+     "trades": 2934,
+     "win": 0.4997,
+     "net": -471149,
+     "max_dd": 507266,
+     "payoff": 0.79,
+     "worst_month": [
+      "2024-01",
+      -58703
+     ],
+     "prem_mean": 8046,
+     "adelta_mean": 0.598
+    },
+    "p_vs_s0": 0.9991,
+    "fallback": {
+     "own_pick": 2913,
+     "nofill": 16,
+     "nodelta": 5
+    },
+    "beats_s0_every_year": false
+   },
+   "S3_70": {
+    "2021": {
+     "trades": 221,
+     "win": 0.5339,
+     "net": -60049,
+     "net_1x": -55642,
+     "max_dd": 84833,
+     "payoff": 0.647
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.5427,
+     "net": -236043,
+     "net_1x": -210884,
+     "max_dd": 277956,
+     "payoff": 0.65
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.5248,
+     "net": 1452,
+     "net_1x": 11896,
+     "max_dd": 81928,
+     "payoff": 0.908
+    },
+    "2024": {
+     "trades": 804,
+     "win": 0.5025,
+     "net": -215577,
+     "net_1x": -203398,
+     "max_dd": 257487,
+     "payoff": 0.695
+    },
+    "pooled": {
+     "trades": 2934,
+     "win": 0.5266,
+     "net": -510217,
+     "max_dd": 542890,
+     "payoff": 0.712,
+     "worst_month": [
+      "2024-01",
+      -66920
+     ],
+     "prem_mean": 10316,
+     "adelta_mean": 0.689
+    },
+    "p_vs_s0": 0.9973,
+    "fallback": {
+     "own_pick": 2908,
+     "nofill": 21,
+     "nodelta": 5
+    },
+    "beats_s0_every_year": false
+   }
+  },
+  "LIQK75": {
+   "S0": {
+    "2021": {
+     "trades": 76,
+     "win": 0.5658,
+     "net": 3366,
+     "net_1x": 4599,
+     "max_dd": 7206,
+     "payoff": 0.851
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.5368,
+     "net": -20286,
+     "net_1x": -15792,
+     "max_dd": 35123,
+     "payoff": 0.726
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.4845,
+     "net": -16156,
+     "net_1x": -11574,
+     "max_dd": 41828,
+     "payoff": 0.943
+    },
+    "2024": {
+     "trades": 492,
+     "win": 0.563,
+     "net": -22973,
+     "net_1x": -15991,
+     "max_dd": 45399,
+     "payoff": 0.687
+    },
+    "pooled": {
+     "trades": 1228,
+     "win": 0.5326,
+     "net": -56048,
+     "max_dd": 80789,
+     "payoff": 0.779,
+     "worst_month": [
+      "2024-04",
+      -14020
+     ],
+     "prem_mean": 7035,
+     "adelta_mean": 0.566
+    },
+    "p_vs_s0": 1.0,
+    "fallback": {
+     "own_pick": 1228
+    },
+    "beats_s0_every_year": null
+   },
+   "S1": {
+    "2021": {
+     "trades": 76,
+     "win": 0.6053,
+     "net": 6783,
+     "net_1x": 8188,
+     "max_dd": 4990,
+     "payoff": 0.799
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.5368,
+     "net": -18968,
+     "net_1x": -14340,
+     "max_dd": 36293,
+     "payoff": 0.729
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.4897,
+     "net": -16033,
+     "net_1x": -11106,
+     "max_dd": 40321,
+     "payoff": 0.927
+    },
+    "2024": {
+     "trades": 492,
+     "win": 0.5854,
+     "net": -19285,
+     "net_1x": -11251,
+     "max_dd": 38102,
+     "payoff": 0.645
+    },
+    "pooled": {
+     "trades": 1228,
+     "win": 0.5456,
+     "net": -47504,
+     "max_dd": 68326,
+     "payoff": 0.756,
+     "worst_month": [
+      "2024-11",
+      -15163
+     ],
+     "prem_mean": 8117,
+     "adelta_mean": 0.597
+    },
+    "p_vs_s0": 0.30987,
+    "fallback": {
+     "own_pick": 1210,
+     "iv": 4,
+     "oi": 12,
+     "nofill": 2
+    },
+    "beats_s0_every_year": true
+   },
+   "S1v": {
+    "2021": {
+     "trades": 76,
+     "win": 0.6053,
+     "net": 1469,
+     "net_1x": 2741,
+     "max_dd": 9454,
+     "payoff": 0.68
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.5404,
+     "net": -4944,
+     "net_1x": -590,
+     "max_dd": 24020,
+     "payoff": 0.815
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.482,
+     "net": -15062,
+     "net_1x": -10478,
+     "max_dd": 37784,
+     "payoff": 0.96
+    },
+    "2024": {
+     "trades": 492,
+     "win": 0.5752,
+     "net": -14314,
+     "net_1x": -7057,
+     "max_dd": 38676,
+     "payoff": 0.686
+    },
+    "pooled": {
+     "trades": 1228,
+     "win": 0.5399,
+     "net": -32851,
+     "max_dd": 61372,
+     "payoff": 0.796,
+     "worst_month": [
+      "2024-07",
+      -12668
+     ],
+     "prem_mean": 7237,
+     "adelta_mean": 0.566
+    },
+    "p_vs_s0": 0.07859,
+    "fallback": {
+     "own_pick": 1212,
+     "iv": 3,
+     "oi": 12,
+     "nofill": 1
+    },
+    "beats_s0_every_year": false
+   },
+   "S1w3": {
+    "2021": {
+     "trades": 76,
+     "win": 0.5921,
+     "net": 2813,
+     "net_1x": 4156,
+     "max_dd": 5176,
+     "payoff": 0.752
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.5368,
+     "net": -15501,
+     "net_1x": -10943,
+     "max_dd": 31126,
+     "payoff": 0.756
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.4871,
+     "net": -18810,
+     "net_1x": -13924,
+     "max_dd": 42779,
+     "payoff": 0.917
+    },
+    "2024": {
+     "trades": 492,
+     "win": 0.5874,
+     "net": -17377,
+     "net_1x": -9727,
+     "max_dd": 36904,
+     "payoff": 0.645
+    },
+    "pooled": {
+     "trades": 1228,
+     "win": 0.5448,
+     "net": -48874,
+     "max_dd": 69208,
+     "payoff": 0.756,
+     "worst_month": [
+      "2024-11",
+      -13183
+     ],
+     "prem_mean": 7753,
+     "adelta_mean": 0.593
+    },
+    "p_vs_s0": 0.29727,
+    "fallback": {
+     "own_pick": 1211,
+     "iv": 3,
+     "oi": 14
+    },
+    "beats_s0_every_year": false
+   },
+   "S1w7": {
+    "2021": {
+     "trades": 76,
+     "win": 0.5789,
+     "net": 7583,
+     "net_1x": 9009,
+     "max_dd": 4523,
+     "payoff": 0.914
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.5478,
+     "net": -16355,
+     "net_1x": -11434,
+     "max_dd": 35974,
+     "payoff": 0.716
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.4845,
+     "net": -19416,
+     "net_1x": -14522,
+     "max_dd": 45455,
+     "payoff": 0.922
+    },
+    "2024": {
+     "trades": 492,
+     "win": 0.5874,
+     "net": -13801,
+     "net_1x": -5629,
+     "max_dd": 40633,
+     "payoff": 0.656
+    },
+    "pooled": {
+     "trades": 1228,
+     "win": 0.5456,
+     "net": -41989,
+     "max_dd": 72401,
+     "payoff": 0.764,
+     "worst_month": [
+      "2024-11",
+      -14344
+     ],
+     "prem_mean": 8303,
+     "adelta_mean": 0.601
+    },
+    "p_vs_s0": 0.16898,
+    "fallback": {
+     "own_pick": 1184,
+     "iv": 31,
+     "oi": 11,
+     "nofill": 2
+    },
+    "beats_s0_every_year": false
+   },
+   "S2": {
+    "2021": {
+     "trades": 76,
+     "win": 0.6053,
+     "net": 7778,
+     "net_1x": 9167,
+     "max_dd": 6048,
+     "payoff": 0.813
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.5404,
+     "net": -13391,
+     "net_1x": -8287,
+     "max_dd": 28795,
+     "payoff": 0.763
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.4923,
+     "net": -27998,
+     "net_1x": -22705,
+     "max_dd": 50172,
+     "payoff": 0.847
+    },
+    "2024": {
+     "trades": 492,
+     "win": 0.5915,
+     "net": -18012,
+     "net_1x": -10398,
+     "max_dd": 42418,
+     "payoff": 0.631
+    },
+    "pooled": {
+     "trades": 1228,
+     "win": 0.5497,
+     "net": -51622,
+     "max_dd": 83246,
+     "payoff": 0.739,
+     "worst_month": [
+      "2024-07",
+      -13510
+     ],
+     "prem_mean": 8249,
+     "adelta_mean": 0.628
+    },
+    "p_vs_s0": 0.36936,
+    "fallback": {
+     "own_pick": 1192,
+     "iv": 34,
+     "nofill": 2
+    },
+    "beats_s0_every_year": false
+   },
+   "S3_60": {
+    "2021": {
+     "trades": 76,
+     "win": 0.5921,
+     "net": 5838,
+     "net_1x": 7197,
+     "max_dd": 6531,
+     "payoff": 0.817
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.5441,
+     "net": -28221,
+     "net_1x": -23275,
+     "max_dd": 37415,
+     "payoff": 0.662
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.4794,
+     "net": -23754,
+     "net_1x": -18914,
+     "max_dd": 45201,
+     "payoff": 0.913
+    },
+    "2024": {
+     "trades": 492,
+     "win": 0.5915,
+     "net": -11143,
+     "net_1x": -3315,
+     "max_dd": 37374,
+     "payoff": 0.654
+    },
+    "pooled": {
+     "trades": 1228,
+     "win": 0.5456,
+     "net": -57281,
+     "max_dd": 85047,
+     "payoff": 0.742,
+     "worst_month": [
+      "2024-11",
+      -13645
+     ],
+     "prem_mean": 8030,
+     "adelta_mean": 0.6
+    },
+    "p_vs_s0": 0.55674,
+    "fallback": {
+     "own_pick": 1223,
+     "nodelta": 2,
+     "nofill": 3
+    },
+    "beats_s0_every_year": false
+   },
+   "S3_70": {
+    "2021": {
+     "trades": 76,
+     "win": 0.6316,
+     "net": 3765,
+     "net_1x": 5426,
+     "max_dd": 5410,
+     "payoff": 0.65
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.5404,
+     "net": -26646,
+     "net_1x": -20596,
+     "max_dd": 42996,
+     "payoff": 0.695
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.5103,
+     "net": -19993,
+     "net_1x": -13938,
+     "max_dd": 48460,
+     "payoff": 0.84
+    },
+    "2024": {
+     "trades": 492,
+     "win": 0.5976,
+     "net": -10288,
+     "net_1x": -920,
+     "max_dd": 36150,
+     "payoff": 0.642
+    },
+    "pooled": {
+     "trades": 1228,
+     "win": 0.5594,
+     "net": -53162,
+     "max_dd": 77473,
+     "payoff": 0.713,
+     "worst_month": [
+      "2023-09",
+      -16669
+     ],
+     "prem_mean": 10323,
+     "adelta_mean": 0.691
+    },
+    "p_vs_s0": 0.44976,
+    "fallback": {
+     "own_pick": 1222,
+     "nodelta": 2,
+     "nofill": 4
+    },
+    "beats_s0_every_year": false
+   }
+  }
+ },
+ "coverage": {
+  "R51u": {
+   "BANKNIFTY other": {
+    "rows": 1057,
+    "oi_chain": 1057,
+    "s1_oi_fallback": 0,
+    "s1_iv_fallback": 3,
+    "s2_iv_fallback": 3,
+    "no_time_value_positions": 147
+   },
+   "FINNIFTY other": {
+    "rows": 905,
+    "oi_chain": 895,
+    "s1_oi_fallback": 10,
+    "s1_iv_fallback": 15,
+    "s2_iv_fallback": 99,
+    "no_time_value_positions": 546
+   },
+   "MIDCPNIFTY other": {
+    "rows": 272,
+    "oi_chain": 271,
+    "s1_oi_fallback": 1,
+    "s1_iv_fallback": 1,
+    "s2_iv_fallback": 4,
+    "no_time_value_positions": 103
+   },
+   "NIFTY other": {
+    "rows": 969,
+    "oi_chain": 969,
+    "s1_oi_fallback": 0,
+    "s1_iv_fallback": 0,
+    "s2_iv_fallback": 0,
+    "no_time_value_positions": 512
+   },
+   "SENSEX other": {
+    "rows": 418,
+    "oi_chain": 142,
+    "s1_oi_fallback": 276,
+    "s1_iv_fallback": 0,
+    "s2_iv_fallback": 5,
+    "no_time_value_positions": 124
+   }
+  },
+  "R72u": {
+   "BANKNIFTY other": {
+    "rows": 855,
+    "oi_chain": 854,
+    "s1_oi_fallback": 1,
+    "s1_iv_fallback": 2,
+    "s2_iv_fallback": 2,
+    "no_time_value_positions": 63
+   },
+   "FINNIFTY other": {
+    "rows": 749,
+    "oi_chain": 730,
+    "s1_oi_fallback": 19,
+    "s1_iv_fallback": 6,
+    "s2_iv_fallback": 96,
+    "no_time_value_positions": 426
+   },
+   "MIDCPNIFTY other": {
+    "rows": 226,
+    "oi_chain": 224,
+    "s1_oi_fallback": 2,
+    "s1_iv_fallback": 3,
+    "s2_iv_fallback": 8,
+    "no_time_value_positions": 82
+   },
+   "NIFTY other": {
+    "rows": 857,
+    "oi_chain": 857,
+    "s1_oi_fallback": 0,
+    "s1_iv_fallback": 0,
+    "s2_iv_fallback": 0,
+    "no_time_value_positions": 332
+   },
+   "SENSEX other": {
+    "rows": 247,
+    "oi_chain": 115,
+    "s1_oi_fallback": 132,
+    "s1_iv_fallback": 0,
+    "s2_iv_fallback": 2,
+    "no_time_value_positions": 64
+   }
+  },
+  "LIQu": {
+   "BANKNIFTY other": {
+    "rows": 582,
+    "oi_chain": 582,
+    "s1_oi_fallback": 0,
+    "s1_iv_fallback": 2,
+    "s2_iv_fallback": 2,
+    "no_time_value_positions": 59
+   },
+   "FINNIFTY other": {
+    "rows": 407,
+    "oi_chain": 401,
+    "s1_oi_fallback": 6,
+    "s1_iv_fallback": 2,
+    "s2_iv_fallback": 24,
+    "no_time_value_positions": 252
+   },
+   "MIDCPNIFTY other": {
+    "rows": 239,
+    "oi_chain": 233,
+    "s1_oi_fallback": 6,
+    "s1_iv_fallback": 0,
+    "s2_iv_fallback": 8,
+    "no_time_value_positions": 69
+   }
+  }
+ },
+ "price_parity": {
+  "R51u": {
+   "px_R51u_e209_std_parity": {
+    "R51u LOCK30 1x vs R210 lock_1x (R210: uncleaned stores)": {
+     "max_abs": 7755.350000000002,
+     "nan_same": false,
+     "n": 3619,
+     "within_rs1": 3552,
+     "both": 3619,
+     "sum_ours": -369438,
+     "sum_ref": -390338
+    }
+   },
+   "px_R51u_e209_slip2_parity": {
+    "R51u LOCK30 s2 vs R210 lock_s2 (R210: uncleaned stores)": {
+     "max_abs": 7746.959999999999,
+     "nan_same": false,
+     "n": 3619,
+     "within_rs1": 3552,
+     "both": 3619,
+     "sum_ours": -413881,
+     "sum_ref": -434849
+    }
+   }
+  },
+  "R72u": {
+   "px_R72u_e209_std_parity": {
+    "R72u V3 exit 1x vs U lock_a87b728ef3a8": {
+     "max_abs": 0.0,
+     "nan_same": true,
+     "n": 2934
+    }
+   },
+   "px_R72u_e211_slip2_parity": {},
+   "px_R72u_e209_slip2_parity": {
+    "R72u V3 exit s2 vs U lock_a87b728ef3a8": {
+     "max_abs": 0.0,
+     "nan_same": true,
+     "n": 2934
+    }
+   },
+   "px_R72u_e211_std_parity": {}
+  },
+  "LIQu": {
+   "px_LIQu_e209_std_parity": {
+    "LIQu V3 exit 1x vs U lock_a87b728ef3a8": {
+     "max_abs": 0.0,
+     "nan_same": true,
+     "n": 1228
+    }
+   },
+   "px_LIQu_e209_slip2_parity": {
+    "LIQu V3 exit s2 vs U lock_a87b728ef3a8": {
+     "max_abs": 0.0,
+     "nan_same": true,
+     "n": 1228
+    }
+   },
+   "px_LIQu_e213_all_parity": {}
+  }
+ }
+}

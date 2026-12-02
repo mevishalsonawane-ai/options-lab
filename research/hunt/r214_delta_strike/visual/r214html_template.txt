@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R214 delta strike</title>
+<style>
+:root { color-scheme: light; }
+body { margin: 0; background: #ffffff; }
+.viz-root {
+  --surface: #ffffff; --border: #e4e4e0; --text: #191919; --muted: #666666; --grid: #ececea;
+  --s0: #191919; --rule: #257de0; --best: #f47230; --good: #00a383; --bad: #cc3a3b;
+  --pos-1: #cce3fd; --pos-2: #84b9f3; --pos-3: #338ced; --pos-4: #1b64be; --pos-5: #0e3d7e;
+  --neg-1: #fbd5d5; --neg-2: #f4a3a3; --neg-3: #ec6b6b; --neg-4: #cc3a3b; --neg-5: #8f2223;
+  --empty: #fafaf8;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--surface);
+  padding: 20px 16px; max-width: 1200px; margin: 0 auto; box-sizing: border-box;
+}
+h1 { font-size: 21px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 28px 0 10px; }
+.sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; line-height: 1.45; }
+.card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+.verdict { border: 2px solid var(--text); border-radius: 10px; padding: 6px 16px; font-size: 14px; line-height: 1.5; }
+.verdict li { margin: 6px 0; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; align-items: center; }
+.filters span { font-size: 13px; color: var(--muted); margin-right: 4px; }
+.filters button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.filters button[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 10px 0; }
+.tile { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.tile .n { font-size: 12px; color: var(--muted); }
+.tile .b { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.tile .c { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wrap { overflow-x: auto; }
+table.t { border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; width: 100%; }
+table.t th, table.t td { padding: 5px 7px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+table.t th { font-weight: 600; color: var(--muted); font-size: 11.5px; }
+table.t td:first-child, table.t th:first-child { text-align: left; }
+table.t tr.s0 td { background: #f5f5f3; font-weight: 600; }
+table.t tr.sel td { outline: 2px solid var(--rule); outline-offset: -2px; }
+.up { color: var(--good); } .dn { color: var(--bad); }
+.months { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.month { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px 10px; }
+.month .mh { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+.month .mh span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.dow { font-size: 9px; color: var(--muted); text-align: center; }
+.cell { min-height: 38px; border-radius: 3px; background: var(--empty); position: relative; }
+.cell .d { position: absolute; top: 1px; left: 3px; font-size: 8px; color: var(--muted); }
+.cell .v { position: absolute; bottom: 3px; left: 0; right: 0; text-align: center; font-size: 10px; font-weight: 650;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.2px; color: var(--text); }
+.cell.dark .d { color: #ffffffcc; } .cell.dark .v { color: #fff; }
+.cell.trade:hover { outline: 2px solid var(--text); }
+.scale { display: flex; gap: 2px; align-items: center; font-size: 11px; color: var(--muted); margin: 6px 0 10px; flex-wrap: wrap; }
+.scale i { display: inline-block; width: 20px; height: 11px; border-radius: 3px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+svg text { font-family: inherit; }
+#tip { position: fixed; pointer-events: none; background: #fff; border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px #0002; display: none; z-index: 10; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap; margin: 4px 0; }
+.legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
+.notes { font-size: 13px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 600px) { .cell { min-height: 32px; } .cell .v { font-size: 8.5px; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<h1>R214: buy the highest-delta option among the most liquid strikes?</h1>
+<p class="sub">Boss, 2 Dec 2026: "for the 3 strategies, from the options chain, from top 3 options, we should buy only the options
+whose delta is more, then what will be the results". The signal stays on the index; only the strike bought changes, at the same
+entry minute and side. Prices: E's engines at 2x (R186 SLIP2, levels at SLIP2), real charges, whole lots. Blocks: pre-T1 20 Nov
+2024 - 31 Mar 2025, T1 Apr - Dec 2025, T2 Jan - Jun 2026, T3 Jul - 13 Nov 2026. Research only.</p>
+
+<div class="verdict"><!--VERDICT--></div>
+
+<h2>Pick a strategy and a strike rule</h2>
+<div class="filters" id="fs"><span>Strategy</span></div>
+<div class="filters" id="fr"><span>Rule</span></div>
+<div class="tiles" id="tiles"></div>
+
+<h2>Per block (2x) - <span id="tname"></span></h2>
+<div class="wrap card"><table class="t" id="tbl"></table></div>
+<p class="sub" id="tfoot"></p>
+
+<h2>Premium paid and |delta| at entry, by rule (T1 - T3 trades)</h2>
+<div class="charts"><div class="card"><svg id="cprem" viewBox="0 0 560 260" width="100%"></svg></div>
+<div class="card"><svg id="cdel" viewBox="0 0 560 260" width="100%"></svg></div></div>
+
+<h2>Calendar - <span id="cname"></span></h2>
+<p class="sub">Each box is one trading day (Mon - Fri); the number inside is that day's P&amp;L at 2x in rupees (k = thousands).
+Blank boxes: no trade.</p>
+<div class="scale" id="scale"></div>
+<div class="months" id="months"></div>
+
+<h2>Two phones (R212 final's account: A Rs 1,00,000, B Rs 50,000, lots setting 2, the cash rule, compounding)</h2>
+<div class="filters" id="fp"><span>Phone</span></div>
+<div class="legend" id="plg"></div>
+<div class="card"><svg id="cph" viewBox="0 0 900 300" width="100%"></svg></div>
+<div class="wrap card" style="margin-top:10px"><table class="t" id="ptbl"></table></div>
+
+<h2>Unseen years 2021 - 2024 (read once; exit-only versions)</h2>
+<div class="wrap card"><table class="t" id="utbl"></table></div>
+<p class="sub" id="ufoot"></p>
+
+<h2>Notes</h2>
+<div class="notes"><!--NOTES--></div>
+<div id="tip"></div>
+</div>
+<script>
+const D = /*DATA*/;
+const fmt = x => x == null ? "-" : (x < 0 ? "-" : "") + "Rs " + Math.abs(Math.round(x)).toLocaleString("en-IN");
+const fk = x => { const a = Math.abs(x); const s = x < 0 ? "-" : "+"; return a >= 1000 ? s + (a / 1000).toFixed(a >= 10000 ? 0 : 1) + "k" : s + Math.round(a); };
+const pct = x => x == null ? "-" : (100 * x).toFixed(1) + "%";
+let S = { sid: "R51V3", rule: "S1", phone: "A" };
+const allS = D.main.concat(D.ctx);
+function btns(id, items, key, label) {
+  const el = document.getElementById(id);
+  items.forEach(v => { const b = document.createElement("button"); b.textContent = label(v); b.dataset.v = v;
+    b.onclick = () => { S[key] = v; draw(); }; el.appendChild(b); });
+}
+btns("fs", allS, "sid", v => D.names[v]);
+btns("fr", D.rules, "rule", v => v);
+btns("fp", ["A", "B"], "phone", v => v === "A" ? "A: Rs 1,00,000" : "B: Rs 50,000");
+function press() { document.querySelectorAll(".filters button").forEach(b => {
+  const p = b.parentElement.id; const k = p === "fs" ? "sid" : p === "fr" ? "rule" : "phone"; b.setAttribute("aria-pressed", b.dataset.v === S[k]); }); }
+
+function tiles() {
+  const r = D.res[S.sid][S.rule], z = D.res[S.sid]["S0"], a = r.T1T3, b = z.T1T3;
+  const d = (x, y, money) => { if (x == null || y == null) return ""; const v = x - y; const c = v > 0 ? "up" : v < 0 ? "dn" : "";
+    return `<span class="${c}">${money ? (v >= 0 ? "+" : "") + fmt(v).replace("Rs ", "Rs ") : (v >= 0 ? "+" : "") + (100 * v).toFixed(1) + " pts"}</span> vs S0`; };
+  const t = [["Trades T1 - T3", a.trades, `${b.trades} with S0`], ["Win rate", pct(a.win), d(a.win, b.win, false)],
+    ["Net (2x)", fmt(a.net), d(a.net, b.net, true)], ["Max drawdown", fmt(a.max_dd), `${fmt(b.max_dd)} with S0`],
+    ["Premium per trade", fmt(a.prem_mean), `${fmt(b.prem_mean)} with S0`], ["|delta| at entry", a.adelta_mean == null ? "-" : a.adelta_mean.toFixed(2), `${b.adelta_mean.toFixed(2)} with S0`],
+    ["Paired p vs S0 / BH q", r.p_vs_s0.toFixed(3), r.q == null ? "" : "q " + r.q.toFixed(3)],
+    ["Goal (every block)", r.goal == null ? "baseline" : (r.meets ? "met" : "not met"), r.goal == null ? "" : Object.entries(r.goal).map(([k, v]) => k + (v ? " yes" : " no")).join(", ")]];
+  document.getElementById("tiles").innerHTML = t.map(x => `<div class="tile"><div class="n">${x[0]}</div><div class="b">${x[1]}</div><div class="c">${x[2]}</div></div>`).join("");
+}
+function table() {
+  document.getElementById("tname").textContent = D.names[S.sid];
+  const blocks = ["pre", "T1", "T2", "T3"];
+  let h = "<tr><th>Rule</th>" + blocks.map(b => `<th>${b} trades</th><th>${b} win</th><th>${b} net</th>`).join("") +
+    "<th>T1-T3 net</th><th>1x net</th><th>max DD</th><th>payoff</th><th>worst month</th><th>premium</th><th>prem &gt; 50k / 1L</th><th>|delta|</th><th>p</th><th>q</th><th>goal</th><th>P(half) 50k / 1L</th></tr>";
+  D.rules.forEach(rule => { const r = D.res[S.sid][rule], z = D.res[S.sid]["S0"];
+    const cls = (rule === "S0" ? "s0" : "") + (rule === S.rule ? " sel" : "");
+    const cmp = (b, k) => rule === "S0" || r[b][k] == null ? "" : (r[b][k] > z[b][k] ? "up" : r[b][k] < z[b][k] ? "dn" : "");
+    h += `<tr class="${cls}"><td>${D.ruleTxt[rule]}</td>` + blocks.map(b => r[b].trades ? `<td>${r[b].trades}</td><td class="${cmp(b, "win")}">${pct(r[b].win)}</td><td class="${cmp(b, "net")}">${fmt(r[b].net)}</td>` : "<td>-</td><td>-</td><td>-</td>").join("") +
+      `<td class="${cmp("T1T3", "net")}">${fmt(r.T1T3.net)}</td><td>${fmt(r.T1T3.net_1x)}</td><td>${fmt(r.T1T3.max_dd)}</td><td>${r.T1T3.payoff ?? "-"}</td><td>${r.T1T3.worst_month ? r.T1T3.worst_month[0] + " " + fmt(r.T1T3.worst_month[1]) : "-"}</td>` +
+      `<td>${fmt(r.T1T3.prem_mean)}</td><td>${r.whole.over_50k} / ${r.whole.over_1l}</td><td>${r.T1T3.adelta_mean == null ? "-" : r.T1T3.adelta_mean.toFixed(3)}</td><td>${rule === "S0" ? "-" : r.p_vs_s0.toFixed(3)}</td><td>${r.q == null ? "-" : r.q.toFixed(3)}</td>` +
+      `<td>${r.goal == null ? "-" : (r.meets ? "met" : Object.values(r.goal).filter(x => x).length + "/3 blocks")}</td><td>${pct(r.mc["50000"].p_half)} / ${pct(r.mc["100000"].p_half)}</td></tr>`; });
+  document.getElementById("tbl").innerHTML = h;
+  const tw = D.twins[S.sid], fb = D.res[S.sid][S.rule].fallback;
+  document.getElementById("tfoot").innerHTML = `Green / red: better / worse than S0 in that column. Goal: net above S0 and win rate not below S0 in every block T1, T2, T3, and BH q &lt; 0.05. ` +
+    `S1's 200 random-strike twins (a random strike of the same top 3): real T1 - T3 net ${fmt(tw.real_net)} vs twins' median ${fmt(tw.twin_net_p50)} (p ${tw.p_net}); win p ${tw.p_win}. ` +
+    `This rule's trades by source: ${Object.entries(fb).map(([k, v]) => k.replace("own_pick", "own pick").replace(/^oi$/, "1-ITM, OI missing").replace(/^iv$/, "1-ITM, IV missing").replace("nofill", "1-ITM, no fill").replace("nodelta", "1-ITM, no delta") + " " + v).join(", ")}; ` +
+    `ITM depth bought: ${Object.entries(D.res[S.sid][S.rule].depth).map(([k, v]) => (k > 0 ? k + "-ITM" : k == 0 ? "ATM" : (-k) + "-OTM") + " " + v).join(", ")}.`;
+}
+function bars(id, key, title, f) {
+  const svg = document.getElementById(id), W = 560, H = 260, L = 64, B = 52, T = 26;
+  const vals = D.rules.map(r => D.res[S.sid][r].T1T3[key] || 0), mx = Math.max(...vals) * 1.12 || 1;
+  const bw = (W - L - 10) / vals.length;
+  let s = `<text x="${L}" y="16" font-size="13" font-weight="600">${title} - ${D.names[S.sid]}</text>`;
+  for (let i = 0; i <= 4; i++) { const v = mx * i / 4, y = H - B - (H - B - T) * i / 4;
+    s += `<line x1="${L}" x2="${W - 6}" y1="${y}" y2="${y}" stroke="#ececea"/><text x="${L - 6}" y="${y + 4}" font-size="10" text-anchor="end" fill="#666">${f(v)}</text>`; }
+  vals.forEach((v, i) => { const h = (H - B - T) * v / mx, x = L + i * bw + 6, rule = D.rules[i];
+    const col = rule === "S0" ? "#191919" : rule === S.rule ? "#f47230" : "#257de0";
+    s += `<rect x="${x}" y="${H - B - h}" width="${bw - 12}" height="${h}" rx="3" fill="${col}"/>` +
+      `<text x="${x + (bw - 12) / 2}" y="${H - B - h - 4}" font-size="10" text-anchor="middle">${f(v)}</text>` +
+      `<text x="${x + (bw - 12) / 2}" y="${H - B + 14}" font-size="10" text-anchor="middle" fill="#666">${rule}</text>`; });
+  s += `<text x="${L}" y="${H - 8}" font-size="10" fill="#666">Black: S0 (1-ITM). Orange: the rule picked above. Mean over T1 - T3 trades.</text>`;
+  svg.innerHTML = s;
+}
+function calendar() {
+  document.getElementById("cname").textContent = D.names[S.sid] + ", " + D.ruleTxt[S.rule];
+  const days = D.cal[S.sid][S.rule], keys = Object.keys(days);
+  const vals = keys.map(k => Math.abs(days[k][0])).sort((a, b) => a - b);
+  const q = p => vals.length ? vals[Math.min(vals.length - 1, Math.floor(p * vals.length))] : 1;
+  const cuts = [q(0.2), q(0.4), q(0.6), q(0.8)];
+  const lvl = v => 1 + cuts.filter(c => Math.abs(v) > c).length;
+  document.getElementById("scale").innerHTML = "loss " + [5, 4, 3, 2, 1].map(i => `<i style="background:var(--neg-${i})"></i>`).join("") +
+    "<span style='margin:0 6px'>|</span>" + [1, 2, 3, 4, 5].map(i => `<i style="background:var(--pos-${i})"></i>`).join("") + " profit (fifths of the day sizes)";
+  const first = new Date("2024-11-01T00:00:00Z"), last = new Date("2026-11-30T00:00:00Z");
+  let h = "";
+  for (let m = new Date(first); m <= last; m.setUTCMonth(m.getUTCMonth() + 1)) {
+    const y = m.getUTCFullYear(), mo = m.getUTCMonth(), ym = `${y}-${String(mo + 1).padStart(2, "0")}`;
+    const mk = keys.filter(k => k.startsWith(ym)); if (!mk.length) continue;
+    const tot = mk.reduce((a, k) => a + days[k][0], 0), nt = mk.reduce((a, k) => a + days[k][1], 0);
+    let g = ["Mon", "Tue", "Wed", "Thu", "Fri"].map(x => `<div class="dow">${x}</div>`).join("");
+    const d1 = new Date(Date.UTC(y, mo, 1)); let wd = (d1.getUTCDay() + 6) % 7;
+    const nd = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+    let lead = wd < 5 ? wd : 0; for (let i = 0; i < lead; i++) g += "<div></div>";
+    for (let d = 1; d <= nd; d++) { const dt = new Date(Date.UTC(y, mo, d)), w = (dt.getUTCDay() + 6) % 7; if (w > 4) continue;
+      const k = `${ym}-${String(d).padStart(2, "0")}`, v = days[k];
+      if (v) { const l = lvl(v[0]), c = v[0] >= 0 ? `var(--pos-${l})` : `var(--neg-${l})`;
+        g += `<div class="cell trade${l >= 4 ? " dark" : ""}" style="background:${c}" data-t="${k}: ${fmt(v[0])}, ${v[1]} trade${v[1] > 1 ? "s" : ""}"><span class="d">${d}</span><span class="v">${fk(v[0])}</span></div>`; }
+      else g += `<div class="cell"><span class="d">${d}</span></div>`; }
+    h += `<div class="month"><div class="mh"><b>${m.toLocaleString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })}</b><span>${fmt(tot)} · ${nt} trades</span></div><div class="grid">${g}</div></div>`;
+  }
+  document.getElementById("months").innerHTML = h;
+}
+function phones() {
+  const runs = ["S0", "best_R51V3", "best_R72C", "best_LIQK75", "best_all"], col = { S0: "#191919", best_R51V3: "#00a383", best_R72C: "#8e5bd6", best_LIQK75: "#257de0", best_all: "#f47230" };
+  const lab = r => r === "S0" ? "All three on S0 (1-ITM)" : r === "best_all" ? "All three on their best rule" : D.names[r.slice(5)] + " on " + D.best[r.slice(5)];
+  const svg = document.getElementById("cph"), W = 900, H = 300, L = 70, B = 30, T = 12;
+  const P = runs.map(r => D.phones[`${S.phone}_${r}`]); const all = P.flatMap(p => p.bal);
+  const lo = Math.min(...all, P[0].start), hi = Math.max(...all), n = P[0].bal.length;
+  const X = i => L + (W - L - 10) * i / (n - 1), Y = v => H - B - (H - B - T) * (v - lo) / (hi - lo);
+  let s = "";
+  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4; s += `<line x1="${L}" x2="${W - 6}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ececea"/><text x="${L - 6}" y="${Y(v) + 4}" font-size="10" text-anchor="end" fill="#666">${fmt(v).replace("Rs ", "")}</text>`; }
+  D.phoneDays.forEach((d, i) => { if (d.endsWith("-01") || (i > 0 && d.slice(5, 7) !== D.phoneDays[i - 1].slice(5, 7) && ["01", "04", "07", "10"].includes(d.slice(5, 7)))) s += `<text x="${X(i)}" y="${H - 10}" font-size="10" fill="#666" text-anchor="middle">${d.slice(0, 7)}</text>`; });
+  runs.forEach((r, j) => { const p = P[j]; s += `<polyline fill="none" stroke="${col[r]}" stroke-width="${r === "S0" || r === "best_all" ? 2.2 : 1.2}" points="${p.bal.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ")}"/>`; });
+  svg.innerHTML = s;
+  document.getElementById("plg").innerHTML = runs.map(r => `<span><i style="background:${col[r]}"></i>${lab(r)}</span>`).join("");
+  let h = "<tr><th>Run</th><th>Phone</th><th>Final</th><th>Profit</th><th>Max DD</th><th>DD %</th><th>Lowest</th><th>Worst month</th><th>Trades R51 / R72 / LIQ</th><th>Skipped for cash</th><th>Win</th><th>P(touch half)</th></tr>";
+  ["A", "B"].forEach(ph => runs.forEach(r => { const p = D.phones[`${ph}_${r}`];
+    h += `<tr class="${r === "S0" ? "s0" : ""}"><td>${lab(r)}</td><td>${ph}</td><td>${fmt(p.final)}</td><td>${fmt(p.profit)}</td><td>${fmt(p.max_dd)}</td><td>${p.max_dd_pct}%</td><td>${fmt(p.lowest.balance)} (${p.lowest.day})</td><td>${p.worst_month.month} ${fmt(p.worst_month.pnl)}</td><td>${p.trades.R51} / ${p.trades.R72} / ${p.trades.LIQ}</td><td>${p.skipped.R51} / ${p.skipped.R72} / ${p.skipped.LIQ}</td><td>${p.win}%</td><td>${pct(p.p_half)}</td></tr>`; }));
+  document.getElementById("ptbl").innerHTML = h;
+}
+function unseen() {
+  const U = D.unseen, el = document.getElementById("utbl");
+  if (!U) { el.innerHTML = "<tr><td>Not read yet.</td></tr>"; return; }
+  const yrs = ["2021", "2022", "2023", "2024"];
+  let h = "<tr><th>Strategy / rule</th>" + yrs.map(y => `<th>${y} trades</th><th>${y} win</th><th>${y} net</th>`).join("") + "<th>pooled net</th><th>win</th><th>premium</th><th>|delta|</th><th>p vs S0</th><th>beats S0 every year</th></tr>";
+  D.main.forEach(sid => D.rules.forEach(rule => { const r = U.rows[sid][rule], z = U.rows[sid].S0;
+    const c = (y, k) => rule === "S0" || r[y][k] == null ? "" : (r[y][k] > z[y][k] ? "up" : r[y][k] < z[y][k] ? "dn" : "");
+    h += `<tr class="${rule === "S0" ? "s0" : ""}"><td>${D.names[sid]} · ${rule}${rule === U.frozen_best[sid] ? " (frozen best)" : ""}</td>` + yrs.map(y => r[y].trades ? `<td>${r[y].trades}</td><td class="${c(y, "win")}">${pct(r[y].win)}</td><td class="${c(y, "net")}">${fmt(r[y].net)}</td>` : "<td>-</td><td>-</td><td>-</td>").join("") +
+      `<td>${fmt(r.pooled.net)}</td><td>${pct(r.pooled.win)}</td><td>${fmt(r.pooled.prem_mean)}</td><td>${r.pooled.adelta_mean}</td><td>${rule === "S0" ? "-" : r.p_vs_s0.toFixed(3)}</td><td>${r.beats_s0_every_year == null ? "-" : r.beats_s0_every_year ? "yes" : "no"}</td></tr>`; }));
+  el.innerHTML = h;
+  document.getElementById("ufoot").textContent = `Read once at ${U.read_at}. ${U.note}. 2021 starts 2 Aug (Liquidity) / 1 Sep (R72) / 2 Aug (R51); 2024 ends 19 Nov (31 Oct for R51).`;
+}
+function draw() { press(); tiles(); table(); bars("cprem", "prem_mean", "Premium per trade (Rs)", v => Math.round(v).toLocaleString("en-IN"));
+  bars("cdel", "adelta_mean", "|delta| at entry", v => v.toFixed(2)); calendar(); phones(); unseen(); }
+draw();
+const tip = document.getElementById("tip");
+document.addEventListener("mousemove", e => { const c = e.target.closest(".cell.trade");
+  if (c) { tip.style.display = "block"; tip.textContent = c.dataset.t; tip.style.left = Math.min(e.clientX + 12, innerWidth - 220) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
+  else tip.style.display = "none"; });
+</script>
+</body>
+</html>
