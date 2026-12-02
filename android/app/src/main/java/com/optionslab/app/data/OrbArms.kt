@@ -8702,8 +8702,10 @@ object OrbArms {
         val end = System.currentTimeMillis() + budgetMs
         // 2 Dec 2026 (Boss's diagnostics: "Liquidity ...: no_index_data: BANKNIFTY/FINNIFTY/MIDCPNIFTY" for every book at once, 12 times
         // after 11:00): the indices were read one after another inside the one budget, so one slow read (or an Upstox 429, which waits
-        // 10 s before its retry) left every index after it "no time left" - all books without data in the same pass. They are read side
-        // by side now, each with the whole budget: the same requests, the same deadline, and one index's slow read never starves another.
+        // 10 s before its retry) left every index after it "no time left" - all books without data in the same pass. Each index is read in
+        // a lane of its own now: today's candles, then (a Liquidity index) its earlier sessions with what is left of the same deadline - the
+        // same requests and the same deadline, and one index's slow read never starves another's. Each lane fills its own [IndexData.Reads]
+        // (one index each; the pass's is filled after, on this coroutine).
         val got: List<Pair<String, Result<List<Upstox.Bar>>>> = kotlinx.coroutines.coroutineScope {
             unds.distinct().map { u ->
                 async {
@@ -8711,20 +8713,17 @@ object OrbArms {
                         kotlinx.coroutines.withTimeoutOrNull(budgetMs) { todayMinutes(u, t, quick = true) }?.let { Result.success(it) }
                             ?: Result.failure(java.io.IOException("$u: its candles did not come within ${budgetMs / 1000} s"))
                     } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { Result.failure(e) }
+                    // (19 Nov 2026, last round: today's candles first, then the earlier sessions with the time left.)
+                    val left = end - System.currentTimeMillis()
+                    if (u in liq && r.isSuccess && left > 0) try {
+                        val own = IndexData.Reads<List<Upstox.Bar>>().also { o -> o.read(u) { r.getOrThrow() } }
+                        kotlinx.coroutines.withTimeoutOrNull(left) { liquidityMinutes(t, u, reads = own, quick = true) }
+                    } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { }
                     u to r
                 }
             }.awaitAll()
         }
         for ((u, r) in got) reads.read(u) { r.getOrThrow() }
-        // (19 Nov 2026, last round: today's candles of every index first, then the earlier sessions with the time left - one index's slow
-        // history never leaves the others without today's candles.)
-        for (u in unds.distinct()) {
-            if (u !in liq || reads.failed(u)) continue
-            val left2 = end - System.currentTimeMillis()
-            if (left2 > 0) try {
-                kotlinx.coroutines.withTimeoutOrNull(left2) { liquidityMinutes(t, u, reads = reads, quick = true) }
-            } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { }
-        }
         return reads
     }
 
