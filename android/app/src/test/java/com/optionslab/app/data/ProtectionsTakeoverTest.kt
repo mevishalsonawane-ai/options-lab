@@ -56,18 +56,25 @@ class ProtectionsTakeoverTest : RobolectricTest() {
     private fun tick() = runBlocking { Protections.tick() }
     private fun later() { Market.testClock = MarketClockRule.clockAt(12, 5) }
 
+    /**
+     * (2 Dec 2026, Boss's diagnostics, 1 Dec: a target LIMIT beside the stop is a second sale of the same lots, which Zerodha refuses for
+     * margin - a short): the stop rests at Zerodha again and the target stays the app's own, watched at its level - never a LIMIT beside it.
+     */
     @Test fun anExitThatDidNotGoGetsItsStopAndTargetBack() {
         val p = protect()
+        assertTrue("the target is the app's from the start", p.appTarget); assertEquals(null, p.targetOrderId)
         takeOver(p)
         later()
         kite.requests.clear()
         tick()
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
-        assertEquals(listOf("150", "150"), kite.placed.map { it.form["quantity"] })
-        assertEquals("90.00", kite.placed[0].form["trigger_price"]); assertEquals("130.00", kite.placed[1].form["price"])
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("150"), kite.placed.map { it.form["quantity"] })
+        assertEquals("90.00", kite.placed[0].form["trigger_price"])
         val now = runBlocking { Protections.active() }.single()
         assertTrue(now.stopOrderId != p.stopOrderId && now.stopOrderId != null)
         assertEquals(90.0, now.stop!!, 1e-9)
+        assertEquals("its target kept, watched by the app", 130.0, now.target!!, 1e-9)
+        assertTrue(now.appTarget); assertEquals(null, now.targetOrderId)
         assertTrue(Alerts.posted.any { it.text.contains("rest at Zerodha again") })
         // The next look finds them working: nothing more.
         kite.requests.clear()
@@ -86,7 +93,7 @@ class ProtectionsTakeoverTest : RobolectricTest() {
         assertEquals("kept, waiting", p.id, runBlocking { Protections.active() }.single().id)
         ArmLive.handsBack("NFO", sym)
         tick()
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
     }
 
     @Test fun anExitThatPartFilledGetsItsStopBackForWhatIsLeftOnly() {
@@ -96,7 +103,7 @@ class ProtectionsTakeoverTest : RobolectricTest() {
         later()
         kite.requests.clear()
         tick()
-        assertEquals(listOf("75", "75"), kite.placed.map { it.form["quantity"] })
+        assertEquals(listOf("75"), kite.placed.map { it.form["quantity"] })       // (2 Dec 2026: the stop; the target is the app's)
         assertEquals(75, runBlocking { Protections.active() }.single().qty)
     }
 
@@ -122,7 +129,7 @@ class ProtectionsTakeoverTest : RobolectricTest() {
         later()
         kite.requests.clear()
         tick()
-        assertEquals(listOf("75", "75"), kite.placed.map { it.form["quantity"] })
+        assertEquals(listOf("75"), kite.placed.map { it.form["quantity"] })       // (2 Dec 2026: the stop; the target is the app's)
     }
 
     @Test fun aStopThatCannotBePlacedAgainIsSaidLoudly() {
@@ -135,41 +142,54 @@ class ProtectionsTakeoverTest : RobolectricTest() {
         assertTrue(runBlocking { Protections.active() }.isEmpty())
     }
 
-    /** Not cancelled by the app: a stop cancelled with no reason given (Boss in Kite) is respected, never put back, and said loudly. */
+    /**
+     * Not cancelled by the app: a stop cancelled with no reason given (Boss in Kite) is respected, never put back, and said loudly.
+     * (2 Dec 2026: its target was the app's own, watched only beside its stop - no order of its own rests at Zerodha - so the protection
+     * ends with it, and Boss is told the target is not watched any more either.)
+     */
     @Test fun aStopBossCancelledHimselfIsNotPutBack() {
         val p = protect()
+        assertTrue(p.appTarget)
         runBlocking { Broker.cancel(p.stopOrderId!!) }
         later()
         kite.requests.clear()
         tick()
         assertTrue(kite.placed.isEmpty())
-        assertTrue(Alerts.posted.any { it.kind == Alerts.Kind.ERROR && it.text.contains("It was cancelled by you") })
-        val now = runBlocking { Protections.active() }.single()
-        assertEquals("its target stays (Boss's protection, not the app's own)", p.targetOrderId, now.targetOrderId)
-        assertEquals(null, now.stopOrderId)
-        assertEquals("stop cancelled", now.note)
+        assertTrue(Alerts.posted.any { it.kind == Alerts.Kind.ERROR && it.text.contains("It was cancelled by you") &&
+            it.text.contains("is not watched any more either") })
+        assertTrue("ended: nothing of it rests at Zerodha", runBlocking { Protections.active() }.isEmpty())
+        val ended = runBlocking { Protections.since(0L) }.single { it.id == p.id }
+        assertEquals(null, ended.stopOrderId)
+        assertEquals("stop cancelled", ended.note)
     }
 
-    /** The exchange's cancel, its words naming the exchange, is ended as the exchange's (so an automatic cover may come back). */
+    /**
+     * The exchange's cancel, its words naming the exchange, is ended as the exchange's (so an automatic cover may come back).
+     * (2 Dec 2026: its target was the app's own beside the stop - no order at Zerodha - so the protection ends with the stop, noted as the
+     * exchange's, and nothing is placed or sold.)
+     */
     @Test fun aStopTheExchangeCancelledIsNotedAsTheExchanges() {
         val p = protect()
         kite.reject(p.stopOrderId!!, message = "Cancelled by exchange: circuit limit breached.", status = "CANCELLED")
         later()
+        kite.requests.clear()
         tick()
-        assertEquals(com.optionslab.ira.ManualCoverRule.STOP_BY_EXCHANGE, runBlocking { Protections.active() }.single().note)
+        val ended = runBlocking { Protections.since(0L) }.single { it.id == p.id }
+        assertFalse(ended.active)
+        assertEquals(com.optionslab.ira.ManualCoverRule.STOP_BY_EXCHANGE, ended.note)
         assertFalse(Alerts.posted.any { it.text.contains("cancelled by you") })
         assertTrue(Alerts.posted.any { it.text.contains("was cancelled (Cancelled by exchange: circuit limit breached.)") })
-        assertEquals("not the app's own: its target stays", "OPEN", kite.order(p.targetOrderId!!).status)
+        assertTrue("nothing placed or sold", kite.placed.isEmpty())
     }
 
-    /** R5: a cancel in words the app does not recognise is taken as Boss's: respected, and said loudly. */
+    /** R5: a cancel in words the app does not recognise is taken as Boss's: respected, and said loudly. (2 Dec 2026: ended - its target was the app's.) */
     @Test fun aCancelInUnknownWordsIsTakenAsBosss() {
         val p = protect()
         kite.reject(p.stopOrderId!!, message = "Your order has been cancelled.", status = "CANCELLED")
         later()
         kite.requests.clear()
         tick()
-        assertEquals("stop cancelled", runBlocking { Protections.active() }.single().note)
+        assertEquals("stop cancelled", runBlocking { Protections.since(0L) }.single { it.id == p.id }.note)
         assertTrue(Alerts.posted.any { it.kind == Alerts.Kind.ERROR && it.text.contains("It was cancelled by you") })
         assertTrue("never put back", kite.placed.isEmpty())
     }
@@ -261,8 +281,8 @@ class ProtectionsTakeoverTest : RobolectricTest() {
         Protections.exitFilledFor(ids)
         kite.requests.clear()
         tick()
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
-        assertEquals(listOf("75", "75"), kite.placed.map { it.form["quantity"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
+        assertEquals(listOf("75"), kite.placed.map { it.form["quantity"] })
         assertEquals(75, runBlocking { Protections.active() }.single().qty)
         assertFalse(Alerts.posted.any { it.text.contains("cancelled by you") })
     }
@@ -276,8 +296,8 @@ class ProtectionsTakeoverTest : RobolectricTest() {
             0.05, "NFO", "manual"), exit = true) }                          // filled a moment ago: 75 left
         kite.requests.clear()
         tick()
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
-        assertEquals(listOf("75", "75"), kite.placed.map { it.form["quantity"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
+        assertEquals(listOf("75"), kite.placed.map { it.form["quantity"] })
     }
 
     /** N7: a day GTT deleted for the exit whose placing again fails stays marked, so every later try is made the same careful way. */
@@ -356,8 +376,8 @@ class ProtectionsTakeoverTest : RobolectricTest() {
         tick()
         assertTrue("waits a look for the book", kite.placed.isEmpty())
         repeat(3) { tick() }
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
-        assertEquals(listOf("75", "75"), kite.placed.map { it.form["quantity"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
+        assertEquals(listOf("75"), kite.placed.map { it.form["quantity"] })
     }
 
     /** F2: a day GTT deleted for an exit, nothing held once the trailing fill is counted: asked again, no one-GTT try used up. */

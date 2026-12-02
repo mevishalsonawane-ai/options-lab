@@ -62,6 +62,17 @@ class ProtectionsAuditTest : RobolectricTest() {
 
     private fun working(id: String?) = id != null && kite.order(id).working
 
+    /**
+     * 2 Dec 2026 (Boss's diagnostics, 1 Dec: a target LIMIT beside the stop is a second sale of the same lots, which Zerodha refuses for
+     * margin - a short): whenever a protection's stop rests, its target is the app's own, on every product - no target order at Zerodha.
+     * Protection [id] is still kept with its target 130.00, watched by the app.
+     */
+    private fun targetKept(id: Long) {
+        val now = active().single { it.id == id }
+        assertTrue("its target is the app's", now.appTarget); assertNull("no target order at Zerodha", now.targetOrderId)
+        assertEquals("its target kept", 130.0, now.target!!, 1e-9)
+    }
+
     // ---- item 1: a malformed or partial positions reply is never "flat"; two agreeing reads -----------------------------------------
 
     @Test fun aPositionsReplyWithNoNetListEndsNothing() {
@@ -73,7 +84,7 @@ class ProtectionsAuditTest : RobolectricTest() {
         val now = active().single()
         assertEquals(p.id, now.id)
         assertTrue("its stop still rests", working(p.stopOrderId))
-        assertTrue("its target still rests", working(p.targetOrderId))
+        targetKept(now.id)
     }
 
     @Test fun aPositionsRowWithNoQuantityIsAFailedReadNotAPositionAtZero() {
@@ -175,7 +186,7 @@ class ProtectionsAuditTest : RobolectricTest() {
         kite.extraNetRows = listOf(JSONObject().put("tradingsymbol", sym).put("exchange", "NFO").put("product", "NRML").put("quantity", JSONObject.NULL))
         repeat(3) { tick(); com.optionslab.app.testing.SecondRead.clockOn() }
         assertEquals(p.id, active().single().id)
-        assertTrue(working(p.stopOrderId)); assertTrue(working(p.targetOrderId))
+        assertTrue(working(p.stopOrderId)); targetKept(p.id)
     }
 
     /** Deep review: a look never waits while holding the lock - with four protections closing in one look, Protect gets in at once. */
@@ -233,7 +244,7 @@ class ProtectionsAuditTest : RobolectricTest() {
         kite.positions.clear()                                             // a partial reply: the contract's row missing
         repeat(3) { tick(); at(12, 6 + it) }
         assertEquals(p.id, active().single().id)
-        assertTrue(working(p.stopOrderId)); assertTrue(working(p.targetOrderId))
+        assertTrue(working(p.stopOrderId)); targetKept(p.id)
     }
 
     @Test fun closedEndsOnlyOnASecondAgreeingRead() {
@@ -244,7 +255,7 @@ class ProtectionsAuditTest : RobolectricTest() {
         kite.afterNext("/portfolio/positions") { kite.position(sym, 75, 100.0) }   // ... the look's second read shows it held
         tick()
         assertEquals("one read ends nothing", p.id, active().single().id)
-        assertTrue(working(p.stopOrderId)); assertTrue(working(p.targetOrderId))
+        assertTrue(working(p.stopOrderId)); targetKept(p.id)
         // Sold by hand for real: the look's two separate reads agree, so it ends in that same look, its stop and target cancelled.
         at(12, 6)
         kite.position(sym, 0, 0.0)
@@ -283,17 +294,26 @@ class ProtectionsAuditTest : RobolectricTest() {
         assertTrue("the orders first", gets.indexOf("/orders") < gets.indexOf("/portfolio/positions"))
     }
 
+    /**
+     * (2 Dec 2026: a protection's target is the app's own beside its stop, so a filled stop has no target order left to cancel. The change
+     * at Zerodha is now the first's stop put back after the app took it out for Boss's exit, which did not go: the protection after it
+     * reads the order book again after that order was sent - never acting on a book that misses it.)
+     */
     @Test fun afterAChangeAtZerodhaTheNextProtectionReadsTheBooksAgain() {
         kite.position(sym2, 75, 100.0)
         protect(sym); protect(sym2)
         val first = active().first { it.symbol == sym }
+        Protections.noteTakenOver(listOf(first.stopOrderId!!))
+        runBlocking { Broker.cancel(first.stopOrderId!!) }                 // taken out for Boss's exit, which did not go
         at(12, 5)
-        kite.fill(first.stopOrderId!!)                                     // the first's stop filled: its target is cancelled
         kite.requests.clear()
         tick()
-        val gets = kite.requests.filter { it.method == "GET" }.map { it.path }
-        assertTrue(gets.toString(), gets.count { it == "/orders" } >= 2)
-        assertEquals(1, active().size)
+        val reqs = kite.requests.toList()
+        val sent = reqs.indexOfLast { it.method == "POST" && it.path == "/orders/regular" }
+        assertTrue("the first's stop put back: $reqs", sent >= 0 && reqs[sent].form["tradingsymbol"] == sym)
+        assertTrue("the books read again after it: $reqs", reqs.drop(sent + 1).any { it.method == "GET" && it.path == "/orders" })
+        assertEquals(2, active().size)
+        assertTrue(working(active().first { it.symbol == sym }.stopOrderId))
     }
 
     @Test fun theReadersNeverWaitForALook() = runBlocking {
@@ -317,16 +337,41 @@ class ProtectionsAuditTest : RobolectricTest() {
         val msg = protect(product = "MIS")
         assertTrue(msg, msg.contains(Protections.TARGET_BY_APP))
         assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })
-        // A carried one is not told so (its stop and target rest as two orders, or one GTT).
+        // 2 Dec 2026 (Boss's diagnostics, 1 Dec: a target LIMIT beside a stop is a second sale Zerodha refuses for margin - a short, on any
+        // product): a carried one is told so too - only its stop rests at Zerodha.
         kite.position(sym2, 75, 100.0)
+        kite.requests.clear()
         val carried = protect(sym2)
-        assertFalse(carried, carried.contains(Protections.TARGET_BY_APP))
+        assertTrue(carried, carried.contains(Protections.TARGET_BY_APP))
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })
+        assertTrue(active().single { it.symbol == sym2 }.appTarget)
     }
 
-    /** (22 Nov 2026, B6 review: two resting orders are a carried protection's now - the day GTT off - so it is tested on one.) */
-    @Test fun aTargetThatCannotBeCancelledAfterTheStopFilledIsSaidLoudlyAndTriedAgain() {
-        protect()
+    /**
+     * 2 Dec 2026: a carried protection saved before 2 Dec 2026, its stop AND its target LIMIT both resting at Zerodha (no protection is set
+     * that way any more - its target is the app's whenever its stop rests - but one already saved keeps its orders): its file as that day
+     * wrote it, read after a restart.
+     */
+    private fun protectedBeforeTheCoverRule(): Protections.Item {
+        protect(target = null)
         val p = active().single()
+        val tid = kite.restsInKite(sym, "SELL", 75, 130.0, product = "NRML", tag = "iraprotect")
+        val f = java.io.File(context.noBackupFilesDir, "protections.vault")
+        val saved = JSONArray(String(com.optionslab.app.security.Vault.readFileSteady(f)!!, Charsets.UTF_8))
+        for (i in 0 until saved.length()) saved.getJSONObject(i).takeIf { it.getLong("id") == p.id }?.put("target", 130.0)?.put("targetId", tid)
+        com.optionslab.app.security.Vault.writeFile(f, saved.toString().toByteArray(Charsets.UTF_8))
+        Protections.restartForTest()
+        tick()                                                             // the first look after the restart: both still rest, nothing done
+        assertTrue(working(tid))
+        return active().single().also { assertEquals(tid, it.targetOrderId); assertFalse(it.appTarget) }
+    }
+
+    /**
+     * (22 Nov 2026, B6 review: two resting orders are a carried protection's now - the day GTT off - so it is tested on one.)
+     * (2 Dec 2026: on one saved before 2 Dec - new protections never rest a target beside their stop.)
+     */
+    @Test fun aTargetThatCannotBeCancelledAfterTheStopFilledIsSaidLoudlyAndTriedAgain() {
+        val p = protectedBeforeTheCoverRule()
         at(12, 5)
         kite.fill(p.stopOrderId!!)
         kite.cancelsLost = 4                                               // the look's three tries, and the next look's one, are lost
@@ -365,22 +410,39 @@ class ProtectionsAuditTest : RobolectricTest() {
         assertEquals(75, active().single().qty)
     }
 
-    /** Review: a bracket's or news trade's stop straight after its fill is never refused on a positions read that trails the fill. */
+    private fun sells() = kite.placed.filter { it.form["transaction_type"] == "SELL" }
+
+    /**
+     * Review: a bracket's or news trade's stop straight after its fill is never refused on a positions read that trails the fill.
+     * 2 Dec 2026 (Boss: "a positions read failure must mean no sell"): the fill is credited only when Zerodha's order book shows the BUY
+     * filled (and the positions row's day buys do not count it yet); a read that fails places nothing - recheck or not.
+     */
     @Test fun aFreshFillsStopIsPlacedEvenWhileThePositionsTrailIt() {
-        kite.position(sym, 0, 0.0)                                         // Zerodha's positions not showing the fill yet
+        kite.positions.clear()
+        kite.boughtInKite(sym, 75, 100.0, product = "NRML")                 // filled: COMPLETE in the order book ...
+        kite.position(sym, 0, 0.0); kite.dayBought.clear()                 // ... Zerodha's positions not showing it yet
         val msg = runBlocking { Protections.protectLive(sym, "NFO", "NRML", 75, 100.0, 90.0, null, 130.0, recheck = false) }
         assertTrue(msg, msg.startsWith("Protected"))
-        assertTrue(kite.placed.any { it.form["order_type"] == "SL" && it.form["quantity"] == "75" } || kite.gtts.isNotEmpty())
-        kite.down += "/portfolio/positions"                                // nor on a read that fails
+        assertEquals(listOf("SL" to "75"), sells().map { it.form["order_type"] to it.form["quantity"] })
+        kite.requests.clear()
+        kite.position(sym2, 75, 100.0)
+        kite.down += "/portfolio/positions"                                // but never on a positions read that fails
         val msg2 = runBlocking { Protections.protectLive(sym2, "NFO", "NRML", 75, 100.0, 90.0, null, null, recheck = false) }
-        assertTrue(msg2, msg2.startsWith("Protected"))
+        assertTrue(msg2, msg2.startsWith("Not protected"))
+        assertTrue("no sale sent", sells().isEmpty())
     }
 
-    /** Every other caller (no recheck) as before: a position the positions read does not show yet still gets its stop. */
-    @Test fun withoutARecheckThePositionIsNotReadFirst() {
+    /**
+     * Every other caller (no recheck): 2 Dec 2026 (Boss's diagnostics, 1 Dec: protections' SELLs of options he did not hold, refused by
+     * Zerodha for margin - naked shorts) - what is held is read fresh before every protection's sale all the same: nothing held and no
+     * fill in the order book, nothing is sent.
+     */
+    @Test fun withoutARecheckWhatIsHeldIsStillReadFirst() {
         kite.position(sym, 0, 0.0)
         val msg = runBlocking { Protections.protectLive(sym, "NFO", "NRML", 75, 100.0, 90.0, null, null) }
-        assertTrue(msg, msg.startsWith("Protected"))
+        assertTrue(msg, msg.startsWith("Not protected"))
+        assertTrue("no sale sent", sells().isEmpty())
+        assertTrue(active().isEmpty())
     }
 
     @Test fun bossesProtectWithThePositionsUnreadPlacesNothing() {
