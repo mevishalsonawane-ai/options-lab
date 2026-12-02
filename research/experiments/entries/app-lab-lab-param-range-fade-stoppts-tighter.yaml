@@ -1,0 +1,28 @@
+id: app-lab-lab-param-range-fade-stoppts-tighter
+title: 'Phone strategy lab: Range Fade with a tighter stop'
+family: patterns-indicators
+date: '2026-11-05'
+doc: research/app_lessons/2026-11-05.md
+hypothesis: Range Fade with a tighter stop passes the forge's gates (walk-forward,
+  random twin, false-discovery check) more often than not.
+data_version: the phone's stored days (lessons bundle 2026-11-05, app 1.0.0)
+period:
+  design: 2026-10-13 .. 2026-10-19
+instruments:
+- BANKNIFTY
+features:
+- range_fade
+- variant
+- stoppts
+model_or_rule: StrategyForge / VariantLab on the phone
+settings: the phone's strategy lab (ira-core StrategyForge)
+prereg: null
+variants_tried: 4
+results:
+  summary: passed 0 of 4 lab tests (weak).
+  costs: paper costs plus half a spread (the forge's backtest)
+holdout_read: null
+verdict: inconclusive
+backfilled: false
+notes: Written by research/knowledge/import_app_lessons.py from the phone's lessons;
+  refreshed on each import.

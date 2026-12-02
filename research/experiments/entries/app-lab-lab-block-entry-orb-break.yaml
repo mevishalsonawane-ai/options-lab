@@ -1,0 +1,27 @@
+id: app-lab-lab-block-entry-orb-break
+title: 'Phone strategy lab: Ideas using ORB break'
+family: orb
+date: '2026-11-05'
+doc: research/app_lessons/2026-11-05.md
+hypothesis: Ideas using ORB break passes the forge's gates (walk-forward, random twin,
+  false-discovery check) more often than not.
+data_version: the phone's stored days (lessons bundle 2026-11-05, app 1.0.0)
+period:
+  design: 2026-10-11 .. 2026-11-05
+instruments:
+- BANKNIFTY
+features:
+- orb
+- break
+model_or_rule: StrategyForge / VariantLab on the phone
+settings: the phone's strategy lab (ira-core StrategyForge)
+prereg: null
+variants_tried: 47
+results:
+  summary: passed 0 of 47 lab tests (strong).
+  costs: paper costs plus half a spread (the forge's backtest)
+holdout_read: null
+verdict: rejected
+backfilled: false
+notes: Written by research/knowledge/import_app_lessons.py from the phone's lessons;
+  refreshed on each import.
