@@ -144,15 +144,23 @@ object Broker {
      * its way (started at most [SHARE_MS] ago, with no order, change or cancel since) waits for that one. Nothing is kept
      * after a read ends ([com.optionslab.ira.SingleFlight]), so no caller gets an older answer than it would have.
      */
-    const val SHARE_MS = READ_BUDGET_MS
-    // (2 Dec 2026: it was 2 s, shorter than a read's own 5 s budget, so while Zerodha was slow a caller arriving 2-5 s into a read sent
-    // another beside it - a request every 1-2 s. A read started after the caller's last change is joined for as long as it may run.)
+    const val SHARE_MS = 2_000L
+
+    /**
+     * 2 Dec 2026 (Boss's diagnostics: positions read every 1-2 s while Zerodha was slow): how long a read on its way is joined, by the
+     * caller's lane. A stop's or an exit's (SAFETY, EXIT) [SHARE_MS], as before - one stuck connection never fails their looks for longer.
+     * Every other lane, the read's whole budget ([READ_BUDGET_MS]): 2 s was shorter than a read's own 5 s, so a caller arriving 2-5 s
+     * into a slow read sent another beside it. A read started after the caller's last change is the only one ever joined (the key).
+     */
+    private suspend fun shareWindow(): Long =
+        if (breakerPriority(kotlinx.coroutines.currentCoroutineContext()) &&
+            kotlinx.coroutines.currentCoroutineContext()[Lane] != null) SHARE_MS else READ_BUDGET_MS
 
     /**
      * 2 Dec 2026 (Boss's diagnostics: one outage multiplied the reads): the reads held back while their endpoint does not answer
      * ([com.optionslab.ira.ReadBreaker]). Only the entries' and the analysis lanes' reads ([breakerPriority]). Off in JVM tests unless a test turns it on ([breakerInTests]).
      */
-    private val readBreaker = com.optionslab.ira.ReadBreaker()
+    private val readBreaker = com.optionslab.ira.ReadBreaker { breakerNowForTest ?: System.currentTimeMillis() }
     @Volatile internal var breakerInTests = false
 
     /** The account reads the breaker covers (never a quote: a paper exit's price is read in the entries' lane). */
@@ -173,8 +181,23 @@ object Broker {
     internal fun breakerPriority(ctx: kotlin.coroutines.CoroutineContext): Boolean =
         ctx[Lane]?.priority.let { it != com.optionslab.ira.RateGate.Priority.ENTRY && it != com.optionslab.ira.RateGate.Priority.ANALYSIS }
 
+    /**
+     * 2 Dec 2026: the read breaker asked for [path] in the CALLER's own context - for a shared read, before it joins or starts one, so a
+     * caller that may never be held back (no lane, SAFETY, EXIT) never gets the refusal of a lower lane's read it joined. Throws the
+     * refusal (a failure, nothing sent); returns when the read may go.
+     */
+    private suspend fun breakerGate(path: String) {
+        val key = breakerKey("GET", path, null) ?: return
+        readBreaker.allow(key, breakerPriority(kotlinx.coroutines.currentCoroutineContext()))?.let { left ->
+            throw IOException("Zerodha did not answer $key just now; the next try is in ${(left + 999) / 1000} s (a stop's or an exit's read still goes)")
+        }
+    }
+
+    /** TEST ONLY: the breaker's clock (null: the wall clock). */
+    @Volatile internal var breakerNowForTest: Long? = null
+
     /** TEST ONLY: the breaker closed again. */
-    internal fun resetBreakerForTest() { breakerInTests = false; readBreaker.clear() }
+    internal fun resetBreakerForTest() { breakerInTests = false; breakerNowForTest = null; readBreaker.clear() }
     private val positionsShared = com.optionslab.ira.SingleFlight<Positions>()
     private val ordersShared = com.optionslab.ira.SingleFlight<List<OrderRow>>()
     private val fundsShared = com.optionslab.ira.SingleFlight<Funds>()
@@ -537,7 +560,9 @@ object Broker {
      * through the static-IP relay. No header, token or key is ever read here.
      */
     private suspend fun call(method: String, path: String, body: String? = null, auth: Boolean = true, raw: Boolean = false,
-                             json: Boolean = false, viaRelay: Boolean = false, readOnly: Boolean = false, budgetMs: Long? = null): Any {
+                             json: Boolean = false, viaRelay: Boolean = false, readOnly: Boolean = false, budgetMs: Long? = null,
+                             /** 2 Dec 2026: the caller already asked the read breaker in its own context ([breakerGate]): a shared read's. */
+                             gated: Boolean = false): Any {
         val t0 = System.currentTimeMillis()
         // [readOnly]: a POST that only reads (Zerodha's contract note): sent direct like a GET, and it changes nothing,
         // so no kept read is dropped and no diary line is written for it unless it fails.
@@ -555,9 +580,7 @@ object Broker {
         // in the entries' or the analysis lane ([breakerPriority]); a stop's, an exit's or any other read always goes. An order's own poll
         // ([budgetMs]) and the quotes never wait on it.
         val brk = breakerKey(method, path, budgetMs)
-        if (brk != null) readBreaker.allow(brk, breakerPriority(kotlinx.coroutines.currentCoroutineContext()))?.let { left ->
-            throw IOException("Zerodha did not answer $brk just now; the next try is in ${(left + 999) / 1000} s (a stop's or an exit's read still goes)")
-        }
+        if (brk != null && !gated) breakerGate(brk)
         return try {
             callInner(method, path, body, auth, raw, json, viaRelay, readOnly, budgetMs).also { r ->
                 if (brk != null) readBreaker.answered(brk)
@@ -1076,8 +1099,9 @@ object Broker {
 
     suspend fun funds(): Funds {
         // Workers asking at once share one read ([SHARE_MS]); kept and published with when that read began.
-        val r = fundsShared.run(shareKey(writes.get()), SHARE_MS, shareContext()) {
-            val eq = (call("GET", "/user/margins") as JSONObject).getJSONObject("equity")
+        breakerGate("/user/margins")
+        val r = fundsShared.run(shareKey(writes.get()), shareWindow(), shareContext()) {
+            val eq = (call("GET", "/user/margins", gated = true) as JSONObject).getJSONObject("equity")
             val a = eq.optJSONObject("available") ?: JSONObject()
             val u = eq.optJSONObject("utilised") ?: JSONObject()
             Funds(a.optDouble("live_balance", a.optDouble("cash", 0.0)), u.optDouble("debits", 0.0), eq.optDouble("net", 0.0),
@@ -1274,8 +1298,9 @@ object Broker {
         val at = passBook.now()
         val gen = writes.get()
         // Workers asking at once share one read (10 Oct, [SHARE_MS]): never one begun before an order, change or cancel.
-        val r = positionsShared.run(shareKey(gen), SHARE_MS, shareContext()) {
-            val d = call("GET", "/portfolio/positions") as JSONObject
+        breakerGate("/portfolio/positions")
+        val r = positionsShared.run(shareKey(gen), shareWindow(), shareContext()) {
+            val d = call("GET", "/portfolio/positions", gated = true) as JSONObject
             // 20 Nov 2026 (audit: a malformed positions reply was read as "no positions"): a reply without its "net" list is a failed
             // read (thrown), never an empty account. A malformed row is left out and named ([netRows]); the rest is read as ever.
             val net = d.optJSONArray("net") ?: throw java.io.IOException("Zerodha's positions reply had no net list")
@@ -1324,8 +1349,9 @@ object Broker {
     suspend fun orders(fresh: Boolean = false): List<OrderRow> {
         val gen = writes.get()
         // Workers asking at once share one read (10 Oct, [SHARE_MS]): never one begun before an order, change or cancel.
-        val r = ordersShared.run(shareKey(gen), if (fresh) 0L else SHARE_MS, shareContext()) {
-            rows(call("GET", "/orders") as JSONArray).map(::orderRow).sortedByDescending { it.placedAt }
+        breakerGate("/orders")
+        val r = ordersShared.run(shareKey(gen), if (fresh) 0L else shareWindow(), shareContext()) {
+            rows(call("GET", "/orders", gated = true) as JSONArray).map(::orderRow).sortedByDescending { it.placedAt }
         }
         val list = r.value
         // 20 Oct, enhancement round 2: the exits sent from here that this read shows are ticked off (memory only).
@@ -1410,6 +1436,16 @@ object Broker {
         if (rest.isEmpty()) return streamed
         // B5-D: [lane] when the caller says so (an exit's read: SAFETY); else the caller's own, as before.
         return streamed + (if (lane == null) quotesRest(rest) else kotlinx.coroutines.withContext(Lane(lane)) { quotesRest(rest) })
+    }
+
+    /**
+     * 2 Dec 2026 (review): [key]'s last TRADED price as Zerodha checks a stop's trigger against it - a fresh stream tick, else Zerodha's
+     * quote call in the stop lane; never a stale tick and never the book's bid in its place ([stopQuotes] gives that for judging a stop).
+     * Null: not known now.
+     */
+    internal suspend fun lastTradedNow(key: String): Double? {
+        tokenOf(key)?.let { KiteStream.freshTick(it) }?.last?.takeIf { it > 0 }?.let { return it }
+        return kotlinx.coroutines.withContext(Lane(com.optionslab.ira.RateGate.Priority.SAFETY)) { quotesRest(listOf(key)) }[key]?.last?.takeIf { it > 0 }
     }
 
     /**

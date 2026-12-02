@@ -404,13 +404,14 @@ object Protections {
 
     /**
      * 2 Dec 2026: why a stop at [s0] for [symbol] (a long's sell stop for [dir] +1, a short's buy stop for -1) would be refused now - the
-     * last price, read now (a streamed tick, else Zerodha's quote, in the stop lane; at most [STOP_ROOM_QUOTE_MS]), at or through the
+     * last traded price, read now ([Broker.lastTradedNow]: a fresh streamed tick, else Zerodha's quote; at most [STOP_ROOM_QUOTE_MS]), at or through the
      * stop ([com.optionslab.ira.Rescue.tooClose]) - or null (under it, no stop asked, or the price not read).
      */
     internal suspend fun stopTooClose(exchange: String, symbol: String, dir: Int, s0: Double?): String? {
         if (s0 == null) return null
         val key = "$exchange:$symbol"
-        val last = runCatching { Broker.within(STOP_ROOM_QUOTE_MS) { Broker.stopQuotes(listOf(key))[key]?.last } }.getOrNull()
+        // (Review: the raw last traded price Zerodha checks the trigger against - never a stale tick, never the book's bid in its place.)
+        val last = runCatching { Broker.within(STOP_ROOM_QUOTE_MS) { Broker.lastTradedNow(key) } }.getOrNull()
         if (!com.optionslab.ira.Rescue.tooClose(dir, last, s0)) return null
         return "Not protected: $symbol is at %.2f now, at or past the stop of %.2f, so Zerodha would refuse it (a %s stop's trigger must be %s the last traded price). "
             .format(java.util.Locale.ENGLISH, last, s0, if (dir > 0) "sell" else "buy", if (dir > 0) "under" else "over") +

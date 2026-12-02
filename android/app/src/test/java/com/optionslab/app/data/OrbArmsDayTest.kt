@@ -163,10 +163,6 @@ class OrbArmsDayTest : RobolectricTest() {
     // ---- the day ------------------------------------------------------------------------------------
 
     /**
-     * 20 Oct, review: the ORB pass's own "index" stream set replaced the one the stream starts with, so with no arm armed
-     * NIFTY, BANKNIFTY and VIX were dropped from the stream (and with one armed, the other two). Now they always stay.
-     */
-    /**
      * 2 Dec 2026 (Boss's diagnostics: every Liquidity line showed "range 55279.0-55630.4 · bar 11:10 close 63433.5" - an ORB range of an
      * older day, BANKNIFTY at about 63,400): a diagnostics line shows the ORB family's range only when it was set today, never on a
      * Liquidity or Hero book's line.
@@ -181,6 +177,10 @@ class OrbArmsDayTest : RobolectricTest() {
         assertNull("none set", OrbArms.diagRange(null, today, orbFamily = true, day = today))
     }
 
+    /**
+     * 20 Oct, review: the ORB pass's own "index" stream set replaced the one the stream starts with, so with no arm armed
+     * NIFTY, BANKNIFTY and VIX were dropped from the stream (and with one armed, the other two). Now they always stay.
+     */
     @Test fun thePassNeverDropsTheStreamsIndices() {
         tick(LocalTime.of(9, 50))
         assertTrue("nothing armed: ${KiteStream.followed()}", KiteStream.followed().containsAll(KiteStream.INDEX_TOKENS))

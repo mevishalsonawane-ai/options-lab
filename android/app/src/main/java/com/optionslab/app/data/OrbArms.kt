@@ -2655,10 +2655,6 @@ object OrbArms {
     }
 
     /**
-     * One armed arm's decision on this pass, under the arms' lock (its own short hold of it): its verdict kept as its status, and said once to
-     * the diagnostics. [bars]: the BANKNIFTY bars the ORB family decides on (null: not read; a Liquidity book reads its own index from [reads]).
-     */
-    /**
      * 2 Dec 2026 (Boss's diagnostics): the opening range a diagnostics line shows on [day] - the ORB family's ([orbFamily]) own, and
      * only when it was set today ([rangeDay]); null for a Liquidity or Hero book, and for a range kept from an earlier day (the book
      * keeps the last one it set, which the arms never decide on: they work today's out on every pass). Pure.
@@ -2666,6 +2662,10 @@ object OrbArms {
     internal fun diagRange(range: Pair<Double, Double>?, rangeDay: LocalDate?, orbFamily: Boolean, day: LocalDate): Pair<Double, Double>? =
         if (!orbFamily) null else range?.takeIf { rangeDay == day }
 
+    /**
+     * One armed arm's decision on this pass, under the arms' lock (its own short hold of it): its verdict kept as its status, and said once to
+     * the diagnostics. [bars]: the BANKNIFTY bars the ORB family decides on (null: not read; a Liquidity book reads its own index from [reads]).
+     */
     private suspend fun decideArm(b: Book, arm: Arm, t: LocalDateTime, bars: List<Bar>?, appLive: Boolean?, reads: IndexData.Reads<List<Upstox.Bar>>,
                                   k75: K75Pass) {
         run {

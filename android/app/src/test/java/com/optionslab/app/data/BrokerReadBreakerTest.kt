@@ -25,7 +25,7 @@ class BrokerReadBreakerTest : RobolectricTest() {
     private lateinit var kite: FakeKite
     private val pos = "/portfolio/positions"
 
-    @Before fun up() { kite = FakeKite(); kite.login(); Broker.breakerInTests = true }
+    @Before fun up() { kite = FakeKite(); kite.login(); Broker.breakerInTests = true; Broker.breakerNowForTest = 1_000_000L }   // the breaker's clock held still
     @After fun down() { Broker.resetBreakerForTest(); kite.close(); assertEquals(emptyList<String>(), NetworkGuard.blocked.toList()) }
 
     private fun sent() = kite.requests.count { it.path == pos }
@@ -44,8 +44,8 @@ class BrokerReadBreakerTest : RobolectricTest() {
         // A stop's (SAFETY) and an exit's (EXIT) read still go, and so does one with no lane (a square-off's, the protections').
         assertTrue(runBlocking { runCatching { Broker.positionBook() } }.isFailure)
         assertTrue("the read with no lane was sent", sent() > before)
-        assertTrue(read(RateGate.Priority.SAFETY).isFailure)
         val n = sent()
+        assertTrue(read(RateGate.Priority.SAFETY).isFailure)
         assertTrue("the stop's read was sent", sent() > n)
         val m = sent()
         assertTrue(read(RateGate.Priority.EXIT).isFailure)
