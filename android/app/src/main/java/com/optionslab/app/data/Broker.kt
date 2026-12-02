@@ -574,7 +574,7 @@ object Broker {
         val route = if ((write || viaRelay) && testEndpoint == null && Relay.enabled) " via relay" else ""
         // A write (an order, a change, a cancel) changes the positions: the pass's shared read is dropped before it is
         // sent and again once it is answered, so no words-only check is given the book from before it.
-        if (write) { passBook.drop(); writes.incrementAndGet() }
+        if (write) { passBook.drop(); writes.incrementAndGet(); fundsWrites.incrementAndGet() }
         // 2 Dec 2026 (Boss's diagnostics: positions every 1-2 s while Zerodha did not answer): a plain read whose endpoint failed for the
         // network twice in a row waits a little ([readBreaker]) - refused at once, as a failure, nothing sent - only when its caller runs
         // in the entries' or the analysis lane ([breakerPriority]); a stop's, an exit's or any other read always goes. An order's own poll
@@ -1100,7 +1100,9 @@ object Broker {
     suspend fun funds(): Funds {
         // Workers asking at once share one read ([SHARE_MS]); kept and published with when that read began.
         breakerGate("/user/margins")
-        val r = fundsShared.run(shareKey(writes.get()), shareWindow(), shareContext()) {
+        val gen = writes.get()
+        val own = fundsWrites.get()
+        val r = fundsShared.run(shareKey(gen), shareWindow(), shareContext()) {
             val eq = (call("GET", "/user/margins", gated = true) as JSONObject).getJSONObject("equity")
             val a = eq.optJSONObject("available") ?: JSONObject()
             val u = eq.optJSONObject("utilised") ?: JSONObject()
@@ -1109,7 +1111,8 @@ object Broker {
                 u.optDouble("option_premium", 0.0), u.optDouble("m2m_realised", 0.0), u.optDouble("m2m_unrealised", 0.0),
                 u.optDouble("payout", 0.0), a.optDouble("intraday_payin", 0.0))
         }
-        fundsKept = r.startedAt to r.value
+        // (2 Dec 2026: kept with the change count its read began under - [keptFunds] trusts it only while no order went or changed since.)
+        fundsKept = null; fundsKeptGen = own; fundsKept = r.startedAt to r.value
         // 21 Oct, enhancement round 4 (idea 3): the day's payout kept for the payout-aware drawdown (recorded on a worker thread).
         // 21 Oct, enhancement round 5 (idea 5): with the day's balances, to confirm the next day that a payout really left.
         runCatching { PayoutWatch.seen(r.value.payout, r.value.openingBalance, r.value.expectedNextOpening) }
@@ -1121,6 +1124,20 @@ object Broker {
 
     /** The last margins read and when (memory only): the live entry's margin check ([accountNow] with a need). */
     @Volatile private var fundsKept: Pair<Long, Funds>? = null
+    /** 2 Dec 2026: this phone's writes (orders, changes, cancels, GTTs) so far - Zerodha blocks margin when one is placed. */
+    private val fundsWrites = java.util.concurrent.atomic.AtomicLong()
+    /** 2 Dec 2026: [fundsWrites] when the kept margins' read began. */
+    @Volatile private var fundsKeptGen = -1L
+
+    /**
+     * 2 Dec 2026 (Boss's data: Liquidity's live MIDCPNIFTY buy of 09:15 refused, "Insufficient funds. Margin required: 80786.25. Margin
+     * available: 46671.80", seconds after the BANKNIFTY book's live buy on the same bar; the same on 26 and 30 Nov): the kept margins
+     * were trusted for up to 30 s even after an order had used the cash, so the lots cut (Boss's 4 Nov rule), the cheaper strike and the
+     * funds check judged on money already spent, and all the lots went and were refused. The kept margins now stand only while no order,
+     * change or cancel went from this phone since their read began ([fundsWrites]: Zerodha blocks the margin when the order is placed,
+     * so a fill the stream reports later changes nothing here); else the entry reads them afresh ([accountNow]). Memory only.
+     */
+    private fun keptFunds(): Pair<Long, Funds>? = fundsKept?.takeIf { fundsKeptGen == fundsWrites.get() }
 
     /**
      * 4 Nov: the cash an option buy can use now: Kite's equity net, but never more than its cash balance (pledged collateral does
@@ -1136,14 +1153,14 @@ object Broker {
      * no read, no lock, never throws (the order path: the funds check, [FundsCheck]).
      */
     fun keptFreeCash(nowMs: Long = System.currentTimeMillis()): Double? = runCatching {
-        val (at, f) = fundsKept ?: return@runCatching null
+        val (at, f) = keptFunds() ?: return@runCatching null
         val age = nowMs - at
         if (age < 0 || age > com.optionslab.ira.MarginCache.MAX_AGE_MS) null else minOf(f.net, f.available).takeIf { it.isFinite() }
     }.getOrNull()
 
     /** The kept margins as the pure check sees them (the free margin the guard compares with: equity net). */
     private fun marginSnap(): com.optionslab.ira.MarginCache.Snapshot? =
-        fundsKept?.let { (at, f) -> com.optionslab.ira.MarginCache.Snapshot(f.net, at) }
+        keptFunds()?.let { (at, f) -> com.optionslab.ira.MarginCache.Snapshot(f.net, at) }
 
     /**
      * Keep the margins snapshot fresh: read again in the background when it is [com.optionslab.ira.MarginCache.REFRESH_MS]
@@ -2914,7 +2931,7 @@ object Broker {
         // margins are old, or their headroom is within 20% of the need, or the kept reads may not stand ([Kept]).
         val t0 = System.currentTimeMillis()
         val kept = if (needed != null && com.optionslab.ira.MarginCache.decide(marginSnap(), needed, t0) == com.optionslab.ira.MarginCache.Use.CACHED)
-            fundsKept?.second else null
+            keptFunds()?.second else null
         val bookQ = async { runCatching { if (needed != null) positionsRecon() else positionBook() }.getOrNull() }
         val fundsQ = async { kept ?: runCatching { funds() }.getOrNull() }
         // 20 Nov 2026 (audit B5, item 6: "a failed order-count read counts as zero"): a failed read is read once more, afresh; still
