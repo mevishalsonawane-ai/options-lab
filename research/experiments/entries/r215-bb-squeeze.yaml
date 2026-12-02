@@ -1,0 +1,59 @@
+id: r215-bb-squeeze
+title: 'R215: a Bollinger squeeze entry filter (F1 / F2 / F3 and neighbours) on R51 V3, R72 combo, Liquidity K75'
+family: patterns-indicators
+date: '2026-12-02'
+doc: research/hunt/r215_bb_squeeze/visual/r215.html
+hypothesis: 'Boss, 2 Dec 2026 ("Test the squeeze filter on all 3 strategies"): taking a signal only after a Bollinger(20, 2) bandwidth squeeze (lowest 20% of its own last 120 bars, at any of the 6 index bars
+  before the signal bar) beats the unfiltered strategy''s net and keeps its win rate in every block (T1 Apr - Dec 2025, T2 Jan - Jun 2026, T3 Jul - 13 Nov 2026) at 2x, BH q <= 0.10 over 81 variants,
+  neighbours agreeing and walk-forward holding (1x every block and the unseen years), for each of Boss''s three final strategies.'
+data_version: 'R214''s S0 (1-ITM) rows and prices (~/.cache/iraalgo/r214: R209 E / R211 C / R213 C rows, 3,014 R51, 2,315 R72, 1,303 Liquidity candidates); index minutes from R186ext_nov''s cleaned day
+  stores (2 Sep 2024 - 13 Nov 2026) and, after results/UNSEEN_READ, R211 U''s (2 Aug 2021 - 19 Nov 2024). Unfiltered equals R214 S0 in every span to the rupee (T1-T3: 1,349 / Rs 2,97,102; 1,298 / Rs
+  13,58,343; 591 / Rs 1,96,136) and R214''s S0 phones (A Rs 18,61,368, B Rs 17,02,266).'
+period:
+  design: 20 Nov 2024 - 13 Nov 2026 (pre-T1, T1, T2, T3), already read by R186 - R214
+  holdout: unseen 2 Aug 2021 - 19 Nov 2024, every variant applied once after results/UNSEEN_READ (frozen best F2 per strategy named before)
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index. Bollinger(L, m) on the index''s own closes in the strategy''s signal timeframe (5-minute R51 / R72; each Liquidity book''s 5 / 15 / 30), bars from 09:15 run on across
+  days; bandwidth (upper - lower) / middle; squeeze = share of its trailing 120 bandwidths strictly below it < X%; read at bars s-K .. s-1 before the signal bar s (F3 also s''s close vs its band)'
+model_or_rule: 'F1 (primary) take only if a squeeze in the last K = 6 bars (L 20, m 2, X 20); F2 skip if a squeeze (the inverse); F3 F1 + the signal bar''s close beyond the band in the trade''s direction;
+  8 one-at-a-time neighbours each (X 10 / 30, K 3 / 12, L 15 / 30, m 1.5 / 2.5); missing history = taken. R51 / R72 skips take 0 lots, no re-walk; Liquidity skips leave the eligible set and are re-walked'
+settings: research/hunt/r215_bb_squeeze/PREREG.md; R214 S0 prices (E's engines at R186 SLIP2 and 1x, dated charges, whole lots); R72 2/1 lots; Liquidity K75 re-walked
+prereg: research/hunt/r215_bb_squeeze/PREREG.md
+variants_tried: 81
+results:
+  summary: 'No variant meets the goal on any strategy; 0 of 81 beat the unfiltered T1-T3 net, min p 0.95, every q 1.00. T1-T3 at 2x (trades, win, net): R51 V3 none 1,349 70.3% Rs 2,97,102; F1 467 (35%
+    kept) 69.6% Rs 1,06,715; F2 882 70.6% Rs 1,90,387; F3 450 70.2% Rs 1,09,655. R72 combo none 1,298 73.0% Rs 13,58,343; F1 476 (37%) 72.3% Rs 5,43,774; F2 822 73.4% Rs 8,14,569; F3 469 72.3% Rs
+    5,34,519. Liquidity K75 none 591 74.6% Rs 1,96,136; F1 240 (41%) 78.8% Rs 91,155; F2 352 72.2% Rs 1,13,538; F3 230 80.0% Rs 91,491. Per trade F1 earns a little more (Rs 229 / 1,142 / 380 vs 220 /
+    1,046 / 332) but not beyond 200 random skips of the same count per block (net p 0.31 - 0.47). Pre-T1 (R51 only): none 331 -Rs 50,781, F1 127 -Rs 25,961, F2 204 -Rs 24,820, F3 126 -Rs 25,699. Two
+    phones (Apr 2025 - Nov 2026, best = F2 on all three by T1-T3 net, did not meet the goal): A Rs 11,38,787 / B Rs 10,39,804 vs none A Rs 18,61,368 / B Rs 17,02,266, max DD Rs 1,25,778 vs Rs 93,059.
+    Unseen 2021-24 (exit-only versions, read once): every version loses; R51 none -Rs 4,90,384, F1 -Rs 1,97,913, F2 -Rs 2,90,563, F3 -Rs 1,79,268; R72 none -Rs 3,52,240, F1 -Rs 85,615, F2 -Rs 2,66,624,
+    F3 -Rs 53,167; Liquidity none -Rs 56,048, F1 -Rs 47,607, F2 -Rs 7,659, F3 -Rs 40,229; against random skips of the same count per year (added after the read, context) the best is R72 F3 p 0.060.'
+  costs: R214 S0's prices - 2x primary R186 SLIP2 with levels at SLIP2; 1x SLIP1; dated Zerodha charges on the k-lot quantity; brokerage once per order
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'fail: no primary beats the unfiltered net in any block at 2x or 1x; T1-T3 2x / 1x: R51 V3 F1 Rs 1,06,715 / 1,23,579 vs none 2,97,102 / 3,45,389; R72 combo F1 5,43,774 / 5,75,581 vs 13,58,343 /
+    14,47,724; Liquidity K75 F1 91,155 / 1,01,127 vs 1,96,136 / 2,21,726 (F2 / F3 likewise lower)'
+  walk_forward: 'fail: no fitted parameter, each block out-of-sample; 0 of 81 variants beat the unfiltered net in all of T1, T2, T3 (only 2 cells beat it in any single block: Liquidity F1_K12 in T3, F2_X10
+    in T2); unseen 2021-24: every version loses; all 9 primaries lose less than none pooled because they trade 34 - 64% as much, so condition 5''s unseen half is met while condition 1 is not'
+  monte_carlo: 'pass (smaller book, not an edge): T1-T3 day P&L, chance of touching half the start Rs 50k / Rs 1L: R51 V3 none 16.0% / 3.1%, F1 10.4% / 1.5%; R72 combo none 23.6% / 8.7%, F1 16.3% / 3.7%;
+    Liquidity K75 none 1.3% / 0.01%, F1 0.12% / 0.0%; lower risk comes with 54 - 64% less net'
+  permutation: 'fail: paired one-sided day sign flip vs none (T1-T3) p 0.95 - 1.00 for all 81 variants; 200 random-skip twins (same count per block): net p F1 0.47 / 0.32 / 0.32, F2 0.59 / 0.70 / 0.62, F3
+    0.39 / 0.39 / 0.31 (R51 / R72 / Liquidity); Liquidity''s win rate beats its twins (F1 p 0.045, F3 p 0.020) but not its net'
+  overfitting: 'fail: BH over 81 (3 filters x 9 cells x 3 strategies), every q 1.00 (bar 0.10); neighbours beating none on T1-T3: 0 of 8 for every primary on every strategy; F1 / F2''s m 1.5 / 2.5 neighbours
+    equal F1 / F2 by construction (bandwidth rank is scale-free), counted anyway'
+  lookahead: 'pass: robust.scramble_guard on the decision, every index minute from the signal minute on replaced by noise: 0 of 1,800 decisions changed (200 rows x 3 primaries x 3 strategies; the 25-day
+    slice equals the full history on all); test_r215.py 23 pass (bandwidth vs hand, strict rank and window, bars across days, closed bars only, a leaky negative control caught, skip semantics, R214 S0
+    parity)'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: no variant passes; nothing goes to the app (no shadow switch proposed)'
+notes: 'Research only, nothing changed in the app. Earlier Bollinger work (all rejected, none a squeeze gate on these arms): book-fmchan-01 (Chan''s 5-min fade, 6,113 trades, -Rs 26.5 lakh), book-heitkoetter-08
+  (21 / 2 fade, covered by OBUY_GB MR-02 -Rs 90,790), r52-h43-2 (Bollinger(20, 2) state entries, 640 trades, -Rs 698). R72 combo and Liquidity K75 have no pre-T1 rows. Missing history: 0 signals in the
+  main window, 1 R51 and 2 Liquidity rows unseen (taken). Liquidity''s re-walk took 2 new trades under F2, 0 under F1 / F3. The unseen random-skip twins (results/unseen_twins.json) were added after the
+  single read as context; nothing was re-tuned.'
