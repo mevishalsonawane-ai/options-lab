@@ -477,6 +477,26 @@ object Protections {
             // (an old stop stays), and the words say so. The level itself is never moved. The price not read: as before.
             stopTooClose(exchange, symbol, if (qty > 0) 1 else -1, Protection.initialStop(if (qty > 0) 1 else -1, price, stop, trail, spec.tickSize))
                 ?.let { return@withLock it }
+            val old0 = list.filter { it.active && it.live && it.symbol == symbol }
+            // 2 Dec 2026 (Boss's diagnostics, 1 Dec: protections' SELLs of options not held, refused by Zerodha for margin): a long's
+            // protection is sized from a fresh read just before it goes ([coverRoom]) - what is held long, lag-guarded, less every working
+            // sale on the contract (Boss's own stop or target, another arm's) and every GTT's: never more, in whole lots. Not read, or nothing
+            // left to cover: nothing placed and nothing cancelled - the old stop stays (said). Less than asked: only that is protected, and said. Read
+            // BEFORE the old exits are cancelled, with their own orders and GTT left out (they are replaced); [placeTracked] reads again after.
+            if (qty > 0) {
+                val c = coverRoom(exchange, symbol, product, spec.lotSize,
+                    exclude = old0.flatMap { listOfNotNull(it.stopOrderId, it.targetOrderId) }.toSet(), excludeGtts = old0.mapNotNull { it.gttId }.toSet())
+                    ?: return@withLock "Not protected: Zerodha's positions, orders or GTTs could not be read just now, so what is held could not be checked. Nothing was placed; try again."
+                if (ProtectionDoor.waitsAfterRefusal(exchange, symbol, product, c.held))
+                    return@withLock "Not protected: Zerodha refused a protective sale on $symbol for margin earlier today with this same position held, " +
+                        "so it is not tried again (it would have been a short). Check $symbol in Kite and set its stop there."
+                if (c.room <= 0) return@withLock "Not protected: Zerodha shows nothing of $symbol $product held long that is not already covered " +
+                    "by a working sale or GTT (held ${c.held}). Nothing was placed - a sale would open a short."
+                if (c.room < qty) {
+                    resized += " (Only ${c.room} of $qty is held long and not already covered by another sale, so only ${c.room} is protected.)"
+                    qty = c.room
+                }
+            }
             // The old exits must be confirmed gone first, or the old and the new could both fill.
             val old = list.filter { it.active && it.live && it.symbol == symbol }
             if (!old.map { cancelOrders(it) }.all { it }) return@withLock "Not protected: the previous stop or target on $symbol could not be confirmed cancelled at Zerodha; try again in a moment."
@@ -518,7 +538,7 @@ object Protections {
             // SL (with a limit), not SL-M: Zerodha refuses SL-M on options.
             if (s0 != null) stopId = try {
                 placeTracked(Kite.Order(symbol, side, abs(qty), spec.lotSize, product, "SL", stopLimit(s0, side, spec.tickSize),
-                    spec.tickSize, exchange, "iraprotect", triggerPrice = s0), known)
+                    spec.tickSize, exchange, "iraprotect", triggerPrice = s0), known, exclude = known)
             } catch (e: MaybeResting) {
                 // (Sixth round: it may be resting - kept, looked for, never one placed beside it; its target the app's once it is found.)
                 val item = Item(newId(), true, symbol, exchange, product, qty, spec.lotSize, spec.tickSize, s0, trail, target, price, null, null,
@@ -529,7 +549,9 @@ object Protections {
             } catch (e: Exception) { return@withLock "Not protected: ${e.message}" }
             // 22 Nov 2026 (B6 review, M5): intraday, a stop and a target are never both at Zerodha (it refuses the second full sale for funds):
             // only the stop rests there; the target is the app's ([Item.appTarget], [sellAtTarget]). A target alone rests as before.
-            var appTarget = product == "MIS" && stopId != null && target != null
+            // 2 Dec 2026 (Boss's diagnostics, 1 Dec: a full-size target LIMIT beside a full-size stop is a second sale of the same lots, which
+            // Zerodha refuses for margin - a short - on any product, not only intraday): whenever the stop rests, the target is the app's.
+            var appTarget = stopId != null && target != null
             if (target != null && !appTarget) targetId = try {
                 placeTracked(Kite.Order(symbol, side, abs(qty), spec.lotSize, product, "LIMIT",
                     Kite.onTick(target, spec.tickSize, side), spec.tickSize, exchange, "iraprotect"), known + listOfNotNull(stopId))
@@ -589,7 +611,7 @@ object Protections {
             if (s0 != null) {
                 try {
                     stopId = placeTracked(Kite.Order(symbol, side, q, lot, product, "SL", stopLimit(s0, side, tick), tick, exchange,
-                        "iraprotect", triggerPrice = s0), sent)
+                        "iraprotect", triggerPrice = s0), sent, exclude = known)
                 } catch (e: MaybeResting) {
                     // (Sixth round: this slice's stop may be resting - kept and looked for, nothing more placed beside it.)
                     val item = Item(newId(), true, symbol, exchange, product, qty.sign() * q, lot, tick, s0, trail, target, price, null, null,
@@ -605,7 +627,8 @@ object Protections {
                 if (stopId == null) break
                 sent += stopId
             }
-            var appTarget = product == "MIS" && stopId != null && target != null
+            // (2 Dec 2026: whenever the slice's stop rests, its target is the app's, on any product - never a second sale beside it.)
+            var appTarget = stopId != null && target != null
             if (target != null && !appTarget) {
                 try {
                     targetId = placeTracked(Kite.Order(symbol, side, q, lot, product, "LIMIT", Kite.onTick(target, tick, side), tick, exchange,
@@ -1765,7 +1788,7 @@ object Protections {
         val stopId = p.stop?.let { s0 ->
             try {
                 placeTracked(Kite.Order(p.symbol, side, abs(p.qty), p.lotSize, p.product, "SL", stopLimit(s0, side, p.tick),
-                    p.tick, p.exchange, "iraprotect", triggerPrice = s0), known)
+                    p.tick, p.exchange, "iraprotect", triggerPrice = s0), known, exclude = known)
             } catch (e: kotlinx.coroutines.CancellationException) { throw e
             } catch (e: MaybeResting) {
                 // (Sixth round: it may be resting - kept and looked for under a new id, never one placed beside it; its target the app's.)
@@ -1774,6 +1797,12 @@ object Protections {
                 Broker.noteLost(lostStopKey(lost), e.order, known, "${p.symbol}: its protection's stop", liveOnly = true)
                 Alerts.post(maybeRestingWords(p.symbol), Alerts.Kind.ERROR, "Protection", throttle = true)
                 return lost
+            } catch (e: CoverShort) {
+                // 2 Dec 2026 (review): the fresh check found the books unreadable, or less held long and not covered than this look sized
+                // (a sale of Boss's since): nothing sent, and the protection kept as it was - the next look sizes it again on fresh books
+                // (and ends it if the position closed). Never ended for a read that failed.
+                runCatching { Diag.record("protection", "${p.symbol}: its stop not put back this look: ${e.message}") }
+                return p00
             } catch (e: Exception) {
                 // Usually the price opened through the stop (Zerodha refuses a stop on the wrong side of the price): said plainly.
                 val last = runCatching { Broker.quotes(listOf("${p.exchange}:${p.symbol}"), lane = com.optionslab.ira.RateGate.Priority.SAFETY)["${p.exchange}:${p.symbol}"]?.last }.getOrNull()   // B5-D
@@ -1787,7 +1816,9 @@ object Protections {
         // ([Item.appTarget]). A target refused for funds beside the stop is the app's too; one refused otherwise is said (it was dropped
         // unsaid before - its failure swallowed) and only the stop rests.
         // (Eighth round: a stop put back for only part ([cut]): its target the app's too, so it grows with the protection.)
-        var appTarget = (p.product == "MIS" || cut) && stopId != null && p.target != null
+        // (2 Dec 2026, Boss's diagnostics: on any product - a target LIMIT beside the stop is a second sale Zerodha refuses for margin; the
+        // protection's own [Item.appTarget] kept too.)
+        var appTarget = stopId != null && p.target != null
         var targetWhy: String? = null
         val targetId = if (appTarget) null else p.target?.let { t ->
             try {
@@ -1877,12 +1908,115 @@ object Protections {
         ExitCoordinator.held(p.exchange, p.symbol, p.product, "protection", orders, forceLag = lagSafe)
     }.getOrNull()
 
+    /** 2 Dec 2026: a fresh check of what a protection may cover ([coverRoom]): [room] to send now, and what was [held] long. */
+    internal data class Cover(val room: Int, val held: Int)
+
+    /** 2 Dec 2026: what the last fresh check ([coverRoom]) found held long, by contract (memory), for a margin refusal's note. */
+    private val lastHeld = java.util.concurrent.ConcurrentHashMap<String, Int>()
+
+    /**
+     * 2 Dec 2026 (Boss's diagnostics, 1 Dec: protections' SELLs of options he did not hold, refused by Zerodha for margin - "SELL 650 NIFTY
+     * 25900 PE, margin required Rs 21.58 lakh" - and 85 such refusals in 7 days): what a protection's SELL on [exchange]:[symbol] [product]
+     * may sell now, read FRESH from Zerodha just before it goes: the positions, then the orders (they lead the positions) and the GTTs.
+     * What is held long - the row's net, lag-guarded ([ExitCoordinator.held], forced: a sale that filled a moment ago and that the
+     * positions still trail counts as sold; a buy the orders show filled that the row's day buys do not show yet counts as held) - less
+     * every working SELL on the contract (any product: Boss's own stop, target or exit, another arm's, the app's own other slices), every
+     * active GTT's sale on it and the sales sent from here that the book does not show yet, in whole [lot]s
+     * ([com.optionslab.engine.risk.ProtectionCover.room]). One read, never a wait (it runs under the protections' lock and the contract's
+     * exit turn): short, or not read, the caller says so or asks again on its next look. Null when anything could not be read: nothing may be sent. Kept for the order door ([ProtectionDoor.grant]). [exclude] / [excludeGtts]:
+     * orders and GTTs about to be replaced (a protection set again), left out of what is working; a read made with them is only a first
+     * look - the order door's room is then the read [placeTracked] makes once they are gone.
+     */
+    internal suspend fun coverRoom(exchange: String, symbol: String, product: String, lot: Int,
+                                   exclude: Set<String> = emptySet(), excludeGtts: Set<Long> = emptySet()): Cover? {
+        val c = coverOnce(exchange, symbol, product, lot, exclude, excludeGtts) ?: return null
+        ProtectionDoor.grant(exchange, symbol, product, c.room)
+        return c
+    }
+
+    private suspend fun coverOnce(exchange: String, symbol: String, product: String, lot: Int, exclude: Set<String>, excludeGtts: Set<Long>): Cover? {
+        val book = Broker.within(5_000) { Broker.positionBook() } ?: return null
+        if (book.unknown(symbol)) return null
+        // (Review: through the exit coordinator - a sale sent from here a moment ago that the book does not list yet is read again for.)
+        val orders = Broker.within(5_000) { ExitCoordinator.orders(exchange, symbol, "protection cover", fresh = true) } ?: return null
+        val gtts = Broker.within(5_000) { Broker.gtts() } ?: return null
+        val net = Broker.within(5_000) { ExitCoordinator.held(exchange, symbol, product, "protection cover", orders, book, forceLag = true, readAgain = false) }
+            ?: return null
+        val every = book.net.filter { it.symbol == symbol && it.exchange == exchange }
+        val rows = every.filter { it.product == product }
+        fun dayBuys(r: List<Broker.Position>): Int? = if (r.isEmpty()) 0 else if (r.any { it.dayBuyQty == null }) null else r.sumOf { it.dayBuyQty ?: 0 }
+        val mine = orders.filter { it.symbol == symbol && it.exchange == exchange }
+        val buys = mine.filter { it.side == "BUY" }
+        val held = com.optionslab.engine.risk.ProtectionCover.heldLong(net, dayBuys(rows), buys.filter { it.product == product }.sumOf { it.filled },
+            com.optionslab.engine.risk.ProtectionCover.unshownBuys(dayBuys(every), buys.sumOf { it.filled })) ?: return null
+        // (Review: this product's sales and GTT legs - Zerodha's margin is per product, as [othersBusy] counts them.)
+        val working = mine.filter { it.working && it.side == "SELL" && it.product == product && it.id !in exclude }
+            .sumOf { com.optionslab.engine.risk.ProtectionCover.left(it.qty, it.filled, it.pending) }
+        val gttSells = gtts.filter { it.active && it.symbol == symbol && it.exchange == exchange && it.id !in excludeGtts }.sumOf { g ->
+            g.legSides.indices.filter { g.legSides[it] == "SELL" && g.legProducts.getOrNull(it).let { pr -> pr.isNullOrEmpty() || pr == product } }
+                .maxOfOrNull { g.legQtys.getOrElse(it) { 0 } } ?: 0
+        }
+        val unshown = ExitCoordinator.unshownPending(exchange, symbol, "SELL", orders)
+        val room = com.optionslab.engine.risk.ProtectionCover.room(held, working, gttSells, unshown, lot) ?: return null
+        runCatching { Diag.record("protection", "$symbol $product: held long $held, working sells $working, GTT sells $gttSells, unshown $unshown: room $room") }
+        lastHeld[ProtectionDoor.key(exchange, symbol, product)] = held
+        return Cover(room, held)
+    }
+
+    /** 2 Dec 2026: [placeTracked]'s refusal of a protection's SELL more than [coverRoom] allows (definite: nothing was sent). */
+    class CoverShort(msg: String) : Broker.KiteError(Broker.PROTECTION_COVER, msg) {
+        /** The books could not be read (not a short room): the caller asks again on its next look. */
+        val unread: Boolean get() = message == COVER_UNREAD
+    }
+
+    private const val COVER_UNREAD = "Zerodha's positions, orders or GTTs could not be read just now, so what is held could not be checked; nothing was sent"
+
     /**
      * Place one exit. A lost reply is looked up in the order book (not adopting any of [known]), so an
      * order that reached Zerodha is never left resting untracked; throws when it was not placed, or when
      * its fate cannot be told (the message says to check the order book).
+     *
+     * 2 Dec 2026 (Boss's diagnostics, 1 Dec): a SELL is checked first against a fresh read ([coverRoom]): not read, or more than is held
+     * long and not already covered - [CoverShort], nothing sent. One Zerodha refuses for margin is said loudly ("the app was about to
+     * open a short") and never sent again on the same position ([ProtectionDoor.noteMarginRefusal]).
      */
-    private suspend fun placeTracked(o: Kite.Order, known: Collection<String>): String = try {
+    private suspend fun placeTracked(o: Kite.Order, known: Collection<String>, exclude: Collection<String> = emptyList()): String {
+        var held: Int? = lastHeld[ProtectionDoor.key(o.exchange, o.tradingSymbol, o.product)]
+        // (Review: a fresh check made a moment ago for this protection - [protectLive]'s, before the old orders were cancelled, or one for all
+        // of its slices - still stands: its room less what went since is used, never read again (a read that failed after the cancel left the
+        // position bare). The order door holds every sale to it.)
+        val standing = if (o.side == Kite.Side.SELL) ProtectionDoor.standing(o.exchange, o.tradingSymbol, o.product) else null
+        if (o.side == Kite.Side.SELL && (standing == null || o.quantity > standing)) {
+            val c = coverRoom(o.exchange, o.tradingSymbol, o.product, o.lotSize, exclude = exclude.toSet())
+                ?: throw CoverShort(COVER_UNREAD)
+            held = c.held
+            if (ProtectionDoor.waitsAfterRefusal(o.exchange, o.tradingSymbol, o.product, c.held))
+                throw CoverShort("Zerodha refused a protection's sale on ${o.tradingSymbol} for margin a few minutes ago with the same position held; it is not tried again yet")
+            if (o.quantity > c.room) throw CoverShort(
+                if (c.room <= 0) "Zerodha shows nothing of ${o.tradingSymbol} held long that is not already covered by a working sale (held ${c.held}), so nothing was sent - a sale would open a short"
+                else "a sale of ${o.quantity} is more than the ${c.room} of ${o.tradingSymbol} held long and not already covered, so nothing was sent - it would open a short")
+        }
+        return try { placeTrackedSent(o, known) } catch (e: Exception) {
+            if (e !is kotlinx.coroutines.CancellationException && o.side == Kite.Side.SELL && e is Broker.KiteError && e.type != Broker.PROTECTION_COVER &&
+                com.optionslab.engine.risk.ProtectionCover.marginRefusal(e.message)) marginRefused(o, held, e.message)
+            throw e
+        }
+    }
+
+    /**
+     * 2 Dec 2026: Zerodha refused a protection's SELL [o] for margin: it would have sold more than is held - a short. Said loudly, once,
+     * logged, and never tried again on the same position ([ProtectionDoor.waitsAfterRefusal]).
+     */
+    private fun marginRefused(o: Kite.Order, held: Int?, message: String?) {
+        ProtectionDoor.noteMarginRefusal(o.exchange, o.tradingSymbol, o.product, held)
+        val said = "${o.tradingSymbol}: Zerodha refused the app's protective SELL ${o.quantity} for margin ($message). A protective sale needs no " +
+            "margin unless it is more than is held, so the app was about to open a SHORT. It is not tried again on this position: check " +
+            "${o.tradingSymbol} in Kite and set its stop yourself if it is still held."
+        runCatching { Diag.record("protection", "MARGIN REFUSAL (would have been a short): $said") }
+        runCatching { Alerts.error(said, "Protection") }
+    }
+
+    private suspend fun placeTrackedSent(o: Kite.Order, known: Collection<String>): String = try {
         Broker.placeOrder(o, exit = true)
     } catch (e: kotlinx.coroutines.CancellationException) { throw e
     } catch (e: Exception) {
@@ -2655,6 +2789,9 @@ object Protections {
         // looks once his exit is done, if the position is still held.)
         if (ArmLive.handsOffNow(p.exchange, p.symbol)) { targetSales.remove(p.id); return p }
         targetWait.remove(p.id)
+        // (2 Dec 2026: its size came from the fresh books read in this turn - what is held, lag-guarded, less every other exit: the order
+        // door's room for it ([ProtectionDoor]).)
+        ProtectionDoor.grant(p.exchange, p.symbol, p.product, sell)
         val id = try { Broker.placeOrder(order, exit = true) } catch (e: kotlinx.coroutines.CancellationException) { targetSales.remove(p.id); throw e } catch (e: Exception) {
             if (Broker.definite(e)) {
                 targetSales.remove(p.id)
@@ -3938,7 +4075,7 @@ object Protections {
                 own.toList(), true, sizes, freeze ?: n)
             if (!r.startsWith("Protected")) AddResult(r, 0, coverNow, heldNow)
             else AddResult("Protected $n more of $symbol at Zerodha: ${first.describe()}, as the rest." +
-                (if (product == "MIS" && first.target != null) " $TARGET_BY_APP" else ""), n, coverNow + n, heldNow)
+                (if (first.target != null) " $TARGET_BY_APP" else ""), n, coverNow + n, heldNow)
         }
     }
 
@@ -4042,6 +4179,9 @@ object Protections {
         // files, a set-aside copy included. Never takes [lock] and never reads the vault.
         wipeGen++
         synchronized(this) { lastId = 0L }
+        // (2 Dec 2026: the order door's fresh checks and the day's margin refusals, memory only.)
+        ProtectionDoor.wipe()
+        lastHeld.clear()
         // (22 Nov 2026, B6 review: erased - no lost target sale saved before is kept, so none is "not known": [targetSalesGoing].)
         startUnknownUntil = 0L
         cache = null; published = null; activeHint = null; autoHint = false; liveKeysHint = emptyList(); overnightHint = false; mcxOvernightHint = false; dayGttHint = emptyMap()

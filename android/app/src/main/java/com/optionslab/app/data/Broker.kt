@@ -353,7 +353,7 @@ object Broker {
     fun init(context: Context) { app = context.applicationContext }
 
     class NotLoggedIn : IOException("Log in to Zerodha for today first")
-    class KiteError(val type: String, msg: String) : IOException(msg)
+    open class KiteError(val type: String, msg: String) : IOException(msg)
 
     /**
      * 22 Nov 2026 (B6 review, item 1: "an unsure Kite error is treated as a definite refusal"): Kite answered one of [UNSURE] (DataException,
@@ -2069,6 +2069,34 @@ object Broker {
 
     data class Fill(val orderId: String, val status: String, val avgPrice: Double, val filled: Int, val message: String)
 
+    /** 2 Dec 2026: the type of the order door's refusal of a protection's SELL that could open a short ([ProtectionDoor]). */
+    const val PROTECTION_COVER = "protection_cover"
+
+    /**
+     * 2 Dec 2026 ([ProtectionDoor]): the room a protection's SELL [o] has by the positions and orders last read (kept in memory), when both
+     * were read after [sinceMs] (the fresh check's time) and the orders after the positions; null when there is no such newer read. What is
+     * held long (the row's net, its fresh buys and sales the row trails counted from the orders) less every working SELL on the contract.
+     * Memory only: nothing read, nothing written.
+     */
+    internal fun protectionSnapRoom(o: Kite.Order, sinceMs: Long?): Int? = runCatching {
+        if (sinceMs == null) return@runCatching null
+        val b = keptBook ?: return@runCatching null
+        val ords = keptOrders ?: return@runCatching null
+        if (b.at < sinceMs || ords.at < b.at) return@runCatching null
+        if (b.value.unknown(o.tradingSymbol)) return@runCatching null
+        val rows = b.value.net.filter { it.symbol == o.tradingSymbol && it.exchange == o.exchange && it.product == o.product }
+        val mine = ords.value.filter { it.symbol == o.tradingSymbol && it.exchange == o.exchange }
+        val own = mine.filter { it.product == o.product }
+        fun day(f: (Position) -> Int?): Int? = if (rows.isEmpty()) 0 else if (rows.any { f(it) == null }) null else rows.sumOf { f(it) ?: 0 }
+        val daySell = day { it.daySellQty } ?: return@runCatching null
+        // (Sales the row does not show yet are sold: only ever less room.)
+        val sold = (own.filter { it.side == "SELL" }.sumOf { it.filled } - daySell).coerceAtLeast(0)
+        val held = com.optionslab.engine.risk.ProtectionCover.heldLong(rows.sumOf { it.qty } - sold, day { it.dayBuyQty },
+            own.filter { it.side == "BUY" }.sumOf { it.filled })
+        val working = mine.filter { it.working && it.side == "SELL" }.sumOf { com.optionslab.engine.risk.ProtectionCover.left(it.qty, it.filled, it.pending) }
+        com.optionslab.engine.risk.ProtectionCover.room(held, working, 0, 0, o.lotSize)
+    }.getOrNull()
+
     /**
      * Sends ONE order. Callers must have passed Kite.refusals and the owner's confirmation. [arm]: a bot's strategy key (the one
      * its entry check asked the portfolio guard with), so the door refuses only that arm's entry; null for any other order.
@@ -2093,6 +2121,16 @@ object Broker {
         // ([ExposureCapHost.livePositions], on every read): until then it is counted one too many, which only lowers risk.
         // 20 Oct, enhancement round 2: every exit sent is noted by the exit coordinator (memory only) until a read of the book shows
         // it, so the next exit sender on the same contract never reads the book without it ([ExitCoordinator]).
+        // 2 Dec 2026 (Boss's diagnostics, 1 Dec: protections' SELLs of options not held, refused by Zerodha for margin): a protection's
+        // SELL goes only with a fresh read's room for it ([ProtectionDoor], [Protections.coverRoom]) and only if the shared reads made since
+        // show room too - never a naked short. Memory only. A refusal is definite: nothing was sent.
+        if (exit && ProtectionDoor.isProtectionSell(o)) {
+            val since = ProtectionDoor.grantedAt(o.exchange, o.tradingSymbol, o.product)
+            ProtectionDoor.refusal(o, protectionSnapRoom(o, since))?.let { why ->
+                runCatching { Diag.record("protection", why) }
+                throw KiteError(PROTECTION_COVER, why)
+            }
+        }
         if (exit) {
             val ticket = ExitCoordinator.sending(o)
             return try {

@@ -96,16 +96,20 @@ class ProtectionsLiveTest : RobolectricTest() {
         assertTrue(ok, ok.startsWith("Protected"))
     }
 
-    @Test fun placesAStopWithALimitAndATarget() {
+    /**
+     * 2 Dec 2026 (Boss's diagnostics, 1 Dec: a target LIMIT beside the stop is a second sale of the same lots, which Zerodha refuses for
+     * margin - a short): the stop rests at Zerodha and the app watches the target, on every product.
+     */
+    @Test fun placesAStopWithALimitAndTheAppWatchesTheTarget() {
         kite.login()
         val msg = protect()
         assertTrue(msg, msg.startsWith("Protected $sym at Zerodha"))
-        val (stop, target) = kite.placed
+        val stop = kite.placed.single()
         assertEquals(mapOf("tradingsymbol" to sym, "exchange" to "NFO", "transaction_type" to "SELL", "order_type" to "SL",
             "quantity" to "75", "product" to "NRML", "price" to "81.00", "trigger_price" to "90.00", "validity" to "DAY", "tag" to "iraprotect"), stop.form)
-        assertEquals("LIMIT", target.form["order_type"]); assertEquals("130.00", target.form["price"]); assertEquals("SELL", target.form["transaction_type"])
         val item = runBlocking { Protections.active() }.single()
         assertEquals(90.0, item.stop!!, 0.0); assertEquals(130.0, item.target!!, 0.0)
+        assertTrue("the app watches the target", item.appTarget); assertNull(item.targetOrderId)
     }
 
     /**
@@ -124,9 +128,8 @@ class ProtectionsLiveTest : RobolectricTest() {
         nextSession(9, 20)
         kite.requests.clear()
         runBlocking { Protections.tick() }
-        val (stop, target) = kite.placed
+        val stop = kite.placed.single()                               // (2 Dec 2026: the target is the app's, never a second sale)
         assertEquals("SL", stop.form["order_type"]); assertEquals("90.00", stop.form["trigger_price"]); assertEquals("75", stop.form["quantity"])
-        assertEquals("LIMIT", target.form["order_type"]); assertEquals("130.00", target.form["price"])
         val now = runBlocking { Protections.active() }.single()
         assertEquals(before.stop, now.stop); assertEquals(before.target, now.target)
         assertTrue("new orders tracked", now.stopOrderId != before.stopOrderId && now.stopOrderId != null)
@@ -149,7 +152,7 @@ class ProtectionsLiveTest : RobolectricTest() {
         nextSession(9, 20, nth = 2)
         kite.requests.clear()
         runBlocking { Protections.tick() }
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
         assertEquals("90.00", kite.placed.first().form["trigger_price"])
     }
 
@@ -174,7 +177,7 @@ class ProtectionsLiveTest : RobolectricTest() {
         nextSession(9, 20)
         kite.requests.clear()
         runBlocking { Protections.tick() }
-        assertEquals(listOf("75", "75"), kite.placed.map { it.form["quantity"] })
+        assertEquals(listOf("75"), kite.placed.map { it.form["quantity"] })        // (2 Dec 2026: the stop; the target is the app's)
     }
 
     /** Second review: an exit already resting at the open (Boss's own after-market order) is subtracted: nothing doubled. */
@@ -220,15 +223,16 @@ class ProtectionsLiveTest : RobolectricTest() {
         assertTrue(runBlocking { Protections.active() }.isEmpty())
     }
 
-    @Test fun whenTheStopFillsTheTargetIsCancelled() {
+    /** 2 Dec 2026: the stop fills: the protection ends, and nothing else is sold (its target was the app's, never resting beside it). */
+    @Test fun whenTheStopFillsNothingElseIsSold() {
         kite.login()
         protect()
         val item = runBlocking { Protections.active() }.single()
         kite.fill(item.stopOrderId!!, 89.0)
+        kite.requests.clear()
         runBlocking { Protections.tick() }
-        assertTrue(kite.requests.any { it.method == "DELETE" && it.path == "/orders/regular/${item.targetOrderId}" })
-        assertEquals("CANCELLED", kite.order(item.targetOrderId!!).status)
-        assertTrue("finished once the other exit is confirmed gone", runBlocking { Protections.active() }.isEmpty())
+        assertTrue("no sale after the stop", kite.placed.none { it.form["transaction_type"] == "SELL" })
+        assertTrue("finished", runBlocking { Protections.active() }.isEmpty())
     }
 
     @Test fun aLostReplyOnTheStopIsAdoptedNotPlacedAgain() {
@@ -236,20 +240,18 @@ class ProtectionsLiveTest : RobolectricTest() {
         kite.nextPlace(reply = Reply.DROP_AFTER_ACCEPT)
         val msg = protect()
         assertTrue(msg, msg.startsWith("Protected"))
-        assertEquals("one stop and one target at Zerodha, no duplicate", 2, kite.orders.size)
+        assertEquals("one stop at Zerodha, no duplicate (2 Dec 2026: the target is the app's)", 1, kite.orders.size)
         val item = runBlocking { Protections.active() }.single()
         assertEquals(kite.orders.keys.first(), item.stopOrderId)
     }
 
-    @Test fun aRefusedTargetKeepsTheStopAndSaysSo() {
+    /** A target alone (no stop) that Zerodha refuses: nothing rests, and its words say why. */
+    @Test fun aRefusedTargetAloneIsSaid() {
         kite.login()
-        kite.nextPlace()                                                   // the stop
         kite.nextPlace(reply = Reply.INPUT_EXCEPTION, message = "Price exceeds the circuit limit.")
-        val msg = protect()
-        assertTrue(msg, msg.contains("The target was not placed (Price exceeds the circuit limit.); only the stop rests at Zerodha."))
-        val item = runBlocking { Protections.active() }.single()
-        assertNull(item.target); assertNull(item.targetOrderId)
-        assertEquals("TRIGGER PENDING", kite.order(item.stopOrderId!!).status)
+        val msg = protect(stop = null)
+        assertTrue(msg, msg.startsWith("Not protected") && msg.contains("Price exceeds the circuit limit."))
+        assertTrue(runBlocking { Protections.active() }.isEmpty())
     }
 
     @Test fun removingCancelsBothExits() {
@@ -257,7 +259,7 @@ class ProtectionsLiveTest : RobolectricTest() {
         protect()
         val item = runBlocking { Protections.active() }.single()
         assertEquals("Protection removed from $sym.", runBlocking { Protections.remove(item.id) })
-        assertEquals(setOf(item.stopOrderId, item.targetOrderId),
+        assertEquals(setOf(item.stopOrderId),                         // (2 Dec 2026: the target is the app's: only the stop rests)
             kite.requests.filter { it.method == "DELETE" }.map { it.path.substringAfterLast('/') }.toSet())
         assertTrue(runBlocking { Protections.active() }.isEmpty())
     }

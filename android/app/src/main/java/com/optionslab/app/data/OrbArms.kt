@@ -4075,7 +4075,7 @@ object OrbArms {
         // Liquidity's own live buy of more than one lot is cut to the lots the free cash fits ([com.optionslab.engine.orb.LiveMirror.lotsThatFit],
         // as the arms' live copies do), priced at the higher of the last price and the offer - only ever fewer than Boss's lots, never
         // more. The free cash is the margins the account read above just used ([Broker.keptFreeCash], memory: nothing new is read);
-        // unknown, or not even one lot fitting, the buy goes as before (the funds check below and Zerodha say why). Every check after
+        // unknown, or not even one lot fitting, 1 lot (2 Dec 2026; the funds check below and Zerodha say why). Every check after
         // this one sees the order as it will be sent.
         val want = lots.coerceAtLeast(1)
         var buyLots = want
@@ -4083,11 +4083,14 @@ object OrbArms {
             val free = Broker.keptFreeCash()
             // (19 Nov 2026: priced at the LIMIT the buy goes at - what Zerodha blocks for it.)
             val fitPx = limitPx
-            val fit = com.optionslab.engine.orb.LiveMirror.lotsThatFit(want, fitPx * ins.lotSize, free)
-            if (free != null && fit in 1 until want) {
+            // 2 Dec 2026 (Boss's diagnostics, 1 Dec): not even one lot fitting, or the cash unknown (the kept margins stale or spent by an
+            // order since, PR 24), sends 1 lot - never the full setting ([com.optionslab.engine.orb.LiveMirror.lotsToSend]).
+            val perLot = fitPx * ins.lotSize
+            val fit = com.optionslab.engine.orb.LiveMirror.lotsToSend(want, perLot, free)
+            com.optionslab.engine.orb.LiveMirror.sendWords(want, fit, perLot, free)?.let { words ->
                 buyLots = fit
                 o = o.copy(quantity = ins.lotSize * fit)
-                runCatching { Diag.record("orb", "${arm.label}: $sym" + com.optionslab.engine.orb.LiveMirror.fitWords(want, fit, free)) }
+                runCatching { Diag.record("orb", "${arm.label}: $sym$words") }
             }
         }
         // 20 Nov 2026 (audit): the lots Boss's setting asked for, kept on the trade when the cut above bought fewer (its journal line says so).

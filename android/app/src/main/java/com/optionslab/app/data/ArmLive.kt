@@ -1351,7 +1351,7 @@ object ArmLive {
         // more option"): an index option buy of more than one lot is cut to the lots the free cash fits - only ever fewer than his
         // setting, never more. Priced at the higher of the last price, the offer and its own limit (19 Nov 2026: a buy at the LIMIT it
         // is sent at, [LiveMirror.entryLimit] - the offer plus its buffer, capped). A sale, a future or an MCX
-        // option (its own segment's money) is never cut; not even one lot fitting, or the cash unreadable, goes as before.
+        // option (its own segment's money) is never cut. (2 Dec 2026: not even one lot fitting, or the cash unreadable, sends 1 lot.)
         val want = qty / ins.lot
         // (20 Nov 2026: the lots Boss's setting asked for - on the cheaper strike's pass, the arm's own entry's: its "asked / sent" label.)
         val wantAll = step?.req?.askedLots?.takeIf { it > want } ?: want
@@ -1370,11 +1370,15 @@ object ArmLive {
             val free = Broker.freeCash()
             fitFree = free
             val px = fitPx
-            val fit = LiveMirror.lotsThatFit(want, px * ins.lot * ins.multiplier, free)
-            if (free != null && fit in 1 until want) {
+            // 2 Dec 2026 (Boss's diagnostics, 1 Dec: 3 lots sent on Rs 47,660 free, about Rs 53k a lot): not even one lot fitting, or the
+            // cash or price unreadable, sends 1 lot - never the full setting ([LiveMirror.lotsToSend]); the funds check and the cheaper
+            // strike below then judge that one lot as before.
+            val perLot = px * ins.lot * ins.multiplier
+            val fit = LiveMirror.lotsToSend(want, perLot, free)
+            LiveMirror.sendWords(want, fit, perLot, free)?.let { words ->
                 qty = fit * ins.lot
-                cut += LiveMirror.fitWords(want, fit, free)
-                runCatching { Diag.record("armlive", "${spec.label}: ${ins.symbol} ${LiveMirror.fitWords(want, fit, free).removePrefix(" · ")}") }
+                cut += words
+                runCatching { Diag.record("armlive", "${spec.label}: ${ins.symbol} ${words.removePrefix(" · ")}") }
             }
         }
         // Never an entry against what Zerodha holds the other way on this contract (two arms on one future, opposite ways).

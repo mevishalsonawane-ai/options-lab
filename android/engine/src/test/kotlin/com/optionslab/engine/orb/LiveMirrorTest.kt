@@ -37,6 +37,37 @@ class LiveMirrorTest {
         assertEquals(" · 2 of your 3 lots: the free cash (Rs 13,000) fits 2", LiveMirror.fitWords(3, 2, 13_000.0))
     }
 
+    /** 2 Dec 2026: what is SENT - never the full setting when not even one lot fits or a figure is unknown (1 Dec: 3 lots on Rs 47,660). */
+    @Test fun lotsToSendNeverSendsTheFullSettingOnAShortOrUnknownCash() {
+        // The 1 Dec case: BANKNIFTY 3 lots of 30 at about Rs 1,777 (Rs 53.3k a lot), Rs 47,660 free: 1 lot, never 3.
+        assertEquals(1, LiveMirror.lotsToSend(3, 53_310.0, 47_660.0))
+        assertEquals(1, LiveMirror.lotsToSend(3, 54_000.0, 47_660.0), "MIDCPNIFTY 3 x 120")
+        // Fits: as before.
+        assertEquals(3, LiveMirror.lotsToSend(3, 6_000.0, 20_000.0))
+        assertEquals(2, LiveMirror.lotsToSend(3, 6_000.0, 13_000.0))
+        assertEquals(1, LiveMirror.lotsToSend(3, 6_000.0, 7_000.0))
+        // Unknown: 1 lot, never the setting.
+        assertEquals(1, LiveMirror.lotsToSend(3, 6_000.0, null))
+        assertEquals(1, LiveMirror.lotsToSend(3, 6_000.0, Double.NaN))
+        assertEquals(1, LiveMirror.lotsToSend(3, 6_000.0, Double.POSITIVE_INFINITY))
+        assertEquals(1, LiveMirror.lotsToSend(3, Double.NaN, 1_000_000.0))
+        assertEquals(1, LiveMirror.lotsToSend(3, Double.POSITIVE_INFINITY, 1_000_000.0))
+        assertEquals(1, LiveMirror.lotsToSend(2, 0.0, 1_000_000.0))
+        assertEquals(1, LiveMirror.lotsToSend(3, 6_000.0, -500.0), "a negative free margin: 1 lot")
+        // One lot or none asked: unchanged.
+        assertEquals(1, LiveMirror.lotsToSend(1, 6_000.0, null))
+        assertEquals(1, LiveMirror.lotsToSend(1, 60_000.0, 100.0))
+        assertEquals(0, LiveMirror.lotsToSend(0, 6_000.0, 20_000.0))
+        assertEquals(0, LiveMirror.lotsToSend(-2, 6_000.0, 20_000.0))
+        // The words.
+        assertNull(LiveMirror.sendWords(3, 3, 6_000.0, 20_000.0))
+        assertEquals(" · 2 of your 3 lots: the free cash (Rs 13,000) fits 2", LiveMirror.sendWords(3, 2, 6_000.0, 13_000.0))
+        assertEquals(" · 1 of your 3 lots: the free cash or the price could not be read, so 1 lot only", LiveMirror.sendWords(3, 1, 6_000.0, null))
+        assertEquals(" · 1 of your 3 lots: the free cash or the price could not be read, so 1 lot only", LiveMirror.sendWords(3, 1, Double.NaN, 5_000.0))
+        assertEquals(" · 1 of your 3 lots: the free cash (Rs 47,660) does not fit even 1 (Rs 54,909 a lot)",
+            LiveMirror.sendWords(3, 1, 53_310.0, 47_660.0))
+    }
+
     /** 15 Nov: the funds check's would-skip - not even one lot fits the free cash; silent whenever a figure is unknown. */
     @Test fun shortOfOneLotOnlyWhenTheCashIsKnownAndShort() {
         // 1 lot = Rs 6,000 of premium (Rs 6,180 with the 3% room).
