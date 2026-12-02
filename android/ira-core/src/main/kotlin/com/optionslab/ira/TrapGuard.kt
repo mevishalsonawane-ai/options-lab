@@ -142,6 +142,20 @@ object TrapGuard {
         return if (s.size % 2 == 1) s[s.size / 2] else (s[s.size / 2 - 1] + s[s.size / 2]) / 2
     }
 
+    /**
+     * [median] of [a]'s first [len] values with no boxing (2 Dec 2026: the order-flow reads' medians, four times a second): the
+     * NaN are moved out and the rest sorted IN PLACE - [a] is scratch and is reordered. The same value as [median] of the same
+     * numbers (a primitive sort orders them as [Double.compareTo] does).
+     */
+    fun medianInPlace(a: DoubleArray, len: Int): Double? {
+        require(len in 0..a.size) { "len $len outside 0..${a.size}" }
+        var k = 0
+        for (i in 0 until len) { val v = a[i]; if (!v.isNaN()) a[k++] = v }
+        if (k == 0) return null
+        java.util.Arrays.sort(a, 0, k)
+        return if (k % 2 == 1) a[k / 2] else (a[k / 2 - 1] + a[k / 2]) / 2
+    }
+
     // ---- 10, 11: the feed --------------------------------------------------------------------------------------------------
 
     /** A crossed (or locked) book: a glitch, dropped. */
@@ -155,8 +169,12 @@ object TrapGuard {
      * Quote stuffing: the last 2 seconds' updates ([lastTwo]) over [STUFF_X]x the instrument's median rate ([perSec]) with no
      * new volume in them ([volumeLastTwo] 0).
      */
-    fun stuffing(perSec: List<Int>, lastTwo: Int, volumeLastTwo: Long): Boolean {
-        val m = median(perSec.map { it.toDouble() }) ?: return false
+    fun stuffing(perSec: List<Int>, lastTwo: Int, volumeLastTwo: Long): Boolean =
+        stuffingAt(median(perSec.map { it.toDouble() }), lastTwo, volumeLastTwo)
+
+    /** [stuffing] with the packets-a-second median already taken ([medianPerSec]; null: none known). */
+    fun stuffingAt(medianPerSec: Double?, lastTwo: Int, volumeLastTwo: Long): Boolean {
+        val m = medianPerSec ?: return false
         return volumeLastTwo == 0L && lastTwo / 2.0 > STUFF_X * maxOf(m, 1.0)
     }
 
