@@ -50,6 +50,7 @@ class ExpirySquareOffTest : RobolectricTest() {
 
     @After fun down() {
         ExpirySquareOff.armOwns = { ArmLive.ownerOf(it) != null }
+        ProtectionDoor.resetForTest()
         ExpirySquareOff.liveBooksReady = { true }
         SquareOffExit.resetForTest(gap = 0L)
         AutomationSupport.realClocks()
@@ -626,6 +627,7 @@ class ExpirySquareOffTest : RobolectricTest() {
     /** 25 Oct review: the resting stop is cancelled, confirmed out, and the market exit goes in the SAME pass (not a minute later). */
     @Test fun anotherRestingExitIsCancelledConfirmedAndTheMarketExitGoesInTheSamePass() {
         kite.position(ce, 75, 20.0)
+        ProtectionDoor.grant("NFO", ce, "NRML", 75)   // (2 Dec 2026: a protection's sale goes on a fresh check's room)
         val stop = runBlocking { Broker.placeOrder(Kite.Order(ce, Kite.Side.SELL, 75, 75, "NRML", "SL", 4.5, 0.05, "NFO", "iraprotect", triggerPrice = 5.0), exit = true) }
         kite.requests.clear()
         pass()

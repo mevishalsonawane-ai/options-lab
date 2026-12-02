@@ -54,6 +54,7 @@ class ExitCoordinatorTest : RobolectricTest() {
     @After fun down() {
         ExpirySquareOff.armOwns = { ArmLive.ownerOf(it) != null }
         ExitCoordinator.resetForTest()
+        ProtectionDoor.resetForTest()
         AutomationSupport.realClocks()
         kite.close()
         assertEquals("no test may reach the internet", emptyList<String>(), NetworkGuard.blocked.toList())
@@ -417,6 +418,7 @@ class ExitCoordinatorTest : RobolectricTest() {
         assertEquals(1, positionReads())
         // An exit sent from here that has not filled yet (still working): nothing trails it either.
         kite.nextPlace(outcome = Outcome.OPEN)
+        ProtectionDoor.grant("NFO", ce, "NRML", 75)                     // (2 Dec 2026: a protection's sale goes on a fresh check's room)
         runBlocking { Broker.placeOrder(Kite.Order(ce, Kite.Side.SELL, 75, 75, "NRML", "LIMIT", 30.0, 0.05, "NFO", "iraprotect"), exit = true) }
         kite.requests.clear()
         assertEquals(75, heldFor())
@@ -504,6 +506,7 @@ class ExitCoordinatorTest : RobolectricTest() {
     /** A stop resting since the morning (sent before this process's memory: a restart forgets it), filled now; the positions trail. */
     private fun restingStopFills(qty: Int, trail: Int): String {
         kite.nextPlace(outcome = Outcome.OPEN)
+        ProtectionDoor.grant("NFO", ce, "NRML", qty)                    // (2 Dec 2026: a protection's sale goes on a fresh check's room)
         val id = runBlocking { Broker.placeOrder(Kite.Order(ce, Kite.Side.SELL, qty, 75, "NRML", "SL", 9.0, 0.05, "NFO", "iraprotect", triggerPrice = 9.5), exit = true) }
         runBlocking { Broker.orders() }
         ExitCoordinator.restartForTest()                           // as the morning's stop: this phone did not send it a moment ago

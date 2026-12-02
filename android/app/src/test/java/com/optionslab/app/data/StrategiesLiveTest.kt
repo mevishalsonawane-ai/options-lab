@@ -49,6 +49,7 @@ class StrategiesLiveTest : RobolectricTest() {
 
     @After fun down() {
         Market.testClock = null
+        ProtectionDoor.resetForTest()
         kite.close()
         if (checkNetwork) assertEquals("no test may reach the internet", emptyList<String>(), NetworkGuard.blocked.toList())
     }
@@ -216,6 +217,7 @@ class StrategiesLiveTest : RobolectricTest() {
         live()
         val id = saved(Position.B to OptionType.CE)
         startLive(id)
+        ProtectionDoor.grant("NFO", NIFTY_CE, "NRML", 75)   // (2 Dec 2026: a protection's sale goes on a fresh check's room)
         runBlocking { Broker.placeOrder(Kite.Order(NIFTY_CE, Kite.Side.SELL, 75, 75, "NRML", "LIMIT", 150.0, 0.05, "NFO", "iraprotect"), exit = true) }
         val before = kite.placed.size
         runBlocking { Strategies.stop(id, "manual", compromised = false) }
@@ -232,6 +234,7 @@ class StrategiesLiveTest : RobolectricTest() {
         live()
         val id = saved(Position.B to OptionType.CE)
         startLive(id)
+        ProtectionDoor.grant("NFO", NIFTY_CE, "NRML", 75)   // (2 Dec 2026: a protection's sale goes on a fresh check's room)
         val protect = runBlocking { Broker.placeOrder(Kite.Order(NIFTY_CE, Kite.Side.SELL, 75, 75, "NRML", "LIMIT", 150.0, 0.05, "NFO", "iraprotect"), exit = true) }
         val before = kite.placed.size
         kite.afterNext("/portfolio/positions") { kite.fill(protect) }
