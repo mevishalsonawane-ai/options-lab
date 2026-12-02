@@ -1056,6 +1056,8 @@ object IraHub {
     /** When each open position was first seen without a stop, and those already asked about (today). */
     private val unguardedSince = HashMap<String, Instant>()
     private val rescueAsked = HashSet<String>()
+    /** 2 Dec 2026: how many times today the guard tried a stop on each bare position ("day|key"), for [com.optionslab.ira.Rescue.MAX_TRIES]. */
+    private val rescueTries = HashMap<String, Int>()
 
     /** 18 Nov 2026 (audit): the longest [rescueWatch] waits for another module's lock (a read; nothing is cut mid-order). */
     internal const val RESCUE_LOCK_WAIT_MS = 5_000L
@@ -1200,7 +1202,16 @@ object IraHub {
                     if (p.live) com.optionslab.app.data.Protections.protectLive(p.symbol, "NFO", product, p.qty, p.ltp ?: p.avg, stop, null, null, recheck = true)
                     else com.optionslab.app.data.Protections.protectPaper(p.symbol, product, p.qty, p.ltp ?: p.avg, stop, null, null)
                 }.getOrElse { "Not protected: ${it.message}" }
-                val said = com.optionslab.ira.Rescue.saySet(p, stop, result)
+                // 2 Dec 2026 (Boss's diagnostics: one refusal for the price left NIFTY26D0126050CE bare all of 1 Dec): a refusal for the
+                // price may be tried again after another wait, at most Rescue.MAX_TRIES a day; the stop's level is never moved for it.
+                val again = p.live && com.optionslab.ira.Rescue.mayRetry(result) && synchronized(rescueAsked) {
+                    val n = (rescueTries["$day|$k"] ?: 0) + 1
+                    rescueTries.keys.removeAll { !it.startsWith("$day|") }
+                    rescueTries["$day|$k"] = n
+                    (n < com.optionslab.ira.Rescue.MAX_TRIES).also { if (it) rescueAsked.remove("$day|$k") }
+                }
+                if (again) synchronized(unguardedSince) { unguardedSince[k] = now }
+                val said = com.optionslab.ira.Rescue.saySet(p, stop, result) + if (again) " I will try again in a few minutes." else ""
                 JarvisPopup.show(c, if (com.optionslab.ira.Rescue.failed(result)) "Boss, ${p.symbol} is NOT guarded" else "Boss, I guarded ${p.symbol}", said)
                 // Said and shown whole: a "Not protected: ..." in it is never cut to the line "I set one" (review, 5 Oct).
                 note(said, from = Automations.Auto.GUARD, whole = true); IraActivity.add(said)
@@ -6869,7 +6880,7 @@ object IraHub {
         synchronized(tested) { tested.clear() }
         synchronized(coolSaid) { coolSaid.clear() }
         synchronized(unguardedSince) { unguardedSince.clear() }
-        synchronized(rescueAsked) { rescueAsked.clear() }
+        synchronized(rescueAsked) { rescueAsked.clear(); rescueTries.clear() }
         synchronized(alerted) { alerted.clear() }
         synchronized(suggested) { suggested.clear() }
         unaskedIds.clear()

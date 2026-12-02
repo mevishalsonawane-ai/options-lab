@@ -467,6 +467,25 @@ class LiquidityArmTest : RobolectricTest() {
         assertFalse(status, status.contains("No MIDCPNIFTY bars") || status.contains("No FINNIFTY bars"))
     }
 
+    /**
+     * 2 Dec 2026 (Boss's diagnostics: "no_index_data: BANKNIFTY/FINNIFTY/MIDCPNIFTY" for every book in the same pass): the indices were
+     * read one after another in one budget, so one slow BANKNIFTY read left FINNIFTY "no time left". Read side by side now: a BANKNIFTY
+     * read that never answers in the pass's budget leaves the FINNIFTY books trading.
+     */
+    @Test fun aSlowBankniftyReadNoLongerStarvesTheFinniftyBooks() {
+        finniftyDay()
+        val gate = java.util.concurrent.CountDownLatch(1)
+        OrbArms.testIndexBars = { gate.await(10, java.util.concurrent.TimeUnit.SECONDS); down("BANKNIFTY") }
+        OrbArms.testPassReadMs = 600L
+        try {
+            armLiquidity()
+            passes(LocalTime.of(12, 50), LocalTime.of(13, 5))
+            assertEquals("FINNIFTY still decided in the same passes", "liquidity5_fin", row().today.single().arm)
+            assertTrue(row().status, row().status.contains("BANKNIFTY 5-min: No BANKNIFTY bars yet."))
+            assertFalse(row().status, row().status.contains("No FINNIFTY bars"))
+        } finally { gate.countDown(); OrbArms.testPassReadMs = null }
+    }
+
     @Test fun aBankniftyFeedFailureLeavesTheFinniftyBooksTrading() {
         finniftyDay()
         OrbArms.testIndexBars = { down("BANKNIFTY") }

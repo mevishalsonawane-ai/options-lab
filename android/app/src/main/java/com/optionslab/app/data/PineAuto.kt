@@ -615,6 +615,36 @@ object PineAuto {
         save(b); publish(b)
     }
 
+    /**
+     * 2 Dec 2026 (Boss's diagnostics: "live positions watched +29863 ms (slowest: Pine 24587 ms)"): Pine's part of the start's live
+     * restore ([PositionsFirst.restoreLive]) - whether it holds anything - without waiting for a pass. [load] waited for this book's
+     * lock, which a pass holds while it fetches each script's candles (up to 15 s each). Free: the book is loaded here as [load] does.
+     * Held by a pass: that pass's first step read the book, which publishes what is held - the restore waits only for that, at most
+     * [waitMs]; not in by then, it counts as open (as a book that could not be read: the watch decides). The load's own notes are then
+     * made by the next [load].
+     */
+    internal suspend fun restoreForStart(waitMs: Long = START_WAIT_MS): Boolean {
+        if (lock.tryLock()) {
+            try {
+                val b = book()
+                PineScripts.loadNow()
+                if (refusedHeld(b) or ruleNotes(b) or renamedDupes(b)) save(b)
+            } finally { lock.unlock() }
+            return holding()
+        }
+        val read = kotlinx.coroutines.withTimeoutOrNull(waitMs) { while (cache == null) kotlinx.coroutines.delay(25) }
+        return if (read == null) true else holding()
+    }
+
+    /** 2 Dec 2026: how long the start's restore waits for a running pass to read Pine's book ([restoreForStart]). */
+    internal const val START_WAIT_MS = 3_000L
+
+    /** TEST ONLY: [block] while holding the book's lock, as a pass does (debug builds only). */
+    internal suspend fun <T> holdLockForTest(block: suspend () -> T): T {
+        check(com.optionslab.app.BuildConfig.DEBUG) { "test only" }
+        return lock.withLock { block() }
+    }
+
     suspend fun load() = lock.withLock {
         val b = book()
         // 14 Oct: the scripts are read first, so a refused one's holding is in winding (watched) before any pass looks at it.

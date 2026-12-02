@@ -48,13 +48,42 @@ object Rescue {
     fun ownedByStrategy(openedBy: String?): Boolean =
         openedBy != null && openedBy.split(" + ").map { it.trim() }.any { it.isNotEmpty() && it !in BOSS_OWN }
 
-    /** The stop to offer for [p], or null (a short, or the price is already at or under the stop: close it instead). */
+    /**
+     * The stop to offer for [p], or null (a short, or the price is already at or under the stop: close it
+     * instead). 2 Dec 2026 (Boss's diagnostics, 1 Dec: "I tried to set one at 8.10, 15% under the 9.50 you paid, but it did not go
+     * through: Not protected: Trigger price f..."): the stop is rounded DOWN to the 0.05 tick (as every long's stop is,
+     * [com.optionslab.engine.risk.Protection.onTick]: 9.50 gives 8.05, not 8.10), and it must be under the last price, since Zerodha
+     * refuses a sell stop whose trigger is not under the last traded price.
+     */
     fun stopFor(p: Open): Double? {
         if (p.qty <= 0 || p.avg <= 0) return null
-        val stop = Math.round(p.avg * (1 - STOP_SHARE) * 20) / 20.0   // on the 0.05 tick
-        if (p.ltp != null && p.ltp <= stop) return null
+        val stop = Math.floor(p.avg * (1 - STOP_SHARE) * 20 + 1e-9) / 20.0   // on the 0.05 tick, down
+        if (stop <= 0) return null
+        if (tooClose(1, p.ltp, stop)) return null
         return stop
     }
+
+
+    /**
+     * 2 Dec 2026: is a stop at [stop] for a position of [direction] (+1 long: a sell stop; -1 short: a buy stop) at or through the last
+     * price [last]? Zerodha refuses such a stop ("Trigger price for stoploss sell orders should be lower than the last traded price");
+     * only what it would refuse is refused here (one tick of room is enough). An unknown price is never too close (the caller's own
+     * price then decides, as before). Pure.
+     */
+    fun tooClose(direction: Int, last: Double?, stop: Double): Boolean {
+        if (last == null || !last.isFinite() || last <= 0) return false
+        return if (direction > 0) last <= stop + 1e-9 else last >= stop - 1e-9
+    }
+
+    /**
+     * 2 Dec 2026: may the guard try a stop again later today after [result]? Only a refusal for the price (a trigger price Zerodha
+     * would not take, or the app's own "at or past the stop" check) - the price can move back up. Anything else (switched off, not
+     * held, cannot be read) stays the day's one try, as before.
+     */
+    fun mayRetry(result: String): Boolean = failed(result) && PRICE_REFUSAL.containsMatchIn(result)
+    private val PRICE_REFUSAL = Regex("trigger price|last traded price|last price|past the stop", RegexOption.IGNORE_CASE)
+    /** 2 Dec 2026: at most this many tries a day for one bare position (the first included), each [GRACE_MINUTES] apart. */
+    const val MAX_TRIES = 3
 
     /**
      * May the stop be set without asking (Boss, 4 Oct: "guard my live positions")? Only with his switch on, only on a
@@ -90,7 +119,7 @@ object Rescue {
     fun say(p: Open, stop: Double?): String = if (stop != null)
         "${p.symbol} (${if (p.live) "Zerodha" else "paper"}, ${p.qty}) has no stop. Shall I set one at %.2f, 15%% under the %.2f you paid?".format(Locale.ENGLISH, stop, p.avg)
     else if (p.qty < 0) "${p.symbol} (${if (p.live) "Zerodha" else "paper"}) is a short with no stop: set one from the position."
-    else "${p.symbol} has no stop and is already below 15%% under what you paid: close it or set a stop from the position.".format(Locale.ENGLISH)
+    else "${p.symbol} has no stop and is already at or near 15%% under what you paid: close it or set a stop from the position.".format(Locale.ENGLISH)
 }
 
 /** The 14:55 heads-up on expiry day: what the 15:05 square-off will close. Pure. */

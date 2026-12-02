@@ -88,6 +88,40 @@ class GuardsTest {
         assertTrue(Rescue.say(Rescue.Open("NIFTY24000CE", false, 75, 100.0, 98.0), 85.0).contains("Shall I set one at 85.00"))
     }
 
+    /**
+     * 2 Dec 2026 (Boss's diagnostics, 1 Dec: "I tried to set one at 8.10, 15% under the 9.50 you paid, but it did not go through: Not
+     * protected: Trigger price f..."): the stop rounds DOWN to the tick and must be under the last price.
+     */
+    @Test fun theGuardsStopRoundsDownAndMustBeUnderTheLastPrice() {
+        assertEquals(8.05, Rescue.stopFor(Rescue.Open("NIFTY26D0126050CE", true, 585, 9.50, 9.40)))        // 8.075 -> 8.05, not 8.10
+        assertEquals(8.05, Rescue.stopFor(Rescue.Open("X", true, 585, 9.50, 8.10)))                         // one tick over: Zerodha takes it
+        assertNull(Rescue.stopFor(Rescue.Open("X", true, 585, 9.50, 8.05)))                                 // at the stop: told, not set
+        assertNull(Rescue.stopFor(Rescue.Open("X", true, 585, 9.50, 7.00)))                                 // through it
+        assertEquals(8.05, Rescue.stopFor(Rescue.Open("X", true, 585, 9.50, null)))                         // no price: the stop as before
+        assertEquals(0.85, Rescue.stopFor(Rescue.Open("X", true, 75, 1.0, 2.0)))
+        assertNull(Rescue.stopFor(Rescue.Open("X", true, 75, 0.05, 2.0)))                                    // a stop at zero: none
+        assertNull(Rescue.stopFor(Rescue.Open("X", true, 0, 9.5, 9.4)))
+        assertNull(Rescue.stopFor(Rescue.Open("X", true, 75, 0.0, 9.4)))
+        assertTrue(Rescue.say(Rescue.Open("X", true, 75, 9.5, 8.05), null).contains("already at or near 15% under"))
+        // At or through: a long's sell stop must be under the price, a short's buy stop over it; unknown prices never refused.
+        assertTrue(Rescue.tooClose(1, 8.05, 8.05)); assertFalse(Rescue.tooClose(1, 8.10, 8.05))
+        assertFalse(Rescue.tooClose(1, 8.0999, 8.05)); assertTrue(Rescue.tooClose(1, 8.0, 8.05))
+        assertTrue(Rescue.tooClose(-1, 108.0, 108.0)); assertFalse(Rescue.tooClose(-1, 107.95, 108.0))
+        assertTrue(Rescue.tooClose(-1, 120.0, 108.0))
+        assertFalse(Rescue.tooClose(1, null, 8.05)); assertFalse(Rescue.tooClose(1, Double.NaN, 8.05)); assertFalse(Rescue.tooClose(1, 0.0, 8.05))
+    }
+
+    /** 2 Dec 2026: only a refusal for the price is tried again (the price can come back); anything else stays the day's one try. */
+    @Test fun onlyARefusalForThePriceIsTriedAgain() {
+        assertTrue(Rescue.mayRetry("Not protected: Trigger price for stoploss sell orders should be lower than the last traded price."))
+        assertTrue(Rescue.mayRetry("Not protected: Trigger price for stoploss sell orders should be less than last price."))
+        assertTrue(Rescue.mayRetry("Not protected: X is at 8.05 now, at or past the stop of 8.05, so Zerodha would refuse it"))
+        assertFalse(Rescue.mayRetry("Not protected: Insufficient funds."))
+        assertFalse(Rescue.mayRetry("Not protected: Zerodha's positions could not be read just now"))
+        assertFalse(Rescue.mayRetry("Protected X: stop 8.05"))                     // not a failure at all
+        assertTrue(Rescue.MAX_TRIES >= 2)
+    }
+
     @Test fun expiryPreview() {
         assertTrue(ExpiryPreview.lines(emptyList(), true).isEmpty())
         assertTrue(ExpiryPreview.lines(listOf("paper NIFTY 24000 CE"), true).single().startsWith("At 15:05 the expiry square-off will close 1 position"))

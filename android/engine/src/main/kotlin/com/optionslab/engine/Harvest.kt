@@ -129,7 +129,10 @@ object Upstox {
         val out = ArrayList<Pair<LocalDate, LocalDate>>()
         var lo = start
         while (!lo.isAfter(end)) {
-            val hi = minOf(lo.plusDays(MAX_WINDOW_DAYS), end)
+            // 2 Dec 2026: Upstox refuses a minute window longer than one calendar month ("Invalid date range", HTTP 400: 1 Feb -
+            // 3 Mar is refused, 1 Feb - 1 Mar answers; 31 Mar - 30 Apr answers, 31 Mar - 1 May does not), so 30 days alone broke every
+            // read crossing February (the R151 picker's 40-day history all early March: its breaks then went unscored).
+            val hi = minOf(lo.plusDays(MAX_WINDOW_DAYS), lo.plusMonths(1), end)
             out += lo to hi
             lo = hi.plusDays(1)
         }

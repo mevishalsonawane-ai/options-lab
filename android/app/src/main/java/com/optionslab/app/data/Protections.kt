@@ -399,6 +399,25 @@ object Protections {
         }
     }
 
+    /** 2 Dec 2026: how long [stopTooClose] waits for the price before going on as before. */
+    private const val STOP_ROOM_QUOTE_MS = 1_500L
+
+    /**
+     * 2 Dec 2026: why a stop at [s0] for [symbol] (a long's sell stop for [dir] +1, a short's buy stop for -1) would be refused now - the
+     * last traded price, read now ([Broker.lastTradedNow]: a fresh streamed tick, else Zerodha's quote; at most [STOP_ROOM_QUOTE_MS]), at or through the
+     * stop ([com.optionslab.ira.Rescue.tooClose]) - or null (under it, no stop asked, or the price not read).
+     */
+    internal suspend fun stopTooClose(exchange: String, symbol: String, dir: Int, s0: Double?): String? {
+        if (s0 == null) return null
+        val key = "$exchange:$symbol"
+        // (Review: the raw last traded price Zerodha checks the trigger against - never a stale tick, never the book's bid in its place.)
+        val last = runCatching { Broker.within(STOP_ROOM_QUOTE_MS) { Broker.lastTradedNow(key) } }.getOrNull()
+        if (!com.optionslab.ira.Rescue.tooClose(dir, last, s0)) return null
+        return "Not protected: $symbol is at %.2f now, at or past the stop of %.2f, so Zerodha would refuse it (a %s stop's trigger must be %s the last traded price). "
+            .format(java.util.Locale.ENGLISH, last, s0, if (dir > 0) "sell" else "buy", if (dir > 0) "under" else "over") +
+            "Nothing was placed or changed: close it in Trade, or set a stop further away."
+    }
+
     /**
      * Protect a Zerodha position. Call only after the owner's PIN or fingerprint.
      * The stop goes to Zerodha as an SL order with a limit, the target as a LIMIT order.
@@ -451,6 +470,13 @@ object Protections {
             if (SquareOffExit.bossLostQty(symbol, product, if (qty > 0) Kite.Side.SELL else Kite.Side.BUY, exchange) > 0)
                 return@withLock "Not protected: your exit on $symbol may still be selling it (Zerodha's reply to it was lost). The app looks for it - " +
                     "about 2 minutes at most - and places no new stop beside it meanwhile; set it again then."
+            // 2 Dec 2026 (Boss's diagnostics, 1 Dec: "I tried to set one at 8.10 ... but it did not go through: Not protected: Trigger price
+            // f..."; and "Protection's order rejected (85 times on 7 days)"): the stop is checked against the price NOW, read just before it
+            // goes (the caller's price can be many seconds old). At or through the last price Zerodha refuses a
+            // stop ("Trigger price for stoploss sell orders should be lower than the last traded price"): nothing is placed or cancelled
+            // (an old stop stays), and the words say so. The level itself is never moved. The price not read: as before.
+            stopTooClose(exchange, symbol, if (qty > 0) 1 else -1, Protection.initialStop(if (qty > 0) 1 else -1, price, stop, trail, spec.tickSize))
+                ?.let { return@withLock it }
             // The old exits must be confirmed gone first, or the old and the new could both fill.
             val old = list.filter { it.active && it.live && it.symbol == symbol }
             if (!old.map { cancelOrders(it) }.all { it }) return@withLock "Not protected: the previous stop or target on $symbol could not be confirmed cancelled at Zerodha; try again in a moment."

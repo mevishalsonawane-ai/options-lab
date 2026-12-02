@@ -2592,7 +2592,10 @@ object ArmLive {
         // taken out, Boss's blocking order or the stop - and the books read again under it ([RowClaim]): an exit that is due but blocked never
         // holds the row, which a square-off's backstop tries once a pass.)
         val claim = RowClaim(p0, why)
-        try { return exitLiveSteps(p0, qty, why, ltp, g, claim) } finally { claim.release() }
+        // 2 Dec 2026 (Boss's diagnostics: a live exit took 46.6 s while Zerodha was slow): its reads and its sale go in the top lane of the
+        // one request budget ([com.optionslab.ira.RateGate.Priority.EXIT]), never queued behind the stop checks', entries' or screens' reads.
+        try { return kotlinx.coroutines.withContext(Broker.Lane(com.optionslab.ira.RateGate.Priority.EXIT)) { exitLiveSteps(p0, qty, why, ltp, g, claim) } }
+        finally { claim.release() }
     }
 
     /** 22 Nov 2026 (B6 review): these arms' name on a position row's exit claim ([SquareOffExit.claimExit]). */

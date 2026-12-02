@@ -42,6 +42,23 @@ class BrokerLiveTest : RobolectricTest() {
         assertEquals(1, Broker.sentToday())
     }
 
+    /**
+     * 2 Dec 2026 (Boss's data: Liquidity's MIDCPNIFTY buy refused "Insufficient funds" seconds after the BANKNIFTY book's buy on the same
+     * bar): the kept margins stand only until an order goes - after it, the lots cut and the funds check never judge on money spent.
+     */
+    @Test fun theKeptMarginsStandOnlyUntilAnOrderGoes() = runBlocking {
+        Broker.funds()
+        assertTrue("kept after a read", Broker.keptFreeCash() != null)
+        Broker.placeOrder(order(), verdict = Cleared.live(order()))
+        assertNull("an order went since: read afresh", Broker.keptFreeCash())
+        Broker.funds()
+        assertTrue("kept again after a fresh read", Broker.keptFreeCash() != null)
+        Broker.reconStale()                                                  // a fill the stream reported: the margin was blocked at the order
+        assertTrue("still kept", Broker.keptFreeCash() != null)
+        runCatching { Broker.cancel(kite.orders.keys.first()) }             // a cancel from here (refused or not: it went)
+        assertNull(Broker.keptFreeCash())
+    }
+
     @Test fun stopOrdersCarryTriggerAndMarketOrdersProtection() = runBlocking {
         Broker.placeOrder(order(type = "SL", price = 95.0, trigger = 100.0), exit = true)
         Broker.placeOrder(order(type = "SL-M", price = null, trigger = 100.0), exit = true)

@@ -145,6 +145,59 @@ object Broker {
      * after a read ends ([com.optionslab.ira.SingleFlight]), so no caller gets an older answer than it would have.
      */
     const val SHARE_MS = 2_000L
+
+    /**
+     * 2 Dec 2026 (Boss's diagnostics: positions read every 1-2 s while Zerodha was slow): how long a read on its way is joined, by the
+     * caller's lane. A stop's or an exit's (SAFETY, EXIT) [SHARE_MS], as before - one stuck connection never fails their looks for longer.
+     * Every other lane, the read's whole budget ([READ_BUDGET_MS]): 2 s was shorter than a read's own 5 s, so a caller arriving 2-5 s
+     * into a slow read sent another beside it. A read started after the caller's last change is the only one ever joined (the key).
+     */
+    private suspend fun shareWindow(): Long =
+        if (breakerPriority(kotlinx.coroutines.currentCoroutineContext()) &&
+            kotlinx.coroutines.currentCoroutineContext()[Lane] != null) SHARE_MS else READ_BUDGET_MS
+
+    /**
+     * 2 Dec 2026 (Boss's diagnostics: one outage multiplied the reads): the reads held back while their endpoint does not answer
+     * ([com.optionslab.ira.ReadBreaker]). Only the entries' and the analysis lanes' reads ([breakerPriority]). Off in JVM tests unless a test turns it on ([breakerInTests]).
+     */
+    private val readBreaker = com.optionslab.ira.ReadBreaker { breakerNowForTest ?: System.currentTimeMillis() }
+    @Volatile internal var breakerInTests = false
+
+    /** The account reads the breaker covers (never a quote: a paper exit's price is read in the entries' lane). */
+    private val BREAKER_PATHS = setOf("/portfolio/positions", "/portfolio/holdings", "/user/margins", "/user/profile", "/orders", "/gtt/triggers")
+
+    /** The breaker's key for a call (its endpoint), or null when it never waits on it: a write, an order's poll, a quote, the downloads. */
+    internal fun breakerKey(method: String, path: String, budgetMs: Long?): String? {
+        if (method != "GET" || budgetMs != null) return null
+        if (testEndpoint != null && !breakerInTests) return null
+        return path.substringBefore('?').takeIf { it in BREAKER_PATHS }
+    }
+
+    /**
+     * Whether a read is never held back by the breaker: every read except one that runs, by its caller's own choice, in the entries' or
+     * the analysis lane (an entry's cash check, the reports, Jarvis's, the relay's warm-up). A read with no lane - a square-off's, the
+     * protections', any caller that did not say - and every stop's and exit's read (SAFETY, EXIT) always goes.
+     */
+    internal fun breakerPriority(ctx: kotlin.coroutines.CoroutineContext): Boolean =
+        ctx[Lane]?.priority.let { it != com.optionslab.ira.RateGate.Priority.ENTRY && it != com.optionslab.ira.RateGate.Priority.ANALYSIS }
+
+    /**
+     * 2 Dec 2026: the read breaker asked for [path] in the CALLER's own context - for a shared read, before it joins or starts one, so a
+     * caller that may never be held back (no lane, SAFETY, EXIT) never gets the refusal of a lower lane's read it joined. Throws the
+     * refusal (a failure, nothing sent); returns when the read may go.
+     */
+    private suspend fun breakerGate(path: String) {
+        val key = breakerKey("GET", path, null) ?: return
+        readBreaker.allow(key, breakerPriority(kotlinx.coroutines.currentCoroutineContext()))?.let { left ->
+            throw IOException("Zerodha did not answer $key just now; the next try is in ${(left + 999) / 1000} s (a stop's or an exit's read still goes)")
+        }
+    }
+
+    /** TEST ONLY: the breaker's clock (null: the wall clock). */
+    @Volatile internal var breakerNowForTest: Long? = null
+
+    /** TEST ONLY: the breaker closed again. */
+    internal fun resetBreakerForTest() { breakerInTests = false; breakerNowForTest = null; readBreaker.clear() }
     private val positionsShared = com.optionslab.ira.SingleFlight<Positions>()
     private val ordersShared = com.optionslab.ira.SingleFlight<List<OrderRow>>()
     private val fundsShared = com.optionslab.ira.SingleFlight<Funds>()
@@ -171,7 +224,8 @@ object Broker {
     /** The diagnostics' line: requests sent through the budget, how many waited, reads shared, entries at the door. */
     fun sharingLine(): String = "Zerodha requests: ${rate.taken} sent (8 a second at most), ${rate.waited} waited for the budget; " +
         "reads shared: positions ${positionsShared.joins}, orders ${ordersShared.joins}, margins ${fundsShared.joins}; " +
-        "entry door: ${entryGate.went} through, ${entryGate.refused} refused" + (entryGate.lastRefusal?.let { " (last: $it)" } ?: "")
+        "entry door: ${entryGate.went} through, ${entryGate.refused} refused" + (entryGate.lastRefusal?.let { " (last: $it)" } ?: "") +
+        "; reads held back while Zerodha did not answer: ${readBreaker.refused}" + readBreaker.openLine().takeIf { it.isNotEmpty() }?.let { " (now: $it)" }.orEmpty()
 
     /**
      * The one door every new Zerodha position goes through (10 Oct, [com.optionslab.ira.EntryGate]): one entry at a time from
@@ -506,7 +560,9 @@ object Broker {
      * through the static-IP relay. No header, token or key is ever read here.
      */
     private suspend fun call(method: String, path: String, body: String? = null, auth: Boolean = true, raw: Boolean = false,
-                             json: Boolean = false, viaRelay: Boolean = false, readOnly: Boolean = false, budgetMs: Long? = null): Any {
+                             json: Boolean = false, viaRelay: Boolean = false, readOnly: Boolean = false, budgetMs: Long? = null,
+                             /** 2 Dec 2026: the caller already asked the read breaker in its own context ([breakerGate]): a shared read's. */
+                             gated: Boolean = false): Any {
         val t0 = System.currentTimeMillis()
         // [readOnly]: a POST that only reads (Zerodha's contract note): sent direct like a GET, and it changes nothing,
         // so no kept read is dropped and no diary line is written for it unless it fails.
@@ -518,9 +574,16 @@ object Broker {
         val route = if ((write || viaRelay) && testEndpoint == null && Relay.enabled) " via relay" else ""
         // A write (an order, a change, a cancel) changes the positions: the pass's shared read is dropped before it is
         // sent and again once it is answered, so no words-only check is given the book from before it.
-        if (write) { passBook.drop(); writes.incrementAndGet() }
+        if (write) { passBook.drop(); writes.incrementAndGet(); fundsWrites.incrementAndGet() }
+        // 2 Dec 2026 (Boss's diagnostics: positions every 1-2 s while Zerodha did not answer): a plain read whose endpoint failed for the
+        // network twice in a row waits a little ([readBreaker]) - refused at once, as a failure, nothing sent - only when its caller runs
+        // in the entries' or the analysis lane ([breakerPriority]); a stop's, an exit's or any other read always goes. An order's own poll
+        // ([budgetMs]) and the quotes never wait on it.
+        val brk = breakerKey(method, path, budgetMs)
+        if (brk != null && !gated) breakerGate(brk)
         return try {
             callInner(method, path, body, auth, raw, json, viaRelay, readOnly, budgetMs).also { r ->
+                if (brk != null) readBreaker.answered(brk)
                 if (write) Diag.record("zerodha", "$where$asked$route -> ok ${(r as? JSONObject)?.optString("order_id")?.takeIf { it.isNotEmpty() }?.let { "order $it " } ?: ""}(${System.currentTimeMillis() - t0} ms)")
                 // Self-healing (10 Oct): the answer's time, after it came back (memory only; nothing added before the request).
                 SmartWorkers.restSample(true, System.currentTimeMillis() - t0)
@@ -531,7 +594,10 @@ object Broker {
             // A network failure counts against Zerodha's health; Zerodha's own refusal (a KiteError) or no login does not, and
             // (20 Oct) nor does a failure that never reached Zerodha - the phone's own DNS or network gone, or our own cancel.
             if (e is java.io.IOException && e !is KiteError && e !is NotLoggedIn &&
-                com.optionslab.ira.SelfHeal.zerodhaFault(e.javaClass.simpleName, e.message)) SmartWorkers.restSample(false, System.currentTimeMillis() - t0)
+                com.optionslab.ira.SelfHeal.zerodhaFault(e.javaClass.simpleName, e.message)) {
+                SmartWorkers.restSample(false, System.currentTimeMillis() - t0)
+                if (brk != null) readBreaker.failed(brk)
+            } else if (brk != null && e is KiteError) readBreaker.answered(brk)
             throw e
         } finally {
             if (write) {
@@ -557,7 +623,7 @@ object Broker {
         // limit): a write now has [WRITE_CONNECT_MS] to connect, [WRITE_READ_MS] for its answer and [WRITE_BUDGET_MS] in all, 429
         // waits included; past it the connection is cut. Cut after the request left, it is a lost reply (the callers search the
         // book before any resend); cut before, it is "not sent" ([NotSent]). A fixed-length body cut half-way is never taken by Kite.
-        val cutAfter = budget ?: if (write) WRITE_BUDGET_MS else null
+        val cutAfter = budget ?: if (write || viaRelay) WRITE_BUDGET_MS else null
         val began = System.currentTimeMillis()
         while (true) {
             // Orders and every other write go through the static-IP relay when it is on (it throws if it
@@ -599,7 +665,10 @@ object Broker {
             val relay = if ((write || viaRelay) && test == null) {
                 // 20 Nov 2026 (audit B5, items 1 and 2): the relay not reachable, or not connected within what is left of the write's
                 // budget ([relayWithin]): nothing left the phone.
-                if (write) relayWithin((WRITE_BUDGET_MS - (System.currentTimeMillis() - began)).coerceAtLeast(1L)) else Relay.proxy()
+                if (write) relayWithin((WRITE_BUDGET_MS - (System.currentTimeMillis() - began)).coerceAtLeast(1L))
+                // 2 Dec 2026 (Boss's diagnostics: a warm-up's /user/profile through the relay took 67 s): the relay's read gets the
+                // writes' limits too - its connect shared and bounded, never the blocking one on this thread.
+                else relayWithin((WRITE_BUDGET_MS - (System.currentTimeMillis() - began)).coerceAtLeast(1L))
             } else null
             val url = URL((test?.base ?: Kite.API) + path)
             val c = (if (relay != null) url.openConnection(relay) else url.openConnection()) as HttpsURLConnection
@@ -621,8 +690,8 @@ object Broker {
             val cut = left?.let { ms -> runCatching { cutter.schedule(Runnable { runCatching { c.disconnect() } }, ms, java.util.concurrent.TimeUnit.MILLISECONDS) }.getOrNull() }
             try {
                 c.requestMethod = method
-                c.connectTimeout = if (quick) FAST_READ_MS else if (budget != null) READ_SOCKET_MS else if (write) WRITE_CONNECT_MS else 20_000
-                c.readTimeout = if (quick) FAST_READ_MS else if (budget != null) READ_SOCKET_MS else if (write) WRITE_READ_MS else 60_000
+                c.connectTimeout = if (quick) FAST_READ_MS else if (budget != null) READ_SOCKET_MS else if (write || viaRelay) WRITE_CONNECT_MS else 20_000
+                c.readTimeout = if (quick) FAST_READ_MS else if (budget != null) READ_SOCKET_MS else if (write || viaRelay) WRITE_READ_MS else 60_000
                 c.instanceFollowRedirects = false
                 c.useCaches = false
                 c.setRequestProperty("X-Kite-Version", "3")
@@ -853,7 +922,8 @@ object Broker {
             // Cold: nothing went through the relay for 4 minutes (its pooled connection is likely gone: handshakes again).
             val cold = System.currentTimeMillis() - relayUsedAt > 240_000
             val t0 = System.currentTimeMillis()
-            runCatching { call("GET", "/user/profile", viaRelay = true) }
+            // (2 Dec 2026: in the lowest lane, so the read breaker spares Zerodha this warm-up while it does not answer.)
+            runCatching { kotlinx.coroutines.withContext(Lane(com.optionslab.ira.RateGate.Priority.ANALYSIS)) { call("GET", "/user/profile", viaRelay = true) } }
                 .onSuccess { runCatching { OrderTiming.relayPing(System.currentTimeMillis() - t0, cold) } }
         }
     }
@@ -1029,8 +1099,11 @@ object Broker {
 
     suspend fun funds(): Funds {
         // Workers asking at once share one read ([SHARE_MS]); kept and published with when that read began.
-        val r = fundsShared.run(shareKey(writes.get()), SHARE_MS, shareContext()) {
-            val eq = (call("GET", "/user/margins") as JSONObject).getJSONObject("equity")
+        breakerGate("/user/margins")
+        val gen = writes.get()
+        val own = fundsWrites.get()
+        val r = fundsShared.run(shareKey(gen), shareWindow(), shareContext()) {
+            val eq = (call("GET", "/user/margins", gated = true) as JSONObject).getJSONObject("equity")
             val a = eq.optJSONObject("available") ?: JSONObject()
             val u = eq.optJSONObject("utilised") ?: JSONObject()
             Funds(a.optDouble("live_balance", a.optDouble("cash", 0.0)), u.optDouble("debits", 0.0), eq.optDouble("net", 0.0),
@@ -1038,7 +1111,8 @@ object Broker {
                 u.optDouble("option_premium", 0.0), u.optDouble("m2m_realised", 0.0), u.optDouble("m2m_unrealised", 0.0),
                 u.optDouble("payout", 0.0), a.optDouble("intraday_payin", 0.0))
         }
-        fundsKept = r.startedAt to r.value
+        // (2 Dec 2026: kept with the change count its read began under - [keptFunds] trusts it only while no order went or changed since.)
+        fundsKept = null; fundsKeptGen = own; fundsKept = r.startedAt to r.value
         // 21 Oct, enhancement round 4 (idea 3): the day's payout kept for the payout-aware drawdown (recorded on a worker thread).
         // 21 Oct, enhancement round 5 (idea 5): with the day's balances, to confirm the next day that a payout really left.
         runCatching { PayoutWatch.seen(r.value.payout, r.value.openingBalance, r.value.expectedNextOpening) }
@@ -1050,6 +1124,20 @@ object Broker {
 
     /** The last margins read and when (memory only): the live entry's margin check ([accountNow] with a need). */
     @Volatile private var fundsKept: Pair<Long, Funds>? = null
+    /** 2 Dec 2026: this phone's writes (orders, changes, cancels, GTTs) so far - Zerodha blocks margin when one is placed. */
+    private val fundsWrites = java.util.concurrent.atomic.AtomicLong()
+    /** 2 Dec 2026: [fundsWrites] when the kept margins' read began. */
+    @Volatile private var fundsKeptGen = -1L
+
+    /**
+     * 2 Dec 2026 (Boss's data: Liquidity's live MIDCPNIFTY buy of 09:15 refused, "Insufficient funds. Margin required: 80786.25. Margin
+     * available: 46671.80", seconds after the BANKNIFTY book's live buy on the same bar; the same on 26 and 30 Nov): the kept margins
+     * were trusted for up to 30 s even after an order had used the cash, so the lots cut (Boss's 4 Nov rule), the cheaper strike and the
+     * funds check judged on money already spent, and all the lots went and were refused. The kept margins now stand only while no order,
+     * change or cancel went from this phone since their read began ([fundsWrites]: Zerodha blocks the margin when the order is placed,
+     * so a fill the stream reports later changes nothing here); else the entry reads them afresh ([accountNow]). Memory only.
+     */
+    private fun keptFunds(): Pair<Long, Funds>? = fundsKept?.takeIf { fundsKeptGen == fundsWrites.get() }
 
     /**
      * 4 Nov: the cash an option buy can use now: Kite's equity net, but never more than its cash balance (pledged collateral does
@@ -1065,14 +1153,14 @@ object Broker {
      * no read, no lock, never throws (the order path: the funds check, [FundsCheck]).
      */
     fun keptFreeCash(nowMs: Long = System.currentTimeMillis()): Double? = runCatching {
-        val (at, f) = fundsKept ?: return@runCatching null
+        val (at, f) = keptFunds() ?: return@runCatching null
         val age = nowMs - at
         if (age < 0 || age > com.optionslab.ira.MarginCache.MAX_AGE_MS) null else minOf(f.net, f.available).takeIf { it.isFinite() }
     }.getOrNull()
 
     /** The kept margins as the pure check sees them (the free margin the guard compares with: equity net). */
     private fun marginSnap(): com.optionslab.ira.MarginCache.Snapshot? =
-        fundsKept?.let { (at, f) -> com.optionslab.ira.MarginCache.Snapshot(f.net, at) }
+        keptFunds()?.let { (at, f) -> com.optionslab.ira.MarginCache.Snapshot(f.net, at) }
 
     /**
      * Keep the margins snapshot fresh: read again in the background when it is [com.optionslab.ira.MarginCache.REFRESH_MS]
@@ -1107,7 +1195,7 @@ object Broker {
     /** TEST ONLY: nothing kept in memory from an earlier test (the session, the kept reads, today's count). */
     internal fun resetForTest() { dropCreds(); dropKept(); sentKept = null; sentIds.clear(); paperOnlyNoticeDay = null
         entryIds.clear(); exitIds.clear(); sendMarks.clear(); serverOffset = null; killSweepAgainMs = 3_000L; relayConnect = null; lastEntrySentAt = 0L
-        killJob?.cancel(); killJob = null; killJobActs = false; killRequestsForTest.clear(); killSweepOn = false
+        killJob?.cancel(); killJob = null; killJobActs = false; killRequestsForTest.clear(); killSweepOn = false; resetBreakerForTest()
         cancelLostSearches(); lostWrites.clear(); foundLately.clear(); claimedIds.clear(); lostSearchMsForTest = null; lostLookGapMsForTest = null; lostSearchInlineForTest = false
         lostFoundStepForTest = null
         // (22 Nov 2026, B6 review: no test's instruments list in memory left for the next test's entries, [instrumentsInMemory], nor a
@@ -1227,8 +1315,9 @@ object Broker {
         val at = passBook.now()
         val gen = writes.get()
         // Workers asking at once share one read (10 Oct, [SHARE_MS]): never one begun before an order, change or cancel.
-        val r = positionsShared.run(shareKey(gen), SHARE_MS, shareContext()) {
-            val d = call("GET", "/portfolio/positions") as JSONObject
+        breakerGate("/portfolio/positions")
+        val r = positionsShared.run(shareKey(gen), shareWindow(), shareContext()) {
+            val d = call("GET", "/portfolio/positions", gated = true) as JSONObject
             // 20 Nov 2026 (audit: a malformed positions reply was read as "no positions"): a reply without its "net" list is a failed
             // read (thrown), never an empty account. A malformed row is left out and named ([netRows]); the rest is read as ever.
             val net = d.optJSONArray("net") ?: throw java.io.IOException("Zerodha's positions reply had no net list")
@@ -1277,8 +1366,9 @@ object Broker {
     suspend fun orders(fresh: Boolean = false): List<OrderRow> {
         val gen = writes.get()
         // Workers asking at once share one read (10 Oct, [SHARE_MS]): never one begun before an order, change or cancel.
-        val r = ordersShared.run(shareKey(gen), if (fresh) 0L else SHARE_MS, shareContext()) {
-            rows(call("GET", "/orders") as JSONArray).map(::orderRow).sortedByDescending { it.placedAt }
+        breakerGate("/orders")
+        val r = ordersShared.run(shareKey(gen), if (fresh) 0L else shareWindow(), shareContext()) {
+            rows(call("GET", "/orders", gated = true) as JSONArray).map(::orderRow).sortedByDescending { it.placedAt }
         }
         val list = r.value
         // 20 Oct, enhancement round 2: the exits sent from here that this read shows are ticked off (memory only).
@@ -1363,6 +1453,16 @@ object Broker {
         if (rest.isEmpty()) return streamed
         // B5-D: [lane] when the caller says so (an exit's read: SAFETY); else the caller's own, as before.
         return streamed + (if (lane == null) quotesRest(rest) else kotlinx.coroutines.withContext(Lane(lane)) { quotesRest(rest) })
+    }
+
+    /**
+     * 2 Dec 2026 (review): [key]'s last TRADED price as Zerodha checks a stop's trigger against it - a fresh stream tick, else Zerodha's
+     * quote call in the stop lane; never a stale tick and never the book's bid in its place ([stopQuotes] gives that for judging a stop).
+     * Null: not known now.
+     */
+    internal suspend fun lastTradedNow(key: String): Double? {
+        tokenOf(key)?.let { KiteStream.freshTick(it) }?.last?.takeIf { it > 0 }?.let { return it }
+        return kotlinx.coroutines.withContext(Lane(com.optionslab.ira.RateGate.Priority.SAFETY)) { quotesRest(listOf(key)) }[key]?.last?.takeIf { it > 0 }
     }
 
     /**
@@ -2155,7 +2255,7 @@ object Broker {
         // timed from its start to Zerodha's answer. The price's age is the stamp of this contract's last stream tick.
         val body = o.formBody()
         val stamp = runCatching { tokenKnown("${o.exchange}:${o.tradingSymbol}")?.let { KiteStream.seen(it)?.tick?.exchangeTime } }.getOrNull()
-        val t0 = runCatching { OrderTiming.sending(live = true, exchSec = stamp) }.getOrDefault(System.currentTimeMillis())
+        val t0 = runCatching { OrderTiming.sending(live = true, exchSec = stamp, exit = exit) }.getOrDefault(System.currentTimeMillis())
         runCatching { markSend(o, exit) }
         val data = call("POST", "/orders/regular", body) as JSONObject
         runCatching { OrderTiming.answered(live = true, startedAt = t0) }
@@ -2831,7 +2931,7 @@ object Broker {
         // margins are old, or their headroom is within 20% of the need, or the kept reads may not stand ([Kept]).
         val t0 = System.currentTimeMillis()
         val kept = if (needed != null && com.optionslab.ira.MarginCache.decide(marginSnap(), needed, t0) == com.optionslab.ira.MarginCache.Use.CACHED)
-            fundsKept?.second else null
+            keptFunds()?.second else null
         val bookQ = async { runCatching { if (needed != null) positionsRecon() else positionBook() }.getOrNull() }
         val fundsQ = async { kept ?: runCatching { funds() }.getOrNull() }
         // 20 Nov 2026 (audit B5, item 6: "a failed order-count read counts as zero"): a failed read is read once more, afresh; still
