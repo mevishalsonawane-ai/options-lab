@@ -43,7 +43,9 @@ object ZerodhaSync {
         val book = Broker.within(8_000) { Broker.passPositionBook() } ?: run { why = "Zerodha's positions could not be read"; return null }
         val read = AppState.positions.value?.at ?: System.currentTimeMillis()
         val now = System.currentTimeMillis()
-        val orders = AppState.orders.value?.takeIf { now - it.at in 0..FRESH_MS }?.value
+        // 2 Dec 2026 (review: a stop placed just after a pass read the order book was said "missing" on two checks of that same old
+        // read): the order book is judged only from a read begun after the last order, change or cancel from here was answered.
+        val orders = AppState.orders.value?.takeIf { now - it.at in 0..FRESH_MS && it.at > Broker.lastWriteDoneAt }?.value
         val beliefs = beliefs() ?: run { why = "the app's books were busy"; return null }
         val positions = book.net.filter { it.exchange in com.optionslab.engine.Kite.DERIVATIVE_EXCHANGES && it.qty != 0 }
             .groupBy { it.symbol }.mapValues { (_, v) -> v.sumOf { it.qty } }

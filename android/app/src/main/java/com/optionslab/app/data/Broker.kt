@@ -603,6 +603,9 @@ object Broker {
             if (write) {
                 passBook.drop()
                 writes.incrementAndGet()
+                // 2 Dec 2026 (review: the Zerodha sync judged a stop "missing" from an order book read just before the stop was
+                // placed): when the last write was answered, so a read begun before it is never taken to show it. Memory only.
+                lastWriteDoneAt = System.currentTimeMillis()
                 // Jarvis's kept account figures are dropped too (an order, a change, a cancel or a GTT, from any screen,
                 // a strategy or the guard): no answer is said from before it ([com.optionslab.app.ira.IraAccount.invalidate]).
                 runCatching { com.optionslab.app.ira.IraAccount.invalidate() }
@@ -1184,6 +1187,11 @@ object Broker {
     private class Kept<T>(val at: Long, val gen: Long, val value: T)
     private val writes = java.util.concurrent.atomic.AtomicLong()
     @Volatile private var keptOrders: Kept<List<OrderRow>>? = null
+    /**
+     * 2 Dec 2026: when the last order, change or cancel sent from this phone was answered (or failed); 0 none yet. A read of the order
+     * book that began before it may not show it ([ZerodhaSync] judges no stop from such a read). Memory only.
+     */
+    @Volatile internal var lastWriteDoneAt = 0L
     @Volatile private var keptBook: Kept<Positions>? = null
     const val RECON_MS = 20_000L
 
@@ -1193,7 +1201,7 @@ object Broker {
     private fun dropKept() { keptOrders = null; keptBook = null; fundsKept = null; killKept = null; writes.incrementAndGet() }
 
     /** TEST ONLY: nothing kept in memory from an earlier test (the session, the kept reads, today's count). */
-    internal fun resetForTest() { dropCreds(); dropKept(); sentKept = null; sentIds.clear(); paperOnlyNoticeDay = null
+    internal fun resetForTest() { dropCreds(); lastWriteDoneAt = 0L; dropKept(); sentKept = null; sentIds.clear(); paperOnlyNoticeDay = null
         entryIds.clear(); exitIds.clear(); sendMarks.clear(); serverOffset = null; killSweepAgainMs = 3_000L; relayConnect = null; lastEntrySentAt = 0L
         killJob?.cancel(); killJob = null; killJobActs = false; killRequestsForTest.clear(); killSweepOn = false; resetBreakerForTest()
         cancelLostSearches(); lostWrites.clear(); foundLately.clear(); claimedIds.clear(); lostSearchMsForTest = null; lostLookGapMsForTest = null; lostSearchInlineForTest = false
