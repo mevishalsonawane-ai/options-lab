@@ -778,12 +778,13 @@ class ArmLiveTest : RobolectricTest() {
         assertEquals("capped by its paper limit", 200.5, kite.placed.last { it.form["transaction_type"] == "BUY" }.form["price"]!!.toDouble(), 1e-9)
     }
 
-    @Test fun whenNotEvenOneLotFitsTheEntryGoesAsBefore() {
+    /** 2 Dec 2026 (Boss's diagnostics, 1 Dec: 3 lots sent on Rs 47,660 free): not even one lot fitting sends 1 lot, never all 3; said. */
+    @Test fun whenNotEvenOneLotFitsOneLotIsSent() {
         AppSettings.save(AppSettings.load().copy(armLiveLots = 3, maxLotsPerOrder = 5, guardMaxLots = 10))
         kite.cash = 5_000.0                                          // under one lot's Rs 6,000
         ArmLive.entered(ask(com.optionslab.engine.orb.DonchianArm.SOURCE, "none"))
-        assertEquals("all 3 lots sent: Zerodha says why", "90", kite.placed.first().form["quantity"])
-        assertTrue(view().log.none { "of your 3 lots" in it })
+        assertEquals("1 lot, never the 3", "30", kite.placed.first().form["quantity"])
+        assertTrue(view().log.toString(), view().log.any { "1 of your 3 lots" in it })
     }
 
     // ---- 15 Nov: the funds check (Boss: "Yes" to it in shadow) ----------------------------------------------------------------

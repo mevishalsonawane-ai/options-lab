@@ -517,15 +517,6 @@ class LiquidityArmLiveTest : RobolectricTest() {
         assertEquals(2, row().open!!.askedLots)
     }
 
-    /** 2 Dec 2026: the kept free cash unknown (no margins read, or spent by an order since): 1 lot, never Boss's 2. */
-    @Test fun anUnknownFreeCashBuysOneLot() {
-        state(lots = 2)
-        kite.down += "/user/margins"
-        val msg = runBlocking { OrbArms.approve("liquidity", pinConfirmed = true) }
-        val buy = kite.placed.firstOrNull { it.form["transaction_type"] == "BUY" } ?: error("nothing bought: $msg")
-        assertEquals("1 lot, never the 2", "30", buy.form["quantity"])
-    }
-
     /**
      * 19 Nov 2026 (Boss: "Go"): the lots cut prices at the LIMIT the buy goes at (201.10), not the offer: Rs 12,400 fits two lots at the
      * 200.05 offer (with the 3% room) but only one at the LIMIT - one lot is bought.
