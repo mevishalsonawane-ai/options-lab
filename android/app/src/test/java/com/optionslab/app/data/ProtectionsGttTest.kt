@@ -20,6 +20,10 @@ import java.time.LocalDate
  * session's DAY orders are gone (after the close, overnight, before the open), so a dead phone misses nothing. The GTT is
  * deleted (confirmed) before the day's orders are placed again at the open, and whenever the protection ends: never two
  * resting exits for one position, never an exit left for a position no longer held.
+ *
+ * 2 Dec 2026 (Boss's diagnostics, 1 Dec: protection SELLs refused by Zerodha for margin - a target LIMIT beside a full stop is a second
+ * sale of the same lots, a short): in the session only the stop rests as a DAY order and the app watches the target, on every product;
+ * the overnight two-leg GTT is unchanged.
  */
 @ConscryptMode(ConscryptMode.Mode.OFF)
 class ProtectionsGttTest : RobolectricTest() {
@@ -28,6 +32,7 @@ class ProtectionsGttTest : RobolectricTest() {
 
     @Before fun up() {
         ExitCoordinator.resetForTest()
+        ProtectionDoor.resetForTest()                                       // (2 Dec 2026: no earlier test's fresh check stands)
         kite = FakeKite()
         kite.instruments += FakeKite.Ins(12_345_678, sym, "NIFTY", Market.today().plusDays(20), 24_500.0, "CE", 75)
         kite.position(sym, 75, 100.0)
@@ -35,7 +40,7 @@ class ProtectionsGttTest : RobolectricTest() {
         kite.login()
     }
 
-    @After fun down() { Market.testClock = null; kite.close(); assertEquals(emptyList<String>(), NetworkGuard.blocked.toList()) }
+    @After fun down() { Market.testClock = null; ProtectionDoor.resetForTest(); kite.close(); assertEquals(emptyList<String>(), NetworkGuard.blocked.toList()) }
 
     /** The clock at [h]:[m] IST on the [nth] trading day after today. */
     private fun session(h: Int, m: Int, nth: Int = 1) {
@@ -88,7 +93,7 @@ class ProtectionsGttTest : RobolectricTest() {
         val writes = kite.requests.filter { it.method != "GET" }
         assertEquals("DELETE", writes.first().method)
         assertTrue(writes.first().path.endsWith("/${item.gttId}"))
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
         assertTrue("the GTT is gone", kite.gtts.isEmpty())
         val now = one()
         assertNull(now.gttId)
@@ -212,7 +217,7 @@ class ProtectionsGttTest : RobolectricTest() {
         kite.requests.clear()
         tick()
         assertTrue(kite.gtts.isEmpty())
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
     }
 
     /** Another exit already covers it overnight (an arm's own GTT on the same contract): no second GTT. */
@@ -326,7 +331,7 @@ class ProtectionsGttTest : RobolectricTest() {
         session(9, 20, nth = 2)
         tick()
         assertTrue(kite.gtts.isEmpty())
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
     }
 
     /** Review 3: 150 held, 75 of it an arm's with its own GTT: this protection's 75 still rests overnight. */
@@ -347,7 +352,7 @@ class ProtectionsGttTest : RobolectricTest() {
         session(9, 20, nth = 2)
         kite.requests.clear()
         tick()
-        assertEquals(listOf("75", "75"), kite.placed.map { it.form["quantity"] })
+        assertEquals(listOf("75"), kite.placed.map { it.form["quantity"] })        // (2 Dec 2026: the stop; the target is the app's)
     }
 
     /** Review 4: a positions read that fails at the close never ends a carried protection. */
@@ -406,7 +411,7 @@ class ProtectionsGttTest : RobolectricTest() {
         tick()
         val writes = kite.requests.filter { it.method != "GET" }
         assertEquals("DELETE", writes.first().method)
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
         assertTrue(kite.gtts.isEmpty())
     }
 }
