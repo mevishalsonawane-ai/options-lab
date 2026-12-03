@@ -503,14 +503,18 @@ class LiquidityArmLiveTest : RobolectricTest() {
         assertEquals("bought 1 of 3 lots (2 fit the free cash, 1 filled)", row().open!!.askedWords)
     }
 
-    /** 18 Nov 2026 (audit: B6): not even one lot fitting, the buy goes as before (Boss's lots; the funds check in shadow logs it). */
-    @Test fun notEvenOneLotFittingTheBuyGoesAsBefore() {
+    /**
+     * 18 Nov 2026 (audit: B6): not even one lot fitting, the buy goes (the funds check in shadow logs it). 2 Dec 2026 (Boss's diagnostics,
+     * 1 Dec: 3 lots sent on Rs 47,660 free): it goes with 1 lot, never Boss's 2.
+     */
+    @Test fun notEvenOneLotFittingBuysOneLot() {
         kite.cash = 5_000.0
         state(lots = 2)
         assertEquals("Entered at Zerodha (live).", runBlocking { OrbArms.approve("liquidity", pinConfirmed = true) })
-        assertEquals("60", kite.placed.first().form["quantity"])
+        assertEquals("1 lot, never the 2", "30", kite.placed.first().form["quantity"])
         val r = FundsCheck.recsOf().single()
-        assertFalse("logged only", r.applied); assertEquals(2, r.lots)
+        assertFalse("logged only", r.applied); assertEquals(1, r.lots)
+        assertEquals(2, row().open!!.askedLots)
     }
 
     /**

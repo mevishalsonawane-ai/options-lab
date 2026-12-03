@@ -19,6 +19,10 @@ import org.robolectric.annotation.ConscryptMode
  * ([DayOco], off by default, on only with the PIN). Whichever leg fires, Zerodha cancels the other itself, so a dead phone never
  * leaves the target resting after the stop filled. The overnight GTT is kept at the open; a trailing stop moves it in place; less
  * held shrinks it; the position closed deletes it; switched off in market hours, it goes first (confirmed), then the two DAY orders.
+ *
+ * 2 Dec 2026 (Boss's diagnostics, 1 Dec: protection SELLs refused by Zerodha for margin - a target LIMIT beside a full stop is a second
+ * sale of the same lots, a short): with the switch off, only the stop rests as a DAY order and the app watches the target, on every
+ * product; nothing is sent for a position Zerodha does not show held long. The one two-leg GTT (on) is unchanged.
  */
 @ConscryptMode(ConscryptMode.Mode.OFF)
 class ProtectionsDayOcoTest : RobolectricTest() {
@@ -28,6 +32,7 @@ class ProtectionsDayOcoTest : RobolectricTest() {
     @Before fun up() {
         ExitCoordinator.resetForTest()
         DayOco.resetForTest()
+        ProtectionDoor.resetForTest()                                       // (2 Dec 2026: no earlier test's fresh check stands)
         kite = FakeKite()
         kite.instruments += FakeKite.Ins(12_345_678, sym, "NIFTY", Market.today().plusDays(20), 24_500.0, "CE", 75)
         kite.position(sym, 75, 100.0)
@@ -37,7 +42,7 @@ class ProtectionsDayOcoTest : RobolectricTest() {
         com.optionslab.app.testing.Background.clearAlerts()
     }
 
-    @After fun down() { DayOco.resetForTest(); Market.testClock = null; kite.close(); assertEquals(emptyList<String>(), NetworkGuard.blocked.toList()) }
+    @After fun down() { DayOco.resetForTest(); ProtectionDoor.resetForTest(); Market.testClock = null; kite.close(); assertEquals(emptyList<String>(), NetworkGuard.blocked.toList()) }
 
     /** The clock at [h]:[m] IST on the [nth] trading day after today (still ticking). */
     private fun session(h: Int, m: Int, nth: Int = 1) {
@@ -78,11 +83,13 @@ class ProtectionsDayOcoTest : RobolectricTest() {
         assertFalse(DayOco.isOn())
     }
 
-    @Test fun offTheDaysStopAndTargetAreTwoOrdersAsBefore() {
+    /** Off: the day's stop is a DAY order; 2 Dec 2026: its target is the app's (no LIMIT beside the stop). */
+    @Test fun offTheDaysStopIsAnOrderAndTheAppWatchesTheTarget() {
         protect()
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })
         assertTrue(gttPosts.isEmpty())
         assertNull(one().gttId)
+        assertTrue(one().appTarget); assertNull(one().targetOrderId); assertEquals(130.0, one().target!!, 0.0)
     }
 
     // ---- placing ----------------------------------------------------------------------------------------------------------------
@@ -126,27 +133,37 @@ class ProtectionsDayOcoTest : RobolectricTest() {
         kite.quote("NFO:$sym", 90.1, 90.05, 90.15)                 // the stop within 0.25% of the price: Zerodha refuses that GTT
         val said = protect()
         assertTrue(said, said.contains("two orders"))
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
         assertTrue(kite.gtts.isEmpty())
         assertNull(one().gttId)
         assertEquals("round 5: counted as replaced by two orders", 1, DayOco.countForTest(com.optionslab.ira.DayGttTally.Event.REPLACED))
         assertEquals(0, DayOco.countForTest(com.optionslab.ira.DayGttTally.Event.PLACED))
     }
 
-    @Test fun nothingHeldYetFallsBackToTheTwoOrders() {
+    /**
+     * Nothing held yet (no GTT for it). 2 Dec 2026 (Boss's diagnostics: protection SELLs of options not held, refused for margin): with
+     * nothing Zerodha shows held long - no row, no filled buy in the order book - no sale is sent at all (it would open a short); said.
+     */
+    @Test fun nothingHeldYetSendsNoGttAndNoSale() {
         DayOco.resetForTest(on = true)
-        kite.flat()                                               // the position book trails the entry's fill
-        protect()
+        kite.flat()                                               // the position book shows nothing held
+        val said = protect()
+        assertTrue(said, said.startsWith("Not protected"))
         assertTrue(kite.gtts.isEmpty())
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertTrue("no sale sent", kite.placed.isEmpty())
     }
 
     // ---- the point: one fills, the other is gone at Zerodha, with the phone off -------------------------------------------------
 
-    @Test fun offWithThePhoneDeadTheTargetStillRestsAfterTheStopFilled() {
+    /**
+     * Off, the phone dead after the stop filled. (Was: the target order still rested and could fill later into a short.) 2 Dec 2026: the
+     * target is the app's, never resting beside the stop, so nothing is left at Zerodha to sell what is no longer held.
+     */
+    @Test fun offWithThePhoneDeadNothingRestsAfterTheStopFilled() {
         protect()
+        assertNull("no target order beside the stop", one().targetOrderId)
         kite.fill(one().stopOrderId!!)                            // the stop fills; no look follows (the phone is off)
-        assertTrue("the target order still rests: it could fill later into a short", kite.orders.values.any { it.working && it.side == "SELL" })
+        assertTrue("nothing left to sell into a short", kite.orders.values.none { it.working && it.side == "SELL" })
     }
 
     @Test fun onWithThePhoneDeadTheTargetIsGoneOnceTheStopFired() {
@@ -245,7 +262,7 @@ class ProtectionsDayOcoTest : RobolectricTest() {
         kite.requests.clear()
         tick()
         assertEquals("DELETE", writes().first().method)
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
         assertTrue(kite.gtts.isEmpty())
     }
 
@@ -343,7 +360,7 @@ class ProtectionsDayOcoTest : RobolectricTest() {
         tick()
         val w = writes()
         assertEquals("DELETE", w.first().method)
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
         assertTrue(kite.gtts.isEmpty())
         val p = one()
         assertNull(p.gttId)
@@ -521,7 +538,7 @@ class ProtectionsDayOcoTest : RobolectricTest() {
         val w = writes()
         assertEquals("the GTT out first: $w", "DELETE", w.first { it.method != "PUT" }.method)
         assertTrue(kite.gtts.isEmpty())
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
         assertTrue(kite.placed.all { it.form["quantity"] == "75" })
         assertEquals(75, one().qty)
     }

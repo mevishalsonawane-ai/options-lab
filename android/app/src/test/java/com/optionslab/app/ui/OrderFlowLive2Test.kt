@@ -246,12 +246,16 @@ class OrderFlowLive2Test : RobolectricTest() {
         val said = runBlocking { Protections.protectLive(ce, "NFO", "NRML", 75, 100.0, 85.0, null, 130.0) }
         assertTrue(said, said.startsWith("Protected"))
         val p = runBlocking { Protections.active() }.single()
+        // (2 Dec 2026, the protections' cover rule: with its stop resting, its target is the app's on NRML too - only the stop rests.)
+        assertTrue("only the stop rests: $p", p.targetOrderId == null && p.appTarget)
         val m = model()
         m.planSquareOff(position(ce))
         BrokerArea.await("the exit plan") { (m.plan.value as? Load.Done)?.value }
+        // (2 Dec 2026: Zerodha refuses to turn that stop into the sale, so the takeover cancels it and places the exit - refused too.)
+        kite.modifyRefusals = 1
         kite.nextPlace(outcome = FakeKite.Outcome.REJECT, message = "Price exceeds the circuit limit")
         m.sendPlan()
-        assertTrue(refused(m).contains("rejected"))
+        refused(m).let { assertTrue(it, it.contains("rejected")) }
         assertEquals("taken over for the exit", "CANCELLED", kite.order(p.stopOrderId!!).status)
         assertEquals("the position is still held", 75, kite.positions.getValue("NFO:$ce:NRML").first)
         BrokerArea.await("the contract handed back") { (!com.optionslab.app.data.ArmLive.handsOffNow("NFO", ce)).takeIf { it } }
@@ -262,7 +266,9 @@ class OrderFlowLive2Test : RobolectricTest() {
         assertTrue("a new stop", stop != p.stopOrderId)
         assertEquals("TRIGGER PENDING", kite.order(stop).status)
         assertEquals(75, kite.order(stop).qty); assertEquals(85.0, kite.order(stop).trigger, 1e-9)
-        assertEquals("OPEN", kite.order(back.targetOrderId!!).status)
+        // (2 Dec 2026: and its target the app's again - never a second sale of the same 75 beside the stop.)
+        assertTrue("the target watched by the app: $back", back.targetOrderId == null && back.appTarget)
+        assertEquals("one sale resting on the 75", 1, kite.orders.values.count { it.symbol == ce && it.side == "SELL" && it.working })
     }
 
     /**
@@ -277,9 +283,13 @@ class OrderFlowLive2Test : RobolectricTest() {
         m.planSquareOff(position(ce))
         BrokerArea.await("the exit plan") { (m.plan.value as? Load.Done)?.value }
         kite.positionsTrailReads = 100_000                                   // the positions never catch up in this test
+        // (2 Dec 2026, the protections' cover rule: only the stop rests (its target is the app's); Zerodha refuses to turn it into the sale
+        // here, so the takeover cancels it and the square-off goes as its own order.)
+        kite.modifyRefusals = 1
         m.sendPlan()
         assertEquals("COMPLETE", sent(m).single().status)
         assertEquals("sold at Zerodha", 0, kite.positions.getValue("NFO:$ce:NRML").first)
+        assertEquals("taken over for the exit", "CANCELLED", kite.order(p.stopOrderId!!).status)
         assertTrue("AppModel said the exit filled in full", Protections.exitDoneForTest(p.stopOrderId!!))
         assertTrue("still marked: put back only if the position is really still held", Protections.takenOverForTest(p.stopOrderId!!))
         BrokerArea.await("the contract handed back") { (!com.optionslab.app.data.ArmLive.handsOffNow("NFO", ce)).takeIf { it } }
@@ -506,8 +516,10 @@ class OrderFlowLive2Test : RobolectricTest() {
         val msg = runBlocking { Protections.protectLive(ce, "NFO", "NRML", 75, 100.0, 90.0, null, 130.0) }
         assertTrue(msg, msg.startsWith("Protected $ce"))
         val item = runBlocking { Protections.active() }.single()
-        // Its exits were taken off at Zerodha meanwhile (e.g. from Kite web), so the square-off may go.
-        kite.order(item.stopOrderId!!).status = "CANCELLED"; kite.order(item.targetOrderId!!).status = "CANCELLED"
+        // Its exits were taken off at Zerodha meanwhile (e.g. from Kite web), so the square-off may go. (2 Dec 2026, the protections' cover
+        // rule: only its stop rests there - its target is the app's, never a second sale at Zerodha.)
+        assertTrue("only the stop rests: $item", item.targetOrderId == null && item.appTarget)
+        kite.order(item.stopOrderId!!).status = "CANCELLED"
         val (own, other) = runBlocking {
             Broker.placeGtt(Kite.Gtt("single", "NFO", ce, 100.0, listOf(80.0), listOf(leg(ce, Kite.Side.SELL, price = 76.0)))) to
                 Broker.placeGtt(Kite.Gtt("single", "NFO", pe, 100.0, listOf(80.0), listOf(leg(pe, Kite.Side.SELL, price = 76.0))))

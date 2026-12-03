@@ -108,16 +108,20 @@ class SquareOffStopBackTest : RobolectricTest() {
     @Test fun aStopAlreadyCancelledBeforeTheSquareOffsCancelIsNotMarkedTheApps() {
         val p = protect()
         kite.afterNext("/portfolio/positions") { kite.order(p.stopOrderId!!).status = "CANCELLED" }   // Boss, in Kite, meanwhile
+        // (2 Dec 2026: the protection's target is the app's own beside its stop - no target order rests at Zerodha for the square-off to
+        // take out; the stop is the only order there.)
+        assertTrue(p.appTarget); assertEquals(null, p.targetOrderId)
         pass()
         assertFalse(Protections.takenOverForTest(p.stopOrderId!!))
-        assertTrue("the target the square-off took out stays the app's", Protections.takenOverForTest(p.targetOrderId!!))
     }
 
     /** Deep review: a malformed row in Zerodha's positions reply never stops the square-off of what was read. */
     @Test fun aMalformedRowNeverStopsTheSquareOff() {
+        // (2 Dec 2026: protected first - a protection's stop is placed only on a positions read with every row known, since a row with no
+        // symbol could be this contract's, and "not read" means no sale; the square-off then meets the malformed rows.)
+        protect()
         // (Final review: a row with no symbol too - it never blocks an exit.)
         kite.extraNetRows = listOf(org.json.JSONObject().put("tradingsymbol", "NIFTY26SEP24600CE").put("exchange", "NFO").put("product", "NRML"), org.json.JSONObject().put("exchange", "NFO").put("product", "NRML").put("quantity", 75))
-        protect()
         pass()
         assertEquals(listOf("SELL"), kite.placed.filter { it.form["tag"] == "iraalgoexpiry" }.map { it.form["transaction_type"] })
         assertEquals(0, kite.positions["NFO:$ce:NRML"]?.first)

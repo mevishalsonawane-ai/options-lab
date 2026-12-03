@@ -89,6 +89,23 @@ class ZerodhaSyncTest : RobolectricTest() {
         assertEquals(writes, kite.writes.size)
     }
 
+    /**
+     * 2 Dec 2026 (review): a stop placed just after a read of the order book is never said "missing" from that read; a stop really gone
+     * at Zerodha is still said, once the order book was read again after it.
+     */
+    @Test fun aStopPlacedAfterTheLastOrderReadIsNotSaidMissingButAGoneStopIs() {
+        kite.position(sym, 75, 100.0)
+        runBlocking { Broker.orders() }                                  // a pass's read, before the stop
+        assertTrue(runBlocking { Protections.protectLive(sym, "NFO", "NRML", 75, 100.0, 90.0, null, null) }.startsWith("Protected"))
+        check(); assertEquals("judged from no read older than the stop", emptyList<PositionSync.Mismatch>(), check())
+        val stopId = runBlocking { Protections.active() }.single().stopOrderId!!
+        kite.order(stopId).status = "CANCELLED"                          // gone at Zerodha, the app not told
+        Thread.sleep(5); runBlocking { Broker.orders(fresh = true) }
+        check()
+        val m = checkNotNull(check()).single()
+        assertEquals(PositionSync.Kind.STOP_MISSING, m.kind); assertEquals(sym, m.symbol)
+    }
+
     @Test fun notLoggedInNothingIsChecked() {
         Broker.dropCreds()
         com.optionslab.app.security.SecurePrefs.putAll(mapOf("kite.accessToken" to null))

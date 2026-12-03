@@ -26,6 +26,8 @@ import java.time.LocalDate
  * that could fire together (every active GTT, the larger of the protection's stop and target, which cancel each other, and any
  * other working sell) never add up to more than is held, and the account is never short. The arm yields to Boss's protection:
  * it takes its GTT out and sells nothing beside Boss's exits. Run with the exit coordinator on and in shadow.
+ * 2 Dec 2026 (Boss's rule after his 1 Dec diagnostics): a protection never covers lots another working sale or GTT already covers, so
+ * Boss's protection of all of it rests only for what the arm's GTT leaves, its target the app's own; the GTT stays and fires for its own.
  */
 @ConscryptMode(ConscryptMode.Mode.OFF)
 class ArmGttProtectionDayTest : RobolectricTest() {
@@ -107,32 +109,33 @@ class ArmGttProtectionDayTest : RobolectricTest() {
         assertEquals(30, held())
         assertEquals(1, kite.gtts.size)
         safe("arm entered")
-        // 09:25 Boss buys 3 lots more by hand (120 held) and protects all 120 with a stop at 150 and a target at 260.
+        // 09:25 Boss buys 3 lots more by hand (120 held) and asks to protect all 120 with a stop at 150 and a target at 260.
+        // 2 Dec 2026 (Boss's diagnostics, 1 Dec: protections' SELLs beyond what is held and not already covered, refused by Zerodha for
+        // margin - naked shorts): the arm's GTT already covers its 30, so the protection covers only the 90 left - never a stop beside
+        // the GTT for the same lots - and its target is the app's own (never a second sale beside the stop).
         at(9, 25)
         kite.positions["NFO:$sym:NRML"] = 120 to 200.0
         val msg = runBlocking { Protections.protectLive(sym, "NFO", "NRML", 120, 200.0, 150.0, null, 260.0) }
-        assertTrue(msg, msg.startsWith("Protected $sym"))
-        val target = kite.orders.values.single { it.tag == "iraprotect" && it.type == "LIMIT" }
-        val stop = kite.orders.values.single { it.tag == "iraprotect" && it.type == "SL" }
-        // The arm's look: Boss's protection covers all that is held, so the arm takes its GTT out (it watches its own stop).
+        assertTrue(msg, msg.startsWith("Protected $sym") && msg.contains("only 90 is protected"))
+        val stop = kite.orders.values.single { it.tag == "iraprotect" }
+        assertEquals("SL", stop.type); assertEquals(90, stop.qty)
+        val p = runBlocking { Protections.active() }.single()
+        assertTrue("the target is the app's", p.appTarget); assertEquals(260.0, p.target!!, 1e-9)
+        safe("protected")
+        // The arm's look: its GTT and Boss's stop together cover exactly what is held, so the GTT stays.
         at(9, 27)
         look()
-        assertTrue("the arm yields to Boss's protection: no GTT beside it", kite.gtts.values.none { it.optString("status", "active") == "active" })
-        safe("protected")
-        // 10:00 the target part-fills one lot (held 90): the protection's look brings the stop down to what is held.
-        at(10, 0)
-        kite.fillPart(target.id, 30, 260.0)
-        assertEquals(90, held())
-        look()
-        assertEquals(90, kite.order(stop.id).qty)
-        safe("target part-filled")
-        // 11:00 a fall to 165, under the arm's own stop (170): Boss's resting exits already cover all that is held, so the arm
-        // sells nothing beside them (one stop at 150 protects all of it).
+        assertEquals("the arm's GTT stays", 1, kite.gtts.values.count { it.optString("status", "active") == "active" })
+        safe("the arm looked")
+        // 11:00 a fall to 165, under the arm's own stop (170): its GTT fires and fills the arm's 30; the arm books its stop and sells
+        // nothing beside Boss's stop (which protects the 90 left).
         at(11, 0)
         kite.quote("NFO:$sym", 165.0, 164.95, 165.05)
+        kite.triggerGtt(kite.gtts.keys.single())
         look(); look()
         assertEquals("never a second sell beside Boss's exits", 0, armSells())
         assertEquals(90, held())
+        assertEquals(90, kite.order(stop.id).qty)
         safe("the arm's stop reached")
         // 11:30 Boss sells a lot by hand at the very moment of the protection's look.
         at(11, 30)
@@ -145,7 +148,7 @@ class ArmGttProtectionDayTest : RobolectricTest() {
         assertEquals(60, held())
         assertEquals("the stop follows what is held", 60, kite.order(stop.id).qty)
         safe("Boss's own exit")
-        // 14:00 a fall through 150: the stop fills what is left; the target comes out (one cancels the other).
+        // 14:00 a fall through 150: the stop fills what is left (the target was the app's: nothing else rests).
         at(14, 0)
         kite.quote("NFO:$sym", 140.0, 139.95, 140.05)
         kite.trigger(stop.id, 140.0)

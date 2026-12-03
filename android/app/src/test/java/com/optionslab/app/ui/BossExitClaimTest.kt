@@ -2,6 +2,7 @@ package com.optionslab.app.ui
 
 import android.app.Application
 import com.optionslab.app.data.Broker
+import com.optionslab.app.data.ProtectionDoor
 import com.optionslab.app.data.Protections
 import com.optionslab.app.data.SquareOffExit
 import com.optionslab.app.security.SecurePrefs
@@ -35,6 +36,7 @@ class BossExitClaimTest : RobolectricTest() {
     @Before fun up() {
         kite = FakeKite()
         kite.login()
+        ProtectionDoor.resetForTest()                                        // (2 Dec 2026: no cover check or margin refusal kept from another test)
         BrokerArea.clearAlerts()
         SecurePrefs.put("g.cutoff", -1)
         BrokerArea.listNifty(kite, listOf(expiry))
@@ -63,6 +65,8 @@ class BossExitClaimTest : RobolectricTest() {
         val said = runBlocking { Protections.protectLive(ce, "NFO", "NRML", 75, 100.0, 85.0, null, 130.0) }
         assertTrue(said, said.startsWith("Protected"))
         val p = runBlocking { Protections.active() }.single()
+        // (2 Dec 2026, the protections' cover rule: with its stop resting, its target is the app's on NRML too - no second sale at Zerodha.)
+        assertTrue("only the stop rests; the target is the app's: $p", p.stopOrderId != null && p.targetOrderId == null && p.appTarget)
         m.planSquareOff(position(ce))
         BrokerArea.await("the exit plan") { (m.plan.value as? Load.Done)?.value }
         return p
@@ -81,6 +85,23 @@ class BossExitClaimTest : RobolectricTest() {
 
     private fun sent(m: AppModel): List<Broker.Fill> = BrokerArea.await("the send", 40_000) {
         (m.sending.value as? Load.Done)?.value ?: (m.sending.value as? Load.Failed)?.let { throw AssertionError(it.why) }
+    }
+
+    /**
+     * 2 Dec 2026 (the protections' cover rule): a protection whose stop rests keeps its target in the app ([Protections.Item.appTarget]) on
+     * every product, so Boss's exit finds only the stop resting, covering the whole leg, and turns it into his sale (a LIMIT 5% through the
+     * bid). Zerodha then fills that marketable LIMIT; the fake keeps a modified stop TRIGGER PENDING, so it is filled here as Zerodha would.
+     */
+    private fun stopFillsOnceTurnedIntoTheSale(stopId: String) = kite.afterNext("/orders/regular/$stopId") { kite.fill(stopId) }
+
+    /**
+     * 2 Dec 2026: Zerodha refuses to turn the protection's resting stop into Boss's sale (a modify refused), so the takeover cancels it and
+     * places his leg - the path these tests were written for, when the stop and the target both rested. [atCancel], if given, runs right
+     * after that cancel (the refused modify comes first on the same path).
+     */
+    private fun stopModifyRefused(stopId: String, atCancel: (() -> Unit)? = null) {
+        kite.modifyRefusals = 1
+        if (atCancel != null) kite.afterNext("/orders/regular/$stopId") { kite.afterNext("/orders/regular/$stopId", atCancel) }
     }
 
     /** A protection's target sale holds the row past the wait: nothing is taken out or sent, and Boss is told a sale is already going. */
@@ -112,7 +133,8 @@ class BossExitClaimTest : RobolectricTest() {
         val before = started["$ce:NRML"] ?: 0L
         var atCancel: String? = "not seen"; var squareOffAtCancel: Boolean? = null
         var atPlace: String? = "not seen"; var squareOffAtPlace: Boolean? = null; var startedAtPlace = -1L
-        kite.afterNext("/orders/regular/${p.stopOrderId}") {
+        // (2 Dec 2026: only the stop rests now; Zerodha refuses to turn it into the sale here, so it is cancelled and his leg placed.)
+        stopModifyRefused(p.stopOrderId!!) {
             atCancel = SquareOffExit.exitClaimedBy("NFO", ce, "NRML")
             squareOffAtCancel = SquareOffExit.claimExit("NFO", ce, "NRML", "iraalgoflat")?.also { it.release() } != null
         }
@@ -138,6 +160,9 @@ class BossExitClaimTest : RobolectricTest() {
      */
     @Test fun anExitWithNothingRestingSubtractsAFillThePositionsDoNotShowYet() {
         kite.positionsTrailReads = 100_000
+        // (2 Dec 2026: the order door lets a protection's SELL go only on a fresh cover check's room - granted here, as the protections' own
+        // check grants it just before their sale.)
+        ProtectionDoor.grant("NFO", ce, "NRML", 75)
         val sold = runBlocking { Broker.placeOrder(com.optionslab.engine.Kite.Order(ce, com.optionslab.engine.Kite.Side.SELL, 75, 75, "NRML", "MARKET",
             null, 0.05, "NFO", "iraprotect"), exit = true) }                 // a protection's target sale: filled, the positions still show 75
         assertEquals("COMPLETE", kite.order(sold).status)
@@ -162,6 +187,7 @@ class BossExitClaimTest : RobolectricTest() {
     @Test fun anExitWithOnlyPartLeftSendsThatPartAndSaysSo() {
         kite.position(ce, 150, 90.0)
         kite.positionsTrailReads = 100_000
+        ProtectionDoor.grant("NFO", ce, "NRML", 75)                          // (2 Dec 2026: the door's fresh cover check, as the protections' own)
         runBlocking { Broker.placeOrder(com.optionslab.engine.Kite.Order(ce, com.optionslab.engine.Kite.Side.SELL, 75, 75, "NRML", "MARKET",
             null, 0.05, "NFO", "iraprotect"), exit = true) }
         val m = model()
@@ -190,6 +216,7 @@ class BossExitClaimTest : RobolectricTest() {
         BrokerArea.await("the exit plan") { (m.plan.value as? Load.Done)?.value }
         kite.trailReads = 1_000; kite.positionsTrailReads = 1_000
         kite.nextPlace(reply = FakeKite.Reply.DROP_AFTER_ACCEPT)
+        ProtectionDoor.grant("NFO", ce, "NRML", 75)                          // (2 Dec 2026: the door's fresh cover check, as the protections' own)
         runCatching { runBlocking { Broker.placeOrder(com.optionslab.engine.Kite.Order(ce, com.optionslab.engine.Kite.Side.SELL, 75, 75, "NRML", "MARKET",
             null, 0.05, "NFO", "iraprotect"), exit = true) } }              // a protection's sale: its reply lost, not in the book
         val placed = kite.placed.size
@@ -244,7 +271,8 @@ class BossExitClaimTest : RobolectricTest() {
         val m = model()
         val p = protectAndPlan(m)
         kite.positionsTrailReads = 100_000
-        kite.afterNext("/orders/regular/${p.stopOrderId}") { kite.fill(p.stopOrderId!!, 85.0) }  // it triggered as the cancel went
+        // (2 Dec 2026: the stop alone rests; Zerodha refuses to turn it into the sale, so the takeover cancels it - and it triggers as it does.)
+        stopModifyRefused(p.stopOrderId!!) { kite.fill(p.stopOrderId!!, 85.0) }  // it triggered as the cancel went
         val placed = kite.placed.size
         m.sendPlan()
         val why = refused(m)
@@ -381,11 +409,15 @@ class BossExitClaimTest : RobolectricTest() {
     /** The sale holding the row lets go within the wait: Boss's exit goes then, as reviewed. */
     @Test fun anExitWaitsBrieflyForASaleHoldingTheRowThenGoes() {
         val m = model()
-        protectAndPlan(m)
+        val p = protectAndPlan(m)
         val claim = SquareOffExit.claimExit("NFO", ce, "NRML", Protections.CLAIM_OWNER)!!
         Thread { Thread.sleep(600); claim.release() }.start()
+        stopFillsOnceTurnedIntoTheSale(p.stopOrderId!!)
+        val placed = kite.placed.size
         m.sendPlan()
-        assertEquals("COMPLETE", sent(m).single().status)
+        // (2 Dec 2026: only the stop rested, covering the whole leg: it is turned into his sale - one sale, nothing placed beside it.)
+        assertEquals("its stop is the exit", listOf(p.stopOrderId to "COMPLETE"), sent(m).map { it.orderId to it.status })
+        assertEquals("no second sale", placed, kite.placed.size)
         assertEquals(0, kite.positions.getValue("NFO:$ce:NRML").first)
     }
 
@@ -397,7 +429,11 @@ class BossExitClaimTest : RobolectricTest() {
         val m = model()
         val p = protectAndPlan(m)
         kite.positionsTrailReads = 100_000
-        kite.fill(p.targetOrderId!!, 130.0)                                  // the target sold; the positions still show 75
+        // (2 Dec 2026: the target is the app's - its sale goes through the order door on the protections' fresh cover check, granted here.)
+        ProtectionDoor.grant("NFO", ce, "NRML", 75)
+        val sold = runBlocking { Broker.placeOrder(com.optionslab.engine.Kite.Order(ce, com.optionslab.engine.Kite.Side.SELL, 75, 75, "NRML", "MARKET",
+            null, 0.05, "NFO", "iraprotect"), exit = true) }                 // the app's target sold; the positions still show 75
+        assertEquals("COMPLETE", kite.order(sold).status)
         m.sendPlan()
         val why = refused(m)
         // (Third round: sized under the claim before anything is taken out - nothing is left once that fill is counted.)
@@ -874,7 +910,8 @@ class BossExitClaimTest : RobolectricTest() {
         val plan = BrokerArea.await("the exit plan") { (m.plan.value as? Load.Done)?.value }
         assertEquals(listOf(ce, pe), plan.legs.map { it.tradingSymbol })
         // As its stop comes out, a book cannot tell yet whether a sale of its own on it is still going: refused after the takeover.
-        kite.afterNext("/orders/regular/$stop") { SquareOffExit.lostPendingProviders["test"] = { s, _ -> if (s == ce) -1 else 0 } }
+        // (2 Dec 2026: only the stop rests; Zerodha refuses to turn it into the sale, so it is cancelled - "comes out" - as before.)
+        stopModifyRefused(stop) { SquareOffExit.lostPendingProviders["test"] = { s, _ -> if (s == ce) -1 else 0 } }
         try {
             val mine = kite.placed.size
             m.sendPlan()
@@ -1001,7 +1038,8 @@ class BossExitClaimTest : RobolectricTest() {
         m.planSquareOffList(listOf(position(ce), position(pe)), "Square off")
         BrokerArea.await("the exit plan") { (m.plan.value as? Load.Done)?.value }
         kite.positionsTrailReads = 100_000
-        kite.afterNext("/orders/regular/${p.stopOrderId}") { kite.fill(p.stopOrderId!!, 85.0) }  // it triggered as the cancel went
+        // (2 Dec 2026: the stop alone rests; Zerodha refuses to turn it into the sale, so the takeover cancels it - and it triggers as it does.)
+        stopModifyRefused(p.stopOrderId!!) { kite.fill(p.stopOrderId!!, 85.0) }  // it triggered as the cancel went
         m.sendPlan()
         val why = partSent(m)
         assertTrue(why, why.startsWith("$ce: not sent - your stop at Zerodha filled as it came out (75 sold)"))
@@ -1019,6 +1057,7 @@ class BossExitClaimTest : RobolectricTest() {
     @Test fun bossesLostExitHoldsTheStopsPutBackUntilItIsKnown() {
         val m = model()
         val p = protectAndPlan(m)
+        stopModifyRefused(p.stopOrderId!!)            // (2 Dec 2026: the stop alone rests; not turned into the sale here, so it comes out and his leg goes)
         kite.nextPlace(reply = FakeKite.Reply.GENERAL_EXCEPTION)
         Broker.lostSearchInlineForTest = true; Broker.lostLookGapMsForTest = 0L
         try {
@@ -1096,7 +1135,8 @@ class BossExitClaimTest : RobolectricTest() {
      */
     @Test fun bossesLostExitFoundFilledIsSaidBookedAndHeldBriefly() {
         val m = model()
-        protectAndPlan(m)
+        val p = protectAndPlan(m)
+        stopModifyRefused(p.stopOrderId!!)            // (2 Dec 2026: the stop alone rests; not turned into the sale here, so it comes out and his leg goes)
         kite.trailReads = 100_000                                              // his exit will not show in the order book
         kite.nextPlace(reply = FakeKite.Reply.GENERAL_EXCEPTION_AFTER_ACCEPT)
         m.sendPlan()
@@ -1125,6 +1165,7 @@ class BossExitClaimTest : RobolectricTest() {
     @Test fun bossesLostExitFoundRejectedIsSaidAndItsStopGoesBack() {
         val m = model()
         val p = protectAndPlan(m)
+        stopModifyRefused(p.stopOrderId!!)            // (2 Dec 2026: the stop alone rests; not turned into the sale here, so it comes out and his leg goes)
         kite.trailReads = 100_000
         kite.nextPlace(FakeKite.Scenario(reply = FakeKite.Reply.GENERAL_EXCEPTION_AFTER_ACCEPT, outcome = FakeKite.Outcome.REJECT,
             message = "Insufficient funds"))

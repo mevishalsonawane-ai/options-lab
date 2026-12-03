@@ -19,10 +19,13 @@ import org.robolectric.annotation.ConscryptMode
 /**
  * 7 Nov (Boss: "if any manual order is placed, then stoploss and target (profit lock) order should be placed by the application"):
  * "Stop and target on my manual positions" ([ManualCover]) against the fake Kite. A live option bought by hand that nothing in the
- * app follows gets protectLive's SL 10 points under its average and a LIMIT sell 10 points over it (Boss, 23 Nov 2026; 95% and 110% before),
+ * app follows gets protectLive's SL 10 points under its average and a target 10 points over it (Boss, 23 Nov 2026; 95% and 110% before),
  * after two looks 20 s apart; an arm's or Pine's
  * position, one with Boss's own stop working, one whose protection Boss removed today are never touched; off or in Paper nothing
  * happens; three refusals are said loudly and it stops trying.
+ * 2 Dec 2026 (Boss's diagnostics, 1 Dec: protections' SELLs refused by Zerodha for margin - they would have opened shorts): a protection
+ * never sells more than is held long less every working sale on the contract, so whenever its stop rests at Zerodha its target is the
+ * app's own (watched by the app, no LIMIT order beside the stop) on every product, NRML included.
  */
 @ConscryptMode(ConscryptMode.Mode.OFF)
 class ManualCoverTest : RobolectricTest() {
@@ -92,16 +95,18 @@ class ManualCoverTest : RobolectricTest() {
         assertTrue("two looks under 20 s apart are not enough", writes().isEmpty())
         later(20); look()
         val placed = kite.placed
-        assertEquals(listOf("SL", "LIMIT"), placed.map { it.form["order_type"] })
-        assertEquals(listOf("SELL", "SELL"), placed.map { it.form["transaction_type"] })
-        assertEquals(listOf("130", "130"), placed.map { it.form["quantity"] })
-        assertEquals(listOf("NRML", "NRML"), placed.map { it.form["product"] })
+        // (2 Dec 2026: only the stop rests at Zerodha - a target LIMIT beside it would be a second sale of the same lots, a short; the
+        // target is the app's own, on every product.)
+        assertEquals(listOf("SL"), placed.map { it.form["order_type"] })
+        assertEquals(listOf("SELL"), placed.map { it.form["transaction_type"] })
+        assertEquals(listOf("130"), placed.map { it.form["quantity"] })
+        assertEquals(listOf("NRML"), placed.map { it.form["product"] })
         // 23 Nov 2026 (Boss: 10 points each way on the premium): 125.35 - 10 = 115.35 and + 10 = 135.35, both on the tick.
         assertEquals(115.35, placed[0].form.getValue("trigger_price").toDouble(), 1e-9)
-        assertEquals(135.35, placed[1].form.getValue("price").toDouble(), 1e-9)
         val p = runBlocking { Protections.active() }.single()
         assertTrue(p.live); assertEquals(sym, p.symbol); assertEquals(130, p.qty)
         assertEquals(115.35, p.stop!!, 1e-9); assertEquals(135.35, p.target!!, 1e-9)
+        assertTrue("the app watches the target", p.appTarget); assertEquals(null, p.targetOrderId)
         assertTrue(Alerts.posted.any { it.kind == Alerts.Kind.SUCCESS && it.text.contains("you bought 130 yourself") })
         assertTrue(Diag.lines().any { it.contains("[protection]") && it.contains("you bought 130 yourself") })
         assertEquals(1, ManualCover.tallyForTest().protectedN)
@@ -118,7 +123,7 @@ class ManualCoverTest : RobolectricTest() {
         later(25); look()
         assertTrue(writes().isEmpty())
         later(25); look()
-        assertEquals(listOf("195", "195"), kite.placed.map { it.form["quantity"] })
+        assertEquals(listOf("195"), kite.placed.map { it.form["quantity"] })      // (2 Dec 2026: the stop; the target is the app's)
     }
 
     @Test fun alreadyAtTheTargetOnlyTheStopIsPlacedAndSaid() {
@@ -157,7 +162,7 @@ class ManualCoverTest : RobolectricTest() {
         kite.orders["9003"] = FakeKite.Order("9003", sym, "NFO", "BUY", 130, "NRML", "LIMIT", 125.35, 0.0, "iraalgo", "COMPLETE",
             filled = 130, avg = 125.35)
         twoLooks()
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })
     }
 
     @Test fun bossesOwnWorkingStopOrGttMeansHandsOff() {
@@ -215,7 +220,7 @@ class ManualCoverTest : RobolectricTest() {
         com.optionslab.app.security.SecurePrefs.flush()
         ManualCover.resetForTest(on = false, loaded = false)
         later(25); look(); later(25); look()
-        assertEquals("saved on (the default): covered", listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals("saved on (the default): covered", listOf("SL"), kite.placed.map { it.form["order_type"] })
     }
 
     @Test fun inPaperModeNothingHappens() {
@@ -229,7 +234,7 @@ class ManualCoverTest : RobolectricTest() {
         at(9, 10); look(); later(25); look()
         assertTrue(writes().isEmpty())
         at(9, 16); look(); later(25); look()
-        assertEquals("in the session", listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals("in the session", listOf("SL"), kite.placed.map { it.form["order_type"] })
     }
 
     @Test fun onItsExpiryDayItIsLeftToTheExpirySquareOffFrom1500() {
@@ -239,7 +244,7 @@ class ManualCoverTest : RobolectricTest() {
         at(15, 1); look(); later(25); look(); later(25); look()
         assertTrue("the square-off closes it at 15:05: no stop and target a moment before", writes().isEmpty())
         at(14, 30); look(); later(25); look()
-        assertEquals("earlier that day it is covered", listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals("earlier that day it is covered", listOf("SL"), kite.placed.map { it.form["order_type"] })
     }
 
     // ---- refusals ----------------------------------------------------------------------------------------------------------------
@@ -277,7 +282,7 @@ class ManualCoverTest : RobolectricTest() {
         assertFalse(said("is NOT protected"))
         kite.down -= "/quote"
         later(65); look()
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })
     }
 
     @Test fun justOverTheStopIsTooCloseNothingIsPlaced() {
@@ -287,7 +292,7 @@ class ManualCoverTest : RobolectricTest() {
         assertEquals(1, Alerts.posted.count { it.text.contains("no stop was placed") })
         kite.quote("NFO:$sym", 126.0, 125.95, 126.05)                 // back up: covered then
         later(25); look()
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })
     }
 
     // ---- 7 Nov, review: spreads, two products, a carried position, Boss's exit in between --------------------------------------
@@ -367,7 +372,7 @@ class ManualCoverTest : RobolectricTest() {
         assertTrue("taken off after two looks 20 s apart", runBlocking { Protections.active() }.isEmpty())
         assertEquals(com.optionslab.ira.ManualCoverRule.UNHEDGED, runBlocking { Protections.endedSince(0) }.last().note)
         assertEquals("CANCELLED", kite.order(p.stopOrderId!!).status)
-        assertEquals("CANCELLED", kite.order(p.targetOrderId!!).status)
+        assertEquals("its target was the app's: no order to cancel", null, p.targetOrderId)
         assertEquals("said once, loudly", 1, Alerts.posted.count { it.kind == Alerts.Kind.ERROR && it.text.contains("removed because it is now part of a spread/hedge") })
         later(25); look()
         assertEquals(1, Alerts.posted.count { it.text.contains("removed because it is now part of a spread/hedge") })
@@ -395,11 +400,17 @@ class ManualCoverTest : RobolectricTest() {
         assertFalse(what, runBlocking { Protections.endedSince(0) }.any { it.note == com.optionslab.ira.ManualCoverRule.UNHEDGED })
     }
 
+    /**
+     * (a) The stop filled. 2 Dec 2026: its target was the app's own (no LIMIT beside the stop - a second sale of the same lots would be a
+     * short), so no other half of the app's is left working: nothing taken for a spread, and nothing more sold.
+     */
     @Test fun anOcoTargetStillWorkingAfterTheStopFilledIsNoShort() {
         val p = autoProtected()
-        kite.fill(p.stopOrderId!!, 119.0)                            // (a) the stop filled; the target sells on until the next tick
-        assertTrue(kite.order(p.targetOrderId!!).working)
-        neverUnhedged("the OCO's other half")
+        assertTrue(p.appTarget); assertEquals(null, p.targetOrderId)
+        kite.fill(p.stopOrderId!!, 119.0)                            // (a) the stop filled
+        assertTrue("no other half working", kite.orders.values.none { it.symbol == sym && it.side == "SELL" && it.working })
+        neverUnhedged("the stop filled")
+        assertEquals("the app sells nothing more", 1, kite.placed.count { it.form["transaction_type"] == "SELL" })
     }
 
     @Test fun bossesLeftoverStopAfterHisTargetFilledIsNoShort() {
@@ -509,7 +520,7 @@ class ManualCoverTest : RobolectricTest() {
         kite.holdings.clear()
         // Not a hedge any more: covered after its two looks.
         later(25); look(); later(25); look()
-        assertEquals("no stock: covered", listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals("no stock: covered", listOf("SL"), kite.placed.map { it.form["order_type"] })
     }
 
     @Test fun aGttBossSetJustBeforePlacingIsSeenInsideTheLock() {
@@ -534,9 +545,9 @@ class ManualCoverTest : RobolectricTest() {
         look()
         assertTrue(kite.placed.isEmpty())
         assertTrue(Diag.lines().any { it.contains("Zerodha holds less than seen (65 of 130") })
-        // The next looks start over on 65 and cover that.
+        // The next looks start over on 65 and cover that (2 Dec 2026: the stop; the target is the app's).
         later(25); look(); later(65); look()
-        assertEquals(listOf("65", "65"), kite.placed.map { it.form["quantity"] })
+        assertEquals(listOf("65"), kite.placed.map { it.form["quantity"] })
     }
 
     @Test fun anUntrackedAppStopIsSaidLoudlyAndNotTakenForBosss() {
@@ -553,12 +564,12 @@ class ManualCoverTest : RobolectricTest() {
         later(25)
         assertTrue(ManualCover.kick(AppSettings.load()))
         com.optionslab.app.testing.Background.await("the second look") { !ManualCover.kickRunningForTest() }
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })
         // Switched off, it still looks while one of its own protections is active (only ever to take it off) ...
         ManualCover.resetForTest(on = false)
         assertTrue("switched off with its own protection: started", ManualCover.kick(AppSettings.load()))
         com.optionslab.app.testing.Background.await("the look") { !ManualCover.kickRunningForTest() }
-        assertEquals("placed nothing more", 2, kite.placed.size)
+        assertEquals("placed nothing more", 1, kite.placed.size)                // (2 Dec 2026: the stop; the target is the app's)
         // ... and not at all without one.
         runBlocking { Protections.remove(Protections.active().single().id) }
         assertFalse("switched off, none of its own: not started", ManualCover.kick(AppSettings.load()))
@@ -636,11 +647,12 @@ class ManualCoverTest : RobolectricTest() {
         assertTrue("a follow-up look is waiting", ManualCover.followUpPendingForTest())
         later(25)                                                     // the settle has passed by the time it looks again
         ManualCover.releaseFollowUpForTest()
-        com.optionslab.app.testing.Background.await("covered by the follow-up look") { kite.placed.size == 2 }
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        // (2 Dec 2026: the stop alone rests; the target is the app's.)
+        com.optionslab.app.testing.Background.await("covered by the follow-up look") { kite.placed.size == 1 }
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })
         com.optionslab.app.testing.Background.await("the follow-up done") { !ManualCover.followUpPendingForTest() }
         Thread.sleep(800)
-        assertEquals("a follow-up never asks for another", 2, kite.placed.size)
+        assertEquals("a follow-up never asks for another", 1, kite.placed.size)
         assertFalse(ManualCover.followUpPendingForTest())
     }
 
@@ -676,7 +688,7 @@ class ManualCoverTest : RobolectricTest() {
         kite.down -= "/quote"
         later(65)
         look()
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })
     }
 
     @Test fun aRetryCoversItOnceTheReadWorksAgain() {
@@ -686,20 +698,24 @@ class ManualCoverTest : RobolectricTest() {
         look()
         kite.down -= "/quote"
         ManualCover.releaseFollowUpForTest()
-        com.optionslab.app.testing.Background.await("covered by the retry") { kite.placed.size == 2 }
+        com.optionslab.app.testing.Background.await("covered by the retry") { kite.placed.size == 1 }   // (2 Dec 2026: the stop)
     }
 
-    /** A stop the exchange rejected is no choice of Boss's: the position is covered again (stop and target afresh). */
+    /**
+     * A stop the exchange rejected is no choice of Boss's: the position is covered again (stop and target afresh). 2 Dec 2026: its target
+     * is the app's own, so there is no target order to take out; only the stop rests again.
+     */
     @Test fun aStopTheExchangeRejectedIsCoveredAgain() {
         val p = autoProtected()
+        assertEquals(null, p.targetOrderId)
         kite.reject(p.stopOrderId!!)
         later(65)
         runBlocking { Protections.tick() }
-        assertEquals("its target taken out too, so it is covered afresh", "CANCELLED", kite.order(p.targetOrderId!!).status)
         assertTrue(runBlocking { Protections.active() }.isEmpty())
         assertTrue(Alerts.posted.any { it.text.contains("was rejected") && it.text.contains("places its stop and target again") })
         later(65); look(); later(25); look()
-        assertEquals(listOf("SL", "LIMIT", "SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL", "SL"), kite.placed.map { it.form["order_type"] })
+        assertTrue("its target the app's again", runBlocking { Protections.active() }.single().appTarget)
         assertEquals(1, runBlocking { Protections.active() }.size)
     }
 
@@ -720,7 +736,7 @@ class ManualCoverTest : RobolectricTest() {
         look()
         assertEquals(setOf(sym), ManualCover.pendingSymbols())
         later(25); look()
-        assertEquals(2, kite.placed.size)
+        assertEquals(1, kite.placed.size)                                // (2 Dec 2026: the stop; the target is the app's)
         later(25); look()
         assertTrue("covered: no longer pending", ManualCover.pendingSymbols().isEmpty())
         ManualCover.resetForTest(on = false)
@@ -775,7 +791,7 @@ class ManualCoverTest : RobolectricTest() {
         assertTrue("nothing placed beside his exit", kite.placed.isEmpty())
         Broker.ageLostForTest(key, Broker.LOST_SEARCH_MS + 1_000)
         later(25); look(); later(25); look()
-        assertEquals("covered once it is known not to have gone", listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals("covered once it is known not to have gone", listOf("SL"), kite.placed.map { it.form["order_type"] })
     }
 
     // ---- 24 Nov 2026 (B6-I round 6, final integration review: a stop placed on a position Boss had just sold) --------------------------
@@ -810,7 +826,7 @@ class ManualCoverTest : RobolectricTest() {
         assertTrue("nothing placed for 130: ${kite.placed.map { it.form }}", kite.placed.isEmpty())
         // (A minute between attempts; the new size seen twice, 20 s apart.)
         later(25); look(); later(40); look()
-        assertEquals("what is left covered", listOf("65", "65"), kite.placed.map { it.form["quantity"] })
+        assertEquals("what is left covered (2 Dec 2026: the stop)", listOf("65"), kite.placed.map { it.form["quantity"] })
     }
 
     /**
@@ -846,7 +862,7 @@ class ManualCoverTest : RobolectricTest() {
         assertTrue(Diag.lines().joinToString("\n"), Diag.lines().any { it.contains("checked again before placing: you are exiting it yourself") })
         ArmLive.handsBack("NFO", sym)
         later(25); look(); later(40); look()
-        assertEquals("covered once his exit is over", listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals("covered once his exit is over", listOf("SL"), kite.placed.map { it.form["order_type"] })
     }
 
     /** MAJOR: the row's claim is held while the stop and target go in, and let go after - another seller never sells beside them meanwhile. */
@@ -858,10 +874,12 @@ class ManualCoverTest : RobolectricTest() {
         beforeTheLastCheck { readsAtLast = kite.positionReads }
         kite.afterNext("/orders/regular") { seen += SquareOffExit.exitClaimedBy("NFO", sym, "NRML"); readsInLock = kite.positionReads - readsAtLast }
         look()
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })
         assertEquals("held by the protections' stop while it went in", listOf<String?>(Protections.STOP_CLAIM_OWNER), seen)
         assertEquals("let go after", null, SquareOffExit.exitClaimedBy("NFO", sym, "NRML"))
-        // (Round 7: what is held is read before the lock - inside it only a fresh order book and the GTTs, so the stops' watch waits less.)
-        assertEquals("no positions read inside the lock", 0, readsInLock)
+        // (Round 7: what is held is read before the lock - inside it only a fresh order book and the GTTs, so the stops' watch waits less.
+        // 2 Dec 2026, Boss's diagnostics: one more, bounded read - the protection's own cover check ([Protections.coverRoom]) reads the
+        // positions fresh just before its SELL goes, so it never sells more than is held long: one read, never more.)
+        assertEquals("only the cover check's positions read inside the lock", 1, readsInLock)
     }
 }

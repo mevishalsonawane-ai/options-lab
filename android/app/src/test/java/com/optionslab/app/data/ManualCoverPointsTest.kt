@@ -29,6 +29,10 @@ import org.robolectric.annotation.ConscryptMode
  *  - Boss's points are saved on this phone only, widening the stop in Live takes the PIN, and a protection already placed keeps its levels;
  *  - Boss's own stop comes first: a stop of the app's he moved in Kite is adopted and never moved back; his own sell placed beside the
  *    app's takes the app's out (marked first, confirmed out), never two exits.
+ * 2 Dec 2026 (Boss's diagnostics, 1 Dec: protections' SELLs refused by Zerodha for margin - they would have opened shorts): a protection
+ * never sells more than is held long less every working sale on the contract, so whenever its stop rests at Zerodha its target is the
+ * app's own (watched by the app, no LIMIT order beside the stop) on every product, NRML included; his own target replaces that watched
+ * target.
  */
 @ConscryptMode(ConscryptMode.Mode.OFF)
 class ManualCoverPointsTest : RobolectricTest() {
@@ -96,11 +100,18 @@ class ManualCoverPointsTest : RobolectricTest() {
         (f.get(null) as MutableStateFlow<Map<Long, PineAuto.Held>>).value = m
     }
 
-    /** A carried-style (NRML) manual position covered by the watch's two looks: the app's SL and LIMIT target resting. */
+    /**
+     * A carried-style (NRML) manual position covered by the watch's two looks: the app's SL resting (2 Dec 2026: its target the app's own,
+     * watched by the app - no LIMIT beside the stop).
+     */
     private fun autoProtected(qty: Int = 130): Protections.Item {
         kite.position(sym, qty, 125.35)
         look(); later(25); look()
-        return runBlocking { Protections.active() }.single { it.symbol == sym }.also { assertTrue("set by this switch", it.auto) }
+        return runBlocking { Protections.active() }.single { it.symbol == sym }.also {
+            assertTrue("set by this switch", it.auto)
+            // (One resting as orders: its target the app's. One resting as one GTT all day keeps its two legs there.)
+            if (it.stopOrderId != null) { assertTrue("its target the app's", it.appTarget); assertEquals("no target order", null, it.targetOrderId) }
+        }
     }
 
     // ---- the levels -------------------------------------------------------------------------------------------------------------
@@ -110,9 +121,10 @@ class ManualCoverPointsTest : RobolectricTest() {
         kite.quote("NFO:$sym", 121.0, 120.95, 121.05)
         look(); later(25); look()
         val placed = kite.placed
-        assertEquals(listOf("SL", "LIMIT"), placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), placed.map { it.form["order_type"] })          // (2 Dec 2026: the target is the app's)
         assertEquals("bought at 120: stop 110", 110.0, placed[0].form.getValue("trigger_price").toDouble(), 1e-9)
-        assertEquals("target 130", 130.0, placed[1].form.getValue("price").toDouble(), 1e-9)
+        val p = runBlocking { Protections.active() }.single()
+        assertEquals("target 130", 130.0, p.target!!, 1e-9); assertTrue(p.appTarget)
         assertTrue(said("a stop 10 points under your average and a target sell 10 points over it"))
         assertTrue(ManualCover.view.value.last, ManualCover.view.value.last.startsWith("Protected: $sym (130), stop 110.00 · target 130.00"))
     }
@@ -137,7 +149,7 @@ class ManualCoverPointsTest : RobolectricTest() {
         kite.quote("NFO:$sym", 8.0, 7.95, 8.05)
         look(); later(25); look()
         assertEquals("8.00 x 0.95", 7.6, kite.placed[0].form.getValue("trigger_price").toDouble(), 1e-9)
-        assertEquals("8 + 10", 18.0, kite.placed[1].form.getValue("price").toDouble(), 1e-9)
+        assertEquals("8 + 10", 18.0, runBlocking { Protections.active() }.single().target!!, 1e-9)   // (2 Dec 2026: watched by the app)
         assertTrue(said("too cheap for a 10-point stop"))
         assertTrue(ManualCover.view.value.last, ManualCover.view.value.last.contains("5% stop: too cheap for a 10-point stop"))
     }
@@ -305,26 +317,28 @@ class ManualCoverPointsTest : RobolectricTest() {
 
     // ---- Boss's own stop comes first ------------------------------------------------------------------------------------------
 
-    /** Boss moves the app's stop and target in Kite: adopted, said once, never moved back (the overnight GTT rests at his levels). */
+    /**
+     * Boss moves the app's stop in Kite: adopted, said once, never moved back (the overnight GTT rests at his stop). 2 Dec 2026: the target
+     * is the app's own (no order of it at Zerodha to move), so it keeps its level.
+     */
     @Test fun aStopBossMovedInKiteIsAdoptedAndNeverMovedBack() {
         val p = autoProtected()
         kite.order(p.stopOrderId!!).apply { trigger = 112.0; price = 111.5 }
-        kite.order(p.targetOrderId!!).price = 140.0
         later(65)
         val n = writes().size
         tick(); tick(); tick()
         val now = runBlocking { Protections.active() }.single()
-        assertEquals(112.0, now.stop!!, 1e-9); assertEquals(140.0, now.target!!, 1e-9)
+        assertEquals(112.0, now.stop!!, 1e-9); assertEquals(135.35, now.target!!, 1e-9)
         assertEquals("nothing modified back", n, writes().size)
-        assertEquals("said once", 1, Alerts.posted.count { it.text.contains("you moved its automatic stop to 112.00 and target to 140.00 in Kite") })
+        assertEquals("said once", 1, Alerts.posted.count { it.text.contains("you moved its automatic stop to 112.00 in Kite") })
         assertEquals(112.0, kite.order(p.stopOrderId!!).trigger, 0.0)
-        // The close: Zerodha ends the DAY orders; the GTT that holds it overnight is at Boss's levels, never the app's first ones.
+        // The close: Zerodha ends the DAY orders; the GTT that holds it overnight is at Boss's stop, never the app's first one.
         at(15, 45)
-        listOfNotNull(p.stopOrderId, p.targetOrderId).forEach { kite.order(it).status = "CANCELLED" }
+        kite.order(p.stopOrderId!!).status = "CANCELLED"
         tick()
         val g = kite.gtts.values.single()
         val trig = g.getJSONObject("condition").getJSONArray("trigger_values")
-        assertEquals(listOf(112.0, 140.0), (0 until trig.length()).map { trig.getDouble(it) })
+        assertEquals(listOf(112.0, 135.35), (0 until trig.length()).map { trig.getDouble(it) })
     }
 
     /** Boss places his own stop after the app's: the app's comes out (marked as its own first, confirmed out), only his remains. */
@@ -337,7 +351,6 @@ class ManualCoverPointsTest : RobolectricTest() {
         tick()
         assertEquals("marked as the app's own cancel before it went", "removing", noteWhenCancelled)
         assertEquals("CANCELLED", kite.order(p.stopOrderId!!).status)
-        assertEquals("CANCELLED", kite.order(p.targetOrderId!!).status)
         assertEquals("Boss's own stop untouched", "TRIGGER PENDING", kite.order(own).status)
         assertTrue(runBlocking { Protections.active() }.isEmpty())
         assertEquals(Protections.BOSS_EXIT, runBlocking { Protections.endedSince(0) }.single { it.id == p.id }.note)
@@ -363,24 +376,27 @@ class ManualCoverPointsTest : RobolectricTest() {
         tick()
         assertEquals("the app's stop stays", "TRIGGER PENDING", kite.order(p.stopOrderId!!).status)
         assertEquals("for all 130 held", 130, kite.order(p.stopOrderId!!).qty)
-        assertEquals("the app's target dropped: his is the target", "CANCELLED", kite.order(p.targetOrderId!!).status)
+        // (2 Dec 2026: the app's target was its own watched one: dropped, his is the target.)
         val now = runBlocking { Protections.active() }.single()
-        assertEquals(130, now.qty); assertEquals(null, now.target)
+        assertEquals(130, now.qty); assertEquals("the app's target dropped: his is the target", null, now.target); assertFalse(now.appTarget)
         assertTrue(said("is the target now, so the app's target was dropped; the app's stop stays for 130 of the 130 held"))
         val n = writes().size
         tick(); tick()
         assertEquals("nothing more", n, writes().size)
     }
 
-    /** Round 2: his own stop for part of it - the app's stop and target both come down to the rest, said once. */
+    /**
+     * Round 2: his own stop for part of it - the app's stop comes down to the rest, said once. 2 Dec 2026: its target is the app's own
+     * watched one, so it covers the same rest (the protection's size) at its level.
+     */
     @Test fun bossesOwnStopForPartShrinksTheAppsStopAndTarget() {
         val p = autoProtected()
         kite.restsInKite(sym, "SELL", 65, 108.0, type = "SL", product = "NRML")
         later(65)
         tick()
         assertEquals(65, kite.order(p.stopOrderId!!).qty); assertEquals("TRIGGER PENDING", kite.order(p.stopOrderId!!).status)
-        assertEquals(65, kite.order(p.targetOrderId!!).qty); assertEquals("OPEN", kite.order(p.targetOrderId!!).status)
-        assertEquals(65, runBlocking { Protections.active() }.single().qty)
+        val now = runBlocking { Protections.active() }.single()
+        assertEquals(65, now.qty); assertEquals(135.35, now.target!!, 1e-9); assertTrue(now.appTarget)
         tick()
         assertEquals("said once", 1, Alerts.posted.count { it.text.contains("covers 65 of the 130 held") })
     }
@@ -458,7 +474,7 @@ class ManualCoverPointsTest : RobolectricTest() {
         tick()
         val ended = runBlocking { Protections.endedSince(0) }.single { it.id == p.id }
         assertEquals("stop filled", ended.note)
-        assertEquals("its target out", "CANCELLED", kite.order(p.targetOrderId!!).status)
+        assertEquals("its target the app's: no order left behind", null, ended.targetOrderId)
         assertTrue(Alerts.posted.any { it.kind == Alerts.Kind.ERROR && it.text.contains("filled at Zerodha (130) just as it was being taken out") })
         assertFalse(said("so the app took its own out"))
     }
@@ -525,7 +541,6 @@ class ManualCoverPointsTest : RobolectricTest() {
         later(65)
         tick()
         assertEquals("CANCELLED", kite.order(p.stopOrderId!!).status)
-        assertEquals("CANCELLED", kite.order(p.targetOrderId!!).status)
         assertEquals("his GTT untouched", "active", kite.gtts.getValue(6_001L).getString("status"))
         assertTrue(runBlocking { Protections.active() }.isEmpty())
         assertEquals(Protections.BOSS_EXIT, runBlocking { Protections.endedSince(0) }.single { it.id == p.id }.note)
@@ -624,7 +639,10 @@ class ManualCoverPointsTest : RobolectricTest() {
         kite.order(own).status = "REJECTED"
         update(own, "REJECTED", 0, product = "NRML", side = "SELL")
         update(own, "REJECTED", 0, product = "NRML", side = "SELL")
-        Background.await("told") { said(com.optionslab.ira.ManualCoverRule.OWN_EXIT_HELP) }
+        // (2 Dec 2026: waited for on the refusal's own words - the protected alert already carries the exit help, so waiting on that alone
+        // raced the refusal's notice.)
+        Background.await("told") { said("Zerodha refused your own sell order") }
+        assertTrue(said(com.optionslab.ira.ManualCoverRule.OWN_EXIT_HELP))
         Thread.sleep(300)
         assertEquals("once", 1, Alerts.posted.count { it.text.contains("Zerodha refused your own sell order") })
         assertTrue(said("modify the app's SL in Kite (to MARKET to exit, or to your level) or cancel it"))
@@ -662,8 +680,9 @@ class ManualCoverPointsTest : RobolectricTest() {
         tick()
         assertEquals("the app's stop stays, for the other 65", "TRIGGER PENDING", kite.order(p.stopOrderId!!).status)
         assertEquals(65, kite.order(p.stopOrderId!!).qty)
-        assertEquals("his target is the target", "CANCELLED", kite.order(p.targetOrderId!!).status)
-        assertEquals(65, runBlocking { Protections.active() }.single().qty)
+        val now = runBlocking { Protections.active() }.single()
+        assertEquals("his target is the target (2 Dec 2026: the app's watched one dropped)", null, now.target)
+        assertEquals(65, now.qty)
     }
 
     /** He cancels his own stop after the app's came down beside it: the app's stop is raised back to all that is held. */
@@ -676,8 +695,7 @@ class ManualCoverPointsTest : RobolectricTest() {
         kite.order(own).status = "CANCELLED"
         tick()
         assertEquals("raised back to the 130 held", 130, kite.order(p.stopOrderId!!).qty)
-        assertEquals(130, kite.order(p.targetOrderId!!).qty)
-        assertEquals(130, runBlocking { Protections.active() }.single().qty)
+        assertEquals(130, runBlocking { Protections.active() }.single().qty)     // (2 Dec 2026: its watched target with it)
         assertTrue(said("covers less now (0), so the app's automatic stop covers 130 again"))
     }
 
@@ -768,7 +786,7 @@ class ManualCoverPointsTest : RobolectricTest() {
             kite.order(own).status = st
             tick()
             assertEquals("$st: the app's stop stays", "TRIGGER PENDING", kite.order(p.stopOrderId!!).status)
-            assertEquals("$st: and its target", "OPEN", kite.order(p.targetOrderId!!).status)
+            assertEquals("$st: and its (watched) target", 135.35, runBlocking { Protections.active() }.single().target!!, 1e-9)
         }
         assertEquals(130, kite.order(p.stopOrderId!!).qty)
         val now = runBlocking { Protections.active() }.single()
@@ -785,8 +803,8 @@ class ManualCoverPointsTest : RobolectricTest() {
         kite.afterNext("/orders") { kite.order(own).status = "REJECTED" }
         tick()
         assertEquals("TRIGGER PENDING", kite.order(p.stopOrderId!!).status)
-        assertEquals("OPEN", kite.order(p.targetOrderId!!).status)
         val now = runBlocking { Protections.active() }.single()
+        assertEquals("its (watched) target kept", 135.35, now.target!!, 1e-9)
         assertTrue("its mark dropped: ${now.note}", now.note != "removing")
         assertTrue(said("so the app keeps its own stop."))
         assertFalse(said("Only your order protects it now"))
@@ -804,7 +822,6 @@ class ManualCoverPointsTest : RobolectricTest() {
         kite.afterNext("/orders") { kite.fill(own, 108.0) }               // his stop sells all, just after the marking look read the book
         tick()
         assertEquals("the app's stop out: his sale went", "CANCELLED", kite.order(p.stopOrderId!!).status)
-        assertEquals("CANCELLED", kite.order(p.targetOrderId!!).status)
         assertTrue(runBlocking { Protections.active() }.isEmpty())
         assertTrue(said("your own stop in Kite sold 130"))
         assertFalse(said("so the app keeps its own stop"))
@@ -855,17 +872,22 @@ class ManualCoverPointsTest : RobolectricTest() {
         assertTrue(runBlocking { Protections.active() }.isEmpty())
     }
 
-    /** Item 1: the app's stop already cancelled for his stop (its target's cancel not through), then his stop refused: the stop goes back. */
+    /**
+     * Item 1: the app's stop already cancelled for his stop (its removal not confirmed yet), then his stop refused: the stop goes back.
+     * 2 Dec 2026: there is no target order of the app's to hold the removal open (its target is watched by the app), so the removal is held
+     * open by its cancel's confirmation that cannot be read; once the stop goes back its target is the app's again - one target only.
+     */
     @Test fun theAppsStopAlreadyCancelledForBosssRefusedStopIsPutBack() {
-        Protections.cancelWaitMsForTest = 0L                                       // the target's cancel never reached Zerodha: not waited for
+        Protections.cancelWaitMsForTest = 0L                                       // a cancel not confirmed: not waited for
         val p = autoProtected()
         val own = kite.restsInKite(sym, "SELL", 130, 108.0, type = "SL", product = "NRML")
         later(65)
-        kite.drop += "/orders/regular/${p.targetOrderId}"             // the target's cancel never reaches Zerodha
+        // The app's cancel of its stop reaches Zerodha, but whether it went cannot be read this look.
+        kite.afterNext("/orders/regular/${p.stopOrderId}") { kite.down += "/orders/${p.stopOrderId}" }
         tick()
         assertEquals("CANCELLED", kite.order(p.stopOrderId!!).status)
-        assertEquals("OPEN", kite.order(p.targetOrderId!!).status)
-        kite.drop.clear()
+        assertEquals("still being taken out", "removing", runBlocking { Protections.active() }.single().note)
+        kite.down.clear()
         kite.order(own).status = "REJECTED"
         tick(); tick()
         val now = runBlocking { Protections.active() }.single()
@@ -874,8 +896,8 @@ class ManualCoverPointsTest : RobolectricTest() {
         assertEquals("for all held", 130, sl.qty)
         assertEquals("at its level", 115.35, sl.trigger, 1e-9)
         assertTrue(said("puts back what it had already cancelled"))
-        assertEquals("the old target taken out first: one target only", "CANCELLED", kite.order(p.targetOrderId!!).status)
-        assertTrue(now.targetOrderId != p.targetOrderId && kite.order(now.targetOrderId!!).status == "OPEN")
+        assertEquals("one stop only", 1, kite.orders.values.count { it.side == "SELL" && it.tag == "iraprotect" && it.working })
+        assertTrue("its target the app's again", now.appTarget); assertEquals(null, now.targetOrderId); assertEquals(135.35, now.target!!, 1e-9)
     }
 
     /** Item 2: lots added while the app's stop is raised back beside his cancelled stop - the slices never cover more than is held. */
@@ -936,7 +958,7 @@ class ManualCoverPointsTest : RobolectricTest() {
         val p = autoProtected()
         val own = kite.restsInKite(sym, "SELL", 130, 140.0, product = "NRML")
         tick()
-        assertEquals("his target is the target", "CANCELLED", kite.order(p.targetOrderId!!).status)
+        assertEquals("his target is the target (2 Dec 2026: the app's watched one dropped)", null, runBlocking { Protections.active() }.single().target)
         assertEquals("TRIGGER PENDING", kite.order(p.stopOrderId!!).status)
         kite.fill(own, 140.0)                                       // filled at Zerodha; no update on the stream
         tick()
@@ -974,7 +996,8 @@ class ManualCoverPointsTest : RobolectricTest() {
         val fired = kite.triggerGtt(7_001L)
         assertEquals("its sale works", "OPEN", kite.order(fired).status)
         tick()
-        assertEquals("the app's target kept", "OPEN", kite.order(p.targetOrderId!!).status)
+        // (2 Dec 2026: the app's target is its own watched one.)
+        assertTrue("the app's target kept", runBlocking { Protections.active() }.single().appTarget)
         assertNotNull(runBlocking { Protections.active() }.single().target)
         assertFalse(said("is the target now"))
     }
@@ -1097,7 +1120,11 @@ class ManualCoverPointsTest : RobolectricTest() {
         assertFalse(said("cancelled in Kite (by you)"))
     }
 
-    /** Round 5 (7): the app's stop cancelled under another of its own paths' marks while being taken out - never said as Boss's cancel. */
+    /**
+     * Round 5 (7): the app's stop cancelled under another of its own paths' marks while being taken out - never said as Boss's cancel.
+     * 2 Dec 2026: no target order of the app's holds the removal open any more (its target is watched by the app), so his stop is refused
+     * in the same moment, before the look that cancels: the mark is dropped with the app's stop found cancelled under the other path's mark.
+     */
     @Test fun aStopCancelledUnderAnotherPathsMarkIsNeverSaidAsBosss() {
         Protections.cancelWaitMsForTest = 0L
         val p = autoProtected()
@@ -1105,28 +1132,29 @@ class ManualCoverPointsTest : RobolectricTest() {
         later(65)
         kite.afterNext("/orders") {                                                 // a square-off's own cancel, marked as the app's
             Protections.noteTakenOver(listOf(p.stopOrderId!!)); kite.order(p.stopOrderId!!).status = "CANCELLED"
+            kite.order(own).status = "REJECTED"                                     // and his own stop refused
         }
-        kite.drop += "/orders/regular/${p.targetOrderId}"
         tick()
-        kite.drop.clear()
-        kite.order(own).status = "REJECTED"
         tick()
         assertFalse(said("cancelled in Kite (by you)"))
+        assertTrue(said("the app's stop was cancelled at Zerodha too: said apart"))
     }
 
-    /** Major 2: Boss cancels the app's SL in Kite himself while it was being taken out, then his own SL is refused - his cancel is respected. */
+    /**
+     * Major 2: Boss cancels the app's SL in Kite himself while it was being taken out, then his own SL is refused - his cancel is respected.
+     * 2 Dec 2026: no target order of the app's holds the removal open any more (its target is watched by the app), so both happen in the same
+     * moment, before the look that cancels: the app never sent a cancel of its stop, so the cancel is his.
+     */
     @Test fun aStopBossCancelledHimselfIsNeverPutBackWhenHisOwnIsRefused() {
-        Protections.cancelWaitMsForTest = 0L                                       // the target's cancel never reached Zerodha: not waited for
+        Protections.cancelWaitMsForTest = 0L
         val p = autoProtected()
         val own = kite.restsInKite(sym, "SELL", 130, 108.0, type = "SL", product = "NRML")
         later(65)
-        kite.afterNext("/orders") { kite.order(p.stopOrderId!!).status = "CANCELLED" }   // he cancels the app's stop in Kite just then
-        kite.drop += "/orders/regular/${p.targetOrderId}"                               // and the app's cancel of its target does not get through
-        tick()
-        assertEquals("OPEN", kite.order(p.targetOrderId!!).status)
-        kite.drop.clear()
-        kite.order(own).status = "REJECTED"
         val stops = kite.placed.count { it.form["order_type"] == "SL" }
+        kite.afterNext("/orders") {
+            kite.order(p.stopOrderId!!).status = "CANCELLED"                        // he cancels the app's stop in Kite just then
+            kite.order(own).status = "REJECTED"                                     // and his own stop is refused
+        }
         tick(); tick()
         assertEquals("his cancel respected: no stop put back", stops, kite.placed.count { it.form["order_type"] == "SL" })
         assertEquals("CANCELLED", kite.order(p.stopOrderId!!).status)
@@ -1176,7 +1204,7 @@ class ManualCoverPointsTest : RobolectricTest() {
         val own = kite.restsInKite(sym, "SELL", 130, 140.0, product = "NRML")
         later(65)
         tick()
-        assertEquals("his target is the target", "CANCELLED", kite.order(p.targetOrderId!!).status)
+        assertEquals("his target is the target (2 Dec 2026: the app's watched one dropped)", null, runBlocking { Protections.active() }.single().target)
         kite.fill(p.stopOrderId!!, 115.35)
         tick()
         assertEquals("OPEN", kite.order(own).status)
