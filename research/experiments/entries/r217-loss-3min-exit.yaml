@@ -1,0 +1,58 @@
+id: r217-loss-3min-exit
+title: 'R217: sell once the option has been in loss for 3 minutes (and 2 / 5 / 10, and net-after-charges) on R51 V3, R72 combo, Liquidity K75, R52 step lock'
+family: trade-management
+date: '2026-12-04'
+doc: research/hunt/r217_loss_3min_exit/visual/r217.html
+hypothesis: 'Boss, 4 Dec 2026, after live R72 trades sat at -39% ("sell the trade if it is in loss for more than 3 minutes"): adding an exit that sells at the next minute''s open once the option''s
+  minute close has been below the entry fill for 3 minutes in a row makes each of Boss''s four strategies at least as profitable in every block (T1 Apr - Dec 2025, T2 Jan - Jun 2026, T3 Jul - 13 Nov
+  2026) at 2x, with no higher max drawdown, BH q <= 0.10 over 20 variants, neighbours L2 / L5 agreeing, 1x in every block and the unseen years 2021-24 holding.'
+data_version: 'R214''s S0 (1-ITM) rows and prices for R51 V3 (3,014 R202 rows, breadth15 >= 4), R72 combo (2,315 rows, R211 W f_ret5 gate and r15 2/1 lots) and Liquidity K75 (1,303 candidates,
+  re-walked); R207''s 1,036 R52 rows priced by R207''s engine at SLIP2, SLIP1 and R207''s own 2x (r217r52.py, ~/.cache/iraalgo/r217). Baselines equal R215 "none" / R214 S0 in every span to the rupee
+  (T1-T3: 1,349 / Rs 2,97,102; 1,298 / Rs 13,58,343; 591 / Rs 1,96,136) and R52 at R207''s 2x equals 859 / Rs 2,36,984.'
+period:
+  design: 20 Nov 2024 - 13 Nov 2026 (pre-T1, T1, T2, T3), already read by R186 - R215; the exit itself has no fitted parameter
+  holdout: unseen 2 Aug 2021 - 19 Nov 2024 for R51 / R72 / Liquidity (exit-only versions at 1 lot), every variant applied once after results/UNSEEN_READ; R52 has no unseen rows
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (each strategy''s own entry, unchanged). The exit reads only the bought option''s minute closes against its own real fill (slippage included); a minute with no trade
+  carries the last close; trigger after N closes in a row below the threshold, sale at the next minute''s open (market sale, R29 half-spread ticks), only while the baseline trade is still open'
+model_or_rule: 'L3 (primary): N = 3, in loss = close < real fill. Neighbours L2, L5, L10. N3: N = 3, in loss = net if sold at the close after the round trip''s charges < 0. Everything else (locks,
+  stops, time stops, gates, sizing) unchanged; first exit wins (the combined trade is the baseline trade cut at t + 1). Liquidity re-walked with the new exit rows; R51 / R72 / R52 lists fixed.'
+settings: research/hunt/r217_loss_3min_exit/PREREG.md; 2x = R186 SLIP2 (1.001 / 0.999 / 0.998, 2 x ticks), 1x = SLIP1; dated Zerodha charges on the k-lot quantity; whole lots
+prereg: research/hunt/r217_loss_3min_exit/PREREG.md
+variants_tried: 20
+results:
+  summary: 'Rejected on all four. T1-T3 at 2x, as built -> + 3 min (trades, win, net, worst trade, worst month, max DD): R51 V3 1,349 70.3% Rs 2,97,102 -12,461 -21,339 37,874 -> 1,349 43.0% Rs 66,636
+    -9,644 -25,674 65,657; R72 combo 1,298 73.0% Rs 13,58,343 -20,222 +317 61,014 -> 1,298 39.0% Rs 4,56,041 -15,504 -63,652 77,804; Liquidity K75 591 74.6% Rs 1,96,136 -8,328 -22,270 24,237 -> 596
+    54.0% Rs 71,874 -8,328 -13,684 30,031; R52 step lock (SLIP2) 859 74.7% Rs 2,13,769 -9,466 -32,751 55,650 -> 859 42.8% Rs 8,689 -8,292 -17,215 44,509. At 1x: R51 Rs 3,45,389 -> 1,08,390; R72 Rs
+    14,47,724 -> 5,41,561; Liquidity Rs 2,21,726 -> 94,409; R52 Rs 2,45,942 -> 35,905. The four together Rs 20.65 lakh -> Rs 6.03 lakh at 2x. The exit cuts 43 - 60% of trades (750 / 782 / 252 / 470),
+    about half of them baseline winners (378 / 452 / 130 / 282), because a bought option starts below its own fill. Neighbours at 2x: L2 Rs 50,740 / 3,44,505 / 31,707 / -12,817; L5 1,08,455 / 6,37,663
+    / 97,210 / 38,457; L10 1,88,110 / 8,46,608 / 1,58,140 / 66,059; N3 58,111 / 4,27,224 / 60,844 / 8,184. Every variant below as built in every block at 2x and 1x except R72 L10 T3 at 1x (1 of 120
+    cells). Unseen 2021-24 (strategies lose there): R51 -Rs 4,76,717 -> -2,94,319 (3,575 trades), R72 -3,52,669 -> -1,47,501 (2,933), Liquidity -56,982 -> -62,610 (1,225; 3 expiry-day trades
+    dropped).'
+  costs: R214 S0 prices (E's engines) and R207's engine; 2x R186 SLIP2 with lock levels at SLIP2, 1x SLIP1; the loss-exit sale at the next open x FS less tk x half-spread ticks; dated charges; brokerage once per order
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'fail: every variant makes less than the strategy as built at 2x and 1x; T1-T3 L3 2x / 1x: R51 Rs 66,636 / 1,08,390 vs 2,97,102 / 3,45,389; R72 4,56,041 / 5,41,561 vs 13,58,343 / 14,47,724;
+    Liquidity 71,874 / 94,409 vs 1,96,136 / 2,21,726; R52 8,689 / 35,905 vs 2,13,769 / 2,45,942'
+  walk_forward: 'fail: no fitted parameter, each block out-of-sample; L3 below as built in T1, T2 and T3 on all four (R52 T1 Rs 1,14,026 -> -14,454); unseen 2021-24 pooled at 2x beats as built on
+    R51 (p 0.013) and R72 (p 0.037) only because those strategies lose there, worse on Liquidity; never profitable'
+  monte_carlo: 'fail: T1-T3 day P&L, chance of a Rs 50k start touching Rs 25k, as built -> L3: R51 16.0% -> 41.4%, R72 23.6% -> 33.8%, Liquidity 1.3% -> 5.7%, R52 15.9% -> 55.6%; R52 L3 chance of a
+    loss 43.9%'
+  permutation: 'fail: paired one-sided day sign flip vs as built (T1-T3), p 0.94 - 1.00 for all 20 variants; 200 random-exit twins (same count per block, same holding minutes, random open trades):
+    L3 net p 0.93 / 0.92 / 1.00 / 0.995 (R51 / R72 / Liquidity / R52); the loss condition picks worse trades to cut than chance'
+  overfitting: 'fail: BH over 20 variants (5 x 4), every q 1.00 (bar 0.10); neighbours L2 / L5 below as built on every strategy; one rule, N chosen by Boss (3), no tuning'
+  lookahead: 'pass: robust.scramble_guard on the L3 trigger, option minutes after the trigger minute replaced by noise: 0 of 800 changed (200 per strategy); the sale is at the next minute''s open;
+    test_r217.py 12 pass (the overlay equals a minute-by-minute reference simulator on R52 at 2x / 1x, R72 at 2 lots and Liquidity at 1x; gaps, broken runs, baseline-first, a leaky control caught)'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: no variant passes; nothing goes to the app (no shadow switch proposed)'
+notes: 'Research only, nothing changed in the app. The -80% disaster stops of R72 and Liquidity touch 0 baseline trades (0 of 1,298 and 591), as R211 X / R213 Y found. Liquidity''s re-walk took 5
+  extra trades under L3 / N3. The worst single trade is smaller with the exit on R51 (-12,461 -> -9,644), R72 (-20,222 -> -15,504) and R52 (-9,466 -> -8,292), and R52''s drawdown is smaller (55,650
+  -> 44,509), but at the cost of most of the profit. The live -39% R72 trades are a premium-stop question (R72 combo has no stop besides -80%), not a time-in-loss exit. summary.md was not
+  written (the write was refused in the session); the summary is here and on the page.'

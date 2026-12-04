@@ -1,0 +1,1107 @@
+{
+ "read_at": "2026-12-04T17:23:50.142260+00:00",
+ "note": "exit-only versions as R214 / R215: R51 V3 with its breadth15 >= 4 keep (R210's rows); R72 the combo's exit at 1 lot (no gate or sizing); Liquidity K75's exit at 1 lot, not re-walked, expiry-day trades dropped (the rule refuses them) after the parity check; R52 has no unseen rows",
+ "rows": {
+  "R51V3": {
+   "expiry_dropped": 44,
+   "baseline": {
+    "2021": {
+     "trades": 262,
+     "win": 0.5458,
+     "net": -17414,
+     "net_1x": -13257,
+     "max_dd": 29167,
+     "worst_trade": -5540,
+     "cut": 0
+    },
+    "2022": {
+     "trades": 994,
+     "win": 0.5463,
+     "net": -133997,
+     "net_1x": -116953,
+     "max_dd": 138737,
+     "worst_trade": -26959,
+     "cut": 0
+    },
+    "2023": {
+     "trades": 1225,
+     "win": 0.4669,
+     "net": -106156,
+     "net_1x": -92958,
+     "max_dd": 130419,
+     "worst_trade": -5013,
+     "cut": 0
+    },
+    "2024": {
+     "trades": 1094,
+     "win": 0.4497,
+     "net": -219150,
+     "net_1x": -206632,
+     "max_dd": 236323,
+     "worst_trade": -7431,
+     "cut": 0
+    },
+    "pooled": {
+     "trades": 3575,
+     "win": 0.4895,
+     "net": -476717,
+     "avg": -133,
+     "worst_trade": -26959,
+     "worst_month": [
+      "2022-01",
+      -50500
+     ],
+     "max_dd": 484600,
+     "win_1x": 0.4915,
+     "net_1x": -429800,
+     "worst_trade_1x": -26914,
+     "worst_month_1x": [
+      "2022-01",
+      -49256
+     ],
+     "max_dd_1x": 439313,
+     "cut": 0
+    }
+   },
+   "L2": {
+    "2021": {
+     "trades": 262,
+     "win": 0.229,
+     "net": -19300,
+     "net_1x": -15316,
+     "max_dd": 24317,
+     "worst_trade": -1828,
+     "cut": 201
+    },
+    "2022": {
+     "trades": 994,
+     "win": 0.2082,
+     "net": -125229,
+     "net_1x": -109256,
+     "max_dd": 125695,
+     "worst_trade": -26959,
+     "cut": 787
+    },
+    "2023": {
+     "trades": 1225,
+     "win": 0.2016,
+     "net": -61122,
+     "net_1x": -49894,
+     "max_dd": 66632,
+     "worst_trade": -2956,
+     "cut": 970
+    },
+    "2024": {
+     "trades": 1094,
+     "win": 0.1801,
+     "net": -111711,
+     "net_1x": -104001,
+     "max_dd": 117680,
+     "worst_trade": -2114,
+     "cut": 888
+    },
+    "pooled": {
+     "trades": 3575,
+     "win": 0.1989,
+     "net": -317361,
+     "avg": -89,
+     "worst_trade": -26959,
+     "worst_month": [
+      "2022-01",
+      -40574
+     ],
+     "max_dd": 320139,
+     "win_1x": 0.2014,
+     "net_1x": -278468,
+     "worst_trade_1x": -26914,
+     "worst_month_1x": [
+      "2022-01",
+      -39499
+     ],
+     "max_dd_1x": 281496,
+     "cut": 2846
+    },
+    "p_vs_baseline": 0.0313,
+    "beats_baseline_pooled": true
+   },
+   "L3": {
+    "2021": {
+     "trades": 262,
+     "win": 0.2863,
+     "net": -15822,
+     "net_1x": -13310,
+     "max_dd": 23742,
+     "worst_trade": -2219,
+     "cut": 187
+    },
+    "2022": {
+     "trades": 994,
+     "win": 0.2656,
+     "net": -91218,
+     "net_1x": -72433,
+     "max_dd": 92492,
+     "worst_trade": -26959,
+     "cut": 726
+    },
+    "2023": {
+     "trades": 1225,
+     "win": 0.2327,
+     "net": -55544,
+     "net_1x": -43465,
+     "max_dd": 67571,
+     "worst_trade": -2956,
+     "cut": 924
+    },
+    "2024": {
+     "trades": 1094,
+     "win": 0.213,
+     "net": -131735,
+     "net_1x": -122330,
+     "max_dd": 136630,
+     "worst_trade": -2532,
+     "cut": 844
+    },
+    "pooled": {
+     "trades": 3575,
+     "win": 0.2397,
+     "net": -294319,
+     "avg": -82,
+     "worst_trade": -26959,
+     "worst_month": [
+      "2022-01",
+      -39293
+     ],
+     "max_dd": 298364,
+     "win_1x": 0.2422,
+     "net_1x": -251538,
+     "worst_trade_1x": -26914,
+     "worst_month_1x": [
+      "2022-01",
+      -38195
+     ],
+     "max_dd_1x": 255375,
+     "cut": 2681
+    },
+    "p_vs_baseline": 0.0127,
+    "beats_baseline_pooled": true
+   },
+   "L5": {
+    "2021": {
+     "trades": 262,
+     "win": 0.3359,
+     "net": -22829,
+     "net_1x": -17929,
+     "max_dd": 30696,
+     "worst_trade": -4115,
+     "cut": 169
+    },
+    "2022": {
+     "trades": 994,
+     "win": 0.3441,
+     "net": -73059,
+     "net_1x": -59540,
+     "max_dd": 73059,
+     "worst_trade": -26959,
+     "cut": 635
+    },
+    "2023": {
+     "trades": 1225,
+     "win": 0.2882,
+     "net": -63963,
+     "net_1x": -49110,
+     "max_dd": 94356,
+     "worst_trade": -3273,
+     "cut": 847
+    },
+    "2024": {
+     "trades": 1094,
+     "win": 0.2669,
+     "net": -145693,
+     "net_1x": -136032,
+     "max_dd": 149531,
+     "worst_trade": -3973,
+     "cut": 759
+    },
+    "pooled": {
+     "trades": 3575,
+     "win": 0.3007,
+     "net": -305544,
+     "avg": -85,
+     "worst_trade": -26959,
+     "worst_month": [
+      "2022-01",
+      -45474
+     ],
+     "max_dd": 309510,
+     "win_1x": 0.3027,
+     "net_1x": -262610,
+     "worst_trade_1x": -26914,
+     "worst_month_1x": [
+      "2022-01",
+      -44356
+     ],
+     "max_dd_1x": 268259,
+     "cut": 2410
+    },
+    "p_vs_baseline": 0.0085,
+    "beats_baseline_pooled": true
+   },
+   "L10": {
+    "2021": {
+     "trades": 262,
+     "win": 0.416,
+     "net": -21154,
+     "net_1x": -17563,
+     "max_dd": 31173,
+     "worst_trade": -5540,
+     "cut": 134
+    },
+    "2022": {
+     "trades": 994,
+     "win": 0.4276,
+     "net": -106719,
+     "net_1x": -91953,
+     "max_dd": 106719,
+     "worst_trade": -26959,
+     "cut": 523
+    },
+    "2023": {
+     "trades": 1225,
+     "win": 0.3673,
+     "net": -64268,
+     "net_1x": -49013,
+     "max_dd": 92728,
+     "worst_trade": -5013,
+     "cut": 681
+    },
+    "2024": {
+     "trades": 1094,
+     "win": 0.3336,
+     "net": -175749,
+     "net_1x": -161930,
+     "max_dd": 181966,
+     "worst_trade": -3986,
+     "cut": 636
+    },
+    "pooled": {
+     "trades": 3575,
+     "win": 0.3773,
+     "net": -367891,
+     "avg": -103,
+     "worst_trade": -26959,
+     "worst_month": [
+      "2022-01",
+      -46951
+     ],
+     "max_dd": 375747,
+     "win_1x": 0.3804,
+     "net_1x": -320459,
+     "worst_trade_1x": -26914,
+     "worst_month_1x": [
+      "2022-01",
+      -45808
+     ],
+     "max_dd_1x": 330023,
+     "cut": 1974
+    },
+    "p_vs_baseline": 0.0264,
+    "beats_baseline_pooled": true
+   },
+   "N3": {
+    "2021": {
+     "trades": 262,
+     "win": 0.2748,
+     "net": -16897,
+     "net_1x": -13612,
+     "max_dd": 23082,
+     "worst_trade": -2219,
+     "cut": 190
+    },
+    "2022": {
+     "trades": 994,
+     "win": 0.2384,
+     "net": -100643,
+     "net_1x": -85641,
+     "max_dd": 102279,
+     "worst_trade": -26959,
+     "cut": 755
+    },
+    "2023": {
+     "trades": 1225,
+     "win": 0.2163,
+     "net": -55637,
+     "net_1x": -46965,
+     "max_dd": 61515,
+     "worst_trade": -2956,
+     "cut": 964
+    },
+    "2024": {
+     "trades": 1094,
+     "win": 0.1956,
+     "net": -126338,
+     "net_1x": -115728,
+     "max_dd": 130551,
+     "worst_trade": -2532,
+     "cut": 871
+    },
+    "pooled": {
+     "trades": 3575,
+     "win": 0.2204,
+     "net": -299516,
+     "avg": -84,
+     "worst_trade": -26959,
+     "worst_month": [
+      "2022-01",
+      -39765
+     ],
+     "max_dd": 301490,
+     "win_1x": 0.2241,
+     "net_1x": -261946,
+     "worst_trade_1x": -26914,
+     "worst_month_1x": [
+      "2022-01",
+      -38679
+     ],
+     "max_dd_1x": 264181,
+     "cut": 2780
+    },
+    "p_vs_baseline": 0.0164,
+    "beats_baseline_pooled": true
+   }
+  },
+  "R72C": {
+   "expiry_dropped": 1,
+   "baseline": {
+    "2021": {
+     "trades": 221,
+     "win": 0.5023,
+     "net": -51150,
+     "net_1x": -47861,
+     "max_dd": 78132,
+     "worst_trade": -11660,
+     "cut": 0
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.5165,
+     "net": -152571,
+     "net_1x": -133552,
+     "max_dd": 196654,
+     "worst_trade": -27696,
+     "cut": 0
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.4835,
+     "net": 464,
+     "net_1x": 8279,
+     "max_dd": 75691,
+     "worst_trade": -4674,
+     "cut": 0
+    },
+    "2024": {
+     "trades": 803,
+     "win": 0.4558,
+     "net": -149412,
+     "net_1x": -140508,
+     "max_dd": 187169,
+     "worst_trade": -11968,
+     "cut": 0
+    },
+    "pooled": {
+     "trades": 2933,
+     "win": 0.4906,
+     "net": -352669,
+     "avg": -120,
+     "worst_trade": -27696,
+     "worst_month": [
+      "2024-01",
+      -56994
+     ],
+     "max_dd": 382359,
+     "win_1x": 0.4923,
+     "net_1x": -313642,
+     "worst_trade_1x": -27662,
+     "worst_month_1x": [
+      "2024-01",
+      -56180
+     ],
+     "max_dd_1x": 344943,
+     "cut": 0
+    }
+   },
+   "L2": {
+    "2021": {
+     "trades": 221,
+     "win": 0.1674,
+     "net": -18530,
+     "net_1x": -15769,
+     "max_dd": 29342,
+     "worst_trade": -1784,
+     "cut": 185
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.1555,
+     "net": -120499,
+     "net_1x": -107226,
+     "max_dd": 132216,
+     "worst_trade": -26930,
+     "cut": 1010
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.1584,
+     "net": 23133,
+     "net_1x": 28025,
+     "max_dd": 26672,
+     "worst_trade": -2216,
+     "cut": 612
+    },
+    "2024": {
+     "trades": 803,
+     "win": 0.1544,
+     "net": -42849,
+     "net_1x": -35680,
+     "max_dd": 78404,
+     "worst_trade": -2114,
+     "cut": 678
+    },
+    "pooled": {
+     "trades": 2933,
+     "win": 0.1568,
+     "net": -158745,
+     "avg": -54,
+     "worst_trade": -26930,
+     "worst_month": [
+      "2022-01",
+      -33886
+     ],
+     "max_dd": 194299,
+     "win_1x": 0.1572,
+     "net_1x": -130651,
+     "worst_trade_1x": -26900,
+     "worst_month_1x": [
+      "2022-01",
+      -32504
+     ],
+     "max_dd_1x": 169269,
+     "cut": 2485
+    },
+    "p_vs_baseline": 0.05269,
+    "beats_baseline_pooled": true
+   },
+   "L3": {
+    "2021": {
+     "trades": 221,
+     "win": 0.2081,
+     "net": -13216,
+     "net_1x": -12574,
+     "max_dd": 27600,
+     "worst_trade": -2219,
+     "cut": 175
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.1986,
+     "net": -105340,
+     "net_1x": -91934,
+     "max_dd": 115071,
+     "worst_trade": -26930,
+     "cut": 947
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.1846,
+     "net": 21432,
+     "net_1x": 28058,
+     "max_dd": 25361,
+     "worst_trade": -1860,
+     "cut": 590
+    },
+    "2024": {
+     "trades": 803,
+     "win": 0.1905,
+     "net": -50378,
+     "net_1x": -44670,
+     "max_dd": 88595,
+     "worst_trade": -2532,
+     "cut": 649
+    },
+    "pooled": {
+     "trades": 2933,
+     "win": 0.1937,
+     "net": -147501,
+     "avg": -50,
+     "worst_trade": -26930,
+     "worst_month": [
+      "2022-01",
+      -35704
+     ],
+     "max_dd": 185719,
+     "win_1x": 0.1947,
+     "net_1x": -121119,
+     "worst_trade_1x": -26900,
+     "worst_month_1x": [
+      "2022-01",
+      -34166
+     ],
+     "max_dd_1x": 162039,
+     "cut": 2361
+    },
+    "p_vs_baseline": 0.0365,
+    "beats_baseline_pooled": true
+   },
+   "L5": {
+    "2021": {
+     "trades": 221,
+     "win": 0.2715,
+     "net": -2103,
+     "net_1x": 1223,
+     "max_dd": 28906,
+     "worst_trade": -2761,
+     "cut": 160
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.2595,
+     "net": -92941,
+     "net_1x": -74523,
+     "max_dd": 100287,
+     "worst_trade": -25896,
+     "cut": 865
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.2287,
+     "net": 18698,
+     "net_1x": 29026,
+     "max_dd": 31641,
+     "worst_trade": -1693,
+     "cut": 550
+    },
+    "2024": {
+     "trades": 803,
+     "win": 0.2279,
+     "net": -65500,
+     "net_1x": -58888,
+     "max_dd": 103894,
+     "worst_trade": -3313,
+     "cut": 615
+    },
+    "pooled": {
+     "trades": 2933,
+     "win": 0.2441,
+     "net": -141847,
+     "avg": -48,
+     "worst_trade": -25896,
+     "worst_month": [
+      "2022-01",
+      -33587
+     ],
+     "max_dd": 180740,
+     "win_1x": 0.2465,
+     "net_1x": -103162,
+     "worst_trade_1x": -25865,
+     "worst_month_1x": [
+      "2022-01",
+      -32346
+     ],
+     "max_dd_1x": 145836,
+     "cut": 2190
+    },
+    "p_vs_baseline": 0.0269,
+    "beats_baseline_pooled": true
+   },
+   "L10": {
+    "2021": {
+     "trades": 221,
+     "win": 0.3303,
+     "net": 779,
+     "net_1x": 2435,
+     "max_dd": 32656,
+     "worst_trade": -3177,
+     "cut": 143
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.3407,
+     "net": -99338,
+     "net_1x": -82450,
+     "max_dd": 110840,
+     "worst_trade": -25904,
+     "cut": 750
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.3085,
+     "net": 12758,
+     "net_1x": 22774,
+     "max_dd": 46008,
+     "worst_trade": -3514,
+     "cut": 483
+    },
+    "2024": {
+     "trades": 803,
+     "win": 0.2889,
+     "net": -87577,
+     "net_1x": -78357,
+     "max_dd": 123306,
+     "worst_trade": -3865,
+     "cut": 549
+    },
+    "pooled": {
+     "trades": 2933,
+     "win": 0.3178,
+     "net": -173378,
+     "avg": -59,
+     "worst_trade": -25904,
+     "worst_month": [
+      "2024-01",
+      -40595
+     ],
+     "max_dd": 216039,
+     "win_1x": 0.3205,
+     "net_1x": -135598,
+     "worst_trade_1x": -25869,
+     "worst_month_1x": [
+      "2024-01",
+      -39838
+     ],
+     "max_dd_1x": 181434,
+     "cut": 1925
+    },
+    "p_vs_baseline": 0.0278,
+    "beats_baseline_pooled": true
+   },
+   "N3": {
+    "2021": {
+     "trades": 221,
+     "win": 0.1855,
+     "net": -18844,
+     "net_1x": -16663,
+     "max_dd": 33137,
+     "worst_trade": -2219,
+     "cut": 181
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.1792,
+     "net": -112178,
+     "net_1x": -92083,
+     "max_dd": 123139,
+     "worst_trade": -26930,
+     "cut": 977
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.1639,
+     "net": 8359,
+     "net_1x": 13346,
+     "max_dd": 23314,
+     "worst_trade": -1860,
+     "cut": 616
+    },
+    "2024": {
+     "trades": 803,
+     "win": 0.1806,
+     "net": -43258,
+     "net_1x": -34846,
+     "max_dd": 79703,
+     "worst_trade": -2532,
+     "cut": 663
+    },
+    "pooled": {
+     "trades": 2933,
+     "win": 0.1763,
+     "net": -165921,
+     "avg": -57,
+     "worst_trade": -26930,
+     "worst_month": [
+      "2022-01",
+      -34544
+     ],
+     "max_dd": 202366,
+     "win_1x": 0.1804,
+     "net_1x": -130246,
+     "worst_trade_1x": -26900,
+     "worst_month_1x": [
+      "2022-01",
+      -33048
+     ],
+     "max_dd_1x": 172442,
+     "cut": 2437
+    },
+    "p_vs_baseline": 0.05519,
+    "beats_baseline_pooled": true
+   }
+  },
+  "LIQK75": {
+   "expiry_dropped": 3,
+   "baseline": {
+    "2021": {
+     "trades": 76,
+     "win": 0.5658,
+     "net": 3366,
+     "net_1x": 4599,
+     "max_dd": 7206,
+     "worst_trade": -3051,
+     "cut": 0
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.5368,
+     "net": -20286,
+     "net_1x": -15792,
+     "max_dd": 35123,
+     "worst_trade": -4081,
+     "cut": 0
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.4845,
+     "net": -16156,
+     "net_1x": -11574,
+     "max_dd": 41828,
+     "worst_trade": -3177,
+     "cut": 0
+    },
+    "2024": {
+     "trades": 489,
+     "win": 0.5624,
+     "net": -23906,
+     "net_1x": -16943,
+     "max_dd": 45399,
+     "worst_trade": -4618,
+     "cut": 0
+    },
+    "pooled": {
+     "trades": 1225,
+     "win": 0.5322,
+     "net": -56982,
+     "avg": -47,
+     "worst_trade": -4618,
+     "worst_month": [
+      "2024-04",
+      -14020
+     ],
+     "max_dd": 80789,
+     "win_1x": 0.5355,
+     "net_1x": -39710,
+     "worst_trade_1x": -4603,
+     "worst_month_1x": [
+      "2024-04",
+      -13404
+     ],
+     "max_dd_1x": 67587,
+     "cut": 0
+    }
+   },
+   "L2": {
+    "2021": {
+     "trades": 76,
+     "win": 0.3158,
+     "net": -3097,
+     "net_1x": -1971,
+     "max_dd": 7270,
+     "worst_trade": -1371,
+     "cut": 53
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.2831,
+     "net": -8518,
+     "net_1x": -4024,
+     "max_dd": 11974,
+     "worst_trade": -1925,
+     "cut": 196
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.1933,
+     "net": -21086,
+     "net_1x": -16925,
+     "max_dd": 31556,
+     "worst_trade": -1101,
+     "cut": 313
+    },
+    "2024": {
+     "trades": 489,
+     "win": 0.2986,
+     "net": -18717,
+     "net_1x": -12173,
+     "max_dd": 28875,
+     "worst_trade": -1509,
+     "cut": 335
+    },
+    "pooled": {
+     "trades": 1225,
+     "win": 0.2629,
+     "net": -51418,
+     "avg": -42,
+     "worst_trade": -1925,
+     "worst_month": [
+      "2024-04",
+      -8573
+     ],
+     "max_dd": 57317,
+     "win_1x": 0.2653,
+     "net_1x": -35092,
+     "worst_trade_1x": -1911,
+     "worst_month_1x": [
+      "2024-04",
+      -8542
+     ],
+     "max_dd_1x": 43074,
+     "cut": 897
+    },
+    "p_vs_baseline": 0.44366,
+    "beats_baseline_pooled": true
+   },
+   "L3": {
+    "2021": {
+     "trades": 76,
+     "win": 0.3158,
+     "net": -12924,
+     "net_1x": -11792,
+     "max_dd": 12924,
+     "worst_trade": -1673,
+     "cut": 52
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.3346,
+     "net": -12232,
+     "net_1x": -8485,
+     "max_dd": 14671,
+     "worst_trade": -2032,
+     "cut": 179
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.2423,
+     "net": -19444,
+     "net_1x": -15012,
+     "max_dd": 32810,
+     "worst_trade": -1633,
+     "cut": 294
+    },
+    "2024": {
+     "trades": 489,
+     "win": 0.3538,
+     "net": -18010,
+     "net_1x": -11695,
+     "max_dd": 31206,
+     "worst_trade": -2532,
+     "cut": 308
+    },
+    "pooled": {
+     "trades": 1225,
+     "win": 0.3118,
+     "net": -62610,
+     "avg": -51,
+     "worst_trade": -2532,
+     "worst_month": [
+      "2024-04",
+      -11473
+     ],
+     "max_dd": 65386,
+     "win_1x": 0.3135,
+     "net_1x": -46984,
+     "worst_trade_1x": -2515,
+     "worst_month_1x": [
+      "2024-04",
+      -10768
+     ],
+     "max_dd_1x": 51555,
+     "cut": 833
+    },
+    "p_vs_baseline": 0.56754,
+    "beats_baseline_pooled": false
+   },
+   "L5": {
+    "2021": {
+     "trades": 76,
+     "win": 0.3289,
+     "net": -16369,
+     "net_1x": -15230,
+     "max_dd": 17999,
+     "worst_trade": -3508,
+     "cut": 50
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.4081,
+     "net": -5882,
+     "net_1x": -1489,
+     "max_dd": 14870,
+     "worst_trade": -2692,
+     "cut": 152
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.3247,
+     "net": -14836,
+     "net_1x": -11587,
+     "max_dd": 33247,
+     "worst_trade": -3556,
+     "cut": 256
+    },
+    "2024": {
+     "trades": 489,
+     "win": 0.3967,
+     "net": -33683,
+     "net_1x": -27319,
+     "max_dd": 40564,
+     "worst_trade": -3313,
+     "cut": 282
+    },
+    "pooled": {
+     "trades": 1225,
+     "win": 0.3722,
+     "net": -70770,
+     "avg": -58,
+     "worst_trade": -3556,
+     "worst_month": [
+      "2024-11",
+      -12857
+     ],
+     "max_dd": 70770,
+     "win_1x": 0.3731,
+     "net_1x": -55625,
+     "worst_trade_1x": -3541,
+     "worst_month_1x": [
+      "2024-11",
+      -12547
+     ],
+     "max_dd_1x": 56801,
+     "cut": 740
+    },
+    "p_vs_baseline": 0.68813,
+    "beats_baseline_pooled": false
+   },
+   "L10": {
+    "2021": {
+     "trades": 76,
+     "win": 0.4342,
+     "net": -12015,
+     "net_1x": -10832,
+     "max_dd": 15386,
+     "worst_trade": -3177,
+     "cut": 40
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.4632,
+     "net": -17505,
+     "net_1x": -11242,
+     "max_dd": 25728,
+     "worst_trade": -3725,
+     "cut": 128
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.3969,
+     "net": -18489,
+     "net_1x": -13824,
+     "max_dd": 39168,
+     "worst_trade": -4500,
+     "cut": 212
+    },
+    "2024": {
+     "trades": 489,
+     "win": 0.4785,
+     "net": -19171,
+     "net_1x": -12820,
+     "max_dd": 32061,
+     "worst_trade": -3299,
+     "cut": 229
+    },
+    "pooled": {
+     "trades": 1225,
+     "win": 0.4465,
+     "net": -67180,
+     "avg": -55,
+     "worst_trade": -4500,
+     "worst_month": [
+      "2022-01",
+      -11447
+     ],
+     "max_dd": 72221,
+     "win_1x": 0.4498,
+     "net_1x": -48719,
+     "worst_trade_1x": -4484,
+     "worst_month_1x": [
+      "2022-01",
+      -10998
+     ],
+     "max_dd_1x": 55805,
+     "cut": 609
+    },
+    "p_vs_baseline": 0.68633,
+    "beats_baseline_pooled": false
+   },
+   "N3": {
+    "2021": {
+     "trades": 76,
+     "win": 0.3158,
+     "net": -12877,
+     "net_1x": -11751,
+     "max_dd": 12877,
+     "worst_trade": -1673,
+     "cut": 53
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.3235,
+     "net": -9263,
+     "net_1x": -5712,
+     "max_dd": 11982,
+     "worst_trade": -2032,
+     "cut": 185
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.2191,
+     "net": -19987,
+     "net_1x": -16509,
+     "max_dd": 31514,
+     "worst_trade": -1633,
+     "cut": 310
+    },
+    "2024": {
+     "trades": 489,
+     "win": 0.319,
+     "net": -26444,
+     "net_1x": -18966,
+     "max_dd": 37309,
+     "worst_trade": -2532,
+     "cut": 326
+    },
+    "pooled": {
+     "trades": 1225,
+     "win": 0.2882,
+     "net": -68571,
+     "avg": -56,
+     "worst_trade": -2532,
+     "worst_month": [
+      "2024-04",
+      -11976
+     ],
+     "max_dd": 70804,
+     "win_1x": 0.2906,
+     "net_1x": -52937,
+     "worst_trade_1x": -2515,
+     "worst_month_1x": [
+      "2024-04",
+      -11400
+     ],
+     "max_dd_1x": 56950,
+     "cut": 874
+    },
+    "p_vs_baseline": 0.63784,
+    "beats_baseline_pooled": false
+   }
+  }
+ }
+}
