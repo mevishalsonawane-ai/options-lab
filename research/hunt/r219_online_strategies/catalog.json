@@ -1,0 +1,7084 @@
+{
+ "meta": {
+  "study": "R219 catalogue of online Indian index option-BUYING strategies (intraday / short swing)",
+  "date": "2026-12-04",
+  "purpose": "input for a later backtest with the R218 engine (research/hunt/r218_small_account); nothing here is a result",
+  "signal_source_rule": "every entry is computed on the underlying index (NIFTY / SENSEX) and then the option is bought (CLAUDE.md, Boss 14 Oct). S097 reads the option's own chart and is excluded.",
+  "data_legend": {
+   "yes": "testable from the R218 cubes alone (index OHLC minutes + option minute OHLCV)",
+   "proxy": "testable with a stand-in or an extra join: VWAP -> TWAP or futures/option volume; OI / PCR / VIX / IV from the Dhan lake (index_1m_INDIAVIX, option files with oi / iv, fut_1m); GIFT gap -> realised open gap; overnight -> NRML side study",
+   "no": "cannot be tested with our data or excluded by rule (GIFT Nifty, foreign cues, option-chart signal, a sizing rule)"
+  },
+  "exit_block_full": {
+   "premium_stop_pct": [
+    -20,
+    -30,
+    -40
+   ],
+   "premium_target_pct": [
+    30,
+    60,
+    100,
+    null
+   ],
+   "strike": [
+    "ATM",
+    "ITM1"
+   ]
+  },
+  "exit_block_trimmed": {
+   "premium_stop_pct": [
+    -20,
+    -30,
+    -40
+   ],
+   "premium_target_pct": [
+    30,
+    60,
+    null
+   ],
+   "strike": [
+    "ATM"
+   ]
+  },
+  "trimmed_grid_note": "a parameter missing from param_grid_trimmed is held at the first value of param_grid",
+  "exit_block_note": "every strategy also keeps its own index exit where the grid lists one; the premium stop / target are on the bought option (allowed by CLAUDE.md); 15:15 MIS square-off, 1 lot, no entry after 14:30 and none on expiry day unless the strategy's family needs it (expiry family S101-S103, last-hour S009-S010: flagged)",
+  "counts": {
+   "strategies": 113,
+   "by_category": {
+    "opening-range": 8,
+    "time-of-day": 3,
+    "gap": 4,
+    "calendar": 3,
+    "pivot-level": 12,
+    "trend-indicator": 20,
+    "oscillator": 8,
+    "volatility": 10,
+    "vwap": 5,
+    "price-action": 12,
+    "smc-ict": 6,
+    "option-chain": 6,
+    "vix": 3,
+    "expiry": 4,
+    "momentum-volume": 4,
+    "combo": 5
+   },
+   "by_testability": {
+    "yes": 89,
+    "proxy": 20,
+    "no": 4
+   },
+   "repo_already_tested": 98,
+   "repo_tested_direct": 76,
+   "repo_tested_near_only": 22,
+   "variants_full_grid": 24840,
+   "variants_trimmed_grid": 2196
+  },
+  "claims_policy": "every win rate or return quoted is the source's own claim, unverified (source_claims_unverified)",
+  "repo_verdicts_note": "repo_tested lists experiment entry ids (research/experiments/entries) whose rule matches or nearly matches; most were standalone or filter tests on other spans / indices with other exits, so a re-test under R218 rules is still a new test and must be counted in the Benjamini-Hochberg family"
+ },
+ "strategies": [
+  {
+   "id": "S001",
+   "category": "opening-range",
+   "name": "Opening range breakout (ORB) 15-min, 1-min/5-min close",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/fifteen-minute-orb-strategy",
+    "https://dhan.co/blog/trading-strategies/opening-range-breakout-strategy.md",
+    "https://www.angelone.in/knowledge-center/online-share-trading/opening-range-breakout-strategy",
+    "https://www.5paisa.com/stock-market-guide/online-trading/opening-range-breakout-strategy",
+    "https://in.tradingview.com/script/afVqYlou-Opening-Range-Breakout/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "candle close above the 09:15-09:30 high (long) or below its low (short)",
+    "direction": "up-break -> CE, down-break -> PE",
+    "timeframe": "OR 15 min; trigger on 1-min or 5-min close",
+    "time_window": "entry 09:30 - 11:30 (some: any time)",
+    "strike": "ATM or 1-ITM",
+    "stop": "opposite side of the OR (or its midpoint on wide ranges)",
+    "target_trail": "1:1 to 1:3 of OR height; trail under 15-min swing lows",
+    "exit_time": "13:30 (OTJ) or square-off"
+   },
+   "param_grid": {
+    "or_min": [
+     5,
+     15,
+     30,
+     60
+    ],
+    "confirm_tf": [
+     1,
+     5
+    ],
+    "last_entry": [
+     "10:30",
+     "11:30",
+     "14:30"
+    ],
+    "max_or_pct": [
+     null,
+     0.6
+    ],
+    "index_exit": [
+     "or_opposite",
+     "or_mid",
+     "none"
+    ]
+   },
+   "param_grid_trimmed": {
+    "or_min": [
+     15,
+     30
+    ],
+    "confirm_tf": [
+     5
+    ],
+    "last_entry": [
+     "11:30"
+    ],
+    "index_exit": [
+     "or_opposite",
+     "none"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "OR, closes and premium all in the cubes; R218 family 1 already has an ORB scan",
+   "source_claims_unverified": "OTJ: directional mornings run 150-300 BANKNIFTY points (no sample)",
+   "repo_tested": {
+    "entries": [
+     "r92-r-orb",
+     "r154-e1-nifty-a",
+     "r154-e1-sensex-a",
+     "r168-orb-finnifty-a",
+     "R218 family ORB"
+    ],
+    "verdict": "rejected (R92, R154, R168; ~940 ORB entries rejected)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 3456,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S002",
+   "category": "opening-range",
+   "name": "5-minute ORB (first 5-min candle high/low)",
+   "source_urls": [
+    "https://www.groww.in/blog/5-minute-orb-system-for-option-scalping",
+    "https://www.mstock.com/articles/5-minute-orb-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "underlying breaks the first 5-min candle's high / low",
+    "direction": "high break -> ATM CE, low break -> ATM PE",
+    "timeframe": "5 min",
+    "time_window": "after 09:20; 1-2 trades a day",
+    "strike": "ATM or ITM (no OTM)",
+    "stop": "other side of the first candle (option: its first-candle low)",
+    "target_trail": "1:1 or 1:2 RR; option target 2x first-candle range",
+    "exit_time": "exit when momentum fades / square-off"
+   },
+   "param_grid": {
+    "break_on": [
+     "touch",
+     "close"
+    ],
+    "max_trades": [
+     1,
+     2
+    ],
+    "rr": [
+     1,
+     2,
+     null
+    ],
+    "last_entry": [
+     "10:15",
+     "12:00"
+    ]
+   },
+   "param_grid_trimmed": {
+    "break_on": [
+     "close"
+    ],
+    "max_trades": [
+     1
+    ],
+    "rr": [
+     1,
+     null
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "first candle from index minutes",
+   "source_claims_unverified": "'works pretty well' (no data)",
+   "repo_tested": {
+    "entries": [
+     "r92-r-orb",
+     "r23-vol40"
+    ],
+    "verdict": "rejected (OR-length sweep in R92)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 576,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S003",
+   "category": "opening-range",
+   "name": "9:20 high/low marking (BANKNIFTY 'first 5 minutes' setup)",
+   "source_urls": [
+    "https://en.rattibha.com/thread/1648182073147142145",
+    "https://in.tradingview.com/chart/BANKNIFTY/gWhHigEK-Bank-Nifty-1st-15-Minutes-Setup-The-Secret-Timing-of-Big-Players/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "mark the day high/low at 09:20; trade the first break, ideally within 20-30 min",
+    "direction": "break up -> CE, down -> PE",
+    "timeframe": "1-min/5-min",
+    "time_window": "09:20 - ~09:50",
+    "strike": "ATM",
+    "stop": "other side of the 09:20 range",
+    "target_trail": "not stated (trail)",
+    "exit_time": "not stated"
+   },
+   "param_grid": {
+    "skip_gap_pts_nifty": [
+     null,
+     100
+    ],
+    "entry_deadline_min": [
+     30,
+     60
+    ],
+    "break_on": [
+     "touch",
+     "close1m"
+    ]
+   },
+   "param_grid_trimmed": {
+    "skip_gap_pts_nifty": [
+     null,
+     100
+    ],
+    "entry_deadline_min": [
+     30
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index minutes",
+   "source_claims_unverified": "large option-buying profits credited to a trader (marketing)",
+   "repo_tested": {
+    "entries": [
+     "r92-r-orb",
+     "r23-vol40"
+    ],
+    "verdict": "close variant rejected (R92 OR length)",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S004",
+   "category": "opening-range",
+   "name": "First-hour breakout (09:15-10:15 range) with EMA 20/50 trend and RSI guard",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/first-hour-breakout-strategy",
+    "https://onetradejournal.com/strategies/expiry-day-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "break of the first-hour high/low; EMA20>EMA50 for longs; RSI(14) not >70 for longs / <30 for shorts",
+    "direction": "up -> CE, down -> PE",
+    "timeframe": "5 min",
+    "time_window": "after 10:15",
+    "strike": "not stated (ATM)",
+    "stop": "not stated (OR opposite)",
+    "target_trail": "not stated",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "or_min": [
+     45,
+     60,
+     75
+    ],
+    "ema_filter": [
+     true,
+     false
+    ],
+    "rsi_guard": [
+     true,
+     false
+    ]
+   },
+   "param_grid_trimmed": {
+    "or_min": [
+     60
+    ],
+    "ema_filter": [
+     true,
+     false
+    ],
+    "rsi_guard": [
+     true
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "volume filter (20% above average) cannot be applied on the index: dropped or replaced by option volume",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r92-r-orb",
+     "r23-va60-15m"
+    ],
+    "verdict": "rejected (OR length incl. 60 min)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S005",
+   "category": "opening-range",
+   "name": "Opening range reversal / failed ORB fade",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/opening-range-reversal-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "price trades beyond the 15-min OR, then a 5-min candle closes back inside",
+    "direction": "failed up-break -> PE, failed down-break -> CE",
+    "timeframe": "OR 15 min, trigger 5 min",
+    "time_window": "after 09:30",
+    "strike": "ATM",
+    "stop": "beyond the failed-break wick",
+    "target_trail": "opposite side of the OR, half off, trail; 1:2",
+    "exit_time": "time stop 45-60 min"
+   },
+   "param_grid": {
+    "or_min": [
+     15,
+     30
+    ],
+    "time_stop_min": [
+     45,
+     60,
+     null
+    ],
+    "min_or_pct": [
+     null,
+     0.3
+    ]
+   },
+   "param_grid_trimmed": {
+    "or_min": [
+     15,
+     30
+    ],
+    "time_stop_min": [
+     60
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index minutes",
+   "source_claims_unverified": "worked example only (BANKNIFTY 5 May 2025)",
+   "repo_tested": {
+    "entries": [
+     "r92-r-fade",
+     "r92-t-fade-first"
+    ],
+    "verdict": "rejected (R92 Range Fade)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S006",
+   "category": "opening-range",
+   "name": "First candle 50% retracement entry",
+   "source_urls": [
+    "https://in.tradingview.com/chart/BANKNIFTY/2l8enepa-The-Sicilian-Defense-Two-Variations/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "if the first candle is too big for the breakout's risk-reward, place the order at 50% of the first candle in the trend's direction",
+    "direction": "first candle green / trend up -> CE at 50%; red -> PE",
+    "timeframe": "5 or 15 min",
+    "time_window": "after the first candle",
+    "strike": "ATM",
+    "stop": "first candle's far end",
+    "target_trail": "not stated (1:2)",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "first_tf": [
+     5,
+     15
+    ],
+    "retrace": [
+     0.382,
+     0.5,
+     0.618
+    ],
+    "trend": [
+     "first_candle_colour",
+     "prev_day_close"
+    ]
+   },
+   "param_grid_trimmed": {
+    "first_tf": [
+     5,
+     15
+    ],
+    "retrace": [
+     0.5
+    ],
+    "trend": [
+     "first_candle_colour"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index minutes",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested in repo",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S007",
+   "category": "opening-range",
+   "name": "Open = High / Open = Low (OHOL)",
+   "source_urls": [
+    "https://www.kotaksecurities.com/investing-guide/intraday-trading/understand-open-high-open-low-strategy",
+    "https://www.angelone.in/knowledge-center/online-share-trading/open-high-low-strategy",
+    "https://groww.in/blog/open-high-open-low-trading-strategy",
+    "https://vn.tradingview.com/script/3y2AAyAB-Open-High-Low-Strategy/",
+    "https://www.scribd.com/document/583691286/Open-High-Strategy-Manual"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "at a check time the day's open equals its low (long) or high (short), within a tolerance",
+    "direction": "open=low -> CE, open=high -> PE",
+    "timeframe": "1-15 min",
+    "time_window": "check at 09:20 / 09:30 / 09:45",
+    "strike": "ATM",
+    "stop": "0.25% on the underlying",
+    "target_trail": "0.5% on the underlying",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "check_time": [
+     "09:20",
+     "09:30",
+     "09:45"
+    ],
+    "tol_pct": [
+     0.0,
+     0.02,
+     0.05
+    ],
+    "index_sl_tp_pct": [
+     [
+      0.25,
+      0.5
+     ],
+     null
+    ]
+   },
+   "param_grid_trimmed": {
+    "check_time": [
+     "09:30",
+     "09:45"
+    ],
+    "tol_pct": [
+     0.02
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index open/high/low; the futures-confirmation variant (Scribd) needs futures (lake fut_1m: proxy)",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r52-obuy-ga-1"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 432,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S008",
+   "category": "opening-range",
+   "name": "Pre-market / gap-confirmed ORB (GIFT Nifty gap >= 0.4%, pre-open equilibrium)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/pre-market-breakout-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "5-min close beyond the 09:15-09:30 OR on a day GIFT Nifty and the 09:08 pre-open price show a gap >= 0.4% clearing PDH/PDL",
+    "direction": "up -> CE, down -> PE",
+    "timeframe": "OR 15 min, trigger 5 min",
+    "time_window": "09:30 - 13:30",
+    "strike": "ATM",
+    "stop": "OR opposite (or midpoint)",
+    "target_trail": "1:1 then trail 15-min swing lows",
+    "exit_time": "13:30"
+   },
+   "param_grid": {
+    "gap_min_pct": [
+     0.3,
+     0.4,
+     0.6
+    ],
+    "or_min": [
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "gap_min_pct": [
+     0.4,
+     0.6
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)",
+    "GIFT Nifty / pre-open (not held)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "GIFT Nifty and the pre-open auction are not in our data: the index's own open gap vs the previous close stands in",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r105b-r72-d1",
+     "r92-r-orb"
+    ],
+    "verdict": "related gap and ORB filters rejected",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 72,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S009",
+   "category": "time-of-day",
+   "name": "Last-hour breakout (14:30-15:20): VWAP hold + OR side + RSI 60/40",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/last-hour-trading-strategy",
+    "https://tradingqna.com/t/option-trading-strategy-based-on-bank-nifty-last-30-mins-movement/78256"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "after 14:30: two 5-min closes on the VWAP side that are also beyond the 09:15-09:30 OR, RSI(5-min) crossing 60 (long) / 40 (short)",
+    "direction": "long -> CE, short -> PE",
+    "timeframe": "5 min",
+    "time_window": "14:30 - 15:05 (R218 stops new entries at 14:30: needs the window opened)",
+    "strike": "ATM / slightly OTM",
+    "stop": "back through VWAP",
+    "target_trail": "~1x 5-min ATR",
+    "exit_time": "15:15"
+   },
+   "param_grid": {
+    "start": [
+     "14:00",
+     "14:30"
+    ],
+    "rsi_lv": [
+     [
+      60,
+      40
+     ],
+     [
+      55,
+      45
+     ]
+    ],
+    "vwap_proxy": [
+     "twap",
+     "optvol_vwap"
+    ]
+   },
+   "param_grid_trimmed": {
+    "start": [
+     "14:00",
+     "14:30"
+    ],
+    "rsi_lv": [
+     [
+      60,
+      40
+     ]
+    ],
+    "vwap_proxy": [
+     "twap"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "VWAP needs volume: TWAP of the index (R154 E2) or option-volume weighting; R218's 14:30 entry cut-off must be relaxed",
+   "source_claims_unverified": "illustrative example +Rs 2,990 on one lot; TradingQnA: <3% of days move wildly 14:45-15:15 (10 yrs BANKNIFTY)",
+   "repo_tested": {
+    "entries": [
+     "r52-r1-4",
+     "r128-t3a"
+    ],
+    "verdict": "rejected (rest-of-day -> last-30-min momentum; late-day momentum)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S010",
+   "category": "time-of-day",
+   "name": "3 PM breakout (afternoon range break, ITM)",
+   "source_urls": [
+    "https://bankniftyoptions-com.pages.dev/artigos/banknifty-expiry-day-scalping",
+    "https://optionx.trade/blogs/expiry-day-trading-strategies-nifty-banknifty"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "break of the 13:30-14:45 (or day) range after 14:30 / 15:00 with a strong candle",
+    "direction": "up -> CE, down -> PE (ITM for delta)",
+    "timeframe": "5 min",
+    "time_window": "14:30 - 15:10",
+    "strike": "ITM",
+    "stop": "range opposite / 30% premium",
+    "target_trail": "fast scalp, exit by 15:15",
+    "exit_time": "15:15"
+   },
+   "param_grid": {
+    "range_from": [
+     "12:00",
+     "13:30"
+    ],
+    "start": [
+     "14:30",
+     "15:00"
+    ]
+   },
+   "param_grid_trimmed": {
+    "range_from": [
+     "13:30"
+    ],
+    "start": [
+     "14:30",
+     "15:00"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index minutes; needs the 14:30 entry cut-off lifted",
+   "source_claims_unverified": "sources disagree; one says 15:00-15:30 'avoid'",
+   "repo_tested": {
+    "entries": [
+     "r128-t3a",
+     "r119-p3"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S011",
+   "category": "time-of-day",
+   "name": "Midday trend continuation after 12:00 (noon range break)",
+   "source_urls": [
+    "https://www.udemy.com/course/liquidity-fvg-mastery-for-banknifty/",
+    "https://in.tradingview.com/chart/NIFTY/YDOywvci-Nifty-Bank-Nifty-Options-Smart-Trading-Strategies/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "break of the 11:30-12:30 lunch range in the direction of the morning trend",
+    "direction": "trend up -> CE, down -> PE",
+    "timeframe": "5 min",
+    "time_window": "12:30 - 14:30 (second window 13:45-15:15 in the course)",
+    "strike": "ATM",
+    "stop": "lunch-range opposite",
+    "target_trail": "not stated",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "range_win": [
+     [
+      "11:30",
+      "12:30"
+     ],
+     [
+      "12:00",
+      "13:00"
+     ]
+    ],
+    "trend_ref": [
+     "open",
+     "vwap_proxy"
+    ]
+   },
+   "param_grid_trimmed": {
+    "range_win": [
+     [
+      "11:30",
+      "12:30"
+     ]
+    ],
+    "trend_ref": [
+     "open"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index minutes",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r92-h12-orb",
+     "r52-r1-14"
+    ],
+    "verdict": "rejected (12:00-12:59 ORB lead; midday reversal)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 9
+  },
+  {
+   "id": "S012",
+   "category": "gap",
+   "name": "Gap and go (gap holds first 15-30 min -> continuation)",
+   "source_urls": [
+    "https://groww.in/blog/gap-and-go-strategy",
+    "https://onetradejournal.com/strategies/gap-and-go-strategy",
+    "https://getbelong.com/blog/nifty-open-gap-up-or-gap-down/",
+    "https://upstox.com/market-talk/intraday-gap-up-and-price-action-strategy-2/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "gap >= threshold; if price holds the gap side (above VWAP / first candle) for 15-30 min, enter on break of the first-15 extreme",
+    "direction": "gap up -> CE, gap down -> PE",
+    "timeframe": "5-15 min",
+    "time_window": "09:30 - 11:00",
+    "strike": "ATM",
+    "stop": "first-candle opposite / VWAP",
+    "target_trail": "1:2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "gap_pct": [
+     0.3,
+     0.5,
+     0.8,
+     0.6
+    ],
+    "hold_min": [
+     15,
+     30
+    ],
+    "hold_ref": [
+     "first_candle",
+     "twap"
+    ]
+   },
+   "param_grid_trimmed": {
+    "gap_pct": [
+     0.3,
+     0.6
+    ],
+    "hold_min": [
+     15,
+     30
+    ],
+    "hold_ref": [
+     "first_candle"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "gap from previous close in the index store; GIFT bias replaced by the actual open",
+   "source_claims_unverified": "GIFT guide: 50-120 pt gaps trade with confirmation, 120+ expect traps",
+   "repo_tested": {
+    "entries": [
+     "r105b-r72-d1",
+     "r58-gap-go-1"
+    ],
+    "verdict": "rejected (stock version R58; gap filter on R72)",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 384,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S013",
+   "category": "gap",
+   "name": "Gap fill / gap fade (target previous close)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/gap-fill-strategy",
+    "https://niftytradingpro-com.pages.dev/artigos/nifty-gap-up-strategy",
+    "https://in.tradingview.com/chart/BANKNIFTY/pJkb3vkv-Gap-up-gap-down-intraday-strategy-with-simple-entry-exit"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "gap >= 50-60 NIFTY pts; after the first 15 min, break of the opening low (gap up) / high (gap down) toward the previous close",
+    "direction": "gap up fade -> PE, gap down fade -> CE",
+    "timeframe": "15 min",
+    "time_window": "09:30 - 11:30",
+    "strike": "ATM",
+    "stop": "20 pts beyond the open / first-candle extreme",
+    "target_trail": "previous close (full fill)",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "gap_pts_nifty": [
+     50,
+     80,
+     120,
+     100
+    ],
+    "trigger": [
+     "first15_break",
+     "below_twap"
+    ],
+    "target": [
+     "prev_close",
+     "half_gap"
+    ]
+   },
+   "param_grid_trimmed": {
+    "gap_pts_nifty": [
+     50,
+     100
+    ],
+    "trigger": [
+     "first15_break"
+    ],
+    "target": [
+     "prev_close"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index minutes + previous close",
+   "source_claims_unverified": "65% accuracy (TV post, no method); 70% fill on expiry Thursdays (promo page)",
+   "repo_tested": {
+    "entries": [
+     "r110-nifty-s2",
+     "r58-gap-fade-1",
+     "app-lab-lab-block-entry-gap-fade"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 384,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S014",
+   "category": "gap",
+   "name": "Gap-up short (big gap up fails)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/gap-up-short-strategy",
+    "https://dev.to/shaktitiwari/nse-pre-open-market-mastery-how-to-trade-the-900-908-am-session-like-institutions-4oa0"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "gap up > 1-2%; first 15 min forms; break of the opening low",
+    "direction": "PE only",
+    "timeframe": "15 min",
+    "time_window": "09:30 - 11:00",
+    "strike": "ATM",
+    "stop": "day high",
+    "target_trail": "VWAP / previous close",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "gap_pct": [
+     0.8,
+     1.2,
+     2.0
+    ]
+   },
+   "param_grid_trimmed": {
+    "gap_pct": [
+     0.8,
+     1.2
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index minutes",
+   "source_claims_unverified": "'gaps > 2% in pre-open often reverse in 15 min' (unverified)",
+   "repo_tested": {
+    "entries": [
+     "r110-nifty-s2"
+    ],
+    "verdict": "rejected (gap fade >= 1%)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "one-sided half of S013 with a bigger gap; kept separate because the source sizes the gap in % and trades only the short side",
+   "variants_full": 72,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S015",
+   "category": "gap",
+   "name": "Gap-down buy (big gap down, reversal above opening high)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/gap-down-buy-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "gap down > threshold; break of the first 15-min high",
+    "direction": "CE only",
+    "timeframe": "15 min",
+    "time_window": "09:30 - 11:00",
+    "strike": "ATM",
+    "stop": "day low",
+    "target_trail": "previous close / VWAP",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "gap_pct": [
+     0.8,
+     1.2,
+     2.0
+    ]
+   },
+   "param_grid_trimmed": {
+    "gap_pct": [
+     0.8,
+     1.2
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index minutes",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r110-nifty-s2"
+    ],
+    "verdict": "mirror rejected",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 72,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S016",
+   "category": "calendar",
+   "name": "Monday reversal (fade Friday's >1% move)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/monday-reversal-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "Friday's net move > 1%; Monday gaps against it or reverses the 15-min OR in the first hour; enter on the 15-min candle break with RSI turning (from >60 / <40)",
+    "direction": "up Friday -> PE Monday, down Friday -> CE",
+    "timeframe": "daily + 15 min",
+    "time_window": "Monday 09:30 - 12:30",
+    "strike": "ATM",
+    "stop": "OR extreme; option -35/-40%",
+    "target_trail": "1:2",
+    "exit_time": "close"
+   },
+   "param_grid": {
+    "fri_move_pct": [
+     0.7,
+     1.0,
+     1.5
+    ],
+    "need_gap_against": [
+     true,
+     false
+    ]
+   },
+   "param_grid_trimmed": {
+    "fri_move_pct": [
+     1.0
+    ],
+    "need_gap_against": [
+     true,
+     false
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "daily bars from the index minutes",
+   "source_claims_unverified": "52-55% naive, 57-60% with an opposing gap, NIFTY 2021-2025 ~250 Mondays (illustrative, unaudited)",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested in repo",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S017",
+   "category": "calendar",
+   "name": "GIFT Nifty / SGX gap bias (pre-open direction)",
+   "source_urls": [
+    "https://optionx.trade/blogs/gift-nifty-index-guide-pre-market",
+    "https://moneycontain.com/?p=13685",
+    "https://www.equitypandit.com/giftnifty/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "GIFT Nifty at 08:30-09:00 vs previous NIFTY futures close sets the bias; trade the first confirmed break in that direction",
+    "direction": "GIFT up -> CE, down -> PE",
+    "timeframe": "pre-open + 5 min",
+    "time_window": "09:15 - 10:00",
+    "strike": "ATM",
+    "stop": "first-candle opposite",
+    "target_trail": "not stated",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "gift_gap_pts": [
+     50,
+     120
+    ]
+   },
+   "param_grid_trimmed": {},
+   "data_needed": [
+    "GIFT Nifty quotes (not held)"
+   ],
+   "testable_with_our_data": "no",
+   "testable_why": "no GIFT Nifty / SGX history in our stores; the realised open gap is S012 / S013",
+   "source_claims_unverified": "'85% accuracy' (marketing)",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested (no data)",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 48,
+   "variants_trimmed": 0
+  },
+  {
+   "id": "S018",
+   "category": "calendar",
+   "name": "Global cues bias (US close / Asia open)",
+   "source_urls": [
+    "https://onetradejournal.com/learn/how-to-prepare-for-the-trading-day",
+    "https://www.5paisa.com/blog/using-india-vix-for-intraday-trading"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "direction of the overnight US session / Asian open sets the day's side; first-hour break in that direction",
+    "direction": "up -> CE, down -> PE",
+    "timeframe": "daily + 5 min",
+    "time_window": "09:15 - 10:30",
+    "strike": "ATM",
+    "stop": "not stated",
+    "target_trail": "not stated",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "cue": [
+     "spx_close_chg",
+     "nikkei_open"
+    ]
+   },
+   "param_grid_trimmed": {},
+   "data_needed": [
+    "S&P / Nikkei daily (not in the R218 stores)"
+   ],
+   "testable_with_our_data": "no",
+   "testable_why": "no foreign index series joined to the R218 cubes",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r140-e5"
+    ],
+    "verdict": "rejected (US close vote, on XAUUSD)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 48,
+   "variants_trimmed": 0
+  },
+  {
+   "id": "S019",
+   "category": "pivot-level",
+   "name": "CPR breakout on narrow-CPR days",
+   "source_urls": [
+    "https://groww.in/blog/central-pivot-range",
+    "https://optionx.trade/blogs/cpr-trading-strategy-nifty-banknifty",
+    "https://www.5paisa.com/blog/cpr-central-pivot-range-trading-strategy-understanding-market-structure",
+    "https://th.tradingview.com/script/XlFTdolq-VK-CPR-Buy-Options/",
+    "https://www.kotaksecurities.com/investing-guide/share-market/what-is-cpr-in-trading"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "CPR width (TC-BC)/P below a threshold; 5-min close above TC (long) / below BC (short)",
+    "direction": "above TC -> CE, below BC -> PE",
+    "timeframe": "5 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "other side of the CPR",
+    "target_trail": "R1/S1 then R2/S2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "cpr_width_max_pct": [
+     0.1,
+     0.2,
+     0.3,
+     null,
+     0.15
+    ],
+    "confirm": [
+     "close",
+     "two_closes"
+    ]
+   },
+   "param_grid_trimmed": {
+    "cpr_width_max_pct": [
+     0.15,
+     null
+    ],
+    "confirm": [
+     "close"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "previous day H/L/C from the cubes",
+   "source_claims_unverified": "sources conflict: narrow CPR = trend day vs wide CPR = sideways",
+   "repo_tested": {
+    "entries": [
+     "r127-cpr-v2",
+     "r127-cpr-claims"
+    ],
+    "verdict": "rejected (R127 V2 narrow-CPR days)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 240,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S020",
+   "category": "pivot-level",
+   "name": "CPR pullback to TC/BC (open above CPR, buy the retest)",
+   "source_urls": [
+    "https://it.tradingview.com/chart/NIFTY/ebcsu0dN-Understanding-CPR-and-its-Strategies",
+    "https://nseoptionchain.odoo.com/blog/technical-knowledge-1/cpr-pivot-9"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "open above CPR (bullish); 5-min pullback touches TC and closes back above -> long; mirror below BC",
+    "direction": "open above -> CE on TC retest; open below -> PE on BC retest",
+    "timeframe": "5 min (V3: 1 min)",
+    "time_window": "09:20 - 13:00",
+    "strike": "ATM",
+    "stop": "below BC / above TC",
+    "target_trail": "R1 / S1",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "tf": [
+     1,
+     5
+    ],
+    "need_pivot_rising": [
+     true,
+     false
+    ]
+   },
+   "param_grid_trimmed": {
+    "tf": [
+     5
+    ],
+    "need_pivot_rising": [
+     true,
+     false
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "previous day H/L/C",
+   "source_claims_unverified": "'open above CPR = bullish' (R127 checked: not a test)",
+   "repo_tested": {
+    "entries": [
+     "r127-cpr-v1",
+     "r127-cpr-v3"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S021",
+   "category": "pivot-level",
+   "name": "Camarilla H3/L3 reversal",
+   "source_urls": [
+    "https://www.barchart.com/education/technical-indicators/camarilla_pivots",
+    "https://in.tradingview.com/ideas/camerilla",
+    "https://lemonn.co.in/blog/glossary/camarilla-pivot-points/",
+    "https://in.tradingview.com/script/XD35Ita3-Camarilla-Pivot-Points-V2-Strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "open between L3 and H3; price tests H3 and closes back below (short) / L3 and back above (long)",
+    "direction": "H3 rejection -> PE, L3 rejection -> CE",
+    "timeframe": "5-15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "beyond H4 / L4",
+    "target_trail": "H1-H2 / pivot",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "tf": [
+     5,
+     15
+    ],
+    "stop_ref": [
+     "H4L4",
+     "premium_only"
+    ]
+   },
+   "param_grid_trimmed": {
+    "tf": [
+     5,
+     15
+    ],
+    "stop_ref": [
+     "H4L4"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "previous day H/L/C",
+   "source_claims_unverified": "'typical day trades to H3/L3 and reverses' (no data)",
+   "repo_tested": {
+    "entries": [
+     "r52-obuy-gb-1"
+    ],
+    "verdict": "rejected (R3/S3 rejection fade)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S022",
+   "category": "pivot-level",
+   "name": "Camarilla H4/L4 breakout",
+   "source_urls": [
+    "https://www.barchart.com/education/technical-indicators/camarilla_pivots",
+    "https://lemonn.co.in/blog/glossary/camarilla-pivot-points/",
+    "https://www.bajajfinserv.in/camarilla-pivot-points"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "5-min close above H4 (long) / below L4 (short)",
+    "direction": "H4 break -> CE, L4 break -> PE",
+    "timeframe": "5 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "back inside H3/L3",
+    "target_trail": "H5/L5 or trail",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "tf": [
+     5,
+     15
+    ],
+    "confirm": [
+     "close",
+     "retest"
+    ]
+   },
+   "param_grid_trimmed": {
+    "tf": [
+     5,
+     15
+    ],
+    "confirm": [
+     "close"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "previous day H/L/C",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested in repo (only the H3/L3 fade)",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S023",
+   "category": "pivot-level",
+   "name": "Standard pivot R1/S1 breakout",
+   "source_urls": [
+    "https://www.kotakneo.com/investing-guide/intraday-trading/how-to-use-pivot-point-in-intraday-trading/",
+    "https://algotest.in/blog/pivot-point-calculator.md",
+    "https://fyers.in/blog/what-are-pivot-points/",
+    "https://onetradejournal.com/strategies/pivot-point-trading-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "decisive close through R1 (long) / S1 (short)",
+    "direction": "R1 break -> CE, S1 break -> PE",
+    "timeframe": "5 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "near the pivot P",
+    "target_trail": "R2 / S2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "n_closes": [
+     1,
+     2
+    ],
+    "level": [
+     "R1S1",
+     "R2S2"
+    ]
+   },
+   "param_grid_trimmed": {
+    "n_closes": [
+     1,
+     2
+    ],
+    "level": [
+     "R1S1"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "previous day H/L/C",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r52-r20c-1",
+     "r52-r20c-1n"
+    ],
+    "verdict": "rejected (R1/S1 break, 2 closing 5-min candles)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S024",
+   "category": "pivot-level",
+   "name": "Pivot bounce (P / S1 support, R1 resistance)",
+   "source_urls": [
+    "https://www.angelone.in/knowledge-center/intraday-trading/how-to-use-pivot-point-in-intraday-trading",
+    "https://www.5paisa.com/blog/how-to-use-pivot-points-in-intraday-trading"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "price touches P/S1 and a 5-min candle closes back above (long) or touches P/R1 and closes back below (short)",
+    "direction": "support bounce -> CE, resistance reject -> PE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "beyond the level",
+    "target_trail": "next level",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "levels": [
+     [
+      "P"
+     ],
+     [
+      "P",
+      "S1",
+      "R1"
+     ]
+    ],
+    "touch_tol_pct": [
+     0.02,
+     0.05,
+     0.03
+    ]
+   },
+   "param_grid_trimmed": {
+    "levels": [
+     [
+      "P",
+      "S1",
+      "R1"
+     ]
+    ],
+    "touch_tol_pct": [
+     0.03
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "previous day H/L/C",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r155-f5-e1-a"
+    ],
+    "verdict": "pivot used as a filter, rejected",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 9
+  },
+  {
+   "id": "S025",
+   "category": "pivot-level",
+   "name": "Previous-day high / low breakout (PDH/PDL)",
+   "source_urls": [
+    "https://in.tradingview.com/chart/BANKNIFTY/IqkPBOpC-Banknifty-Trading-Plan-for-24-Jan-2022",
+    "https://in.tradingview.com/chart/BANKNIFTY/gZnE2kfO-Banknifty-Trading-Strategy-for-8-Feb-22",
+    "https://pl.tradingview.com/chart/BANKNIFTY/DiAAihbw-BANNIFTY-Trading-Levels-and-Plan-for-06-Nov-2024"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "5-min (or 15-min) close above PDH (long) / below PDL (short); inside the range = no trade",
+    "direction": "PDH break -> CE, PDL break -> PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "about half the spot stop on ATM; below the breakout candle",
+    "target_trail": "1:1 first lot, trail 1:3",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "tf": [
+     1,
+     5,
+     15
+    ],
+    "buffer_pct": [
+     0.0,
+     0.05
+    ],
+    "need_retest": [
+     false,
+     true
+    ]
+   },
+   "param_grid_trimmed": {
+    "tf": [
+     5,
+     15
+    ],
+    "buffer_pct": [
+     0.0
+    ],
+    "need_retest": [
+     false,
+     true
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "R218 family PDH scan exists",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r89-c-f1",
+     "r89-c-t5",
+     "R218 family PDH"
+    ],
+    "verdict": "rejected (R89 Boss previous-day high/low break)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S026",
+   "category": "pivot-level",
+   "name": "Previous close (PDC) cross with first-hour trend",
+   "source_urls": [
+    "https://www.kotakneo.com/investing-guide/intraday-trading/how-to-use-pivot-point-in-intraday-trading/",
+    "https://in.tradingview.com/chart/NIFTY/xqvE7iXB-NIFTY-15-min-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "price crosses back above the previous close after trading below it (long), mirror for short",
+    "direction": "cross up -> CE, down -> PE",
+    "timeframe": "15 min",
+    "time_window": "09:30 - 13:30",
+    "strike": "ATM",
+    "stop": "day extreme",
+    "target_trail": "PDH / PDL",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "tf": [
+     5,
+     15
+    ],
+    "first_only": [
+     true,
+     false
+    ]
+   },
+   "param_grid_trimmed": {
+    "tf": [
+     5,
+     15
+    ],
+    "first_only": [
+     true
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "previous close in the store",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested as an entry",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S027",
+   "category": "pivot-level",
+   "name": "Fibonacci 61.8% retracement entry (intraday swing, 3-min)",
+   "source_urls": [
+    "https://upstox.com/market-talk/intraday-3-mins-fibonacci-retracement-short-strategy/",
+    "https://www.kotakneo.com/intraday-trading/fibonacci-trading/",
+    "https://zerodha.com/varsity/chapter/fibonacci-retracements/",
+    "https://onetradejournal.com/strategies/fibonacci-trading-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "after an intraday swing, price retraces to 61.8% and prints a reversal candle in the swing's direction",
+    "direction": "down swing retrace -> PE; up swing retrace -> CE",
+    "timeframe": "3 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "beyond 78.6% / the swing start",
+    "target_trail": "the swing extreme",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "level": [
+     0.5,
+     0.618,
+     0.786
+    ],
+    "swing_lookback_bars": [
+     10,
+     20
+    ],
+    "tf": [
+     3,
+     5
+    ]
+   },
+   "param_grid_trimmed": {
+    "level": [
+     0.5,
+     0.618
+    ],
+    "swing_lookback_bars": [
+     20
+    ],
+    "tf": [
+     3
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index minutes",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r52-h37-2-nifty",
+     "r52-r4-2",
+     "h37"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S028",
+   "category": "pivot-level",
+   "name": "Fibonacci of the first hour (38.2% / 61.8% of 09:15-10:15)",
+   "source_urls": [
+    "https://in.tradingview.com/chart/NIFTY/Ae4nNCmG-FIBONACCI-RETRACEMENT-POINT-TO-CONSIDER",
+    "https://www.finowings.com//technical-analysis/fibonacci/what-is-fibonacci-retracement/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "draw Fib on the first-hour range; bounce at 38.2% (or 61.8%) in the first hour's direction",
+    "direction": "first hour up + bounce -> CE; mirror -> PE",
+    "timeframe": "5 min",
+    "time_window": "10:15 - 14:30",
+    "strike": "ATM",
+    "stop": "beyond 61.8% / 78.6%",
+    "target_trail": "first-hour extreme",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "level": [
+     0.382,
+     0.618
+    ]
+   },
+   "param_grid_trimmed": {
+    "level": [
+     0.382,
+     0.618
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index minutes",
+   "source_claims_unverified": "author's theory",
+   "repo_tested": {
+    "entries": [
+     "r52-r4-2"
+    ],
+    "verdict": "related (previous-day Fib) rejected",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 48,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S029",
+   "category": "pivot-level",
+   "name": "Support/resistance flip (resistance turning support) with engulfing",
+   "source_urls": [
+    "https://upstox.com/?p=23715",
+    "https://onetradejournal.com/strategies/support-resistance-trading"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "a broken resistance level (prior swing high) is retested and a bullish engulfing prints there; mirror for support",
+    "direction": "flip up -> CE, flip down -> PE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "below the reversal candle",
+    "target_trail": "1:1",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "level_src": [
+     "prev_day_swing",
+     "intraday_swing"
+    ],
+    "lookback_bars": [
+     20,
+     50
+    ]
+   },
+   "param_grid_trimmed": {
+    "level_src": [
+     "intraday_swing"
+    ],
+    "lookback_bars": [
+     20,
+     50
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index minutes",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r126-sr",
+     "r150-b3"
+    ],
+    "verdict": "rejected (wick S/R; 3-month S/R filter)",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S030",
+   "category": "pivot-level",
+   "name": "Round-number / OI-wall level break (00 / 500 strikes)",
+   "source_urls": [
+    "https://in.tradingview.com/chart/NIFTY/JQTL8XYx-Smart-OI-Analysis-Read-Positioning-Not-Just-Numbers/",
+    "https://groww.in/blog/advanced-option-chain"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "close beyond the nearest round 100 (NIFTY) / 500 (SENSEX) level or the max-OI strike",
+    "direction": "up -> CE, down -> PE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "back under the level",
+    "target_trail": "next round level",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "step_nifty": [
+     100,
+     200,
+     500
+    ],
+    "use_oi_wall": [
+     false,
+     true
+    ]
+   },
+   "param_grid_trimmed": {
+    "step_nifty": [
+     100,
+     500
+    ],
+    "use_oi_wall": [
+     false
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)",
+    "option OI (lake, for the wall variant)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "round levels from index minutes; the OI-wall variant needs the lake's option OI joined",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r52-r4-6",
+     "r129-gamma-claims"
+    ],
+    "verdict": "rejected (Fib + round-100 confluence)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S031",
+   "category": "trend-indicator",
+   "name": "Supertrend (10,3) flip on 5-min (session strategy)",
+   "source_urls": [
+    "https://tradingview.com/script/LTRBSQI1-BankNifty-5min-Supertrend-Based-Strategy",
+    "https://www.luxalgo.com/library/indicator/LTRBSQI1-banknifty-5min-supertrend-based-strategy/",
+    "https://algotest.in/blog/supertrend-indicator/",
+    "https://in.tradingview.com/ideas/supertrend_candle_breakout"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "wait N candles after 09:15, then trade each Supertrend direction change; exit on the opposite flip",
+    "direction": "green -> CE, red -> PE",
+    "timeframe": "5 min (AlgoTest example 15 min)",
+    "time_window": "09:15+N bars to 14:30",
+    "strike": "ATM",
+    "stop": "SL + trailing SL inputs (premium)",
+    "target_trail": "opposite flip",
+    "exit_time": "end of session"
+   },
+   "param_grid": {
+    "atr_len": [
+     7,
+     10,
+     14,
+     50
+    ],
+    "mult": [
+     2.0,
+     3.0,
+     4.0
+    ],
+    "tf": [
+     3,
+     5,
+     15
+    ],
+    "wait_bars": [
+     1,
+     3
+    ]
+   },
+   "param_grid_trimmed": {
+    "atr_len": [
+     10
+    ],
+    "mult": [
+     2.0,
+     3.0
+    ],
+    "tf": [
+     5,
+     15
+    ],
+    "wait_bars": [
+     1
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r126-st",
+     "r140-e4",
+     "R51 Donchian 20 + Supertrend (filter)"
+    ],
+    "verdict": "rejected (R126 18 settings; supertrend only as filter in R51)",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 1728,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S032",
+   "category": "trend-indicator",
+   "name": "Dual Supertrend (fast + slow agree)",
+   "source_urls": [
+    "https://tr.tradingview.com/script/uGBRC9VR-NIFTY-Options-Dual-Supertrend-Strategy/",
+    "https://tradingzenith-net.pages.dev/artigos/supertrend-indicator-india"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "enter when Supertrend(10,1/2) flips and Supertrend(11,2/3) already points the same way",
+    "direction": "both green -> CE, both red -> PE",
+    "timeframe": "5 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "slow Supertrend line",
+    "target_trail": "fast flip against",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "fast": [
+     [
+      10,
+      1
+     ],
+     [
+      10,
+      2
+     ]
+    ],
+    "slow": [
+     [
+      11,
+      2
+     ],
+     [
+      10,
+      3
+     ]
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "fast": [
+     [
+      10,
+      2
+     ]
+    ],
+    "slow": [
+     [
+      10,
+      3
+     ]
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "60-65% win rate (no source)",
+   "repo_tested": {
+    "entries": [
+     "r126-st"
+    ],
+    "verdict": "rejected (settings sweep)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S033",
+   "category": "trend-indicator",
+   "name": "Multi-timeframe Supertrend (15-min trend, 5-min entry)",
+   "source_urls": [
+    "https://in.tradingview.com/script/wgRmJy5s-Multi-Timeframe-Supertrend-Strategy",
+    "https://tradingtitans.substack.com/p/a-practical-multi-timeframe-trading",
+    "https://tradingzenith-net.pages.dev/artigos/supertrend-indicator-india"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "5-min Supertrend(10,2) flips in the direction of the 15-min Supertrend(7,3)",
+    "direction": "both up -> CE, both down -> PE",
+    "timeframe": "15 + 5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "5-min Supertrend line",
+    "target_trail": "5-min flip against",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "htf": [
+     15,
+     60
+    ],
+    "ltf": [
+     3,
+     5
+    ],
+    "htf_mult": [
+     2,
+     3
+    ],
+    "ltf_mult": [
+     2,
+     3
+    ]
+   },
+   "param_grid_trimmed": {
+    "htf": [
+     15,
+     60
+    ],
+    "ltf": [
+     5
+    ],
+    "htf_mult": [
+     3
+    ],
+    "ltf_mult": [
+     2
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "60-65% (unverified)",
+   "repo_tested": {
+    "entries": [
+     "r161-base-r51-e6-3lot",
+     "r105b-r51t-d5"
+    ],
+    "verdict": "rejected (HTF filters on R51)",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 384,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S034",
+   "category": "trend-indicator",
+   "name": "EMA 9/21 crossover",
+   "source_urls": [
+    "https://www.sahi.com/blogs/ema-scalping-strategy-the-9-21-crossover-setup-for-nifty-and-bank-nifty",
+    "https://algotest.in/blog/automate-ema-indicator-without-coding.md",
+    "https://www.tradingview.com/chart/NIFTY/VEajZFS7-Haresh-EMA-Crossover-Strategy-Backtester/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "EMA9 crosses EMA21 on candle close (3-min in Sahi)",
+    "direction": "up-cross -> CE, down-cross -> PE",
+    "timeframe": "3 / 5 / 15 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "crossover candle's low/high",
+    "target_trail": "opposite cross",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "fast": [
+     5,
+     8,
+     9,
+     13
+    ],
+    "slow": [
+     21,
+     26,
+     34
+    ],
+    "tf": [
+     3,
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "fast": [
+     9
+    ],
+    "slow": [
+     21
+    ],
+    "tf": [
+     3,
+     5,
+     15
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r177-ema-plain",
+     "r154-e3-nifty-a",
+     "r44-ema921-adx20",
+     "r126-cross"
+    ],
+    "verdict": "rejected (R177, R154, R44)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 864,
+   "variants_trimmed": 27
+  },
+  {
+   "id": "S035",
+   "category": "trend-indicator",
+   "name": "EMA 20/50 crossover (AlgoTest template)",
+   "source_urls": [
+    "https://algotest.in/blog/automate-ema-indicator-without-coding.md",
+    "https://onetradejournal.com/strategies/golden-cross-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "EMA20 crosses EMA50",
+    "direction": "up -> CE, down -> PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "premium stop",
+    "target_trail": "opposite cross",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "pair": [
+     [
+      20,
+      50
+     ],
+     [
+      13,
+      34
+     ],
+     [
+      50,
+      200
+     ]
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "pair": [
+     [
+      20,
+      50
+     ]
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC; 50/200 needs prior-day bars (in the cube)",
+   "source_claims_unverified": "'trend markets good, ranges give back' (no data)",
+   "repo_tested": {
+    "entries": [
+     "r126-cross",
+     "r140-h03a"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S036",
+   "category": "trend-indicator",
+   "name": "EMA 4/9/18 triple alignment ('golden crossover')",
+   "source_urls": [
+    "https://in.tradingview.com/chart/NIFTY/FmlQzFf3-GOLDEN-CROSSOVER-Golden-Strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "EMA4 > EMA9 > EMA18 newly aligned (all rising) -> long; reverse -> short",
+    "direction": "aligned up -> CE, down -> PE",
+    "timeframe": "5 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "EMA18",
+    "target_trail": "alignment breaks",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "emas": [
+     [
+      4,
+      9,
+      18
+     ],
+     [
+      5,
+      8,
+      13
+     ],
+     [
+      8,
+      13,
+      21
+     ]
+    ],
+    "tf": [
+     5
+    ]
+   },
+   "param_grid_trimmed": {
+    "emas": [
+     [
+      4,
+      9,
+      18
+     ],
+     [
+      8,
+      13,
+      21
+     ]
+    ],
+    "tf": [
+     5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r126-ema"
+    ],
+    "verdict": "related EMA settings rejected",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 72,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S037",
+   "category": "trend-indicator",
+   "name": "5 EMA alert-candle strategy (Power of Stocks)",
+   "source_urls": [
+    "https://in.tradingview.com/script/0cUu6m0O-PowerOfStocks-5EMA",
+    "https://in.tradingview.com/script/Izq4mHhD-FalconRed-5-EMA-Indicator-Powerofstocks",
+    "https://in.tradingview.com/script/EaZHR7q6-5-ema-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "alert candle = candle wholly below EMA5 (buy) / above (sell) not touching it; enter when the next candle breaks the alert candle's high (buy) / low (sell)",
+    "direction": "buy -> CE, sell -> PE",
+    "timeframe": "15 min for buying (5 min for selling side)",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "alert candle's low (buy) / high (sell)",
+    "target_trail": "1:3 minimum",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "ema": [
+     5,
+     8
+    ],
+    "tf": [
+     5,
+     15
+    ],
+    "rr": [
+     2,
+     3
+    ]
+   },
+   "param_grid_trimmed": {
+    "ema": [
+     5
+    ],
+    "tf": [
+     5,
+     15
+    ],
+    "rr": [
+     3
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "60% success rate attributed to the author (relayed)",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested in repo",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S038",
+   "category": "trend-indicator",
+   "name": "20 EMA bias + pullback continuation",
+   "source_urls": [
+    "https://www.mstock.com/mlearn/share-market-videos/basics-of-technical-analysis/option-timing-101-technical-analysis-every-trader-must-know",
+    "https://onetradejournal.com/strategies/pullback-trading-strategy",
+    "https://www.kotakneo.com/stockshaala/swing-trading-strategies/bollinger-bands-strategy/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "price above a rising EMA20; pullback touches EMA20 and a bullish candle closes -> long; mirror short",
+    "direction": "above -> CE, below -> PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "swing low / EMA20 close-through",
+    "target_trail": "prior swing high, 1:2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "ema": [
+     20,
+     34
+    ],
+    "tf": [
+     5,
+     15
+    ],
+    "touch_tol_pct": [
+     0.02,
+     0.05,
+     0.03
+    ]
+   },
+   "param_grid_trimmed": {
+    "ema": [
+     20
+    ],
+    "tf": [
+     5,
+     15
+    ],
+    "touch_tol_pct": [
+     0.03
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r73-t1-q",
+     "book-aziz-04"
+    ],
+    "verdict": "rejected (EMA20 as a filter; Aziz MA trend)",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S039",
+   "category": "trend-indicator",
+   "name": "Moving-average ribbon expansion",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/moving-average-ribbon-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "ribbon of EMAs (e.g. 8..55) fans out in order after compression",
+    "direction": "fan up -> CE, down -> PE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "ribbon middle",
+    "target_trail": "ribbon re-twists",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "n_emas": [
+     6,
+     8
+    ],
+    "spread_min_atr": [
+     0.25,
+     0.5
+    ]
+   },
+   "param_grid_trimmed": {
+    "n_emas": [
+     6
+    ],
+    "spread_min_atr": [
+     0.25,
+     0.5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r51-r29-boss-p11-5",
+     "f1c-p09"
+    ],
+    "verdict": "rejected (squeeze then fan-out)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S040",
+   "category": "trend-indicator",
+   "name": "Heikin-Ashi trend (no lower wick, 3rd strong candle)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/heikin-ashi-trend-strategy",
+    "https://blog.quantinsti.com/epat-project-intraday-nifty-futures-strategy-heikin-ashi-adx/",
+    "https://in.tradingview.com/script/PsWFfuyV/",
+    "https://in.tradingview.com/chart/BANKNIFTY1!/fhrtqKeq-ARR-Heikin-Ashi-Signals-on-Candles"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "long on the 3rd consecutive green HA candle with no lower wick (body >= 50% range, lower wick <= 15% body); exit on first red HA",
+    "direction": "green run -> CE, red run -> PE",
+    "timeframe": "5 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "signal candle HA low",
+    "target_trail": "first opposite HA candle",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "n_strong": [
+     1,
+     2,
+     3
+    ],
+    "wick_max_body": [
+     0.0,
+     0.15
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "n_strong": [
+     2,
+     3
+    ],
+    "wick_max_body": [
+     0.15
+    ],
+    "tf": [
+     5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r71-p6-o",
+     "r71-p6-rt"
+    ],
+    "verdict": "rejected (HA flip in trend)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S041",
+   "category": "trend-indicator",
+   "name": "Heikin-Ashi + WMA + RSI + ADX (QuantInsti EPAT)",
+   "source_urls": [
+    "https://blog.quantinsti.com/epat-project-intraday-nifty-futures-strategy-heikin-ashi-adx/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "strong HA candle, close above WMA, RSI > 50, ADX > threshold -> long; mirror",
+    "direction": "long -> CE, short -> PE",
+    "timeframe": "5-15 min",
+    "time_window": "09:30 - 15:00",
+    "strike": "ATM",
+    "stop": "ATR stop",
+    "target_trail": "trend reversal",
+    "exit_time": "square-off before close"
+   },
+   "param_grid": {
+    "wma": [
+     20,
+     50
+    ],
+    "adx_min": [
+     20,
+     25
+    ]
+   },
+   "param_grid_trimmed": {
+    "wma": [
+     20
+    ],
+    "adx_min": [
+     20,
+     25
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC (project used futures)",
+   "source_claims_unverified": "project's backtest on NIFTY futures (not options; not checked)",
+   "repo_tested": {
+    "entries": [
+     "r71-p6-o"
+    ],
+    "verdict": "related HA rejected",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S042",
+   "category": "trend-indicator",
+   "name": "Parabolic SAR flip with ADX > 25 and DI alignment",
+   "source_urls": [
+    "https://in.tradingview.com/script/xoCNFc4W-Trend-Following-ADX-Parabolic-SAR",
+    "https://my.tradingview.com/script/xZ9IlWfi-RJ-Trend-Engine-Final-Version"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "ADX > 25, +DI > -DI and price above SAR -> long (mirror short); exit when it reverses",
+    "direction": "long -> CE, short -> PE",
+    "timeframe": "5 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "SAR level",
+    "target_trail": "SAR flip",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "sar": [
+     [
+      0.02,
+      0.2
+     ],
+     [
+      0.01,
+      0.1
+     ]
+    ],
+    "adx_min": [
+     null,
+     20,
+     25
+    ]
+   },
+   "param_grid_trimmed": {
+    "sar": [
+     [
+      0.02,
+      0.2
+     ]
+    ],
+    "adx_min": [
+     null,
+     25
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "RJ Trend Engine 'calibrated and backtested for NIFTY 5-min' (author)",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested in repo (no PSAR entry)",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S043",
+   "category": "trend-indicator",
+   "name": "ADX / DMI crossover",
+   "source_urls": [
+    "https://groww.in/blog/directional-movement-index-dmi",
+    "https://algotest.in/blog/how-to-automate-adx-indicator/",
+    "https://tr.tradingview.com/script/PEGQed2H-astropark-DMI-ADX-strategy-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "+DI crosses -DI while ADX > threshold",
+    "direction": "+DI over -> CE, -DI over -> PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "premium",
+    "target_trail": "opposite DI cross",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "len": [
+     7,
+     14
+    ],
+    "adx_min": [
+     20,
+     25,
+     30
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "len": [
+     14
+    ],
+    "adx_min": [
+     20,
+     25
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r104-new-n5",
+     "r105b-r52-d8",
+     "r73-t6-q"
+    ],
+    "verdict": "rejected (as filters)",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S044",
+   "category": "trend-indicator",
+   "name": "Ichimoku Kijun break / cloud direction",
+   "source_urls": [
+    "https://www.finowings.com/Trading/advanced-ichimoku-cloud-strategies",
+    "https://www.marketcalls.in/nifty-technicals/nifty-shorter-term-ichimoku-cloud-trade.html",
+    "https://br.tradingview.com/chart/BANKNIFTY/sl2aLa3W-Ichimoku-Cloud-strategy-with-BankNifty-1h-4h-and-1d"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "close crosses the Kijun-sen in the cloud's direction with at least two Ichimoku elements agreeing",
+    "direction": "above cloud + Kijun up-cross -> CE; mirror -> PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "below Kijun / cloud",
+    "target_trail": "close back inside the cloud",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "settings": [
+     [
+      9,
+      26,
+      52
+     ],
+     [
+      7,
+      22,
+      44
+     ]
+    ],
+    "tf": [
+     5,
+     15
+    ],
+    "need_cloud": [
+     true,
+     false
+    ]
+   },
+   "param_grid_trimmed": {
+    "settings": [
+     [
+      9,
+      26,
+      52
+     ]
+    ],
+    "tf": [
+     5,
+     15
+    ],
+    "need_cloud": [
+     true
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC; 52-bar span needs prior session bars (in the cube)",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested in repo",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S045",
+   "category": "trend-indicator",
+   "name": "MACD 12/26/9 signal-line crossover",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/macd-crossover-strategy",
+    "https://onetradejournal.com/learn/how-to-trade-macd-crossover",
+    "https://aliceblueonline.com/blog/macd-indicator-settings-strategies-indian-trading"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "MACD crosses its signal line (optionally above/below zero)",
+    "direction": "up -> CE, down -> PE",
+    "timeframe": "15 min (5 min noisy)",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "premium",
+    "target_trail": "opposite cross",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "set": [
+     [
+      12,
+      26,
+      9
+     ],
+     [
+      8,
+      17,
+      9
+     ],
+     [
+      5,
+      13,
+      5
+     ]
+    ],
+    "tf": [
+     5,
+     15
+    ],
+    "zero_filter": [
+     false,
+     true
+    ]
+   },
+   "param_grid_trimmed": {
+    "set": [
+     [
+      12,
+      26,
+      9
+     ],
+     [
+      5,
+      13,
+      5
+     ]
+    ],
+    "tf": [
+     5,
+     15
+    ],
+    "zero_filter": [
+     true
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r126-macd",
+     "book-heitkoetter-05"
+    ],
+    "verdict": "rejected (R126 6 settings)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S046",
+   "category": "trend-indicator",
+   "name": "MACD + 18 EMA trend filter (Brain Auto Tech index option intraday)",
+   "source_urls": [
+    "https://brainautotech.gitbook.io/brain-auto-tech/strategies-logics/strategies-and-their-logics-working-setup-and-guide-with-screenshots/b.a.t.-strategy-index-option-intraday"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "5-min MACD rising (more than previous) and price above EMA18 -> CE; mirror -> PE; exit on MACD bearish cross",
+    "direction": "CE / PE",
+    "timeframe": "5 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "vendor SL",
+    "target_trail": "MACD cross against",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "ema": [
+     18,
+     21
+    ],
+    "tf": [
+     5
+    ]
+   },
+   "param_grid_trimmed": {
+    "ema": [
+     18
+    ],
+    "tf": [
+     5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r126-macd"
+    ],
+    "verdict": "related rejected",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 48,
+   "variants_trimmed": 9
+  },
+  {
+   "id": "S047",
+   "category": "trend-indicator",
+   "name": "Donchian / Turtle channel breakout",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/turtle-trading-strategy",
+    "https://onetradejournal.com/strategies/breakout-trading-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "close above the N-bar high (long) / below N-bar low (short); exit on the M-bar opposite channel",
+    "direction": "CE / PE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "2 ATR / opposite channel",
+    "target_trail": "M-bar channel exit",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "n": [
+     10,
+     20,
+     55
+    ],
+    "m": [
+     5,
+     10
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "n": [
+     20
+    ],
+    "m": [
+     10
+    ],
+    "tf": [
+     5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r44-donchian20",
+     "R51 Donchian 20 (app arm)",
+     "R72",
+     "r52-obuy-ga-12"
+    ],
+    "verdict": "R51 / R72 run in the app but failed the gates; lost in every unseen year 2021-24 (R218 PREREG)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "included for completeness: Boss asked for strategies other than Donchian; give it a minimal grid",
+   "variants_full": 288,
+   "variants_trimmed": 9
+  },
+  {
+   "id": "S048",
+   "category": "trend-indicator",
+   "name": "ATR trailing-stop / Chandelier flip",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/atr-trailing-stop-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "price closes beyond the ATR trailing line (k x ATR from the extreme) -> direction flip",
+    "direction": "flip up -> CE, down -> PE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "the trail line",
+    "target_trail": "trail",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "atr_len": [
+     14,
+     22
+    ],
+    "k": [
+     2,
+     3
+    ]
+   },
+   "param_grid_trimmed": {
+    "atr_len": [
+     14
+    ],
+    "k": [
+     2,
+     3
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r53-gb13"
+    ],
+    "verdict": "inconclusive (gold, as a lock)",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S049",
+   "category": "trend-indicator",
+   "name": "Option-buying strategy 9 EMA + daily pivots (Raj Pandya script)",
+   "source_urls": [
+    "https://my.tradingview.com/script/LPxQSiAv-Option-Buying-Strategy-By-Raj-Pandya"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "5-min close above EMA9 and above the day's pivot -> CE (mirror PE)",
+    "direction": "CE / PE",
+    "timeframe": "5 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "previous candle low/high",
+    "target_trail": "fixed 50 pts (BANKNIFTY) + auto trail",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "ema": [
+     9,
+     20
+    ],
+    "target_pts_nifty": [
+     20,
+     30,
+     null
+    ]
+   },
+   "param_grid_trimmed": {
+    "ema": [
+     9
+    ],
+    "target_pts_nifty": [
+     20,
+     null
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested in repo",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S050",
+   "category": "trend-indicator",
+   "name": "Renko brick trend",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/renko-trading-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "two bricks in a new direction",
+    "direction": "up bricks -> CE, down -> PE",
+    "timeframe": "renko (box from ATR or fixed pts)",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "one brick back",
+    "target_trail": "reversal brick",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "box_pts_nifty": [
+     10,
+     20,
+     30,
+     15,
+     25
+    ],
+    "n_bricks": [
+     2,
+     3
+    ]
+   },
+   "param_grid_trimmed": {
+    "box_pts_nifty": [
+     15,
+     25
+    ],
+    "n_bricks": [
+     2
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index 1-min closes",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "h37"
+    ],
+    "verdict": "rejected (Renko in the classic-tools sweep)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 240,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S051",
+   "category": "oscillator",
+   "name": "RSI 60/40 momentum (cross above 60 -> CE, below 40 -> PE)",
+   "source_urls": [
+    "https://imdr.edu/public/IMDR_JOURNAL_2023_24_Updated/files/basic-html/page143.html",
+    "https://www.sahi.com/blogs/ema-scalping-strategy-the-9-21-crossover-setup-for-nifty-and-bank-nifty"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "RSI(14) crosses above 60 (long) / below 40 (short), optionally with the 1-hour RSI on the same side",
+    "direction": "CE / PE",
+    "timeframe": "15 min (with 1h filter)",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "premium / swing",
+    "target_trail": "RSI back through 50",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "len": [
+     7,
+     14
+    ],
+    "levels": [
+     [
+      60,
+      40
+     ],
+     [
+      55,
+      45
+     ],
+     [
+      70,
+      30
+     ]
+    ],
+    "tf": [
+     5,
+     15
+    ],
+    "htf_filter": [
+     false,
+     true
+    ]
+   },
+   "param_grid_trimmed": {
+    "len": [
+     14
+    ],
+    "levels": [
+     [
+      60,
+      40
+     ],
+     [
+      55,
+      45
+     ]
+    ],
+    "tf": [
+     5,
+     15
+    ],
+    "htf_filter": [
+     false
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r44-rsi-momo",
+     "r43-rsi-momo",
+     "r126-rsi"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 576,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S052",
+   "category": "oscillator",
+   "name": "RSI 30/70 reversal (fade the extremes)",
+   "source_urls": [
+    "https://www.sahi.com/blogs/rsi-scalping-strategy-using-divergence-and-momentum-on-lower-timeframes",
+    "https://onetradejournal.com/strategies/mean-reversion-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "RSI crosses back above 30 (long) / below 70 (short)",
+    "direction": "CE / PE",
+    "timeframe": "3 / 5 min (RSI 7 on 3-min)",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "swing extreme",
+    "target_trail": "RSI 50 / VWAP",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "len": [
+     5,
+     7,
+     14
+    ],
+    "levels": [
+     [
+      30,
+      70
+     ],
+     [
+      20,
+      80
+     ]
+    ],
+    "tf": [
+     3,
+     5
+    ]
+   },
+   "param_grid_trimmed": {
+    "len": [
+     7,
+     14
+    ],
+    "levels": [
+     [
+      30,
+      70
+     ]
+    ],
+    "tf": [
+     3,
+     5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r44-rsi-fade",
+     "r140-e2",
+     "book-heitkoetter-07"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S053",
+   "category": "oscillator",
+   "name": "RSI divergence (3-min, ATM)",
+   "source_urls": [
+    "https://upstox.com/market-talk/intraday-rsi-negative-divergence-strategy",
+    "https://onetradejournal.com/strategies/rsi-divergence-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "price makes a higher high while RSI makes a lower high (bearish) then breaks the swing low; mirror",
+    "direction": "bearish div -> PE, bullish -> CE",
+    "timeframe": "3 min",
+    "time_window": "10:00 - 14:30",
+    "strike": "ATM",
+    "stop": "above the higher high",
+    "target_trail": "1:2 / previous swing",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "len": [
+     9,
+     14
+    ],
+    "swing_bars": [
+     5,
+     10
+    ],
+    "tf": [
+     3,
+     5
+    ]
+   },
+   "param_grid_trimmed": {
+    "len": [
+     14
+    ],
+    "swing_bars": [
+     5,
+     10
+    ],
+    "tf": [
+     3
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "'the 10:30 signal may fail at 12:15' (time filter advice)",
+   "repo_tested": {
+    "entries": [
+     "book-tom-02",
+     "book-carli-01"
+    ],
+    "verdict": "rejected (stochastic / CCI divergence book rules)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S054",
+   "category": "oscillator",
+   "name": "RSI(2) extremes (Connors)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/rsi-2-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "RSI(2) < 10 in an up-trend (price > EMA200 of 5-min) -> long; > 90 in a down-trend -> short",
+    "direction": "CE / PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "premium",
+    "target_trail": "RSI(2) back through 50-70",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "lv": [
+     [
+      10,
+      90
+     ],
+     [
+      5,
+      95
+     ]
+    ],
+    "trend_ema": [
+     50,
+     200
+    ]
+   },
+   "param_grid_trimmed": {
+    "lv": [
+     [
+      10,
+      90
+     ]
+    ],
+    "trend_ema": [
+     50,
+     200
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "book-sadowski-09"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S055",
+   "category": "oscillator",
+   "name": "Stochastic RSI cross (9,9,3,3) for index scalps",
+   "source_urls": [
+    "https://onetradejournal.com/indicators/stochastic-rsi",
+    "https://in.tradingview.com/education/oscillator"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "StochRSI %K crosses above 0.2 (long) / below 0.8 (short)",
+    "direction": "CE / PE",
+    "timeframe": "3 / 5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "premium",
+    "target_trail": "opposite cross",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "set": [
+     [
+      9,
+      9,
+      3,
+      3
+     ],
+     [
+      14,
+      14,
+      3,
+      3
+     ]
+    ],
+    "lv": [
+     [
+      0.2,
+      0.8
+     ],
+     [
+      0.1,
+      0.9
+     ]
+    ],
+    "tf": [
+     3,
+     5
+    ]
+   },
+   "param_grid_trimmed": {
+    "set": [
+     [
+      9,
+      9,
+      3,
+      3
+     ]
+    ],
+    "lv": [
+     [
+      0.2,
+      0.8
+     ]
+    ],
+    "tf": [
+     3,
+     5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested in repo",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S056",
+   "category": "oscillator",
+   "name": "Stochastic (14,3,3) cross out of 20/80 in trend",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/stochastic-trading-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "%K crosses %D below 20 in an up-trend -> long; above 80 in a down-trend -> short",
+    "direction": "CE / PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "swing",
+    "target_trail": "opposite extreme",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "set": [
+     [
+      14,
+      3,
+      3
+     ],
+     [
+      5,
+      3,
+      3
+     ]
+    ],
+    "trend_ema": [
+     null,
+     50
+    ]
+   },
+   "param_grid_trimmed": {
+    "set": [
+     [
+      14,
+      3,
+      3
+     ]
+    ],
+    "trend_ema": [
+     null,
+     50
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "book-sadowski-10",
+     "book-tom-02"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S057",
+   "category": "oscillator",
+   "name": "Williams %R (9-10) with -50 midline, ADX < 25",
+   "source_urls": [
+    "https://onetradejournal.com/indicators/williams-r",
+    "https://lemonn.co.in/blog/knowledge-hub/williams-percent-r/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "%R leaves oversold (< -80 -> above -80) in a range (ADX < 25) -> long; mirror short",
+    "direction": "CE / PE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "premium",
+    "target_trail": "%R crosses -50 against",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "len": [
+     9,
+     14,
+     10
+    ],
+    "adx_max": [
+     20,
+     25,
+     null
+    ]
+   },
+   "param_grid_trimmed": {
+    "len": [
+     10
+    ],
+    "adx_max": [
+     25,
+     null
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "book-heitkoetter-06"
+    ],
+    "verdict": "not a test (covered by earlier RSI-type studies)",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 216,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S058",
+   "category": "oscillator",
+   "name": "CCI(20) +/-100 breakout",
+   "source_urls": [
+    "https://www.tradingview.com/scripts/banknifty/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "CCI crosses above +100 (long) / below -100 (short)",
+    "direction": "CE / PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "premium",
+    "target_trail": "CCI back through 0",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "len": [
+     14,
+     20
+    ],
+    "lv": [
+     100,
+     150
+    ]
+   },
+   "param_grid_trimmed": {
+    "len": [
+     20
+    ],
+    "lv": [
+     100
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r95-l20",
+     "r95-xt"
+    ],
+    "verdict": "rejected (R95 CCI signals)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 9
+  },
+  {
+   "id": "S059",
+   "category": "volatility",
+   "name": "Bollinger squeeze breakout",
+   "source_urls": [
+    "https://algotest.in/blog/bollinger-bands-strategies-for-indian-traders/",
+    "https://www.sahi.com/blogs/bollinger-bands-scalping-squeeze-breakouts-and-mean-reversion-setups",
+    "https://cn.tradingview.com/script/v7qmcxJZ-Squeeze-Breakout-Strategy-KedArc-Quant",
+    "https://www.kotakneo.com/stockshaala/swing-trading-strategies/bollinger-bands-volatility-breakouts-and-reversals/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "band width at an N-bar low; next close outside a band (Sahi: 3-min close, volume >= 1.5x)",
+    "direction": "upper -> CE, lower -> PE",
+    "timeframe": "3 / 5 / 15 min",
+    "time_window": "09:15 - 11:30 (AlgoTest)",
+    "strike": "ATM",
+    "stop": "inside the squeeze range",
+    "target_trail": "1-2x squeeze range; exit on close through the middle band",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "len": [
+     20
+    ],
+    "sd": [
+     2.0,
+     2.5
+    ],
+    "squeeze_lookback": [
+     50,
+     100
+    ],
+    "tf": [
+     3,
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "len": [
+     20
+    ],
+    "sd": [
+     2.0
+    ],
+    "squeeze_lookback": [
+     50,
+     100
+    ],
+    "tf": [
+     5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC; the volume condition is dropped or uses option volume",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r215-bb-squeeze",
+     "book-sadowski-07",
+     "r71-p3-o"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S060",
+   "category": "volatility",
+   "name": "Bollinger 5-min band close breakout (AlgoTest #7)",
+   "source_urls": [
+    "https://algotest.in/blog/bollinger-bands-strategies-for-indian-traders/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "5-min close above the upper band -> long at next open; below lower -> short",
+    "direction": "CE / PE",
+    "timeframe": "5 min",
+    "time_window": "09:15 - 11:30 entries",
+    "strike": "ATM",
+    "stop": "50% of band width from entry",
+    "target_trail": "middle band or trail",
+    "exit_time": "15:15"
+   },
+   "param_grid": {
+    "sd": [
+     2.0,
+     2.5
+    ],
+    "last_entry": [
+     "11:30",
+     "14:30"
+    ]
+   },
+   "param_grid_trimmed": {
+    "sd": [
+     2.0
+    ],
+    "last_entry": [
+     "11:30",
+     "14:30"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "'one of the most used intraday setups'",
+   "repo_tested": {
+    "entries": [
+     "r52-h43-2",
+     "r126-bb"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S061",
+   "category": "volatility",
+   "name": "Bollinger + RSI confluence reversal",
+   "source_urls": [
+    "https://algotest.in/blog/bollinger-bands-strategies-for-indian-traders/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "close below the lower band with RSI < 30 -> long next open; above upper with RSI > 70 -> short",
+    "direction": "CE / PE",
+    "timeframe": "15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "recent swing",
+    "target_trail": "middle band, then opposite band",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "rsi_lv": [
+     [
+      30,
+      70
+     ],
+     [
+      25,
+      75
+     ]
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "rsi_lv": [
+     [
+      30,
+      70
+     ]
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r140-e3",
+     "book-fmchan-01"
+    ],
+    "verdict": "rejected (band reversion)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S062",
+   "category": "volatility",
+   "name": "Bollinger band walk (pullback to middle band in a walk)",
+   "source_urls": [
+    "https://algotest.in/blog/bollinger-bands-strategies-for-indian-traders/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "2+ closes at/above the upper band with a rising middle band, then pullback to the middle band -> long; mirror",
+    "direction": "CE / PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "close beyond the middle band",
+    "target_trail": "hold while on the right side of the middle band",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "n_walk": [
+     2,
+     3
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "n_walk": [
+     2
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested in repo",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S063",
+   "category": "volatility",
+   "name": "Bollinger + MACD F&O breakout (mid-week)",
+   "source_urls": [
+    "https://algotest.in/blog/bollinger-bands-strategies-for-indian-traders/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "15-min close above the upper band with MACD above/crossing its signal -> CE; mirror PE; mid-week, not expiry day",
+    "direction": "CE / PE",
+    "timeframe": "15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "not stated",
+    "target_trail": "20-30 NIFTY pts / exit through middle band or MACD cross",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "target_pts_nifty": [
+     20,
+     30,
+     null,
+     25
+    ],
+    "weekday_only": [
+     true,
+     false
+    ]
+   },
+   "param_grid_trimmed": {
+    "target_pts_nifty": [
+     25,
+     null
+    ],
+    "weekday_only": [
+     false
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested in repo",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S064",
+   "category": "volatility",
+   "name": "Keltner channel breakout (EMA10, 1.5 ATR)",
+   "source_urls": [
+    "https://fyers.in/blog/keltner-channel-trading-strategy/",
+    "https://id.tradingview.com/script/ek2aOo0g-Optimized-Keltner-Channels-Strategy-NIFTY/",
+    "https://www.stockgro.club/blogs/trading/keltner-channel-strategy/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "close above the upper Keltner band (long) / below the lower (short)",
+    "direction": "CE / PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "just inside the channel",
+    "target_trail": "trail / middle line",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "ema": [
+     10,
+     20
+    ],
+    "mult": [
+     1.5,
+     2.0
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "ema": [
+     10,
+     20
+    ],
+    "mult": [
+     1.5
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "'optimized for NIFTY' (script author)",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested in repo",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S065",
+   "category": "volatility",
+   "name": "TTM squeeze (Bollinger inside Keltner) release",
+   "source_urls": [
+    "https://cn.tradingview.com/script/v7qmcxJZ-Squeeze-Breakout-Strategy-KedArc-Quant",
+    "https://www.tradingview.com/script/M4iDUamP-Squeeze-Breakout-Confirmation-Strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "BB(20,2) inside KC(20,1.5) for >= k bars; first bar out with momentum sign gives the side",
+    "direction": "momentum up -> CE, down -> PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "opposite KC band",
+    "target_trail": "momentum fades (2 bars)",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "min_squeeze_bars": [
+     3,
+     6
+    ],
+    "kc_mult": [
+     1.5,
+     2.0
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "min_squeeze_bars": [
+     3,
+     6
+    ],
+    "kc_mult": [
+     1.5
+    ],
+    "tf": [
+     5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r71-p3-o",
+     "r51-r29-boss-p5-15"
+    ],
+    "verdict": "rejected (squeeze release)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S066",
+   "category": "volatility",
+   "name": "ATR / range-expansion candle breakout (Larry Williams volatility breakout)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/breakout-trading-strategy",
+    "https://vn.tradingview.com/script/vvP1Wl1t-Options-Breakout-System-GS/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "price moves k x previous-day range (or ATR) from today's open",
+    "direction": "up -> CE, down -> PE",
+    "timeframe": "1 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "open",
+    "target_trail": "trail / close",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "k": [
+     0.3,
+     0.5,
+     0.7
+    ],
+    "range_ref": [
+     "prev_range",
+     "atr5d"
+    ]
+   },
+   "param_grid_trimmed": {
+    "k": [
+     0.3,
+     0.5
+    ],
+    "range_ref": [
+     "prev_range"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC; R218 family 'mom' is close",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r52-r1-2-nifty",
+     "r52-r1-1"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S067",
+   "category": "volatility",
+   "name": "NR4 / NR7 day -> next-day range breakout",
+   "source_urls": [
+    "https://www.kotakneo.com/stockshaala/swing-trading-strategies/bollinger-bands-volatility-breakouts-and-reversals/",
+    "https://onetradejournal.com/strategies/inside-bar-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "yesterday the narrowest range of 4 / 7 days; today trade the break of yesterday's high/low (or of the first 15 min)",
+    "direction": "up -> CE, down -> PE",
+    "timeframe": "daily + 5 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "other side",
+    "target_trail": "1-2x yesterday's range",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "n": [
+     4,
+     7
+    ],
+    "trigger": [
+     "prev_hl",
+     "or15"
+    ]
+   },
+   "param_grid_trimmed": {
+    "n": [
+     4,
+     7
+    ],
+    "trigger": [
+     "prev_hl"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "daily bars from minutes",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r52-obuy-ga-11",
+     "book-sadowski-08",
+     "book-woods-12"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S068",
+   "category": "volatility",
+   "name": "Inside bar breakout (intraday 15-min mother bar)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/inside-bar-strategy",
+    "https://cn.tradingview.com/chart/BANKNIFTY/WkPAKcIa-Inside-Candle-Strategy-using-the-20MA-BANKNIFTY"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "a 15-min candle inside the previous one; close beyond the mother bar (with the 20 MA side in the TV variant)",
+    "direction": "up -> CE, down -> PE",
+    "timeframe": "15 min (5 min)",
+    "time_window": "09:45 - 14:30",
+    "strike": "ATM",
+    "stop": "other side of the mother bar",
+    "target_trail": "1x / 1.5x / 2x mother range",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "tf": [
+     5,
+     15
+    ],
+    "ma_filter": [
+     null,
+     20
+    ],
+    "target_x": [
+     1.0,
+     2.0
+    ]
+   },
+   "param_grid_trimmed": {
+    "tf": [
+     5,
+     15
+    ],
+    "ma_filter": [
+     null,
+     20
+    ],
+    "target_x": [
+     1.0
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r71-p1-o",
+     "book-porwal-01",
+     "book-woods-09"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S069",
+   "category": "vwap",
+   "name": "VWAP side filter: CE above VWAP, PE below (trend)",
+   "source_urls": [
+    "https://rupeezy.in/blog/vwap-trading-strategy-intraday-options",
+    "https://bankniftyoptions-com.pages.dev/artigos/banknifty-vwap-strategy",
+    "https://onetradejournal.com/strategies/vwap-trading-strategy",
+    "https://www.kotaksecurities.com/stockshaala/algorithmic-trading/algo-strategy-vwap-strategy-trade-like-big-players"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "5-min close crosses VWAP (index futures VWAP); hold while on that side",
+    "direction": "above -> CE, below -> PE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "close back across VWAP",
+    "target_trail": "trail",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "vwap_src": [
+     "twap_index",
+     "fut_vwap",
+     "opt_chain_volume_vwap"
+    ],
+    "confirm_closes": [
+     1,
+     2
+    ]
+   },
+   "param_grid_trimmed": {
+    "vwap_src": [
+     "twap_index"
+    ],
+    "confirm_closes": [
+     1,
+     2
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)",
+    "NIFTY futures volume (lake fut_1m) for a true VWAP"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "the index has no volume: TWAP (R154 E2, R218 family vwap) or a futures-volume VWAP from the lake",
+   "source_claims_unverified": "'60% success, 1:1' (Scribd, no method)",
+   "repo_tested": {
+    "entries": [
+     "r154-e2-nifty-a",
+     "R218 family vwap (TWAP)",
+     "app-lab-lab-block-entry-vwap-reclaim"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S070",
+   "category": "vwap",
+   "name": "VWAP bounce / pullback in trend (engulfing at VWAP)",
+   "source_urls": [
+    "https://www.tradingview.com/chart/BANKNIFTY/7JXBxPSe-The-VWAP-Bounce-Strategy-BankNifty-Traders-Favourite-Setup",
+    "https://rupeezy.in/blog/vwap-trading-strategy-intraday-options"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "trend up (higher highs above VWAP); price returns to VWAP and a bullish engulfing / rejection prints -> long; mirror",
+    "direction": "CE / PE",
+    "timeframe": "5 min",
+    "time_window": "09:45 - 14:30",
+    "strike": "ATM",
+    "stop": "below the pullback low",
+    "target_trail": "day high / 1:2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "vwap_src": [
+     "twap_index",
+     "fut_vwap"
+    ],
+    "touch_tol_pct": [
+     0.02,
+     0.05,
+     0.03
+    ]
+   },
+   "param_grid_trimmed": {
+    "vwap_src": [
+     "twap_index"
+    ],
+    "touch_tol_pct": [
+     0.03
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)",
+    "futures volume (lake)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "VWAP needs volume (TWAP proxy)",
+   "source_claims_unverified": "'one of the most popular and reliable' (TV idea)",
+   "repo_tested": {
+    "entries": [
+     "book-aziz-03",
+     "book-aziz-04"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 9
+  },
+  {
+   "id": "S071",
+   "category": "vwap",
+   "name": "VWAP reclaim / rejection",
+   "source_urls": [
+    "https://www.sahi.com/blogs/vwap-scalping-strategy-for-nifty-and-bank-nifty-3-setups-that-work",
+    "https://in.tradingview.com/ideas/vwaprejection"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "price below VWAP reclaims it with momentum (close above + next candle holds) -> long; repeated failure at VWAP -> short",
+    "direction": "CE / PE",
+    "timeframe": "3 / 5 min",
+    "time_window": "09:45 - 14:30",
+    "strike": "ATM",
+    "stop": "back across VWAP",
+    "target_trail": "not stated",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "vwap_src": [
+     "twap_index",
+     "fut_vwap"
+    ],
+    "hold_bars": [
+     1,
+     2
+    ]
+   },
+   "param_grid_trimmed": {
+    "vwap_src": [
+     "twap_index"
+    ],
+    "hold_bars": [
+     1,
+     2
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "VWAP needs volume",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "app-lab-lab-block-entry-vwap-reclaim",
+     "book-aziz-02"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S072",
+   "category": "vwap",
+   "name": "EMA 9 + VWAP ITM option signal",
+   "source_urls": [
+    "https://cn.tradingview.com/script/rBNnn5TH-NIFTY-EMA-9-VWAP-ITM-Option-Signals/",
+    "https://www.tradingview.com/script/2dvhxn9p-EMA-VWAP-Strategy/",
+    "https://th.tradingview.com/script/yA31QHRX-Rajiv-MTF-VWAP-EMA-Cross/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "EMA9 crosses VWAP (or price above both EMA9 and VWAP after a cross)",
+    "direction": "up -> ITM CE, down -> ITM PE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ITM",
+    "stop": "1.5 ATR / swing",
+    "target_trail": "1:2 first target",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "ema": [
+     8,
+     9,
+     20
+    ],
+    "vwap_src": [
+     "twap_index",
+     "fut_vwap"
+    ]
+   },
+   "param_grid_trimmed": {
+    "ema": [
+     9
+    ],
+    "vwap_src": [
+     "twap_index"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "VWAP needs volume (TWAP proxy)",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r52-obuy-gb-4",
+     "r177-ema-trend-vwap"
+    ],
+    "verdict": "rejected (EMA9 x TWAP)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 9
+  },
+  {
+   "id": "S073",
+   "category": "vwap",
+   "name": "VWAP stretch mean reversion (VWAP bands / ATR distance)",
+   "source_urls": [
+    "https://in.tradingview.com/ideas/vwapbands",
+    "https://rupeezy.in/blog/vwap-trading-strategy-intraday-options"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "price more than k x ATR (or k sd band) from VWAP and a reversal candle -> trade back toward VWAP",
+    "direction": "stretched up -> PE, down -> CE",
+    "timeframe": "5 min",
+    "time_window": "10:00 - 14:30",
+    "strike": "ATM",
+    "stop": "beyond the stretch extreme",
+    "target_trail": "VWAP",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "k": [
+     1.5,
+     2.0,
+     2.5
+    ],
+    "vwap_src": [
+     "twap_index"
+    ]
+   },
+   "param_grid_trimmed": {
+    "k": [
+     2.0,
+     2.5
+    ],
+    "vwap_src": [
+     "twap_index"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "VWAP needs volume (TWAP proxy)",
+   "source_claims_unverified": "'highly probable' (unsupported)",
+   "repo_tested": {
+    "entries": [
+     "book-aziz-03"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 72,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S074",
+   "category": "price-action",
+   "name": "Hammer at support (break of hammer high)",
+   "source_urls": [
+    "https://upstox.com/?p=22501",
+    "https://onetradejournal.com/strategies/hammer-reversal-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "hammer (lower wick >= 2x body) at a support zone; entry on break of its high",
+    "direction": "CE (mirror shooting star -> PE)",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "hammer low",
+    "target_trail": "1:1",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "wick_body": [
+     2.0,
+     3.0
+    ],
+    "zone": [
+     "prev_day_low",
+     "intraday_swing_low",
+     "any"
+    ]
+   },
+   "param_grid_trimmed": {
+    "wick_body": [
+     2.0
+    ],
+    "zone": [
+     "prev_day_low",
+     "intraday_swing_low"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "book-atb-01",
+     "r126-candle"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S075",
+   "category": "price-action",
+   "name": "Bullish / bearish engulfing near support / resistance",
+   "source_urls": [
+    "https://upstox.com/?p=22511",
+    "https://in.tradingview.com/chart/SIEMENS/z3hydBNi-Bullish-Engulfing-Pattern-Spotting-Reversals-with-Discipline"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "after a down move, a green body engulfing the prior red body at a support zone -> long on its high break; mirror",
+    "direction": "CE / PE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "pattern low",
+    "target_trail": "1:1",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "need_zone": [
+     true,
+     false
+    ],
+    "min_prior_move_atr": [
+     1.0,
+     2.0
+    ]
+   },
+   "param_grid_trimmed": {
+    "need_zone": [
+     true
+    ],
+    "min_prior_move_atr": [
+     1.0,
+     2.0
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "book-sadowski-04",
+     "book-porwal-03"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S076",
+   "category": "price-action",
+   "name": "Three-bar reversal",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/three-bar-reversal-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "bar 1 trend bar, bar 2 new extreme, bar 3 closes beyond bar 1's mid / high",
+    "direction": "bullish -> CE, bearish -> PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "bar 2 extreme",
+    "target_trail": "1:2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "tf": [
+     5,
+     15
+    ],
+    "at_day_extreme": [
+     true,
+     false
+    ]
+   },
+   "param_grid_trimmed": {
+    "tf": [
+     5,
+     15
+    ],
+    "at_day_extreme": [
+     true
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r71-p7-o",
+     "r71-p7-rt"
+    ],
+    "verdict": "rejected (three-bar reversal at the day's extreme)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S077",
+   "category": "price-action",
+   "name": "Three white soldiers / three black crows",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/three-white-soldiers-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "three consecutive strong same-colour candles closing near their highs after a decline",
+    "direction": "soldiers -> CE, crows -> PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "first candle low",
+    "target_trail": "1:2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "tf": [
+     5,
+     15
+    ],
+    "min_body_pct": [
+     0.5,
+     0.7,
+     0.6
+    ]
+   },
+   "param_grid_trimmed": {
+    "tf": [
+     5,
+     15
+    ],
+    "min_body_pct": [
+     0.6
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "book-atb-04"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S078",
+   "category": "price-action",
+   "name": "Marubozu breakout (full-body candle)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/marubozu-breakout-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "a marubozu (body >= 90% of range, range >= k x ATR); next candle breaks its high/low",
+    "direction": "CE / PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "candle midpoint",
+    "target_trail": "1-2x candle range",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "body_min": [
+     0.85,
+     0.9
+    ],
+    "range_atr": [
+     1.0,
+     1.5
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "body_min": [
+     0.85
+    ],
+    "range_atr": [
+     1.0,
+     1.5
+    ],
+    "tf": [
+     5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r155-f18-r72-a"
+    ],
+    "verdict": "body filter on R72 rejected",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S079",
+   "category": "price-action",
+   "name": "Golden rejection candle (long-wick rejection, next-candle break)",
+   "source_urls": [
+    "https://in.tradingview.com/chart/NIFTY/KtetgZfc-Golden-Rejection-Candle-Strategy-Catch-Explosive-Intraday-Moves"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "a candle with a long rejection wick at a level; enter when the next candle breaks its high (bullish) / low",
+    "direction": "CE / PE (ATM or slightly ITM)",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM / ITM1",
+    "stop": "rejection extreme",
+    "target_trail": "1:2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "wick_range": [
+     0.5,
+     0.66,
+     0.6
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "wick_range": [
+     0.6
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r126-candle",
+     "R195 opposing-wick filter"
+    ],
+    "verdict": "rejected (wick patterns)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S080",
+   "category": "price-action",
+   "name": "15-min candle breakout plan (close beyond level, next-candle break, +/-50 pts)",
+   "source_urls": [
+    "https://in.tradingview.com/chart/NIFTY/7iAIDqZZ-Nifty-Trading-Strategy-for-01st-December-2025",
+    "https://in.tradingview.com/chart/NIFTY1%21/eoMItu2V-Nifty-Futures-Trading-Strategy-for-01st-July-2025",
+    "https://in.tradingview.com/chart/NIFTY/7TECkjAK-Nifty-Trading-Strategy-for-07th-August-2025"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "15-min candle closes beyond a marked level (prior swing / day range); next candle breaks its high (long) / low (short)",
+    "direction": "CE / PE",
+    "timeframe": "15 min",
+    "time_window": "09:30 - 14:30 (avoid lunch)",
+    "strike": "ATM",
+    "stop": "breakout candle extreme or 50 pts",
+    "target_trail": "+50 NIFTY pts or 1:2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "level": [
+     "prev_day_hl",
+     "first_15_hl",
+     "swing20"
+    ],
+    "target_pts_nifty": [
+     30,
+     50,
+     null
+    ]
+   },
+   "param_grid_trimmed": {
+    "level": [
+     "first_15_hl",
+     "swing20"
+    ],
+    "target_pts_nifty": [
+     50,
+     null
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r154-e1-nifty-a"
+    ],
+    "verdict": "related (OR15 break) rejected",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 216,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S081",
+   "category": "price-action",
+   "name": "Double top / double bottom neckline break",
+   "source_urls": [
+    "https://in.tradingview.com/ideas/doubletoporbottom/page-3",
+    "https://vn.tradingview.com/chart/NIFTY/Ec5JafxZ-Nifty-confirms-double-bottom-but-is-it-enough"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "two swing lows within tol, neckline break on close (bottom -> long); mirror",
+    "direction": "bottom -> CE, top -> PE",
+    "timeframe": "5 min",
+    "time_window": "10:00 - 14:30",
+    "strike": "ATM",
+    "stop": "inside the pattern",
+    "target_trail": "measured move",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "tol_pct": [
+     0.05,
+     0.1
+    ],
+    "swing_bars": [
+     5,
+     10
+    ]
+   },
+   "param_grid_trimmed": {
+    "tol_pct": [
+     0.05,
+     0.1
+    ],
+    "swing_bars": [
+     5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "RR 1:11+ (one post)",
+   "repo_tested": {
+    "entries": [
+     "r71-p5-o",
+     "r71-p5-rt",
+     "book-atb-13"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S082",
+   "category": "price-action",
+   "name": "Trendline break (with retest)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/trendline-breakout-strategy",
+    "https://in.tradingview.com/ideas/optionstrader"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "close beyond a line through the last two swing highs (lows); optional retest hold and VWAP side",
+    "direction": "break up -> CE, down -> PE",
+    "timeframe": "5 min",
+    "time_window": "10:00 - 14:30",
+    "strike": "ATM",
+    "stop": "back inside the line",
+    "target_trail": "previous swing / 1:2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "swing_bars": [
+     3,
+     5,
+     8
+    ],
+    "need_retest": [
+     false,
+     true
+    ]
+   },
+   "param_grid_trimmed": {
+    "swing_bars": [
+     5
+    ],
+    "need_retest": [
+     false,
+     true
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC (algorithmic trendline = pivots)",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "book-porwal-04",
+     "book-atb-06"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S083",
+   "category": "price-action",
+   "name": "Darvas box breakout",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/darvas-box-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "box = N bars without a new high/low; close above box top (long) / below bottom (short)",
+    "direction": "CE / PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:45 - 14:30",
+    "strike": "ATM",
+    "stop": "other side of the box",
+    "target_trail": "trail",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "box_bars": [
+     3,
+     5
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "box_bars": [
+     3,
+     5
+    ],
+    "tf": [
+     5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "book-porwal-05"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S084",
+   "category": "price-action",
+   "name": "Flag / pole continuation",
+   "source_urls": [
+    "https://www.tradingview.com/ideas/goldencandle"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "impulse of >= k x ATR, then a tight counter-drift of 3-8 bars; break of the flag in the impulse direction",
+    "direction": "CE / PE",
+    "timeframe": "5 min",
+    "time_window": "09:45 - 14:30",
+    "strike": "ATM",
+    "stop": "flag extreme",
+    "target_trail": "pole length",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "pole_atr": [
+     2,
+     3
+    ],
+    "flag_bars": [
+     3,
+     6,
+     4
+    ]
+   },
+   "param_grid_trimmed": {
+    "pole_atr": [
+     2,
+     3
+    ],
+    "flag_bars": [
+     4
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r71-p4-o",
+     "r71-p4-rt"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S085",
+   "category": "price-action",
+   "name": "Bull trap / bear trap (failed break of day high/low reclaimed)",
+   "source_urls": [
+    "https://in.tradingview.com/ideas/marketrap",
+    "https://onetradejournal.com/strategies/opening-range-reversal-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "price breaks the day's high (or PDH), then closes back below within k bars -> short; mirror at the low",
+    "direction": "failed high -> PE, failed low -> CE",
+    "timeframe": "5 min",
+    "time_window": "10:00 - 14:30",
+    "strike": "ATM",
+    "stop": "trap extreme",
+    "target_trail": "day's other side / 1:2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "level": [
+     "day_hl",
+     "pdh_pdl"
+    ],
+    "k_bars": [
+     2,
+     4,
+     3
+    ]
+   },
+   "param_grid_trimmed": {
+    "level": [
+     "day_hl",
+     "pdh_pdl"
+    ],
+    "k_bars": [
+     3
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "book-porwal-10",
+     "book-porwal-11",
+     "r52-r1-7"
+    ],
+    "verdict": "proposed (R104 books) / turtle-soup rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S086",
+   "category": "smc-ict",
+   "name": "Fair value gap (first FVG of the day, retrace entry)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/fair-value-gap",
+    "https://www.tradingview.com/script/bWCnYln2/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "3-candle imbalance; limit entry on the first return into the gap in its direction",
+    "direction": "bullish FVG -> CE, bearish -> PE",
+    "timeframe": "1 / 5 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "beyond candle 1",
+    "target_trail": "2R",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "tf": [
+     1,
+     5
+    ],
+    "min_gap_pct": [
+     0.02,
+     0.05,
+     0.03
+    ],
+    "rr": [
+     1.5,
+     2.0
+    ]
+   },
+   "param_grid_trimmed": {
+    "tf": [
+     1,
+     5
+    ],
+    "min_gap_pct": [
+     0.03
+    ],
+    "rr": [
+     2.0
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r52-r1-6-nifty",
+     "r130-sweep-v2",
+     "r133-s2-v1-e2"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S087",
+   "category": "smc-ict",
+   "name": "Liquidity sweep -> FVG (Silver Bullet style, Indian windows)",
+   "source_urls": [
+    "https://www.tradingview.com/script/bWCnYln2/",
+    "https://www.udemy.com/course/liquidity-fvg-mastery-for-banknifty/",
+    "https://www.tradingview.com/ideas/ictsilverbullet"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "a swing high/low (or PDH/PDL) is swept, then the first FVG in the opposite direction is entered on retrace",
+    "direction": "sweep of lows -> CE, highs -> PE",
+    "timeframe": "1 / 5 / 15 min",
+    "time_window": "09:15-10:45 and 13:45-15:15 (course); ICT 10-11 NY has no IST equivalent",
+    "strike": "ATM",
+    "stop": "sweep wick",
+    "target_trail": "2R",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "swing_src": [
+     "pdh_pdl",
+     "swing_1h",
+     "or15"
+    ],
+    "tf": [
+     1,
+     5
+    ],
+    "window": [
+     "all",
+     "course_windows"
+    ]
+   },
+   "param_grid_trimmed": {
+    "swing_src": [
+     "pdh_pdl",
+     "or15"
+    ],
+    "tf": [
+     5
+    ],
+    "window": [
+     "course_windows"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "'70% win rate' (Silver Bullet video digest, not Indian)",
+   "repo_tested": {
+    "entries": [
+     "r91-s15",
+     "r130-sweep-v2",
+     "r133-s2-v1-e2",
+     "r126-sweep"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S088",
+   "category": "smc-ict",
+   "name": "Order block (first return to the block)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/order-block-trading",
+    "https://in.tradingview.com/chart/NIFTY/6ON7BvLY-NIFTY-50-ICT-SMC-Analysis-April-7-2025"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "last opposite candle before an impulse that breaks structure; enter on the first return",
+    "direction": "bullish OB -> CE, bearish -> PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "beyond the block",
+    "target_trail": "2R / next liquidity",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "tf": [
+     5,
+     15
+    ],
+    "impulse_atr": [
+     1.5,
+     2.0
+    ]
+   },
+   "param_grid_trimmed": {
+    "tf": [
+     5,
+     15
+    ],
+    "impulse_atr": [
+     1.5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r131-s8-v2",
+     "r132-s8-v1-nev",
+     "r62b-15m-tch-x-st"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S089",
+   "category": "smc-ict",
+   "name": "Break of structure / CHoCH (market structure)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/market-structure-trading",
+    "https://onetradejournal.com/strategies/smart-money-concepts",
+    "https://in.tradingview.com/ideas/optionstrategies/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "close beyond the last swing high after a higher low (BOS) or the first opposite break (CHoCH)",
+    "direction": "bullish -> CE, bearish -> PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "last swing",
+    "target_trail": "next swing / 2R",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "swing_len": [
+     3,
+     5
+    ],
+    "kind": [
+     "bos",
+     "choch"
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "swing_len": [
+     3,
+     5
+    ],
+    "kind": [
+     "choch"
+    ],
+    "tf": [
+     5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r90-a1",
+     "r140-j1",
+     "r90b-c5l"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S090",
+   "category": "smc-ict",
+   "name": "CISD (change in state of delivery)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/ict-trading",
+    "https://in.tradingview.com/ideas/ictconcepts/page-3"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "after a run of down candles, a close above the open of the last down run (bullish CISD); mirror",
+    "direction": "CE / PE",
+    "timeframe": "1 / 5 min",
+    "time_window": "09:20 - 14:30",
+    "strike": "ATM",
+    "stop": "run extreme",
+    "target_trail": "2R",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "tf": [
+     1,
+     5
+    ],
+    "min_run": [
+     2,
+     3
+    ]
+   },
+   "param_grid_trimmed": {
+    "tf": [
+     5
+    ],
+    "min_run": [
+     2,
+     3
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r132-s3-v1-e2",
+     "r133-s3-v3-e0",
+     "app-cisd-network-paper"
+    ],
+    "verdict": "rejected (S3-V2-E3 runs as Boss's paper exception)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S091",
+   "category": "smc-ict",
+   "name": "Turtle soup (false break of PDH/PDL)",
+   "source_urls": [
+    "https://in.tradingview.com/ideas/marketrap",
+    "https://onetradejournal.com/strategies/smart-money-concepts"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "price takes out PDH/PDL by a little, then closes back inside within k bars",
+    "direction": "PDH false break -> PE, PDL -> CE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "beyond the false break",
+    "target_trail": "VWAP / opposite level",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "k_bars": [
+     1,
+     3,
+     2
+    ],
+    "max_poke_pct": [
+     0.1,
+     0.2
+    ]
+   },
+   "param_grid_trimmed": {
+    "k_bars": [
+     2
+    ],
+    "max_poke_pct": [
+     0.1,
+     0.2
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r52-r1-7"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "close to S085; S085 also covers the intraday day-high trap",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S092",
+   "category": "option-chain",
+   "name": "OI build-up quadrant (long build-up / short covering -> CE)",
+   "source_urls": [
+    "https://www.tradingview.com/chart/BANKNIFTY/oomgZYtu-Option-Chain-Analysis-Open-Interest-OI",
+    "https://in.tradingview.com/chart/NIFTY/JQTL8XYx-Smart-OI-Analysis-Read-Positioning-Not-Just-Numbers/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "15-min change: price up + futures OI up (long build-up) or price up + OI down (short covering) -> CE; price down + OI up / down -> PE",
+    "direction": "CE / PE",
+    "timeframe": "15 min",
+    "time_window": "09:45 - 14:30",
+    "strike": "ATM",
+    "stop": "premium",
+    "target_trail": "quadrant flips",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "window_min": [
+     15,
+     30
+    ],
+    "oi_src": [
+     "futures_oi",
+     "chain_oi_atm5"
+    ]
+   },
+   "param_grid_trimmed": {
+    "window_min": [
+     15,
+     30
+    ],
+    "oi_src": [
+     "chain_oi_atm5"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)",
+    "option / futures OI (lake)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "OI is in the lake's option files (r54data reads 'oi'), not in the R218 cubes: needs a join",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r155-f11-e3-b",
+     "r167-r51-flow-t-3lot",
+     "r139a-of1"
+    ],
+    "verdict": "rejected (as filters)",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S093",
+   "category": "option-chain",
+   "name": "PCR level (PCR > 1 bullish / < 0.7 bearish) bias",
+   "source_urls": [
+    "https://www.indmoney.com/learn/fno/put-call-ratio-pcr",
+    "https://groww.in/blog/advanced-option-chain"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "intraday PCR (OI, ATM +/- 5) above / below thresholds gives the side; enter on the next 5-min break",
+    "direction": "PCR high -> CE, low -> PE (contrarian at extremes)",
+    "timeframe": "15 min",
+    "time_window": "09:45 - 14:30",
+    "strike": "ATM",
+    "stop": "premium",
+    "target_trail": "PCR crosses back",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "hi_lo": [
+     [
+      1.0,
+      0.8
+     ],
+     [
+      1.2,
+      0.7
+     ]
+    ],
+    "mode": [
+     "trend",
+     "contrarian"
+    ]
+   },
+   "param_grid_trimmed": {
+    "hi_lo": [
+     [
+      1.0,
+      0.8
+     ]
+    ],
+    "mode": [
+     "trend",
+     "contrarian"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)",
+    "option OI (lake)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "needs the lake OI join",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r105f-b-o1",
+     "r105f-c-o1"
+    ],
+    "verdict": "rejected (PCR filter on R51 / R72)",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S094",
+   "category": "option-chain",
+   "name": "PCR change (15-min rise -> CE)",
+   "source_urls": [
+    "https://dev.to/shaktitiwari/nifty-options-trading-with-live-order-flow-oi-pcr-and-xgboost-complete-guide-1gg0",
+    "https://www.indmoney.com/learn/fno/put-call-ratio-pcr"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "PCR rose by >= d over 15 min (put writing) -> CE; fell -> PE",
+    "direction": "CE / PE",
+    "timeframe": "15 min",
+    "time_window": "09:45 - 14:30",
+    "strike": "ATM",
+    "stop": "premium",
+    "target_trail": "PCR change reverses",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "d": [
+     0.05,
+     0.1,
+     0.2
+    ],
+    "window_min": [
+     15,
+     30
+    ]
+   },
+   "param_grid_trimmed": {
+    "d": [
+     0.1
+    ],
+    "window_min": [
+     15,
+     30
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)",
+    "option OI (lake)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "needs the lake OI join",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r139a-of1",
+     "r155-f12-e1-a"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S095",
+   "category": "option-chain",
+   "name": "Call OI unwinding at resistance -> breakout (put OI unwinding at support -> breakdown)",
+   "source_urls": [
+    "https://www.tradingview.com/chart/BANKNIFTY/oomgZYtu-Option-Chain-Analysis-Open-Interest-OI"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "highest-call-OI strike above spot loses >= x% OI in 15 min while price approaches it -> CE on the strike break",
+    "direction": "CE / PE",
+    "timeframe": "5-15 min",
+    "time_window": "09:45 - 14:30",
+    "strike": "ATM",
+    "stop": "back below the strike",
+    "target_trail": "next OI wall",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "unwind_pct": [
+     5,
+     10,
+     20
+    ]
+   },
+   "param_grid_trimmed": {
+    "unwind_pct": [
+     10,
+     20
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)",
+    "option OI (lake)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "needs the lake OI join",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "iv1-o3",
+     "r105f-b-o2"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 72,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S096",
+   "category": "option-chain",
+   "name": "Max-pain drift on expiry (noon above max pain -> PE)",
+   "source_urls": [
+    "https://www.sahi.com/blogs/nifty-expiry-day-strategies-scalping-guide",
+    "https://groww.in/blog/max-pain-theory",
+    "https://www.niftytrader.in/markets/max-pain-in-options-expiry-trading-guide-india/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "expiry day 12:00: spot well above max pain -> PE (below -> CE), only with ORB / VWAP / OI agreement",
+    "direction": "CE / PE",
+    "timeframe": "15 min",
+    "time_window": "12:00 - 14:00 on expiry day",
+    "strike": "ATM",
+    "stop": "premium",
+    "target_trail": "max pain",
+    "exit_time": "15:05"
+   },
+   "param_grid": {
+    "dist_pct": [
+     0.3,
+     0.5
+    ],
+    "need_confirm": [
+     true,
+     false
+    ]
+   },
+   "param_grid_trimmed": {
+    "dist_pct": [
+     0.3,
+     0.5
+    ],
+    "need_confirm": [
+     false
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)",
+    "option OI (lake)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "needs OI for max pain; R218 bars expiry-day entries (rule must be lifted for this study)",
+   "source_claims_unverified": "'more theory than fact' (sources)",
+   "repo_tested": {
+    "entries": [
+     "r16",
+     "r25-t2"
+    ],
+    "verdict": "R16 descriptive (adopted as a finding); R25 T2 hero rule rejected",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S097",
+   "category": "option-chain",
+   "name": "Option-premium breakout (signal on the option's own chart)",
+   "source_urls": [
+    "https://www.wavesstrategy.com/blog/Option-using-keltnerchannel-volumeprofile-kst",
+    "https://in.tradingview.com/chart/BANKNIFTY/IqkPBOpC-Banknifty-Trading-Plan-for-24-Jan-2022"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "breakout of the option premium above its own range / Keltner band",
+    "direction": "the option itself",
+    "timeframe": "15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "premium",
+    "target_trail": "premium trail",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "src": [
+     "option_chart"
+    ]
+   },
+   "param_grid_trimmed": {},
+   "data_needed": [
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "no",
+   "testable_why": "NOT the default: the signal is on the option's price (CLAUDE.md: label, report separately, Boss switches on). Excluded from the search",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r51-r45-f-a",
+     "r129-gamma-g1"
+    ],
+    "verdict": "rejected (option-chart rules)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 24,
+   "variants_trimmed": 0
+  },
+  {
+   "id": "S098",
+   "category": "vix",
+   "name": "VIX filter: buy breakouts only when VIX > 13-14 and rising",
+   "source_urls": [
+    "https://in.tradingview.com/chart/NIFTY/KNEHC3RH-Survive-Succeed-as-an-Option-Buyer-Use-This-2-Step-Filter/",
+    "https://www.5paisa.com/blog/using-india-vix-for-intraday-trading",
+    "https://www.tradingview.com/chart/NIFTY/tVtKiBKA-How-to-Use-India-VIX-to-Size-Your-Positions"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "base entry = ORB (S001) / Supertrend (S031); take it only if VIX >= level and VIX up on the day",
+    "direction": "base side",
+    "timeframe": "as base",
+    "time_window": "as base",
+    "strike": "ATM",
+    "stop": "as base",
+    "target_trail": "as base",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "vix_min": [
+     12,
+     13,
+     14
+    ],
+    "need_rising": [
+     true,
+     false
+    ],
+    "base": [
+     "S001",
+     "S031"
+    ]
+   },
+   "param_grid_trimmed": {
+    "vix_min": [
+     13
+    ],
+    "need_rising": [
+     true,
+     false
+    ],
+    "base": [
+     "S001",
+     "S031"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)",
+    "INDIAVIX 1-min (lake index_1m_INDIAVIX)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "VIX minutes are in the lake, not the R218 cubes: needs a join",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r188-s5-vix313",
+     "r144c-vixdiv-gap-low",
+     "r170-orb-e10-3lot"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S099",
+   "category": "vix",
+   "name": "VIX spike -> CE (panic reversal)",
+   "source_urls": [
+    "https://www.5paisa.com/blog/using-india-vix-for-intraday-trading",
+    "https://www.tradingview.com/chart/NIFTY/gyC0ZB4A-Power-of-India-Vix"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "India VIX up >= x% intraday with the index down; first 5-min higher low -> CE",
+    "direction": "CE",
+    "timeframe": "5 min",
+    "time_window": "10:00 - 14:30",
+    "strike": "ATM",
+    "stop": "day low",
+    "target_trail": "VWAP / 1:2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "vix_jump_pct": [
+     5,
+     8,
+     12,
+     10
+    ]
+   },
+   "param_grid_trimmed": {
+    "vix_jump_pct": [
+     5,
+     10
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)",
+    "INDIAVIX (lake)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "needs the VIX join",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r52-r1-9"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S100",
+   "category": "vix",
+   "name": "VIX regime sizing / skip (VIX < 13 normal, high VIX smaller)",
+   "source_urls": [
+    "https://www.tradingview.com/chart/NIFTY/tVtKiBKA-How-to-Use-India-VIX-to-Size-Your-Positions"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "risk filter on any base strategy: skip or halve size above a VIX band",
+    "direction": "base side",
+    "timeframe": "daily",
+    "time_window": "all day",
+    "strike": "ATM",
+    "stop": "as base",
+    "target_trail": "as base",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "vix_skip": [
+     18,
+     22,
+     25
+    ]
+   },
+   "param_grid_trimmed": {},
+   "data_needed": [
+    "INDIAVIX (lake)"
+   ],
+   "testable_with_our_data": "no",
+   "testable_why": "a 1-lot account cannot size down; a skip-only version is S098's mirror (covered there)",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r104-new-n3",
+     "r167-r72-ctx-t-3lot"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "sizing rule, not an entry; kept for completeness",
+   "variants_full": 72,
+   "variants_trimmed": 0
+  },
+  {
+   "id": "S101",
+   "category": "expiry",
+   "name": "Hero-zero: cheap OTM after 13:30 on expiry day on a breakout",
+   "source_urls": [
+    "https://fyers.in/community/t/what-is-zero-to-hero-options-strategy-on-expiry-day/18841",
+    "https://www.samco.in/knowledge-center/articles/zero-to-hero-option-trading-strategy/",
+    "https://upstox.com/learning-center/futures-and-options/expiry-trading-strategies-risk-and-opportunities-in-the-stock-market/article-1536/",
+    "https://in.tradingview.com/chart/CNXFINANCE/pPf2esO5-Expiry-Day-Special-Analysis-Hero-Zero-Trade-will-be-by-1-15pm/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "expiry afternoon: index breaks the day's range (or 13:00-13:30 range); buy a Rs 2-10 OTM option on that side",
+    "direction": "break up -> OTM CE, down -> OTM PE",
+    "timeframe": "5 min",
+    "time_window": "13:00 - 15:00 expiry day",
+    "strike": "OTM priced Rs 2-10 / 2-4 strikes out",
+    "stop": "full premium (or -50%)",
+    "target_trail": "5x / 10x or 15:15",
+    "exit_time": "15:15"
+   },
+   "param_grid": {
+    "start": [
+     "13:00",
+     "13:30",
+     "14:00"
+    ],
+    "price_band": [
+     [
+      2,
+      5
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      10,
+      20
+     ]
+    ],
+    "trigger": [
+     "day_hl",
+     "range_1300"
+    ]
+   },
+   "param_grid_trimmed": {
+    "start": [
+     "13:30",
+     "14:00"
+    ],
+    "price_band": [
+     [
+      5,
+      10
+     ],
+     [
+      10,
+      20
+     ]
+    ],
+    "trigger": [
+     "day_hl"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "option minutes cover strikes within 12 steps; R218's no-expiry-entry rule must be lifted for this family",
+   "source_claims_unverified": "Samco example Rs 5 option; Upstox: avoid for beginners",
+   "repo_tested": {
+    "entries": [
+     "r98-hero-75",
+     "r25-h0",
+     "r43-base",
+     "r129-gamma-g3"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 432,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S102",
+   "category": "expiry",
+   "name": "Gamma blast (expiry 13:30-14:30 high-volume breakout, ATM)",
+   "source_urls": [
+    "https://enrichmoney.in/blog/gamma-blast-strategy-nse-options-expiry",
+    "https://groww.in/blog/expiry-day-trading"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "expiry day after 13:30/13:45: index breaks out with an IV spike; buy ATM or 1-OTM",
+    "direction": "CE / PE",
+    "timeframe": "5 min",
+    "time_window": "13:30 - 14:30 entries",
+    "strike": "ATM / OTM1",
+    "stop": "50 pts or 30% premium",
+    "target_trail": "1.5-2x",
+    "exit_time": "15:15"
+   },
+   "param_grid": {
+    "start": [
+     "13:30",
+     "13:45"
+    ],
+    "iv_spike": [
+     false,
+     true
+    ],
+    "strike": [
+     "ATM",
+     "OTM1"
+    ]
+   },
+   "param_grid_trimmed": {
+    "start": [
+     "13:30",
+     "13:45"
+    ],
+    "iv_spike": [
+     false
+    ],
+    "strike": [
+     "ATM"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)",
+    "IV (lake) for the IV-spike variant"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "the IV-spike variant needs the lake's iv column (proxy); the rest is in the cubes; needs expiry entries allowed",
+   "source_claims_unverified": "gamma > 0.002 threshold (blog)",
+   "repo_tested": {
+    "entries": [
+     "r129-gamma-g3",
+     "r129-gamma-g4",
+     "r197-expiry-d6"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S103",
+   "category": "expiry",
+   "name": "Expiry-day +10% scalp / expiry ORB",
+   "source_urls": [
+    "https://www.angelone.in/knowledge-center/futures-and-options/expiry-day-option-buying-strategy",
+    "https://algotest.in/blog/nifty-expiry-day/",
+    "https://www.sahi.com/blogs/nifty-expiry-day-strategies-scalping-guide"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "expiry day: 15-min ORB or VWAP break; buy ATM; take +10-20% quickly",
+    "direction": "CE / PE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 12:00 expiry day",
+    "strike": "ATM",
+    "stop": "-20 / -30%",
+    "target_trail": "+10% / +20%",
+    "exit_time": "15:05"
+   },
+   "param_grid": {
+    "target_pct": [
+     10,
+     20
+    ],
+    "trigger": [
+     "or15",
+     "twap_cross"
+    ]
+   },
+   "param_grid_trimmed": {
+    "target_pct": [
+     10,
+     20
+    ],
+    "trigger": [
+     "or15"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "needs expiry entries allowed",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r52-obuy-gc-3",
+     "r92-c-orb"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S104",
+   "category": "expiry",
+   "name": "BTST strong close (buy at 15:15, sell next morning)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/btst-momentum-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "index closes in the top 10% of the day's range with a >= x% day; buy ATM CE near close, sell next day 09:20-10:00",
+    "direction": "CE (mirror PE)",
+    "timeframe": "daily",
+    "time_window": "15:10 entry",
+    "strike": "ATM (next weekly)",
+    "stop": "next-day open gap against",
+    "target_trail": "next-morning exit",
+    "exit_time": "next day 10:00"
+   },
+   "param_grid": {
+    "close_pos": [
+     0.8,
+     0.9
+    ],
+    "day_move_pct": [
+     0.5,
+     1.0
+    ]
+   },
+   "param_grid_trimmed": {
+    "close_pos": [
+     0.9
+    ],
+    "day_move_pct": [
+     0.5,
+     1.0
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "overnight hold: outside R218's intraday MIS rule; prices exist across days for the same weekly series (an NRML side study)",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r52-obuy-gc-14"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S105",
+   "category": "momentum-volume",
+   "name": "Volume breakout (range break on option-volume spike)",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/volume-breakout-strategy",
+    "https://www.tradingview.com/ideas/goldencandle"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "close beyond the last N-bar range while volume >= k x average (index has none: ATM option volume or futures volume)",
+    "direction": "CE / PE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "range opposite",
+    "target_trail": "1:2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "n": [
+     10,
+     20
+    ],
+    "k": [
+     1.5,
+     2.0,
+     3.0
+    ],
+    "vol_src": [
+     "atm_opt_vol",
+     "fut_vol"
+    ]
+   },
+   "param_grid_trimmed": {
+    "n": [
+     20
+    ],
+    "k": [
+     2.0,
+     3.0
+    ],
+    "vol_src": [
+     "atm_opt_vol"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)",
+    "futures volume (lake) for the fut variant"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "option volume is in the R218 cubes (5th row); futures volume in the lake",
+   "source_claims_unverified": "'77% historical accuracy' (promoter)",
+   "repo_tested": {
+    "entries": [
+     "r104-new-n1",
+     "r139a-v1",
+     "r167-r51-flow-t-3lot"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S106",
+   "category": "momentum-volume",
+   "name": "Momentum burst / big-candle continuation (body >= k x ATR, avoid chasing)",
+   "source_urls": [
+    "https://in.tradingview.com/chart/NIFTY/lks04vh7-Volatile-Market-Follow-These-Rules-Before-Trading/",
+    "https://onetradejournal.com/strategies/five-minute-scalping-strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "a candle whose range >= k x ATR(14) closes in its top/bottom quarter; enter on the next candle's break (or on a 50% pullback)",
+    "direction": "CE / PE",
+    "timeframe": "1 / 5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "candle midpoint",
+    "target_trail": "1x candle range",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "k": [
+     1.5,
+     2.0,
+     3.0
+    ],
+    "entry": [
+     "next_break",
+     "half_pullback"
+    ],
+    "tf": [
+     1,
+     5
+    ]
+   },
+   "param_grid_trimmed": {
+    "k": [
+     2.0,
+     3.0
+    ],
+    "entry": [
+     "next_break",
+     "half_pullback"
+    ],
+    "tf": [
+     5
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC; R218 family 'mom' is close",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r52-r1-1",
+     "R218 family mom"
+    ],
+    "verdict": "rejected (noise-area momentum)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 288,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S107",
+   "category": "momentum-volume",
+   "name": "Opening-drive momentum (first 30 min move > x%, ride it)",
+   "source_urls": [
+    "https://www.elearnmarkets.com/webinars/intraday-momentum-trading-using-options",
+    "https://onetradejournal.com/strategies/intraday-trading-strategies"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "at 09:45 the index is >= x% from the open with closes near the extreme; buy in that direction",
+    "direction": "CE / PE",
+    "timeframe": "15-30 min",
+    "time_window": "09:45 - 10:15 entry",
+    "strike": "ATM",
+    "stop": "the open",
+    "target_trail": "trail / 13:30",
+    "exit_time": "13:30 or square-off"
+   },
+   "param_grid": {
+    "x_pct": [
+     0.3,
+     0.5,
+     0.7
+    ],
+    "check": [
+     "09:45",
+     "10:15"
+    ]
+   },
+   "param_grid_trimmed": {
+    "x_pct": [
+     0.3,
+     0.5
+    ],
+    "check": [
+     "09:45",
+     "10:15"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r128-t3b",
+     "r52-obuy-search-4"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S108",
+   "category": "momentum-volume",
+   "name": "Scalping 1-min EMA ribbon / Bank Nifty VWAP scalp",
+   "source_urls": [
+    "https://onetradejournal.com/strategies/bank-nifty-scalping-strategy",
+    "https://onetradejournal.com/strategies/scalping-strategy",
+    "https://www.5paisa.com/finschool/course/fno-360-an-ultimate-guide-to-futures-and-options-trading/scalping-strategies-in-fno-360/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "1-min: price above VWAP and EMA9 > EMA21, pullback to EMA9 -> long; fixed 10-15 pt targets",
+    "direction": "CE / PE",
+    "timeframe": "1 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "-10 pts / -15%",
+    "target_trail": "+10-15 pts",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "target_pts_nifty": [
+     10,
+     15,
+     20
+    ],
+    "vwap_src": [
+     "twap_index"
+    ]
+   },
+   "param_grid_trimmed": {
+    "target_pts_nifty": [
+     10,
+     20
+    ],
+    "vwap_src": [
+     "twap_index"
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "VWAP leg needs volume (TWAP proxy)",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r154-e3-nifty-b",
+     "r170-orb-z1-1lot",
+     "r168-fresh-banknifty-a"
+    ],
+    "verdict": "rejected (10-15 point scalps)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 72,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S109",
+   "category": "combo",
+   "name": "EMA cross + RSI + ADX autotrade (V2)",
+   "source_urls": [
+    "https://in.tradingview.com/script/e7XQPek8-EMA-Cross-RSI-ADX-Autotrade-Strategy-V2/"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "EMA fast/slow cross with RSI on the trade's side of 50 and ADX > threshold",
+    "direction": "CE / PE",
+    "timeframe": "5 / 15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "premium",
+    "target_trail": "opposite cross",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "emas": [
+     [
+      9,
+      21
+     ],
+     [
+      8,
+      21
+     ]
+    ],
+    "adx_min": [
+     20,
+     25
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "param_grid_trimmed": {
+    "emas": [
+     [
+      9,
+      21
+     ]
+    ],
+    "adx_min": [
+     20,
+     25
+    ],
+    "tf": [
+     5,
+     15
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r177-ema-adx",
+     "r44-ema821-adx15",
+     "r43-ema921-adx20"
+    ],
+    "verdict": "rejected",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 192,
+   "variants_trimmed": 36
+  },
+  {
+   "id": "S110",
+   "category": "combo",
+   "name": "9/21 EMA + ADX>25 + 1h trend + VWAP + 2 ATR stop (full PDF rule)",
+   "source_urls": [
+    "https://www.sahi.com/blogs/ema-scalping-strategy-the-9-21-crossover-setup-for-nifty-and-bank-nifty",
+    "https://in.tradingview.com/script/R5xQUH7D-KIRA-INVESTORS"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "9/21 cross on 15-min with ADX > 25, H1 close > H1 EMA21, price on the VWAP side; index stop 2 x ATR(14)",
+    "direction": "CE / PE",
+    "timeframe": "15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM / ITM1",
+    "stop": "2 x ATR on the index",
+    "target_trail": "2R",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "adx_min": [
+     20,
+     25
+    ],
+    "atr_stop": [
+     1.5,
+     2.0
+    ]
+   },
+   "param_grid_trimmed": {
+    "adx_min": [
+     25
+    ],
+    "atr_stop": [
+     1.5,
+     2.0
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "VWAP leg needs volume (TWAP)",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r177-ema-all-three",
+     "r177-ema-all-variants",
+     "r177-ema-atr-stop"
+    ],
+    "verdict": "rejected (R177 tested Boss's PDF version)",
+    "match": "direct (same or nearly the same entry rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S111",
+   "category": "combo",
+   "name": "Supertrend + EMA on Heikin-Ashi 5-min (TunoTrend-style)",
+   "source_urls": [
+    "https://www.tradingview.com/script/PcEJvRil-TunoTrend-Buy-and-Sell-Signals-Intraday-Options"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "HA candles; Supertrend green and close above EMA -> CE; mirror PE",
+    "direction": "CE / PE",
+    "timeframe": "5 min (15 min if VIX >= 13)",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "Supertrend line",
+    "target_trail": "flip",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "st": [
+     [
+      10,
+      2
+     ],
+     [
+      10,
+      3
+     ]
+    ],
+    "ema": [
+     20,
+     50
+    ]
+   },
+   "param_grid_trimmed": {
+    "st": [
+     [
+      10,
+      3
+     ]
+    ],
+    "ema": [
+     20,
+     50
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC (HA built from it)",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [
+     "r71-p6-o",
+     "r126-st"
+    ],
+    "verdict": "related rejected",
+    "match": "near (as a filter, mirror or related rule)"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S112",
+   "category": "combo",
+   "name": "Breakout + retest + VWAP algorithm",
+   "source_urls": [
+    "https://in.tradingview.com/ideas/optionstrader"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "break of the N-bar range, retest of the broken level within k bars that holds, price on the VWAP side -> enter on the retest bar's close",
+    "direction": "CE / PE",
+    "timeframe": "5 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM",
+    "stop": "beyond the retest low",
+    "target_trail": "1:2",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "n": [
+     12,
+     24
+    ],
+    "k": [
+     3,
+     6,
+     4
+    ]
+   },
+   "param_grid_trimmed": {
+    "n": [
+     12,
+     24
+    ],
+    "k": [
+     4
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "proxy",
+   "testable_why": "VWAP leg needs volume (TWAP proxy)",
+   "source_claims_unverified": "none",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested in repo",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 144,
+   "variants_trimmed": 18
+  },
+  {
+   "id": "S113",
+   "category": "combo",
+   "name": "RSI-SMA crossover + ADX + EMA option buy (ATM weekly, 25-30% stop)",
+   "source_urls": [
+    "https://my.tradingview.com/script/pQtYceGa-RSI-SMA-ADX-EMA-Optimized-Strategy"
+   ],
+   "signal_source": "index (underlying)",
+   "rules": {
+    "entry_trigger": "RSI crosses its SMA upward with ADX rising and price above EMA -> buy ATM CE (mirror PE)",
+    "direction": "CE / PE",
+    "timeframe": "15 min",
+    "time_window": "09:30 - 14:30",
+    "strike": "ATM current week",
+    "stop": "25-30% of premium",
+    "target_trail": "opposite crossover",
+    "exit_time": "square-off"
+   },
+   "param_grid": {
+    "rsi_sma": [
+     [
+      14,
+      9
+     ],
+     [
+      14,
+      14
+     ]
+    ],
+    "adx_min": [
+     null,
+     20
+    ]
+   },
+   "param_grid_trimmed": {
+    "rsi_sma": [
+     [
+      14,
+      9
+     ]
+    ],
+    "adx_min": [
+     null,
+     20
+    ]
+   },
+   "data_needed": [
+    "index OHLC 1-min (R218 cubes)",
+    "option minute OHLCV (R218 cubes)"
+   ],
+   "testable_with_our_data": "yes",
+   "testable_why": "index OHLC",
+   "source_claims_unverified": "'optimized' (author)",
+   "repo_tested": {
+    "entries": [],
+    "verdict": "not tested in repo",
+    "match": "none"
+   },
+   "notes": "",
+   "variants_full": 96,
+   "variants_trimmed": 18
+  }
+ ]
+}
