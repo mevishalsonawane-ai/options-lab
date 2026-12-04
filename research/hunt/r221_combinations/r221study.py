@@ -503,11 +503,12 @@ def _slice_entries(world, members, nd):
     return G
 
 
-def _combined(G, cats, nd, members_kind="pool", k_vote=2):
-    """Every family A / B / C-vote rule's entries on the slice, as one sorted list of (rule, day, row, side)."""
+def _combined(G, cats, nd, members_kind="pool", k_vote=2, ok=None):
+    """Every family A / B / C-vote rule's entries on the slice, as one sorted list of (rule, day, row, side). ok: the
+    tradable days (options, not expiry), as the real run's day_ok; None = every day."""
     out = []
     catnames = sorted(set(cats)) if cats else []
-    ok = np.ones(nd, bool)
+    ok = np.ones(nd, bool) if ok is None else ok
     for w in sorted(set(A_W) | set(B_W) | {C_W}):
         V = np.stack([CB.votes(G[j], w) for j in range(G.shape[0])])
         up, dn = CB.counts(V)
@@ -529,9 +530,12 @@ def _combined(G, cats, nd, members_kind="pool", k_vote=2):
     return sorted(out, key=str)
 
 
-def lookahead(members, cats, kind, per=4, span=30, seed=7, k_vote=2, with_features=False) -> dict:
+def lookahead(members, cats, kind, per=12, span=30, seed=7, k_vote=2, with_features=False, tradable_only=True) -> dict:
+    """Scramble guard on real data. tradable_only: rules and features compared on the days the run can trade (options,
+    not expiry), as the run's day_ok; False compares every day (the raw check, reported too)."""
     rng = np.random.default_rng(seed)
     checked = changed = fchecked = fchanged = 0
+    diffs = []
     for _ in range(per):
         u = UNDS[int(rng.integers(0, 2))]
         m = DA.market(u)
@@ -540,23 +544,30 @@ def lookahead(members, cats, kind, per=4, span=30, seed=7, k_vote=2, with_featur
         k = int(rng.integers(5, span))
         r = int(rng.integers(0, CB.N))
         w0, idx0 = _slice_world(u, sl, None, 0)
+        ok = day_ok(u)[sl] if tradable_only else np.ones(span, bool)
         G0 = _slice_entries(w0, members, span)
-        base = [x for x in _combined(G0, cats, span, kind, k_vote) if (x[-3], x[-2]) <= (k, r)]
+        base = [x for x in _combined(G0, cats, span, kind, k_vote, ok) if (x[-3], x[-2]) <= (k, r)]
         if with_features:
             F0 = _slice_features(G0, idx0, w0.pC, cats)
         for _t in range(2):
             w1, idx1 = _slice_world(u, sl, (k, r), int(rng.integers(0, 10 ** 9)))
             G1 = _slice_entries(w1, members, span)
-            got = [x for x in _combined(G1, cats, span, kind, k_vote) if (x[-3], x[-2]) <= (k, r)]
+            got = [x for x in _combined(G1, cats, span, kind, k_vote, ok) if (x[-3], x[-2]) <= (k, r)]
             checked += 1
             changed += int(got != base)
+            if got != base:
+                bad = [members[j][0] for j in range(len(members))
+                       if [(d, t) for d, t in zip(*np.nonzero(G0[j])) if (d, t) <= (k, r)] !=
+                       [(d, t) for d, t in zip(*np.nonzero(G1[j])) if (d, t) <= (k, r)]]
+                diffs.append(dict(und=u, first_day=int(m.days[a]), cut_day=int(k), cut_row=int(r),
+                                  day_has_options=bool(m.hasopt[a + k]), strategies_changed=bad))
             if with_features:
                 F1 = _slice_features(G1, idx1, w1.pC, cats)
-                keep = [(d, j) for d in range(span) for j, rr in enumerate(CB.D_ROWS) if (d, rr) <= (k, r)]
+                keep = [(d, j) for d in range(span) for j, rr in enumerate(CB.D_ROWS) if (d, rr) <= (k, r) and ok[d]]
                 fchecked += 1
                 if not all(np.array_equal(F0[s][d, j], F1[s][d, j], equal_nan=True) for d, j in keep for s in range(3)):
                     fchanged += 1
-    out = dict(checked=checked, changed=changed)
+    out = dict(checked=checked, changed=changed, tradable_only=tradable_only, diffs=diffs)
     if with_features:
         out.update(features_checked=fchecked, features_changed=fchanged)
     return out
@@ -631,7 +642,8 @@ def finish(rows, trades, V, sel, dlog):
     cats = pool_cats()
     look = {}
     look["pool"] = lookahead(pool_members(), cats, "pool", with_features=True)
-    print("lookahead pool", look["pool"], flush=True)
+    look["pool_every_day"] = lookahead(pool_members(), cats, "pool", with_features=True, tradable_only=False)
+    print("lookahead pool", look["pool"], look["pool_every_day"], flush=True)
     tests = {}
     for vid in tested_ids:
         r = by_id[vid]
@@ -724,6 +736,16 @@ def write_outputs(rows, ranked, best, tests, wf, sel, dlog, look):
     print(json.dumps({k: v for k, v in summ.items() if k != "lookahead"}, indent=1, default=str))
 
 
+def cmd_finish():
+    """Re-run the tests and outputs from the saved run (the variants are not re-priced)."""
+    d = pd.read_pickle(CACHE / "r221_run.pkl")
+    V = {}
+    for r in d["rows"]:
+        V[r["id"]] = dict(id=r["id"], fam=r["fam"], stop=r["stop"], tgt=r["tgt"], cell=tuple(r["cell"]),
+                          setting=r["setting"])
+    finish(d["rows"], d["trades"], V, d["sel"], d["dlog"])
+
+
 if __name__ == "__main__":
     a = (sys.argv[1:] or [""])[0]
-    {"run": cmd_run}.get(a, lambda: sys.exit(__doc__))()
+    {"run": cmd_run, "finish": cmd_finish}.get(a, lambda: sys.exit(__doc__))()

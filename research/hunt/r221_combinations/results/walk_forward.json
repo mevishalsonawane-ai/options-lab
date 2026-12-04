@@ -1,0 +1,897 @@
+{
+ "fixed_families": {
+  "A-raw": {
+   "2022": {
+    "pick": "A-raw|k12|w15|m0|stop20|tgtnone",
+    "train_net": 50647.49,
+    "net": -25307,
+    "trades": 207
+   },
+   "2023": {
+    "pick": "A-raw|k12|w15|m0|stop20|tgt60",
+    "train_net": 34566.88,
+    "net": 906,
+    "trades": 288
+   },
+   "2024": {
+    "pick": "A-raw|k20|w15|m0|stop40|tgtnone",
+    "train_net": 41367.27,
+    "net": 4278,
+    "trades": 74
+   },
+   "2025": {
+    "pick": "A-raw|k20|w15|m0|stop40|tgtnone",
+    "train_net": 46918.45,
+    "net": -63735,
+    "trades": 76
+   },
+   "2026": {
+    "pick": "A-raw|k20|w1|m2|stop40|tgtnone",
+    "train_net": 23030.73,
+    "net": 19762,
+    "trades": 3
+   },
+   "all_blocks_profit": false
+  },
+  "A-bal": {
+   "2022": {
+    "pick": "A-bal|k6|w1|stop20|tgt60",
+    "train_net": 28951.17,
+    "net": 17301,
+    "trades": 177
+   },
+   "2023": {
+    "pick": "A-bal|k6|w1|stop20|tgtnone",
+    "train_net": 54681.95,
+    "net": -10700,
+    "trades": 205
+   },
+   "2024": {
+    "pick": "A-bal|k6|w1|stop20|tgtnone",
+    "train_net": 48947.97,
+    "net": -73381,
+    "trades": 276
+   },
+   "2025": {
+    "pick": "A-bal|k6|w15|stop40|tgtnone",
+    "train_net": -10845.65,
+    "net": -16849,
+    "trades": 253
+   },
+   "2026": {
+    "pick": "A-bal|k6|w15|stop40|tgtnone",
+    "train_net": -39093.56,
+    "net": -58191,
+    "trades": 218
+   },
+   "all_blocks_profit": false
+  },
+  "B": {
+   "2022": {
+    "pick": "B|3of3|w5|g1|stop30|tgtnone",
+    "train_net": 12949.95,
+    "net": -3357,
+    "trades": 245
+   },
+   "2023": {
+    "pick": "B|3of3|w15|g2|stop40|tgtnone",
+    "train_net": 24289.03,
+    "net": 19710,
+    "trades": 281
+   },
+   "2024": {
+    "pick": "B|3of3|w15|g2|stop40|tgtnone",
+    "train_net": 42589.42,
+    "net": -51290,
+    "trades": 298
+   },
+   "2025": {
+    "pick": "B|3of3|w5|g1|stop30|tgtnone",
+    "train_net": 14395.14,
+    "net": -83755,
+    "trades": 278
+   },
+   "2026": {
+    "pick": "B|3of3|w15|g1|stop40|tgtnone",
+    "train_net": -33759.88,
+    "net": -89140,
+    "trades": 219
+   },
+   "all_blocks_profit": false
+  }
+ },
+ "selections": {
+  "2022": {
+   "C3": [
+    "S094|d=0.1,window_min=30|stop40|tgtnone",
+    "S072|ema=9,vwap_src=\"twap_index\"|stop40|tgtnone",
+    "S045|set=[12,26,9],tf=15,zero_filter=true|stop40|tgtnone"
+   ],
+   "C5": [
+    "S094|d=0.1,window_min=30|stop40|tgtnone",
+    "S072|ema=9,vwap_src=\"twap_index\"|stop40|tgtnone",
+    "S045|set=[12,26,9],tf=15,zero_filter=true|stop40|tgtnone",
+    "S055|set=[9,9,3,3],lv=[0.2,0.8],tf=5|stop30|tgtnone",
+    "S066|k=0.3,range_ref=\"prev_range\"|stop40|tgt60"
+   ],
+   "C10": [
+    "S094|d=0.1,window_min=30|stop40|tgtnone",
+    "S072|ema=9,vwap_src=\"twap_index\"|stop40|tgtnone",
+    "S045|set=[12,26,9],tf=15,zero_filter=true|stop40|tgtnone",
+    "S055|set=[9,9,3,3],lv=[0.2,0.8],tf=5|stop30|tgtnone",
+    "S066|k=0.3,range_ref=\"prev_range\"|stop40|tgt60",
+    "S079|wick_range=0.6,tf=5|stop30|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S081|tol_pct=0.05,swing_bars=5|stop20|tgtnone",
+    "S021|tf=15,stop_ref=\"H4L4\"|stop40|tgt30"
+   ],
+   "C20": [
+    "S094|d=0.1,window_min=30|stop40|tgtnone",
+    "S072|ema=9,vwap_src=\"twap_index\"|stop40|tgtnone",
+    "S045|set=[12,26,9],tf=15,zero_filter=true|stop40|tgtnone",
+    "S055|set=[9,9,3,3],lv=[0.2,0.8],tf=5|stop30|tgtnone",
+    "S066|k=0.3,range_ref=\"prev_range\"|stop40|tgt60",
+    "S079|wick_range=0.6,tf=5|stop30|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S081|tol_pct=0.05,swing_bars=5|stop20|tgtnone",
+    "S021|tf=15,stop_ref=\"H4L4\"|stop40|tgt30",
+    "S047|n=20,m=10,tf=5|stop20|tgt60",
+    "S057|len=10,adx_max=25|stop40|tgtnone",
+    "S083|box_bars=5,tf=5|stop30|tgt60",
+    "S082|swing_bars=5,need_retest=true|stop40|tgt60",
+    "S011|range_win=[\"11:30\",\"12:30\"],trend_ref=\"open\"|stop30|tgt60",
+    "S071|vwap_src=\"twap_index\",hold_bars=2|stop30|tgt60",
+    "S042|sar=[0.02,0.2],adx_min=25|stop40|tgt60",
+    "S078|body_min=0.85,range_atr=1.0,tf=5|stop40|tgt60",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone",
+    "S064|ema=20,mult=1.5,tf=15|stop30|tgt60"
+   ],
+   "E3|0.1": [
+    "S094|d=0.1,window_min=30|stop40|tgtnone",
+    "S055|set=[9,9,3,3],lv=[0.2,0.8],tf=5|stop30|tgtnone",
+    "S082|swing_bars=5,need_retest=true|stop40|tgt60"
+   ],
+   "E3|0.3": [
+    "S094|d=0.1,window_min=30|stop40|tgtnone",
+    "S055|set=[9,9,3,3],lv=[0.2,0.8],tf=5|stop30|tgtnone",
+    "S079|wick_range=0.6,tf=5|stop30|tgtnone"
+   ],
+   "E5|0.1": [
+    "S094|d=0.1,window_min=30|stop40|tgtnone",
+    "S055|set=[9,9,3,3],lv=[0.2,0.8],tf=5|stop30|tgtnone",
+    "S082|swing_bars=5,need_retest=true|stop40|tgt60",
+    "S078|body_min=0.85,range_atr=1.0,tf=5|stop40|tgt60"
+   ],
+   "E5|0.3": [
+    "S094|d=0.1,window_min=30|stop40|tgtnone",
+    "S055|set=[9,9,3,3],lv=[0.2,0.8],tf=5|stop30|tgtnone",
+    "S079|wick_range=0.6,tf=5|stop30|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S081|tol_pct=0.05,swing_bars=5|stop20|tgtnone"
+   ],
+   "E10|0.1": [
+    "S094|d=0.1,window_min=30|stop40|tgtnone",
+    "S055|set=[9,9,3,3],lv=[0.2,0.8],tf=5|stop30|tgtnone",
+    "S082|swing_bars=5,need_retest=true|stop40|tgt60",
+    "S078|body_min=0.85,range_atr=1.0,tf=5|stop40|tgt60"
+   ],
+   "E10|0.3": [
+    "S094|d=0.1,window_min=30|stop40|tgtnone",
+    "S055|set=[9,9,3,3],lv=[0.2,0.8],tf=5|stop30|tgtnone",
+    "S079|wick_range=0.6,tf=5|stop30|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S081|tol_pct=0.05,swing_bars=5|stop20|tgtnone",
+    "S021|tf=15,stop_ref=\"H4L4\"|stop40|tgt30",
+    "S047|n=20,m=10,tf=5|stop20|tgt60",
+    "S082|swing_bars=5,need_retest=true|stop40|tgt60",
+    "S032|fast=[10,2],slow=[10,3],tf=15|stop40|tgt30",
+    "S030|step_nifty=100,use_oi_wall=false|stop30|tgt60"
+   ],
+   "cut": 738151
+  },
+  "2023": {
+   "C3": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop40|tgtnone"
+   ],
+   "C5": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop40|tgtnone",
+    "S021|tf=15,stop_ref=\"H4L4\"|stop40|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60"
+   ],
+   "C10": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop40|tgtnone",
+    "S021|tf=15,stop_ref=\"H4L4\"|stop40|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S066|k=0.5,range_ref=\"prev_range\"|stop40|tgtnone",
+    "S052|len=7,levels=[30,70],tf=5|stop30|tgt60",
+    "S098|vix_min=13,need_rising=true,base=\"S001\"|stop40|tgt60",
+    "S045|set=[12,26,9],tf=15,zero_filter=true|stop40|tgtnone",
+    "S087|swing_src=\"pdh_pdl\",tf=5,window=\"course_windows\"|stop40|tgtnone"
+   ],
+   "C20": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop40|tgtnone",
+    "S021|tf=15,stop_ref=\"H4L4\"|stop40|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S066|k=0.5,range_ref=\"prev_range\"|stop40|tgtnone",
+    "S052|len=7,levels=[30,70],tf=5|stop30|tgt60",
+    "S098|vix_min=13,need_rising=true,base=\"S001\"|stop40|tgt60",
+    "S045|set=[12,26,9],tf=15,zero_filter=true|stop40|tgtnone",
+    "S087|swing_src=\"pdh_pdl\",tf=5,window=\"course_windows\"|stop40|tgtnone",
+    "S092|window_min=15,oi_src=\"chain_oi_atm5\"|stop40|tgtnone",
+    "S048|atr_len=14,k=3|stop40|tgt60",
+    "S010|range_from=\"13:30\",start=\"14:30\"|stop40|tgtnone",
+    "S109|emas=[9,21],adx_min=25,tf=15|stop40|tgtnone",
+    "S043|len=14,adx_min=20,tf=5|stop40|tgt30",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone",
+    "S001|or_min=15,confirm_tf=5,last_entry=\"11:30\",max_or_pct=null,index_exit=\"none\"|stop40|tgtnone",
+    "S007|check_time=\"09:30\",tol_pct=0.02,index_sl_tp_pct=[0.25,0.5]|stop30|tgtnone",
+    "S032|fast=[10,2],slow=[10,3],tf=15|stop30|tgtnone",
+    "S075|need_zone=true,min_prior_move_atr=2.0|stop30|tgtnone"
+   ],
+   "E3|0.1": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone"
+   ],
+   "E3|0.3": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60"
+   ],
+   "E5|0.1": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone",
+    "S065|min_squeeze_bars=6,kc_mult=1.5,tf=5|stop40|tgt30"
+   ],
+   "E5|0.3": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S098|vix_min=13,need_rising=true,base=\"S001\"|stop40|tgt60",
+    "S010|range_from=\"13:30\",start=\"14:30\"|stop40|tgtnone"
+   ],
+   "E10|0.1": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone",
+    "S065|min_squeeze_bars=6,kc_mult=1.5,tf=5|stop40|tgt30"
+   ],
+   "E10|0.3": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S098|vix_min=13,need_rising=true,base=\"S001\"|stop40|tgt60",
+    "S010|range_from=\"13:30\",start=\"14:30\"|stop40|tgtnone",
+    "S109|emas=[9,21],adx_min=25,tf=15|stop40|tgtnone",
+    "S043|len=14,adx_min=20,tf=5|stop40|tgt30",
+    "S007|check_time=\"09:30\",tol_pct=0.02,index_sl_tp_pct=[0.25,0.5]|stop30|tgtnone",
+    "S032|fast=[10,2],slow=[10,3],tf=15|stop30|tgtnone",
+    "S075|need_zone=true,min_prior_move_atr=2.0|stop30|tgtnone"
+   ],
+   "cut": 738515
+  },
+  "2024": {
+   "C3": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60"
+   ],
+   "C5": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S021|tf=5,stop_ref=\"H4L4\"|stop30|tgtnone"
+   ],
+   "C10": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S021|tf=5,stop_ref=\"H4L4\"|stop30|tgtnone",
+    "S087|swing_src=\"pdh_pdl\",tf=5,window=\"course_windows\"|stop40|tgtnone",
+    "S075|need_zone=true,min_prior_move_atr=1.0|stop30|tgtnone",
+    "S045|set=[12,26,9],tf=15,zero_filter=true|stop40|tgtnone",
+    "S030|step_nifty=500,use_oi_wall=false|stop40|tgtnone",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone"
+   ],
+   "C20": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S021|tf=5,stop_ref=\"H4L4\"|stop30|tgtnone",
+    "S087|swing_src=\"pdh_pdl\",tf=5,window=\"course_windows\"|stop40|tgtnone",
+    "S075|need_zone=true,min_prior_move_atr=1.0|stop30|tgtnone",
+    "S045|set=[12,26,9],tf=15,zero_filter=true|stop40|tgtnone",
+    "S030|step_nifty=500,use_oi_wall=false|stop40|tgtnone",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S109|emas=[9,21],adx_min=25,tf=15|stop30|tgtnone",
+    "S065|min_squeeze_bars=3,kc_mult=1.5,tf=5|stop30|tgt60",
+    "S098|vix_min=13,need_rising=true,base=\"S001\"|stop40|tgtnone",
+    "S010|range_from=\"13:30\",start=\"14:30\"|stop40|tgtnone",
+    "S012|gap_pct=0.3,hold_min=30,hold_ref=\"first_candle\"|stop20|tgtnone",
+    "S013|gap_pts_nifty=100,trigger=\"first15_break\",target=\"prev_close\"|stop40|tgt60",
+    "S043|len=14,adx_min=20,tf=15|stop30|tgtnone",
+    "S020|tf=5,need_pivot_rising=true|stop30|tgtnone",
+    "S081|tol_pct=0.05,swing_bars=5|stop20|tgt60"
+   ],
+   "E3|0.1": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60"
+   ],
+   "E3|0.3": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone"
+   ],
+   "E5|0.1": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S086|tf=1,min_gap_pct=0.03,rr=2.0|stop40|tgt30",
+    "S107|x_pct=0.3,check=\"09:45\"|stop20|tgt30"
+   ],
+   "E5|0.3": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S021|tf=5,stop_ref=\"H4L4\"|stop30|tgtnone",
+    "S045|set=[12,26,9],tf=15,zero_filter=true|stop40|tgtnone"
+   ],
+   "E10|0.1": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S086|tf=1,min_gap_pct=0.03,rr=2.0|stop40|tgt30",
+    "S107|x_pct=0.3,check=\"09:45\"|stop20|tgt30",
+    "S088|tf=5,impulse_atr=1.5|stop40|tgt30"
+   ],
+   "E10|0.3": [
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop40|tgt60",
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S021|tf=5,stop_ref=\"H4L4\"|stop30|tgtnone",
+    "S045|set=[12,26,9],tf=15,zero_filter=true|stop40|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgt60",
+    "S109|emas=[9,21],adx_min=25,tf=15|stop30|tgtnone",
+    "S065|min_squeeze_bars=3,kc_mult=1.5,tf=5|stop30|tgt60",
+    "S010|range_from=\"13:30\",start=\"14:30\"|stop40|tgtnone",
+    "S013|gap_pts_nifty=100,trigger=\"first15_break\",target=\"prev_close\"|stop40|tgt60"
+   ],
+   "cut": 738876
+  },
+  "2025": {
+   "C3": [
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S098|vix_min=13,need_rising=true,base=\"S001\"|stop40|tgtnone"
+   ],
+   "C5": [
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S098|vix_min=13,need_rising=true,base=\"S001\"|stop40|tgtnone",
+    "S106|k=2.0,entry=\"next_break\",tf=5|stop30|tgtnone",
+    "S087|swing_src=\"pdh_pdl\",tf=5,window=\"course_windows\"|stop40|tgtnone"
+   ],
+   "C10": [
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S098|vix_min=13,need_rising=true,base=\"S001\"|stop40|tgtnone",
+    "S106|k=2.0,entry=\"next_break\",tf=5|stop30|tgtnone",
+    "S087|swing_src=\"pdh_pdl\",tf=5,window=\"course_windows\"|stop40|tgtnone",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone",
+    "S021|tf=5,stop_ref=\"H4L4\"|stop30|tgtnone",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop40|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop20|tgt60"
+   ],
+   "C20": [
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S098|vix_min=13,need_rising=true,base=\"S001\"|stop40|tgtnone",
+    "S106|k=2.0,entry=\"next_break\",tf=5|stop30|tgtnone",
+    "S087|swing_src=\"pdh_pdl\",tf=5,window=\"course_windows\"|stop40|tgtnone",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone",
+    "S021|tf=5,stop_ref=\"H4L4\"|stop30|tgtnone",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop40|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop20|tgt60",
+    "S007|check_time=\"09:45\",tol_pct=0.02,index_sl_tp_pct=[0.25,0.5]|stop40|tgtnone",
+    "S066|k=0.5,range_ref=\"prev_range\"|stop20|tgtnone",
+    "S109|emas=[9,21],adx_min=25,tf=15|stop40|tgtnone",
+    "S012|gap_pct=0.3,hold_min=30,hold_ref=\"first_candle\"|stop20|tgtnone",
+    "S023|n_closes=1,level=\"R1S1\"|stop20|tgtnone",
+    "S110|adx_min=25,atr_stop=2.0|stop40|tgt60",
+    "S011|range_win=[\"11:30\",\"12:30\"],trend_ref=\"open\"|stop30|tgt60",
+    "S065|min_squeeze_bars=3,kc_mult=1.5,tf=5|stop30|tgtnone",
+    "S020|tf=5,need_pivot_rising=true|stop20|tgtnone",
+    "S075|need_zone=true,min_prior_move_atr=1.0|stop40|tgtnone"
+   ],
+   "E3|0.1": [
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone",
+    "S007|check_time=\"09:45\",tol_pct=0.02,index_sl_tp_pct=[0.25,0.5]|stop40|tgtnone"
+   ],
+   "E3|0.3": [
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S098|vix_min=13,need_rising=true,base=\"S001\"|stop40|tgtnone"
+   ],
+   "E5|0.1": [
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone",
+    "S007|check_time=\"09:45\",tol_pct=0.02,index_sl_tp_pct=[0.25,0.5]|stop40|tgtnone",
+    "S077|tf=15,min_body_pct=0.6|stop40|tgtnone"
+   ],
+   "E5|0.3": [
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S098|vix_min=13,need_rising=true,base=\"S001\"|stop40|tgtnone",
+    "S021|tf=5,stop_ref=\"H4L4\"|stop30|tgtnone",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop40|tgtnone"
+   ],
+   "E10|0.1": [
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone",
+    "S007|check_time=\"09:45\",tol_pct=0.02,index_sl_tp_pct=[0.25,0.5]|stop40|tgtnone",
+    "S077|tf=15,min_body_pct=0.6|stop40|tgtnone"
+   ],
+   "E10|0.3": [
+    "S053|len=14,swing_bars=10,tf=3|stop40|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop40|tgtnone",
+    "S098|vix_min=13,need_rising=true,base=\"S001\"|stop40|tgtnone",
+    "S021|tf=5,stop_ref=\"H4L4\"|stop30|tgtnone",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop40|tgtnone",
+    "S033|htf=60,ltf=5,htf_mult=3,ltf_mult=2|stop40|tgtnone",
+    "S057|len=10,adx_max=null|stop20|tgt60",
+    "S007|check_time=\"09:45\",tol_pct=0.02,index_sl_tp_pct=[0.25,0.5]|stop40|tgtnone",
+    "S012|gap_pct=0.3,hold_min=30,hold_ref=\"first_candle\"|stop20|tgtnone",
+    "S065|min_squeeze_bars=3,kc_mult=1.5,tf=5|stop30|tgtnone"
+   ],
+   "cut": 739244
+  },
+  "2026": {
+   "C3": [
+    "S023|n_closes=1,level=\"R1S1\"|stop20|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop30|tgt60",
+    "S012|gap_pct=0.3,hold_min=30,hold_ref=\"first_candle\"|stop20|tgtnone"
+   ],
+   "C5": [
+    "S023|n_closes=1,level=\"R1S1\"|stop20|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop30|tgt60",
+    "S012|gap_pct=0.3,hold_min=30,hold_ref=\"first_candle\"|stop20|tgtnone",
+    "S020|tf=5,need_pivot_rising=true|stop30|tgtnone",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop20|tgt30"
+   ],
+   "C10": [
+    "S023|n_closes=1,level=\"R1S1\"|stop20|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop30|tgt60",
+    "S012|gap_pct=0.3,hold_min=30,hold_ref=\"first_candle\"|stop20|tgtnone",
+    "S020|tf=5,need_pivot_rising=true|stop30|tgtnone",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop20|tgt30",
+    "S021|tf=5,stop_ref=\"H4L4\"|stop40|tgtnone",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone",
+    "S077|tf=15,min_body_pct=0.6|stop40|tgtnone",
+    "S028|level=0.618|stop20|tgtnone",
+    "S106|k=3.0,entry=\"next_break\",tf=5|stop30|tgt30"
+   ],
+   "C20": [
+    "S023|n_closes=1,level=\"R1S1\"|stop20|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop30|tgt60",
+    "S012|gap_pct=0.3,hold_min=30,hold_ref=\"first_candle\"|stop20|tgtnone",
+    "S020|tf=5,need_pivot_rising=true|stop30|tgtnone",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop20|tgt30",
+    "S021|tf=5,stop_ref=\"H4L4\"|stop40|tgtnone",
+    "S022|tf=5,confirm=\"close\"|stop20|tgtnone",
+    "S077|tf=15,min_body_pct=0.6|stop40|tgtnone",
+    "S028|level=0.618|stop20|tgtnone",
+    "S106|k=3.0,entry=\"next_break\",tf=5|stop30|tgt30",
+    "S007|check_time=\"09:45\",tol_pct=0.02,index_sl_tp_pct=[0.25,0.5]|stop40|tgtnone",
+    "S057|len=10,adx_max=25|stop20|tgtnone",
+    "S098|vix_min=13,need_rising=true,base=\"S001\"|stop40|tgtnone",
+    "S107|x_pct=0.3,check=\"09:45\"|stop40|tgt60",
+    "S075|need_zone=true,min_prior_move_atr=2.0|stop40|tgtnone",
+    "S067|n=4,trigger=\"prev_hl\"|stop20|tgtnone",
+    "S024|levels=[\"P\",\"S1\",\"R1\"],touch_tol_pct=0.03|stop40|tgt60",
+    "S059|len=20,sd=2.0,squeeze_lookback=100,tf=5|stop40|tgt30",
+    "S008|gap_min_pct=0.4,or_min=15|stop30|tgtnone",
+    "S010|range_from=\"13:30\",start=\"15:00\"|stop20|tgt60"
+   ],
+   "E3|0.1": [
+    "S023|n_closes=1,level=\"R1S1\"|stop20|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop30|tgt60",
+    "S057|len=10,adx_max=25|stop20|tgtnone"
+   ],
+   "E3|0.3": [
+    "S023|n_closes=1,level=\"R1S1\"|stop20|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop30|tgt60",
+    "S020|tf=5,need_pivot_rising=true|stop30|tgtnone"
+   ],
+   "E5|0.1": [
+    "S023|n_closes=1,level=\"R1S1\"|stop20|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop30|tgt60",
+    "S057|len=10,adx_max=25|stop20|tgtnone",
+    "S059|len=20,sd=2.0,squeeze_lookback=100,tf=5|stop40|tgt30",
+    "S010|range_from=\"13:30\",start=\"15:00\"|stop20|tgt60"
+   ],
+   "E5|0.3": [
+    "S023|n_closes=1,level=\"R1S1\"|stop20|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop30|tgt60",
+    "S020|tf=5,need_pivot_rising=true|stop30|tgtnone",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop20|tgt30",
+    "S021|tf=5,stop_ref=\"H4L4\"|stop40|tgtnone"
+   ],
+   "E10|0.1": [
+    "S023|n_closes=1,level=\"R1S1\"|stop20|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop30|tgt60",
+    "S057|len=10,adx_max=25|stop20|tgtnone",
+    "S059|len=20,sd=2.0,squeeze_lookback=100,tf=5|stop40|tgt30",
+    "S010|range_from=\"13:30\",start=\"15:00\"|stop20|tgt60",
+    "S084|pole_atr=2,flag_bars=4|stop40|tgt30"
+   ],
+   "E10|0.3": [
+    "S023|n_closes=1,level=\"R1S1\"|stop20|tgtnone",
+    "S093|hi_lo=[1.0,0.8],mode=\"trend\"|stop30|tgt60",
+    "S020|tf=5,need_pivot_rising=true|stop30|tgtnone",
+    "S105|n=20,k=3.0,vol_src=\"atm_opt_vol\"|stop20|tgt30",
+    "S021|tf=5,stop_ref=\"H4L4\"|stop40|tgtnone",
+    "S077|tf=15,min_body_pct=0.6|stop40|tgtnone",
+    "S106|k=3.0,entry=\"next_break\",tf=5|stop30|tgt30",
+    "S007|check_time=\"09:45\",tol_pct=0.02,index_sl_tp_pct=[0.25,0.5]|stop40|tgtnone",
+    "S057|len=10,adx_max=25|stop20|tgtnone",
+    "S024|levels=[\"P\",\"S1\",\"R1\"],touch_tol_pct=0.03|stop40|tgt60"
+   ],
+   "cut": 739609
+  }
+ },
+ "d_blocks": {
+  "D|logit|stop30|tgt60": {
+   "2022": {
+    "cut": 738151,
+    "split": 738123,
+    "fit_rows": 7688,
+    "val_rows": 1984,
+    "base_rate": 0.3777,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   },
+   "2023": {
+    "cut": 738515,
+    "split": 738411,
+    "fit_rows": 27030,
+    "val_rows": 6820,
+    "base_rate": 0.3902,
+    "threshold": 0.59201,
+    "quantile": 0.98,
+    "val_net": 16296,
+    "val_trades": 46,
+    "test_trades": 195,
+    "test_net": -35539
+   },
+   "2024": {
+    "cut": 738876,
+    "split": 738728,
+    "fit_rows": 53103,
+    "val_rows": 19467,
+    "base_rate": 0.3843,
+    "threshold": 0.55986,
+    "quantile": 0.995,
+    "val_net": 5303,
+    "val_trades": 48,
+    "test_trades": 123,
+    "test_net": 2212
+   },
+   "2025": {
+    "cut": 739244,
+    "split": 739023,
+    "fit_rows": 91494,
+    "val_rows": 29199,
+    "base_rate": 0.3811,
+    "threshold": 0.53762,
+    "quantile": 0.995,
+    "val_net": 1149,
+    "val_trades": 60,
+    "test_trades": 71,
+    "test_net": -31746
+   },
+   "2026": {
+    "cut": 739609,
+    "split": 739316,
+    "fit_rows": 130737,
+    "val_rows": 38526,
+    "base_rate": 0.3786,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   }
+  },
+  "D|gbm|stop30|tgt60": {
+   "2022": {
+    "cut": 738151,
+    "split": 738123,
+    "fit_rows": 7688,
+    "val_rows": 1984,
+    "base_rate": 0.3777,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   },
+   "2023": {
+    "cut": 738515,
+    "split": 738411,
+    "fit_rows": 27030,
+    "val_rows": 6820,
+    "base_rate": 0.3902,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   },
+   "2024": {
+    "cut": 738876,
+    "split": 738728,
+    "fit_rows": 53103,
+    "val_rows": 19467,
+    "base_rate": 0.3843,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   },
+   "2025": {
+    "cut": 739244,
+    "split": 739023,
+    "fit_rows": 91494,
+    "val_rows": 29199,
+    "base_rate": 0.3811,
+    "threshold": 0.46289,
+    "quantile": 0.9,
+    "val_net": 20966,
+    "val_trades": 134,
+    "test_trades": 213,
+    "test_net": -91851
+   },
+   "2026": {
+    "cut": 739609,
+    "split": 739316,
+    "fit_rows": 130737,
+    "val_rows": 38526,
+    "base_rate": 0.3786,
+    "threshold": 0.44292,
+    "quantile": 0.9,
+    "val_net": 12429,
+    "val_trades": 165,
+    "test_trades": 170,
+    "test_net": 22989
+   }
+  },
+  "D|logit|stop30|tgtnone": {
+   "2022": {
+    "cut": 738151,
+    "split": 738123,
+    "fit_rows": 7688,
+    "val_rows": 1984,
+    "base_rate": 0.3546,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   },
+   "2023": {
+    "cut": 738515,
+    "split": 738411,
+    "fit_rows": 27030,
+    "val_rows": 6820,
+    "base_rate": 0.369,
+    "threshold": 0.53697,
+    "quantile": 0.95,
+    "val_net": 14846,
+    "val_trades": 60,
+    "test_trades": 284,
+    "test_net": -46317
+   },
+   "2024": {
+    "cut": 738876,
+    "split": 738728,
+    "fit_rows": 53103,
+    "val_rows": 19467,
+    "base_rate": 0.3658,
+    "threshold": 0.45527,
+    "quantile": 0.9,
+    "val_net": 6453,
+    "val_trades": 137,
+    "test_trades": 319,
+    "test_net": -13753
+   },
+   "2025": {
+    "cut": 739244,
+    "split": 739023,
+    "fit_rows": 91494,
+    "val_rows": 29199,
+    "base_rate": 0.3616,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   },
+   "2026": {
+    "cut": 739609,
+    "split": 739316,
+    "fit_rows": 130737,
+    "val_rows": 38526,
+    "base_rate": 0.3586,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   }
+  },
+  "D|gbm|stop30|tgtnone": {
+   "2022": {
+    "cut": 738151,
+    "split": 738123,
+    "fit_rows": 7688,
+    "val_rows": 1984,
+    "base_rate": 0.3546,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   },
+   "2023": {
+    "cut": 738515,
+    "split": 738411,
+    "fit_rows": 27030,
+    "val_rows": 6820,
+    "base_rate": 0.369,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   },
+   "2024": {
+    "cut": 738876,
+    "split": 738728,
+    "fit_rows": 53103,
+    "val_rows": 19467,
+    "base_rate": 0.3658,
+    "threshold": 0.52244,
+    "quantile": 0.98,
+    "val_net": 3429,
+    "val_trades": 38,
+    "test_trades": 119,
+    "test_net": -39396
+   },
+   "2025": {
+    "cut": 739244,
+    "split": 739023,
+    "fit_rows": 91494,
+    "val_rows": 29199,
+    "base_rate": 0.3616,
+    "threshold": 0.48691,
+    "quantile": 0.95,
+    "val_net": 27963,
+    "val_trades": 70,
+    "test_trades": 135,
+    "test_net": -31020
+   },
+   "2026": {
+    "cut": 739609,
+    "split": 739316,
+    "fit_rows": 130737,
+    "val_rows": 38526,
+    "base_rate": 0.3586,
+    "threshold": 0.43542,
+    "quantile": 0.9,
+    "val_net": 24831,
+    "val_trades": 174,
+    "test_trades": 178,
+    "test_net": -19416
+   }
+  },
+  "D|logit|stop20|tgt30": {
+   "2022": {
+    "cut": 738151,
+    "split": 738123,
+    "fit_rows": 7688,
+    "val_rows": 1984,
+    "base_rate": 0.3829,
+    "threshold": 0.5674,
+    "quantile": 0.9,
+    "val_net": 3514,
+    "val_trades": 32,
+    "test_trades": 348,
+    "test_net": -33040
+   },
+   "2023": {
+    "cut": 738515,
+    "split": 738411,
+    "fit_rows": 27030,
+    "val_rows": 6820,
+    "base_rate": 0.3947,
+    "threshold": 0.53369,
+    "quantile": 0.95,
+    "val_net": 17505,
+    "val_trades": 84,
+    "test_trades": 370,
+    "test_net": -40296
+   },
+   "2024": {
+    "cut": 738876,
+    "split": 738728,
+    "fit_rows": 53103,
+    "val_rows": 19467,
+    "base_rate": 0.3952,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   },
+   "2025": {
+    "cut": 739244,
+    "split": 739023,
+    "fit_rows": 91494,
+    "val_rows": 29199,
+    "base_rate": 0.3896,
+    "threshold": 0.53675,
+    "quantile": 0.995,
+    "val_net": 1859,
+    "val_trades": 69,
+    "test_trades": 94,
+    "test_net": -13678
+   },
+   "2026": {
+    "cut": 739609,
+    "split": 739316,
+    "fit_rows": 130737,
+    "val_rows": 38526,
+    "base_rate": 0.391,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   }
+  },
+  "D|gbm|stop20|tgt30": {
+   "2022": {
+    "cut": 738151,
+    "split": 738123,
+    "fit_rows": 7688,
+    "val_rows": 1984,
+    "base_rate": 0.3829,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   },
+   "2023": {
+    "cut": 738515,
+    "split": 738411,
+    "fit_rows": 27030,
+    "val_rows": 6820,
+    "base_rate": 0.3947,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   },
+   "2024": {
+    "cut": 738876,
+    "split": 738728,
+    "fit_rows": 53103,
+    "val_rows": 19467,
+    "base_rate": 0.3952,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   },
+   "2025": {
+    "cut": 739244,
+    "split": 739023,
+    "fit_rows": 91494,
+    "val_rows": 29199,
+    "base_rate": 0.3896,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   },
+   "2026": {
+    "cut": 739609,
+    "split": 739316,
+    "fit_rows": 130737,
+    "val_rows": 38526,
+    "base_rate": 0.391,
+    "threshold": null,
+    "note": "no validation threshold made money with >= 20 trades: no trade"
+   }
+  }
+ }
+}
