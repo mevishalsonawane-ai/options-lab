@@ -451,3 +451,16 @@ def test_s037_alert_candle_break():
     a[2, 1, 107] = 19990.0                     # the next candle's minute 107 breaks the alert high 19985
     e = SG.STRATS["S037"](_ctx(a), _p("S037", tf=5))
     assert (2, 107, 1) in _ent(e)
+
+
+def test_s083_darvas_box_break_and_reserved_names():
+    a = _flat(2, 20000.0)
+    a[1, 1, 20:25] = 20050.0                   # the box top, set at the bar ending 24
+    a[1, 2, 25:60] = 19990.0
+    a[1, 3, 60:65] = 20060.0                   # a close above the top, well after it was set
+    a[1, 1, 60:65] = 20060.0
+    e = SG.STRATS["S083"](_ctx(a), _p("S083", box_bars=3, tf=5))
+    assert (1, 64, 1) in _ent(e)
+    B = _ctx(a).bars(5)
+    with pytest.raises(AssertionError):
+        I.from_bars(B, B.c > 0, B.c < 0, extra=dict(t=B.c))

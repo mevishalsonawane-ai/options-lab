@@ -523,8 +523,8 @@ def s027(ctx, p):
     S = dnsw & (h >= lvd) & (c < lvd) & (c < o)
     stL = hh - 0.786 * (hh - ll)
     stS = ll + 0.786 * (hh - ll)
-    e = I.from_bars(B, B.grid(L), B.grid(S), lo=dec("09:30"), hi=LAST, extra=dict(a=B.grid(stL), b=B.grid(stS)))
-    return I.exits(ctx, e, stop=_lvl_exit(e, e["a"], e["b"])[0])
+    e = I.from_bars(B, B.grid(L), B.grid(S), lo=dec("09:30"), hi=LAST, extra=dict(a=B.grid(stL), lb=B.grid(stS)))
+    return I.exits(ctx, e, stop=_lvl_exit(e, e["a"], e["lb"])[0])
 
 
 @strat("S028")
@@ -1422,8 +1422,8 @@ def s081(ctx, p):
     S = B.grid(okS & (B.fc < neckS) & (I.shift(B.fc) >= neckS))
     midL = (neckL + np.fmin(sl1, sl2)) / 2
     midS = (neckS + np.fmax(sh1, sh2)) / 2
-    e = I.from_bars(B, L, S, lo=dec("10:00"), hi=LAST, extra=dict(a=B.grid(midL), b=B.grid(midS)))
-    return I.exits(ctx, e, stop=_lvl_exit(e, e["a"], e["b"])[0])
+    e = I.from_bars(B, L, S, lo=dec("10:00"), hi=LAST, extra=dict(a=B.grid(midL), lb=B.grid(midS)))
+    return I.exits(ctx, e, stop=_lvl_exit(e, e["a"], e["lb"])[0])
 
 
 def _between_max(x, b0, b1, ok, is_max):
@@ -1460,8 +1460,8 @@ def s082(ctx, p):
     else:
         L, S = brkL, brkS
     e = I.from_bars(B, B.grid(L), B.grid(S), lo=dec("10:00"), hi=LAST, first="side",
-                    extra=dict(a=B.grid(lineH), b=B.grid(lineL)))
-    return I.exits(ctx, e, stop=_lvl_exit(e, e["a"], e["b"])[0])
+                    extra=dict(a=B.grid(lineH), lb=B.grid(lineL)))
+    return I.exits(ctx, e, stop=_lvl_exit(e, e["a"], e["lb"])[0])
 
 
 def _seen_since(brk, anchor):
@@ -1497,8 +1497,8 @@ def s083(ctx, p):
     L = B.grid(B.fc > top)
     S = B.grid(B.fc < bot)
     e = I.from_bars(B, I.turn_on(L, B), I.turn_on(S, B), lo=dec("09:45"), hi=LAST,
-                    extra=dict(t=B.grid(top), b=B.grid(bot)))
-    return I.exits(ctx, e, stop=_lvl_exit(e, e["b"], e["t"])[0])
+                    extra=dict(top=B.grid(top), bot=B.grid(bot)))
+    return I.exits(ctx, e, stop=_lvl_exit(e, e["bot"], e["top"])[0])
 
 
 @strat("S084")
@@ -1625,8 +1625,8 @@ def s089(ctx, p):
     up = (sh1 > sh2) & (sl1 > sl2)
     L = down & (B.fc > sh1) & (I.shift(B.fc) <= sh1)
     S = up & (B.fc < sl1) & (I.shift(B.fc) >= sl1)
-    e = I.from_bars(B, B.grid(L), B.grid(S), lo=dec("09:30"), hi=LAST, extra=dict(a=B.grid(sl1), b=B.grid(sh1)))
-    return I.exits(ctx, e, stop=_lvl_exit(e, e["a"], e["b"])[0])
+    e = I.from_bars(B, B.grid(L), B.grid(S), lo=dec("09:30"), hi=LAST, extra=dict(a=B.grid(sl1), lb=B.grid(sh1)))
+    return I.exits(ctx, e, stop=_lvl_exit(e, e["a"], e["lb"])[0])
 
 
 @strat("S090")
@@ -1650,8 +1650,8 @@ def s090(ctx, p):
     highG = np.where(st_g >= 0, _seg_max(B.fh, st_g, idx - 1), np.nan)
     L = (prr >= k) & (B.fc > oR)
     S = (pgr >= k) & (B.fc < oG)
-    e = I.from_bars(B, B.grid(L), B.grid(S), lo=4, hi=LAST, extra=dict(a=B.grid(lowR), b=B.grid(highG)))
-    return I.exits(ctx, e, stop=_lvl_exit(e, e["a"], e["b"])[0])
+    e = I.from_bars(B, B.grid(L), B.grid(S), lo=4, hi=LAST, extra=dict(a=B.grid(lowR), lb=B.grid(highG)))
+    return I.exits(ctx, e, stop=_lvl_exit(e, e["a"], e["lb"])[0])
 
 
 def _runlen(m):

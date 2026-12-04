@@ -29,6 +29,7 @@ def dec(hhmm: str) -> int:
 
 
 LAST = dec("14:30")      # 314: R218's last decision
+RESERVED = {"i", "t", "side", "b", "xrow"}   # an entry's own fields: no level may be stored under these names
 
 
 # ================================================================================================ the context
@@ -520,6 +521,7 @@ def from_bars(B: Bars, long, short, lo=dec("09:20"), hi=LAST, first="all", day_o
     i, b, sd = i[keep], b[keep], sd[keep]
     e = Ev(i, B.end[b], sd, b, (lo, hi))
     if extra:
+        assert not set(extra) & RESERVED, set(extra) & RESERVED
         for k, a in extra.items():
             a = np.asarray(a, float)
             e[k] = a[i, b] if a.ndim == 2 else a[i]
@@ -564,6 +566,7 @@ def from_minutes(ctx: Ctx, long, short, lo=dec("09:20"), hi=LAST, first="all", d
     i, r, sd = i[keep], r[keep], sd[keep]
     e = Ev(i, r, sd, None, (lo, hi))
     if extra:
+        assert not set(extra) & RESERVED, set(extra) & RESERVED
         for k, a in extra.items():
             a = np.asarray(a, float)
             e[k] = a[i, r] if a.ndim == 2 else a[i]
@@ -724,6 +727,7 @@ def breakout_next(ctx: Ctx, B: Bars, long, short, lvl_long, lvl_short, nbars=1, 
     fn = first_break if mode == "break" else first_touch
     fn(ctx.H, ctx.L, e["i"], r0.astype(np.int64), r1.astype(np.int64), lv, e["side"], out)
     ok = (out >= lo) & (out <= hi)
+    assert not set(extra or {}) & RESERVED
     ex = {k: np.asarray(a, float)[e["i"], e["b"]] for k, a in (extra or {}).items()}
     ex["sig_b"] = e["b"].astype(float)
     ex["lvl"] = lv

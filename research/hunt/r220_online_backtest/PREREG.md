@@ -308,3 +308,13 @@ Common to all:
 | S113 | RSI-SMA crossover + ADX + EMA option buy (ATM weekly, 25-30% stop) | yes | 2 x 9 = 18 | RSI14 crossing above its SMA9 (rsi_sma) on 15-minute bars with ADX14 rising (and > adx_min when set) and the close above EMA20 -> CE; mirror -> PE. 09:30-14:30. Grid: rsi_sma [[14, 9]], adx_min [null, 20]. |
 
 Total: 2196 variants.
+
+## Added after the run (4 Dec 2026, written after the results; nothing above was changed)
+
+- One code bug was found after the first full run: S083 (Darvas box) passed its box top to `from_bars` under the key `t`,
+  which overwrote the entries' own decision rows, so it took no trade. The key was renamed (`top` / `bot`); the rule did not
+  change. `r220ind.py` now refuses level names that clash with an entry's own fields, and `test_r220.py` has a Darvas test.
+  All 2,196 variants were re-run. Only S083's rows (and the q values, which share one BH pass) changed; the top 10 did not.
+  The first run's numbers are not used anywhere.
+- Five other strategies (S027, S081, S082, S089, S090) stored a level under the key `b` (the entry's bar). They never read
+  the bar afterwards, so their trades were right; the key was renamed for safety (same trades).
