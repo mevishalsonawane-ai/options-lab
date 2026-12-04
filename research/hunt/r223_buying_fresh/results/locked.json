@@ -1,0 +1,485 @@
+{
+ "read": "2026-12-04T20:56:03Z",
+ "sessions": [
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-23",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03"
+ ],
+ "variants": {
+  "F1 straddle RV10/VIX>=0.9 h1_s30": {
+   "n": 11,
+   "net2x": 15320,
+   "net1x": 15700
+  },
+  "F1 straddle RV10/VIX>=0.9 h1_s30t40": {
+   "n": 11,
+   "net2x": 15320,
+   "net1x": 15700
+  },
+  "F1 straddle RV10/VIX>=0.9 h2_s30": {
+   "n": 7,
+   "net2x": 17126,
+   "net1x": 17373
+  },
+  "F1 straddle RV10/VIX>=0.9 h2_s30t40": {
+   "n": 7,
+   "net2x": 17126,
+   "net1x": 17373
+  },
+  "F1 straddle RV10/VIX>=0.9 h3_s30": {
+   "n": 5,
+   "net2x": 4487,
+   "net1x": 4662
+  },
+  "F1 straddle RV10/VIX>=0.9 h3_s30t40": {
+   "n": 5,
+   "net2x": 4487,
+   "net1x": 4662
+  },
+  "F1 straddle RV10/VIX>=1.0 h1_s30": {
+   "n": 9,
+   "net2x": 18293,
+   "net1x": 18603
+  },
+  "F1 straddle RV10/VIX>=1.0 h1_s30t40": {
+   "n": 9,
+   "net2x": 18293,
+   "net1x": 18603
+  },
+  "F1 straddle RV10/VIX>=1.0 h2_s30": {
+   "n": 6,
+   "net2x": 21055,
+   "net1x": 21265
+  },
+  "F1 straddle RV10/VIX>=1.0 h2_s30t40": {
+   "n": 6,
+   "net2x": 21055,
+   "net1x": 21265
+  },
+  "F1 straddle RV10/VIX>=1.0 h3_s30": {
+   "n": 5,
+   "net2x": 16505,
+   "net1x": 16675
+  },
+  "F1 straddle RV10/VIX>=1.0 h3_s30t40": {
+   "n": 5,
+   "net2x": 16505,
+   "net1x": 16675
+  },
+  "F1 straddle RV10/VIX>=1.1 h1_s30": {
+   "n": 8,
+   "net2x": 10251,
+   "net1x": 10530
+  },
+  "F1 straddle RV10/VIX>=1.1 h1_s30t40": {
+   "n": 8,
+   "net2x": 10251,
+   "net1x": 10530
+  },
+  "F1 straddle RV10/VIX>=1.1 h2_s30": {
+   "n": 5,
+   "net2x": 13013,
+   "net1x": 13191
+  },
+  "F1 straddle RV10/VIX>=1.1 h2_s30t40": {
+   "n": 5,
+   "net2x": 13013,
+   "net1x": 13191
+  },
+  "F1 straddle RV10/VIX>=1.1 h3_s30": {
+   "n": 4,
+   "net2x": 8463,
+   "net1x": 8601
+  },
+  "F1 straddle RV10/VIX>=1.1 h3_s30t40": {
+   "n": 4,
+   "net2x": 8463,
+   "net1x": 8601
+  },
+  "F1 straddle VIX pct<=0.2 h1_s30": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F1 straddle VIX pct<=0.2 h1_s30t40": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F1 straddle VIX pct<=0.2 h2_s30": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F1 straddle VIX pct<=0.2 h2_s30t40": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F1 straddle VIX pct<=0.2 h3_s30": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F1 straddle VIX pct<=0.2 h3_s30t40": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F1 straddle HAR/VIX>=1.0 h1_s30": {
+   "n": 11,
+   "net2x": 8567,
+   "net1x": 8953
+  },
+  "F1 straddle HAR/VIX>=1.0 h1_s30t40": {
+   "n": 11,
+   "net2x": 8567,
+   "net1x": 8953
+  },
+  "F1 straddle HAR/VIX>=1.0 h2_s30": {
+   "n": 7,
+   "net2x": 4904,
+   "net1x": 5149
+  },
+  "F1 straddle HAR/VIX>=1.0 h2_s30t40": {
+   "n": 7,
+   "net2x": 4904,
+   "net1x": 5149
+  },
+  "F1 straddle HAR/VIX>=1.0 h3_s30": {
+   "n": 6,
+   "net2x": 5565,
+   "net1x": 5785
+  },
+  "F1 straddle HAR/VIX>=1.0 h3_s30t40": {
+   "n": 6,
+   "net2x": 5565,
+   "net1x": 5785
+  },
+  "F1 straddle HAR/VIX>=1.1 h1_s30": {
+   "n": 7,
+   "net2x": -1707,
+   "net1x": -1467
+  },
+  "F1 straddle HAR/VIX>=1.1 h1_s30t40": {
+   "n": 7,
+   "net2x": -1707,
+   "net1x": -1467
+  },
+  "F1 straddle HAR/VIX>=1.1 h2_s30": {
+   "n": 5,
+   "net2x": 1665,
+   "net1x": 1835
+  },
+  "F1 straddle HAR/VIX>=1.1 h2_s30t40": {
+   "n": 5,
+   "net2x": 1665,
+   "net1x": 1835
+  },
+  "F1 straddle HAR/VIX>=1.1 h3_s30": {
+   "n": 3,
+   "net2x": -6161,
+   "net1x": -6058
+  },
+  "F1 straddle HAR/VIX>=1.1 h3_s30t40": {
+   "n": 3,
+   "net2x": -6161,
+   "net1x": -6058
+  },
+  "F2 event straddle RBI x1": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F2 event straddle RBI x2": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F2 event straddle FOMC x1": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F2 event straddle FOMC x2": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F2 event straddle BE x1": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F2 event straddle BE x2": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F2 event straddle ALL x1": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F2 event straddle ALL x2": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F3 trend 10-day h2_i0": {
+   "n": 5,
+   "net2x": -504,
+   "net1x": -396
+  },
+  "F3 trend 10-day VIX<=median h2_i0": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F3 trend 10-day h2_i1": {
+   "n": 5,
+   "net2x": -842,
+   "net1x": -723
+  },
+  "F3 trend 10-day VIX<=median h2_i1": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F3 trend 10-day h4_i0": {
+   "n": 4,
+   "net2x": -6424,
+   "net1x": -6334
+  },
+  "F3 trend 10-day VIX<=median h4_i0": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F3 trend 10-day h4_i1": {
+   "n": 4,
+   "net2x": -7472,
+   "net1x": -7373
+  },
+  "F3 trend 10-day VIX<=median h4_i1": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F3 trend 20-day h2_i0": {
+   "n": 5,
+   "net2x": -504,
+   "net1x": -396
+  },
+  "F3 trend 20-day VIX<=median h2_i0": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F3 trend 20-day h2_i1": {
+   "n": 5,
+   "net2x": -842,
+   "net1x": -723
+  },
+  "F3 trend 20-day VIX<=median h2_i1": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F3 trend 20-day h4_i0": {
+   "n": 4,
+   "net2x": -6424,
+   "net1x": -6334
+  },
+  "F3 trend 20-day VIX<=median h4_i0": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F3 trend 20-day h4_i1": {
+   "n": 4,
+   "net2x": -7472,
+   "net1x": -7373
+  },
+  "F3 trend 20-day VIX<=median h4_i1": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F3 trend 55-day h2_i0": {
+   "n": 5,
+   "net2x": -504,
+   "net1x": -396
+  },
+  "F3 trend 55-day VIX<=median h2_i0": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F3 trend 55-day h2_i1": {
+   "n": 5,
+   "net2x": -842,
+   "net1x": -723
+  },
+  "F3 trend 55-day VIX<=median h2_i1": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F3 trend 55-day h4_i0": {
+   "n": 4,
+   "net2x": -6424,
+   "net1x": -6334
+  },
+  "F3 trend 55-day VIX<=median h4_i0": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F3 trend 55-day h4_i1": {
+   "n": 4,
+   "net2x": -7472,
+   "net1x": -7373
+  },
+  "F3 trend 55-day VIX<=median h4_i1": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F4 compression nr7 h1_s30": {
+   "n": 3,
+   "net2x": -4949,
+   "net1x": -4849
+  },
+  "F4 compression nr7 h2_s30": {
+   "n": 3,
+   "net2x": -11655,
+   "net1x": -11558
+  },
+  "F4 compression nr7 h3_s30": {
+   "n": 3,
+   "net2x": -10915,
+   "net1x": -10817
+  },
+  "F4 compression nr7in h1_s30": {
+   "n": 1,
+   "net2x": -844,
+   "net1x": -806
+  },
+  "F4 compression nr7in h2_s30": {
+   "n": 1,
+   "net2x": -4342,
+   "net1x": -4306
+  },
+  "F4 compression nr7in h3_s30": {
+   "n": 1,
+   "net2x": -4342,
+   "net1x": -4306
+  },
+  "F4 compression rvlow h1_s30": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F4 compression rvlow h2_s30": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F4 compression rvlow h3_s30": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F6 tail weekly put_d8_3x": {
+   "n": 3,
+   "net2x": -6173,
+   "net1x": -6113
+  },
+  "F6 tail weekly put_d8_5x": {
+   "n": 3,
+   "net2x": -6173,
+   "net1x": -6113
+  },
+  "F6 tail weekly put_d10_3x": {
+   "n": 3,
+   "net2x": -5032,
+   "net1x": -4974
+  },
+  "F6 tail weekly put_d10_5x": {
+   "n": 3,
+   "net2x": -5032,
+   "net1x": -4974
+  },
+  "F6 tail weekly strangle_d8_3x": {
+   "n": 3,
+   "net2x": -5982,
+   "net1x": -5872
+  },
+  "F6 tail weekly strangle_d8_5x": {
+   "n": 3,
+   "net2x": -5982,
+   "net1x": -5872
+  },
+  "F6 tail weekly strangle_d10_3x": {
+   "n": 3,
+   "net2x": -5831,
+   "net1x": -5734
+  },
+  "F6 tail weekly strangle_d10_5x": {
+   "n": 3,
+   "net2x": -5831,
+   "net1x": -5734
+  },
+  "F6 tail calm put_d8_3x": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F6 tail calm put_d8_5x": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F6 tail calm put_d10_3x": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F6 tail calm put_d10_5x": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F6 tail calm strangle_d8_3x": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F6 tail calm strangle_d8_5x": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F6 tail calm strangle_d10_3x": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  },
+  "F6 tail calm strangle_d10_5x": {
+   "n": 0,
+   "net2x": 0,
+   "net1x": 0
+  }
+ }
+}
