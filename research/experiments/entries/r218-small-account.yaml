@@ -1,0 +1,62 @@
+id: r218-small-account
+title: 'R218: a strategy for a small account (1 lot, NIFTY + SENSEX options): ORB, first-hour momentum, VWAP proxy, previous-day break, and R51 / R72 re-cut, under a Rs 2,000 daily cap and 2 trades a day'
+family: patterns-indicators
+date: '2026-12-04'
+doc: research/hunt/r218_small_account/visual/r218.html
+hypothesis: 'Boss, 4 Dec 2026 ("Yes, start the search"), after losing about half of a Rs 46,000 - 50,000 live account: one of four intraday index-signal families (opening-range breakout, first-hour
+  momentum / trend day, VWAP reclaim / reject, previous-day high / low break), or R51 / R72 re-cut, traded at 1 lot on NIFTY / SENSEX ATM or 1-ITM options with a premium stop, a time stop and a lock or
+  target, one position at a time, at most 2 trades a day and a Rs 2,000 daily loss cap, makes money at 2x in every calendar year 2021 - 2026, in every walk-forward block, with a Rs 50,000 ruin chance
+  (touching Rs 25,000) under 10%, sign-flip and twin p < 0.05, BH q < 0.10 over 272 variants, profitable neighbours and a clean look-ahead scramble.'
+data_version: 'R186 clean day stores (index 2 Sep 2024 - 13 Nov 2026, options 21 Nov 2024 - 13 Nov 2026) and R211 U unseen stores (index and NIFTY options 2 Aug 2021 - 19 Nov 2024, SENSEX options only
+  from 15 May 2023), packed by r218data.py into ~/.cache/iraalgo/r218 (outside git); family 5 rows: R209 G / R210 (R51) and R211 C / R211 U (R72), NIFTY and SENSEX only. Liquidity 15+5 has no NIFTY
+  / SENSEX rows (not applicable). The four current strategies: R217''s baselines and unseen rows (R214 S0 / R207 engine).'
+period:
+  design: 'D 21 Nov 2024 - 30 Jun 2025; walk-forward W1 Jul - Sep 2025, W2 Oct - Dec 2025, W3 1 Jan - 15 May 2026 (picks on earlier days only, 5-day embargo)'
+  holdout: 'H 16 May - 13 Nov 2026 plus unseen U 2 Aug 2021 - 19 Nov 2024, read once for the five finalists and their neighbours after results/UNSEEN_READ (2026-12-04T17:46:28Z)'
+instruments:
+- NIFTY
+- SENSEX
+features:
+- 'signal source: the index (NIFTY / SENSEX 1-minute bars and 5-minute bars built from them): opening range of 15 / 30 minutes; the move from the open and the position in the day''s range at 10:15 /
+  11:15; a TWAP proxy of the typical price (the index has no volume); the previous session''s high / low; R51 / R72''s own entries. The option (ATM or 1-ITM at the decision minute) is only bought;
+  stops, locks, targets on its premium'
+model_or_rule: 'Families 1-4: 4 entries x strike {ATM, 1-ITM} x stop {-20%, -30%} x profit {rupee step lock +1,000 -> +500, steps 500; target +40%} x time stop {60, 120 min} = 64 each; family 5: R51
+  and R72 x stop x profit x time = 16; 272 in all. Account rules in every variant: 1 lot, one position at a time, max 2 trades a day, no new entry after -Rs 2,000 realised, no expiry-day entry, no
+  entry after 14:30, square-off 15:15.'
+settings: research/hunt/r218_small_account/PREREG.md; 2x = R186 SLIP2 (1.001 / 0.999 / 0.998, 2 x the half-spread ticks), 1x = SLIP1; dated Zerodha charges (BSE rates for SENSEX); whole lots; dated lot sizes
+prereg: research/hunt/r218_small_account/PREREG.md
+variants_tried: 272
+results:
+  summary: 'Nothing passed. Search (D + W, 21 Nov 2024 - 15 May 2026, 2x): profitable variants ORB 0 / 64, momentum 0 / 64, VWAP 9 / 64, previous-day break 14 / 64, R51 / R72 re-cut 12 / 16; lowest
+    sign-flip p 0.032 (R72 re-cut), every BH q 1.00. Finalists, all years Aug 2021 - Nov 2026 at 2x (trades, win, net, worst trade, worst month, max DD, Rs 50k ruin): ORB 15-min 1m-close ATM -30%
+    lock 120 min 1,187, 56.1%, -Rs 98,013, -5,983, -17,082 (Jun 2025), 1,15,046, 97.8%; momentum 11:15 0.5% ATM -30% target 120 min 264, 48.1%, +Rs 7,735, -6,521, -14,164 (Apr 2026), 26,465, 34.6%;
+    VWAP proxy M30 to 14:00 ATM -20% lock 60 min 459, 45.1%, -Rs 29,600, -3,595, -5,536 (Feb 2022), 55,847, 70.7%; previous-day break 0.1% 5m 1-ITM -20% target 120 min 704, 39.9%, -Rs 66,152,
+    -3,771, -17,520 (May 2026), 76,989, 92.1%; R72 re-cut -30% target 120 min 1,104, 46.7%, +Rs 56,588, -9,644, -22,552 (May 2026), 88,192, 55.5%. Per year 2x 2021 / 22 / 23 / 24 / 25 / 26: ORB
+    -11,278 / -1,904 / -30,092 / -30,297 / -21,850 / -2,591; momentum +1,478 / -3,822 / -2,012 / +2,567 / +13,624 / -4,099; VWAP -9,036 / -17,036 / -9,735 / -6,447 / -9,769 / +22,422; previous-day
+    -26,615 / -15,950 / -5,234 / -19,367 / +17,468 / -16,454; R72 re-cut -3,569 / -15,792 / -20,152 / -7,639 / +42,915 / +60,824. The current four (main window as built + 2021-24 exit-only, 2x): R51
+    V3 5,255 trades 55.4% -Rs 2,30,396 ruin 98.5%; R72 combo 4,231 56.4% +Rs 10,05,674 ruin 49.2% (2021-24 -Rs 3,52,669); Liquidity K75 1,816 60.2% +Rs 1,39,154 ruin 24.1%; R52 (Nov 2024 - Nov 2026
+    only) 1,036 74.2% +Rs 1,98,801 ruin 26.8%.'
+  costs: R206 / R29 engine (fill at the next minute's open x FB plus half-spread ticks from volume; stops on the low x FST less 2 x ticks), 2x SLIP2 primary, 1x SLIP1, dated charges, brokerage once per order, whole lots
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'fail: at 2x over Aug 2021 - Nov 2026 only momentum (+Rs 7,735, 264 trades) and the R72 re-cut (+Rs 56,588, 1,104) are positive; ORB -98,013 (1,187), VWAP proxy -29,600 (459), previous-day
+    -66,152 (704); at 1x ORB -79,858, momentum +10,863, VWAP -23,238, previous-day -57,259, R72 re-cut +70,358'
+  walk_forward: 'fail: per-block picks at 2x W1 / W2 / W3: ORB -6,756 / -19,321 / -14,833; momentum +856 / -3,611 / -10,328; VWAP -11,886 / +598 / -1,477; previous-day -5,638 / -3,492 / +198; R72
+    re-cut +1,727 / +8,615 / +45,650 (the only one profitable in every block). Read once: holdout H ORB +2,452 (124), momentum +6,229 (26), VWAP +13,497 (43), previous-day -16,652 (60), R72 re-cut
+    +15,174 (103); unseen 2021-24 ORB -64,436 (702), momentum +1,775 (150), VWAP -49,295 (274), previous-day -70,241 (431), R72 re-cut -71,698 (703, lost in 2021, 2022, 2023 and 2024). No finalist
+    profitable in every calendar year.'
+  monte_carlo: 'fail: robust.mc_days on all 1,308 trading days (no-trade days 0), Rs 50,000 start, chance of touching Rs 25,000 at 2x: ORB 97.8%, momentum 34.6%, VWAP 70.7%, previous-day 92.1%, R72
+    re-cut 55.5% (bar < 10%); current four 98.5% / 49.2% / 24.1% / 26.8% (R51 V3 / R72 combo / Liquidity K75 / R52)'
+  permutation: 'fail: day sign-flip p (D + W) ORB 0.86, momentum 0.51, VWAP 0.36, previous-day 0.28, R72 re-cut 0.032; 200 random-entry twins (same day and index, random minute in the window, random
+    side, same exit): p 0.31 / 0.41 / 0.080 / 0.15 / 0.005; only the R72 re-cut is under 0.05 on both, and it fails BH'
+  overfitting: 'fail: 272 variants in one BH pass, every q 1.00 (bar 0.10); neighbours at 2x on D + W fail for every finalist but the R72 re-cut, and its three neighbours lose on H + U (-27,279 /
+    -1,15,749 / -33,542)'
+  lookahead: 'pass: robust.scramble_guard on every family''s scan, index minutes after the decision replaced by noise: 0 of 1,200 changed (300 per family); fills from the next minute''s open, never the
+    signal close; test_r218.py 22 pass (simulator equal to r206sim at SLIP1 on 1,200 random paths, scans scramble-guarded, a leaky control caught, walk rules, loaders refuse H / U before the flag)'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: no candidate passes; nothing goes to the app or a shadow switch'
+notes: 'Research only, nothing in the app changes. Data limits: SENSEX options cannot be priced before 15 May 2023 (NIFTY only then); Liquidity 15+5 has no NIFTY / SENSEX signals, so family 5 is R51
+  and R72 only; the index has no volume, so "VWAP" is a TWAP proxy. H and 2021-24 were locked for R218''s rules but read before by other studies (R186 - R217, R198, R210, R211 U, R213 U; R29 X1 mined
+  2021-24). The comparison with the current four is not like for like: they trade all five indices with their own gates and lots on the main window and are exit-only at 1 lot on 2021-24. The
+  plain index-signal families lose at 2x mainly through costs and theta on 1-lot ATM / 1-ITM buys; the one family-5 re-cut that held on 2025-26 lost every year 2021-24.'
