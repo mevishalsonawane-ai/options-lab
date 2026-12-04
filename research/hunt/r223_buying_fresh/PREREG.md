@@ -159,3 +159,24 @@ candidate for a paper arm / shadow switch only, never for live use.
 
 `results/` (summary JSON, every variant at 1x / 2x on both layers, per-year, walk-forward, M0), `visual/r223.html`,
 `research/experiments/entries/r223-buying-fresh.yaml` with the `validation:` block.
+
+## Amendment A (4 Dec 2026, after the first run, before any amended number)
+
+The first run (kept as it ran in `results/original_calendar_clock/`) priced the proxy with CALENDAR time to expiry. Its
+proxy straddles made Rs 9 - 36 lakh while the same rules on real option prices lost in almost every variant, and M0 showed
+realised volatility BELOW VIX in every year and every state. The cause is the clock, not the rules: with calendar time a
+09:17 -> 15:20 hold is charged a quarter of a calendar day of variance, while the market charges (and the index delivers)
+most of a whole trading day's variance in those hours; overnight and weekends are charged too much. The calendar-clock proxy
+therefore hands a same-day option buyer free variance. Its numbers are reported as they came, labelled "biased (calendar
+clock)", and are NOT used for any pass.
+
+The amended proxy (the only change; rules, grid, costs and the bar are unchanged):
+- **Trading-time clock**: variance time to 15:30 on the expiry session = f x (1 - g) + m, in sessions, / 252 years, where f
+  = the share of today's session still to run (minutes to 15:30 / 375), m = the number of sessions after today up to and
+  including the expiry session (each a full overnight + day), and g = the share of a session's variance that arrives
+  overnight, measured once on NIFTY's daily bars 2009 - 2023 (mean squared open gap / mean squared close-to-close return;
+  index only, no option, no rule).
+- k(DTE) and the skew are measured again under this clock, on the same Apr - Dec 2024 real data, by the same method.
+- A new diagnostic: for every structure, the same entry sessions priced on both layers in Apr 2024 - Apr 2026: the
+  correlation of the per-trade net and the mean difference (proxy - real), for both clocks. It says how far the proxy can be
+  trusted; it chooses nothing.
