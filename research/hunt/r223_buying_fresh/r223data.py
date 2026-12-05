@@ -154,5 +154,113 @@ def check():
         print("real", len(r.days), r.days[0], r.days[-1], "contracts", len(r.keys))
 
 
+
+
+# ------------------------------------------------------------------------------------------------ the Drive lake (Amendment B)
+LAKE = C / "lake"
+
+
+def _lake_opt_files(kind):
+    fs = sorted((LAKE / "options_rolling_1m").glob(f"opt_NIFTY_{kind}_20*.parquet"))
+    return fs
+
+
+def lake_index():
+    """NIFTY and VIX 1-minute bars from the lake (2021 - 13 Nov 2026; the 2026 part file and the gap file joined)."""
+    def read(pat):
+        fs = sorted((LAKE / "index_1m").glob(pat)) + sorted((LAKE / "dhan" / "NIFTY").glob("index_1m_NIFTY_2026_gap*"))
+        return fs
+
+    out = {}
+    for nm, pat in (("NIFTY", "index_1m_NIFTY_202*.parquet"), ("INDIAVIX", "index_1m_INDIAVIX_202*.parquet")):
+        fs = sorted((LAKE / "index_1m").glob(pat))
+        if nm == "NIFTY":
+            fs += sorted((LAKE / "dhan" / "NIFTY").glob("index_1m_NIFTY_2026_gap*"))
+        d = pd.concat([pd.read_parquet(f) for f in fs], ignore_index=True)
+        d["ts"] = pd.to_datetime(d.ts).dt.tz_localize(None) if getattr(d.ts.dt, "tz", None) is not None else d.ts
+        d = d.drop_duplicates("ts", keep="last").sort_values("ts")
+        out[nm] = d
+    return out
+
+
+def pack_lake(kind: str):
+    """lake_<kind>.npz in the same layout as real.npz (keys: day i, expiry ordinal 0 = not yet assigned, right, strike).
+    The rolling rows are regrouped by (day, side, strike); the expiry is assigned afterwards (assign_expiry)."""
+    ix = lake_index()
+    n = ix["NIFTY"]
+    n = n[n.ts >= "2021-08-02"]
+    n["day"] = n.ts.dt.date
+    days = sorted(n.day.unique())
+    di = {d: i for i, d in enumerate(days)}
+    nd = len(days)
+
+    def row(ts):
+        return ((ts.dt.hour * 60 + ts.dt.minute) - (9 * 60 + 15)).to_numpy()
+
+    idx = np.full((nd, 4, N), np.nan)
+    r = row(n.ts)
+    ok = (r >= 0) & (r < N)
+    ii = n.day.map(di).to_numpy()[ok]
+    for k, col in enumerate(("open", "high", "low", "close")):
+        idx[ii, k, r[ok]] = n[col].to_numpy(float)[ok]
+    v = ix["INDIAVIX"]
+    v = v.assign(day=v.ts.dt.date)
+    v = v[v.day.isin(di)]
+    vix = np.full((nd, N), np.nan)
+    r = row(v.ts)
+    ok = (r >= 0) & (r < N)
+    vix[v.day.map(di).to_numpy()[ok], r[ok]] = v.close.to_numpy(float)[ok]
+    fs = _lake_opt_files(kind)
+    if kind == "WEEK":
+        fs += sorted((LAKE / "dhan" / "NIFTY").glob("opt_NIFTY_WEEK_2026_gap*"))
+    keys, P = [], []
+    for f in fs:
+        o = pd.read_parquet(f, columns=["side", "open", "high", "low", "close", "volume", "strike", "ts"])
+        o["ts"] = pd.to_datetime(o.ts).dt.tz_localize(None)
+        o["day"] = o.ts.dt.date
+        o = o[o.day.isin(di)]
+        o["r"] = row(o.ts)
+        o = o[(o.r >= 0) & (o.r < N)].drop_duplicates(["day", "side", "strike", "r"])
+        for (d, s, k), g in o.groupby(["day", "side", "strike"], sort=True, observed=True):
+            a = np.full((5, N), np.nan, np.float32)
+            rr = g.r.to_numpy()
+            for c, col in enumerate(("open", "high", "low", "close", "volume")):
+                a[c, rr] = g[col].to_numpy(float)
+            keys.append((di[d], 0, 0 if s == "C" else 1, float(k)))
+            P.append(a)
+        print(kind, f.name, len(keys), flush=True)
+    keys = np.array(keys)
+    order = np.lexsort((keys[:, 3], keys[:, 2], keys[:, 0]))
+    np.savez_compressed(C / f"lake_{kind}.npz", days=np.array([d.toordinal() for d in days]), idx=idx, vix=vix,
+                        keys=keys[order], P=np.stack(P)[order])
+    print("packed lake", kind, nd, "days", len(keys), "contracts", days[0], days[-1], flush=True)
+
+
+class LakeReal(Real):
+    """A lake series packed by pack_lake, with each day's expiry assigned from a calendar: exp_of_day[i] (date)."""
+
+    def __init__(self, kind: str, exp_of_day: dict):
+        z = np.load(C / f"lake_{kind}.npz")
+        self.days = [date.fromordinal(int(o)) for o in z["days"]]
+        self.idx, self.vix, self.P = z["idx"], z["vix"], z["P"]
+        keys = z["keys"].copy()
+        for j in range(len(keys)):
+            keys[j, 1] = exp_of_day[self.days[int(keys[j, 0])]].toordinal()
+        self.keys = keys
+        self.lut = {(int(a), int(b), int(c), float(d)): j for j, (a, b, c, d) in enumerate(self.keys)}
+        self.expiries = {}
+        for a, b in self.keys[:, :2]:
+            self.expiries.setdefault(int(a), set()).add(int(b))
+        self.expiries = {i: sorted(v) for i, v in self.expiries.items()}
+
+    def series(self, i: int):
+        """The day's series (as assigned); None when it expires today (nothing in this layer can be held past today)."""
+        e = self.expiries.get(i)
+        if not e:
+            return None
+        t = self.days[i].toordinal()
+        return e[0] if e[0] > t else None
+
+
 if __name__ == "__main__":
-    {"pack": pack, "check": check}[sys.argv[1]]()
+    {"pack": pack, "check": check, "lake_week": lambda: pack_lake("WEEK"), "lake_month": lambda: pack_lake("MONTH")}[sys.argv[1]]()

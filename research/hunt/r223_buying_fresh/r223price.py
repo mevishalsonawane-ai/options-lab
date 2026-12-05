@@ -109,14 +109,18 @@ class Calib:
         self.k = {int(a): float(b) for a, b in k.items()}
         self.sx, self.sp, self.sc = np.asarray(skew_x), np.asarray(skew_put), np.asarray(skew_call)
 
-    def kf(self, dte_days: int) -> float:
+    def kf(self, dte_days: int, monthly: bool = False) -> float:
+        if monthly and dte_days >= 9:                      # Amendment B: monthly buckets 9-15, 16-25, 26-35+
+            b = 15 if dte_days <= 15 else (25 if dte_days <= 25 else 35)
+            if b in self.k:
+                return self.k[b]
         d = int(min(max(dte_days, 1), 8))
         while d not in self.k and d < 8:
             d += 1
         return self.k.get(d, float(np.median(list(self.k.values()))))
 
-    def sigma(self, vix, S, K, T, dte_days, right):
-        atm = vix / 100.0 * self.kf(dte_days)
+    def sigma(self, vix, S, K, T, dte_days, right, monthly=False):
+        atm = vix / 100.0 * self.kf(dte_days, monthly)
         x = log(K / S) / (atm * sqrt(T))
         tab = self.sp if K < S else self.sc
         f = float(np.interp(x, self.sx, tab))
@@ -210,9 +214,10 @@ def charges(buy: bool, px: float, qty: float, day: date) -> float:
 class ProxyMarket:
     """Prices from Black-Scholes on the daily bars. leg price at entry: index open, VIX(t-1); at 15:20: close, VIX(t)."""
 
-    def __init__(self, D, calib: Calib, exp_dates):
+    def __init__(self, D, calib: Calib, exp_dates, monthly=False):
         self.D, self.cal = D, calib
         self.exp_dates = exp_dates
+        self.monthly = monthly
 
     def expiry_for(self, t: int, min_session_date: date | None = None, strictly_after=True):
         d = self.D.days[t]
@@ -229,14 +234,14 @@ class ProxyMarket:
         day = self.D.days[t]
         S = self.D.o[t]
         T = t_years(day, exp_d, MIN_OPEN)
-        sig = self.cal.sigma(self.D.vix[t - 1], S, K, T, (exp_d - day).days, rt)
+        sig = self.cal.sigma(self.D.vix[t - 1], S, K, T, (exp_d - day).days, rt, self.monthly)
         return bs(S, K, T, sig, rt), 1.0
 
     def leg_mark(self, s, exp_d, rt, K):
         day = self.D.days[s]
         S = self.D.c[s]
         T = t_years(day, exp_d, MIN_EXIT)
-        sig = self.cal.sigma(self.D.vix[s], S, K, T, (exp_d - day).days, rt)
+        sig = self.cal.sigma(self.D.vix[s], S, K, T, (exp_d - day).days, rt, self.monthly)
         return bs(S, K, T, sig, rt), 1.0
 
 
@@ -293,20 +298,18 @@ class RealMarket:
             px, tk, p = self._px(i, exp_d, rt, K, R_EXIT, 65.0)
             if np.isfinite(px):
                 return px, tk
-        # missing: the last close before 15:20 that day, else the last close of an earlier day (priced against us)
+        # missing (Amendment C): intrinsic value on the 15:20 index - no time value, priced against the buyer
         self.missing_exit += 1
-        for back in range(0, 6):
-            j = self.ri(s - back) if s - back >= 0 else None
-            if j is None:
-                continue
-            p = self.R.path(j, exp_d.toordinal(), rt, K)
-            if p is None:
-                continue
-            c = p[3, :R_EXIT]
-            ok = np.nonzero(np.isfinite(c))[0]
-            if len(ok):
-                return float(c[ok[-1]]), 4.0
-        return 0.0, 4.0
+        S = np.nan
+        if i is not None:
+            S = self.R.idx[i, 0, R_EXIT]
+            if not np.isfinite(S):
+                c = self.R.idx[i, 3, :R_EXIT]
+                ok = np.nonzero(np.isfinite(c))[0]
+                S = c[ok[-1]] if len(ok) else np.nan
+        if not np.isfinite(S):
+            S = self.D.c[s]
+        return float(max(S - K, 0.0) if rt == 0 else max(K - S, 0.0)), 4.0
 
 
 # ------------------------------------------------------------------------------------------------ one trade
@@ -329,6 +332,16 @@ def trade(M, D, t, legs_off, hold, stop, target, exp_rule="before", qty=65.0, pr
         while cap + 1 < len(days) and days[cap + 1] < ed:
             cap += 1
         last = min(t + hold - 1, cap)
+    elif exp_rule[0] == "month":
+        # Amendment B (F7): the near-month series, only when its expiry session is >= hold + 3 sessions after entry
+        ed = M.expiry_for(t)
+        if ed is None:
+            return None
+        import bisect
+        n_after = bisect.bisect_right(days, ed) - (t + 1) if ed <= days[-1] else 10 ** 6
+        if n_after < hold + 3:
+            return None
+        last = t + hold - 1
     else:
         xs = exp_rule[1]
         if xs >= len(days):

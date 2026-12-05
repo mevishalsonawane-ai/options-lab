@@ -88,8 +88,46 @@ def variants():
     return V
 
 
+def structures_f7():
+    """Amendment B: monthly-option structures (rule 'month')."""
+    S = {}
+    for h in (5, 10):
+        S[f"MDIR_c_h{h}"] = ([(0, 0)], h, 0.35, 0.60, "month")
+        S[f"MDIR_p_h{h}"] = ([(1, 0)], h, 0.35, 0.60, "month")
+        S[f"MSTR_h{h}"] = ([(0, 0), (1, 0)], h, 0.30, None, "month")
+    return S
+
+
+def variants_all():
+    """The 93 of PREREG section 4 plus F7's 10 (Amendment B)."""
+    V = variants()
+    F7 = []
+    for ni, n in enumerate((20, 55)):
+        for hi, h in enumerate((5, 10)):
+            F7.append(dict(fam="F7", p=dict(kind="trend", n=n), struct=(f"MDIR_c_h{h}", f"MDIR_p_h{h}"),
+                           axes=dict(kind="trend", n=ni, hold=hi)))
+    for kk, th in (("rv", 1.0), ("pct", 0.20)):
+        for hi, h in enumerate((5, 10)):
+            F7.append(dict(fam="F7", p=dict(kind="vol", trigger=(kk, th)), struct=f"MSTR_h{h}",
+                           axes=dict(kind=f"vol-{kk}", hold=hi)))
+    for si, sma in enumerate((False, True)):
+        F7.append(dict(fam="F7", p=dict(kind="drift", sma=sma), struct="MDIR_c_h10", axes=dict(kind="drift", sma=si)))
+    for j, v in enumerate(F7):
+        v["id"] = len(V) + j
+        v["name"] = name(v)
+    return V + F7
+
+
 def name(v):
     f, p = v["fam"], v["p"]
+    if f == "F7":
+        s = v["struct"] if isinstance(v["struct"], str) else v["struct"][0].replace("MDIR_c", "MDIR")
+        if p["kind"] == "trend":
+            return f"F7 monthly trend {p['n']}-day {s.replace('MDIR_', '')}"
+        if p["kind"] == "vol":
+            k, th = p["trigger"]
+            return f"F7 monthly straddle {'RV10/VIX>=' if k == 'rv' else 'VIX pct<='}{th} {s.replace('MSTR_', '')}"
+        return f"F7 monthly drift call{' above 200-day' if p['sma'] else ' always'} {s.replace('MDIR_', '')}"
     s = v["struct"] if isinstance(v["struct"], str) else v["struct"][0].replace("DIR_c", "DIR")
     if f == "F1":
         k, th = p["trigger"]
@@ -144,15 +182,15 @@ def now():
 
 
 # ------------------------------------------------------------------------------------------------ tables
-def build_tables(D, M, ts, proxy, qty_fn=None):
+def build_tables(D, M, ts, proxy, qty_fn=None, structs=None):
     """For every structure and every candidate entry session t in ts: the trade (or None)."""
     T = {}
-    for k, (legs, hold, stop, tgt, rule) in structures().items():
+    for k, (legs, hold, stop, tgt, rule) in (structs or structures()).items():
         rows = {}
         for t in ts:
             if t < 1:
                 continue
-            er = rule if rule == "before" else ("event", t + rule[1])
+            er = rule if rule == "before" else (("month", hold) if rule == "month" else ("event", t + rule[1]))
             q = 65.0 if qty_fn is None else qty_fn(t)
             r = RP.trade(M, D, t, legs, hold if hold else 1, stop, tgt, er, qty=q, proxy=proxy)
             if r is not None:
@@ -535,5 +573,173 @@ def locked():
     print(json.dumps(out, indent=1)[:2000])
 
 
+LAKE_OUT = OUT / "lake"
+
+
+def weekly_expiry_map(days_lake):
+    """Lake weekly series expiry per day: the synthetic weekly calendar with the two Diwali weeks moved off the Muhurat
+    session (2021-11-04 -> 11-03, 2025-10-21 -> 10-20), checked against the price roll (calib step of Amendment B)."""
+    ex = RS.expiry_dates(days_lake)
+    fix = {date(2021, 11, 4): date(2021, 11, 3), date(2025, 10, 21): date(2025, 10, 20)}
+    ex = sorted({fix.get(e, e) for e in ex})
+    out = {}
+    for d in days_lake:
+        out[d] = min(e for e in ex if e >= d)
+    return out
+
+
+def monthly_expiry_map(days_lake):
+    """Lake monthly series expiry per day: the price-roll dates (detected_exp_MONTH.npy), then the synthetic calendar."""
+    det = sorted(date.fromordinal(int(o)) for o in np.load(CACHE / "detected_exp_MONTH.npy"))
+    syn = [e for e in RS.monthly_expiry_dates(days_lake) if e > det[-1]]
+    ex = det + syn
+    return {d: min(e for e in ex if e >= d) for d in days_lake}
+
+
+def calib_month(LM, D):
+    """k(DTE) for the monthly buckets, measured on the lake's monthly series Apr - Dec 2024 (trading clock)."""
+    use_trading_clock(D)
+    prev = {D.days[i]: D.vix[i - 1] for i in range(1, len(D.days))}
+    b = {15: [], 25: [], 35: []}
+    for i, day in enumerate(LM.days):
+        if not (date(2024, 4, 1) <= day <= date(2024, 12, 31)):
+            continue
+        e = LM.series(i)
+        if e is None:
+            continue
+        ed = date.fromordinal(e)
+        dte = (ed - day).days
+        if dte < 9:
+            continue
+        key = 15 if dte <= 15 else (25 if dte <= 25 else 35)
+        for row, minute in ((RP.R_ENTRY, RP.MIN_OPEN), (364, 15 * 60 + 19)):
+            S = LM.idx[i, 3, row]
+            vx = LM.vix[i, row] if np.isfinite(LM.vix[i, row]) else prev.get(day, np.nan)
+            if not (np.isfinite(S) and np.isfinite(vx)):
+                continue
+            T = RP.t_years(day, ed, minute + 1)
+            K0 = round(S / 50) * 50
+            ivs = []
+            for rt in (0, 1):
+                p = LM.path(i, e, rt, K0)
+                if p is not None and np.isfinite(p[3, row]):
+                    ivs.append(RP.implied(p[3, row], S, K0, T, rt))
+            ivs = [x for x in ivs if np.isfinite(x)]
+            if len(ivs) == 2:
+                b[key].append(float(np.mean(ivs)) / (vx / 100.0))
+    return {k: float(np.median(v)) for k, v in b.items() if len(v) >= 10}, {k: len(v) for k, v in b.items()}
+
+
+def runB():
+    """Amendment B: the 103 variants on the proxy and on the Drive lake (weekly 2021 - 13 Nov 2026, monthly to 19 Oct)."""
+    t0 = datetime.now()
+    D = RD.Daily()
+    g = use_trading_clock(D)
+    F = RS.Features(D)
+    days = D.days
+    cal = load_calib()
+    z = np.load(CACHE / "lake_WEEK.npz")
+    ldays = [date.fromordinal(int(o)) for o in z["days"]]
+    LW = RD.LakeReal("WEEK", weekly_expiry_map(ldays))
+    LM = RD.LakeReal("MONTH", monthly_expiry_map(ldays))
+    km, kn = calib_month(LM, D)
+    cal.k.update(km)
+    LAKE_OUT.mkdir(parents=True, exist_ok=True)
+    (LAKE_OUT / "calib_month.json").write_text(json.dumps(dict(k_month=km, n=kn, window="2024-04-01..2024-12-31"), indent=1))
+    V = variants_all()
+    PM = RP.ProxyMarket(D, cal, RS.expiry_dates(days))
+    PMm = RP.ProxyMarket(D, cal, RS.monthly_expiry_dates(days), monthly=True)
+    MW, MM = RP.RealMarket(D, LW), RP.RealMarket(D, LM)
+    p_ts = [i for i, d in enumerate(days) if d >= P_START and np.isfinite(D.vix[i - 1])]
+    l_ts = [i for i, d in enumerate(days) if LW.days[0] <= d <= LW.days[-1] and d in MW.pos]
+    S7 = structures_f7()
+    TP = build_tables(D, PM, p_ts, True)
+    TP.update(build_tables(D, PMm, p_ts, True, structs=S7))
+    TL = build_tables(D, MW, l_ts, False)
+    TL.update(build_tables(D, MM, l_ts, False, structs=S7))
+    TLd = build_tables(D, MW, l_ts, False, qty_fn=lambda t: RD.dated_lot(days[t]))
+    TLd.update(build_tables(D, MM, l_ts, False, qty_fn=lambda t: RD.dated_lot(days[t]), structs=S7))
+    diag = proxy_vs_real(TP, TL)
+    miss = {k: dict(trades=len(v), with_missing_mark=sum(1 for r in v.values() if r["miss"] > 0)) for k, v in TL.items()}
+    p_set, l_set = set(p_ts), set(l_ts)
+    p_lo, p_hi = P_START, RD.DESIGN_END
+    l_lo, l_hi = LW.days[0], LW.days[-1]
+    l_h = len([d for d in days if l_lo <= d <= l_hi])
+    res, trades_p, trades_l = {}, {}, {}
+    for v in V:
+        enter, side = RS.decide(v["fam"], v["p"], F)
+        tp = walk(enter, side, v["struct"], TP, p_set)
+        tl = walk(enter, side, v["struct"], TL, l_set)
+        tld = walk(enter, side, v["struct"], TLd, l_set)
+        trades_p[v["id"]], trades_l[v["id"]] = tp, tl
+        lo = date(2021, 8, 1) if v["fam"] == "F2" else p_lo
+        res[v["id"]] = dict(id=v["id"], fam=v["fam"], name=v["name"],
+                            proxy2x=summarise(tp, days, lo, p_hi, horizon=1250),
+                            proxy1x=summarise(tp, days, lo, p_hi, cost="net1x"),
+                            lake2x=summarise(tl, days, l_lo, l_hi, horizon=l_h),
+                            lake1x=summarise(tl, days, l_lo, l_hi, cost="net1x"),
+                            lake2x_dated=summarise(tld, days, l_lo, l_hi, cost="net2x"))
+        print(v["id"], v["name"], res[v["id"]]["proxy2x"].get("net"), res[v["id"]]["lake2x"].get("net"), flush=True)
+    for v in V:
+        r2 = res[v["id"]]["proxy2x"]
+        if r2["n"] == 0:
+            r2["twin_p"], r2["twin_median"] = 1.0, 0
+            continue
+        ts = p_ts if v["fam"] != "F2" else [t for t in p_ts if days[t] >= date(2021, 8, 1)]
+        r2["twin_p"], r2["twin_median"] = twins_p(v, TP, ts, r2["n"], r2["net"], D)
+        l2 = res[v["id"]]["lake2x"]
+        if l2["n"]:
+            l2["twin_p"], l2["twin_median"] = twins_p(v, TL, l_ts, l2["n"], l2["net"], D)
+    ids = [v["id"] for v in V]
+    qp = robust.bh([res[i]["proxy2x"].get("signflip_p", 1.0) for i in ids])
+    ql = robust.bh([res[i]["lake2x"].get("signflip_p", 1.0) for i in ids])
+    for i, a, b in zip(ids, qp, ql):
+        res[i]["q_proxy"], res[i]["q_lake"] = round(float(a), 4), round(float(b), 4)
+    nb = neighbours(V, res)
+    wf, wfl = {}, {}
+    for fam in ("F1", "F2", "F3", "F4", "F6", "F7"):
+        wf[fam] = walk_forward(V, trades_p, D, fam, range(2023, 2027) if fam == "F2" else range(2013, 2027))
+        wfl[fam] = walk_forward(V, trades_l, D, fam, range(2023, 2027))     # on the lake: picks on earlier lake years
+    sc = scramble(D, V)
+    for v in V:
+        r = res[v["id"]]
+        p2, l2 = r["proxy2x"], r["lake2x"]
+        ly, py = l2.get("years", {}), p2.get("years", {})
+        checks = dict(
+            lake_years=bool(l2["n"] >= 30 and all(ly.get(y, 0) > 0 for y in range(2021, 2027))),
+            proxy_years=bool(p2["n"] > 0 and all(x > 0 for x in py.values())),
+            walk_forward=wf[v["fam"]]["passed"],
+            ruin=bool(p2.get("mc", {}).get("p_ruin", 1) < 0.10 and l2.get("mc", {}).get("p_ruin", 1) < 0.10),
+            luck=bool(p2.get("signflip_p", 1) < 0.05 and p2.get("twin_p", 1) < 0.05 and r["q_proxy"] < 0.10),
+            neighbours=nb[v["id"]]["ok"],
+            lookahead=sc["changed"] == 0)
+        r["checks"], r["neighbours"], r["passed"] = checks, nb[v["id"]]["neighbours"], all(checks.values())
+        r["proxy_years_pos"], r["proxy_years_n"] = sum(1 for x in py.values() if x > 0), len(py)
+        r["lake_years_pos"], r["lake_years_n"] = sum(1 for x in ly.values() if x > 0), len(ly)
+    m0l = m0(D, F, LW, cal)
+    meta = dict(written=now(), variants=len(V), runtime_s=round((datetime.now() - t0).total_seconds()),
+                proxy_span=[str(p_lo), str(p_hi)], lake_span=[str(l_lo), str(l_hi)], lake_month_last=str(max(
+                    d for i, d in enumerate(LM.days) if LM.expiries.get(i))), overnight_share_g=g, k_month=km,
+                scramble=sc, walk_forward=wf, walk_forward_lake=wfl, proxy_vs_lake=diag, lake_missing_by_structure=miss,
+                lake_missing_exit_marks=MW.missing_exit + MM.missing_exit, real_weekly_iv_rv=m0l["real_weekly"],
+                passed=[res[i]["name"] for i in ids if res[i]["passed"]])
+    (LAKE_OUT / "summary.json").write_text(json.dumps(meta, indent=1, default=str))
+    with gzip.open(LAKE_OUT / "all_variants.json.gz", "wt") as f:
+        json.dump([res[i] for i in ids], f, default=str)
+    rows = []
+    for i in ids:
+        r = res[i]
+        rows.append(dict(id=i, fam=r["fam"], name=r["name"], p_n=r["proxy2x"]["n"], p_net2x=r["proxy2x"]["net"],
+                         p_years_pos=r["proxy_years_pos"], p_years=r["proxy_years_n"], p_ruin=r["proxy2x"].get("mc", {}).get("p_ruin"),
+                         p_signflip=r["proxy2x"].get("signflip_p"), twin_p=r["proxy2x"].get("twin_p"), q=r["q_proxy"],
+                         l_n=r["lake2x"]["n"], l_net2x=r["lake2x"]["net"], l_net1x=r["lake1x"]["net"],
+                         l_dated2x=r["lake2x_dated"]["net"], l_years_pos=r["lake_years_pos"], l_years=r["lake_years_n"],
+                         l_win=r["lake2x"].get("win"), l_ruin=r["lake2x"].get("mc", {}).get("p_ruin"),
+                         l_signflip=r["lake2x"].get("signflip_p"), l_twin=r["lake2x"].get("twin_p"), q_lake=r["q_lake"],
+                         passed=r["passed"]))
+    pd.DataFrame(rows).to_csv(LAKE_OUT / "all_variants.csv.gz", index=False)
+    print(json.dumps({k: meta[k] for k in ("passed", "runtime_s", "k_month", "scramble")}, default=str))
+
+
 if __name__ == "__main__":
-    {"calib": calib, "run": run, "locked": locked}[sys.argv[1]]()
+    {"calib": calib, "run": run, "locked": locked, "runB": runB}[sys.argv[1]]()

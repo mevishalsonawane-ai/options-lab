@@ -144,6 +144,7 @@ class Features:
         self.inside = inside
         self.rv20pct = pct_rank(self.rv20, 120)
         self.hi252 = roll_max(c, 252)
+        self.sma200 = pd.Series(c).rolling(200, min_periods=200).mean().to_numpy()
         self.prev_max = {n: np.concatenate([[np.nan], roll_max(c, n)[:-1]]) for n in (10, 20, 55)}  # max of i-n..i-1
         self.prev_min = {n: np.concatenate([[np.nan], roll_min(c, n)[:-1]]) for n in (10, 20, 55)}
         self.exp_idx = weekly_expiries(D.days)
@@ -186,6 +187,21 @@ def decide(fam: str, p: dict, F: Features) -> tuple[np.ndarray, np.ndarray]:
             t = p["trigger"]
             x = {"nr7": F.nr7, "nr7in": F.nr7 & F.inside, "rvlow": F.rv20pct <= 0.10}[t][pi]
             enter = ok & x
+        elif fam == "F7":                                  # Amendment B: monthly options, positional
+            k = p["kind"]
+            if k == "trend":
+                n_ = p["n"]
+                up = c[pi] > F.prev_max[n_][pi]
+                dn = c[pi] < F.prev_min[n_][pi]
+                enter = ok & (up | dn)
+                side = np.where(up, 1, np.where(dn, -1, 0))
+            elif k == "vol":
+                kk, th = p["trigger"]
+                x = {"rv": F.ratio10, "pct": F.vixpct}[kk][pi]
+                enter = ok & ((x <= th) if kk == "pct" else (x >= th))
+            elif k == "drift":
+                enter = ok & ((c[pi] > F.sma200[pi]) if p["sma"] else np.ones(n, bool))
+                side = np.ones(n, int)
         elif fam == "F6":
             after_exp = F.is_exp[pi]                       # session t is the first after an expiry session
             if p["trigger"] == "calm":
@@ -195,3 +211,24 @@ def decide(fam: str, p: dict, F: Features) -> tuple[np.ndarray, np.ndarray]:
             raise KeyError(fam)
     enter = np.asarray(enter, bool) & np.isfinite(D.vix[pi]) & ok
     return enter, side
+
+
+def monthly_expiry_dates(days):
+    """Synthetic monthly expiry dates (Amendment B, proxy only): the last Thursday of the month (last Tuesday from Sep
+    2025), moved to the previous session when it is not one; months past the data keep the plain weekday."""
+    ds = set(days)
+    out = []
+    y, m = days[0].year, days[0].month
+    end = days[-1] + timedelta(days=40)
+    while date(y, m, 1) <= end:
+        wd = 1 if date(y, m, 1) >= date(2025, 9, 1) else 3
+        nxt = date(y + (m == 12), m % 12 + 1, 1)
+        x = nxt - timedelta(days=1)
+        while x.weekday() != wd:
+            x -= timedelta(days=1)
+        if x <= days[-1]:
+            while x not in ds and x >= days[0]:
+                x -= timedelta(days=1)
+        out.append(x)
+        y, m = nxt.year, nxt.month
+    return sorted(set(out))

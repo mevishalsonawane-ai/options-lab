@@ -185,3 +185,62 @@ def test_har_uses_only_earlier_years():
     c2[first + 10:] = c2[first + 10:] * np.exp(np.random.default_rng(1).normal(0, 0.05, len(c2) - first - 10)).cumprod()
     b = RS.har_forecast(c2, yrs)
     assert np.allclose(a[first:first + 10], b[first:first + 10], equal_nan=True)
+
+
+# ------------------------------------------------------------------------------------------------ Amendment B
+def test_f7_grid_and_names():
+    V = ST.variants_all()
+    assert len(V) == 103 and len({v["name"] for v in V}) == 103
+    assert [v["id"] for v in V] == list(range(103))
+
+
+def test_monthly_calendar_last_thursday_then_tuesday():
+    days = sessions(500, date(2025, 1, 1))
+    ex = RS.monthly_expiry_dates(days)
+    assert date(2025, 1, 30) in ex and date(2025, 9, 30) in ex and date(2025, 12, 30) in ex
+
+
+def test_month_rule_needs_room_before_expiry():
+    D = Fake(seed=3)
+    M = RP.ProxyMarket(D, CAL, RS.monthly_expiry_dates(D.days), monthly=True)
+    ex = RS.monthly_expiry_dates(D.days)
+    pos = {d: i for i, d in enumerate(D.days)}
+    e = [x for x in ex if x in pos][10]
+    t_close = pos[e] - 5                                  # 5 sessions before expiry: a 5-session hold has no room
+    assert RP.trade(M, D, t_close, [(0, 0)], 5, None, None, ("month", 5)) is None
+    t_far = pos[e] - 12
+    r = RP.trade(M, D, t_far, [(0, 0)], 5, None, None, ("month", 5))
+    assert r is not None and r["x"] == t_far + 4 and r["exp"] == e
+
+
+@pytest.mark.parametrize("p", [dict(kind="trend", n=20), dict(kind="vol", trigger=("rv", 1.0)), dict(kind="drift", sma=True)])
+def test_f7_scramble_guard(p):
+    D = Fake(n=1300, seed=9)
+    base = np.column_stack([D.o, D.h, D.l, D.c, D.vix])
+
+    class DD:
+        pass
+
+    def fn(data, t):
+        d = DD()
+        d.days = D.days
+        d.o, d.h, d.l, d.c, d.vix = (np.abs(data[:, k]) + 1.0 for k in range(5))
+        e, s = RS.decide("F7", p, RS.Features(d))
+        return np.array([float(e[t + 1]), float(s[t + 1])])
+
+    for t in (700, 1100):
+        assert robust.scramble_guard(fn, base, t, tries=2)
+
+
+def test_real_missing_leg_is_intrinsic_not_zero():
+    """Amendment C: a leg with no 15:20 print is valued at intrinsic on the 15:20 index."""
+    class R:
+        days = sessions(3)
+        idx = np.full((3, 4, 375), 25000.0)
+        def path(self, i, e, rt, K):
+            return None
+    D = Fake(n=3)
+    D.days = R.days
+    M = RP.RealMarket(D, R())
+    assert M.leg_mark(1, D.days[2], 0, 24400.0)[0] == 600.0      # call 600 in the money
+    assert M.leg_mark(1, D.days[2], 1, 24400.0)[0] == 0.0
