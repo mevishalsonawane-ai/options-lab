@@ -180,3 +180,31 @@ The amended proxy (the only change; rules, grid, costs and the bar are unchanged
 - A new diagnostic: for every structure, the same entry sessions priced on both layers in Apr 2024 - Apr 2026: the
   correlation of the per-trade net and the mean difference (proxy - real), for both clocks. It says how far the proxy can be
   trusted; it chooses nothing.
+
+## Amendment B (5 Dec 2026, after Boss shared the Drive lake, before any lake option price is turned into a P&L)
+
+Boss shared the Drive data lake (`IraAlgo-data-lake`, public link) on 5 Dec 2026. It holds NIFTY index and VIX minutes and
+NIFTY WEEK and MONTH rolling option minutes (ATM-10..+10, Dhan expiry code 1) from 2 Aug 2021 (weekly to 13 Nov 2026 with the
+16 Nov fill; monthly to 19 Oct 2026). Copied to `~/.cache/iraalgo/r223/lake` (outside git). What changes:
+
+1. **Real layer L (lake)**: the same 93 variants priced on the lake's weekly series 2 Aug 2021 - 13 Nov 2026, same code and
+   costs. Contracts are rebuilt from the rolling rows by (side, strike); the expiry of each day's series comes from the
+   weekly calendar (Thursday, Tuesday from 1 Sep 2025, holiday -> previous session), checked against the price behaviour on
+   expiry days and against the release files on their overlap (1 Apr 2024 - 13 Apr 2026) BEFORE any outcome: matched contracts
+   must agree (median absolute close difference reported); if they do not, the build is fixed and the check repeated, still
+   before any outcome.
+2. **Bar line 1 becomes**: real (lake) 2x net > 0 in every calendar year 2021 (Aug - Dec) to 2026 (to 13 Nov), and >= 30
+   trades. Ruin and sign-flip on the real layer use the lake span. The release-layer numbers stay reported as they were.
+   For these rules the lake's Aug 2021 - Mar 2024 and 14 Apr - 13 Nov 2026 are unseen; this run is their one read.
+3. **F7, longer-dated (monthly) options, positional** (10 new variants; BH is over all 103):
+   - contract: the near-month series (the only monthly series in the lake); entry only when its expiry session is at least
+     hold + 3 sessions after the entry session, so nothing is cut by expiry; exit at 15:20 of the hold's last session, or the
+     stop / target (15:20 closing basis);
+   - F7a trend (4): F3's 20- / 55-day closing breakout (no VIX filter), ATM call / put, hold 5 / 10 sessions, stop -35%,
+     target +60%;
+   - F7b cheap volatility (4): F1's RV10 / VIX >= 1.0 and VIX percentile <= 0.2 triggers, ATM straddle, hold 5 / 10, stop -30%;
+   - F7c drift (2): an ATM call whenever no position is open (always), and only when NIFTY closed above its 200-session average;
+     hold 10, stop -35%, target +60%.
+   - Proxy: a synthetic monthly calendar (last Thursday; last Tuesday from Sep 2025; holiday -> previous session). k(DTE) for
+     9 - 35 days is measured on the monthly series Apr - Dec 2024 by the same method (buckets 9 - 15, 16 - 25, 26 - 35).
+4. The locked slice (14 Nov - 3 Dec 2026) stays as read (proxy only); the lake ends 13 Nov 2026.
