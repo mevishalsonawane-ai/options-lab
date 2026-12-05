@@ -208,3 +208,12 @@ NIFTY WEEK and MONTH rolling option minutes (ATM-10..+10, Dhan expiry code 1) fr
    - Proxy: a synthetic monthly calendar (last Thursday; last Tuesday from Sep 2025; holiday -> previous session). k(DTE) for
      9 - 35 days is measured on the monthly series Apr - Dec 2024 by the same method (buckets 9 - 15, 16 - 25, 26 - 35).
 4. The locked slice (14 Nov - 3 Dec 2026) stays as read (proxy only); the lake ends 13 Nov 2026.
+
+## Amendment C (5 Dec 2026, a pricing bug found by checking the lake run, before its results were reported)
+
+A real-layer leg with no 15:20 print was valued at its last close within 5 sessions, else Rs 0. On 10-session monthly holds
+a strike often leaves the ATM +/- 10 window for longer, so whole straddles were valued at Rs 0 (e.g. 7 Jun 2022, 7 Jun 2024)
+and stopped out. That is a data artefact, not a market price. From now on a missing leg is valued at its intrinsic value on
+the 15:20 index (R222's rule for bought legs: no time value, so still priced against the buyer). Both real layers (release
+and lake) are re-run with this one change; the earlier release-layer numbers stay in git history (commit ea67a04f4), and
+results/ holds the re-run. Nothing else changes.
