@@ -111,7 +111,8 @@ ASTRAL Mar 2021 (1:3, a 0.75 gap), VBL Jun 2021, MHRIL Sep 2021 and others: Amen
 so 1:3 / 1:4 / 1:5 bonuses (0.75 / 0.80 / 0.83) were missed and booked as losses. ADANIENT Aug 2018 is the Adani Gas
 demerger (not adjustable from these data).
 
-Fix (no rule, grid, period or bar changes): Yahoo Finance's split events for every symbol in the panel (Yahoo records bonuses as
+Fix (no rule, grid, period or bar changes): Yahoo Finance's split events for every stock ever in the universe or in
+today's Nifty 500 list (1,419 symbols; no other stock's prices are used) (Yahoo records bonuses as
 splits; one request per symbol, cached outside git), each used only where the bhavcopy's own open gap on that ex-date agrees with
 Yahoo's ratio within 10% (a wrong-symbol match is refused). Amendment A's gap rule still covers every other session (and stocks
 Yahoo does not know, mostly delisted ones). Demergers stay unadjusted (a known bias: a demerger's ex-date drop is booked as a

@@ -360,7 +360,7 @@ def run():
     ii = {s_: k_ for k_, s_ in enumerate(P["isins"])}
     di = {str(d_): k_ for k_, d_ in enumerate(dates)}
     unl = {}
-    for s_, d_ in zip(ev.isin, ev.day):
+    for s_, d_ in zip(ev["isin"], ev["day"]):
         unl.setdefault(ii[s_], []).append(di[d_])
     hit = np.array([any(r.i_sig - 260 <= x <= r.i_out for x in unl.get(int(r.j), [])) for r in prim.itertuples()], bool)
     clean = prim[~hit]
@@ -457,7 +457,8 @@ def marketlab_universe(P, frames, mkt_up, n_roc, dates, nifty_s):
         return dict(error=str(e)[:100])
     lst = pd.read_csv(pd.io.common.StringIO(b))
     isin = set(lst["ISIN Code"].astype(str))
-    cols = [k for k, s in enumerate(P["isins"]) if s in isin]
+    syms = set(lst["Symbol"].astype(str))      # a stock whose ISIN changed is filed under its first ISIN: match the symbol too
+    cols = [k for k, (s, y) in enumerate(zip(P["isins"], P["syms"])) if s in isin or str(y) in syms]
     mask = np.zeros_like(P["eq"])
     hist = np.cumsum(np.isfinite(P["c"]), axis=0)
     for k in cols:

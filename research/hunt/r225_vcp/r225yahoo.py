@@ -1,5 +1,5 @@
 """R225 Amendment B: Yahoo Finance's split events (Yahoo records bonus issues as splits, e.g. WIPRO's 2019 1:3 bonus as
-4:3) for every symbol in the panel, cached to ~/.cache/iraalgo/r225/yahoo_splits.json (outside git). Polite: one request at
+4:3) for every stock ever in the R225 universe or in today's Nifty 500 list (yahoo_needed.json; else every panel symbol), cached to ~/.cache/iraalgo/r225/yahoo_splits.json (outside git). Polite: one request at
 a time, 0.4 s apart, resumable. A symbol Yahoo does not know (mostly delisted ones) is stored as null.
 
     python3 -I research/hunt/r225_vcp/r225yahoo.py
@@ -25,6 +25,8 @@ def fetch(sym: str):
     try:
         d = json.loads(urllib.request.urlopen(req, timeout=30).read())
     except urllib.error.HTTPError as e:
+        if e.code == 429:
+            return "slow"
         return None if e.code == 404 else "retry"
     except Exception:
         return "retry"
@@ -36,21 +38,26 @@ def fetch(sym: str):
 
 
 def main():
-    z = np.load(C / "panel.npz")
-    syms = sorted(set(str(s) for s in z["syms"]))
+    need = C / "yahoo_needed.json"         # the stocks ever in the universe + today's Nifty 500 (others never matter)
+    if need.exists():
+        syms = json.loads(need.read_text())
+    else:
+        z = np.load(C / "panel.npz")
+        syms = sorted(set(str(s) for s in z["syms"]))
     got = json.loads(OUT.read_text()) if OUT.exists() else {}
     for k, s in enumerate(syms):
         if s in got:
             continue
-        for _ in range(3):
+        for a in range(6):
             r = fetch(s)
-            if r != "retry":
+            if r not in ("retry", "slow"):
                 break
-            time.sleep(3)
-        if r == "retry":
+            time.sleep(60 if r == "slow" else 3 * (a + 1))      # Yahoo's rate limit: wait a minute
+        if r in ("retry", "slow"):
+            print("gave up", s, r, flush=True)
             continue
         got[s] = r
-        if k % 100 == 0:
+        if k % 50 == 0:
             OUT.write_text(json.dumps(got))
             print(k, len(syms), flush=True)
         time.sleep(0.4)

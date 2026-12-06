@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R225 VCP Test</title>
+<style>
+:root { color-scheme: light; --surface:#ffffff; --border:#e4e4e0; --text:#191919; --muted:#666666; --grid:#ececea;
+  --good:#1f8a4c; --bad:#cc3a3b; --hl:#f4f6fa; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --surface:#17181a; --border:#33353a;
+  --text:#ececec; --muted:#a0a0a0; --grid:#2a2c30; --good:#4cc27e; --bad:#f07070; --hl:#20232a; } }
+:root[data-theme="dark"] { color-scheme: dark; --surface:#17181a; --border:#33353a; --text:#ececec; --muted:#a0a0a0;
+  --grid:#2a2c30; --good:#4cc27e; --bad:#f07070; --hl:#20232a; }
+body { margin:0; background:var(--surface); color:var(--text); font-family:-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { padding:20px 16px; max-width:1200px; margin:0 auto; box-sizing:border-box; }
+h1 { font-size:21px; margin:0 0 4px; } h2 { font-size:16px; margin:30px 0 6px; }
+.sub, li { color:var(--muted); font-size:13px; line-height:1.5; } .sub { margin:0 0 10px; }
+.verdict { border:2px solid var(--text); border-radius:10px; padding:4px 16px; font-size:14px; line-height:1.5; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; margin:12px 0; }
+.tile { border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+.tile .n, .tile .c { font-size:12px; color:var(--muted); } .tile .b { font-size:19px; font-weight:650; margin-top:2px; font-variant-numeric:tabular-nums; }
+.wrap { overflow-x:auto; }
+table.t { border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; width:100%; }
+table.t th, table.t td { padding:5px 7px; border-bottom:1px solid var(--grid); text-align:right; vertical-align:top; white-space:nowrap; }
+table.t th { font-weight:600; color:var(--muted); font-size:11.5px; } .l { text-align:left !important; white-space:normal !important; } table.t td.l { min-width:140px; }
+tr.base td { background:var(--hl); } .neg { color:var(--bad); } .pos { color:var(--good); } .na { color:var(--muted); }
+</style></head><body><main>
+<h1>R225: market-lab's "VCP tightening break", tested properly</h1>
+<p class="sub">Boss: "Test the VCP rule properly". market-lab (github.com/heysanjeevv/market-lab, commit ba3f771) promotes this
+swing rule on today's Nifty 500 over 5 years, which only contains stocks that survived. R225 re-runs its exact rule on every
+NSE stock that traded since 2016 (delisted ones included), with the universe chosen each day from data known that day, at
+Boss's size (Rs 50,000 in 10 positions of Rs 5,000) with real delivery charges, and on 2017 - 2021, years its author never
+saw. Pre-registered in PREREG.md before any result; Amendments A and B fix the split / bonus adjustment (B after results were
+seen, as a data fix only). 2x costs primary.</p>
+<div class="verdict"><p><b>Verdict: rejected.</b> 
+It failed 2 of 7 checks (trades, portfolio). The single trades do make money on average (+1.71% a trade after 2x costs, 6,348 trades, 46.9% won), but only in 5 of 10 years, and the Rs 50,000 portfolio ends at Rs 1,14,140 against Rs 1,56,785 for simply holding NIFTY 50 (8.7% a year vs 12.2%), with a -52.0% fall on the way. On market-lab's own survivor list the same code shows +3.00% a trade and Rs 1,66,440: most of the shine is survivorship.</p></div>
+<div class="tiles">
+<div class="tile"><div class="n">net per trade, 2017 - 2026</div><div class="b pos">+1.71%</div><div class="c">6,348 trades, 2x, Rs 5,000</div></div>
+<div class="tile"><div class="n">Rs 50,000 becomes</div><div class="b pos">Rs 1,14,140</div><div class="c">8.7% a year, 2x</div></div>
+<div class="tile"><div class="n">NIFTY 50 held instead</div><div class="b pos">Rs 1,56,785</div><div class="c">12.2% a year</div></div>
+<div class="tile"><div class="n">worst fall</div><div class="b neg">-52.0%</div><div class="c">worst month -14.4% (2018-09)</div></div>
+<div class="tile"><div class="n">market-lab's survivor list</div><div class="b pos">Rs 1,66,440</div><div class="c">+3.00% a trade, same code</div></div>
+</div>
+<h2>The rule's trades (Rs 5,000 each, after all charges)</h2>
+<div class="wrap"><table class="t"><tr><th class="l">period</th><th>trades</th><th>win</th><th>avg net 2x</th><th>avg win</th>
+<th>avg loss</th></tr>
+<tr><td class="l">2017 - Oct 2021 (unseen by market-lab)</td><td>3,321</td><td>47.2%</td><td class="pos">+1.89%</td><td>+15.58%</td><td>-10.34%</td></tr>
+<tr><td class="l">Nov 2021 - 3 Nov 2026 (market-lab's years)</td><td>2,969</td><td>46.4%</td><td class="pos">+1.55%</td><td>+15.45%</td><td>-10.51%</td></tr>
+<tr><td class="l">4 Nov 2026 - 4 Dec 2026 (new)</td><td>58</td><td>53.4%</td><td class="pos">+0.01%</td><td>+4.44%</td><td>-5.08%</td></tr>
+<tr><td class="l">2017 - 2026, 2x</td><td>6,348</td><td>46.9%</td><td class="pos">+1.71%</td><td>+15.41%</td><td>-10.38%</td></tr>
+<tr><td class="l">2017 - 2026, 1x</td><td>6,348</td><td>47.1%</td><td class="pos">+1.81%</td><td>+15.47%</td><td>-10.32%</td></tr>
+<tr><td class="l">2017 - 2026 at Rs 1 lakh a position (market-lab's size), 2x</td><td>6,730</td><td>47.5%</td><td class="pos">+1.99%</td><td>+15.31%</td><td>-10.08%</td></tr></table></div>
+<h2>Year by year</h2><div class="wrap"><table class="t"><tr><th class="l">year</th><th>trades</th><th>avg net a trade</th><th>Rs 50k portfolio</th><th>NIFTY 50</th></tr>
+<tr><td class="l">2017</td><td>1,035</td><td class="pos">+2.66%</td><td class="pos">+82.9%</td><td class="pos">+28.7%</td></tr>
+<tr><td class="l">2018</td><td>395</td><td class="neg">-5.99%</td><td class="neg">-28.8%</td><td class="pos">+3.2%</td></tr>
+<tr><td class="l">2019</td><td>334</td><td class="neg">-0.34%</td><td class="neg">-15.4%</td><td class="pos">+12.0%</td></tr>
+<tr><td class="l">2020</td><td>543</td><td class="pos">+3.04%</td><td class="pos">+2.7%</td><td class="pos">+14.8%</td></tr>
+<tr><td class="l">2021</td><td>1,113</td><td class="pos">+3.52%</td><td class="pos">+75.0%</td><td class="pos">+23.8%</td></tr>
+<tr><td class="l">2022</td><td>468</td><td class="neg">-3.51%</td><td class="neg">-13.5%</td><td class="pos">+2.7%</td></tr>
+<tr><td class="l">2023</td><td>1,018</td><td class="pos">+7.19%</td><td class="pos">+35.8%</td><td class="pos">+19.4%</td></tr>
+<tr><td class="l">2024</td><td>936</td><td class="neg">-0.30%</td><td class="neg">-2.5%</td><td class="pos">+8.8%</td></tr>
+<tr><td class="l">2025</td><td>359</td><td class="pos">+0.39%</td><td class="pos">+0.7%</td><td class="pos">+10.1%</td></tr>
+<tr><td class="l">2026</td><td>147</td><td class="neg">-3.48%</td><td class="neg">-3.7%</td><td class="neg">-1.9%</td></tr>
+</table></div>
+<h2>The Rs 50,000 portfolio (10 slots, sized from the previous close, strongest signals first)</h2><div class="wrap"><table class="t"><tr><th class="l">run</th><th>ends at</th><th>a year</th><th>NIFTY ends at</th><th>NIFTY a year</th><th>max fall</th><th>worst month</th><th>ruin (touch Rs 25k)</th></tr>
+<tr class=""><td class="l">2017 - Oct 2021</td><td class="pos">Rs 1,00,575</td><td>15.6%</td><td>Rs 1,08,024</td><td>17.3%</td><td class="neg">-52.0%</td><td>-14.4% (2018-09)</td><td></td></tr>
+<tr class=""><td class="l">Nov 2021 - Nov 2026</td><td class="pos">Rs 50,521</td><td>0.3%</td><td>Rs 66,401</td><td>5.8%</td><td class="neg">-32.9%</td><td>-12.9% (2022-05)</td><td></td></tr>
+<tr class="base"><td class="l">2017 - 2026, 2x (primary)</td><td class="pos">Rs 1,14,140</td><td>8.7%</td><td>Rs 1,56,785</td><td>12.2%</td><td class="neg">-52.0%</td><td>-14.4% (2018-09)</td><td>8.1%</td></tr>
+<tr class=""><td class="l">2017 - 2026, 1x</td><td class="pos">Rs 1,22,180</td><td>9.4%</td><td>Rs 1,56,785</td><td>12.2%</td><td class="neg">-51.4%</td><td>-14.5% (2018-09)</td><td></td></tr>
+<tr class=""><td class="l">2017 - 2026, 5 slots of Rs 10,000</td><td class="pos">Rs 96,558</td><td>6.9%</td><td>Rs 1,56,785</td><td>12.2%</td><td class="neg">-56.7%</td><td>-15.6% (2017-03)</td><td>17.2%</td></tr>
+</table></div>
+<h2>Survivorship: what market-lab's test was really measuring</h2>
+<div class="wrap"><table class="t"><tr><th class="l">universe (same code, same costs)</th><th>trades</th><th>avg net 2x</th>
+<th>2017 - Oct 2021</th><th>Nov 2021 - Nov 2026</th><th>Rs 50k ends at</th><th>a year</th></tr>
+<tr class="base"><td class="l">every NSE stock, top 500 by traded value each day (point in time)</td><td>6,348</td>
+<td class="pos">+1.71%</td><td>+1.89%</td><td>+1.55%</td>
+<td>Rs 1,14,140</td><td>8.7%</td></tr>
+<tr><td class="l">today's Nifty 500 list (497 names; market-lab's choice)</td><td>4,844</td>
+<td class="pos">+3.00%</td><td>+2.87%</td><td>+3.18%</td>
+<td>Rs 1,66,440</td><td>12.9%</td></tr></table></div>
+<p class="sub">1,363 stocks were in the point-in-time universe at some time; 124 of
+them stopped trading before the end (delisted, merged or suspended). Today's list only holds stocks that did well enough to be
+large now, so a breakout rule tested on it is helped by knowing the future.</p>
+<h2>Every variant tried (82 tests)</h2><div class="wrap"><table class="t"><tr><th class="l">exit</th><th>variants</th><th>avg net per trade, range</th><th>positive in both U and M</th><th>BH q &lt; 0.10</th></tr>
+<tr><td class="l">3R target or 40 sessions (market-lab's)</td><td>27</td><td>+1.60% to +1.92%</td><td>27</td><td>27</td></tr>
+<tr><td class="l">2R or 20 sessions</td><td>27</td><td>+0.41% to +0.58%</td><td>27</td><td>27</td></tr>
+<tr><td class="l">3-ATR trail, breakeven at 1R, 120 sessions</td><td>27</td><td>+0.68% to +0.77%</td><td>27</td><td>27</td></tr>
+</table></div><p class='sub'>Every variant's average trade is above zero, which is why the per-trade luck test passes; but a positive average trade is not the bar. Per-trade averages weight every signal equally, while the portfolio can hold only 10, buys whole shares and pays a Rs 15.93 DP charge per sale on Rs 5,000.</p>
+<h2>The eight standard tests</h2><div class="wrap"><table class="t"><tr><th class="l">test</th><th class="l">result</th></tr>
+<tr><td class="l">1. costs (1x and 2x)</td><td class="l"><b class="neg">fail</b>: Rs 50k ends at Rs 1,14,140 at 2x and Rs 1,22,180 at 1x, against NIFTY Rs 1,56,785</td></tr>
+<tr><td class="l">2. walk-forward / unseen years</td><td class="l"><b class="neg">fail</b>: trades +1.89% in the unseen 2017 - 2021 and +1.55% in market-lab's years, but positive in only 5 of 10 years (bar 7); the portfolio is below NIFTY in both (Rs 1,00,575 vs Rs 1,08,024; Rs 50,521 vs Rs 66,401)</td></tr>
+<tr><td class="l">3. Monte Carlo ruin</td><td class="l"><b class="pos">pass</b>: 8.1% chance Rs 50k touches Rs 25k (10 slots); 17.2% with 5 slots</td></tr>
+<tr><td class="l">4. permutation (random twins)</td><td class="l"><b class="pos">pass</b>: real +1.71% a trade vs 200 random-entry twins in uptrending stocks (median +0.79%, 95th +1.04%), p 0.005</td></tr>
+<tr><td class="l">5. overfitting (BH over 82, neighbours)</td><td class="l"><b class="pos">pass</b>: primary q 0.0; neighbours +1.68%, +1.81%, +1.70%, +1.78%, +1.72%, +1.78%</td></tr>
+<tr><td class="l">6. look-ahead</td><td class="l"><b class="pos">pass</b>: scramble on 40 random stock-days changed 0 decisions; the universe reads only earlier sessions (tested); market-lab's same-day sizing replaced by the previous close</td></tr>
+<tr><td class="l">7. survivorship</td><td class="l"><b class="pos">pass</b>: by construction (every traded stock, point-in-time universe); the survivor list is shown above for size</td></tr>
+<tr><td class="l">8. paper / forward</td><td class="l"><span class="na">n/a</span>: rejected; the app has no stock-delivery arm and nothing goes to it</td></tr>
+</table></div>
+<h2>Data checks (corporate actions)</h2><ul>
+<li>NSE's bhavcopy previous close is not adjusted on split dates, so splits and bonuses are read from the opening gap at
+standard ratios (Amendment A) and, for bonuses at 0.75 - 0.83 that A missed, from Yahoo's split records confirmed by the
+bhavcopy's own gap (Amendment B). Amendment A's run: 6,348 trades, +1.71% a trade, Rs 50k to
+Rs 1,14,140; with B: 6,348, +1.71%, Rs 1,14,140. The verdict is the same.</li>
+<li>Sensitivity: dropping the 270 trades near a gap-read event not confirmed by an ISIN change gives
++1.77% a trade and Rs 50k to Rs 93,120.</li>
+<li>Not adjusted: demergers (e.g. ADANIENT's Aug 2018 Adani Gas demerger) and rights issues; a trade holding through one books
+the drop as a loss. market-lab's own guard (no trade near a 35% move) stays.</li></ul>
+<h2>What this means for Boss</h2><ul>
+<li>Do not trade this rule with Rs 50,000. Over ten years it would have ended below a NIFTY index fund, with
+deeper falls (-52.0%) and long losing years (2018 -28.8%, 2019
+-15.4%, 2022 -13.5%).</li>
+<li>market-lab's backtest looks better because it only tests today's winners. That is the main lesson of this check.</li>
+<li>The single-trade edge is real but small and comes in bursts (2017, 2021, 2023 bull runs). At Rs 5,000 a position the
+fixed charges (STT both sides, stamp, Rs 15.93 DP per sale) take about 0.5% of every trade.</li></ul>
+<p class="sub">Files: research/hunt/r225_vcp (PREREG.md, r225fetch.py, r225data.py, r225yahoo.py, r225study.py, test_r225.py,
+results/). Entry: research/experiments/entries/r225-vcp.yaml. Data (NSE bhavcopy 2016 - 2026, Yahoo splits) stays outside git.
+Research only; nothing in the app changes.</p>
+</main></body></html>
