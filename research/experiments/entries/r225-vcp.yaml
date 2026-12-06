@@ -1,0 +1,58 @@
+id: r225-vcp
+title: 'R225: market-lab''s VCP tightening break (swing, long, delivery) on every NSE stock 2017 - 2026, survivorship-free, Rs 50k in 10 x Rs 5k'
+family: outside-strategies
+date: '2026-12-06'
+doc: research/hunt/r225_vcp/visual/r225.html
+hypothesis: 'Boss, 6 Dec 2026: "Test the VCP rule properly", after the review of github.com/heysanjeevv/market-lab (commit ba3f771, MIT), whose Swing Lab promotes this rule on today''s Nifty 500 + F&O list
+  over 5 years. Its exact rule (uptrend, within 8% of the 252-day high, prior-10 range < 3.6 ATR, close above the prior-10 high on 1.3x volume, NIFTY above its 200-day; next open entry, stop prior-10 low
+  - 0.3 ATR, 3R or 40 sessions) makes money after real delivery charges at Boss''s size on a survivorship-free point-in-time universe: average trade > 0 in 2017 - Oct 2021 (unseen by market-lab) and Nov
+  2021 - Nov 2026 and in 7+ of 10 years, a Rs 50k 10-slot portfolio beats NIFTY 50 in each period, ruin < 10%, twin p < 0.05 and BH q < 0.10 over 82 tests, positive neighbours, clean scramble.'
+data_version: NSE cash-market bhavcopy (nsearchives, every session 1 Jan 2016 - 4 Dec 2026, old and UDiFF formats, weekend special sessions included; 2,707 sessions, 3,677 ISINs, EQ / BE series), ISINs
+  chained across face-value changes by symbol (464 links); splits / bonuses from the opening gap at standard ratios (Amendment A) and Yahoo Finance split records for the 1,419 stocks ever in the universe
+  or in today's Nifty 500, each confirmed by the bhavcopy gap within 10% (Amendment B; 482 used, 239 gap-only, 97 PREVCLOSE); NIFTY 50 daily from Yahoo (R223 cache); today's Nifty 500 list from nsearchives.
+  All in ~/.cache/iraalgo/r225, outside git.
+period:
+  design: 'none fitted: market-lab''s rule as published, with a pre-registered 27 x 3 grid + k=5 (82 tests) all reported; U = 1 Jan 2017 - 31 Oct 2021 (years market-lab''s 5-year Yahoo history did not contain),
+    M = 1 Nov 2021 - 3 Nov 2026 (its own years), N = 4 Nov - 4 Dec 2026 (after its commit; reported only).'
+  holdout: U (2017 - Oct 2021) is the unseen period, read once on the final panel (Amendment A's run also read it; both reported).
+instruments:
+- NSE equities (top 500 by 60-session traded value, point in time)
+- NIFTY 50 (market filter and benchmark)
+features:
+- 'signal source: the stock''s own daily bars (SMA50 / SMA200 / EMA20 trend, 252-day high, 10-day range vs ATR14, 10-day high break, volume vs 50-day average) and NIFTY 50''s daily close vs its 200-day
+  average; no options involved (a cash delivery rule)'
+model_or_rule: market-lab lab/swing.py s_vcp / features / follow and lab/swing_live.py CAND ported line for line; portfolio of k = 10 equal slots sized from the previous close's equity (market-lab sizes
+  from the same day's close), signals of a day taken by 63-day strength vs NIFTY, whole shares; market-lab's 35% bad-print guard kept.
+settings: 'research/hunt/r225_vcp/PREREG.md (commit e4c2dd126, Amendments A and B in 7189c6c90); delivery charges at Rs 5,000: STT 0.1% each side, stamp 0.015% buy, NSE 0.00297% and SEBI 0.0001% a side,
+  GST 18% on those, DP Rs 15.93 a sale, brokerage 0; slippage 0.05% a side (1x) and 0.10% (2x, primary).'
+prereg: research/hunt/r225_vcp/PREREG.md
+variants_tried: 82
+results:
+  summary: 'Rejected (fails the trades and portfolio checks). Primary at 2x, Rs 5,000: 6,419 trades 2017 - 4 Dec 2026, 46.9% won, +1.73% a trade (avg win +15.38%, avg loss -10.35%); U 3,344 / +1.93%, M
+    3,016 / +1.55%, N 59 / -0.27%; 1x +1.83%; at Rs 1 lakh a position +2.00% (6,802). By year (trades / avg): 2017 1046 / +2.67%, 2018 397 / -5.98%, 2019 336 / -0.26%, 2020 545 / +2.98%, 2021 1122 / +3.58%,
+    2022 483 / -3.43%, 2023 1034 / +7.18%, 2024 945 / -0.30%, 2025 363 / +0.46%, 2026 148 / -3.56% - positive in 5 of 10 (bar 7). Rs 50,000 portfolio, 10 slots, 2x: Rs 1,04,939 (7.8% a year) vs NIFTY 50
+    held Rs 1,56,785 (12.2%); U Rs 94,709 vs Rs 1,08,024; M Rs 43,959 vs Rs 66,401; max fall -52.0%, worst month -16.6% (2018-09); by year 2017 +68.2%, 2018 -27.0%, 2019 -16.2%, 2020 +2.8%, 2021 +85.6%,
+    2022 -17.9%, 2023 +37.2%, 2024 -8.1%, 2025 +3.0%, 2026 -3.7% (NIFTY 2017 +28.7%, 2018 +3.2%, 2019 +12.0%, 2020 +14.8%, 2021 +23.8%, 2022 +2.7%, 2023 +19.4%, 2024 +8.8%, 2025 +10.1%, 2026 -1.9%); 1x
+    Rs 1,11,110; 5 slots of Rs 10k Rs 1,11,451. Survivorship: the same code on today''s Nifty 500 list (497 names) gives 4,906 trades, +3.00% a trade, Rs 50k to Rs 1,60,854 (12.5% a year). Amendment A''s
+    panel (before Yahoo''s bonuses): 6,348 trades, +1.71%, Rs 50k to Rs 1,14,140; same verdict. All 81 rule variants average above zero a trade (rr3_40 +1.61 to +1.93%, rr2_20 +0.42 to +0.60%, trail3 +0.74
+    to +0.81%).'
+  costs: Delivery (CNC) at Rs 5,000 a position with whole shares; charges as in settings (about 0.53% a round trip at Rs 5,000 including the DP charge); 2x = 0.10% slippage a side primary, 1x = 0.05%.
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'fail: the Rs 50k portfolio ends at Rs 1,04,939 at 2x and Rs 1,11,110 at 1x, both below NIFTY 50''s Rs 1,56,785; per trade +1.73% at 2x, +1.83% at 1x'
+  walk_forward: 'fail: a fixed published rule; per trade positive in U (unseen 2017 - Oct 2021, +1.93%) and M (+1.55%) but positive in only 5 of 10 years (2018 -5.98%, 2022 -3.43%); the portfolio is below
+    NIFTY in U (Rs 94,709 vs Rs 1,08,024) and M (Rs 43,959 vs Rs 66,401)'
+  monte_carlo: 'pass: 9.4% chance Rs 50k touches Rs 25k (10,000 paths, 20-session blocks; bar 10%); 11.8% with 5 slots; the real path fell -52.0%'
+  permutation: 'pass: 200 random-entry twins (same entries per year, uptrend and market filter only, same stop and exit) median +0.85%, 95th +1.11%, real +1.73%, p 0.005'
+  overfitting: 'pass (per trade only): 82 tests in one BH pass, primary q < 0.0001, 81 of 81 rule variants q < 0.10; all six one-step neighbours positive (+1.69% to +1.82%); the k=5 portfolio vs NIFTY daily
+    excess q 0.6119'
+  lookahead: 'pass: robust.scramble_guard on 40 random stock-days changed 0 decisions; test_r225.py (11 pass) checks the signal scramble, a planted leak caught, the universe reading only earlier sessions;
+    entries at the next open; market-lab''s same-day sizing replaced by the previous close'
+  survivorship: 'pass: every NSE EQ / BE stock that traded since 2016 (delisted included), universe chosen each day from the previous 60 sessions'' traded value; 1,363 stocks ever in it, 124 of them stopped
+    trading; market-lab''s survivor list shown for size (+3.00% vs +1.73% a trade)'
+  paper_forward: 'n/a: rejected; the app has no stock-delivery arm and nothing goes to the app'
+notes: 'Research only, nothing in the app changes. Amendment A (gap-read splits) was written before any signal; Amendment B (Yahoo bonuses) after Amendment A''s worst trades were seen, as a data fix only
+  (rule, grid and bar unchanged); both runs are reported (results/results_amendA.json). Not adjusted: demergers (e.g. ADANIENT Aug 2018) and rights issues. NSE''s corporate-actions service was not used.
+  The per-trade edge is real but small and comes in the 2017, 2020 - 21 and 2023 bull runs; a 10-slot Rs 50k book cannot hold most signals and pays fixed charges of about 0.5% a trade, and it fell 52% from
+  2018 to 2019. NIFTY is the price index (dividends not added), which flatters the rule slightly.'

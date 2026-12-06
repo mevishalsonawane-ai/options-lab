@@ -143,7 +143,7 @@ tests = [
     ("2. walk-forward / unseen years", f'{y(ck["trades"] and ck["portfolio"])}: trades {pct(p["U"]["avg"])} in the unseen 2017 - 2021 and {pct(p["M"]["avg"])} in market-lab\'s years, but positive in only {pos_years} of 10 years (bar 7); the portfolio is below NIFTY in both ({rs(pf["U"]["end"])} vs {rs(pf["U"]["nifty_end"])}; {rs(pf["M"]["end"])} vs {rs(pf["M"]["nifty_end"])})'),
     ("3. Monte Carlo ruin", f'{y(ck["ruin"])}: {100 * pf["all"]["ruin"]:.1f}% chance Rs 50k touches Rs 25k (10 slots); {100 * pf["all_k5"]["ruin"]:.1f}% with 5 slots'),
     ("4. permutation (random twins)", f'{y(tw["p"] < 0.05)}: real {pct(tw["real"])} a trade vs {tw["n"]} random-entry twins in uptrending stocks (median {pct(tw["twin_median"])}, 95th {pct(tw["twin_p95"])}), p {tw["p"]}'),
-    ("5. overfitting (BH over 82, neighbours)", f'{y(ck["luck"] and ck["neighbours"])}: primary q {R["bh"][PK]}; neighbours ' + ", ".join(f"{pct(x)}" for _, x in nb)),
+    ("5. overfitting (BH over 82, neighbours)", f'{y(ck["luck"] and ck["neighbours"])}: primary q {R["bh"][PK] if R["bh"][PK] >= 0.0001 else "&lt; 0.0001"}; neighbours ' + ", ".join(f"{pct(x)}" for _, x in nb)),
     ("6. look-ahead", f'{y(ck["lookahead"])}: scramble on {sc["checked"]} random stock-days changed {sc["changed"]} decisions; the universe reads only earlier sessions (tested); market-lab\'s same-day sizing replaced by the previous close'),
     ("7. survivorship", '<b class="pos">pass</b>: by construction (every traded stock, point-in-time universe); the survivor list is shown above for size'),
     ("8. paper / forward", '<span class="na">n/a</span>: rejected; the app has no stock-delivery arm and nothing goes to it'),
