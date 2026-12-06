@@ -24,7 +24,7 @@ def url(d):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    d, got, miss = dt.date(2016, 1, 1), 0, 0
+    d, got, miss = dt.date.fromisoformat(os.environ.get("R225_FROM", "2016-01-01")), 0, 0
     while d <= dt.date.today():
         if d.weekday() < 5:
             fn = f"{OUT}/{d}.csv.zip"

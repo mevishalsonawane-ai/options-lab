@@ -78,3 +78,42 @@ Signals from 1 Jan 2017 (2016 is indicator warm-up). U = 1 Jan 2017 - 31 Oct 202
 Reported for the primary: trades, win rate, average win / loss, net per trade 1x / 2x, by year, portfolio CAGR, max
 drawdown, worst month, against NIFTY 50 and against market-lab's own universe (today's Nifty 500 list only, same code) to
 show the size of the survivorship effect.
+
+## Amendment A (6 Dec 2026, before any R225 signal, trade or return was computed)
+
+Section 2.2's method does not work: NSE's bhavcopy PREVCLOSE is NOT adjusted on split / bonus ex-dates (checked by hand on
+TATASTEEL 28 Jul 2022 1:10, IRCTC 28 Oct 2021 1:5, NESTLEIND 5 Jan 2024 1:10: PREVCLOSE = the old unadjusted close). NSE's
+corporate-actions service was not used (not reachable from this environment). Replacement, decided on these three checks and on
+the event counts only:
+
+- A session is a split / bonus / consolidation ex-date when its open / the previous close is within 4% of a standard ratio
+  (1/2, 1/3, 2/3, 1/4, 1/5, 2/5, 3/5, 1/10, 1/20, 2, 3, 4, 5, 10), the previous close is Rs 10 or more (a one-tick jump in a penny
+  stock is not a split), and the median of that session's and the next 4 closes is within 25% of previous close x ratio (a split's
+  level holds; a bad print reverts). Where PREVCLOSE does differ from the previous close by more than 2% (97 cases), that ratio is
+  used as before. The factor is the standard ratio, not the measured gap.
+- Splits that change the ISIN are chained by symbol (the new ISIN's first session = the session after the old one's last, same
+  symbol): 464 links.
+- Result on 2016 - 2026: 679 events (582 by the gap, 179 of them on an ISIN-link day; 97 by PREVCLOSE). Known checks pass:
+  TATASTEEL 2022-07-28 0.1, IRCTC 2021-10-28 0.2, NESTLEIND 2024-01-05 0.1 and 2025-08-08 0.5, HDFCBANK 2019 / 2025 0.5, RELIANCE
+  2017 / 2024 0.5, INFY 2018 0.5, WIPRO 2017 / 2024 0.5, BAJFINANCE 2016 / 2025 0.1.
+- Risk: a real crash (or jump) that happens to land on a standard ratio and holds would be read as a split and hidden. Sensitivity,
+  added to the report: the primary re-run without any trade on a stock with a gap-detected event NOT on an ISIN-link day inside
+  [signal - 260 sessions, exit]. Missed actions (a rights issue, a ratio not in the list) stay as raw moves; market-lab's 35% guard
+  catches the large ones.
+- Rights issues and special dividends are not adjusted (no ratio in the data); their gaps are small.
+
+## Amendment B (6 Dec 2026, AFTER Amendment A's trades were seen: a data fix, stated as such)
+
+What had been seen: a smoke run of the primary on Amendment A's panel (6,736 trades from 2017, average +1.71% a trade at 2x,
+by year 2017 - 2026), its 23 worst trades (losses past -1.3R), and the per-variant counts and averages a full run printed before
+it crashed in the sensitivity step (nothing was saved). The worst trades showed missed bonus issues: GAIL Jan 2017, WIPRO Mar 2019,
+ASTRAL Mar 2021 (1:3, a 0.75 gap), VBL Jun 2021, MHRIL Sep 2021 and others: Amendment A's gap rule looked only outside 0.7 - 1.4,
+so 1:3 / 1:4 / 1:5 bonuses (0.75 / 0.80 / 0.83) were missed and booked as losses. ADANIENT Aug 2018 is the Adani Gas
+demerger (not adjustable from these data).
+
+Fix (no rule, grid, period or bar changes): Yahoo Finance's split events for every symbol in the panel (Yahoo records bonuses as
+splits; one request per symbol, cached outside git), each used only where the bhavcopy's own open gap on that ex-date agrees with
+Yahoo's ratio within 10% (a wrong-symbol match is refused). Amendment A's gap rule still covers every other session (and stocks
+Yahoo does not know, mostly delisted ones). Demergers stay unadjusted (a known bias: a demerger's ex-date drop is booked as a
+loss when a trade holds through it). Amendment A's run is reported beside B's, so the effect of this fix is visible. Because
+it was found by looking at losses, it can only be judged as a data fix: the bar is unchanged and nothing else is re-tuned.
