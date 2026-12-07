@@ -2251,29 +2251,39 @@
  },
  "strategy_breakout_trend_follower_strategy_9uvZIPnH": {
   "2022": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_breakout_trend_follower_strategy_9uvZIPnH|s2|5m|ITM1|stop40|tgt60",
+   "train_net": 14228.1,
+   "net": 12461,
+   "net_1x": 13996,
+   "trades": 130
   },
   "2023": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_breakout_trend_follower_strategy_9uvZIPnH|s2|5m|ITM1|stop20|tgtnone",
+   "train_net": 43023.34,
+   "net": 5111,
+   "net_1x": 6960,
+   "trades": 170
   },
   "2024": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_breakout_trend_follower_strategy_9uvZIPnH|s1|15m|ITM1|stop30|tgt60",
+   "train_net": 56511.25,
+   "net": -5869,
+   "net_1x": -4659,
+   "trades": 145
   },
   "2025": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_breakout_trend_follower_strategy_9uvZIPnH|s1|15m|ITM1|stop30|tgt60",
+   "train_net": 62287.19,
+   "net": -27760,
+   "net_1x": -25305,
+   "trades": 143
   },
   "2026": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_breakout_trend_follower_strategy_9uvZIPnH|s1|15m|ITM1|stop30|tgt30",
+   "train_net": 61918.87,
+   "net": -3275,
+   "net_1x": -1768,
+   "trades": 109
   },
   "all_blocks_profit": false
  },
@@ -7672,24 +7682,32 @@
    "trades": 0
   },
   "2023": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_ma_candles_supertrend_strategy_3o1JCZQL|s1|5m|ITM1|stop20|tgt30",
+   "train_net": 40478.74,
+   "net": -14061,
+   "net_1x": -12296,
+   "trades": 181
   },
   "2024": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_ma_candles_supertrend_strategy_3o1JCZQL|s2|5m|ITM1|stop40|tgtnone",
+   "train_net": 51483.18,
+   "net": -40302,
+   "net_1x": -39486,
+   "trades": 83
   },
   "2025": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_ma_candles_supertrend_strategy_3o1JCZQL|s0|15m|ITM1|stop40|tgtnone",
+   "train_net": 57819.52,
+   "net": -15325,
+   "net_1x": -14401,
+   "trades": 50
   },
   "2026": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_ma_candles_supertrend_strategy_3o1JCZQL|s0|15m|ITM1|stop20|tgtnone",
+   "train_net": 44146.58,
+   "net": -45902,
+   "net_1x": -44920,
+   "trades": 48
   },
   "all_blocks_profit": false
  },
@@ -8648,24 +8666,32 @@
    "trades": 0
   },
   "2023": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_mtf_trailing_sl_strategy_quantnomad_pVLm0yC5|s2|5m|ITM1|stop20|tgt60",
+   "train_net": 7959.49,
+   "net": -10207,
+   "net_1x": -9694,
+   "trades": 54
   },
   "2024": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_mtf_trailing_sl_strategy_quantnomad_pVLm0yC5|s2|15m|ITM1|stop20|tgt60",
+   "train_net": 11516.18,
+   "net": -1735,
+   "net_1x": -1234,
+   "trades": 45
   },
   "2025": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_mtf_trailing_sl_strategy_quantnomad_pVLm0yC5|s2|5m|ITM1|stop20|tgtnone",
+   "train_net": 27027.62,
+   "net": 1162,
+   "net_1x": 2375,
+   "trades": 58
   },
   "2026": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_mtf_trailing_sl_strategy_quantnomad_pVLm0yC5|s2|5m|ITM1|stop20|tgtnone",
+   "train_net": 26522.19,
+   "net": -16383,
+   "net_1x": -15109,
+   "trades": 64
   },
   "all_blocks_profit": false
  },
@@ -14048,23 +14074,31 @@
    "trades": 0
   },
   "2023": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_trendmaster_pro_2_3_with_alerts_mVkDf8qh|s0|15m|ITM1|stop40|tgtnone",
+   "train_net": 40733.4,
+   "net": 9568,
+   "net_1x": 9639,
+   "trades": 5
   },
   "2024": {
-   "pick": null,
-   "net": null,
+   "pick": "strategy_trendmaster_pro_2_3_with_alerts_mVkDf8qh|s0|15m|ITM1|stop40|tgtnone",
+   "train_net": 50301.59,
+   "net": 0,
+   "net_1x": 0,
    "trades": 0
   },
   "2025": {
-   "pick": null,
-   "net": null,
+   "pick": "strategy_trendmaster_pro_2_3_with_alerts_mVkDf8qh|s0|15m|ITM1|stop40|tgtnone",
+   "train_net": 50301.59,
+   "net": 0,
+   "net_1x": 0,
    "trades": 0
   },
   "2026": {
-   "pick": null,
-   "net": null,
+   "pick": "strategy_trendmaster_pro_2_3_with_alerts_mVkDf8qh|s0|15m|ITM1|stop40|tgtnone",
+   "train_net": 50301.59,
+   "net": 0,
+   "net_1x": 0,
    "trades": 0
   },
   "all_blocks_profit": false
@@ -15505,29 +15539,39 @@
  },
  "strategy_x48_strategy_ma_type_cross_tpsl_future_spot_v_2_DAD06s8m": {
   "2022": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_x48_strategy_ma_type_cross_tpsl_future_spot_v_2_DAD06s8m|s0|5m|ITM1|stop40|tgtnone",
+   "train_net": 23303.29,
+   "net": 28388,
+   "net_1x": 30475,
+   "trades": 159
   },
   "2023": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_x48_strategy_ma_type_cross_tpsl_future_spot_v_2_DAD06s8m|s0|5m|ITM1|stop40|tgtnone",
+   "train_net": 47367.88,
+   "net": -41363,
+   "net_1x": -39633,
+   "trades": 194
   },
   "2024": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_x48_strategy_ma_type_cross_tpsl_future_spot_v_2_DAD06s8m|s0|15m|ITM1|stop20|tgt60",
+   "train_net": 19652.03,
+   "net": -12795,
+   "net_1x": -11645,
+   "trades": 117
   },
   "2025": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_x48_strategy_ma_type_cross_tpsl_future_spot_v_2_DAD06s8m|s0|15m|ITM1|stop40|tgtnone",
+   "train_net": 26987.7,
+   "net": -28048,
+   "net_1x": -26349,
+   "trades": 100
   },
   "2026": {
-   "pick": null,
-   "net": null,
-   "trades": 0
+   "pick": "strategy_x48_strategy_ma_type_cross_tpsl_future_spot_v_2_DAD06s8m|s1|15m|ITM1|stop30|tgtnone",
+   "train_net": 8950.95,
+   "net": 4414,
+   "net_1x": 6421,
+   "trades": 111
   },
   "all_blocks_profit": false
  },

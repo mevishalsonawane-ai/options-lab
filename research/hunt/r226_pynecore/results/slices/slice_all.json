@@ -3,8 +3,8 @@
  "strategies": 449,
  "runs": {
   "runs": 5016,
-  "ok": 4901,
-  "error": 115
+  "ok": 4961,
+  "error": 55
  },
  "not_testable": [
   {
@@ -13,23 +13,8 @@
    "runs": 12
   },
   {
-   "stem": "strategy_breakout_trend_follower_strategy_9uvZIPnH",
-   "reason": "PyneCore error: the bar loop's",
-   "runs": 12
-  },
-  {
-   "stem": "strategy_ma_candles_supertrend_strategy_3o1JCZQL",
-   "reason": "PyneCore error: warnings.warn(",
-   "runs": 12
-  },
-  {
    "stem": "strategy_mtf_diagonally_layered_rsi_1_minute_bitcoin_bot_wbburgin_z1fsrtce",
    "reason": "PyneCore error: AssertionError: Invalid length, length must be greater than 0!",
-   "runs": 12
-  },
-  {
-   "stem": "strategy_mtf_trailing_sl_strategy_quantnomad_pVLm0yC5",
-   "reason": "PyneCore error: the bar loop's",
    "runs": 12
   },
   {
@@ -38,19 +23,9 @@
    "runs": 12
   },
   {
-   "stem": "strategy_trendmaster_pro_2_3_with_alerts_mVkDf8qh",
-   "reason": "PyneCore error: the bar loop's",
-   "runs": 12
-  },
-  {
    "stem": "strategy_vwap_trendfollow_strategy_wbburgin_XoR8rQaW",
    "reason": "PyneCore error: RuntimeError: No volume is provided by the data vendor.",
    "runs": 4
-  },
-  {
-   "stem": "strategy_x48_strategy_ma_type_cross_tpsl_future_spot_v_2_DAD06s8m",
-   "reason": "PyneCore error: warnings.warn(",
-   "runs": 12
   }
  ],
  "partly_failed": [

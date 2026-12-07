@@ -1,25 +1,25 @@
 {
- "written": "2026-12-07T17:53:22+00:00",
+ "written": "2026-12-07T19:06:06+00:00",
  "variants": 45144,
  "strategies": 449,
- "testable_strategies": 440,
- "traded_strategies": 368,
+ "testable_strategies": 445,
+ "traded_strategies": 373,
  "calendar_days": 1308,
- "profitable_2x": 5871,
- "profitable_1x": 6620,
- "every_year_2x": 172,
+ "profitable_2x": 5999,
+ "profitable_1x": 6758,
+ "every_year_2x": 173,
  "q_lt_010": 124,
  "min_q": 0.00223484031094696,
  "min_p": 4.9999750001249995e-06,
- "ruin_lt_010_traded": 3780,
+ "ruin_lt_010_traded": 3836,
  "years_profit_hist": {
-  "0": 15649,
-  "1": 10029,
-  "2": 9582,
-  "3": 6631,
-  "4": 2509,
-  "5": 572,
-  "6": 172
+  "0": 15146,
+  "1": 10144,
+  "2": 9756,
+  "3": 6800,
+  "4": 2547,
+  "5": 578,
+  "6": 173
  },
  "wf_all_blocks": [
   "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
@@ -33,10 +33,10 @@
   "not_checked": 79
  },
  "map_counts": {
-  "trades": 12474168,
-  "no_touch": 2068,
-  "late": 1868546,
-  "expiry": 1840740,
-  "no_option": 1845340
+  "trades": 12560022,
+  "no_touch": 2128,
+  "late": 1882348,
+  "expiry": 1853496,
+  "no_option": 1856715
  }
 }

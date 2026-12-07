@@ -570,5 +570,64 @@
     "5": 19
    }
   }
+ },
+ "strategy_breakout_trend_follower_strategy_9uvZIPnH|s0|15m|ATM|stop40|tgt30": {
+  "id": "strategy_breakout_trend_follower_strategy_9uvZIPnH|s0|15m|ATM|stop40|tgt30",
+  "script": "strategy_breakout_trend_follower_strategy_9uvZIPnH__mags0",
+  "runs": {
+   "NIFTY": {
+    "status": "ok",
+    "err": "",
+    "trades": 695,
+    "orig_trades": 696,
+    "same_entries": 694,
+    "only_orig": 2,
+    "only_mag": 1
+   },
+   "SENSEX": {
+    "status": "ok",
+    "err": "",
+    "trades": 627,
+    "orig_trades": 632,
+    "same_entries": 622,
+    "only_orig": 10,
+    "only_mag": 5
+   }
+  },
+  "counts": {
+   "trades": 1261,
+   "no_touch": 0,
+   "late": 233,
+   "expiry": 182,
+   "no_option": 163,
+   "runs_ok": 2
+  },
+  "magnified": {
+   "trades": 505,
+   "win": 0.5168,
+   "net2": 52297,
+   "net1": 56812,
+   "years_profit": 6,
+   "worst_month": [
+    "2025-07",
+    -10844
+   ],
+   "max_dd": 16350,
+   "p": 0.12048795120487951,
+   "y_2021": 3250,
+   "y_2022": 6324,
+   "y_2023": 5528,
+   "y_2024": 1006,
+   "y_2025": 12837,
+   "y_2026": 23352,
+   "ruin": 0.2153,
+   "exits": {
+    "1": 57,
+    "3": 220,
+    "5": 98,
+    "7": 1,
+    "8": 129
+   }
+  }
  }
 }
