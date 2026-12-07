@@ -178,3 +178,26 @@ spellings for the same files (`r226run.SEC_ALIAS`), the 220 cached runs that fai
 and their scramble runs use the same fix. Found by the slice agents from error messages alone; no trade, price or P&L was looked at.
 Also fixed: the scramble's `first_diff` now names the first extra entry when one entry list is a longer copy of the other (the
 clean / changed verdict itself was already right). Nothing else in the plan changes.
+
+## Amendment C (7 Dec 2026, before any option pricing or result was read)
+
+Three faults reported by the slice agents (from PyneCore's trade rows and the code; no option price or P&L was read), fixed
+before the study runs:
+
+1. **Sizes floored to zero.** The index data's TOML said `mincontract = 1`; PyneCore's own default is `0.0001`. Scripts that size
+   in cash or percent of a small capital (35 of slice 2's 48 zero-trade strategies) ordered under one unit of the index, which
+   PyneCore floored to 0, so they never traded, and partial exits under one unit vanished. The TOML now uses `0.0001`, and every
+   run made before the switch is run again (sizes do not reach the option trade: 1 lot is bought; only the entry and exit times,
+   which a floor can change, do).
+2. **Look-ahead at the bar's close.** With `process_orders_on_close` (40 scripts), market orders fill at the bar's CLOSE, but the
+   mapping took the first minute of that bar touching the fill price, which can come before the close. Now such a fill (within
+   the tolerance below) is decided on the bar's last minute and bought the minute after; an exit there sells the minute after the
+   bar's last minute. Checked on NIFTY 15m: 9,428 of 9,445 such fills sit on the bar's close; 17 fall back to first touch.
+3. **One entry, several rows.** Partial take-profits and split closes give several trade rows for one entry (two_take_profits:
+   4,956 rows, 2,478 entries). They are now one option buy (same entry time, side and price), exited at the last of its exits,
+   when the strategy is flat. Pyramided adds (another time or price) stay separate entries; the account rules (2 trades a day)
+   still apply.
+
+Also: the "filled at the bar's open / close" tolerance adds the script's declared `slippage` (ticks of 0.05; 73 scripts declare
+one), which PyneCore adds to every market fill. Tests: `test_map_close_fill_with_process_orders_on_close_*`,
+`test_map_close_exit_with_poc_*`, `test_map_slippage_tolerance_matches_open`, `test_unique_entries_*`, `test_fill_tol_*`.

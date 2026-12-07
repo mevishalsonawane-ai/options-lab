@@ -372,3 +372,59 @@ def test_security_args_map_pine_daily_weekly_monthly_spellings(monkeypatch, tmp_
     for alias, t in (("D", "1D"), ("W", "1W"), ("M", "1M"), ("1D", "1D"), ("5", "5")):
         assert f"{alias}={RN.DA.data_name('NIFTY', t)}" in pairs
     assert not any(p.startswith("3M=") or p.startswith("12M=") for p in pairs)   # absent files are not passed
+
+
+def test_map_close_fill_with_process_orders_on_close_is_decided_at_bar_close():
+    """Amendment C: with process_orders_on_close a fill at the bar's close never maps to an earlier minute that touched it."""
+    import r226study as ST
+    m = FakeMarket()
+    b = 60
+    close = float(m.idx[0, 3, b + 14])
+    m.idx[0, 1, b + 2] = max(m.idx[0, 1, b + 2], close + 1)     # an earlier minute in the bar touches the close price
+    m.idx[0, 2, b + 2] = min(m.idx[0, 2, b + 2], close - 1)
+    tr = _tr("2025-03-04T10:15:00+0530", close)
+    assert ST.map_trades(tr, m, 15, poc=True)[0][1] == b + 14   # decided on the bar's last minute, bought the minute after
+    assert ST.map_trades(tr, m, 15)[0][1] <= b + 2               # without the flag: the old first-touch rule
+
+
+def test_map_close_exit_with_poc_sells_after_bar_close():
+    import r226study as ST
+    m = FakeMarket()
+    b, xb = 30, 90
+    xp = float(m.idx[0, 3, xb + 14])
+    m.idx[0, 1, xb] = max(m.idx[0, 1, xb], xp + 1)
+    m.idx[0, 2, xb] = min(m.idx[0, 2, xb], xp - 1)
+    tr = _tr("2025-03-04T09:45:00+0530", float(m.idx[0, 0, b]), "2025-03-04T10:45:00+0530", xp)
+    assert ST.map_trades(tr, m, 15, poc=True)[0][3] == xb + 15
+
+
+def test_map_slippage_tolerance_matches_open():
+    import r226study as ST
+    m = FakeMarket()
+    b = 30
+    tr = _tr("2025-03-04T09:45:00+0530", float(m.idx[0, 0, b]) + 0.10)   # slippage=2 ticks on a market fill at the open
+    assert ST.map_trades(tr, m, 15, tol=ST.TOL + 0.10)[0][1] == b - 1
+
+
+def test_unique_entries_merge_partial_exits_keep_last_exit():
+    import r226study as ST
+    tr = dict(n=4, side=[1, 1, 1, -1],
+              et=["2025-03-04T09:45:00+0530"] * 2 + ["2025-03-04T10:00:00+0530", "2025-03-04T11:00:00+0530"],
+              ep=[22000.0, 22000.0, 22010.0, 22050.0],
+              xt=["2025-03-04T10:30:00+0530", "2025-03-04T11:15:00+0530", "2025-03-04T11:15:00+0530", ""],
+              xp=[22040.0, 22060.0, 22060.0, None])
+    u = ST._unique_entries(tr)
+    assert len(u) == 3                                           # the partial take-profit row merges; the pyramided add stays
+    assert u[0][3] == "2025-03-04T11:15:00+0530" and u[0][4] == 22060.0
+    assert u[2][3] == ""                                         # an open trade keeps no exit
+
+
+def test_fill_tol_reads_declared_slippage(monkeypatch, tmp_path):
+    import r226study as ST
+    monkeypatch.setattr(ST.RN, "SCR", tmp_path)
+    (tmp_path / "a.py").write_text("strategy('x', slippage=2, process_orders_on_close=true)")
+    (tmp_path / "b.py").write_text("strategy('y')")
+    ST.fill_tol.cache_clear()
+    assert abs(ST.fill_tol("a") - (ST.TOL + 0.10)) < 1e-9
+    assert ST.fill_tol("b") == ST.TOL and ST.fill_tol("missing") == ST.TOL
+    ST.fill_tol.cache_clear()

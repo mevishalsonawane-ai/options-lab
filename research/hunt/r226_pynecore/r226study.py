@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import re
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -52,15 +53,50 @@ def _row(ts: pd.Timestamp) -> int:
     return int(ts.hour * 60 + ts.minute - 555)
 
 
-def map_trades(tr: dict, m, tf: int) -> list:
+def _unique_entries(tr: dict) -> list:
+    """One row per entry (7 Dec, Amendment C): partial take-profits and split closes give several PyneCore trade rows for one
+    entry. They become one option buy (same entry bar, side and price), exited at the LAST of their exits, when the strategy
+    is flat. Pyramided adds have their own entry time or price and stay separate entries."""
+    groups: dict = {}
+    for side, et, ep, xt, xp in zip(tr["side"], tr["et"], tr["ep"], tr["xt"], tr["xp"]):
+        k = (str(et), int(side), round(float(ep), 2))
+        g = groups.get(k)
+        if g is None:
+            groups[k] = [side, et, ep, xt, xp]
+        elif xt and (not g[3] or pd.Timestamp(xt) > pd.Timestamp(g[3])):
+            g[3], g[4] = xt, xp
+    return list(groups.values())
+
+
+def _bar_close_row(C, i: int, b: int, tf: int) -> int:
+    """The bar's last minute that has a price (its close), or -1."""
+    for r in range(min(b + tf, N) - 1, b - 1, -1):
+        if np.isfinite(C[i, r]):
+            return r
+    return -1
+
+
+@lru_cache(maxsize=None)
+def fill_tol(stem: str) -> float:
+    """Price tolerance for "filled at the bar's open / close": TOL plus the script's declared slippage (strategy(...,
+    slippage=N) in ticks of 0.05), which PyneCore adds to every market fill (73 scripts declare one; 7 Dec, Amendment C)."""
+    f = RN.SCR / f"{stem}.py"
+    mt = re.search(r"slippage\s*=\s*(\d+)", f.read_text(errors="ignore")) if f.exists() else None
+    return TOL + (int(mt.group(1)) * 0.05 if mt else 0.0)
+
+
+def map_trades(tr: dict, m, tf: int, poc: bool = False, tol: float = TOL) -> list:
     """PyneCore trades -> (day index i, decision row t, side, index-exit row xrow, why). Rules in PREREG: a fill at the bar's
     open is decided on the previous bar's last minute (a session's first bar: 09:15's close, bought 09:16); a fill inside
-    the bar is decided on the first minute touching its price; the strategy's own exit counts only on the same day."""
+    the bar is decided on the first minute touching its price; the strategy's own exit counts only on the same day.
+    Amendment C (7 Dec): with process_orders_on_close (poc) a fill AT the bar's close is decided on the bar's last minute
+    (bought the minute after), never on an earlier minute that touched the same price; an exit there sells the minute after
+    the bar's last minute. Several rows of one entry are one buy (_unique_entries)."""
     out = []
     if not tr or not tr.get("n"):
         return out
-    O, H, L = m.idx[:, 0], m.idx[:, 1], m.idx[:, 2]
-    for side, et, ep, xt, xp in zip(tr["side"], tr["et"], tr["ep"], tr["xt"], tr["xp"]):
+    O, H, L, C = m.idx[:, 0], m.idx[:, 1], m.idx[:, 2], m.idx[:, 3]
+    for side, et, ep, xt, xp in _unique_entries(tr):
         ts = pd.Timestamp(et)
         i = m.day_index(ts.date().toordinal())
         if i < 0:
@@ -69,11 +105,14 @@ def map_trades(tr: dict, m, tf: int) -> list:
         if not 0 <= b < N:
             continue
         t = None
-        if np.isfinite(O[i, b]) and abs(O[i, b] - ep) <= TOL:
+        cb = _bar_close_row(C, i, b, tf) if poc else -1
+        if np.isfinite(O[i, b]) and abs(O[i, b] - ep) <= tol:
             t = b - 1 if b > 0 else 0
+        elif cb >= 0 and abs(C[i, cb] - ep) <= tol:
+            t = cb
         else:
             for r in range(b, min(b + tf, N)):
-                if np.isfinite(L[i, r]) and L[i, r] - TOL <= ep <= H[i, r] + TOL:
+                if np.isfinite(L[i, r]) and L[i, r] - tol <= ep <= H[i, r] + tol:
                     t = r
                     break
         if t is None:
@@ -85,12 +124,15 @@ def map_trades(tr: dict, m, tf: int) -> list:
             if xs.date() == ts.date():
                 xb = _row(xs)
                 if 0 <= xb < N:
-                    if np.isfinite(O[i, xb]) and abs(O[i, xb] - xp) <= TOL:
+                    xc = _bar_close_row(C, i, xb, tf) if poc else -1
+                    if np.isfinite(O[i, xb]) and abs(O[i, xb] - xp) <= tol:
                         xrow = xb
+                    elif xc >= 0 and abs(C[i, xc] - xp) <= tol:
+                        xrow = min(xc + 1, N - 1)
                     else:
                         xrow = min(xb + tf, N - 1)
                         for r in range(xb, min(xb + tf, N)):
-                            if np.isfinite(L[i, r]) and L[i, r] - TOL <= xp <= H[i, r] + TOL:
+                            if np.isfinite(L[i, r]) and L[i, r] - tol <= xp <= H[i, r] + tol:
                                 xrow = r + 1
                                 break
         out.append((i, t, int(side), xrow, "ok"))
@@ -111,6 +153,13 @@ def market(u: str):
     return MD.market(u)
 
 
+@lru_cache(maxsize=1)
+def poc_stems() -> frozenset:
+    """Scripts that declare process_orders_on_close (results/strategies.csv, read from the source text)."""
+    d = pd.read_csv(RES / "strategies.csv")
+    return frozenset(f[:-3] for f, p in zip(d.file, d.process_on_close) if str(p).strip().lower() == "true")
+
+
 def load_run(stem: str, und: str, tf: int, sk: str) -> dict | None:
     f = RN.RUNS / stem / f"{und}_{tf}_{sk}.json"
     return json.loads(f.read_text()) if f.exists() else None
@@ -125,7 +174,7 @@ def pack(stem: str, sk: str, tf: int, kind: str) -> tuple[dict, dict]:
             continue
         cnt["runs_ok"] += 1
         m = market(u)
-        for i, t, sd, xr, why in map_trades(r["trades"], m, tf):
+        for i, t, sd, xr, why in map_trades(r["trades"], m, tf, poc=stem in poc_stems(), tol=fill_tol(stem)):
             cnt["trades"] += 1
             if why != "ok":
                 cnt[why] += 1
