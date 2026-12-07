@@ -116,7 +116,8 @@ def stems() -> list[str]:
 def _sec_args(und: str) -> list[str]:
     out = []
     for t in SEC_TFS:
-        out += ["--security", f"{t}=" + DA.data_name(und, t)]
+        if (DA.WORK / "data" / f"{DA.data_name(und, t)}.ohlcv").exists():    # a short synthetic set lacks 3M / 12M
+            out += ["--security", f"{t}=" + DA.data_name(und, t)]
     return out
 
 

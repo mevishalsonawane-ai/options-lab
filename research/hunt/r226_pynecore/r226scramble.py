@@ -68,6 +68,8 @@ def write_set(x: pd.DataFrame, tag: str):
         if (D / f"{nm}.ohlcv").exists():
             continue
         b = DA.bars(x, tf)
+        if len(b) < 2:                      # PyneCore cannot read a one-bar file (short synthetic sets only)
+            continue
         out = pd.DataFrame(dict(time=b.ts.dt.tz_convert("UTC").dt.strftime("%Y-%m-%dT%H:%M:%SZ"), open=b.open,
                                 high=b.high, low=b.low, close=b.close, volume=b.volume))
         csv = D / f"{nm}.csv"
