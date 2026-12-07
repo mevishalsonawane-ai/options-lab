@@ -1,0 +1,151 @@
+{
+ "slice": "all",
+ "strategies": 449,
+ "runs": {
+  "runs": 5016,
+  "ok": 4901,
+  "error": 115
+ },
+ "not_testable": [
+  {
+   "stem": "strategy_accurate_buy_sell_5_mins_tf_by_rr_jVZvCaUh",
+   "reason": "PyneCore cannot run request.earnings()",
+   "runs": 12
+  },
+  {
+   "stem": "strategy_breakout_trend_follower_strategy_9uvZIPnH",
+   "reason": "PyneCore error: the bar loop's",
+   "runs": 12
+  },
+  {
+   "stem": "strategy_ma_candles_supertrend_strategy_3o1JCZQL",
+   "reason": "PyneCore error: warnings.warn(",
+   "runs": 12
+  },
+  {
+   "stem": "strategy_mtf_diagonally_layered_rsi_1_minute_bitcoin_bot_wbburgin_z1fsrtce",
+   "reason": "PyneCore error: AssertionError: Invalid length, length must be greater than 0!",
+   "runs": 12
+  },
+  {
+   "stem": "strategy_mtf_trailing_sl_strategy_quantnomad_pVLm0yC5",
+   "reason": "PyneCore error: the bar loop's",
+   "runs": 12
+  },
+  {
+   "stem": "strategy_rsi_overbought_oversold_divergence_strategy_w_buy_sell_signals_d92hvFQx",
+   "reason": "PyneCore cannot run request.earnings()",
+   "runs": 12
+  },
+  {
+   "stem": "strategy_trendmaster_pro_2_3_with_alerts_mVkDf8qh",
+   "reason": "PyneCore error: the bar loop's",
+   "runs": 12
+  },
+  {
+   "stem": "strategy_vwap_trendfollow_strategy_wbburgin_XoR8rQaW",
+   "reason": "PyneCore error: RuntimeError: No volume is provided by the data vendor.",
+   "runs": 4
+  },
+  {
+   "stem": "strategy_x48_strategy_ma_type_cross_tpsl_future_spot_v_2_DAD06s8m",
+   "reason": "PyneCore error: warnings.warn(",
+   "runs": 12
+  }
+ ],
+ "partly_failed": [
+  {
+   "stem": "strategy_orb_sessions_ErwhAFlr",
+   "failed": 6,
+   "of": 12,
+   "reason": "PyneCore run took over 900 s (timed out)"
+  },
+  {
+   "stem": "strategy_top_40_high_low_strategy_for_spy_5min_3BFuBf4F",
+   "failed": 5,
+   "of": 12,
+   "reason": "PyneCore run took over 900 s (timed out)"
+  },
+  {
+   "stem": "strategy_ut_bot_v5_2wkJx7Ix",
+   "failed": 4,
+   "of": 12,
+   "reason": "PyneCore error: AssertionError: Invalid length, length must be greater than 0!"
+  }
+ ],
+ "zero_trades": [
+  "strategy_3ls_3_line_strike_strategy_kintsugi_trading_fJEKAdgD",
+  "strategy_advanced_vwap_pullback_strategy_trend_template_qualifier_KafnxzJR",
+  "strategy_adx_dmi_trend_strategy_4aQD9gqq",
+  "strategy_ai_supertrend_strategy_presenttrading_eaTIyEty",
+  "strategy_ai_supertrend_x_pivot_percentile_strategy_presenttrading_eC3qAYNQ",
+  "strategy_alphatrend_strategy_uvkI3QJC",
+  "strategy_bollinger_bands_mean_reversion_using_rsi_krishna_peri_XRPeqEdA",
+  "strategy_breakout_pulse_volume_confirmed_support_resistance_strategy_CItvSvqk",
+  "strategy_bsl_ssl_sweep_fvg_strategy_jobin_c_TQZdIvcg",
+  "strategy_btfd_strategy_3min_qRwx46ZQ",
+  "strategy_captain_backtest_model_tfo_tOQ8gnxj",
+  "strategy_double_ai_super_trend_trading_strategy_presenttrading_hLZPT7it",
+  "strategy_ema_cross_rsi_adx_autotrade_strategy_v2_e7XQPek8",
+  "strategy_emperorbtc_s_vwap_strategy_wmJ1ovZQ",
+  "strategy_evwma_vwap_cross_strategy_quantnomad_QPIGo8hs",
+  "strategy_evwma_vwap_macd_strategy_quantnomad_ZguF6GBo",
+  "strategy_ewo_rsi_advanced_signals_strategy_exhaustion_filter_B7MQqWes",
+  "strategy_fabio_valentini_pro_scalper_pickmytrade_ybr8iE0K",
+  "strategy_fibonacci_rsi_strategy_Ouv7XVfc",
+  "strategy_fractal_breakout_strategy_kl_agyP7x3R",
+  "strategy_freedx_grid_backtest_4J80gPhd",
+  "strategy_gold_intraday_ema_bb_vwap_atr_sl_tp_session_weekday_filter_mZYK8jsg",
+  "strategy_golden_triangle_strategy_YC0Fpmus",
+  "strategy_growth_producer_I2oKm8nF",
+  "strategy_high_low_channel_multi_averages_crypto_swing_strategy_UXKktYt6",
+  "strategy_hulk_grid_algorithm_v2_the_quant_science_JDeL8FAl",
+  "strategy_hull_ma_timeframe_crossover_KdC6xqb8",
+  "strategy_ichimoku_with_macd_cmf_tsi_Pjsgs9JO",
+  "strategy_ict_10am_first_fvg_daily_strategy_Za5HKgrL",
+  "strategy_ik_grid_script_IIchZZ2m",
+  "strategy_intelle_city_world_cycle_ath_atl_logarithmic_strategy_824WmIi7",
+  "strategy_joint_conditions_strategy_suite_tradingconnector_alerts_bot_2SMDLIj7",
+  "strategy_js_techtrading_vwap_momentum_pullback_strategy_uhdaobby",
+  "strategy_kahlman_hullma_wt_cross_strategy_1Im3kKwi",
+  "strategy_lanz_strategy_2_0_backtest_YFZE9yFC",
+  "strategy_liquidity_sweep_breakout_lsb_MN4tJCT5",
+  "strategy_ma_10_20_crossover_2cbpO8lO",
+  "strategy_multi_tf_ai_supertrend_with_adx_strategy_presenttrading_FeoUBe91",
+  "strategy_obv_pyr_sAP5k4bs",
+  "strategy_on_balance_volume_oscillator_strategy_quantnomad_VQjItUaK",
+  "strategy_orb_heikin_ashi_spy_5min_correlation_strategy_QpJvYDzb",
+  "strategy_orb_strategy_lucitech_10yYqaY7",
+  "strategy_order_block_volumatic_fvg_strategy_PjH7wg3n",
+  "strategy_powertrend_volume_range_filter_strategy_wbburgin_45FlB2qH",
+  "strategy_price_and_volume_breakout_buy_strategy_tradedots_jc2hs2qK",
+  "strategy_rsi_of_vwap_OUzp2NR6",
+  "strategy_strategy_rs_open_session_breakout_trader_mIvVYU42",
+  "strategy_strategy_script_sweep_return_v1_7OLnQI4B",
+  "strategy_super_8_30m_btc_zFPZofwt",
+  "strategy_super_trend_v_strategy_version_7g8MF7f7",
+  "strategy_supertrend_cloud_strategy_sO5mkXTE",
+  "strategy_supertrend_regime_confluence_mpjNqADq",
+  "strategy_supply_demand_zones_order_block_pro_fusion_auto_order_lQ5zIOGa",
+  "strategy_support_resistance_strategy_5min_tf_KOfsPM9h",
+  "strategy_sweep_reverse_liquidity_sweep_reversal_strategy_GoeqO1ev",
+  "strategy_trading_report_generator_from_csv_OTfw8b2a",
+  "strategy_triple_ema_rsi_atr_HERuuRt5",
+  "strategy_two_bar_fib_retrace_strategy_futures_NP615SiK",
+  "strategy_ultimate_prop_firm_artillery_PkUPYbw7",
+  "strategy_volume_difference_delta_cycle_oscillator_SseQ02vi",
+  "strategy_vwap_and_bb_strategy_eemani_oZYSB6Ui",
+  "strategy_vwap_and_rsi_strategy_oDnkONvx",
+  "strategy_vwap_breakout_strategy_emas_clean_cycle_tp_sl_plots_39HGmmqK",
+  "strategy_vwma_with_knn_machine_learning_mfi_adx_73oLZ8IM",
+  "strategy_wombo_combo_ema_vwap_macd_bb_stc_2mVl2d9h",
+  "strategy_yinyang_rsi_volume_trend_strategy_cO34DTxx"
+ ],
+ "scramble": {
+  "files": 449,
+  "with_entries": 370,
+  "clean": 370,
+  "not_clean": [],
+  "no_entries_to_check": 79
+ }
+}
