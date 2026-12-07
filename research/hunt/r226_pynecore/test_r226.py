@@ -428,3 +428,14 @@ def test_fill_tol_reads_declared_slippage(monkeypatch, tmp_path):
     assert abs(ST.fill_tol("a") - (ST.TOL + 0.10)) < 1e-9
     assert ST.fill_tol("b") == ST.TOL and ST.fill_tol("missing") == ST.TOL
     ST.fill_tol.cache_clear()
+
+
+def test_triage_reasons_are_plain():
+    import r226triage as TR
+    assert TR.reason("ValueError: No OHLCV data found for security context (symbol='AUDUSD', timeframe='D'). Provide") \
+        == "asks for data we do not have: AUDUSD at timeframe D"
+    assert TR.reason("NotImplementedError: request.earnings() is not yet implemented in PyneCore") \
+        == "PyneCore cannot run request.earnings()"
+    assert TR.reason("over 900 s").startswith("PyneCore run took over 900 s")
+    assert TR.reason("") == "PyneCore error with no message"
+    assert TR.reason("Traceback\n  x\nKeyError: 'foo'\n") == "PyneCore error: KeyError: 'foo'"
