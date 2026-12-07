@@ -161,3 +161,10 @@ The 449 strategies are split into four slices (every 4th strategy). Four agents 
 the shared runner (`r226run.py run k/4`), the scramble runs, and triage the failures; one pooled step (`r226study.py`) then
 prices every variant with R220's simulator, runs BH over all 45,144 and the eight tests on the top 10. The agents' results are
 checked before reporting.
+
+## Amendment A (7 Dec 2026, before any scramble or strategy run)
+
+The scramble slice keeps every NIFTY minute from 1 Jan 2021 up to the end of its 140-session window (not the 140 sessions
+alone): with only 140 sessions the 1M / 3M / 12M files have fewer than two bars and PyneCore refuses them, and long
+look-backs (200-day averages) would have no warm-up. The cut is still at session 100 - 135 of the window; everything
+after it is scrambled.
