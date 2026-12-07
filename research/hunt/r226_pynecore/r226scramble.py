@@ -112,7 +112,9 @@ def entries_before(tr: dict, cut, tf) -> list:
         ts = pd.Timestamp(t)
         if ts + pd.Timedelta(minutes=tf) <= cut:
             out.append((str(ts), int(s), round(float(p), 2)))
-    return out
+    # 7 Dec: PyneCore lists trades in the order they CLOSE, and partial exits split one entry into several rows; both depend
+    # on prices after the cut. The entries themselves are compared: unique, in time order.
+    return sorted(set(out))
 
 
 def _first_diff(eb: list, es: list):

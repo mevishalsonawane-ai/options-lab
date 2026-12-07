@@ -201,3 +201,12 @@ before the study runs:
 Also: the "filled at the bar's open / close" tolerance adds the script's declared `slippage` (ticks of 0.05; 73 scripts declare
 one), which PyneCore adds to every market fill. Tests: `test_map_close_fill_with_process_orders_on_close_*`,
 `test_map_close_exit_with_poc_*`, `test_map_slippage_tolerance_matches_open`, `test_unique_entries_*`, `test_fill_tol_*`.
+
+## Amendment D (7 Dec 2026, after the scramble, before any option pricing)
+
+The scramble compared the list of entries before the cut row by row. PyneCore lists trades in the order they close and splits
+a partial exit into several rows, and both depend on prices after the cut, so 13 of 370 strategies showed a "change" that was only
+a reordering (e.g. 14 Jan before 7 Jan) or one entry split differently. The check now compares the unique entries before the cut
+in time order (`entries_before`), which is what "no entry before the cut changes" means. It is weaker than the old list check, so a
+strategy clean before stays clean; the 13 were run again: all clean. 79 strategies had no entry before either cut to check (66 of
+them never trade); they are shown as "not checked", never as clean.

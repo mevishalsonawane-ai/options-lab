@@ -439,3 +439,13 @@ def test_triage_reasons_are_plain():
     assert TR.reason("over 900 s").startswith("PyneCore run took over 900 s")
     assert TR.reason("") == "PyneCore error with no message"
     assert TR.reason("Traceback\n  x\nKeyError: 'foo'\n") == "PyneCore error: KeyError: 'foo'"
+
+
+def test_entries_before_ignores_close_order_and_split_rows():
+    """PyneCore lists trades by close time and splits partial exits into rows; neither may count as a look-ahead change."""
+    cut = pd.Timestamp("2025-03-04T12:00:00+0530")
+    a = dict(n=3, et=["2025-03-04T10:00:00+0530", "2025-03-04T09:30:00+0530", "2025-03-04T10:00:00+0530"],
+             side=[1, -1, 1], ep=[2.0, 1.0, 2.0])
+    b = dict(n=2, et=["2025-03-04T09:30:00+0530", "2025-03-04T10:00:00+0530"], side=[-1, 1], ep=[1.0, 2.0])
+    assert SC.entries_before(a, cut, 15) == SC.entries_before(b, cut, 15)
+    assert len(SC.entries_before(a, cut, 15)) == 2
