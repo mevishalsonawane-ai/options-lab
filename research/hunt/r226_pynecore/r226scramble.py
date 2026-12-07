@@ -115,6 +115,17 @@ def entries_before(tr: dict, cut, tf) -> list:
     return out
 
 
+def _first_diff(eb: list, es: list):
+    """The first entry that differs; when one list is a longer copy of the other, the first extra entry (7 Dec)."""
+    if eb == es:
+        return None
+    for x, y in zip(eb, es):
+        if x != y:
+            return [x, y]
+    n = min(len(eb), len(es))
+    return [eb[n] if n < len(eb) else None, es[n] if n < len(es) else None]
+
+
 def check(stem: str, sk: str = "s0", tf: int = 15, vals: dict | None = None) -> dict:
     meta = prepare()
     script = RN.setting_script(stem, sk, vals or {})
@@ -128,7 +139,7 @@ def check(stem: str, sk: str = "s0", tf: int = 15, vals: dict | None = None) -> 
             continue
         eb, es = entries_before(b.get("trades"), cut, tf), entries_before(s.get("trades"), cut, tf)
         res["cuts"][name] = dict(status="ok", checked=len(eb), changed=int(eb != es),
-                                 first_diff=next(([x, y] for x, y in zip(eb, es) if x != y), None) if eb != es else None)
+                                 first_diff=_first_diff(eb, es))
     oks = [c for c in res["cuts"].values() if c["status"] == "ok"]
     res["clean"] = bool(oks) and all(c["changed"] == 0 for c in oks)
     res["entries_checked"] = sum(c["checked"] for c in oks)

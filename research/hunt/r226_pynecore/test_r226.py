@@ -347,3 +347,28 @@ def test_lookahead_scramble_every_strategy():
         if d is not None:
             v = d.loc[d.stem == s, "lookahead_clean"].iloc[0]
             assert (v is True or v == True) == r["clean"]   # noqa: E712
+
+
+# ================================================================================================ 7 Dec fixes
+def test_first_diff_names_the_extra_entry_when_one_list_is_a_prefix():
+    a = [("t1", 1, 10.0)]
+    b = [("t1", 1, 10.0), ("t2", -1, 11.0)]
+    assert SC._first_diff(a, a) is None
+    assert SC._first_diff(a, b) == [None, ("t2", -1, 11.0)]
+    assert SC._first_diff(b, a) == [("t2", -1, 11.0), None]
+    assert SC._first_diff([], b) == [None, ("t1", 1, 10.0)]
+    assert SC._first_diff([("t1", 1, 10.0)], [("t1", 1, 9.0)]) == [("t1", 1, 10.0), ("t1", 1, 9.0)]
+
+
+def test_security_args_map_pine_daily_weekly_monthly_spellings(monkeypatch, tmp_path):
+    """Pine asks for "D" / "W" / "M"; PyneCore matches the timeframe text literally, so both spellings are passed."""
+    monkeypatch.setattr(RN.DA, "WORK", tmp_path)
+    (tmp_path / "data").mkdir()
+    for t in ("5", "1D", "1W", "1M"):
+        (tmp_path / "data" / f"{RN.DA.data_name('NIFTY', t)}.ohlcv").write_bytes(b"")
+    args = RN._sec_args("NIFTY")
+    pairs = [args[i + 1] for i in range(0, len(args), 2)]
+    assert all(args[i] == "--security" for i in range(0, len(args), 2))
+    for alias, t in (("D", "1D"), ("W", "1W"), ("M", "1M"), ("1D", "1D"), ("5", "5")):
+        assert f"{alias}={RN.DA.data_name('NIFTY', t)}" in pairs
+    assert not any(p.startswith("3M=") or p.startswith("12M=") for p in pairs)   # absent files are not passed

@@ -168,3 +168,13 @@ The scramble slice keeps every NIFTY minute from 1 Jan 2021 up to the end of its
 alone): with only 140 sessions the 1M / 3M / 12M files have fewer than two bars and PyneCore refuses them, and long
 look-backs (200-day averages) would have no warm-up. The cut is still at session 100 - 135 of the window; everything
 after it is scrambled.
+
+## Amendment B (7 Dec 2026, before any option pricing or result was read)
+
+The runner gave PyneCore the daily / weekly / monthly charts only as `1D` / `1W` / `1M`. PyneCore matches a
+`request.security` timeframe by its exact text, and Pine scripts ask for `D` / `W` / `M`, so 19 strategies that read the index's own
+daily or weekly chart errored ("No OHLCV data found for security context ... timeframe='D'"). The runner now passes both
+spellings for the same files (`r226run.SEC_ALIAS`), the 220 cached runs that failed only for this reason were deleted and run again,
+and their scramble runs use the same fix. Found by the slice agents from error messages alone; no trade, price or P&L was looked at.
+Also fixed: the scramble's `first_diff` now names the first extra entry when one entry list is a longer copy of the other (the
+clean / changed verdict itself was already right). Nothing else in the plan changes.

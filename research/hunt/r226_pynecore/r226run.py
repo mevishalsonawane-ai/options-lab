@@ -38,6 +38,7 @@ RUNS = CACHE / "runs"
 PLAN = CACHE / "plan.json"
 SCR = DA.WORK / "scripts"
 SEC_TFS = tuple(DA.tf_name(t) for t in DA.INTRADAY + DA.HIGHER)
+SEC_ALIAS = {"1D": "D", "1W": "W", "1M": "M"}
 TIMEOUT = 900                     # seconds per run; longer is recorded as a timeout (never retried silently)
 SETTINGS = ("s0", "s1", "s2")     # s0 = published defaults; s1 / s2 = the main length input x0.5 / x2
 
@@ -118,6 +119,10 @@ def _sec_args(und: str) -> list[str]:
     for t in SEC_TFS:
         if (DA.WORK / "data" / f"{DA.data_name(und, t)}.ohlcv").exists():    # a short synthetic set lacks 3M / 12M
             out += ["--security", f"{t}=" + DA.data_name(und, t)]
+            # 7 Dec: PyneCore matches the timeframe text literally, and Pine asks for "D" / "W" / "M" (the same
+            # charts as "1D" / "1W" / "1M"), so those requests found no data (19 strategies errored). Map both.
+            if t in SEC_ALIAS:
+                out += ["--security", f"{SEC_ALIAS[t]}=" + DA.data_name(und, t)]
     return out
 
 
