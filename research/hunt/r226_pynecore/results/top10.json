@@ -1,0 +1,2828 @@
+{
+ "rank_rule": "years profitable at 2x (desc), BH q (asc), 2x net (desc)",
+ "top": [
+  {
+   "rank": 1,
+   "id": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone",
+   "sid": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "si": "s1",
+   "stop": 0.4,
+   "tgt": null,
+   "trades": 1574,
+   "win": 0.5972,
+   "net2": 341090,
+   "net1": 360228,
+   "worst_trade": -5798,
+   "worst_month": [
+    "2022-06",
+    -7434
+   ],
+   "max_dd": 15976,
+   "n_2021": 111,
+   "y_2021": 15488,
+   "n_2022": 235,
+   "y_2022": 16414,
+   "n_2023": 303,
+   "y_2023": 24525,
+   "n_2024": 323,
+   "y_2024": 26975,
+   "n_2025": 312,
+   "y_2025": 145718,
+   "n_2026": 290,
+   "y_2026": 111970,
+   "years_profit": 6,
+   "net2_NIFTY": 207150,
+   "n_NIFTY": 1051,
+   "net2_SENSEX": 133940,
+   "n_SENSEX": 523,
+   "ruin": 0.0,
+   "p": 4.9999750001249995e-06,
+   "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "sk": "s1",
+   "tf": 15,
+   "kind": "ITM1",
+   "q": 0.00223484031094696,
+   "mc": {
+    "n": 10000,
+    "final_p5": 266744,
+    "final_p50": 341508,
+    "final_p95": 415587,
+    "p_loss": 0.0,
+    "dd_p50": 12455,
+    "dd_p95": 19629,
+    "dd_p99": 24197,
+    "dd_actual": 15976,
+    "p_hit_floor": 0.0001
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": 285765,
+    "final_p50": 360566,
+    "final_p95": 434940,
+    "p_loss": 0.0,
+    "dd_p50": 12010,
+    "dd_p95": 18864,
+    "dd_p99": 23191,
+    "dd_actual": 15636,
+    "p_hit_floor": 0.0
+   },
+   "twins": {
+    "n": 200,
+    "real": 341090,
+    "p": 0.005,
+    "median": -77340,
+    "p95": 99935,
+    "trades": 1574
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt30",
+     "train_net": 17956.12,
+     "net": 14199,
+     "net_1x": 17177,
+     "trades": 235
+    },
+    "2023": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 31860.23,
+     "net": 24147,
+     "net_1x": 26860,
+     "trades": 303
+    },
+    "2024": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone",
+     "train_net": 55475.27,
+     "net": 26975,
+     "net_1x": 29668,
+     "trades": 323
+    },
+    "2025": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 85425.96,
+     "net": 146676,
+     "net_1x": 151758,
+     "trades": 312
+    },
+    "2026": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 228823.43,
+     "net": 98348,
+     "net_1x": 102656,
+     "trades": 290
+    },
+    "all_blocks_profit": true
+   },
+   "neighbours": {
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|5m|ITM1|stop40|tgtnone": 82804,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop40|tgtnone": 299754,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop30|tgtnone": 330094,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60": 328950,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s0|15m|ITM1|stop40|tgtnone": 242664
+   },
+   "lookahead": {
+    "s0_15m": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s0",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1033,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 876,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 1909
+    },
+    "own": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s1",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1191,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 1000,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 2191
+    }
+   },
+   "conds": {
+    "every_year_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": true,
+    "neighbours_profit": true,
+    "lookahead_clean": true
+   },
+   "passed": true,
+   "title": "Hybrid: RSI + Breakout + Dashboard",
+   "as_published": {
+    "NIFTY_5": {
+     "status": "ok",
+     "trades": 9888.0,
+     "net_points": 2184495.7460900154,
+     "win_pct": 73.20995145631069,
+     "max_dd": 52464.27791000103,
+     "commission": 0.0
+    },
+    "NIFTY_15": {
+     "status": "ok",
+     "trades": 3713.0,
+     "net_points": 534861.1289800014,
+     "win_pct": 73.5523835173714,
+     "max_dd": 44876.266909999205,
+     "commission": 0.0
+    },
+    "SENSEX_5": {
+     "status": "ok",
+     "trades": 10555.0,
+     "net_points": 2329586.3508699844,
+     "win_pct": 72.97963050686879,
+     "max_dd": 41578.35680000036,
+     "commission": 0.0
+    },
+    "SENSEX_15": {
+     "status": "ok",
+     "trades": 4150.0,
+     "net_points": 598688.6740950025,
+     "win_pct": 72.96385542168676,
+     "max_dd": 11993.59394500002,
+     "commission": 0.0
+    }
+   },
+   "exits": {
+    "1": 52,
+    "5": 15,
+    "8": 1507
+   },
+   "by_month": {
+    "2021-08": 4234,
+    "2021-09": 4379,
+    "2021-10": 6809,
+    "2021-11": 2965,
+    "2021-12": -2898,
+    "2022-01": -356,
+    "2022-02": 3031,
+    "2022-03": -1708,
+    "2022-04": 5762,
+    "2022-05": 5524,
+    "2022-06": -7434,
+    "2022-07": 4004,
+    "2022-08": -853,
+    "2022-09": 5487,
+    "2022-10": 3504,
+    "2022-11": 62,
+    "2022-12": -609,
+    "2023-01": 3632,
+    "2023-02": 2159,
+    "2023-03": 5015,
+    "2023-04": 1059,
+    "2023-05": 1024,
+    "2023-06": 3329,
+    "2023-07": 2345,
+    "2023-08": -693,
+    "2023-09": 5396,
+    "2023-10": -1296,
+    "2023-11": -3049,
+    "2023-12": 5604,
+    "2024-01": 5157,
+    "2024-02": 4267,
+    "2024-03": -214,
+    "2024-04": -644,
+    "2024-05": 3036,
+    "2024-06": -6110,
+    "2024-07": 1927,
+    "2024-08": 4680,
+    "2024-09": 5375,
+    "2024-10": 1279,
+    "2024-11": 3169,
+    "2024-12": 5053,
+    "2025-01": 5608,
+    "2025-02": 5382,
+    "2025-03": 18481,
+    "2025-04": 22110,
+    "2025-05": 21999,
+    "2025-06": 17032,
+    "2025-07": -2035,
+    "2025-08": 14091,
+    "2025-09": 11278,
+    "2025-10": 15002,
+    "2025-11": 8325,
+    "2025-12": 8445,
+    "2026-01": 18137,
+    "2026-02": -1529,
+    "2026-03": 9964,
+    "2026-04": 18319,
+    "2026-05": -2668,
+    "2026-06": 3949,
+    "2026-07": 24525,
+    "2026-08": -1449,
+    "2026-09": -2158,
+    "2026-10": 26343,
+    "2026-11": 18537
+   }
+  },
+  {
+   "rank": 2,
+   "id": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop30|tgtnone",
+   "sid": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "si": "s1",
+   "stop": 0.3,
+   "tgt": null,
+   "trades": 1574,
+   "win": 0.5921,
+   "net2": 330094,
+   "net1": 349345,
+   "worst_trade": -4949,
+   "worst_month": [
+    "2022-06",
+    -8644
+   ],
+   "max_dd": 13014,
+   "n_2021": 111,
+   "y_2021": 15517,
+   "n_2022": 235,
+   "y_2022": 16287,
+   "n_2023": 303,
+   "y_2023": 21090,
+   "n_2024": 323,
+   "y_2024": 27666,
+   "n_2025": 311,
+   "y_2025": 130429,
+   "n_2026": 291,
+   "y_2026": 119106,
+   "years_profit": 6,
+   "net2_NIFTY": 205222,
+   "n_NIFTY": 1052,
+   "net2_SENSEX": 124872,
+   "n_SENSEX": 522,
+   "ruin": 0.0,
+   "p": 4.9999750001249995e-06,
+   "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "sk": "s1",
+   "tf": 15,
+   "kind": "ITM1",
+   "q": 0.00223484031094696,
+   "mc": {
+    "n": 10000,
+    "final_p5": 258673,
+    "final_p50": 330346,
+    "final_p95": 404028,
+    "p_loss": 0.0,
+    "dd_p50": 11269,
+    "dd_p95": 17672,
+    "dd_p99": 21529,
+    "dd_actual": 13014,
+    "p_hit_floor": 0.0
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": 277716,
+    "final_p50": 349613,
+    "final_p95": 423401,
+    "p_loss": 0.0,
+    "dd_p50": 10816,
+    "dd_p95": 16802,
+    "dd_p99": 20540,
+    "dd_actual": 12763,
+    "p_hit_floor": 0.0
+   },
+   "twins": {
+    "n": 200,
+    "real": 330094,
+    "p": 0.005,
+    "median": -77567,
+    "p95": 121791,
+    "trades": 1574
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt30",
+     "train_net": 17956.12,
+     "net": 14199,
+     "net_1x": 17177,
+     "trades": 235
+    },
+    "2023": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 31860.23,
+     "net": 24147,
+     "net_1x": 26860,
+     "trades": 303
+    },
+    "2024": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone",
+     "train_net": 55475.27,
+     "net": 26975,
+     "net_1x": 29668,
+     "trades": 323
+    },
+    "2025": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 85425.96,
+     "net": 146676,
+     "net_1x": 151758,
+     "trades": 312
+    },
+    "2026": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 228823.43,
+     "net": 98348,
+     "net_1x": 102656,
+     "trades": 290
+    },
+    "all_blocks_profit": true
+   },
+   "neighbours": {
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|5m|ITM1|stop30|tgtnone": 95226,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop30|tgtnone": 277951,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop20|tgtnone": 294406,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop30|tgt60": 317954,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone": 341090,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s0|15m|ITM1|stop30|tgtnone": 219549
+   },
+   "lookahead": {
+    "s0_15m": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s0",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1033,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 876,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 1909
+    },
+    "own": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s1",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1191,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 1000,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 2191
+    }
+   },
+   "conds": {
+    "every_year_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": true,
+    "neighbours_profit": true,
+    "lookahead_clean": true
+   },
+   "passed": true,
+   "title": "Hybrid: RSI + Breakout + Dashboard",
+   "as_published": {
+    "NIFTY_5": {
+     "status": "ok",
+     "trades": 9888.0,
+     "net_points": 2184495.7460900154,
+     "win_pct": 73.20995145631069,
+     "max_dd": 52464.27791000103,
+     "commission": 0.0
+    },
+    "NIFTY_15": {
+     "status": "ok",
+     "trades": 3713.0,
+     "net_points": 534861.1289800014,
+     "win_pct": 73.5523835173714,
+     "max_dd": 44876.266909999205,
+     "commission": 0.0
+    },
+    "SENSEX_5": {
+     "status": "ok",
+     "trades": 10555.0,
+     "net_points": 2329586.3508699844,
+     "win_pct": 72.97963050686879,
+     "max_dd": 41578.35680000036,
+     "commission": 0.0
+    },
+    "SENSEX_15": {
+     "status": "ok",
+     "trades": 4150.0,
+     "net_points": 598688.6740950025,
+     "win_pct": 72.96385542168676,
+     "max_dd": 11993.59394500002,
+     "commission": 0.0
+    }
+   },
+   "exits": {
+    "1": 74,
+    "5": 10,
+    "8": 1490
+   },
+   "by_month": {
+    "2021-08": 2498,
+    "2021-09": 4379,
+    "2021-10": 7317,
+    "2021-11": 3630,
+    "2021-12": -2308,
+    "2022-01": -2339,
+    "2022-02": 3031,
+    "2022-03": -563,
+    "2022-04": 6568,
+    "2022-05": 5524,
+    "2022-06": -8644,
+    "2022-07": 4004,
+    "2022-08": -57,
+    "2022-09": 6385,
+    "2022-10": 3504,
+    "2022-11": 62,
+    "2022-12": -1187,
+    "2023-01": 4530,
+    "2023-02": 2617,
+    "2023-03": 5015,
+    "2023-04": 1747,
+    "2023-05": 1510,
+    "2023-06": 3329,
+    "2023-07": 1956,
+    "2023-08": -488,
+    "2023-09": 3067,
+    "2023-10": -2480,
+    "2023-11": -6126,
+    "2023-12": 6414,
+    "2024-01": 3881,
+    "2024-02": 5025,
+    "2024-03": 667,
+    "2024-04": -1500,
+    "2024-05": 3036,
+    "2024-06": -4361,
+    "2024-07": 1927,
+    "2024-08": 5024,
+    "2024-09": 5888,
+    "2024-10": -558,
+    "2024-11": 3583,
+    "2024-12": 5053,
+    "2025-01": 6333,
+    "2025-02": 5382,
+    "2025-03": 12508,
+    "2025-04": 22110,
+    "2025-05": 17093,
+    "2025-06": 18343,
+    "2025-07": -218,
+    "2025-08": 11660,
+    "2025-09": 11278,
+    "2025-10": 15755,
+    "2025-11": 4771,
+    "2025-12": 5413,
+    "2026-01": 18776,
+    "2026-02": 1501,
+    "2026-03": 9964,
+    "2026-04": 18319,
+    "2026-05": 563,
+    "2026-06": 4524,
+    "2026-07": 24525,
+    "2026-08": -278,
+    "2026-09": -2158,
+    "2026-10": 24832,
+    "2026-11": 18537
+   }
+  },
+  {
+   "rank": 3,
+   "id": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+   "sid": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "si": "s1",
+   "stop": 0.4,
+   "tgt": 0.6,
+   "trades": 1574,
+   "win": 0.5972,
+   "net2": 328950,
+   "net1": 348023,
+   "worst_trade": -5798,
+   "worst_month": [
+    "2022-06",
+    -7434
+   ],
+   "max_dd": 15976,
+   "n_2021": 111,
+   "y_2021": 15488,
+   "n_2022": 235,
+   "y_2022": 16414,
+   "n_2023": 303,
+   "y_2023": 24147,
+   "n_2024": 323,
+   "y_2024": 27877,
+   "n_2025": 312,
+   "y_2025": 146676,
+   "n_2026": 290,
+   "y_2026": 98348,
+   "years_profit": 6,
+   "net2_NIFTY": 204339,
+   "n_NIFTY": 1051,
+   "net2_SENSEX": 124612,
+   "n_SENSEX": 523,
+   "ruin": 0.0,
+   "p": 4.9999750001249995e-06,
+   "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "sk": "s1",
+   "tf": 15,
+   "kind": "ITM1",
+   "q": 0.00223484031094696,
+   "mc": {
+    "n": 10000,
+    "final_p5": 257122,
+    "final_p50": 329080,
+    "final_p95": 399892,
+    "p_loss": 0.0,
+    "dd_p50": 12456,
+    "dd_p95": 19652,
+    "dd_p99": 24324,
+    "dd_actual": 15976,
+    "p_hit_floor": 0.0001
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": 276070,
+    "final_p50": 348135,
+    "final_p95": 419127,
+    "p_loss": 0.0,
+    "dd_p50": 12012,
+    "dd_p95": 18887,
+    "dd_p99": 23191,
+    "dd_actual": 15636,
+    "p_hit_floor": 0.0
+   },
+   "twins": {
+    "n": 200,
+    "real": 328950,
+    "p": 0.005,
+    "median": -118355,
+    "p95": 42313,
+    "trades": 1574
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt30",
+     "train_net": 17956.12,
+     "net": 14199,
+     "net_1x": 17177,
+     "trades": 235
+    },
+    "2023": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 31860.23,
+     "net": 24147,
+     "net_1x": 26860,
+     "trades": 303
+    },
+    "2024": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone",
+     "train_net": 55475.27,
+     "net": 26975,
+     "net_1x": 29668,
+     "trades": 323
+    },
+    "2025": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 85425.96,
+     "net": 146676,
+     "net_1x": 151758,
+     "trades": 312
+    },
+    "2026": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 228823.43,
+     "net": 98348,
+     "net_1x": 102656,
+     "trades": 290
+    },
+    "all_blocks_profit": true
+   },
+   "neighbours": {
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|5m|ITM1|stop40|tgt60": 82537,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop40|tgt60": 288284,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop30|tgt60": 317954,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt30": 297077,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone": 341090,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s0|15m|ITM1|stop40|tgt60": 227817
+   },
+   "lookahead": {
+    "s0_15m": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s0",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1033,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 876,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 1909
+    },
+    "own": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s1",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1191,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 1000,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 2191
+    }
+   },
+   "conds": {
+    "every_year_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": true,
+    "neighbours_profit": true,
+    "lookahead_clean": true
+   },
+   "passed": true,
+   "title": "Hybrid: RSI + Breakout + Dashboard",
+   "as_published": {
+    "NIFTY_5": {
+     "status": "ok",
+     "trades": 9888.0,
+     "net_points": 2184495.7460900154,
+     "win_pct": 73.20995145631069,
+     "max_dd": 52464.27791000103,
+     "commission": 0.0
+    },
+    "NIFTY_15": {
+     "status": "ok",
+     "trades": 3713.0,
+     "net_points": 534861.1289800014,
+     "win_pct": 73.5523835173714,
+     "max_dd": 44876.266909999205,
+     "commission": 0.0
+    },
+    "SENSEX_5": {
+     "status": "ok",
+     "trades": 10555.0,
+     "net_points": 2329586.3508699844,
+     "win_pct": 72.97963050686879,
+     "max_dd": 41578.35680000036,
+     "commission": 0.0
+    },
+    "SENSEX_15": {
+     "status": "ok",
+     "trades": 4150.0,
+     "net_points": 598688.6740950025,
+     "win_pct": 72.96385542168676,
+     "max_dd": 11993.59394500002,
+     "commission": 0.0
+    }
+   },
+   "exits": {
+    "1": 52,
+    "3": 11,
+    "5": 15,
+    "8": 1496
+   },
+   "by_month": {
+    "2021-08": 4234,
+    "2021-09": 4379,
+    "2021-10": 6809,
+    "2021-11": 2965,
+    "2021-12": -2898,
+    "2022-01": -356,
+    "2022-02": 3031,
+    "2022-03": -1708,
+    "2022-04": 5762,
+    "2022-05": 5524,
+    "2022-06": -7434,
+    "2022-07": 4004,
+    "2022-08": -853,
+    "2022-09": 5487,
+    "2022-10": 3504,
+    "2022-11": 62,
+    "2022-12": -609,
+    "2023-01": 3632,
+    "2023-02": 2159,
+    "2023-03": 5015,
+    "2023-04": 1059,
+    "2023-05": 1024,
+    "2023-06": 3329,
+    "2023-07": 2567,
+    "2023-08": -693,
+    "2023-09": 4797,
+    "2023-10": -1296,
+    "2023-11": -3049,
+    "2023-12": 5604,
+    "2024-01": 5157,
+    "2024-02": 4267,
+    "2024-03": -214,
+    "2024-04": -644,
+    "2024-05": 3036,
+    "2024-06": -6110,
+    "2024-07": 2632,
+    "2024-08": 4680,
+    "2024-09": 5572,
+    "2024-10": 1279,
+    "2024-11": 3169,
+    "2024-12": 5053,
+    "2025-01": 5608,
+    "2025-02": 6413,
+    "2025-03": 18481,
+    "2025-04": 22037,
+    "2025-05": 21999,
+    "2025-06": 17032,
+    "2025-07": -2035,
+    "2025-08": 14091,
+    "2025-09": 11278,
+    "2025-10": 15002,
+    "2025-11": 8325,
+    "2025-12": 8445,
+    "2026-01": 15318,
+    "2026-02": -1529,
+    "2026-03": 9964,
+    "2026-04": 18319,
+    "2026-05": -2668,
+    "2026-06": 3949,
+    "2026-07": 16729,
+    "2026-08": -1449,
+    "2026-09": -2158,
+    "2026-10": 23335,
+    "2026-11": 18537
+   }
+  },
+  {
+   "rank": 4,
+   "id": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop30|tgt60",
+   "sid": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "si": "s1",
+   "stop": 0.3,
+   "tgt": 0.6,
+   "trades": 1574,
+   "win": 0.5921,
+   "net2": 317954,
+   "net1": 337141,
+   "worst_trade": -4949,
+   "worst_month": [
+    "2022-06",
+    -8644
+   ],
+   "max_dd": 13014,
+   "n_2021": 111,
+   "y_2021": 15517,
+   "n_2022": 235,
+   "y_2022": 16287,
+   "n_2023": 303,
+   "y_2023": 20712,
+   "n_2024": 323,
+   "y_2024": 28568,
+   "n_2025": 311,
+   "y_2025": 131387,
+   "n_2026": 291,
+   "y_2026": 105483,
+   "years_profit": 6,
+   "net2_NIFTY": 202411,
+   "n_NIFTY": 1052,
+   "net2_SENSEX": 115544,
+   "n_SENSEX": 522,
+   "ruin": 0.0,
+   "p": 4.9999750001249995e-06,
+   "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "sk": "s1",
+   "tf": 15,
+   "kind": "ITM1",
+   "q": 0.00223484031094696,
+   "mc": {
+    "n": 10000,
+    "final_p5": 249781,
+    "final_p50": 317950,
+    "final_p95": 387837,
+    "p_loss": 0.0,
+    "dd_p50": 11271,
+    "dd_p95": 17700,
+    "dd_p99": 21565,
+    "dd_actual": 13014,
+    "p_hit_floor": 0.0
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": 268593,
+    "final_p50": 337124,
+    "final_p95": 407120,
+    "p_loss": 0.0,
+    "dd_p50": 10816,
+    "dd_p95": 16882,
+    "dd_p99": 20622,
+    "dd_actual": 12763,
+    "p_hit_floor": 0.0
+   },
+   "twins": {
+    "n": 200,
+    "real": 317954,
+    "p": 0.005,
+    "median": -99259,
+    "p95": 56021,
+    "trades": 1574
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt30",
+     "train_net": 17956.12,
+     "net": 14199,
+     "net_1x": 17177,
+     "trades": 235
+    },
+    "2023": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 31860.23,
+     "net": 24147,
+     "net_1x": 26860,
+     "trades": 303
+    },
+    "2024": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone",
+     "train_net": 55475.27,
+     "net": 26975,
+     "net_1x": 29668,
+     "trades": 323
+    },
+    "2025": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 85425.96,
+     "net": 146676,
+     "net_1x": 151758,
+     "trades": 312
+    },
+    "2026": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 228823.43,
+     "net": 98348,
+     "net_1x": 102656,
+     "trades": 290
+    },
+    "all_blocks_profit": true
+   },
+   "neighbours": {
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|5m|ITM1|stop30|tgt60": 94960,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop30|tgt60": 266481,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop20|tgt60": 290062,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop30|tgt30": 284064,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop30|tgtnone": 330094,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60": 328950,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s0|15m|ITM1|stop30|tgt60": 204702
+   },
+   "lookahead": {
+    "s0_15m": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s0",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1033,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 876,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 1909
+    },
+    "own": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s1",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1191,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 1000,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 2191
+    }
+   },
+   "conds": {
+    "every_year_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": true,
+    "neighbours_profit": true,
+    "lookahead_clean": true
+   },
+   "passed": true,
+   "title": "Hybrid: RSI + Breakout + Dashboard",
+   "as_published": {
+    "NIFTY_5": {
+     "status": "ok",
+     "trades": 9888.0,
+     "net_points": 2184495.7460900154,
+     "win_pct": 73.20995145631069,
+     "max_dd": 52464.27791000103,
+     "commission": 0.0
+    },
+    "NIFTY_15": {
+     "status": "ok",
+     "trades": 3713.0,
+     "net_points": 534861.1289800014,
+     "win_pct": 73.5523835173714,
+     "max_dd": 44876.266909999205,
+     "commission": 0.0
+    },
+    "SENSEX_5": {
+     "status": "ok",
+     "trades": 10555.0,
+     "net_points": 2329586.3508699844,
+     "win_pct": 72.97963050686879,
+     "max_dd": 41578.35680000036,
+     "commission": 0.0
+    },
+    "SENSEX_15": {
+     "status": "ok",
+     "trades": 4150.0,
+     "net_points": 598688.6740950025,
+     "win_pct": 72.96385542168676,
+     "max_dd": 11993.59394500002,
+     "commission": 0.0
+    }
+   },
+   "exits": {
+    "1": 74,
+    "3": 11,
+    "5": 10,
+    "8": 1479
+   },
+   "by_month": {
+    "2021-08": 2498,
+    "2021-09": 4379,
+    "2021-10": 7317,
+    "2021-11": 3630,
+    "2021-12": -2308,
+    "2022-01": -2339,
+    "2022-02": 3031,
+    "2022-03": -563,
+    "2022-04": 6568,
+    "2022-05": 5524,
+    "2022-06": -8644,
+    "2022-07": 4004,
+    "2022-08": -57,
+    "2022-09": 6385,
+    "2022-10": 3504,
+    "2022-11": 62,
+    "2022-12": -1187,
+    "2023-01": 4530,
+    "2023-02": 2617,
+    "2023-03": 5015,
+    "2023-04": 1747,
+    "2023-05": 1510,
+    "2023-06": 3329,
+    "2023-07": 2177,
+    "2023-08": -488,
+    "2023-09": 2468,
+    "2023-10": -2480,
+    "2023-11": -6126,
+    "2023-12": 6414,
+    "2024-01": 3881,
+    "2024-02": 5025,
+    "2024-03": 667,
+    "2024-04": -1500,
+    "2024-05": 3036,
+    "2024-06": -4361,
+    "2024-07": 2632,
+    "2024-08": 5024,
+    "2024-09": 6085,
+    "2024-10": -558,
+    "2024-11": 3583,
+    "2024-12": 5053,
+    "2025-01": 6333,
+    "2025-02": 6413,
+    "2025-03": 12508,
+    "2025-04": 22037,
+    "2025-05": 17093,
+    "2025-06": 18343,
+    "2025-07": -218,
+    "2025-08": 11660,
+    "2025-09": 11278,
+    "2025-10": 15755,
+    "2025-11": 4771,
+    "2025-12": 5413,
+    "2026-01": 15957,
+    "2026-02": 1501,
+    "2026-03": 9964,
+    "2026-04": 18319,
+    "2026-05": 563,
+    "2026-06": 4524,
+    "2026-07": 16729,
+    "2026-08": -278,
+    "2026-09": -2158,
+    "2026-10": 21825,
+    "2026-11": 18537
+   }
+  },
+  {
+   "rank": 5,
+   "id": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop40|tgtnone",
+   "sid": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "si": "s1",
+   "stop": 0.4,
+   "tgt": null,
+   "trades": 1575,
+   "win": 0.5879,
+   "net2": 299754,
+   "net1": 316863,
+   "worst_trade": -5455,
+   "worst_month": [
+    "2022-06",
+    -9109
+   ],
+   "max_dd": 14299,
+   "n_2021": 111,
+   "y_2021": 13080,
+   "n_2022": 235,
+   "y_2022": 10519,
+   "n_2023": 304,
+   "y_2023": 14620,
+   "n_2024": 323,
+   "y_2024": 24946,
+   "n_2025": 312,
+   "y_2025": 133719,
+   "n_2026": 290,
+   "y_2026": 102870,
+   "years_profit": 6,
+   "net2_NIFTY": 177734,
+   "n_NIFTY": 1050,
+   "net2_SENSEX": 122019,
+   "n_SENSEX": 525,
+   "ruin": 0.0,
+   "p": 4.9999750001249995e-06,
+   "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "sk": "s1",
+   "tf": 15,
+   "kind": "ATM",
+   "q": 0.00223484031094696,
+   "mc": {
+    "n": 10000,
+    "final_p5": 233423,
+    "final_p50": 300314,
+    "final_p95": 366673,
+    "p_loss": 0.0,
+    "dd_p50": 11062,
+    "dd_p95": 17494,
+    "dd_p99": 21722,
+    "dd_actual": 14299,
+    "p_hit_floor": 0.0
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": 250198,
+    "final_p50": 317423,
+    "final_p95": 384005,
+    "p_loss": 0.0,
+    "dd_p50": 10669,
+    "dd_p95": 16833,
+    "dd_p99": 20735,
+    "dd_actual": 13999,
+    "p_hit_floor": 0.0
+   },
+   "twins": {
+    "n": 200,
+    "real": 299754,
+    "p": 0.005,
+    "median": -82934,
+    "p95": 109638,
+    "trades": 1575
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt30",
+     "train_net": 17956.12,
+     "net": 14199,
+     "net_1x": 17177,
+     "trades": 235
+    },
+    "2023": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 31860.23,
+     "net": 24147,
+     "net_1x": 26860,
+     "trades": 303
+    },
+    "2024": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone",
+     "train_net": 55475.27,
+     "net": 26975,
+     "net_1x": 29668,
+     "trades": 323
+    },
+    "2025": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 85425.96,
+     "net": 146676,
+     "net_1x": 151758,
+     "trades": 312
+    },
+    "2026": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 228823.43,
+     "net": 98348,
+     "net_1x": 102656,
+     "trades": 290
+    },
+    "all_blocks_profit": true
+   },
+   "neighbours": {
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|5m|ATM|stop40|tgtnone": 75150,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop30|tgtnone": 277951,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop40|tgt60": 288284,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone": 341090,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s0|15m|ATM|stop40|tgtnone": 209239
+   },
+   "lookahead": {
+    "s0_15m": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s0",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1033,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 876,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 1909
+    },
+    "own": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s1",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1191,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 1000,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 2191
+    }
+   },
+   "conds": {
+    "every_year_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": true,
+    "neighbours_profit": true,
+    "lookahead_clean": true
+   },
+   "passed": true,
+   "title": "Hybrid: RSI + Breakout + Dashboard",
+   "as_published": {
+    "NIFTY_5": {
+     "status": "ok",
+     "trades": 9888.0,
+     "net_points": 2184495.7460900154,
+     "win_pct": 73.20995145631069,
+     "max_dd": 52464.27791000103,
+     "commission": 0.0
+    },
+    "NIFTY_15": {
+     "status": "ok",
+     "trades": 3713.0,
+     "net_points": 534861.1289800014,
+     "win_pct": 73.5523835173714,
+     "max_dd": 44876.266909999205,
+     "commission": 0.0
+    },
+    "SENSEX_5": {
+     "status": "ok",
+     "trades": 10555.0,
+     "net_points": 2329586.3508699844,
+     "win_pct": 72.97963050686879,
+     "max_dd": 41578.35680000036,
+     "commission": 0.0
+    },
+    "SENSEX_15": {
+     "status": "ok",
+     "trades": 4150.0,
+     "net_points": 598688.6740950025,
+     "win_pct": 72.96385542168676,
+     "max_dd": 11993.59394500002,
+     "commission": 0.0
+    }
+   },
+   "exits": {
+    "1": 56,
+    "5": 15,
+    "8": 1504
+   },
+   "by_month": {
+    "2021-08": 3189,
+    "2021-09": 3636,
+    "2021-10": 6072,
+    "2021-11": 2696,
+    "2021-12": -2513,
+    "2022-01": -576,
+    "2022-02": 2246,
+    "2022-03": -1867,
+    "2022-04": 5251,
+    "2022-05": 4721,
+    "2022-06": -9109,
+    "2022-07": 3457,
+    "2022-08": -710,
+    "2022-09": 5045,
+    "2022-10": 2701,
+    "2022-11": -172,
+    "2022-12": -468,
+    "2023-01": 2783,
+    "2023-02": 1900,
+    "2023-03": 4026,
+    "2023-04": 917,
+    "2023-05": -991,
+    "2023-06": 2609,
+    "2023-07": 1560,
+    "2023-08": -955,
+    "2023-09": 1611,
+    "2023-10": -1305,
+    "2023-11": -2744,
+    "2023-12": 5210,
+    "2024-01": 4270,
+    "2024-02": 4213,
+    "2024-03": -238,
+    "2024-04": -950,
+    "2024-05": 3081,
+    "2024-06": -5410,
+    "2024-07": 1594,
+    "2024-08": 4020,
+    "2024-09": 4930,
+    "2024-10": 1153,
+    "2024-11": 3238,
+    "2024-12": 5045,
+    "2025-01": 5692,
+    "2025-02": 5212,
+    "2025-03": 17042,
+    "2025-04": 19734,
+    "2025-05": 20972,
+    "2025-06": 16903,
+    "2025-07": -1176,
+    "2025-08": 12764,
+    "2025-09": 9260,
+    "2025-10": 13384,
+    "2025-11": 7141,
+    "2025-12": 6791,
+    "2026-01": 13588,
+    "2026-02": -1108,
+    "2026-03": 9996,
+    "2026-04": 17005,
+    "2026-05": -1629,
+    "2026-06": 3075,
+    "2026-07": 22801,
+    "2026-08": -905,
+    "2026-09": -1806,
+    "2026-10": 24668,
+    "2026-11": 17184
+   }
+  },
+  {
+   "rank": 6,
+   "id": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt30",
+   "sid": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "si": "s1",
+   "stop": 0.4,
+   "tgt": 0.3,
+   "trades": 1579,
+   "win": 0.5985,
+   "net2": 297077,
+   "net1": 315690,
+   "worst_trade": -5798,
+   "worst_month": [
+    "2022-06",
+    -7434
+   ],
+   "max_dd": 15976,
+   "n_2021": 112,
+   "y_2021": 15553,
+   "n_2022": 235,
+   "y_2022": 14199,
+   "n_2023": 303,
+   "y_2023": 19856,
+   "n_2024": 325,
+   "y_2024": 27538,
+   "n_2025": 313,
+   "y_2025": 138240,
+   "n_2026": 291,
+   "y_2026": 81690,
+   "years_profit": 6,
+   "net2_NIFTY": 191542,
+   "n_NIFTY": 1055,
+   "net2_SENSEX": 105535,
+   "n_SENSEX": 524,
+   "ruin": 0.0,
+   "p": 4.9999750001249995e-06,
+   "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "sk": "s1",
+   "tf": 15,
+   "kind": "ITM1",
+   "q": 0.00223484031094696,
+   "mc": {
+    "n": 10000,
+    "final_p5": 230460,
+    "final_p50": 297565,
+    "final_p95": 364566,
+    "p_loss": 0.0,
+    "dd_p50": 12641,
+    "dd_p95": 20123,
+    "dd_p99": 25237,
+    "dd_actual": 15976,
+    "p_hit_floor": 0.0001
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": 249003,
+    "final_p50": 316148,
+    "final_p95": 383316,
+    "p_loss": 0.0,
+    "dd_p50": 12181,
+    "dd_p95": 19276,
+    "dd_p99": 23990,
+    "dd_actual": 15636,
+    "p_hit_floor": 0.0
+   },
+   "twins": {
+    "n": 200,
+    "real": 297077,
+    "p": 0.005,
+    "median": -246869,
+    "p95": -123156,
+    "trades": 1579
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt30",
+     "train_net": 17956.12,
+     "net": 14199,
+     "net_1x": 17177,
+     "trades": 235
+    },
+    "2023": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 31860.23,
+     "net": 24147,
+     "net_1x": 26860,
+     "trades": 303
+    },
+    "2024": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone",
+     "train_net": 55475.27,
+     "net": 26975,
+     "net_1x": 29668,
+     "trades": 323
+    },
+    "2025": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 85425.96,
+     "net": 146676,
+     "net_1x": 151758,
+     "trades": 312
+    },
+    "2026": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 228823.43,
+     "net": 98348,
+     "net_1x": 102656,
+     "trades": 290
+    },
+    "all_blocks_profit": true
+   },
+   "neighbours": {
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|5m|ITM1|stop40|tgt30": 76172,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop40|tgt30": 251194,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop30|tgt30": 284064,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60": 328950,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s0|15m|ITM1|stop40|tgt30": 211247
+   },
+   "lookahead": {
+    "s0_15m": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s0",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1033,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 876,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 1909
+    },
+    "own": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s1",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1191,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 1000,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 2191
+    }
+   },
+   "conds": {
+    "every_year_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": true,
+    "neighbours_profit": true,
+    "lookahead_clean": true
+   },
+   "passed": true,
+   "title": "Hybrid: RSI + Breakout + Dashboard",
+   "as_published": {
+    "NIFTY_5": {
+     "status": "ok",
+     "trades": 9888.0,
+     "net_points": 2184495.7460900154,
+     "win_pct": 73.20995145631069,
+     "max_dd": 52464.27791000103,
+     "commission": 0.0
+    },
+    "NIFTY_15": {
+     "status": "ok",
+     "trades": 3713.0,
+     "net_points": 534861.1289800014,
+     "win_pct": 73.5523835173714,
+     "max_dd": 44876.266909999205,
+     "commission": 0.0
+    },
+    "SENSEX_5": {
+     "status": "ok",
+     "trades": 10555.0,
+     "net_points": 2329586.3508699844,
+     "win_pct": 72.97963050686879,
+     "max_dd": 41578.35680000036,
+     "commission": 0.0
+    },
+    "SENSEX_15": {
+     "status": "ok",
+     "trades": 4150.0,
+     "net_points": 598688.6740950025,
+     "win_pct": 72.96385542168676,
+     "max_dd": 11993.59394500002,
+     "commission": 0.0
+    }
+   },
+   "exits": {
+    "1": 53,
+    "3": 87,
+    "5": 14,
+    "8": 1425
+   },
+   "by_month": {
+    "2021-08": 4462,
+    "2021-09": 4379,
+    "2021-10": 6933,
+    "2021-11": 2648,
+    "2021-12": -2869,
+    "2022-01": -356,
+    "2022-02": 3031,
+    "2022-03": -1708,
+    "2022-04": 3958,
+    "2022-05": 6439,
+    "2022-06": -7434,
+    "2022-07": 4004,
+    "2022-08": -853,
+    "2022-09": 4162,
+    "2022-10": 3504,
+    "2022-11": 62,
+    "2022-12": -609,
+    "2023-01": 3755,
+    "2023-02": 1695,
+    "2023-03": 5015,
+    "2023-04": 1059,
+    "2023-05": 675,
+    "2023-06": 3350,
+    "2023-07": 1802,
+    "2023-08": -960,
+    "2023-09": 3734,
+    "2023-10": -1296,
+    "2023-11": -3049,
+    "2023-12": 4076,
+    "2024-01": 5793,
+    "2024-02": 3831,
+    "2024-03": -214,
+    "2024-04": -644,
+    "2024-05": 3036,
+    "2024-06": -6053,
+    "2024-07": 1535,
+    "2024-08": 3999,
+    "2024-09": 4058,
+    "2024-10": 1009,
+    "2024-11": 6159,
+    "2024-12": 5028,
+    "2025-01": 5589,
+    "2025-02": 3366,
+    "2025-03": 21218,
+    "2025-04": 18462,
+    "2025-05": 21942,
+    "2025-06": 16028,
+    "2025-07": -2346,
+    "2025-08": 12923,
+    "2025-09": 10742,
+    "2025-10": 13527,
+    "2025-11": 8345,
+    "2025-12": 8445,
+    "2026-01": 9091,
+    "2026-02": -6820,
+    "2026-03": 9964,
+    "2026-04": 20203,
+    "2026-05": -3832,
+    "2026-06": 3949,
+    "2026-07": 15042,
+    "2026-08": -1449,
+    "2026-09": -2158,
+    "2026-10": 20543,
+    "2026-11": 17155
+   }
+  },
+  {
+   "rank": 7,
+   "id": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop20|tgtnone",
+   "sid": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "si": "s1",
+   "stop": 0.2,
+   "tgt": null,
+   "trades": 1571,
+   "win": 0.5773,
+   "net2": 294406,
+   "net1": 313881,
+   "worst_trade": -3617,
+   "worst_month": [
+    "2026-05",
+    -6500
+   ],
+   "max_dd": 14362,
+   "n_2021": 111,
+   "y_2021": 12158,
+   "n_2022": 235,
+   "y_2022": 12250,
+   "n_2023": 303,
+   "y_2023": 24312,
+   "n_2024": 323,
+   "y_2024": 26566,
+   "n_2025": 310,
+   "y_2025": 132478,
+   "n_2026": 289,
+   "y_2026": 86641,
+   "years_profit": 6,
+   "net2_NIFTY": 189029,
+   "n_NIFTY": 1052,
+   "net2_SENSEX": 105377,
+   "n_SENSEX": 519,
+   "ruin": 0.0,
+   "p": 4.9999750001249995e-06,
+   "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "sk": "s1",
+   "tf": 15,
+   "kind": "ITM1",
+   "q": 0.00223484031094696,
+   "mc": {
+    "n": 10000,
+    "final_p5": 227132,
+    "final_p50": 294336,
+    "final_p95": 363312,
+    "p_loss": 0.0,
+    "dd_p50": 10370,
+    "dd_p95": 16377,
+    "dd_p99": 20260,
+    "dd_actual": 14362,
+    "p_hit_floor": 0.0
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": 246269,
+    "final_p50": 313866,
+    "final_p95": 382942,
+    "p_loss": 0.0,
+    "dd_p50": 9839,
+    "dd_p95": 15404,
+    "dd_p99": 19123,
+    "dd_actual": 13675,
+    "p_hit_floor": 0.0
+   },
+   "twins": {
+    "n": 200,
+    "real": 294406,
+    "p": 0.005,
+    "median": -60918,
+    "p95": 101057,
+    "trades": 1571
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt30",
+     "train_net": 17956.12,
+     "net": 14199,
+     "net_1x": 17177,
+     "trades": 235
+    },
+    "2023": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 31860.23,
+     "net": 24147,
+     "net_1x": 26860,
+     "trades": 303
+    },
+    "2024": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone",
+     "train_net": 55475.27,
+     "net": 26975,
+     "net_1x": 29668,
+     "trades": 323
+    },
+    "2025": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 85425.96,
+     "net": 146676,
+     "net_1x": 151758,
+     "trades": 312
+    },
+    "2026": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 228823.43,
+     "net": 98348,
+     "net_1x": 102656,
+     "trades": 290
+    },
+    "all_blocks_profit": true
+   },
+   "neighbours": {
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|5m|ITM1|stop20|tgtnone": 90637,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop20|tgtnone": 262531,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop20|tgt60": 290062,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop30|tgtnone": 330094,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s0|15m|ITM1|stop20|tgtnone": 208708
+   },
+   "lookahead": {
+    "s0_15m": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s0",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1033,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 876,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 1909
+    },
+    "own": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s1",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1191,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 1000,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 2191
+    }
+   },
+   "conds": {
+    "every_year_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": true,
+    "neighbours_profit": true,
+    "lookahead_clean": true
+   },
+   "passed": true,
+   "title": "Hybrid: RSI + Breakout + Dashboard",
+   "as_published": {
+    "NIFTY_5": {
+     "status": "ok",
+     "trades": 9888.0,
+     "net_points": 2184495.7460900154,
+     "win_pct": 73.20995145631069,
+     "max_dd": 52464.27791000103,
+     "commission": 0.0
+    },
+    "NIFTY_15": {
+     "status": "ok",
+     "trades": 3713.0,
+     "net_points": 534861.1289800014,
+     "win_pct": 73.5523835173714,
+     "max_dd": 44876.266909999205,
+     "commission": 0.0
+    },
+    "SENSEX_5": {
+     "status": "ok",
+     "trades": 10555.0,
+     "net_points": 2329586.3508699844,
+     "win_pct": 72.97963050686879,
+     "max_dd": 41578.35680000036,
+     "commission": 0.0
+    },
+    "SENSEX_15": {
+     "status": "ok",
+     "trades": 4150.0,
+     "net_points": 598688.6740950025,
+     "win_pct": 72.96385542168676,
+     "max_dd": 11993.59394500002,
+     "commission": 0.0
+    }
+   },
+   "exits": {
+    "1": 124,
+    "5": 5,
+    "8": 1442
+   },
+   "by_month": {
+    "2021-08": 3070,
+    "2021-09": 4379,
+    "2021-10": 7826,
+    "2021-11": 402,
+    "2021-12": -3519,
+    "2022-01": -1225,
+    "2022-02": 1379,
+    "2022-03": -1240,
+    "2022-04": 7435,
+    "2022-05": 3436,
+    "2022-06": -6208,
+    "2022-07": 1685,
+    "2022-08": 740,
+    "2022-09": 7282,
+    "2022-10": 3504,
+    "2022-11": -2188,
+    "2022-12": -2350,
+    "2023-01": 3470,
+    "2023-02": 3074,
+    "2023-03": 5015,
+    "2023-04": 1329,
+    "2023-05": 1995,
+    "2023-06": 3329,
+    "2023-07": 2700,
+    "2023-08": -758,
+    "2023-09": 3604,
+    "2023-10": -1527,
+    "2023-11": -4329,
+    "2023-12": 6409,
+    "2024-01": 3844,
+    "2024-02": 5783,
+    "2024-03": 1150,
+    "2024-04": -4699,
+    "2024-05": 3036,
+    "2024-06": -1485,
+    "2024-07": 1246,
+    "2024-08": 4784,
+    "2024-09": 6402,
+    "2024-10": -1465,
+    "2024-11": 2918,
+    "2024-12": 5053,
+    "2025-01": 6991,
+    "2025-02": 5382,
+    "2025-03": 13212,
+    "2025-04": 19683,
+    "2025-05": 19392,
+    "2025-06": 18326,
+    "2025-07": 1598,
+    "2025-08": 9710,
+    "2025-09": 9330,
+    "2025-10": 16473,
+    "2025-11": 5806,
+    "2025-12": 6574,
+    "2026-01": 15450,
+    "2026-02": 4531,
+    "2026-03": 9964,
+    "2026-04": 11875,
+    "2026-05": -6500,
+    "2026-06": -51,
+    "2026-07": 12218,
+    "2026-08": 894,
+    "2026-09": -2158,
+    "2026-10": 21881,
+    "2026-11": 18537
+   }
+  },
+  {
+   "rank": 8,
+   "id": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop20|tgt60",
+   "sid": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "si": "s1",
+   "stop": 0.2,
+   "tgt": 0.6,
+   "trades": 1571,
+   "win": 0.5773,
+   "net2": 290062,
+   "net1": 309481,
+   "worst_trade": -3617,
+   "worst_month": [
+    "2026-05",
+    -6500
+   ],
+   "max_dd": 14362,
+   "n_2021": 111,
+   "y_2021": 12158,
+   "n_2022": 235,
+   "y_2022": 12250,
+   "n_2023": 303,
+   "y_2023": 23934,
+   "n_2024": 323,
+   "y_2024": 27469,
+   "n_2025": 310,
+   "y_2025": 133437,
+   "n_2026": 289,
+   "y_2026": 80814,
+   "years_profit": 6,
+   "net2_NIFTY": 186218,
+   "n_NIFTY": 1052,
+   "net2_SENSEX": 103844,
+   "n_SENSEX": 519,
+   "ruin": 0.0,
+   "p": 4.9999750001249995e-06,
+   "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "sk": "s1",
+   "tf": 15,
+   "kind": "ITM1",
+   "q": 0.00223484031094696,
+   "mc": {
+    "n": 10000,
+    "final_p5": 223859,
+    "final_p50": 290054,
+    "final_p95": 357561,
+    "p_loss": 0.0,
+    "dd_p50": 10359,
+    "dd_p95": 16385,
+    "dd_p99": 20280,
+    "dd_actual": 14362,
+    "p_hit_floor": 0.0
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": 243204,
+    "final_p50": 309400,
+    "final_p95": 377175,
+    "p_loss": 0.0,
+    "dd_p50": 9827,
+    "dd_p95": 15401,
+    "dd_p99": 19086,
+    "dd_actual": 13675,
+    "p_hit_floor": 0.0
+   },
+   "twins": {
+    "n": 200,
+    "real": 290062,
+    "p": 0.005,
+    "median": -89203,
+    "p95": 74169,
+    "trades": 1571
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt30",
+     "train_net": 17956.12,
+     "net": 14199,
+     "net_1x": 17177,
+     "trades": 235
+    },
+    "2023": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 31860.23,
+     "net": 24147,
+     "net_1x": 26860,
+     "trades": 303
+    },
+    "2024": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone",
+     "train_net": 55475.27,
+     "net": 26975,
+     "net_1x": 29668,
+     "trades": 323
+    },
+    "2025": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 85425.96,
+     "net": 146676,
+     "net_1x": 151758,
+     "trades": 312
+    },
+    "2026": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 228823.43,
+     "net": 98348,
+     "net_1x": 102656,
+     "trades": 290
+    },
+    "all_blocks_profit": true
+   },
+   "neighbours": {
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|5m|ITM1|stop20|tgt60": 90371,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop20|tgt60": 258855,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop20|tgt30": 259536,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop20|tgtnone": 294406,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop30|tgt60": 317954,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s0|15m|ITM1|stop20|tgt60": 201650
+   },
+   "lookahead": {
+    "s0_15m": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s0",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1033,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 876,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 1909
+    },
+    "own": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s1",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1191,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 1000,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 2191
+    }
+   },
+   "conds": {
+    "every_year_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": true,
+    "neighbours_profit": true,
+    "lookahead_clean": true
+   },
+   "passed": true,
+   "title": "Hybrid: RSI + Breakout + Dashboard",
+   "as_published": {
+    "NIFTY_5": {
+     "status": "ok",
+     "trades": 9888.0,
+     "net_points": 2184495.7460900154,
+     "win_pct": 73.20995145631069,
+     "max_dd": 52464.27791000103,
+     "commission": 0.0
+    },
+    "NIFTY_15": {
+     "status": "ok",
+     "trades": 3713.0,
+     "net_points": 534861.1289800014,
+     "win_pct": 73.5523835173714,
+     "max_dd": 44876.266909999205,
+     "commission": 0.0
+    },
+    "SENSEX_5": {
+     "status": "ok",
+     "trades": 10555.0,
+     "net_points": 2329586.3508699844,
+     "win_pct": 72.97963050686879,
+     "max_dd": 41578.35680000036,
+     "commission": 0.0
+    },
+    "SENSEX_15": {
+     "status": "ok",
+     "trades": 4150.0,
+     "net_points": 598688.6740950025,
+     "win_pct": 72.96385542168676,
+     "max_dd": 11993.59394500002,
+     "commission": 0.0
+    }
+   },
+   "exits": {
+    "1": 124,
+    "3": 10,
+    "5": 5,
+    "8": 1432
+   },
+   "by_month": {
+    "2021-08": 3070,
+    "2021-09": 4379,
+    "2021-10": 7826,
+    "2021-11": 402,
+    "2021-12": -3519,
+    "2022-01": -1225,
+    "2022-02": 1379,
+    "2022-03": -1240,
+    "2022-04": 7435,
+    "2022-05": 3436,
+    "2022-06": -6208,
+    "2022-07": 1685,
+    "2022-08": 740,
+    "2022-09": 7282,
+    "2022-10": 3504,
+    "2022-11": -2188,
+    "2022-12": -2350,
+    "2023-01": 3470,
+    "2023-02": 3074,
+    "2023-03": 5015,
+    "2023-04": 1329,
+    "2023-05": 1995,
+    "2023-06": 3329,
+    "2023-07": 2922,
+    "2023-08": -758,
+    "2023-09": 3005,
+    "2023-10": -1527,
+    "2023-11": -4329,
+    "2023-12": 6409,
+    "2024-01": 3844,
+    "2024-02": 5783,
+    "2024-03": 1150,
+    "2024-04": -4699,
+    "2024-05": 3036,
+    "2024-06": -1485,
+    "2024-07": 1952,
+    "2024-08": 4784,
+    "2024-09": 6598,
+    "2024-10": -1465,
+    "2024-11": 2918,
+    "2024-12": 5053,
+    "2025-01": 6991,
+    "2025-02": 6413,
+    "2025-03": 13212,
+    "2025-04": 19610,
+    "2025-05": 19392,
+    "2025-06": 18326,
+    "2025-07": 1598,
+    "2025-08": 9710,
+    "2025-09": 9330,
+    "2025-10": 16473,
+    "2025-11": 5806,
+    "2025-12": 6574,
+    "2026-01": 12630,
+    "2026-02": 4531,
+    "2026-03": 9964,
+    "2026-04": 11875,
+    "2026-05": -6500,
+    "2026-06": -51,
+    "2026-07": 12218,
+    "2026-08": 894,
+    "2026-09": -2158,
+    "2026-10": 18873,
+    "2026-11": 18537
+   }
+  },
+  {
+   "rank": 9,
+   "id": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop40|tgt60",
+   "sid": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "si": "s1",
+   "stop": 0.4,
+   "tgt": 0.6,
+   "trades": 1576,
+   "win": 0.5876,
+   "net2": 288284,
+   "net1": 305323,
+   "worst_trade": -5455,
+   "worst_month": [
+    "2022-06",
+    -9109
+   ],
+   "max_dd": 14299,
+   "n_2021": 111,
+   "y_2021": 13080,
+   "n_2022": 235,
+   "y_2022": 10223,
+   "n_2023": 304,
+   "y_2023": 14112,
+   "n_2024": 324,
+   "y_2024": 26092,
+   "n_2025": 312,
+   "y_2025": 133941,
+   "n_2026": 290,
+   "y_2026": 90837,
+   "years_profit": 6,
+   "net2_NIFTY": 174851,
+   "n_NIFTY": 1050,
+   "net2_SENSEX": 113432,
+   "n_SENSEX": 526,
+   "ruin": 0.0,
+   "p": 4.9999750001249995e-06,
+   "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "sk": "s1",
+   "tf": 15,
+   "kind": "ATM",
+   "q": 0.00223484031094696,
+   "mc": {
+    "n": 10000,
+    "final_p5": 224219,
+    "final_p50": 288561,
+    "final_p95": 352312,
+    "p_loss": 0.0,
+    "dd_p50": 11070,
+    "dd_p95": 17541,
+    "dd_p99": 21722,
+    "dd_actual": 14299,
+    "p_hit_floor": 0.0
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": 241094,
+    "final_p50": 305638,
+    "final_p95": 369570,
+    "p_loss": 0.0,
+    "dd_p50": 10673,
+    "dd_p95": 16857,
+    "dd_p99": 20797,
+    "dd_actual": 13999,
+    "p_hit_floor": 0.0
+   },
+   "twins": {
+    "n": 200,
+    "real": 288284,
+    "p": 0.005,
+    "median": -135602,
+    "p95": 34697,
+    "trades": 1576
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt30",
+     "train_net": 17956.12,
+     "net": 14199,
+     "net_1x": 17177,
+     "trades": 235
+    },
+    "2023": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 31860.23,
+     "net": 24147,
+     "net_1x": 26860,
+     "trades": 303
+    },
+    "2024": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone",
+     "train_net": 55475.27,
+     "net": 26975,
+     "net_1x": 29668,
+     "trades": 323
+    },
+    "2025": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 85425.96,
+     "net": 146676,
+     "net_1x": 151758,
+     "trades": 312
+    },
+    "2026": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 228823.43,
+     "net": 98348,
+     "net_1x": 102656,
+     "trades": 290
+    },
+    "all_blocks_profit": true
+   },
+   "neighbours": {
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|5m|ATM|stop40|tgt60": 76211,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop30|tgt60": 266481,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop40|tgt30": 251194,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop40|tgtnone": 299754,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60": 328950,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s0|15m|ATM|stop40|tgt60": 196344
+   },
+   "lookahead": {
+    "s0_15m": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s0",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1033,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 876,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 1909
+    },
+    "own": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s1",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1191,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 1000,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 2191
+    }
+   },
+   "conds": {
+    "every_year_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": true,
+    "neighbours_profit": true,
+    "lookahead_clean": true
+   },
+   "passed": true,
+   "title": "Hybrid: RSI + Breakout + Dashboard",
+   "as_published": {
+    "NIFTY_5": {
+     "status": "ok",
+     "trades": 9888.0,
+     "net_points": 2184495.7460900154,
+     "win_pct": 73.20995145631069,
+     "max_dd": 52464.27791000103,
+     "commission": 0.0
+    },
+    "NIFTY_15": {
+     "status": "ok",
+     "trades": 3713.0,
+     "net_points": 534861.1289800014,
+     "win_pct": 73.5523835173714,
+     "max_dd": 44876.266909999205,
+     "commission": 0.0
+    },
+    "SENSEX_5": {
+     "status": "ok",
+     "trades": 10555.0,
+     "net_points": 2329586.3508699844,
+     "win_pct": 72.97963050686879,
+     "max_dd": 41578.35680000036,
+     "commission": 0.0
+    },
+    "SENSEX_15": {
+     "status": "ok",
+     "trades": 4150.0,
+     "net_points": 598688.6740950025,
+     "win_pct": 72.96385542168676,
+     "max_dd": 11993.59394500002,
+     "commission": 0.0
+    }
+   },
+   "exits": {
+    "1": 56,
+    "3": 13,
+    "5": 15,
+    "8": 1492
+   },
+   "by_month": {
+    "2021-08": 3189,
+    "2021-09": 3636,
+    "2021-10": 6072,
+    "2021-11": 2696,
+    "2021-12": -2513,
+    "2022-01": -576,
+    "2022-02": 2246,
+    "2022-03": -1867,
+    "2022-04": 4955,
+    "2022-05": 4721,
+    "2022-06": -9109,
+    "2022-07": 3457,
+    "2022-08": -710,
+    "2022-09": 5045,
+    "2022-10": 2701,
+    "2022-11": -172,
+    "2022-12": -468,
+    "2023-01": 2783,
+    "2023-02": 1900,
+    "2023-03": 4026,
+    "2023-04": 917,
+    "2023-05": -991,
+    "2023-06": 2609,
+    "2023-07": 1550,
+    "2023-08": -955,
+    "2023-09": 1113,
+    "2023-10": -1305,
+    "2023-11": -2744,
+    "2023-12": 5210,
+    "2024-01": 4270,
+    "2024-02": 4919,
+    "2024-03": -238,
+    "2024-04": -950,
+    "2024-05": 3081,
+    "2024-06": -5410,
+    "2024-07": 2138,
+    "2024-08": 4020,
+    "2024-09": 4826,
+    "2024-10": 1153,
+    "2024-11": 3238,
+    "2024-12": 5045,
+    "2025-01": 5692,
+    "2025-02": 6004,
+    "2025-03": 17042,
+    "2025-04": 19342,
+    "2025-05": 20972,
+    "2025-06": 16903,
+    "2025-07": -1176,
+    "2025-08": 12764,
+    "2025-09": 9260,
+    "2025-10": 13206,
+    "2025-11": 7141,
+    "2025-12": 6791,
+    "2026-01": 12584,
+    "2026-02": -1108,
+    "2026-03": 9996,
+    "2026-04": 17005,
+    "2026-05": -1629,
+    "2026-06": 3075,
+    "2026-07": 15007,
+    "2026-08": -905,
+    "2026-09": -1806,
+    "2026-10": 21432,
+    "2026-11": 17184
+   }
+  },
+  {
+   "rank": 10,
+   "id": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop30|tgt30",
+   "sid": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "si": "s1",
+   "stop": 0.3,
+   "tgt": 0.3,
+   "trades": 1579,
+   "win": 0.5928,
+   "net2": 284064,
+   "net1": 302810,
+   "worst_trade": -4949,
+   "worst_month": [
+    "2022-06",
+    -8644
+   ],
+   "max_dd": 13014,
+   "n_2021": 112,
+   "y_2021": 15582,
+   "n_2022": 235,
+   "y_2022": 14073,
+   "n_2023": 303,
+   "y_2023": 16421,
+   "n_2024": 325,
+   "y_2024": 28554,
+   "n_2025": 312,
+   "y_2025": 119578,
+   "n_2026": 292,
+   "y_2026": 89858,
+   "years_profit": 6,
+   "net2_NIFTY": 187197,
+   "n_NIFTY": 1055,
+   "net2_SENSEX": 96868,
+   "n_SENSEX": 524,
+   "ruin": 0.0,
+   "p": 4.9999750001249995e-06,
+   "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+   "sk": "s1",
+   "tf": 15,
+   "kind": "ITM1",
+   "q": 0.00223484031094696,
+   "mc": {
+    "n": 10000,
+    "final_p5": 220337,
+    "final_p50": 284771,
+    "final_p95": 349673,
+    "p_loss": 0.0,
+    "dd_p50": 11399,
+    "dd_p95": 18164,
+    "dd_p99": 22095,
+    "dd_actual": 13014,
+    "p_hit_floor": 0.0
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": 238927,
+    "final_p50": 303401,
+    "final_p95": 368543,
+    "p_loss": 0.0,
+    "dd_p50": 10929,
+    "dd_p95": 17289,
+    "dd_p99": 21004,
+    "dd_actual": 12763,
+    "p_hit_floor": 0.0
+   },
+   "twins": {
+    "n": 200,
+    "real": 284064,
+    "p": 0.005,
+    "median": -220954,
+    "p95": -97733,
+    "trades": 1579
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt30",
+     "train_net": 17956.12,
+     "net": 14199,
+     "net_1x": 17177,
+     "trades": 235
+    },
+    "2023": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 31860.23,
+     "net": 24147,
+     "net_1x": 26860,
+     "trades": 303
+    },
+    "2024": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgtnone",
+     "train_net": 55475.27,
+     "net": 26975,
+     "net_1x": 29668,
+     "trades": 323
+    },
+    "2025": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 85425.96,
+     "net": 146676,
+     "net_1x": 151758,
+     "trades": 312
+    },
+    "2026": {
+     "pick": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt60",
+     "train_net": 228823.43,
+     "net": 98348,
+     "net_1x": 102656,
+     "trades": 290
+    },
+    "all_blocks_profit": true
+   },
+   "neighbours": {
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|5m|ITM1|stop30|tgt30": 88594,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ATM|stop30|tgt30": 228121,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop20|tgt30": 259536,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop30|tgt60": 317954,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s1|15m|ITM1|stop40|tgt30": 297077,
+    "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi|s0|15m|ITM1|stop30|tgt30": 190014
+   },
+   "lookahead": {
+    "s0_15m": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s0",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1033,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 876,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 1909
+    },
+    "own": {
+     "stem": "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+     "setting": "s1",
+     "tf": 15,
+     "cuts": {
+      "A": {
+       "status": "ok",
+       "checked": 1191,
+       "changed": 0,
+       "first_diff": null
+      },
+      "B": {
+       "status": "ok",
+       "checked": 1000,
+       "changed": 0,
+       "first_diff": null
+      }
+     },
+     "clean": true,
+     "entries_checked": 2191
+    }
+   },
+   "conds": {
+    "every_year_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": true,
+    "neighbours_profit": true,
+    "lookahead_clean": true
+   },
+   "passed": true,
+   "title": "Hybrid: RSI + Breakout + Dashboard",
+   "as_published": {
+    "NIFTY_5": {
+     "status": "ok",
+     "trades": 9888.0,
+     "net_points": 2184495.7460900154,
+     "win_pct": 73.20995145631069,
+     "max_dd": 52464.27791000103,
+     "commission": 0.0
+    },
+    "NIFTY_15": {
+     "status": "ok",
+     "trades": 3713.0,
+     "net_points": 534861.1289800014,
+     "win_pct": 73.5523835173714,
+     "max_dd": 44876.266909999205,
+     "commission": 0.0
+    },
+    "SENSEX_5": {
+     "status": "ok",
+     "trades": 10555.0,
+     "net_points": 2329586.3508699844,
+     "win_pct": 72.97963050686879,
+     "max_dd": 41578.35680000036,
+     "commission": 0.0
+    },
+    "SENSEX_15": {
+     "status": "ok",
+     "trades": 4150.0,
+     "net_points": 598688.6740950025,
+     "win_pct": 72.96385542168676,
+     "max_dd": 11993.59394500002,
+     "commission": 0.0
+    }
+   },
+   "exits": {
+    "1": 75,
+    "3": 84,
+    "5": 10,
+    "8": 1410
+   },
+   "by_month": {
+    "2021-08": 2726,
+    "2021-09": 4379,
+    "2021-10": 7441,
+    "2021-11": 3314,
+    "2021-12": -2278,
+    "2022-01": -2339,
+    "2022-02": 3031,
+    "2022-03": -563,
+    "2022-04": 4764,
+    "2022-05": 6439,
+    "2022-06": -8644,
+    "2022-07": 4004,
+    "2022-08": -57,
+    "2022-09": 5060,
+    "2022-10": 3504,
+    "2022-11": 62,
+    "2022-12": -1187,
+    "2023-01": 4653,
+    "2023-02": 2153,
+    "2023-03": 5015,
+    "2023-04": 1747,
+    "2023-05": 1161,
+    "2023-06": 3350,
+    "2023-07": 1413,
+    "2023-08": -755,
+    "2023-09": 1406,
+    "2023-10": -2480,
+    "2023-11": -6126,
+    "2023-12": 4886,
+    "2024-01": 4518,
+    "2024-02": 4589,
+    "2024-03": 667,
+    "2024-04": -1500,
+    "2024-05": 3036,
+    "2024-06": -4304,
+    "2024-07": 1535,
+    "2024-08": 4342,
+    "2024-09": 4572,
+    "2024-10": -504,
+    "2024-11": 6574,
+    "2024-12": 5028,
+    "2025-01": 6314,
+    "2025-02": 3366,
+    "2025-03": 11574,
+    "2025-04": 18462,
+    "2025-05": 17334,
+    "2025-06": 17339,
+    "2025-07": -530,
+    "2025-08": 10493,
+    "2025-09": 10742,
+    "2025-10": 14281,
+    "2025-11": 4791,
+    "2025-12": 5413,
+    "2026-01": 9730,
+    "2026-02": -2758,
+    "2026-03": 9964,
+    "2026-04": 20203,
+    "2026-05": -601,
+    "2026-06": 4524,
+    "2026-07": 15042,
+    "2026-08": -278,
+    "2026-09": -2158,
+    "2026-10": 19033,
+    "2026-11": 17155
+   }
+  }
+ ]
+}

@@ -449,3 +449,20 @@ def test_entries_before_ignores_close_order_and_split_rows():
     b = dict(n=2, et=["2025-03-04T09:30:00+0530", "2025-03-04T10:00:00+0530"], side=[-1, 1], ep=[1.0, 2.0])
     assert SC.entries_before(a, cut, 15) == SC.entries_before(b, cut, 15)
     assert len(SC.entries_before(a, cut, 15)) == 2
+
+
+def test_magnifier_source_adds_flag_only():
+    import r226magnifier as MG
+    src = "x = 1\n@script.strategy('T (a)', overlay=True,\n    note=\"it's )\")\ndef main():\n    pass\n"
+    out = MG.magnifier_source(src)
+    assert out == "x = 1\n@script.strategy('T (a)', overlay=True,\n    note=\"it's )\", use_bar_magnifier=True)\ndef main():\n    pass\n"
+    compile(out.replace("@script.strategy", "f = dict"), "t", "exec")   # still valid Python
+    src2 = "@script.strategy('T', use_bar_magnifier=false)\n"
+    assert MG.magnifier_source(src2) == "@script.strategy('T', use_bar_magnifier=True)\n"
+
+
+def test_stems_skip_setting_and_magnifier_copies(monkeypatch, tmp_path):
+    for n in ("strategy_a_X", "strategy_a_X__s1", "strategy_a_X__mags1", "strategy_b_Y", "other"):
+        (tmp_path / f"{n}.py").write_text("")
+    monkeypatch.setattr(RN, "SCR", tmp_path)
+    assert RN.stems() == ["strategy_a_X", "strategy_b_Y"]

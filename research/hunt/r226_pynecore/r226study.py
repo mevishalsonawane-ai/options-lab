@@ -3,6 +3,7 @@ simulator under R218's account rules, 2 Aug 2021 - 13 Nov 2026; one BH pass over
 R220's rank get the eight standard tests.
 
     python3 -I research/hunt/r226_pynecore/r226study.py run [workers]   # -> results/all_variants.csv.gz, top10.json, ...
+    python3 -I research/hunt/r226_pynecore/r226study.py strategies    # -> results/top10_strategies.json (Amendment E)
 
 Signal source: the index (PyneCore on index bars); the option is bought by the strike rule (ATM / 1-ITM); exits on the
 premium (R220's simulator) plus the strategy's own same-day exit as an index exit. Plain-English notes, 7 Dec 2026.
@@ -360,46 +361,78 @@ def cmd_run(workers: int = 4):
     finish(V, rows, wf, counts)
 
 
-def finish(V, rows, wf, counts):
+def eight_tests(r, V, rows, wf, Vb=None, by_id=None) -> dict:
+    """The eight standard tests on one variant (PREREG): MC at 2x / 1x, twins, walk-forward, neighbours, both scrambles."""
+    import r226scramble as SC
     cal = calendar()
-    by_id = {r["id"]: r for r in rows}
+    Vb = Vb or {v["id"]: v for v in V}
+    by_id = by_id or {x["id"]: x for x in rows}
+    v = Vb[r["id"]]
+    c, _ = pack(v["stem"], v["sk"], v["tf"], v["kind"])
+    tr = R220.run_variant(c, v["stop"], v["tgt"])
+    ds = R220.day_series(tr, cal)
+    mc = RB.mc_days(ds, start_capital=R220.CAP0, floor=R220.FLOOR)
+    mc1 = RB.mc_days(R220.day_series(tr, cal, "net1"), start_capital=R220.CAP0, floor=R220.FLOOR)
+    tw = twins(v, tr)
+    grid = {Vb[x["id"]]["cell"]: x["net2"] for x in rows if x["stem"] == v["stem"]}
+    nb = [w for w in V if w["stem"] == v["stem"] and sum(a != b for a, b in zip(w["cell"], v["cell"])) == 1
+          and sum(abs(a - b) for a, b in zip(w["cell"], v["cell"])) == 1]
+    sf = RN.CACHE / "scramble" / f"{v['stem']}.json"
+    lk0 = json.loads(sf.read_text()) if sf.exists() else dict(clean=None)
+    lk1 = SC.check(v["stem"], v["sk"], v["tf"], plan()[v["stem"]]["settings"].get(v["sk"], {}))
+    conds = dict(
+        every_year_profit_2x=r["years_profit"] == len(YEARS),
+        costs_1x_2x_positive=bool(r["net1"] > 0 and r["net2"] > 0),
+        walk_forward_every_block=bool(wf[v["stem"]].get("all_blocks_profit")),
+        ruin_under_10pct=bool(mc["p_hit_floor"] < 0.10),
+        signflip_p_lt_005=bool(r["p"] < 0.05),
+        twin_p_lt_005=bool(tw["p"] < 0.05),
+        bh_q_lt_010=bool(r["q"] < 0.10),
+        neighbours_profit=bool(RB.neighbours_ok(grid, v["cell"])),
+        lookahead_clean=bool(lk0.get("clean") is True and lk1.get("clean") is True),
+    )
+    return dict(**r, mc=mc, mc_1x=mc1, twins=tw, walk_forward=wf[v["stem"]],
+                neighbours={x["id"]: by_id[x["id"]]["net2"] for x in nb},
+                lookahead=dict(s0_15m=lk0, own=lk1), conds=conds, passed=bool(all(conds.values())),
+                title=title(v["stem"]), as_published=as_published(v["stem"]),
+                exits={str(a): int(b) for a, b in zip(*np.unique(tr.why.values, return_counts=True))},
+                by_month=_by_month(tr))
+
+
+def finish(V, rows, wf, counts):
     Vb = {v["id"]: v for v in V}
+    by_id = {r["id"]: r for r in rows}
     ranked = sorted(rows, key=rank_key)
     top_out = []
-    import r226scramble as SC
     for k, r in enumerate(ranked[:10]):
-        v = Vb[r["id"]]
-        c, _ = pack(v["stem"], v["sk"], v["tf"], v["kind"])
-        tr = R220.run_variant(c, v["stop"], v["tgt"])
-        ds = R220.day_series(tr, cal)
-        mc = RB.mc_days(ds, start_capital=R220.CAP0, floor=R220.FLOOR)
-        mc1 = RB.mc_days(R220.day_series(tr, cal, "net1"), start_capital=R220.CAP0, floor=R220.FLOOR)
-        tw = twins(v, tr)
-        grid = {Vb[x["id"]]["cell"]: x["net2"] for x in rows if x["stem"] == v["stem"]}
-        nb = [w for w in V if w["stem"] == v["stem"] and sum(a != b for a, b in zip(w["cell"], v["cell"])) == 1
-              and sum(abs(a - b) for a, b in zip(w["cell"], v["cell"])) == 1]
-        sf = RN.CACHE / "scramble" / f"{v['stem']}.json"
-        lk0 = json.loads(sf.read_text()) if sf.exists() else dict(clean=None)
-        lk1 = SC.check(v["stem"], v["sk"], v["tf"], plan()[v["stem"]]["settings"].get(v["sk"], {}))
-        conds = dict(
-            every_year_profit_2x=r["years_profit"] == len(YEARS),
-            costs_1x_2x_positive=bool(r["net1"] > 0 and r["net2"] > 0),
-            walk_forward_every_block=bool(wf[v["stem"]].get("all_blocks_profit")),
-            ruin_under_10pct=bool(mc["p_hit_floor"] < 0.10),
-            signflip_p_lt_005=bool(r["p"] < 0.05),
-            twin_p_lt_005=bool(tw["p"] < 0.05),
-            bh_q_lt_010=bool(r["q"] < 0.10),
-            neighbours_profit=bool(RB.neighbours_ok(grid, v["cell"])),
-            lookahead_clean=bool(lk0.get("clean") is True and lk1.get("clean") is True),
-        )
-        top_out.append(dict(rank=k + 1, **r, mc=mc, mc_1x=mc1, twins=tw, walk_forward=wf[v["stem"]],
-                            neighbours={x["id"]: by_id[x["id"]]["net2"] for x in nb},
-                            lookahead=dict(s0_15m=lk0, own=lk1), conds=conds, passed=bool(all(conds.values())),
-                            title=title(v["stem"]), as_published=as_published(v["stem"]),
-                            exits={str(a): int(b) for a, b in zip(*np.unique(tr.why.values, return_counts=True))},
-                            by_month=_by_month(tr)))
-        print("top", k + 1, r["id"], r["years_profit"], r["net2"], r["q"], tw["p"], mc["p_hit_floor"], conds, flush=True)
+        t = dict(rank=k + 1, **eight_tests(r, V, rows, wf, Vb, by_id))
+        top_out.append(t)
+        print("top", k + 1, r["id"], r["years_profit"], r["net2"], r["q"], t["twins"]["p"], t["mc"]["p_hit_floor"],
+              t["conds"], flush=True)
     write_outputs(V, rows, top_out, wf, counts)
+
+
+def finish_strategies(V, rows, wf, n=10):
+    """Amendment E (7 Dec): the pre-registered top 10 variants were all one strategy, so the same eight tests also run on the
+    best variant (the same rank) of each of the top n STRATEGIES -> results/top10_strategies.json. An addition only: the
+    pre-registered top 10 and every count stay as they are."""
+    Vb = {v["id"]: v for v in V}
+    by_id = {r["id"]: r for r in rows}
+    best = {}
+    for r in sorted(rows, key=rank_key):
+        if r["trades"] and r["stem"] not in best:
+            best[r["stem"]] = r
+        if len(best) >= n:
+            break
+    out = []
+    for k, r in enumerate(best.values()):
+        t = dict(rank=k + 1, **eight_tests(r, V, rows, wf, Vb, by_id))
+        out.append(t)
+        print("strategy", k + 1, r["id"], r["years_profit"], r["net2"], r["q"], t["twins"]["p"], t["mc"]["p_hit_floor"],
+              t["passed"], flush=True)
+    (RES / "top10_strategies.json").write_text(json.dumps(dict(
+        rank_rule="each strategy's best variant by: years profitable at 2x (desc), BH q (asc), 2x net (desc)", top=out),
+        indent=1, default=str))
 
 
 def _by_month(tr):
@@ -465,8 +498,12 @@ def write_outputs(V, rows, top_out, wf, counts):
         years_profit_hist={str(k): int(v) for k, v in df.years_profit.value_counts().sort_index().items()},
         wf_all_blocks=[s for s, w in wf.items() if w.get("all_blocks_profit")],
         any_passed=any(t["passed"] for t in top_out),
-        lookahead={"checked": int(pdf.lookahead_clean.notna().sum()), "clean": int((pdf.lookahead_clean == True).sum()),  # noqa: E712
-                   "not_clean": sorted(pdf.stem[pdf.lookahead_clean == False].tolist())},  # noqa: E712
+        # 7 Dec: a strategy counts as checked only when entries before a cut were compared; one whose scramble runs failed
+        # or that had no entry before either cut is "not checked", never clean or not clean.
+        lookahead={"checked": int((pdf.lookahead_checked.fillna(0) > 0).sum()),
+                   "clean": int(((pdf.lookahead_checked.fillna(0) > 0) & (pdf.lookahead_clean == True)).sum()),  # noqa: E712
+                   "not_clean": sorted(pdf.stem[(pdf.lookahead_checked.fillna(0) > 0) & (pdf.lookahead_clean == False)].tolist()),  # noqa: E712
+                   "not_checked": int((pdf.lookahead_checked.fillna(0) == 0).sum())},
         map_counts={k: int(sum(c.get(k, 0) for cc in counts.values() for c in cc.values()))
                     for k in ("trades", "no_touch", "late", "expiry", "no_option")},
     )
@@ -484,5 +521,8 @@ if __name__ == "__main__":
     elif a[0] == "finish":
         d = pd.read_pickle(RN.CACHE / "study_rows.pkl")
         finish(variants(), d["rows"], d["wf"], d["counts"])
+    elif a[0] == "strategies":
+        d = pd.read_pickle(RN.CACHE / "study_rows.pkl")
+        finish_strategies(variants(), d["rows"], d["wf"])
     else:
         sys.exit(__doc__)

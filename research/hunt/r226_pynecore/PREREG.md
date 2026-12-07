@@ -210,3 +210,18 @@ a reordering (e.g. 14 Jan before 7 Jan) or one entry split differently. The chec
 in time order (`entries_before`), which is what "no entry before the cut changes" means. It is weaker than the old list check, so a
 strategy clean before stays clean; the 13 were run again: all clean. 79 strategies had no entry before either cut to check (66 of
 them never trade); they are shown as "not checked", never as clean.
+
+## Amendment E (7 Dec 2026, AFTER the results were read; additions only, nothing re-tuned)
+
+1. **Top 10 strategies.** The pre-registered "top 10 by the rank" turned out to be ten variants of one strategy (Hybrid: RSI +
+   Breakout + Dashboard, setting s1). The same eight tests were therefore also run on the best variant (same rank) of each of
+   the ten best strategies (`r226study.py strategies` -> `results/top10_strategies.json`). The pre-registered top 10 and every
+   count are kept as they were. Two strategies passed all eight: Hybrid: RSI + Breakout + Dashboard and VoVix DEVMA.
+2. **Minute-accurate fills (bar magnifier).** Both passes take nearly all exits from a tight ATR trailing stop filled inside a
+   15-minute bar, where PyneCore (like TradingView without its bar magnifier) must assume the order of the bar's high and low.
+   Each top-10 strategy's best variant was re-run in PyneCore with `use_bar_magnifier=True` on the 1-minute index (chart still
+   at its 5 / 15 minutes; the only change to the script is that one argument of its strategy() declaration) and priced exactly
+   as before (`r226magnifier.py` -> `results/magnifier.json`). Both passes lose money in every year once filled minute by
+   minute (VoVix: the same 1,098 + 1,013 entries, only the exits move; its average index gain per trade falls from +14.25 to
+   +3.33 points). This was added after the results as a check of the fills, not as a gate chosen to fail anything; it is
+   reported beside the pre-registered verdict, which it overrides for the conclusion: no winner.

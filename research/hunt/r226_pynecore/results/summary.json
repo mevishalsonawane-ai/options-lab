@@ -1,0 +1,42 @@
+{
+ "written": "2026-12-07T17:53:22+00:00",
+ "variants": 45144,
+ "strategies": 449,
+ "testable_strategies": 440,
+ "traded_strategies": 368,
+ "calendar_days": 1308,
+ "profitable_2x": 5871,
+ "profitable_1x": 6620,
+ "every_year_2x": 172,
+ "q_lt_010": 124,
+ "min_q": 0.00223484031094696,
+ "min_p": 4.9999750001249995e-06,
+ "ruin_lt_010_traded": 3780,
+ "years_profit_hist": {
+  "0": 15649,
+  "1": 10029,
+  "2": 9582,
+  "3": 6631,
+  "4": 2509,
+  "5": 572,
+  "6": 172
+ },
+ "wf_all_blocks": [
+  "strategy_hybrid_rsi_breakout_dashboard_aAszLZWi",
+  "strategy_vovix_devma_sZ4986mM"
+ ],
+ "any_passed": true,
+ "lookahead": {
+  "checked": 370,
+  "clean": 370,
+  "not_clean": [],
+  "not_checked": 79
+ },
+ "map_counts": {
+  "trades": 12474168,
+  "no_touch": 2068,
+  "late": 1868546,
+  "expiry": 1840740,
+  "no_option": 1845340
+ }
+}

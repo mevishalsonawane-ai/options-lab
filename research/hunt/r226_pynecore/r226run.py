@@ -111,7 +111,7 @@ def neighbours(i: dict) -> tuple:
 
 # ------------------------------------------------------------------------------------------------ running PyneCore
 def stems() -> list[str]:
-    return sorted(p.stem for p in SCR.glob("strategy_*.py") if "__s" not in p.stem)
+    return sorted(p.stem for p in SCR.glob("strategy_*.py") if "__" not in p.stem)   # copies: __s1 / __s2 settings, __mag magnifier
 
 
 def _sec_args(und: str) -> list[str]:
@@ -127,7 +127,7 @@ def _sec_args(und: str) -> list[str]:
 
 
 def pyne_run(script: str, und: str, tf: int, tag: str, timeout: int = TIMEOUT, data: str | None = None,
-             sec_und: str | None = None) -> dict:
+             sec_und: str | None = None, extra: list | None = None) -> dict:
     """One PyneCore backtest; returns status, PyneCore's index statistics and the trade rows."""
     tmp = CACHE / "tmp"
     tmp.mkdir(parents=True, exist_ok=True)
@@ -135,7 +135,7 @@ def pyne_run(script: str, und: str, tf: int, tag: str, timeout: int = TIMEOUT, d
     for f in (tp, sp):
         f.unlink(missing_ok=True)
     cmd = [str(DA.PYNE), "run", script, data or DA.data_name(und, tf), "--no-plot", "-tp", str(tp), "-sp", str(sp)]
-    cmd += _sec_args(sec_und or und)
+    cmd += _sec_args(sec_und or und) + list(extra or [])
     t0 = time.time()
     try:
         r = subprocess.run(cmd, cwd=DA.PW, env=dict(os.environ, PYNE_NO_LOGO="1", COLUMNS="200"), capture_output=True,
