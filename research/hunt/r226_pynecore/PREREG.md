@@ -225,3 +225,14 @@ them never trade); they are shown as "not checked", never as clean.
    minute (VoVix: the same 1,098 + 1,013 entries, only the exits move; its average index gain per trade falls from +14.25 to
    +3.33 points). This was added after the results as a check of the fills, not as a gate chosen to fail anything; it is
    reported beside the pre-registered verdict, which it overrides for the conclusion: no winner.
+
+## Amendment F (7 Dec 2026, after the results; a data-setup fault, fixed and re-run)
+
+Five strategies "could not run" only because the data files declared a Monday - Friday market while the index data holds six
+special weekend sessions (Sat 20 Jan, 2 Mar and 18 May 2024; budget days Sat 1 Feb 2025 and Sun 1 Feb 2026; Muhurat Sun 8 Nov
+2026): PyneCore's request.security rejected those bars ("the child's chart bar stream diverged from the bar loop's"). The data
+files now open every day of the week (`r226data.toml_text`), the 60 failed runs of the five (Breakout Trend Follower, MA
+Candles Supertrend, MTF Trailing SL, TrendMaster Pro 2.3, x48 MA Type Cross) and their scrambles were run again, and the whole
+study (one BH pass over all 45,144 variants, the top 10, the top 10 strategies, the bar magnifier for any new top-10 strategy)
+was run again. The other 435 strategies were not re-run: the weekend bars were in their data all along, and only the calendar
+label of six days changed. The triage now names the exception line of an error, not the trailing warning.

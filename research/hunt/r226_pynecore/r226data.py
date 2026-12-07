@@ -110,9 +110,12 @@ session = "regular"
 volumetype = "base"
 
 """
-    s = "# Opening hours\n" + "".join(f'[[opening_hours]]\nday = {d}\nstart = "09:15:00"\nend = "15:29:59"\n\n' for d in range(5))
-    s += "# Session starts\n" + "".join(f'[[session_starts]]\nday = {d}\ntime = "09:15:00"\n\n' for d in range(5))
-    s += "# Session ends\n" + "".join(f'[[session_ends]]\nday = {d}\ntime = "15:29:59"\n\n' for d in range(5))
+    # 7 Dec (Amendment F): every weekday, Saturday and Sunday included: NSE / BSE held special weekend sessions (20 Jan,
+    # 2 Mar, 18 May 2024; budget days 1 Feb 2025 / 2026; Muhurat 8 Nov 2026) that are in the data, and a Monday - Friday
+    # calendar made PyneCore's request.security reject their bars (5 strategies could not run).
+    s = "# Opening hours\n" + "".join(f'[[opening_hours]]\nday = {d}\nstart = "09:15:00"\nend = "15:29:59"\n\n' for d in range(7))
+    s += "# Session starts\n" + "".join(f'[[session_starts]]\nday = {d}\ntime = "09:15:00"\n\n' for d in range(7))
+    s += "# Session ends\n" + "".join(f'[[session_ends]]\nday = {d}\ntime = "15:29:59"\n\n' for d in range(7))
     return head + s
 
 

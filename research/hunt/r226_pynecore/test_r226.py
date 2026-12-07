@@ -15,6 +15,7 @@ import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import r226data as DA  # noqa: E402
 import r226run as RN  # noqa: E402
 import r226scramble as SC  # noqa: E402
 
@@ -439,6 +440,10 @@ def test_triage_reasons_are_plain():
     assert TR.reason("over 900 s").startswith("PyneCore run took over 900 s")
     assert TR.reason("") == "PyneCore error with no message"
     assert TR.reason("Traceback\n  x\nKeyError: 'foo'\n") == "PyneCore error: KeyError: 'foo'"
+    e = ("RuntimeError: security context 'x': the child's chart bar stream diverged from \nthe bar loop's\n"
+         "/usr/lib/resource_tracker.py:479: UserWarning: leaked\n  warnings.warn(\n")
+    assert TR.reason(e) == ("PyneCore error: RuntimeError: security context 'x': the child's chart bar stream diverged from "
+                            "the bar loop's")
 
 
 def test_entries_before_ignores_close_order_and_split_rows():
@@ -466,3 +471,9 @@ def test_stems_skip_setting_and_magnifier_copies(monkeypatch, tmp_path):
         (tmp_path / f"{n}.py").write_text("")
     monkeypatch.setattr(RN, "SCR", tmp_path)
     assert RN.stems() == ["strategy_a_X", "strategy_b_Y"]
+
+
+def test_toml_opens_every_day_for_special_weekend_sessions():
+    t = DA.toml_text("NIFTY", 15)
+    for d in range(7):
+        assert f"[[opening_hours]]\nday = {d}\n" in t and f"[[session_starts]]\nday = {d}\n" in t

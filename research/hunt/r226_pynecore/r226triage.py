@@ -32,7 +32,14 @@ def reason(err: str) -> str:
         m = rx.search(err)
         if m:
             return f(m)
-    last = [x for x in err.strip().splitlines() if x.strip()]
+    lines = err.splitlines()
+    exc = [i for i, x in enumerate(lines) if re.match(r"\w+(Error|Exception): ", x)]
+    if exc:                                               # the exception line (+ its wrapped tail), not trailing warnings
+        i = exc[-1]
+        msg = lines[i].rstrip() + (" " + lines[i + 1].strip() if i + 1 < len(lines) and lines[i + 1].strip()
+                          and not lines[i + 1].startswith(("/", " ")) else "")
+        return "PyneCore error: " + msg.strip()[:200]
+    last = [x for x in lines if x.strip()]
     return ("PyneCore error: " + last[-1].strip()[:160]) if last else "PyneCore error with no message"
 
 
