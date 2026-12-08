@@ -10,6 +10,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -21,6 +22,10 @@ import org.robolectric.annotation.ConscryptMode
  * per slice. The slices never cover more than is held together (a part sold shrinks or ends them), one slice's orders never count
  * as "another exit" for the next, a refused slice keeps the slices already resting and says the rest loudly, and a lost reply never
  * adopts an earlier slice's order. At or under the freeze quantity: one order, as before.
+ *
+ * 2 Dec 2026 (Boss's diagnostics, 1 Dec: protection SELLs refused by Zerodha for margin - a target LIMIT beside a full stop is a second
+ * sale of the same lots, a short): whenever a slice's stop rests, its target is the app's ([Protections.Item.appTarget]) on every product,
+ * so each slice rests ONE order, and every protection SELL is sized by a fresh read of what is held long less every working sale.
  */
 @ConscryptMode(ConscryptMode.Mode.OFF)
 class ProtectionsSlicesTest : RobolectricTest() {
@@ -34,9 +39,10 @@ class ProtectionsSlicesTest : RobolectricTest() {
         Alerts.forgetPosted()
         com.optionslab.app.testing.Background.clearAlerts()
         DayOco.resetForTest()
+        ProtectionDoor.resetForTest()                                       // (2 Dec 2026: no earlier test's fresh check stands)
     }
 
-    @After fun down() { Market.testClock = null; kite.close(); assertEquals(emptyList<String>(), NetworkGuard.blocked.toList()) }
+    @After fun down() { Market.testClock = null; ProtectionDoor.resetForTest(); kite.close(); assertEquals(emptyList<String>(), NetworkGuard.blocked.toList()) }
 
     private fun protect(qty: Int, stop: Double? = 90.0, target: Double? = 130.0): String = runBlocking {
         Protections.protectLive(sym, "NFO", "NRML", qty, 100.0, stop, null, target)
@@ -56,13 +62,17 @@ class ProtectionsSlicesTest : RobolectricTest() {
         Market.testClock = java.time.Clock.offset(java.time.Clock.system(com.optionslab.engine.IST), java.time.Duration.between(java.time.Instant.now(), at))
     }
 
-    @Test fun exactlyAtTheFreezeQuantityItIsOneStopAndOneTarget() {
+    /** 2 Dec 2026: one stop at Zerodha; the target is the app's (never a second sale beside the stop). */
+    @Test fun exactlyAtTheFreezeQuantityItIsOneStopAndTheAppWatchesTheTarget() {
         kite.position(sym, 1800, 100.0)
         kite.login()
         val msg = protect(1800)
         assertTrue(msg, msg.startsWith("Protected $sym at Zerodha: "))
-        assertEquals(listOf("1800", "1800"), kite.placed.map { it.form["quantity"] })
-        assertEquals(1800, active().single().qty)
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("1800"), kite.placed.map { it.form["quantity"] })
+        val p = active().single()
+        assertEquals(1800, p.qty)
+        assertTrue("the app watches the target", p.appTarget); assertNull(p.targetOrderId); assertEquals(130.0, p.target!!, 0.0)
     }
 
     @Test fun aQuantityAboveTheFreezeRestsInSlicesEachItsOwnProtection() {
@@ -70,13 +80,15 @@ class ProtectionsSlicesTest : RobolectricTest() {
         kite.login()
         val msg = protect(2250)
         assertTrue(msg, msg.startsWith("Protected $sym at Zerodha in 2 slices of at most 1800"))
-        assertEquals(listOf("SL", "LIMIT", "SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
-        assertEquals(listOf("1800", "1800", "450", "450"), kite.placed.map { it.form["quantity"] })
+        // (2 Dec 2026: one stop a slice; each slice's target is the app's - never a second sale of the same lots.)
+        assertEquals(listOf("SL", "SL"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("1800", "450"), kite.placed.map { it.form["quantity"] })
         assertTrue(kite.placed.all { it.form["transaction_type"] == "SELL" && it.form["tag"] == "iraprotect" })
         val items = active()
         assertEquals(listOf(1800, 450), items.map { it.qty })
         assertEquals("each slice its own id", 2, items.map { it.id }.distinct().size)
-        assertEquals("four distinct orders", 4, items.flatMap { listOfNotNull(it.stopOrderId, it.targetOrderId) }.distinct().size)
+        assertEquals("two distinct stops", 2, items.mapNotNull { it.stopOrderId }.distinct().size)
+        assertTrue("no target order", items.all { it.targetOrderId == null && it.appTarget })
         assertTrue(items.all { it.stop == 90.0 && it.target == 130.0 })
     }
 
@@ -100,7 +112,7 @@ class ProtectionsSlicesTest : RobolectricTest() {
     @Test fun aRejectedSliceKeepsTheSlicesAlreadyRestingAndSaysTheRestLoudly() {
         kite.position(sym, 2250, 100.0)
         kite.login()
-        kite.nextPlace(); kite.nextPlace()                                   // the first slice's stop and target
+        kite.nextPlace()                                                     // the first slice's stop (2 Dec 2026: its target the app's)
         kite.nextPlace(reply = Reply.INPUT_EXCEPTION, message = "RMS: blocked")
         val msg = protect(2250)
         assertTrue(msg, msg.startsWith("Partly protected $sym"))
@@ -120,45 +132,49 @@ class ProtectionsSlicesTest : RobolectricTest() {
         assertTrue(active().isEmpty())
     }
 
-    /** A target refused on a slice keeps that slice's stop (as for one order); the next slices still go. */
-    @Test fun aRefusedTargetOnOneSliceKeepsItsStop() {
+    /**
+     * 2 Dec 2026 (was: a target refused on a slice keeps that slice's stop): with the stops resting, no slice sends a target order at all
+     * (the app watches every slice's target), so no target can be refused; every slice keeps its stop and its target level.
+     */
+    @Test fun noSliceSendsATargetBesideItsStop() {
         kite.position(sym, 2250, 100.0)
         kite.login()
-        kite.nextPlace()
-        kite.nextPlace(reply = Reply.INPUT_EXCEPTION, message = "Price exceeds the circuit limit.")
         val msg = protect(2250)
-        assertTrue(msg, msg.startsWith("Protected") && msg.contains("The target was not placed on every slice"))
+        assertTrue(msg, msg.startsWith("Protected") && !msg.contains("The target was not placed"))
+        assertTrue("no target LIMIT beside a stop", kite.placed.none { it.form["order_type"] == "LIMIT" })
         val items = active()
         assertEquals(listOf(1800, 450), items.map { it.qty })
-        assertEquals(null, items[0].targetOrderId); assertEquals(null, items[0].target)
-        assertTrue(items[1].targetOrderId != null)
+        assertTrue(items.all { it.stopOrderId != null && it.targetOrderId == null && it.appTarget && it.target == 130.0 })
     }
 
     /** Two slices of the same size: a lost reply on the second is found in the book, never taken for the first's order. */
     @Test fun aLostReplyOnALaterSliceNeverAdoptsAnEarlierSlicesOrder() {
         kite.position(sym, 3600, 100.0)
         kite.login()
-        kite.nextPlace(); kite.nextPlace()
+        kite.nextPlace()                                                     // the first slice's stop (2 Dec 2026: targets the app's)
         kite.nextPlace(reply = Reply.DROP_AFTER_ACCEPT)
         val msg = protect(3600)
         assertTrue(msg, msg.startsWith("Protected"))
-        assertEquals("two stops and two targets, none twice", 4, kite.orders.size)
+        assertEquals("two stops, none twice", 2, kite.orders.size)
         val ids = active().flatMap { listOfNotNull(it.stopOrderId, it.targetOrderId) }
-        assertEquals(4, ids.distinct().size)
+        assertEquals(2, ids.distinct().size)
         assertEquals(kite.orders.keys.toSet(), ids.toSet())
     }
 
-    /** One slice's stop filled: only its own target is cancelled, the other slice keeps watching, and no false alarm is raised. */
-    @Test fun oneSlicesStopFilledCancelsOnlyItsOwnTarget() {
+    /**
+     * One slice's stop filled: that slice ends, the other slice keeps watching, and no false alarm is raised. (2 Dec 2026: its target was
+     * the app's, never resting beside the stop, so nothing is left to cancel and nothing else is sold.)
+     */
+    @Test fun oneSlicesStopFilledEndsOnlyThatSlice() {
         kite.position(sym, 2250, 100.0)
         kite.login()
         protect(2250)
         val (a, b) = active()
         kite.fill(a.stopOrderId!!, 89.0)
+        kite.requests.clear()
         tick()
-        assertEquals("CANCELLED", kite.order(a.targetOrderId!!).status)
+        assertTrue("nothing else sold", kite.placed.none { it.form["transaction_type"] == "SELL" })
         assertEquals("TRIGGER PENDING", kite.order(b.stopOrderId!!).status)
-        assertEquals("OPEN", kite.order(b.targetOrderId!!).status)
         assertEquals(listOf(b.id), active().map { it.id })
         assertFalse("the other slice still covers what is left", Alerts.posted.any { it.text.contains("no longer protected") })
     }
@@ -172,13 +188,13 @@ class ProtectionsSlicesTest : RobolectricTest() {
         kite.position(sym, 1050, 100.0)
         minutesLater()
         tick()
-        assertEquals(600, kite.order(a.stopOrderId!!).qty); assertEquals(600, kite.order(a.targetOrderId!!).qty)
-        assertEquals(450, kite.order(b.stopOrderId!!).qty); assertEquals(450, kite.order(b.targetOrderId!!).qty)
+        assertEquals(600, kite.order(a.stopOrderId!!).qty)                  // (2 Dec 2026: the targets are the app's: no orders)
+        assertEquals(450, kite.order(b.stopOrderId!!).qty)
         assertEquals(listOf(600, 450), active().map { it.qty })
         // Less again: the first slice has nothing left to cover and ends (its orders cancelled); the other covers all that is held.
         kite.position(sym, 300, 100.0)
         tick()
-        assertEquals("CANCELLED", kite.order(a.stopOrderId!!).status); assertEquals("CANCELLED", kite.order(a.targetOrderId!!).status)
+        assertEquals("CANCELLED", kite.order(a.stopOrderId!!).status)
         assertEquals(300, kite.order(b.stopOrderId!!).qty)
         assertEquals(listOf(b.id), active().map { it.id })
         val ended = runBlocking { Protections.endedSince(0L) }.single { it.id == a.id }
@@ -201,8 +217,8 @@ class ProtectionsSlicesTest : RobolectricTest() {
         nextSession(9, 20)
         kite.requests.clear()
         tick()
-        assertEquals(listOf("SL", "LIMIT", "SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
-        assertEquals(listOf("1800", "1800", "450", "450"), kite.placed.map { it.form["quantity"] })
+        assertEquals(listOf("SL", "SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the targets are the app's)
+        assertEquals(listOf("1800", "450"), kite.placed.map { it.form["quantity"] })
         assertEquals(listOf(1800, 450), active().map { it.qty })
         // The next look finds them working: nothing more sent.
         kite.requests.clear()
@@ -229,13 +245,17 @@ class ProtectionsSlicesTest : RobolectricTest() {
         kite.position(sym, 2250, 100.0)
         kite.login()
         protect(2250)
-        val (_, b) = active()
+        val (a, b) = active()
         kite.reject(b.stopOrderId!!)
         minutesLater()
         tick()
         assertTrue(Alerts.posted.any { it.text.contains("450 of the position (one slice of its stops) is not protected by a stop") &&
             it.text.contains("set a stop for these 450 yourself") })
-        assertEquals(2, active().size)
+        // 2 Dec 2026: that slice's target was the app's (no order beside its stop), so with its stop gone it ends - said ("not watched any
+        // more") - and the other slice's stop still rests. (Before, its target LIMIT kept it.)
+        assertTrue(Alerts.posted.any { it.text.contains("which the app watched, is not watched any more") })
+        assertEquals(listOf(a.id), active().map { it.id })
+        assertEquals("TRIGGER PENDING", kite.order(a.stopOrderId!!).status)
     }
 
     // ---- 15 Nov, review: a sibling counts only for what it really has resting -----------------------------------------------------
@@ -250,9 +270,7 @@ class ProtectionsSlicesTest : RobolectricTest() {
         minutesLater()
         tick()
         assertEquals("TRIGGER PENDING", kite.order(a.stopOrderId!!).status)
-        assertEquals(1800, kite.order(a.stopOrderId!!).qty)
-        assertEquals("OPEN", kite.order(a.targetOrderId!!).status)
-        assertEquals("CANCELLED", kite.order(b.targetOrderId!!).status)
+        assertEquals(1800, kite.order(a.stopOrderId!!).qty)                 // (2 Dec 2026: the targets are the app's: no orders)
         assertEquals(listOf(a.id), active().map { it.id })
         assertEquals(1800, active().single().qty)
         assertFalse(Alerts.posted.any { it.text.contains("no longer protected") })
@@ -273,22 +291,27 @@ class ProtectionsSlicesTest : RobolectricTest() {
         tick()
         assertEquals(1800, kite.order(a.stopOrderId!!).qty)
         assertEquals("TRIGGER PENDING", kite.order(a.stopOrderId!!).status)
-        assertEquals("its target down to what it still covers", 900, kite.order(b.targetOrderId!!).qty)
+        // (2 Dec 2026: B's target is the app's - no order; what is left of B's stop still covers its 900.)
+        assertTrue("B's stop still works for its 900", kite.order(b.stopOrderId!!).working)
+        assertEquals("never more resting than is held", 2700,
+            kite.orders.values.filter { it.working && it.side == "SELL" }.sumOf { it.qty - it.filled })
         assertEquals(2, active().size)
     }
 
-    /** H1, 2,250: the small slice's target fills: the big slice keeps all 1,800 (nothing left bare). */
-    @Test fun aSiblingsTargetFilledNeverShrinksTheOther() {
+    /**
+     * H1, 2,250: the small slice's exit fills: the big slice keeps all 1,800 (nothing left bare). (2 Dec 2026: was its target LIMIT
+     * filling; the targets are the app's now, so the small slice's stop fills instead.)
+     */
+    @Test fun aSmallSiblingsExitFilledNeverShrinksTheOther() {
         kite.position(sym, 2250, 100.0)
         kite.login()
         protect(2250)
         val (a, b) = active()
-        kite.fill(b.targetOrderId!!, 130.0)                                 // 1,800 held
+        kite.fill(b.stopOrderId!!, 89.0)                                    // 1,800 held
         minutesLater()
         tick()
         assertEquals(1800, kite.order(a.stopOrderId!!).qty)
-        assertEquals(1800, kite.order(a.targetOrderId!!).qty)
-        assertEquals("CANCELLED", kite.order(b.stopOrderId!!).status)
+        assertEquals("TRIGGER PENDING", kite.order(a.stopOrderId!!).status)
         assertEquals(listOf(a.id), active().map { it.id })
         tick()
         assertEquals(1800, kite.order(a.stopOrderId!!).qty)
@@ -314,7 +337,8 @@ class ProtectionsSlicesTest : RobolectricTest() {
         // B (a target only) has nothing left to cover beside A's stop: taken out, never A.
         tick()
         assertEquals(listOf(a.id), active().map { it.id })
-        assertEquals("CANCELLED", kite.order(b.targetOrderId!!).status)
+        // (2 Dec 2026: B's target was the app's - no order to cancel; A's stop is the only sale resting.)
+        assertEquals(listOf(a.stopOrderId), kite.orders.values.filter { it.working && it.side == "SELL" }.map { it.id })
     }
 
     /** L3: a reduce Zerodha refuses leaves the protection with the quantity its orders really have; it is tried again. */
@@ -324,8 +348,7 @@ class ProtectionsSlicesTest : RobolectricTest() {
         protect(150)
         val p = active().single()
         kite.position(sym, 75, 100.0)
-        kite.down += "/orders/regular/${p.stopOrderId}"
-        kite.down += "/orders/regular/${p.targetOrderId}"
+        kite.down += "/orders/regular/${p.stopOrderId}"                    // (2 Dec 2026: its target is the app's: no order)
         minutesLater()
         tick()
         assertEquals(150, active().single().qty)
@@ -341,13 +364,17 @@ class ProtectionsSlicesTest : RobolectricTest() {
         kite.position(sym, 2250, 100.0)
         kite.login()
         runBlocking { Protections.protectLive(sym, "NFO", "NRML", 2250, 100.0, 90.0, null, 130.0, auto = true) }
-        val (_, b) = active()
+        val (a, b) = active()
         kite.reject(b.stopOrderId!!)
         minutesLater()
         tick()
         assertFalse(Alerts.posted.any { it.text.contains("places its stop and target again") })
         assertTrue(Alerts.posted.any { it.kind == Alerts.Kind.ERROR && it.text.contains("set a stop for these 450 yourself") })
-        assertEquals("its target kept (the others keep the position covered)", "OPEN", kite.order(b.targetOrderId!!).status)
+        // (2 Dec 2026: was "its target kept" - its target LIMIT rested beside the stop. Now its target is the app's, so that slice ends with
+        // its stop, said; the other slice keeps its stop.)
+        assertTrue(Alerts.posted.any { it.text.contains("which the app watched, is not watched any more") })
+        assertEquals(listOf(a.id), active().map { it.id })
+        assertTrue(b.id !in active().map { it.id })
     }
 
     /** Removing the position's protection from Trade (Boss's square-off) removes every slice. */
@@ -420,22 +447,23 @@ class ProtectionsSlicesTest : RobolectricTest() {
     }
 
     /**
-     * N4: a sibling not counted as resting (its target part filled) is counted as busy by the larger of its stop and target, never
-     * their sum: the slice put back after Boss's exit gets what is left to cover, not nothing.
+     * N4: the slice put back after Boss's exit gets what is left to cover, not nothing. (2 Dec 2026: was a sibling's target LIMIT part
+     * filled; the targets are the app's now, so 600 is sold by hand instead: B's stop of 1,800 still works, and A comes back for the other
+     * 1,200 only, one stop - never more than is held long less every working sale.)
      */
-    @Test fun aNonRestingSiblingIsBusyByItsLargerExitNotTheSum() {
+    @Test fun aSlicePutBackCoversWhatIsLeftBesideItsSibling() {
         kite.position(sym, 3600, 100.0)
         kite.login()
         protect(3600)
         val (a, b) = active()
-        kite.fillPart(b.targetOrderId!!, 600, 130.0)                        // 3,000 held; B's stop 1,800 and target 1,200 still work
+        kite.position(sym, 3000, 100.0)                                     // 600 sold by hand: 3,000 held; B's stop of 1,800 still works
         val ids = listOfNotNull(a.stopOrderId, a.targetOrderId)
         Protections.noteTakenOver(ids)
         runBlocking { ids.forEach { Broker.cancel(it) } }                   // A's taken over for an exit that did not go
         minutesLater()
         kite.requests.clear()
         tick()
-        assertEquals("1,800 of B's stop plus 1,200 again: all 3,000 held", listOf("1200", "1200"), kite.placed.map { it.form["quantity"] })
+        assertEquals("1,800 of B's stop plus 1,200 again: all 3,000 held", listOf("1200"), kite.placed.map { it.form["quantity"] })
         val now = active().first { it.id != b.id }
         assertEquals(1200, now.qty)
         assertEquals("TRIGGER PENDING", kite.order(now.stopOrderId!!).status)
@@ -483,6 +511,6 @@ class ProtectionsSlicesTest : RobolectricTest() {
         nextSession(9, 20)
         kite.requests.clear()
         tick()
-        assertEquals(listOf("SL", "LIMIT"), kite.placed.map { it.form["order_type"] })
+        assertEquals(listOf("SL"), kite.placed.map { it.form["order_type"] })      // (2 Dec 2026: the target is the app's)
     }
 }

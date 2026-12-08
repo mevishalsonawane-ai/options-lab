@@ -738,6 +738,34 @@ internal object Autopilot {
                 if (c.to != AutoChange.ON && c.to != AutoChange.SWITCHED_OFF) return null
                 com.optionslab.app.data.CheaperStrike.set(c.to == AutoChange.ON, pinConfirmed = pinConfirmed, log = false)
                     .takeIf { !it.contains("Nothing changed") }
+            } else if (c.target == AutoChange.R52_STEP_LOCK_TARGET) {
+                // 1 Dec 2026 (Boss's exception, CLAUDE.md): the R52 step-lock exit ([logR52StepLock]): the Undo switches it off (one tap) or
+                // on again - on adds live risk: the PIN, by the change's live scope, asked before this runs and passed as given (never
+                // assumed); not logged again. Open trades keep the exit they entered with.
+                if (c.to != AutoChange.ON && c.to != AutoChange.SWITCHED_OFF) return null
+                com.optionslab.app.data.R52StepLockExit.set(c.to == AutoChange.ON, pinConfirmed = pinConfirmed, log = false)
+                    .takeIf { !it.contains("Nothing changed") }
+            } else if (c.target == AutoChange.R51_V3_TARGET) {
+                // 1 Dec 2026 (Boss's exception, CLAUDE.md): R51 V3 ([logR51V3]): the Undo switches it off (one tap) or on again - on adds live
+                // risk: the PIN, by the change's live scope, asked before this runs and passed as given (never assumed); not logged again.
+                // Open trades keep the exit they entered with.
+                if (c.to != AutoChange.ON && c.to != AutoChange.SWITCHED_OFF) return null
+                com.optionslab.app.data.R51V3Exit.set(c.to == AutoChange.ON, pinConfirmed = pinConfirmed, log = false)
+                    .takeIf { !it.contains("Nothing changed") }
+            } else if (c.target == AutoChange.R72_COMBO_TARGET) {
+                // 1 Dec 2026 (Boss's exception, CLAUDE.md): the R72 combo ([logR72Combo]): the Undo switches it off (one tap) or on again - on adds
+                // live risk: the PIN, by the change's live scope, asked before this runs and passed as given (never assumed); not logged again.
+                // Open trades keep the exit they entered with.
+                if (c.to != AutoChange.ON && c.to != AutoChange.SWITCHED_OFF) return null
+                com.optionslab.app.data.R72ComboExit.set(c.to == AutoChange.ON, pinConfirmed = pinConfirmed, log = false)
+                    .takeIf { !it.contains("Nothing changed") }
+            } else if (c.target == AutoChange.LIQ_K75_TARGET) {
+                // 1 Dec 2026 (Boss's exception, CLAUDE.md): Liquidity K75 ([logLiqK75]): the Undo switches it off (one tap) or on again - on adds
+                // live risk (no rule stop): the PIN, by the change's live scope, asked before this runs and passed as given (never assumed); not
+                // logged again. Open trades keep the exit they entered with.
+                if (c.to != AutoChange.ON && c.to != AutoChange.SWITCHED_OFF) return null
+                com.optionslab.app.data.LiqK75Exit.set(c.to == AutoChange.ON, pinConfirmed = pinConfirmed, log = false)
+                    .takeIf { !it.contains("Nothing changed") }
             } else if (c.target == AutoChange.PICK_TARGET) {
                 // 6 Nov (Boss's exception, CLAUDE.md): R151's R72 and R51 pickers ([logPassedPickerOn]): the Undo switches them off or on.
                 // Off adds live trades back: the PIN, by the change's live scope ([needsPin]); not logged again.
@@ -1745,6 +1773,78 @@ internal object Autopilot {
                 synchronized(lock) {
                     _book.value = AutoChange.record(_book.value, c, AutoChange.Status.KEPT, System.currentTimeMillis(), today, by = "your choice",
                         note = if (on) "your choice (Bot settings, with your PIN); R51, R72 and Liquidity, live" else "your choice (Bot settings); R51, R72 and Liquidity").first
+                    save()
+                }
+            } }
+        }
+    }
+
+    /** 1 Dec 2026 (Boss's exception): Boss flipping the R52 step-lock exit in Bot settings - each flip kept, the newest one undoes ([AutoChange.superseded]). */
+    fun logR52StepLock(on: Boolean) {
+        if (!enabled()) return
+        val c = AutoChange.r52StepLock(on)
+        scope.launch(trailLane) {
+            logOrder.withLock { runCatching {
+                awaitLoaded()
+                val today = runCatching { Market.today() }.getOrElse { LocalDate.now() }
+                synchronized(lock) {
+                    _book.value = AutoChange.record(_book.value, c, AutoChange.Status.KEPT, System.currentTimeMillis(), today, by = "your choice",
+                        note = if (on) "your choice (Bot settings, with your PIN); R52, paper and live; failed gates, Boss's exception"
+                            else "your choice (Bot settings); R52, paper and live").first
+                    save()
+                }
+            } }
+        }
+    }
+
+    /** 1 Dec 2026 (Boss's exception): Boss flipping R51 V3 in Bot settings - each flip kept, the newest one undoes ([AutoChange.superseded]). */
+    fun logR51V3(on: Boolean) {
+        if (!enabled()) return
+        val c = AutoChange.r51V3(on)
+        scope.launch(trailLane) {
+            logOrder.withLock { runCatching {
+                awaitLoaded()
+                val today = runCatching { Market.today() }.getOrElse { LocalDate.now() }
+                synchronized(lock) {
+                    _book.value = AutoChange.record(_book.value, c, AutoChange.Status.KEPT, System.currentTimeMillis(), today, by = "your choice",
+                        note = if (on) "your choice (Bot settings, with your PIN); R51, paper and live; failed gates, Boss's exception"
+                            else "your choice (Bot settings); R51, paper and live").first
+                    save()
+                }
+            } }
+        }
+    }
+
+    /** 1 Dec 2026 (Boss's exception): Boss flipping the R72 combo in Bot settings - each flip kept, the newest one undoes ([AutoChange.superseded]). */
+    fun logR72Combo(on: Boolean) {
+        if (!enabled()) return
+        val c = AutoChange.r72Combo(on)
+        scope.launch(trailLane) {
+            logOrder.withLock { runCatching {
+                awaitLoaded()
+                val today = runCatching { Market.today() }.getOrElse { LocalDate.now() }
+                synchronized(lock) {
+                    _book.value = AutoChange.record(_book.value, c, AutoChange.Status.KEPT, System.currentTimeMillis(), today, by = "your choice",
+                        note = if (on) "your choice (Bot settings, with your PIN); R72, paper and live; failed gates, Boss's exception"
+                            else "your choice (Bot settings); R72, paper and live").first
+                    save()
+                }
+            } }
+        }
+    }
+
+    /** 1 Dec 2026 (Boss's exception): Boss flipping Liquidity K75 in Bot settings - each flip kept, the newest one undoes ([AutoChange.superseded]). */
+    fun logLiqK75(on: Boolean) {
+        if (!enabled()) return
+        val c = AutoChange.liqK75(on)
+        scope.launch(trailLane) {
+            logOrder.withLock { runCatching {
+                awaitLoaded()
+                val today = runCatching { Market.today() }.getOrElse { LocalDate.now() }
+                synchronized(lock) {
+                    _book.value = AutoChange.record(_book.value, c, AutoChange.Status.KEPT, System.currentTimeMillis(), today, by = "your choice",
+                        note = if (on) "your choice (Bot settings, with your PIN); Liquidity 15+5, every book, paper and live; failed gates, Boss's exception"
+                            else "your choice (Bot settings); Liquidity 15+5, paper and live").first
                     save()
                 }
             } }

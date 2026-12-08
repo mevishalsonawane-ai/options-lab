@@ -27,7 +27,12 @@ class SingleFlight<T>(private val clock: () -> Long = { System.currentTimeMillis
     /** The first caller stopped waiting (it was cancelled): the read did not finish for the others. */
     private class LeaderGone : RuntimeException()
 
-    private var current: Flight<T>? = null
+    /**
+     * The reads on their way, one per key. 2 Dec 2026 (Boss's diagnostics: GET /portfolio/positions every 1-2 s while Zerodha did not
+     * answer): it was ONE slot, so a read of another key (another lane, or after a change) took the slot and every later caller of the
+     * first key started a read of its own. Each key now keeps its own flight until it ends.
+     */
+    private val flights = HashMap<Any, Flight<T>>()
 
     /** Reads joined (not sent again) so far: for the diagnostics. */
     @Volatile var joins = 0L
@@ -41,14 +46,15 @@ class SingleFlight<T>(private val clock: () -> Long = { System.currentTimeMillis
         val now = clock()
         var mine: CompletableDeferred<T>? = null
         val flight = synchronized(this) {
-            val c = current
-            if (joinWithinMs > 0 && c != null && c.key == key && !c.d.isCompleted && now - c.startedAt in 0..joinWithinMs) {
+            if (flights.size > MAX_FLIGHTS) flights.values.removeAll { it.d.isCompleted }
+            val c = flights[key]
+            if (joinWithinMs > 0 && c != null && !c.d.isCompleted && now - c.startedAt in 0..joinWithinMs) {
                 joins++
                 c
             } else {
                 val f = Flight(key, now, CompletableDeferred<T>())
                 mine = f.d
-                current = f
+                flights[key] = f
                 f
             }
         }
@@ -71,6 +77,16 @@ class SingleFlight<T>(private val clock: () -> Long = { System.currentTimeMillis
         } catch (e: Throwable) {
             own.completeExceptionally(e)
             throw e
+        } finally {
+            synchronized(this) { if (flights[key] === flight) flights.remove(key) }
         }
+    }
+
+    /** TEST ONLY: the reads on their way now. */
+    fun inFlightForTest(): Int = synchronized(this) { flights.values.count { !it.d.isCompleted } }
+
+    private companion object {
+        /** Finished flights are dropped as they end; this only bounds the map should one ever be left behind. */
+        const val MAX_FLIGHTS = 32
     }
 }

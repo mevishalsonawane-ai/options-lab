@@ -753,38 +753,46 @@ class ProtectionsB6Test : RobolectricTest() {
         assertEquals(0, held())
     }
 
-    /** A carried target refused for funds beside its stop is the app's; any other refusal is said - the re-placing at the open included. */
-    @Test fun aCarriedTargetRefusedForFundsIsTheAppsAndOtherRefusalsAreSaid() {
+    /**
+     * A carried target beside its stop is the app's; a refusal is said, never dropped unsaid.
+     * 2 Dec 2026 (Boss's diagnostics, 1 Dec: a full-size target LIMIT beside a full-size stop is a second sale of the same lots, which Zerodha
+     * refuses for margin - a short - on any product): a carried stop and target rest only the stop - the target is the app's from the start,
+     * never tried at Zerodha. A target alone (no stop beside it) still rests as a LIMIT; refused, it is said.
+     */
+    @Test fun aCarriedStopAndTargetRestOnlyTheStopAndARefusedTargetAloneIsSaid() {
         kite.position(sym, 0, 0.0, product = "MIS"); kite.position(sym, 75, 100.0)
-        kite.afterNext("/orders/regular") { kite.nextPlace(FakeKite.Reply.INPUT_EXCEPTION, message = "Insufficient funds. Required margin is 52000.00 but available margin is 1200.00.") }
+        kite.requests.clear()
         val msg = protect(product = "NRML")
         assertTrue(msg, msg.contains(Protections.TARGET_BY_APP))
+        assertEquals("only the stop at Zerodha", listOf("SL"), kite.placed.map { it.form["order_type"] })
         val p = active().single()
-        assertTrue(p.appTarget); assertEquals(130.0, p.target!!, 1e-9)
-        // The open's re-placing: its stop and target ended with yesterday's session; the target refused otherwise is said, not dropped.
+        assertTrue(p.appTarget); assertEquals(130.0, p.target!!, 1e-9); assertNull(p.targetOrderId)
+        // A target alone, refused at Zerodha: said, nothing kept as if it rested.
         runBlocking { Protections.remove(p.id) }
         kite.requests.clear()
-        kite.afterNext("/orders/regular") { kite.nextPlace(FakeKite.Reply.INPUT_EXCEPTION, message = "Price exceeds the circuit limit.") }
-        val second = protect(product = "NRML")
-        assertTrue(second, second.contains("The target was not placed (Price exceeds the circuit limit.)"))
-        assertFalse(active().single().appTarget)
+        kite.nextPlace(FakeKite.Reply.INPUT_EXCEPTION, message = "Price exceeds the circuit limit.")
+        val second = protect(product = "NRML", stop = null)
+        assertTrue(second, second.startsWith("Not protected") && second.contains("Price exceeds the circuit limit."))
+        assertTrue(active().isEmpty())
     }
 
-    /** Before: restAgainInTurn dropped a refused target unsaid. Now the carried protection's open re-placing says it. */
+    /**
+     * Before: restAgainInTurn dropped a refused target unsaid. Now the carried protection's re-placing says it.
+     * (2 Dec 2026: a target rests at Zerodha only alone - beside a stop it is the app's - so this is a target alone: Boss's exit takes it out
+     * and does not go; put back, Zerodha refuses it - said loudly, the position NOT protected.)
+     */
     @Test fun aTargetRefusedAtTheOpenIsSaid() {
         kite.position(sym, 0, 0.0, product = "MIS"); kite.position(sym, 75, 100.0)
-        protect(product = "NRML")
+        protect(product = "NRML", stop = null)
         val p = active().single()
         assertNotNull(p.targetOrderId)
-        // Boss's exit takes both out, then does not go: the stop and target are put back - the target refused.
-        Protections.noteTakenOver(listOfNotNull(p.stopOrderId, p.targetOrderId))
-        runBlocking { listOfNotNull(p.stopOrderId, p.targetOrderId).forEach { Broker.cancel(it) } }
+        Protections.noteTakenOver(listOf(p.targetOrderId!!))
+        runBlocking { Broker.cancel(p.targetOrderId!!) }
         at(12, 5)
-        kite.afterNext("/orders/regular") { kite.nextPlace(FakeKite.Reply.INPUT_EXCEPTION, message = "Price exceeds the circuit limit.") }
+        kite.nextPlace(FakeKite.Reply.INPUT_EXCEPTION, message = "Price exceeds the circuit limit.")
         tick()
-        val now = active().single()
-        assertNotNull("the stop back", now.stopOrderId)
-        assertTrue("the refusal said", Alerts.posted.any { it.text.contains("its target 130.00 could not be placed again") })
+        assertTrue("the refusal said: ${Alerts.posted.map { it.text }}", Alerts.posted.any { it.text.contains("could not be placed again") && it.text.contains("NOT protected") })
+        assertTrue("nothing rests at Zerodha", kite.orders.values.none { it.symbol == sym && it.working })
     }
 
     // ---- M6: the taken-over marks kept across a restart ---------------------------------------------------------------------
@@ -1019,6 +1027,9 @@ class ProtectionsB6Test : RobolectricTest() {
         assertEquals(75, lost.qty); assertEquals(150, lost.whole)
         Broker.ageLostForTest(SquareOffExit.bossLostKey("NFO", sym, "MIS"), Broker.LOST_SEARCH_MS + 1_000)
         Broker.ageLostForTest("protstop:${lost.id}", Broker.LOST_SEARCH_MS + 1_000)
+        // (2 Dec 2026: the clock moved on with the searches - both given up only 2 minutes on - so the exit registry's minute-long note of
+        // the unsure stop is gone too: the protection's fresh cover check counts only what the books show.)
+        at(12, 8)
         tick(); tick()
         assertEquals("placed for the whole", listOf(150), stopQtys())
     }

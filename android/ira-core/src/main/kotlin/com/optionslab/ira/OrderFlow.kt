@@ -71,6 +71,10 @@ object OrderFlow {
     /** ... and the 1-second recorder's buffer is written once it holds this many characters (was 512,000), or each minute. */
     const val RECORDER_FLUSH_CHARS = 128_000
 
+    /** Trade sizes kept for the illiquid-print guard's median, and the seconds of level medians the walls' base reads. */
+    const val SIZES_KEPT = 200
+    const val MEDIAN_SEC = 300
+
     /** Two minutes of seconds before a read is trusted (a strength is given). */
     const val WARM_SEC = 120
 
@@ -379,8 +383,16 @@ object OrderFlow {
         private var hiAcc = Double.NaN; private var loAcc = Double.NaN; private var qBuyAcc = 0L; private var qSellAcc = 0L
         private var printsAcc = 0; private var maxPrintAcc = 0L; private var mofiAcc = 0.0
         private val ages = ArrayList<Long>()
-        /** Recent trade sizes (the illiquid-print guard's median). */
-        private val sizes = ArrayDeque<Long>()
+        /**
+         * Recent trade sizes (the illiquid-print guard's median): the last [SIZES_KEPT] in a ring, and the scratch their median is
+         * sorted in. 2 Dec 2026: a boxed copy of the 200 sizes was made and sorted on every packet that traded.
+         */
+        private val sizes = LongArray(SIZES_KEPT)
+        private var sizesHead = 0
+        private var sizesCount = 0
+        private val sizeScratch = DoubleArray(SIZES_KEPT)
+        /** The last 5 minutes' level medians, sorted in place ([median5m]). */
+        private val medScratch = DoubleArray(MEDIAN_SEC)
         /** The defended levels: the offers against buying, the bids against selling (absorption, exhaustion). */
         val askDefence = TrapGuard.Defence(ask = true)
         val bidDefence = TrapGuard.Defence(ask = false)
@@ -421,9 +433,9 @@ object OrderFlow {
                 val dv = (q.volume - p.volume).coerceAtLeast(0)
                 var sg = 0
                 // One print far over the usual size that did not move the price: an illiquid print, not flow.
-                val med = TrapGuard.median(sizes.map { it.toDouble() })
+                val med = sizeMedian()
                 val illiquid = dv > 0 && TrapGuard.illiquidPrint(dv, med, priceMoved = abs(q.last - p.last) > 1e-9)
-                if (dv > 0) { sizes.addLast(dv); while (sizes.size > 200) sizes.removeFirst() }
+                if (dv > 0) { sizes[sizesHead] = dv; sizesHead = (sizesHead + 1) % SIZES_KEPT; if (sizesCount < SIZES_KEPT) sizesCount++ }
                 val bigPrint = dv > 0 && TapeHeat.big(dv, med)
                 q.tradeSec?.takeIf { dv > 0 && it > 0 }?.let { ages += q.ms - it * 1000 }
                 if (dv > 0 && !illiquid) {
@@ -466,11 +478,17 @@ object OrderFlow {
             return true
         }
 
+        /** The median of the last [SIZES_KEPT] trade sizes (null: none yet), sorted in its own scratch. */
+        private fun sizeMedian(): Double? {
+            for (i in 0 until sizesCount) sizeScratch[i] = sizes[i].toDouble()
+            return TrapGuard.medianInPlace(sizeScratch, sizesCount)
+        }
+
         /** The median level size over the last 5 minutes (the walls' and the cap's base, at least 1), null with none. */
         private fun median5m(): Double? {
-            val out = ArrayList<Double>()
-            for (i in 0 until minOf(count, 300)) ring[(head - 1 - i + HISTORY_SEC) % HISTORY_SEC]?.medLevel?.let { if (!it.isNaN()) out += it }
-            return TrapGuard.median(out)?.coerceAtLeast(1.0)
+            var k = 0
+            for (i in 0 until minOf(count, MEDIAN_SEC)) ring[(head - 1 - i + HISTORY_SEC) % HISTORY_SEC]?.medLevel?.let { if (!it.isNaN()) medScratch[k++] = it }
+            return TrapGuard.medianInPlace(medScratch, k)?.coerceAtLeast(1.0)
         }
 
         /** The second being built as a bar (null when nothing came yet). */
@@ -521,6 +539,26 @@ object OrderFlow {
             return out
         }
 
+        /**
+         * Σ of the signed volume ([Bar.delta]) over the last [n] seconds up to [nowSec], the second being built included: exactly
+         * [window] of [bars] with `delta`, newest first, without copying the 30 minutes (2 Dec 2026: each ATM option's whole
+         * history was copied, and its open second's medians taken, four times a second, just for this sum).
+         */
+        fun deltaWindow(nowSec: Long, n: Int): Double {
+            var s = 0.0
+            // The second being built is the newest bar ([open]'s: last quote seen and a second started).
+            if (last != null && sec >= 0) {
+                if (sec <= nowSec - n) return s
+                if (sec <= nowSec) s += (buyAcc - sellAcc).toDouble()
+            }
+            for (i in 0 until count) {
+                val b = ring[(head - 1 - i + HISTORY_SEC) % HISTORY_SEC] ?: continue
+                if (b.sec <= nowSec - n) break
+                if (b.sec <= nowSec) s += b.delta.toDouble()
+            }
+            return s
+        }
+
         /** The closed seconds after [afterSec] (the recorder's next rows), oldest first. */
         fun closedAfter(afterSec: Long): List<Bar> {
             val out = ArrayList<Bar>()
@@ -529,15 +567,18 @@ object OrderFlow {
         }
     }
 
-    /** Σ of [f] over the bars in the last [n] seconds up to [nowSec]. */
-    fun window(bars: List<Bar>, nowSec: Long, n: Int, f: (Bar) -> Double): Double {
+    /**
+     * Σ of [f] over the bars in the last [n] seconds up to [nowSec]. Inline (2 Dec 2026, Boss's out-of-memory crash on the
+     * order-flow thread): a `(Bar) -> Double` passed as an object returns a boxed Double each call; inlined, it boxes nothing.
+     */
+    inline fun window(bars: List<Bar>, nowSec: Long, n: Int, f: (Bar) -> Double): Double {
         var s = 0.0
         for (i in bars.indices.reversed()) { val b = bars[i]; if (b.sec <= nowSec - n) break; if (b.sec <= nowSec) s += f(b) }
         return s
     }
 
-    /** At each bar, the Σ of [f] over the [n] seconds ending there (a rolling sum by the bars' own seconds). */
-    fun rolling(bars: List<Bar>, n: Int, f: (Bar) -> Double): DoubleArray {
+    /** At each bar, the Σ of [f] over the [n] seconds ending there (a rolling sum by the bars' own seconds). Inline: no boxing. */
+    inline fun rolling(bars: List<Bar>, n: Int, f: (Bar) -> Double): DoubleArray {
         val out = DoubleArray(bars.size)
         var lo = 0; var s = 0.0
         for (i in bars.indices) {
@@ -548,13 +589,48 @@ object OrderFlow {
         return out
     }
 
-    /** At each bar, the mean of [f] (NaN left out) over the [n] seconds ending there; NaN when none is known. */
-    fun rollingMean(bars: List<Bar>, n: Int, f: (Bar) -> Double): DoubleArray {
+    /**
+     * At each bar, the mean of [f] (NaN left out) over the [n] seconds ending there; NaN when none is known. Inline (2 Dec 2026:
+     * this is where Boss's phone ran out of memory - each call of the lambda boxed a Double, twice a second of history, three
+     * windows a read, four reads a second per underlying). The board itself uses [rollingMeanInto] on its own scratch.
+     */
+    inline fun rollingMean(bars: List<Bar>, n: Int, f: (Bar) -> Double): DoubleArray {
         val out = DoubleArray(bars.size)
         var lo = 0; var s = 0.0; var k = 0
         for (i in bars.indices) {
             val v = f(bars[i]); if (!v.isNaN()) { s += v; k++ }
             while (bars[lo].sec <= bars[i].sec - n) { val u = f(bars[lo]); if (!u.isNaN()) { s -= u; k-- }; lo++ }
+            out[i] = if (k > 0) s / k else Double.NaN
+        }
+        return out
+    }
+
+    /**
+     * [rolling] on primitives (2 Dec 2026): the first [len] of [secs] (each bar's second) and [vals] (its value) into [out],
+     * which is returned. The same sums, added and taken away in the same order, so the same bits. [n] at least 1 second
+     * (every window the board uses is); the arrays may be longer than [len] (the board's scratch) and nothing past it is read.
+     */
+    fun rollingInto(secs: LongArray, vals: DoubleArray, len: Int, n: Int, out: DoubleArray): DoubleArray {
+        require(n >= 1) { "a window of $n s" }
+        require(len >= 0 && len <= secs.size && len <= vals.size && len <= out.size) { "len $len past the arrays" }
+        var lo = 0; var s = 0.0
+        for (i in 0 until len) {
+            s += vals[i]
+            // lo never passes i: secs[i] <= secs[i] - n is false for n >= 1.
+            while (secs[lo] <= secs[i] - n) { s -= vals[lo]; lo++ }
+            out[i] = s
+        }
+        return out
+    }
+
+    /** [rollingMean] on primitives (2 Dec 2026), as [rollingInto]: the same means, bit for bit, allocating nothing. */
+    fun rollingMeanInto(secs: LongArray, vals: DoubleArray, len: Int, n: Int, out: DoubleArray): DoubleArray {
+        require(n >= 1) { "a window of $n s" }
+        require(len >= 0 && len <= secs.size && len <= vals.size && len <= out.size) { "len $len past the arrays" }
+        var lo = 0; var s = 0.0; var k = 0
+        for (i in 0 until len) {
+            val v = vals[i]; if (!v.isNaN()) { s += v; k++ }
+            while (secs[lo] <= secs[i] - n) { val u = vals[lo]; if (!u.isNaN()) { s -= u; k-- }; lo++ }
             out[i] = if (k > 0) s / k else Double.NaN
         }
         return out
@@ -708,6 +784,33 @@ object OrderFlow {
             if (pick(e)) t.closedAfter(fromSec - 1).map { e to it } else emptyList()
         }
 
+        // ---- the reads' scratch (2 Dec 2026) ----
+        // Boss's phone ran out of memory on the order-flow thread at 15:05 inside a read: each read boxed every second's value for
+        // its rolling sums and means, boxed and sorted up to 1,800 seconds for the feed's median, and copied each ATM option's 30
+        // minutes - about 1 MB of garbage a read, up to four reads a second per underlying. A read now works in these arrays,
+        // used only under the board's lock and sized once for 30 minutes and the second being built (about 190 KB, fixed). No
+        // read keeps any of them: a [Read] holds numbers only.
+        private var scratchLen = 0
+        private var sSecs = LongArray(0)
+        private var vOfi = DoubleArray(0); private var vCvd = DoubleArray(0); private var vQuote = DoubleArray(0)
+        private var vDepth = DoubleArray(0); private var vTmp = DoubleArray(0)
+        private var rOfi = DoubleArray(0); private var rCvd = DoubleArray(0); private var rCvd300 = DoubleArray(0)
+        private var rQuote = DoubleArray(0); private var rDepth10 = DoubleArray(0); private var rDepth60 = DoubleArray(0)
+        private var rDepth300 = DoubleArray(0)
+
+        /** TEST ONLY: the scratch's length (0 before the first read). */
+        @Synchronized internal fun scratchSizeForTest(): Int = scratchLen
+
+        private fun scratch(n: Int) {
+            if (n <= scratchLen) return
+            val c = maxOf(n, HISTORY_SEC + 1)
+            sSecs = LongArray(c)
+            vOfi = DoubleArray(c); vCvd = DoubleArray(c); vQuote = DoubleArray(c); vDepth = DoubleArray(c); vTmp = DoubleArray(c)
+            rOfi = DoubleArray(c); rCvd = DoubleArray(c); rCvd300 = DoubleArray(c); rQuote = DoubleArray(c)
+            rDepth10 = DoubleArray(c); rDepth60 = DoubleArray(c); rDepth300 = DoubleArray(c)
+            scratchLen = c
+        }
+
         /** [name]'s read at [nowMs] from its future (null: no future followed or no quote yet), its options and its OI, trap-guarded. */
         @Synchronized fun read(name: String, nowMs: Long): Read? {
             val fut = trackers.values.firstOrNull { it.name == name && it.role == Role.FUTURE } ?: return null
@@ -716,16 +819,21 @@ object OrderFlow {
             val nowSec = nowMs / 1000
             val n = bars.size
             val lastBar = bars.last()
-            val ofiRoll = rolling(bars, 60) { it.ofi }
-            val cvdRoll = rolling(bars, 60) { it.delta.toDouble() }
-            val cvd300Roll = rolling(bars, 300) { it.delta.toDouble() }
-            val quoteRoll = rolling(bars, 60) { it.qDelta.toDouble() }
+            // The seconds and each part's value, once, as primitives (2 Dec 2026: no boxing; the same sums in the same order).
+            scratch(n)
+            for (i in 0 until n) {
+                val b = bars[i]
+                sSecs[i] = b.sec; vOfi[i] = b.ofi; vCvd[i] = b.delta.toDouble(); vQuote[i] = b.qDelta.toDouble(); vDepth[i] = b.pdepth
+            }
+            val ofiRoll = rollingInto(sSecs, vOfi, n, 60, rOfi)
+            val cvdRoll = rollingInto(sSecs, vCvd, n, 60, rCvd)
+            val cvd300Roll = rollingInto(sSecs, vCvd, n, 300, rCvd300)
+            val quoteRoll = rollingInto(sSecs, vQuote, n, 60, rQuote)
             val session = sessions[name] ?: TrapGuard.Session.NSE
             // Resting depth as the trap guard counts it (rested 3 s and 3 snapshots, walls capped).
-            val rest: (Bar) -> Double = { b -> b.pdepth }
-            val depth10 = rollingMean(bars, 10, rest)
-            val depth60 = rollingMean(bars, 60, rest)
-            val depth300 = rollingMean(bars, 300, rest)
+            val depth10 = rollingMeanInto(sSecs, vDepth, n, 10, rDepth10)
+            val depth60 = rollingMeanInto(sSecs, vDepth, n, 60, rDepth60)
+            val depth300 = rollingMeanInto(sSecs, vDepth, n, 300, rDepth300)
             val warm = bars.size >= 30 && lastBar.sec - bars.first().sec >= WARM_SEC
             // Option side: the calls' 60 s signed volume against the puts'.
             // (An option with no distinct update for 15 s is left out; NSE's options count from 9:20.)
@@ -733,7 +841,7 @@ object OrderFlow {
                 else trackers.values.filter { it.name == name && (it.role == Role.CE || it.role == Role.PE) && nowMs - it.lastMs <= TrapGuard.BOOK_STALE_OPTION_MS }
             var ce = 0.0; var pe = 0.0
             for (o in opts) {
-                val d = window(o.bars(), nowSec, 60) { it.delta.toDouble() }
+                val d = o.deltaWindow(nowSec, 60)
                 if (o.role == Role.CE) ce += d else pe += d
             }
             val optNet = if (opts.isEmpty() || abs(ce) + abs(pe) <= 0) Double.NaN else (ce - pe) / (abs(ce) + abs(pe))
@@ -743,35 +851,49 @@ object OrderFlow {
             val flags = LinkedHashSet<TrapGuard.Trap>()
             // (10) The feed: the book's parts off when the future has gone quiet 5 s, trades arrive late, or updates burst
             // with no volume (10 s); trades 10 s late or older states re-sent: unreliable.
-            val recent = bars.filter { it.sec > nowSec - 30 }
-            // Lateness above the steadiest arrival seen (the phone's own clock offset taken out).
-            val base = bars.mapNotNull { b -> b.ageMs.takeIf { !it.isNaN() } }.minOrNull()
-            val late = if (base == null) Double.NaN else (TrapGuard.median(recent.map { it.ageMs })?.minus(base) ?: Double.NaN)
-            val perSec = bars.filter { it.sec > nowSec - 1800 }.map { it.updates }
-            val lastTwo = bars.filter { it.sec > nowSec - 2 }
-            if (TrapGuard.stuffing(perSec, lastTwo.sumOf { it.updates }, lastTwo.sumOf { it.vol })) stuffedAt[name] = nowSec
+            // Lateness above the steadiest arrival seen (the phone's own clock offset taken out): the last 30 s's median.
+            // (2 Dec 2026: in the scratch, no boxed copies; the same minimum and median.)
+            var hasBase = false; var base = 0.0; var k = 0
+            for (i in 0 until n) {
+                val b = bars[i]
+                val a = b.ageMs
+                if (!a.isNaN()) { base = if (hasBase) Math.min(base, a) else a; hasBase = true }
+                if (b.sec > nowSec - 30) vTmp[k++] = a
+            }
+            val late = if (!hasBase) Double.NaN else (TrapGuard.medianInPlace(vTmp, k)?.minus(base) ?: Double.NaN)
+            // Packets a second over the last 30 minutes (their median) against the last two seconds'.
+            k = 0
+            var lastTwoUpdates = 0; var lastTwoVol = 0L
+            for (i in 0 until n) {
+                val b = bars[i]
+                if (b.sec > nowSec - 1800) vTmp[k++] = b.updates.toDouble()
+                if (b.sec > nowSec - 2) { lastTwoUpdates += b.updates; lastTwoVol += b.vol }
+            }
+            if (TrapGuard.stuffingAt(TrapGuard.medianInPlace(vTmp, k), lastTwoUpdates, lastTwoVol)) stuffedAt[name] = nowSec
             val bookOff = nowMs - fut.lastMs > TrapGuard.BOOK_STALE_FUTURE_MS || (!late.isNaN() && late > TrapGuard.LATE_MS) ||
                 (stuffedAt[name]?.let { nowSec - it <= TrapGuard.STUFF_HOLD_SEC } == true)
             if (bookOff) flags += TrapGuard.Trap.BOOK_OFF
             if ((!late.isNaN() && late > TrapGuard.LATE_UNRELIABLE_MS) ||
                 window(bars, nowSec, 60) { it.stale.toDouble() }.toInt() >= TrapGuard.STALE_LIMIT) flags += TrapGuard.Trap.UNRELIABLE
             // (3) A big pull on a side in the last 10 s: that side's resting depth gets no credit in this read.
-            val med = TrapGuard.median(bars.takeLast(300).map { it.medLevel }) ?: 0.0
+            k = 0
+            for (i in maxOf(0, n - MEDIAN_SEC) until n) vTmp[k++] = bars[i].medLevel
+            val med = TrapGuard.medianInPlace(vTmp, k) ?: 0.0
             val big = maxOf(1.0, TrapGuard.PULL_BIG * med)
             if (window(bars, nowSec, TrapGuard.PULL_WINDOW_SEC) { it.pullBid.toDouble() } >= big) flags += TrapGuard.Trap.PULL_BID
             if (window(bars, nowSec, TrapGuard.PULL_WINDOW_SEC) { it.pullAsk.toDouble() } >= big) flags += TrapGuard.Trap.PULL_ASK
-            var zDepth60 = if (bookOff) null else z(depth60[n - 1], depth60)
-            var zDepth300 = if (bookOff) null else z(depth300[n - 1], depth300)
+            var zDepth60 = if (bookOff) null else z(depth60[n - 1], depth60, n)
+            var zDepth300 = if (bookOff) null else z(depth300[n - 1], depth300, n)
             if (TrapGuard.Trap.PULL_BID in flags) { zDepth60 = zDepth60?.coerceAtMost(0.0); zDepth300 = zDepth300?.coerceAtMost(0.0) }
             if (TrapGuard.Trap.PULL_ASK in flags) { zDepth60 = zDepth60?.coerceAtLeast(0.0); zDepth300 = zDepth300?.coerceAtLeast(0.0) }
-            val zCvd60 = z(cvdRoll[n - 1], cvdRoll)
+            val zCvd60 = z(cvdRoll[n - 1], cvdRoll, n)
             val zs = mapOf(
                 "cvd60" to zCvd60,
-                "cvd300" to z(cvd300Roll[n - 1], cvd300Roll),
+                "cvd300" to z(cvd300Roll[n - 1], cvd300Roll, n),
                 "depth60" to zDepth60,
                 "depth300" to zDepth300,
-                "ofi" to z(ofiRoll[n - 1], ofiRoll),
-                "quote" to z(quoteRoll[n - 1], quoteRoll),
+                "ofi" to z(ofiRoll[n - 1], ofiRoll, n),
+                "quote" to z(quoteRoll[n - 1], quoteRoll, n),
                 "options" to zOpt,
                 // The minute's build-up as a fixed lean (no history to score it against in 30 one-minute values).
                 "oi" to lean(bu).takeIf { bu != null }?.toDouble(),

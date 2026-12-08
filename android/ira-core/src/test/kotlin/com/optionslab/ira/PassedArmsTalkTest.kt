@@ -197,4 +197,36 @@ class PassedArmsTalkTest {
         assertEquals(AutoChange.ON, AutoChange.inverse(c, "").to)
         assertEquals(AutoChange.SWITCHED_OFF, AutoChange.inverse(AutoChange.passedArmRecordOnly(OovArm.SOURCE, OovArm.LABEL, AutoChange.SWITCHED_OFF, "your choice"), "").to)
     }
+
+    /** 1 Dec 2026 (Boss's exception): R52's step-lock exit is said, labelled, while it is on - never for another arm, never when off. */
+    @Test fun r52sStepLockExitIsSaidLabelledWhileOn() {
+        val oov = arm.copy(source = OovArm.SOURCE)
+        val on = PassedArmsTalk.armWords(oov.copy(r52StepLock = true))
+        assertTrue("failed gates, Boss's exception" in on && com.optionslab.engine.orb.R52StepLock.RULE in on && com.optionslab.engine.orb.R52StepLock.RECORD in on, on)
+        assertTrue(com.optionslab.engine.orb.R52StepLock.LABEL in PassedArmsTalk.armWords(oov.copy(r52StepLock = true), full = false))
+        assertFalse("step-lock exit" in PassedArmsTalk.armWords(oov))
+        assertFalse("step-lock exit" in PassedArmsTalk.armWords(arm.copy(r52StepLock = true)))
+    }
+
+    /** 1 Dec 2026 (Boss's exception): R51 V3 is said, labelled, while it is on - never for another arm, never when off. */
+    @Test fun r51V3IsSaidLabelledWhileOn() {
+        val on = PassedArmsTalk.armWords(arm.copy(r51V3 = true))
+        assertTrue("failed gates, Boss's exception" in on && com.optionslab.engine.orb.R51V3.RULE in on && com.optionslab.engine.orb.R51V3.RECORD in on, on)
+        val short = PassedArmsTalk.armWords(arm.copy(r51V3 = true), full = false)
+        assertTrue(com.optionslab.engine.orb.R51V3.LABEL in short && com.optionslab.engine.orb.R51V3.RECORD !in short, short)
+        assertFalse("R51 V3" in PassedArmsTalk.armWords(arm))
+        assertFalse("R51 V3" in PassedArmsTalk.armWords(arm.copy(source = OovArm.SOURCE, r51V3 = true)))
+    }
+
+    /** 1 Dec 2026 (Boss's exception): the R72 combo is said, labelled, while it is on - R72 only, never when off. Jarvis only says it. */
+    @Test fun theR72ComboIsSaidLabelledWhileOn() {
+        val r72 = arm.copy(source = com.optionslab.engine.orb.BreadthDonchianArm.SOURCE)
+        val on = PassedArmsTalk.armWords(r72.copy(r72Combo = true))
+        assertTrue("failed gates, Boss's exception" in on && com.optionslab.engine.orb.R72Combo.RULE in on && com.optionslab.engine.orb.R72Combo.RECORD in on &&
+            com.optionslab.engine.orb.R72Combo.STOP_RECORD in on, on)
+        val short = PassedArmsTalk.armWords(r72.copy(r72Combo = true), full = false)
+        assertTrue(com.optionslab.engine.orb.R72Combo.LABEL in short && com.optionslab.engine.orb.R72Combo.RECORD !in short, short)
+        assertFalse("R72 combo" in PassedArmsTalk.armWords(r72))
+        assertFalse("R72 combo" in PassedArmsTalk.armWords(arm.copy(r72Combo = true)), "never on another arm")
+    }
 }

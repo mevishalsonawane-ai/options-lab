@@ -215,7 +215,8 @@ object PositionsFirst {
         one("arms live") { ArmLive.holding() }
         one("ORB") { OrbArms.holding() }
         one("protections") { Protections.active().isNotEmpty() }
-        one("Pine") { PineAuto.load(); PineAuto.holding() }
+        // 2 Dec 2026 (Boss's diagnostics: "slowest: Pine 24587 ms"): never behind a Pine pass's candle reads ([PineAuto.restoreForStart]).
+        one("Pine") { PineAuto.restoreForStart() }
         // The Strategy Module's runs are open positions too (CLAUDE.md: restored first). Its book is the slowest (4.4 s at Boss's
         // 17 Oct restart); the watch no longer waits for it (asked beside the restore).
         one("strategies") { Strategies.anyRunning() }

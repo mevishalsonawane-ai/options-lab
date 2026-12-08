@@ -79,6 +79,7 @@ class PineAutoLiveTest : RobolectricTest() {
 
     @After fun down() {
         PineAuto.testOwners = null
+        ProtectionDoor.resetForTest()
         AutomationSupport.realClocks()
         kite.close()
         assertEquals("no test may reach the internet", emptyList<String>(), NetworkGuard.blocked.toList())
@@ -232,7 +233,9 @@ class PineAutoLiveTest : RobolectricTest() {
     @Test fun anExitSellsWhatIsHeldLessOtherWorkingSells() {
         bought(lots = 2)
         assertEquals("60", side("BUY").single().form["quantity"])
-        // A protection's stop already rests on one lot of it.
+        // A protection's stop already rests on one lot of it. (2 Dec 2026: a protection's sale goes only on a fresh check of what is held,
+        // here the check's room for it.)
+        ProtectionDoor.grant("NFO", ce, "MIS", 30)
         val stop = runBlocking { Broker.placeOrder(Kite.Order(ce, Kite.Side.SELL, 30, 30, "MIS", "SL", 240.0, 0.05, "NFO", "iraprotect", triggerPrice = 250.0), exit = true) }
         kite.requests.clear()
         pass(51_900.0)                                             // SELL signal; shortWith = exit

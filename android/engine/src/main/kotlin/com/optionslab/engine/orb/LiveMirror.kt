@@ -419,6 +419,30 @@ object LiveMirror {
         return 0
     }
 
+    /**
+     * 2 Dec 2026 (Boss's diagnostics, 1 Dec: with Rs 47,660 free, "Arms (live)" bought 3 lots of BANKNIFTY and MIDCPNIFTY calls at about
+     * Rs 53k a lot): the lots a live option buy of [want] lots is SENT at, by Boss's 4 Nov rule ("buy 3 if the money is there, else try 2,
+     * else 1"). [lotsThatFit] when one or more fit; 1 lot when not even one fits (before, the full setting went) and 1 lot when the cash
+     * or the price is not known (before, the full setting went too): never more than one lot on a figure the app could not read. The
+     * funds check (shadow by default) and the cheaper strike then judge that one lot as before. [want] of 1 or less: unchanged.
+     */
+    fun lotsToSend(want: Int, perLot: Double, free: Double?): Int {
+        if (want <= 1) return want.coerceAtLeast(0)
+        return lotsThatFit(want, perLot, free).takeIf { it in 1..want && known(perLot, free) } ?: 1
+    }
+
+    /** Whether [lotsToSend] could judge: the price a lot and the free cash both known. */
+    private fun known(perLot: Double, free: Double?): Boolean = perLot > 0 && perLot.isFinite() && free != null && free.isFinite()
+
+    /** 2 Dec 2026: the words on the entry line when [lotsToSend] sent fewer lots than [want]; null when it sent them all. */
+    fun sendWords(want: Int, sent: Int, perLot: Double, free: Double?): String? = when {
+        sent >= want -> null
+        !known(perLot, free) -> " · 1 of your $want lots: the free cash or the price could not be read, so 1 lot only"
+        lotsThatFit(want, perLot, free) == 0 -> " · 1 of your $want lots: the free cash (Rs %,.0f) does not fit even 1 (Rs %,.0f a lot)"
+            .format(java.util.Locale.ENGLISH, free, perLot * (1 + FIT_BUFFER))
+        else -> fitWords(want, sent, free!!)
+    }
+
     /** 4 Nov: the room [lotsThatFit] keeps above the premium (3%: a MARKET fill a little above the last price, and the charges). */
     const val FIT_BUFFER = 0.03
 

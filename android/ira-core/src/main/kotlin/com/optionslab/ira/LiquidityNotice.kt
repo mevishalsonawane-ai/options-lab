@@ -116,6 +116,10 @@ object LiquidityNotice {
         "closed_by_you" -> "closed by you"
         com.optionslab.engine.orb.LiquidityTrail.WHY -> "₹500 trail"
         com.optionslab.engine.orb.LiquidityBreakeven.WHY -> "breakeven at +10%"
+        // 1 Dec 2026 (Boss's exception): Liquidity K75's own exits.
+        com.optionslab.engine.orb.LiqK75.WHY_LOCK -> "K75 step lock"
+        com.optionslab.engine.orb.LiqK75.WHY_TIME -> "K75 30-minute exit"
+        com.optionslab.engine.orb.LiqK75.WHY_STOP -> "K75 disaster stop"
         else -> why.replace('_', ' ')
     }
 
@@ -137,6 +141,10 @@ object LiquidityNotice {
             com.optionslab.engine.orb.LiquidityTrail.WHY -> "₹500 trail: the option gave back ₹500 a lot from its best (your paper choice)"
             // 22 Oct: Boss's breakeven at +10% (paper).
             com.optionslab.engine.orb.LiquidityBreakeven.WHY -> "Breakeven: up 10% earlier, it came back to the price paid (your paper choice)"
+            // 1 Dec 2026 (Boss's exception, failed gates): Liquidity K75's exits.
+            com.optionslab.engine.orb.LiqK75.WHY_LOCK -> "Liquidity K75's step lock: it gave back to the profit it had locked (+₹500 a lot once +₹750, then ₹250 steps; ${com.optionslab.engine.orb.LiqK75.STATUS})"
+            com.optionslab.engine.orb.LiqK75.WHY_TIME -> "Liquidity K75's 30-minute exit (${com.optionslab.engine.orb.LiqK75.STATUS})"
+            com.optionslab.engine.orb.LiqK75.WHY_STOP -> "Liquidity K75's −80% disaster stop (${com.optionslab.engine.orb.LiqK75.STATUS})"
             else -> "Exit: ${x.why.replace('_', ' ')}"
         }
     }

@@ -361,6 +361,14 @@ object AutoChange {
             // 20 Nov 2026: the cheaper strike ([CHEAPER_TARGET]) adds live trades: on raises risk, off lowers it.
             Kind.PAPER_FILTER -> if (c.target == STEP_LOCK_TARGET) { if (c.to == V5_LOCK || c.to == ON) Risk.LOWER else Risk.RAISE }
                 else if (c.target == CHEAPER_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
+                // 1 Dec 2026: the R52 step-lock exit ([R52_STEP_LOCK_TARGET]) holds live trades past R52's own exits: on raises risk, off lowers it.
+                else if (c.target == R52_STEP_LOCK_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
+                // 1 Dec 2026: R51 V3 ([R51_V3_TARGET]) holds live trades with a wider stop and longer than R51's own exits: on raises risk.
+                else if (c.target == R51_V3_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
+                // 1 Dec 2026: the R72 combo ([R72_COMBO_TARGET]) buys 2 lots with no rule stop, held up to 90 minutes: on raises live risk.
+                else if (c.target == R72_COMBO_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
+                // 1 Dec 2026: Liquidity K75 ([LIQ_K75_TARGET]) has no rule stop (only the -80% disaster stop): on raises live risk.
+                else if (c.target == LIQ_K75_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER }
                 else if (c.target == W20_TARGET) Risk.NEUTRAL_SHADOW
                 else if (c.target == BOOK_PRICE_TARGET) { if (c.to == ON) Risk.RAISE else Risk.LOWER } else if (c.to == ON) Risk.LOWER else Risk.RAISE
             // 18 Oct: an arm's own live switch on lets its live entries go (adds live risk); off keeps it on paper.
@@ -1081,6 +1089,73 @@ object AutoChange {
         else "an R51, R72 or Liquidity live buy the cash cannot pay for is no longer moved to a cheaper strike (it goes, or is skipped, as before)",
         Evidence(0, 0.0, AgentLessons.Confidence.WEAK), if (on) Risk.RAISE else Risk.LOWER, Scope.LIVE,
         what = "cheaper strike when funds are short, live (R51, R72, Liquidity; Boss's exception, 20 Nov)")
+
+    /** 1 Dec 2026: the target of the R52 step-lock exit ([r52StepLock]). */
+    const val R52_STEP_LOCK_TARGET = "filter:r52_step_lock"
+
+    /**
+     * 1 Dec 2026 (Boss's exception, failed gates: "make it only 1 lot, and capital as 50k"): R52 Open outside value's new trades, paper and
+     * live, take 1 lot with a -30% stop and R207's step lock (+Rs 500 a lot once +Rs 1,000 a lot gross, then up Rs 500 a step), no target, out
+     * after 90 minutes - switched [on], or off again. It can hold live trades longer than R52's own exits: on raises live risk (the PIN, and
+     * so its Undo of an off); off lowers it (one tap, and the Undo of an on).
+     */
+    fun r52StepLock(on: Boolean): Change = Change(Kind.PAPER_FILTER, R52_STEP_LOCK_TARGET, if (on) SWITCHED_OFF else ON, if (on) ON else SWITCHED_OFF,
+        if (on) "your choice (1 Dec, \"make it only 1 lot, and capital as 50k\"): ${com.optionslab.engine.orb.R52StepLock.RULE}. Failed gates, " +
+            "Boss's exception: ${com.optionslab.engine.orb.R52StepLock.RECORD}"
+        else "R52 Open outside value's new trades keep its own exits (paper and live)",
+        Evidence(0, 0.0, AgentLessons.Confidence.WEAK), if (on) Risk.RAISE else Risk.LOWER, Scope.LIVE,
+        what = "R52 step-lock exit, paper and live (failed gates, Boss's exception, 1 Dec)")
+
+    /** 1 Dec 2026: the target of R51 V3, step lock 45 + breadth gate ([r51V3]). */
+    const val R51_V3_TARGET = "filter:r51_v3"
+
+    /**
+     * 1 Dec 2026 (Boss's exception, failed gates: "Live, owner exception"): R51 Donchian 20's new breaks, paper and live, are taken only when
+     * 4 of the 5 indices broke the same way in the last 3 bars, and buy 1 lot with a -30% stop and R207's step lock (+Rs 500 a lot once
+     * +Rs 1,000 a lot gross, then up Rs 500 a step), no target, out after 45 minutes - switched [on], or off again. The gate only skips, but
+     * the exit holds live trades with a wider stop and longer than R51's own: on raises live risk (the PIN, and so its Undo of an off); off
+     * lowers it (one tap, and the Undo of an on).
+     */
+    fun r51V3(on: Boolean): Change = Change(Kind.PAPER_FILTER, R51_V3_TARGET, if (on) SWITCHED_OFF else ON, if (on) ON else SWITCHED_OFF,
+        if (on) "your choice (1 Dec, \"Live, owner exception\"): ${com.optionslab.engine.orb.R51V3.RULE}. Failed gates, Boss's exception: " +
+            com.optionslab.engine.orb.R51V3.RECORD
+        else "R51 Donchian 20's new breaks keep its own entries and exits (paper and live)",
+        Evidence(0, 0.0, AgentLessons.Confidence.WEAK), if (on) Risk.RAISE else Risk.LOWER, Scope.LIVE,
+        what = "R51 V3: step lock 45 + breadth gate, paper and live (failed gates, Boss's exception, 1 Dec)")
+
+    /** 1 Dec 2026: the target of the R72 combo, lock 1500/1000 90 + 5-min move gate + 2/1 lots ([r72Combo]). */
+    const val R72_COMBO_TARGET = "filter:r72_combo"
+
+    /** 1 Dec 2026: the target of Liquidity K75, lock 750/250 + options-data gate + score skip, 1 lot ([liqK75]). */
+    const val LIQ_K75_TARGET = "filter:liq_k75"
+
+    /**
+     * 1 Dec 2026 (Boss's exception, failed gates: "Highest win rate, 1 lot use this"): Liquidity 15+5's new signals, every book, paper and
+     * live, are refused when R213's options-data gate (fk_semi30 under 0.8128) or its score skip (under 0.3712) refuses them; those taken buy
+     * 1 lot with only a -80% disaster stop and R207's step lock (+Rs 500 a lot once +Rs 750 a lot gross, then up Rs 250 a step), no target, out
+     * after 30 minutes - switched [on], or off again. The gate and skip only refuse, but the exit adds live risk (no rule stop): on raises it
+     * (the PIN, and so its Undo of an off); off lowers it (one tap, and the Undo of an on).
+     */
+    fun liqK75(on: Boolean): Change = Change(Kind.PAPER_FILTER, LIQ_K75_TARGET, if (on) SWITCHED_OFF else ON, if (on) ON else SWITCHED_OFF,
+        if (on) "your choice (1 Dec, \"Highest win rate, 1 lot use this\"): ${com.optionslab.engine.orb.LiqK75.RULE}. Failed gates, Boss's " +
+            "exception: " + com.optionslab.engine.orb.LiqK75.RECORD
+        else "Liquidity 15+5's new signals keep its own entries, lots and exits (paper and live)",
+        Evidence(0, 0.0, AgentLessons.Confidence.WEAK), if (on) Risk.RAISE else Risk.LOWER, Scope.LIVE,
+        what = "Liquidity K75: lock 750/250 + options-data gate + score skip, 1 lot, paper and live (failed gates, Boss's exception, 1 Dec)")
+
+    /**
+     * 1 Dec 2026 (Boss's exception, failed gates: "Live, owner exception, 2/1 lots"): R72 Breadth Donchian's new breaks, paper and live, are
+     * refused when the index moved under 0.102% its way in the 5 minutes before, live copies buy 2 lots (1 when R211's sizing model scores the
+     * break under its cut; never more than the lots setting), with only a -80% disaster stop and R207's step lock (+Rs 500 a lot once +Rs 1,500
+     * a lot gross, then up Rs 1,000 a step), no target, out after 90 minutes - switched [on], or off again. The gate only skips, but the
+     * sizing and the exit add live risk: on raises it (the PIN, and so its Undo of an off); off lowers it (one tap, and the Undo of an on).
+     */
+    fun r72Combo(on: Boolean): Change = Change(Kind.PAPER_FILTER, R72_COMBO_TARGET, if (on) SWITCHED_OFF else ON, if (on) ON else SWITCHED_OFF,
+        if (on) "your choice (1 Dec, \"Live, owner exception, 2/1 lots\"): ${com.optionslab.engine.orb.R72Combo.RULE}. Failed gates, Boss's " +
+            "exception: " + com.optionslab.engine.orb.R72Combo.RECORD
+        else "R72 Breadth Donchian's new breaks keep its own entries, size and exits (paper and live)",
+        Evidence(0, 0.0, AgentLessons.Confidence.WEAK), if (on) Risk.RAISE else Risk.LOWER, Scope.LIVE,
+        what = "R72 combo: lock 1500/1000 90 + 5-min move gate + 2/1 lots, paper and live (failed gates, Boss's exception, 1 Dec)")
 
     /** 19 Nov 2026: whether [target] is one of the four automatic stops' switches on R51, R72 and Liquidity ([ArmAutoStops.Rule]). */
     fun isAutoStopTarget(target: String): Boolean = ArmAutoStops.Rule.ofTarget(target) != null

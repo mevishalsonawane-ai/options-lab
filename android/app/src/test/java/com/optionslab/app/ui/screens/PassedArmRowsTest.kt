@@ -323,4 +323,55 @@ class PassedArmRowsTest {
         org.junit.Assert.assertTrue(passedExplanation(BreadthDonchianArm.SOURCE, on).none { com.optionslab.engine.orb.W20Rule.LABEL in it })
         org.junit.Assert.assertTrue(passedExplanation(DonchianArm.SOURCE, PassedArmsHost.View()).none { com.optionslab.engine.orb.W20Rule.LABEL in it })
     }
+
+    /** 1 Dec 2026 (Boss's exception): R52's row and dialog say its step-lock exit, labelled, while it is on - never another arm's. */
+    @Test fun r52sRowAndDialogSayItsStepLockExitWhileOn() {
+        val v = PassedArmsHost.View(armed = mapOf(OovArm.SOURCE to true))
+        com.optionslab.app.data.R52StepLockExit.resetForTest(on = false)
+        org.junit.Assert.assertTrue(passedExplanation(OovArm.SOURCE, v).none { "step-lock exit" in it })
+        org.junit.Assert.assertFalse("step-lock exit" in passedStatusLine(OovArm.SOURCE, v))
+        com.optionslab.app.data.R52StepLockExit.resetForTest(on = true)
+        try {
+            org.junit.Assert.assertTrue(passedExplanation(OovArm.SOURCE, v).any { com.optionslab.engine.orb.R52StepLock.LABEL in it && com.optionslab.engine.orb.R52StepLock.RECORD in it })
+            org.junit.Assert.assertTrue(passedStatusLine(OovArm.SOURCE, v).endsWith("${com.optionslab.engine.orb.R52StepLock.LABEL} on"))
+            org.junit.Assert.assertFalse("step-lock exit" in passedStatusLine(DonchianArm.SOURCE, v))
+            org.junit.Assert.assertTrue(passedExplanation(DonchianArm.SOURCE, v).none { "R52 step-lock exit" in it })
+        } finally { com.optionslab.app.data.R52StepLockExit.resetForTest(on = false) }
+    }
+
+    /** 1 Dec 2026 (Boss's exception): R51's row and dialog say R51 V3, labelled, while it is on - never another arm's. */
+    @Test fun r51sRowAndDialogSayR51V3WhileOn() {
+        val v = PassedArmsHost.View(armed = mapOf(DonchianArm.SOURCE to true))
+        val label = com.optionslab.engine.orb.R51V3.LABEL
+        com.optionslab.app.data.R51V3Exit.resetForTest(on = false)
+        org.junit.Assert.assertTrue(passedExplanation(DonchianArm.SOURCE, v).none { "R51 V3" in it })
+        org.junit.Assert.assertFalse("R51 V3" in passedStatusLine(DonchianArm.SOURCE, v))
+        com.optionslab.app.data.R51V3Exit.resetForTest(on = true)
+        try {
+            org.junit.Assert.assertTrue(passedExplanation(DonchianArm.SOURCE, v).any { label in it && com.optionslab.engine.orb.R51V3.RECORD in it &&
+                "failed gates, Boss's exception" in it })
+            org.junit.Assert.assertTrue(passedStatusLine(DonchianArm.SOURCE, v).endsWith("$label on"))
+            org.junit.Assert.assertFalse("R51 V3" in passedStatusLine(OovArm.SOURCE, v))
+            org.junit.Assert.assertTrue(passedExplanation(OovArm.SOURCE, v).none { "R51 V3" in it })
+            org.junit.Assert.assertTrue(passedExplanation(BreadthDonchianArm.SOURCE, v).none { "R51 V3" in it })
+        } finally { com.optionslab.app.data.R51V3Exit.resetForTest(on = false) }
+    }
+
+    /** 1 Dec 2026 (Boss's exception): R72's row and dialog say the R72 combo, labelled, while it is on - never another arm's. */
+    @Test fun r72sRowAndDialogSayTheComboWhileOn() {
+        val v = PassedArmsHost.View(armed = mapOf(BreadthDonchianArm.SOURCE to true))
+        val label = com.optionslab.engine.orb.R72Combo.LABEL
+        com.optionslab.app.data.R72ComboExit.resetForTest(on = false)
+        org.junit.Assert.assertTrue(passedExplanation(BreadthDonchianArm.SOURCE, v).none { "R72 combo" in it })
+        org.junit.Assert.assertFalse("R72 combo" in passedStatusLine(BreadthDonchianArm.SOURCE, v))
+        com.optionslab.app.data.R72ComboExit.resetForTest(on = true)
+        try {
+            org.junit.Assert.assertTrue(passedExplanation(BreadthDonchianArm.SOURCE, v).any { label in it && com.optionslab.engine.orb.R72Combo.RECORD in it &&
+                com.optionslab.engine.orb.R72Combo.STOP_RECORD in it && "failed gates, Boss's exception" in it })
+            org.junit.Assert.assertTrue(passedStatusLine(BreadthDonchianArm.SOURCE, v).endsWith("$label on"))
+            org.junit.Assert.assertFalse("R72 combo" in passedStatusLine(DonchianArm.SOURCE, v))
+            org.junit.Assert.assertTrue(passedExplanation(DonchianArm.SOURCE, v).none { "R72 combo" in it })
+            org.junit.Assert.assertTrue(passedExplanation(OovArm.SOURCE, v).none { "R72 combo" in it })
+        } finally { com.optionslab.app.data.R72ComboExit.resetForTest(on = false) }
+    }
 }

@@ -44,6 +44,7 @@ class FillSlippageTest : RobolectricTest() {
 
     @After fun down() {
         SecurePrefs.countedThread = null
+        ProtectionDoor.resetForTest()
         FillSlippage.resetForTest()
         kite.close()
         assertEquals("no test may reach the internet", emptyList<String>(), NetworkGuard.blocked.toList())
@@ -94,6 +95,7 @@ class FillSlippageTest : RobolectricTest() {
         assertEquals(0.2, exit.rupees, 1e-9)
         // A resting stop (trigger 180) that Zerodha says on the stream filled at 178.
         val stop = Kite.Order(sym, Kite.Side.SELL, 75, 75, "MIS", "SL", 175.0, 0.05, "NFO", "iraprotect", triggerPrice = 180.0)
+        ProtectionDoor.grant("NFO", sym, "MIS", 75)                     // (2 Dec 2026: a protection's sale goes on a fresh check's room)
         val sid = Broker.placeOrder(stop, exit = true)
         kite.fill(sid, 178.0)
         KiteStream.textForTest("""{"type":"order","data":{"order_id":"$sid","status":"COMPLETE","status_message":null,""" +

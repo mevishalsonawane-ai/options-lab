@@ -142,7 +142,30 @@ object PassedArms {
                              * 15 Nov 2026 ([StepTrail], Boss's exception, failed gates): the breakeven rule for a contract of this lot
                              * size - the breakeven once the option is 10% up (the arm's own [stop] stays: the rule sets no entry stop); null: none.
                              */
-                            val stepTrail: StepTrailOn? = null)
+                            val stepTrail: StepTrailOn? = null,
+                            /**
+                             * 1 Dec 2026 ([R52StepLock], Boss's exception, failed gates): a rupee step lock on the trade's own quantity
+                             * (R207's `rs_arm` / `rs_step`); null: none.
+                             */
+                            val rsLock: RsLock? = null)
+
+    /**
+     * 1 Dec 2026 ([R52StepLock]): R207's rupee step lock (research/hunt/r207_r52_winrate65/r207sim.py, its `rs_arm` / `rs_step` branch).
+     * Once the best price is worth [arm] rupees GROSS on [qty] ((best - fill) x qty), the stop rises to the fill plus ([arm] - [step]) / qty,
+     * then [step] / qty more for each further [step] rupees of gross gain; no charges. The research measures it from its raw fill E (the
+     * minute's open); the app from the trade's own fill (the paper fill, or the live copy's), which includes the entry slippage - so in the
+     * app it arms slightly later and sits slightly higher, by that slippage.
+     */
+    data class RsLock(val arm: Double, val step: Double, val qty: Int) {
+        /** The lock for a trade filled at [entry] whose best price so far is [peak]; null: not earned yet (or nothing to tell). */
+        fun level(entry: Double, peak: Double): Double? {
+            if (!(entry > 0) || !peak.isFinite() || qty <= 0 || !(arm > 0) || !(step > 0)) return null
+            val gr = (peak - entry) * qty
+            if (gr < arm - 1e-9) return null
+            val k = floor((gr - arm) / step + 1e-9)
+            return entry + (arm - step + k * step) / qty
+        }
+    }
 
     /** 15 Nov: the stop rule on a trade: its contract's [lot] size and [tick] ([StepTrail]). */
     data class StepTrailOn(val lot: Int, val tick: Double = StepTrail.TICK,
@@ -247,6 +270,10 @@ object PassedArms {
         val ladder = st?.lock?.let { StepTrail.ladder(entry, st.lot, st.qty, it, st.tick) }
         val stop = own
         var stepPeak = entry
+        // 1 Dec 2026 (review): the best price the rupee step lock ([PremiumExits.rsLock]) is earned from - as [stepPeak], only the minutes
+        // after the entry minute (that minute's high may have printed before a mid-minute fill), unless the fill IS the entry minute's open
+        // (then all of that minute traded after it, as in the research, which fills at the open).
+        var rsPeak = entry
         // The exit kind of a stop at the stops [stopB] with [lock] earned: the rule's breakeven, the lock, or the arm's own stop.
         fun kindOf(stopB: Double?, lk: Double?): ExitKind = when {
             lk != null && lk >= (stopB ?: -1.0) ->
@@ -295,6 +322,14 @@ object PassedArms {
                 if (lock == null || l > lock) lock = l
                 if (ownLock == null || l > ownLock!!) ownLock = l
             }
+            // 1 Dec 2026 ([R52StepLock]): R207's rupee step lock, from the best high, acting from the next minute (as the steps).
+            if (x.rsLock != null && (!first || (b.open.isFinite() && abs(b.open - entry) < EPS)) && b.high > rsPeak) {
+                rsPeak = b.high
+                x.rsLock.level(entry, rsPeak)?.let { l ->
+                    if (lock == null || l > lock!!) lock = l
+                    if (ownLock == null || l > ownLock!!) ownLock = l
+                }
+            }
             // 15 Nov ([StepTrail]): the breakeven from the best high after the entry minute, from the next minute on (as the lock).
             // 16 Nov (review): worked out only when the high is a new best (the level depends on the best alone).
             if (st != null && !first && b.high > stepPeak) {
@@ -318,6 +353,13 @@ object PassedArms {
                 val g = peak / entry - 1
                 for ((trig, keep) in x.steps) if (g >= trig - 1e-12) {
                     val l = if (keep.isNaN()) breakeven ?: (entry * (1 + ProfitLock.FALLBACK_COST_PCT / 100)) else entry * (1 + keep)
+                    if (lock == null || l > lock!!) lock = l
+                    if (ownLock == null || l > ownLock!!) ownLock = l
+                }
+            }
+            if (x.rsLock != null && high > rsPeak) {
+                rsPeak = high
+                x.rsLock.level(entry, rsPeak)?.let { l ->
                     if (lock == null || l > lock!!) lock = l
                     if (ownLock == null || l > ownLock!!) ownLock = l
                 }

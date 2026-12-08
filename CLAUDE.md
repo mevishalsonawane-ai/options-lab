@@ -186,6 +186,250 @@ notes; match the surrounding code.
         (Bot settings). Off restores the arms' own exits for new trades (open trades keep the rule they entered with); it adds live
         risk, so off and the Undo take the PIN. The fourth version has its own switch under it, logged as V4 -> V5: its off and its
         Undo go back to V4 alone (the +10% breakeven kept), with the PIN.
+    - A sixth exception, chosen by Boss on 1 Dec 2026 ("Live now, owner exception", then "make it only 1 lot, and capital as 50k"): the
+      R52 step-lock exit acts on R52 Open outside value's trades (paper and its live copy, every index R52 trades) although it failed the
+      gates (in sample only: R207 / R208 searched the same window; no better than R52 today after Benjamini-Hochberg).
+      - The rule: exactly R52's size, at most 1 lot (never more than Boss's lots setting; a setting above 1 still buys 1 lot); R52's own
+        1-ITM strike; a -30% stop on the fill, resting at Zerodha (SL). Once the best price since the fill is worth +₹1,000 a lot GROSS
+        ((best high - fill) x qty), the stop rises to fill + 500 / qty, then ₹500 a lot more for each further ₹500 a lot of gross gain
+        (R207's step lock, r207sim `rs_arm` 1,000 / `rs_step` 500). The research measures it from its raw fill E (the minute's open); the
+        app measures it from the trade's own fill (the paper fill, or the live copy's), which includes the entry slippage, so in the app
+        it arms slightly later and sits slightly higher, by that slippage. It is earned from the highs after the fill (the entry minute's
+        high only when the fill was that minute's open), acts from the minute after the high that earned it, never moves down, and rests at
+        Zerodha, modified up. No target; out 90 minutes after the fill
+        (that minute's close); the square-off and expiry rules as before. R52's L25 lock, the 09:25 no-progress exit, R57's Solo layer and
+        V4 / V5 do not apply to these trades. Open trades keep the exit they entered with. Its live copy is never detached: Boss's paper
+        reset or hand close sells it with the paper trade (its lock and 90-minute exit are the paper trade's; this lowers risk).
+      - Its record: R207 follow-up (research/hunt/r207_r52_winrate65/one_lot_50k.py, branch research/r196-pr19-reproduce; neighbours
+        A3_1ITM_L1000_500_Tnone_S30_M60 / _M120), 2x costs, Apr 2025 - Nov 2026: won 77.5% / 72.7% / 75.0% in the three blocks, net
+        +₹2.37 lakh, max drawdown ₹54k. On Boss's ₹50,000 account (R52 alone, 1 lot, 20 Nov 2024 - 13 Nov 2026) it ends at ₹2.62 lakh,
+        its low is ₹23.7k, and 123 trades are skipped for cash. The app has no capital setting: the free cash and the funds rules decide
+        whether the one lot is affordable.
+      - Every live gate still applies: PIN, Live, "AI trades go live", R52's own Trade live switch, the guard, the daily loss limit, the kill
+        switch, the day lock, Stop for today, the funds rules and the lost-sale / who-cancelled-a-stop rules.
+      - Its Bot settings switch ("R52 step-lock exit (failed gates, Boss's exception, 1 Dec)") is OFF by default; on takes the PIN (it
+        can hold a live trade longer than R52's own exits), off is one tap; every flip is in the Autopilot change timeline with an Undo
+        (an Undo that turns it on takes the PIN); a backup carries only its "off"; an erase leaves it off. It is labelled "failed gates,
+        Boss's exception" wherever it is shown, and it is the one exception to "anything new that could add live risk starts in shadow"
+        for R52, by Boss's choice on 1 Dec.
+    - A seventh exception, chosen by Boss on 1 Dec 2026 ("Live, owner exception", for R51's highest win-rate version): R51 V3, step lock 45 +
+      breadth gate, acts on R51 Donchian 20's new breaks (paper and its live copy, all five indices R51 trades) although it failed the gates
+      (R209's joint test had no finalist; R210 on the unseen years: R51 itself lost every year, and the breadth gate was no better than
+      random skips; V3 itself was never run on those years).
+      - The gate (breadth15 >= 4, R200's `breadth_count(flags[side], rs, r, 3)`): a break is taken only when at least 4 of NIFTY, BANKNIFTY,
+        FINNIFTY, MIDCPNIFTY and SENSEX (the breaking index counts itself) made a same-way raw Donchian-20 break (a close beyond the previous
+        20 bars of its own continuous 5-minute series) on any of the last 3 five-minute bars, this bar included, today only; a flag counts
+        whether or not R51 could trade it. The window is today's 09:15-aligned slots (the research used its panel rows: the same unless a
+        slot is missing on all five). Unknown (an index's bar not closed yet, a window bar missing - a feed gap is never a known "no break" -,
+        its history missing or stale under the window): taken as before, as the research took a missing breadth, and logged. An index whose
+        bar is only late is first waited for up to a minute from when the break was first judged (the next look decides it, inside the fill
+        window; still waiting when the window ends, the break holds its side as below). When even every unknown index breaking could not
+        reach 4, it is refused. R51's Supertrend filter and the R151 picker stay, before it. A break it refuses is kept as a would-be trade
+        that never goes to Zerodha, holds its side and counts in the day's caps, as the picker's skips - on R51's OWN exits (-15% / +30% /
+        30 minutes), as the trade would have been in R202's walk that R209 priced with no re-walk: it never frees a place. Only a would-be
+        with a real live copy (a paper-only refusal sent live) takes V3's exit, as its copy does. The switch is read once per entries pass
+        (gate, trade and copy follow that one value). The five indices' bars are the ones R72's breadth vote already reads (the entries'
+        worker, memory only).
+      - The exit (replaces R51's own on these trades): exactly 1 lot (never more than Boss's lots setting; a setting above 1 still buys 1 lot);
+        a -30% stop on the fill, resting at Zerodha (SL); R207's step lock (+₹500 a lot once the best price is +₹1,000 a lot GROSS above the
+        fill, then ₹500 a lot more for each further ₹500 a lot; earned from the highs after the fill, the entry minute's only when the fill was
+        its open; from the next minute; never down; as V4 / V5's, it may also rise inside a minute from checked prices now - checked stream
+        trades or the sane bid - which can only exit earlier); no target; out 45 minutes after the fill; the square-offs as before. R51's -15% stop,
+        +30% target, L25 / R64 ladder, 30-minute exit and Boss's exit rule V4 / V5 do not apply to these trades. The live copy works its step
+        lock out on its own fill, lot and checked best price (as V4 / V5's rule trades; the paper trade's lock is never handed over) and its
+        -30% from the paper stop by its share; the SL is modified up, never two exits; its lock sale is booked "R51 V3 step lock", apart
+        from V5's "step lock". Its live copy is never detached: Boss's paper reset or hand close sells it with the paper trade, and the
+        confirm words say so. The cheaper-strike exception may still change its live strike (its lock is then on the cheaper option's own
+        fill and highs). Known gaps, as for R52's step lock and V5: a cheaper-strike copy rebuilt from Zerodha does not match its paper trade
+        (another strike), so it is rebuilt with V4 / V5's rule (the tighter side) and not R51 V3's; and a copy rebuilt as "recovered:" does
+        not follow its paper trade's 45-minute exit (it keeps its own stop, rule stop and the 15:15 square-off). Open trades keep the rule
+        they entered with.
+      - Its record: R209 follow-up (research/hunt/r209_r51_enhance/live_variants.py, row V3; branch research/r196-pr19-reproduce), 2x costs,
+        1 lot, 20 Nov 2024 - 13 Nov 2026: 1,680 trades, 69.0% won, +₹2,46,321; Apr 2025 - Nov 2026 won 70.2% / 71.4% / 69.0%, +₹2.97 lakh,
+        max drawdown ₹37.9k; Nov 2024 - Mar 2025 -₹50,781; whole-window max drawdown ₹1.12 lakh; worst trade -₹12.5k; a ₹50,000 account
+        fell to ₹25,000 in 32% of its Monte Carlo runs (whole window). Paired p against R51 today 0.056 (471 days). It is one of 6 rows
+        picked in-sample after the window had been read, with no Benjamini-Hochberg pass. About 40 of its counted entries (31 in Apr 2025 -
+        Nov 2026) start while the same index's earlier 45-minute hold is still open, so the app (one position a side) may take fewer.
+      - Its failure, told whole: R210 (research/experiments/entries/r210-r51-unseen.yaml, branch research/r196-pr19-reproduce) on the unseen
+        years 2 Aug 2021 - 31 Oct 2024: R51 itself lost every year, 6,954 trades, -₹7.09 lakh at 2x; its breadth gate (B15) lost less but was
+        no better than 200 random skips of the same count (twin p on net 0.76) and still lost every year. The exact V3 combination (lock 45,
+        -30% stop, breadth15) was never run on those years.
+      - Every live gate still applies: PIN, Live, "AI trades go live", R51's own Trade live switch, the guard, the daily loss limit, the kill
+        switch, the day lock, Stop for today, the funds rules, the lost-sale / who-cancelled-a-stop rules and the R51 / R72 stale-history rule.
+      - Its Bot settings switch ("R51 V3: step lock 45 + breadth gate (failed gates, Boss's exception, 1 Dec)") is OFF by default; on takes
+        the PIN (the gate only skips entries, but the exit adds live risk: a wider stop, held longer), off is one tap; every flip is in the
+        Autopilot change timeline with an Undo (an Undo that turns it on takes the PIN); a backup carries only its "off"; an erase leaves it
+        off. It is labelled "failed gates, Boss's exception" wherever it is shown (Bot settings, R51's row and dialog, the open-position popup,
+        the shared settings, Jarvis), and it is the one exception to "anything new that could skip or add live risk starts in shadow" for
+        R51, by Boss's choice on 1 Dec.
+    - An eighth exception, chosen by Boss on 1 Dec 2026 ("Live, owner exception, 2/1 lots"): the R72 combo, lock 1500/1000 90 + 5-min move
+      gate + 2/1 lots (research R211's C-L1590-R33-SLR-nr; research/experiments/entries/r211-r72-enhance.yaml, branch
+      research/r196-pr19-reproduce), acts on R72 Breadth Donchian's new breaks (paper and its live copy, all five indices R72 trades)
+      although it failed the gates.
+      - The gate (R199's f_ret5): a break is refused when the index's own return in the trade's direction from 5 minutes before the signal
+        minute to it (each close the latest printed one up to 4 minutes back, today only) is under 0.0010168349798553855 (T3's training
+        threshold, frozen in C/frozen_rules.json). Unknown (the day's first 5 minutes, a close not printed): taken, as the research did. R151's
+        picker and every other R72 filter stay, before it; the opposing-wick filter (shadow or on, as set) and the stale-history shadow note
+        then judge only a break it passes, as before. A refused break is kept as a
+        would-be trade that never goes to Zerodha, holds its side and counts in the day's caps, as the picker's skips - on R72's OWN exits
+        (R211 priced R202's walk with no re-walk): it never frees a place. Only a would-be with a real live copy (a paper-only refusal sent
+        live) takes the combo, as its copy does. The switch is read once per entries pass (gate, sizing, trade and copy follow that one value).
+      - The size (2 / 1 lots): L's model L_size_lr_r15_raw (a standardised logistic regression, C 0.05, label: the 1-ITM up 15 minutes after
+        the entry, trained on R200's raw R72 breaks with R199's numeric features, the index flags, side and R200's causal features), the fit
+        that scored T3 (trained before 23 Jun 2026), with its out-of-fold cut 0.41279848049750145: at or above it 2 lots, under it 1. A break
+        it cannot score - only BANKNIFTY (the research had no feature rows for it) - buys 2, as the research did; a feed gap (the index's
+        own close at the signal minute missing) is a failure, not "unscored", and buys 1 lot. Its numbers are in the engine (R72ComboModel.kt, written by android/tools/r72_combo_fixture.py). The phone
+        computes 37 of the 51 inputs (held to R199 / R200's values on 60 real rows); the 14 option-chain ones (ATM IV and its 09:20 change,
+        the straddle, the two realised-vs-implied ratios, the OI changes and PCR, the ATM option's 5-minute volume, R200's IV and VIX
+        percentiles and premium proxy) take their training medians, as the research filled a missing cell; that fill leans to 2 lots (1,112
+        two-lot trades against the research's 1,076 over the 1,298; T3 272 against 270). Live: the sizing's lots, never
+        more than Boss's lots setting (a setting of 1 always buys 1), then the free-cash cut (Boss's 4 Nov rule: 2 if the cash fits, else 1)
+        and the cheaper-strike exception as before (1 lot on a cheaper strike). A scoring that fails outright (not a break the research could
+        not score) buys 1 lot, the lower-risk side, and says so. A judgement is kept for the day when made from whole reads (the five
+        indices' and VIX's minute at the signal minute, VIX's last close from a history that is not stale); exactly: a gate refusal is always
+        final (it only lowers risk), a sizing from reads not whole is used for the buy on that same look, and only a buy that fails is judged
+        again on the next look inside the fill window. The paper trade stays 1 lot (the arms' paper caps, guard and risk rules count 1-lot
+        trades), labelled with the sizing's lots, and the choice is logged.
+      - The exit (replaces R72's own on these trades): R207's rupee step lock at Rs 1,500 / Rs 1,000 a LOT gross (+Rs 1,500 a lot locks +Rs 500
+        a lot, then Rs 1,000 a lot more per further Rs 1,000 a lot; per lot, so the premium levels are the same at 1 and 2 lots), earned from
+        the highs after the fill (the entry minute's only when the fill was its open), from the next minute, never down, resting at Zerodha
+        and modified up (as V4 / V5's, it may also rise inside a minute from checked prices now, which can only exit earlier); no target; out
+        90 minutes after the fill; the square-offs as before. The research had NO stop; a live position must never be naked at Zerodha, so the
+        app's existing disaster stop for live copies (LiveMirror's -80% of the fill) rests there, labelled and booked "disaster stop" (a fill
+        at or near that level; one at or above the fill is the step lock's, anything else the plain stop), and the paper trade carries the
+        same -80%. R72's -15% stop, +30% target, L25 / R64 ladder, 30-minute exit and Boss's exit rule V4 / V5 do not apply. The
+        live copy works its step lock out on its own fill and checked best price; its lock sale is booked "R72 combo step lock", apart from
+        V5's and R51 V3's. Its live copy is never detached: Boss's paper reset or hand close sells it with the paper trade, and the confirm
+        words say so. Known gaps, as for R51 V3: a cheaper-strike copy rebuilt from Zerodha does not match its paper trade, so it is rebuilt
+        with V4 / V5's rule (the tighter side) and not the combo; a copy rebuilt as "recovered:" does not follow its paper trade's 90-minute
+        exit. Open trades keep the rule they entered with.
+      - Its record: R211 C / W, whole lots (each trade priced at its own 1- or 2-lot quantity), 2x costs, Apr 2025 - Nov 2026: 1,298 trades,
+        73.0% won, +Rs 13,58,343 (1,076 trades at 2 lots, 222 at 1; T1 Rs 5,86,221, T2 Rs 3,99,037, T3 Rs 3,73,086), max drawdown Rs 61,014;
+        R72 today over the same three blocks (its own 1,819 trades, not these 1,298) made +Rs 3,34,454 at 1 lot and +Rs 7,38,117 at 2 lots;
+        paired p against R72 at 2 lots 0.0011, in-sample. The row was priced on R202's walk of R72's own exits, not re-walked: the app holds a
+        combo trade's side up to 90 minutes, so it takes fewer trades (R211 C's re-walked figure Rs 11.82 lakh against Rs 13.09 lakh not
+        re-walked, on linear lots), and its paper and live records will not be comparable to Rs 13.58 lakh; the app says so with the record.
+      - Its failure, told whole: the joint Benjamini-Hochberg over 5,680 rows had no finalist (min q 0.148); the walk-forward version fails T1;
+        the 1-lot core fails its neighbours, and the 90-minute hold is at the grid's edge; it was never priced on 2021 - 2024, where R72 itself
+        lost every year (2,934 trades, -Rs 3.24 lakh at 2x); the sizing alone adds nothing reliable (p 0.36); a Rs 50,000 account at lots 2
+        ends at Rs 11.85 lakh but fell 73.9%, to Rs 16,867 in Apr 2025, and its Monte Carlo chance of falling to Rs 25,000 is 25.6%; pre-T1
+        (Nov 2024 - Mar 2025) was not scored.
+      - The disaster stop's effect (R211 X, X/r211xstop.py, the same engine and paths as W, 2x, whole lots): with the -80% stop 1,298 trades,
+        73.0% won, +Rs 13,58,343 - the same as with no stop: no trade reached it. (For scale: a -50% stop would have cost Rs 29,166 on 19
+        trades; a -30% stop Rs 1,38,773 on 98 trades, 72.0% won.)
+      - Where the phone cannot match the research (R211 X, X/r211xsize.py): one model (T3's fit) and T3's gate threshold for every day, where
+        the research refitted per block; 14 inputs median-filled - out of sample (T3, 307 trades) its lots match the research's on 94.1% of
+        them and the combination makes Rs 3,48,057 instead of Rs 3,73,086 (all 1,298 trades: Rs 13,07,274, T1 and T2 being in-sample for
+        that fit); the entries come from the app's own walk, where a 90-minute hold keeps its side longer than R72's 30 minutes did in R202's walk (C's
+        re-walked figure: Rs 11.82 lakh against Rs 13.09 lakh on C's linear lots); the lock is measured from the app's own fill (slippage
+        included), not the raw open; VIX's previous close comes from the R151 picker's history (missing or stale: that input takes its
+        median).
+      - Every live gate still applies: PIN, Live, "AI trades go live", R72's own Trade live switch, the guard, the daily loss limit, the kill
+        switch, the day lock, Stop for today, the funds rules, the lost-sale / who-cancelled-a-stop rules, the R51 / R72 stale-history rule
+        and the cheaper-strike rule.
+      - Its Bot settings switch ("R72 combo: lock 1500/1000 90 + 5-min move gate + 2/1 lots (failed gates, Boss's exception, 1 Dec)") is OFF
+        by default; on takes the PIN (the gate only skips entries, but the sizing and the exit add live risk: 2 lots, no rule stop, held up to
+        90 minutes), off is one tap; every flip is in the Autopilot change timeline with an Undo (an Undo that turns it on takes the PIN); a
+        backup carries only its "off"; an erase leaves it off; Jarvis and voice can never turn it on (they only say it). It is labelled
+        "failed gates, Boss's exception" wherever it is shown (Bot settings, R72's row and dialog, the open-position popup, the trade lines,
+        the shared settings, Jarvis), and it is the one exception to "anything new that could skip or add live risk starts in shadow" for R72,
+        by Boss's choice on 1 Dec.
+    - A ninth exception, chosen by Boss on 1 Dec 2026 ("Highest win rate, 1 lot use this"): Liquidity K75, lock 750/250 + options-data gate +
+      score skip, 1 lot (research R213's C-K75-FK-SLR-1lot-rw; research/experiments/entries/r213-liq-enhance.yaml, branch
+      research/r196-pr19-reproduce), acts on Liquidity 15+5's new signals - every book and index Liquidity trades, paper and live - although
+      it failed the gates.
+      - The gate (R199's fk_semi30): the index's directional semi-volatility over its last 30 one-minute returns (at least 15) up to the
+        signal bar's last minute, annualised, over max(1, the ATM IV at that minute). Under 0.8127798311860422 (T3's training threshold,
+        C/frozen_rules.json; the research's own per block: T1 0.9720, T2 0.8414, T3 0.8128) the signal is refused. Unknown (under 15
+        returns today, an IV that cannot be solved): taken, as the research did (about 30% of signals). The phone solves the ATM IV itself
+        (Black-76 on the ATM call's and put's closes, forward = the index close, r = 0, calendar time to 15:30 on the expiry; about 1% above
+        the data vendor's IV the research used) from six options and India VIX, read only for a signal that needs them, after the pass's
+        exits and decisions, off the arms' lock, in a job of its own that nothing waits for (the ATM strike at the signal minute and one
+        either side, both rights); a minute the option's feed has not shown yet is asked again every 3 s for up to 15 s, then the signal is
+        decided with a fresh clock, the app's Live switch and "AI trades go live" read again (never the pass's answer), and K75's switch read
+        again for each book - only while it is still on (switched off meanwhile, the next pass decides it as Liquidity's).
+        A read that fails, times out, or never shows the ATM's print at the signal minute is never taken as missing data: the signal waits
+        (memory) and is decided again within its fill window, then refused (never bought late); the clock is read again at the decision,
+        and a live K75 entry's fill window once more at the order door, right before its order is written down and sent - past it, refused.
+      - The skip (L's L_skip_lr_r15_app): a standardised logistic regression on 56 inputs, trained on the app's own 1,004 Liquidity trades
+        before 23 Jun 2026 (label: the 1-ITM up 15 minutes after the entry, net of 2x costs), T3's fit; a score under 0.37124351891599044
+        (L's T3 cut, q 0.20 of its out-of-fold scores) is refused; unscored: taken. Its numbers are in the engine (LiqK75Model.kt, written by
+        android/tools/liq_k75_fixture.py, held to L's stored T3 scores to 1e-9). The phone computes 49 of the 56 inputs (held to R199 /
+        R200's values on real rows); the 7 cross-index ones (breadth5 / 15, other indices' Liquidity signals, R72's breaks of the last 30
+        minutes, the other book's signals) take their training medians.
+      - Both act BEFORE the walk, as the research's re-walk ("rw"): a refused signal holds nothing, so its book takes the next signal - as the
+        app's own Liquidity refusals (the fresh-bar check, the opposing-wick filter) already leave it (the bar is spent; logged and counted;
+        never sent to Zerodha). They judge after those filters, the list wait, the expiry-day rule and the room filter (as each is set).
+      - Days the research never had (review, 1 Dec): R199's candidates excluded the index's own expiry day and sessions of under 300 index
+        minutes. On the index's expiry day (the instrument list's expiries), or in a session already missing more than 75 of its index
+        minutes by the signal (it can no longer reach 300), K75 refuses the signal, logged "...: expiry day, never researched" or "...: a
+        short session, never researched" and counted - a lower-risk refusal (on an expiry day the app's expiry choice would also read next
+        month's series).
+      - The exit (replaces Liquidity's own on these trades): R207's rupee step lock at Rs 750 / Rs 250 a LOT gross - +Rs 750 a lot locks
+        +Rs 500 a lot (the lock is Rs 250 under the step, as the research's code: arm - step + k x step), then Rs 250 a lot more per further
+        Rs 250 a lot; from the best price after the fill (paper: the paper price and the candles' highs; live: only checked prices, as the
+        R51 / R72 live copies' - a stream trade after the entry minute inside a sane book, else the book's bid - and the closed minutes'
+        highs, so one stray print never arms the lock), acting from the next look, never down, resting at Zerodha and modified up; no
+        target; out at the close of its 30th minute from the fill minute (sold at market; checked on every look, before and without any
+        index read); the 1-ITM strike; the square-offs as Liquidity's. The research had NO stop; a live position must never be naked at
+        Zerodha, so the app's -80% disaster stop rests there from the entry (paper alike), booked "disaster stop"; the lock's sale is booked
+        "Liquidity K75 step lock" and the time exit "Liquidity K75 30-minute exit", apart from V5's, R51 V3's and the R72 combo's.
+        Liquidity's -15% stop, index stop, next-level target, failed-break and new-liquidity exits, its 20-minute time stop, Boss's exit
+        rule V4 / V5, his paper trail and breakeven do not apply. Open trades keep the rule they entered with (persisted, kept by every copy
+        of the row: a split, a lost exit's restore, a settled entry); a buy adopted at start-up with no row of its own takes Liquidity's.
+      - The size: always 1 lot - Liquidity's lots setting is not used for these trades (never more than it: its least is 1); the cheaper
+        strike stays 1 lot and keeps K75's rule.
+      - Approve mode: the signal is judged when it is seen and keeps the verdict with its approval (kept across a restart); the notice says
+        K75 applies (1 lot, the disaster stop, the lock, 30 minutes). The approved entry takes K75's rule only while the switch is still on:
+        switched off before the approval, it takes Liquidity's own exits (lower risk), still 1 lot as its notice said. A signal judged with
+        the switch off never becomes K75. Right after a start, before the switch is read, its approval waits (said; the signal keeps
+        waiting). Home's approval card says the same as the notice (1 lot, K75's exit, or that it was switched off since).
+      - Its record: R213 C, re-walked, 1 lot, 2x costs, Apr 2025 - 13 Nov 2026: 591 trades, 74.6% won (T1 78.0% / T2 69.4% / T3 75.3%),
+        +Rs 1,96,136 (T1 Rs 87,789 / T2 Rs 66,650 / T3 Rs 41,697), max drawdown Rs 24,237, against Liquidity today's Rs 1,24,347 (1,072
+        trades, 47.5%) over the same blocks; its wins are small: payoff 0.63, breakeven win 61.3% (C's not-re-walked row: payoff 0.60,
+        breakeven 62.5%), so a fall of a dozen points in its win rate turns it into a loser. Its gain is all in T1 and T2: on T3 it made
+        Rs 41,697 (158 trades) against Liquidity today's Rs 41,657 there; on T2 Rs 66,650 against Liquidity's -Rs 3,036.
+      - Its failure, told whole: paired p 0.20, joint q 0.90, and its neighbours fail (lock 500/500, a 15-minute exit); the joint
+        Benjamini-Hochberg over 21,849 rows (E, G, L and C) had no finalist; the walk-forward Goal-65 version fails T2 (59.8%); on unseen
+        2021 - 24 the closest version that could be priced (lock 1000/250 + the gate, 1 lot, not re-walked; the skip and K75's exact lock not
+        priceable there) won 49.8% on 837 trades and lost Rs 51,176, while Liquidity today made +Rs 23,949 there (1,228 trades, 43.1%); the
+        gate's threshold and the skip's cut were chosen on the same years they are judged on.
+      - As the phone runs it (R213 Y, research/hunt/r213_liq_enhance/Y/r213y.py, committed on the research branch): the phone runs T3's
+        FROZEN threshold, model and cut on every day, so T1 and T2 are in-sample for it and T3 (1 Jul - 13 Nov 2026; its model was fitted
+        on trades before 23 Jun) is the only unseen block. With the vendor's inputs (frozen T3, row F): 615 trades, 74.8% won (77.2 / 70.7 / 75.3%), +Rs 1,95,975, max drawdown
+        Rs 15,525. With the phone's own inputs as well (row A: its Black-76 IV, the 7 median-filled inputs, the 09:20 straddle missing on
+        904 of 1,299 rows - 70% - because the 09:20 ATM is not one of the three strikes it reads): 622 trades, 74.1% (77.3 / 70.3 / 73.1%),
+        +Rs 1,95,799 (T1 Rs 90,902 / T2 Rs 63,640 / T3 Rs 41,257), max drawdown Rs 16,407, payoff 0.65 (breakeven win 60.7%), paired
+        p 0.19. On T3, the only unseen block, K75 as the phone runs it made Rs 41,257 (171 trades) against Liquidity today's Rs 41,657:
+        NO money edge on unseen data; the headline gain comes from T1 and T2 (T2: Rs 63,640 against Liquidity's -Rs 3,036). Row A's gate
+        agrees with row F's (frozen T3, not C's per-block rules) on 96.9% of the 1,077 T1 - T3 signals and its skip on 93.9%; fk_semi30 is
+        unknown (taken) on 32.6% of them (F: 30.4%). 36 of the 1,299 rows (2.8%; 24 of them with the semi-volatility known) have no ATM
+        print at the signal minute: Y took them as missing data, the app waits and then refuses them. On 23 FINNIFTY rows in T2 / T3 (Mar,
+        Jul and Aug 2026), R199's sessions-to-expiry put the expiry a month after the option file's series, so Y's row A solved the phone's IV
+        with too long a time (under 0.75 of the vendor's IV there; the app reads its expiry from the instrument list) - row A is slightly
+        off on those rows; not re-priced.
+      - The disaster stop's effect (R213 Y, E's engine with stop_f 0.80): none of the 1,303 candidates reached -80% within its 30 minutes;
+        every figure is the same as with no stop (591 trades, Rs 1,96,136; as the phone runs it 622, Rs 1,95,799).
+      - Where the phone cannot match the research: one model, threshold and cut (T3's) for every day, where the research refitted per block;
+        the 7 median-filled inputs; its own Black-76 ATM IV and the ATM strike from the index close (not the vendor's IV and spot column);
+        the 09:20 straddle and IV only when the 09:20 ATM strike is one of the three it reads (else missing: median-filled); an options read
+        that fails or never shows the ATM's print at the signal minute within the fill window refuses (the research took a missing IV: 36
+        of 1,299 rows); a short session is judged by the minutes missing so far (the research by the whole day's count); the lock is measured from the app's own fill (slippage included), not the raw open; the time
+        exit sells at market at the 30th minute's close (the research took that close); the app's own filters judge first, as set (the
+        research's candidates were the app's pricing chain of R202, without the later shadow switches); paper and live take the app's own
+        fills, not the research's 2x model.
+      - Every live gate still applies: PIN, Live, "AI trades go live", each book's switch (and parking), approve mode, the guard, the daily
+        loss limit, the kill switch, the day lock, Stop for today, the funds rules, the fresh-bar and list-wait switches, the opposing-wick
+        filter, the lost-sale / who-cancelled-a-stop rules, stops resting at Zerodha, and the cheaper strike (1 lot).
+      - Its Bot settings switch ("Liquidity K75: lock 750/250 + options-data gate + score skip, 1 lot (failed gates, Boss's exception, 1 Dec)")
+        is OFF by default and read once per Liquidity pass; on takes the PIN (the gate and skip only refuse, but the exit adds live risk: no
+        rule stop, only the -80% disaster stop), off is one tap; every flip is in the Autopilot change timeline with an Undo (an Undo that
+        turns it on takes the PIN); a backup carries only its "off"; an erase leaves it off; Jarvis and voice can never turn it on (every
+        route from them - Autopilot's offers, the timeline's automatic undo - passes no PIN, and on without the PIN changes nothing; they
+        only say it). It is labelled "failed gates, Boss's exception" wherever it is shown (Bot settings, Liquidity's row and dialog, the
+        open-position popup, the trade lines, the shared settings, Jarvis's Liquidity words), its trades are kept out of the plain-rules
+        record, and it is the one exception to "anything new that could skip or add live risk starts in shadow" for Liquidity, by Boss's
+        choice on 1 Dec.
     - No other failed idea may use these exceptions.
   - Paper changes never carry over to live by themselves.
 - No bypass of: PIN, lock, Live, AI-live, guard, kill switch, day lock, Google speech.
@@ -205,7 +449,8 @@ notes; match the surrounding code.
 - PAPER ENDS AND LIVE COPIES (20 Nov audit). Every automatic paper end (square-off, loss limit, sweeper, expiry exit, an unreadable book)
   sells the live copy, as before. Only Boss's own paper reset or hand close (in Trade, or Jarvis closing one paper position Boss names, by
   name, number or nickname) leaves a live copy running, and only an NSE intraday (MIS)
-  copy, which keeps its own Zerodha stop, its rule exits and the 15:15 square-off; Night (NRML) and MCX copies are sold with the paper.
+  copy, which keeps its own Zerodha stop, its rule exits and the 15:15 square-off; Night (NRML) and MCX copies, and R52 step-lock copies
+  and R51 V3 and R72 combo copies (1 Dec 2026), are sold with the paper.
   A paper-only refusal (another arm holds the option on paper, the paper guard, no paper price) still skips live: it is logged "would
   have gone live", and its Bot settings switch (off by default, on takes the PIN) would send the live copy.
 - WHO CANCELLED A STOP (20 Nov audit, Boss's 16 Nov rule). An SL that comes back cancelled during market hours with no mark of the app's
@@ -269,7 +514,7 @@ notes; match the surrounding code.
   replaced only with the switch on (off, the first one kept stays for the day and is pinned on the phone, as before, and a better
   read is only logged). Its Bot settings switch "Hold R51 / R72 breaks on a stale history" is off by default (shadow: taken as
   before, logged "would have skipped (stale history)"); on, such a break waits in its fill window and is let go when the window
-  ends, paper and live; a break let go that the arm would have taken holds its side (up to its 30-minute time stop) and counts in
+  ends, paper and live; a break let go that the arm would have taken holds its side (up to its 30-minute time stop, with R51 V3 or the R72 combo on too) and counts in
   the day's caps, as the trade would have, so it never frees a place. On and off both take the PIN (on also lets a better history
   replace the one in use, which can change live breaks). A picker score made from part of its inputs is never reused as whole; the
   first score that decides a break (skip or take) fixes that decision for the day (kept in the book across a restart). R51 / R72

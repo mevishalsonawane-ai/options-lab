@@ -35,6 +35,18 @@ class UpkeepTest {
         // 20 Nov 2026 (Boss's exception): its switch adds live trades (a restore must never switch it on without the PIN), its record is this
         // phone's, and its one-time timeline mark must never come back from a backup.
         listOf("cheaperStrike.on", "cheaperStrike.log", "cheaperStrike.onceLogged").forEach { assertFalse(Upkeep.carried(it), it) }
+        // 1 Dec 2026: the R52 step-lock exit's switch is never carried (on takes the PIN); only its "off" is.
+        assertFalse(Upkeep.carried("r52StepLock.on"))
+        assertTrue(Upkeep.carried("armsR52StepLockOff"))
+        // 1 Dec 2026: R51 V3's switch is never carried (on takes the PIN); only its "off" is.
+        assertFalse(Upkeep.carried("r51V3.on"))
+        assertTrue(Upkeep.carried("armsR51V3Off"))
+        // 1 Dec 2026: the R72 combo's switch is never carried (on takes the PIN); only its "off" is.
+        assertFalse(Upkeep.carried("r72Combo.on"))
+        assertTrue(Upkeep.carried("armsR72ComboOff"))
+        // 1 Dec 2026: Liquidity K75's switch is never carried (on takes the PIN); only its "off" is.
+        assertFalse(Upkeep.carried("liqK75.on"))
+        assertTrue(Upkeep.carried("armsLiqK75Off"))
     }
 
     @Test fun theDayLockNeverTravels() {
