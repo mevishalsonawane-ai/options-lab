@@ -1,0 +1,39 @@
+id: r197-scan-regime-flow
+title: 'R197 scans (suite 7): R72 and Liquidity 15+5 (PR 19 + FK) by sideways / trending regime, and option buyer vs seller
+  OI / volume flow as a filter or a standalone arm, Nov 2024 - 13 Nov 2026'
+family: flow-oi
+date: '2026-11-29'
+doc: research/hunt/r197_gemini_catalogue/scans/results/summary.md
+hypothesis: Gemini audited regimes (cash-day %, range %, efficiency ratio) and order flow; tested whether option-minute buyer
+  vs seller flow alone can stand in for R72 / Liquidity, and how they do by regime
+data_version: Drive lake copied 29 Nov 2026 (lake_joined, ends 13 Nov 2026), option minutes ATM +- 2 OI and volume; R196's
+  trade lists in ~/.cache/iraalgo/r196
+period:
+  design: 1 Nov 2024 - 31 Dec 2025 (regime thresholds fixed here)
+  holdout: 1 Jan - 31 Oct 2026 (in PR 19's own sample); 1 - 13 Nov 2026 (9 sessions) the only out-of-sample days
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'regimes: the index''s own minutes (end-of-day label: look-ahead, descriptive; so-far label at the signal: tradable)'
+- 'flow: option chain ATM +- 2 CE / PE tick-rule volume and OI change, 15-minute score; the flow-only arm''s signal is read
+  from the option chain (not the default rule, labelled)'
+model_or_rule: R196 trade lists (R72 A0, D, B2x, F1, F1s, FD; Liquidity A, FK; PR 19 + FK = F1 + FK) split by regime and by
+  flow agreement; flow-only arm ATM option, X1, one open per index, 3 a day, theta 0.10 / 0.20 / 0.30
+settings: research/hunt/r197_gemini_catalogue/scans/scancfg.py
+prereg: research/hunt/r197_gemini_catalogue/scans/PREREG.md
+variants_tried: 12
+results:
+  summary: 'PR 19 + FK Nov 2024 - Oct 2026: 682 tr, 70.8% win, +Rs 3,10,291. End-of-day trending 320 tr +Rs 2,69,555, mixed
+    303 tr +Rs 57,375, sideways 59 tr -Rs 16,640; on the tradable so-far label sideways is 29 tr +Rs 12,951 (no usable
+    split). Flow agrees with the trade''s side 91-99% (tick-rule flow restates the index move); as a filter it lowers net in
+    8 of 9 lists (PR 19 + FK -Rs 16,906). Flow-only arm: 7,377-7,386 tr, -Rs 10.4 to -12.6 lakh, PF 0.78-0.81, fails in
+    both halves: it cannot stand in for R72 / Liquidity.'
+  costs: R29 fills (Fills liq) and Costs app, 1 lot (R196's lists use the same)
+holdout_read: true
+verdict: rejected
+notes: The arms themselves are in sample (PR 19 chose them on Jul 2024 - Oct 2026). Gemini gave no numbers for this suite.
+  Nothing in the app changes.

@@ -1,0 +1,1739 @@
+{
+ "study": "R211 W: C's lot comparison with whole lots only",
+ "written": "1 Dec 2026",
+ "boss": "1 Dec 2026: \"indian market dont support only whole number of lots\"; \"re-run the comparison properly with whole lots only\"",
+ "pricing": "each trade re-priced by its own engine at the k-lot quantity (k = 1, 2): charges on that quantity, brokerage once per order, the k-lot order's slippage bucket on the buy and the sale; rupee levels per lot. R72 today: R186's engine (lots=k), primary 2x = SLIP2 with levels at SLIP2, 1x = SLIP1. The combination's exit: E's engine (R207 simulate) at SLIP2 / tk 2 and at 1x. No re-walk at 2 lots (the 1-lot walk's entries).",
+ "parity": {
+  "base": {
+   "s2": 0.0,
+   "x1": 0.0,
+   "xr_1x": 0,
+   "qty2": true,
+   "xr_moved_at_2_s2": 149,
+   "er_moved_at_2_s2": 0
+  },
+  "combo_s2": {
+   "max_abs_k1": 0.0,
+   "nan_same": true,
+   "nan_same_k2": true,
+   "xr_moved_at_2": 0
+  },
+  "combo_1x": {
+   "max_abs_k1": 0.0,
+   "nan_same": true,
+   "nan_same_k2": true,
+   "xr_moved_at_2": 0
+  }
+ },
+ "rows": {
+  "R72_1": "R72 today, 1 lot every trade",
+  "R72_2": "R72 today, 2 lots every trade",
+  "CORE_1": "Combination's core (lock 1500/1000 no stop 90 min + f_ret5 >= q33), 1 lot",
+  "CORE_2": "Combination's core, 2 lots every trade",
+  "COMBO": "Combination C-L1590-R33-SLR-nr: the core with L's sizing (2 lots, 1 on the weakest third)",
+  "LSIZE": "L's sizing alone (L_size_lr_r15_raw) on R72 today: 2 lots, 1 on the weakest third"
+ },
+ "c_registry_row": {
+  "id": "C-L1590-R33-SLR-nr",
+  "net_s2_linear": 1309112,
+  "trades": 1298,
+  "same_lots_baseline": 617704,
+  "p": 0.0003999600039996,
+  "q_joint": 0.1481739130434782
+ },
+ "tables": {
+  "s2": {
+   "R72_1": {
+    "pre": {
+     "trades": 496,
+     "win": 0.5867,
+     "net": -62411,
+     "max_dd": 97706,
+     "worst_month": [
+      "2025-02",
+      -34814
+     ],
+     "worst_day": [
+      "2025-02-01",
+      -30483
+     ],
+     "pf": 0.821,
+     "lots_1": 496,
+     "lots_2": 0,
+     "lots_total": 496
+    },
+    "T1": {
+     "trades": 764,
+     "win": 0.6702,
+     "net": 161377,
+     "max_dd": 37317,
+     "worst_month": [
+      "2025-06",
+      -13646
+     ],
+     "worst_day": [
+      "2025-06-02",
+      -13546
+     ],
+     "pf": 1.431,
+     "lots_1": 764,
+     "lots_2": 0,
+     "lots_total": 764
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6495,
+     "net": 40357,
+     "max_dd": 49299,
+     "worst_month": [
+      "2026-04",
+      -18596
+     ],
+     "worst_day": [
+      "2026-04-01",
+      -23630
+     ],
+     "pf": 1.094,
+     "lots_1": 662,
+     "lots_2": 0,
+     "lots_total": 662
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.631,
+     "net": 132720,
+     "max_dd": 24555,
+     "worst_month": [
+      "2026-11",
+      -5109
+     ],
+     "worst_day": [
+      "2026-11-06",
+      -14840
+     ],
+     "pf": 1.741,
+     "lots_1": 393,
+     "lots_2": 0,
+     "lots_total": 393
+    },
+    "pooled": {
+     "trades": 1819,
+     "win": 0.6542,
+     "net": 334454,
+     "max_dd": 49299,
+     "worst_month": [
+      "2026-04",
+      -18596
+     ],
+     "worst_day": [
+      "2026-04-01",
+      -23630
+     ],
+     "pf": 1.341,
+     "lots_1": 1819,
+     "lots_2": 0,
+     "lots_total": 1819,
+     "linear_formula_net": 334454,
+     "engine_minus_linear": 0
+    }
+   },
+   "R72_2": {
+    "pre": {
+     "trades": 496,
+     "win": 0.5887,
+     "net": -102307,
+     "max_dd": 178772,
+     "worst_month": [
+      "2025-02",
+      -52494
+     ],
+     "worst_day": [
+      "2025-02-01",
+      -60493
+     ],
+     "pf": 0.851,
+     "lots_1": 0,
+     "lots_2": 496,
+     "lots_total": 992
+    },
+    "T1": {
+     "trades": 764,
+     "win": 0.678,
+     "net": 353301,
+     "max_dd": 73576,
+     "worst_month": [
+      "2025-06",
+      -26906
+     ],
+     "worst_day": [
+      "2025-06-02",
+      -26834
+     ],
+     "pf": 1.48,
+     "lots_1": 0,
+     "lots_2": 764,
+     "lots_total": 1528
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6495,
+     "net": 107210,
+     "max_dd": 88750,
+     "worst_month": [
+      "2026-04",
+      -32252
+     ],
+     "worst_day": [
+      "2026-04-01",
+      -46610
+     ],
+     "pf": 1.127,
+     "lots_1": 0,
+     "lots_2": 662,
+     "lots_total": 1324
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.6336,
+     "net": 277606,
+     "max_dd": 48380,
+     "worst_month": [
+      "2026-11",
+      -11258
+     ],
+     "worst_day": [
+      "2026-11-06",
+      -29280
+     ],
+     "pf": 1.789,
+     "lots_1": 0,
+     "lots_2": 393,
+     "lots_total": 786
+    },
+    "pooled": {
+     "trades": 1819,
+     "win": 0.6581,
+     "net": 738117,
+     "max_dd": 88750,
+     "worst_month": [
+      "2026-04",
+      -32252
+     ],
+     "worst_day": [
+      "2026-04-01",
+      -46610
+     ],
+     "pf": 1.382,
+     "lots_1": 0,
+     "lots_2": 1819,
+     "lots_total": 3638,
+     "linear_formula_net": 754765,
+     "engine_minus_linear": -16648
+    }
+   },
+   "CORE_1": {
+    "pre": null,
+    "T1": {
+     "trades": 486,
+     "win": 0.7675,
+     "net": 288728,
+     "max_dd": 26172,
+     "worst_month": [
+      "2025-08",
+      12781
+     ],
+     "worst_day": [
+      "2025-08-07",
+      -22739
+     ],
+     "pf": 1.977,
+     "lots_1": 486,
+     "lots_2": 0,
+     "lots_total": 486
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.7089,
+     "net": 169452,
+     "max_dd": 43190,
+     "worst_month": [
+      "2026-04",
+      -2680
+     ],
+     "worst_day": [
+      "2026-05-20",
+      -24065
+     ],
+     "pf": 1.428,
+     "lots_1": 505,
+     "lots_2": 0,
+     "lots_total": 505
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.6971,
+     "net": 176208,
+     "max_dd": 28332,
+     "worst_month": [
+      "2026-11",
+      -6154
+     ],
+     "worst_day": [
+      "2026-11-13",
+      -11365
+     ],
+     "pf": 1.806,
+     "lots_1": 307,
+     "lots_2": 0,
+     "lots_total": 307
+    },
+    "pooled": {
+     "trades": 1298,
+     "win": 0.728,
+     "net": 634388,
+     "max_dd": 43190,
+     "worst_month": [
+      "2026-11",
+      -6154
+     ],
+     "worst_day": [
+      "2026-05-20",
+      -24065
+     ],
+     "pf": 1.697,
+     "lots_1": 1298,
+     "lots_2": 0,
+     "lots_total": 1298,
+     "linear_formula_net": 634388,
+     "engine_minus_linear": 0
+    }
+   },
+   "CORE_2": {
+    "pre": null,
+    "T1": {
+     "trades": 486,
+     "win": 0.7675,
+     "net": 599684,
+     "max_dd": 51648,
+     "worst_month": [
+      "2025-08",
+      26729
+     ],
+     "worst_day": [
+      "2025-08-07",
+      -45350
+     ],
+     "pf": 2.023,
+     "lots_1": 0,
+     "lots_2": 486,
+     "lots_total": 972
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.7168,
+     "net": 361817,
+     "max_dd": 82191,
+     "worst_month": [
+      "2026-04",
+      -1091
+     ],
+     "worst_day": [
+      "2026-05-20",
+      -47670
+     ],
+     "pf": 1.461,
+     "lots_1": 0,
+     "lots_2": 505,
+     "lots_total": 1010
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.6971,
+     "net": 366354,
+     "max_dd": 52407,
+     "worst_month": [
+      "2026-11",
+      -9866
+     ],
+     "worst_day": [
+      "2026-11-13",
+      -22446
+     ],
+     "pf": 1.846,
+     "lots_1": 0,
+     "lots_2": 307,
+     "lots_total": 614
+    },
+    "pooled": {
+     "trades": 1298,
+     "win": 0.7311,
+     "net": 1327855,
+     "max_dd": 82191,
+     "worst_month": [
+      "2026-11",
+      -9866
+     ],
+     "worst_day": [
+      "2026-05-20",
+      -47670
+     ],
+     "pf": 1.736,
+     "lots_1": 0,
+     "lots_2": 1298,
+     "lots_total": 2596,
+     "linear_formula_net": 1330041,
+     "engine_minus_linear": -2186
+    }
+   },
+   "COMBO": {
+    "pre": null,
+    "T1": {
+     "trades": 486,
+     "win": 0.7675,
+     "net": 586221,
+     "max_dd": 44691,
+     "worst_month": [
+      "2025-12",
+      21684
+     ],
+     "worst_day": [
+      "2025-10-31",
+      -37522
+     ],
+     "pf": 2.111,
+     "lots_1": 81,
+     "lots_2": 405,
+     "lots_total": 891
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.7129,
+     "net": 399037,
+     "max_dd": 61014,
+     "worst_month": [
+      "2026-04",
+      4116
+     ],
+     "worst_day": [
+      "2026-05-20",
+      -47670
+     ],
+     "pf": 1.612,
+     "lots_1": 104,
+     "lots_2": 401,
+     "lots_total": 906
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.6971,
+     "net": 373086,
+     "max_dd": 44445,
+     "worst_month": [
+      "2026-11",
+      317
+     ],
+     "worst_day": [
+      "2026-11-13",
+      -22244
+     ],
+     "pf": 1.946,
+     "lots_1": 37,
+     "lots_2": 270,
+     "lots_total": 577
+    },
+    "pooled": {
+     "trades": 1298,
+     "win": 0.7296,
+     "net": 1358343,
+     "max_dd": 61014,
+     "worst_month": [
+      "2026-11",
+      317
+     ],
+     "worst_day": [
+      "2026-05-20",
+      -47670
+     ],
+     "pf": 1.863,
+     "lots_1": 222,
+     "lots_2": 1076,
+     "lots_total": 2374,
+     "linear_formula_net": 1359899,
+     "engine_minus_linear": -1556
+    }
+   },
+   "LSIZE": {
+    "pre": null,
+    "T1": {
+     "trades": 764,
+     "win": 0.678,
+     "net": 339302,
+     "max_dd": 67262,
+     "worst_month": [
+      "2025-06",
+      -12476
+     ],
+     "worst_day": [
+      "2025-04-07",
+      -26535
+     ],
+     "pf": 1.534,
+     "lots_1": 184,
+     "lots_2": 580,
+     "lots_total": 1344
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6465,
+     "net": 140602,
+     "max_dd": 70530,
+     "worst_month": [
+      "2026-04",
+      -24803
+     ],
+     "worst_day": [
+      "2026-04-01",
+      -39470
+     ],
+     "pf": 1.198,
+     "lots_1": 189,
+     "lots_2": 473,
+     "lots_total": 1135
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.631,
+     "net": 273193,
+     "max_dd": 45991,
+     "worst_month": [
+      "2026-11",
+      -4415
+     ],
+     "worst_day": [
+      "2026-11-06",
+      -29295
+     ],
+     "pf": 1.864,
+     "lots_1": 82,
+     "lots_2": 311,
+     "lots_total": 704
+    },
+    "pooled": {
+     "trades": 1819,
+     "win": 0.6564,
+     "net": 753098,
+     "max_dd": 70530,
+     "worst_month": [
+      "2026-04",
+      -24803
+     ],
+     "worst_day": [
+      "2026-04-01",
+      -39470
+     ],
+     "pf": 1.453,
+     "lots_1": 455,
+     "lots_2": 1364,
+     "lots_total": 3183,
+     "linear_formula_net": 763153,
+     "engine_minus_linear": -10055
+    }
+   }
+  },
+  "1x": {
+   "R72_1": {
+    "pre": {
+     "trades": 496,
+     "win": 0.5887,
+     "net": -39831,
+     "max_dd": 87872,
+     "worst_month": [
+      "2025-02",
+      -26420
+     ],
+     "worst_day": [
+      "2025-02-01",
+      -30007
+     ],
+     "pf": 0.884,
+     "lots_1": 496,
+     "lots_2": 0,
+     "lots_total": 496
+    },
+    "T1": {
+     "trades": 764,
+     "win": 0.6767,
+     "net": 187223,
+     "max_dd": 36339,
+     "worst_month": [
+      "2025-06",
+      -12387
+     ],
+     "worst_day": [
+      "2025-06-02",
+      -13350
+     ],
+     "pf": 1.511,
+     "lots_1": 764,
+     "lots_2": 0,
+     "lots_total": 764
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6495,
+     "net": 63439,
+     "max_dd": 42286,
+     "worst_month": [
+      "2026-04",
+      -13690
+     ],
+     "worst_day": [
+      "2026-04-01",
+      -23042
+     ],
+     "pf": 1.151,
+     "lots_1": 662,
+     "lots_2": 0,
+     "lots_total": 662
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.6285,
+     "net": 146062,
+     "max_dd": 24005,
+     "worst_month": [
+      "2026-11",
+      -6294
+     ],
+     "worst_day": [
+      "2026-11-06",
+      -14547
+     ],
+     "pf": 1.833,
+     "lots_1": 393,
+     "lots_2": 0,
+     "lots_total": 393
+    },
+    "pooled": {
+     "trades": 1819,
+     "win": 0.6564,
+     "net": 396723,
+     "max_dd": 42286,
+     "worst_month": [
+      "2026-04",
+      -13690
+     ],
+     "worst_day": [
+      "2026-04-01",
+      -23042
+     ],
+     "pf": 1.413,
+     "lots_1": 1819,
+     "lots_2": 0,
+     "lots_total": 1819,
+     "linear_formula_net": 396723,
+     "engine_minus_linear": 0
+    }
+   },
+   "R72_2": {
+    "pre": {
+     "trades": 496,
+     "win": 0.5927,
+     "net": -74523,
+     "max_dd": 168569,
+     "worst_month": [
+      "2025-02",
+      -44680
+     ],
+     "worst_day": [
+      "2025-02-01",
+      -59542
+     ],
+     "pf": 0.889,
+     "lots_1": 0,
+     "lots_2": 496,
+     "lots_total": 992
+    },
+    "T1": {
+     "trades": 764,
+     "win": 0.6793,
+     "net": 402970,
+     "max_dd": 65583,
+     "worst_month": [
+      "2025-06",
+      -20189
+     ],
+     "worst_day": [
+      "2025-06-02",
+      -26447
+     ],
+     "pf": 1.562,
+     "lots_1": 0,
+     "lots_2": 764,
+     "lots_total": 1528
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.648,
+     "net": 151878,
+     "max_dd": 79475,
+     "worst_month": [
+      "2026-04",
+      -28941
+     ],
+     "worst_day": [
+      "2026-04-01",
+      -45476
+     ],
+     "pf": 1.184,
+     "lots_1": 0,
+     "lots_2": 662,
+     "lots_total": 1324
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.631,
+     "net": 316537,
+     "max_dd": 47269,
+     "worst_month": [
+      "2026-11",
+      -12950
+     ],
+     "worst_day": [
+      "2026-11-06",
+      -28683
+     ],
+     "pf": 1.913,
+     "lots_1": 0,
+     "lots_2": 393,
+     "lots_total": 786
+    },
+    "pooled": {
+     "trades": 1819,
+     "win": 0.6575,
+     "net": 871385,
+     "max_dd": 79475,
+     "worst_month": [
+      "2026-04",
+      -28941
+     ],
+     "worst_day": [
+      "2026-04-01",
+      -45476
+     ],
+     "pf": 1.461,
+     "lots_1": 0,
+     "lots_2": 1819,
+     "lots_total": 3638,
+     "linear_formula_net": 879304,
+     "engine_minus_linear": -7919
+    }
+   },
+   "CORE_1": {
+    "pre": null,
+    "T1": {
+     "trades": 486,
+     "win": 0.7695,
+     "net": 306376,
+     "max_dd": 25776,
+     "worst_month": [
+      "2025-08",
+      13476
+     ],
+     "worst_day": [
+      "2025-08-07",
+      -22658
+     ],
+     "pf": 2.047,
+     "lots_1": 486,
+     "lots_2": 0,
+     "lots_total": 486
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.7188,
+     "net": 190711,
+     "max_dd": 38620,
+     "worst_month": [
+      "2026-04",
+      2037
+     ],
+     "worst_day": [
+      "2026-05-20",
+      -23817
+     ],
+     "pf": 1.488,
+     "lots_1": 505,
+     "lots_2": 0,
+     "lots_total": 505
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.7003,
+     "net": 186822,
+     "max_dd": 25299,
+     "worst_month": [
+      "2026-11",
+      -3983
+     ],
+     "worst_day": [
+      "2026-11-13",
+      -11147
+     ],
+     "pf": 1.864,
+     "lots_1": 307,
+     "lots_2": 0,
+     "lots_total": 307
+    },
+    "pooled": {
+     "trades": 1298,
+     "win": 0.7334,
+     "net": 683909,
+     "max_dd": 38620,
+     "worst_month": [
+      "2026-11",
+      -3983
+     ],
+     "worst_day": [
+      "2026-05-20",
+      -23817
+     ],
+     "pf": 1.76,
+     "lots_1": 1298,
+     "lots_2": 0,
+     "lots_total": 1298,
+     "linear_formula_net": 683909,
+     "engine_minus_linear": 0
+    }
+   },
+   "CORE_2": {
+    "pre": null,
+    "T1": {
+     "trades": 486,
+     "win": 0.7737,
+     "net": 635335,
+     "max_dd": 50850,
+     "worst_month": [
+      "2025-08",
+      28125
+     ],
+     "worst_day": [
+      "2025-08-07",
+      -45181
+     ],
+     "pf": 2.095,
+     "lots_1": 0,
+     "lots_2": 486,
+     "lots_total": 972
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.7188,
+     "net": 404797,
+     "max_dd": 73023,
+     "worst_month": [
+      "2026-04",
+      8403
+     ],
+     "worst_day": [
+      "2026-05-20",
+      -47168
+     ],
+     "pf": 1.522,
+     "lots_1": 0,
+     "lots_2": 505,
+     "lots_total": 1010
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.7036,
+     "net": 387858,
+     "max_dd": 47421,
+     "worst_month": [
+      "2026-11",
+      -5472
+     ],
+     "worst_day": [
+      "2026-11-13",
+      -22010
+     ],
+     "pf": 1.906,
+     "lots_1": 0,
+     "lots_2": 307,
+     "lots_total": 614
+    },
+    "pooled": {
+     "trades": 1298,
+     "win": 0.7357,
+     "net": 1427990,
+     "max_dd": 73023,
+     "worst_month": [
+      "2026-11",
+      -5472
+     ],
+     "worst_day": [
+      "2026-05-20",
+      -47168
+     ],
+     "pf": 1.801,
+     "lots_1": 0,
+     "lots_2": 1298,
+     "lots_total": 2596,
+     "linear_formula_net": 1429084,
+     "engine_minus_linear": -1094
+    }
+   },
+   "COMBO": {
+    "pre": null,
+    "T1": {
+     "trades": 486,
+     "win": 0.7737,
+     "net": 617793,
+     "max_dd": 44298,
+     "worst_month": [
+      "2025-12",
+      23529
+     ],
+     "worst_day": [
+      "2025-10-31",
+      -37238
+     ],
+     "pf": 2.183,
+     "lots_1": 81,
+     "lots_2": 405,
+     "lots_total": 891
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.7188,
+     "net": 436712,
+     "max_dd": 55368,
+     "worst_month": [
+      "2026-04",
+      12463
+     ],
+     "worst_day": [
+      "2026-05-20",
+      -47168
+     ],
+     "pf": 1.678,
+     "lots_1": 104,
+     "lots_2": 401,
+     "lots_total": 906
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.7036,
+     "net": 393219,
+     "max_dd": 43620,
+     "worst_month": [
+      "2026-11",
+      4432
+     ],
+     "worst_day": [
+      "2026-11-13",
+      -21915
+     ],
+     "pf": 2.009,
+     "lots_1": 37,
+     "lots_2": 270,
+     "lots_total": 577
+    },
+    "pooled": {
+     "trades": 1298,
+     "win": 0.7357,
+     "net": 1447724,
+     "max_dd": 55368,
+     "worst_month": [
+      "2026-11",
+      4432
+     ],
+     "worst_day": [
+      "2026-05-20",
+      -47168
+     ],
+     "pf": 1.93,
+     "lots_1": 222,
+     "lots_2": 1076,
+     "lots_total": 2374,
+     "linear_formula_net": 1448503,
+     "engine_minus_linear": -779
+    }
+   },
+   "LSIZE": {
+    "pre": null,
+    "T1": {
+     "trades": 764,
+     "win": 0.678,
+     "net": 376578,
+     "max_dd": 59370,
+     "worst_month": [
+      "2025-06",
+      -6335
+     ],
+     "worst_day": [
+      "2025-10-31",
+      -23728
+     ],
+     "pf": 1.604,
+     "lots_1": 184,
+     "lots_2": 580,
+     "lots_total": 1344
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.648,
+     "net": 173675,
+     "max_dd": 65042,
+     "worst_month": [
+      "2026-04",
+      -23926
+     ],
+     "worst_day": [
+      "2026-04-01",
+      -38453
+     ],
+     "pf": 1.25,
+     "lots_1": 189,
+     "lots_2": 473,
+     "lots_total": 1135
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.631,
+     "net": 304394,
+     "max_dd": 44991,
+     "worst_month": [
+      "2026-11",
+      -6504
+     ],
+     "worst_day": [
+      "2026-11-06",
+      -28755
+     ],
+     "pf": 1.975,
+     "lots_1": 82,
+     "lots_2": 311,
+     "lots_total": 704
+    },
+    "pooled": {
+     "trades": 1819,
+     "win": 0.657,
+     "net": 854648,
+     "max_dd": 65042,
+     "worst_month": [
+      "2026-04",
+      -23926
+     ],
+     "worst_day": [
+      "2026-04-01",
+      -38453
+     ],
+     "pf": 1.524,
+     "lots_1": 455,
+     "lots_2": 1364,
+     "lots_total": 3183,
+     "linear_formula_net": 870298,
+     "engine_minus_linear": -15651
+    }
+   }
+  }
+ },
+ "control": {
+  "s2": {
+   "two_lot_trades": {
+    "T1": 405,
+    "T2": 401,
+    "T3": 270
+   },
+   "draws": 200,
+   "seed": 211,
+   "T1": {
+    "control_mean": 262806,
+    "control_p5": 223730,
+    "control_p95": 296546,
+    "combo": 586221,
+    "combo_percentile": 100.0
+   },
+   "T2": {
+    "control_mean": 80570,
+    "control_p5": 37763,
+    "control_p95": 115636,
+    "combo": 399037,
+    "combo_percentile": 100.0
+   },
+   "T3": {
+    "control_mean": 233593,
+    "control_p5": 213071,
+    "control_p95": 257423,
+    "combo": 373086,
+    "combo_percentile": 100.0
+   },
+   "pooled": {
+    "control_mean": 576968,
+    "control_p5": 515344,
+    "control_p95": 631187,
+    "combo": 1358343,
+    "combo_percentile": 100.0,
+    "control_max_dd_mean": 80221
+   }
+  },
+  "1x": {
+   "two_lot_trades": {
+    "T1": 405,
+    "T2": 401,
+    "T3": 270
+   },
+   "draws": 200,
+   "seed": 211,
+   "T1": {
+    "control_mean": 301620,
+    "control_p5": 262602,
+    "control_p95": 335696,
+    "combo": 617793,
+    "combo_percentile": 100.0
+   },
+   "T2": {
+    "control_mean": 116562,
+    "control_p5": 77354,
+    "control_p95": 151267,
+    "combo": 436712,
+    "combo_percentile": 100.0
+   },
+   "T3": {
+    "control_mean": 265165,
+    "control_p5": 238869,
+    "control_p95": 291305,
+    "combo": 393219,
+    "combo_percentile": 100.0
+   },
+   "pooled": {
+    "control_mean": 683346,
+    "control_p5": 614276,
+    "control_p95": 737721,
+    "combo": 1447724,
+    "combo_percentile": 100.0,
+    "control_max_dd_mean": 69205
+   }
+  }
+ },
+ "paired": {
+  "s2": {
+   "COMBO_vs_R72_2": {
+    "pooled": {
+     "days": 299,
+     "mean_day": 2074.3,
+     "p": 0.0010998900109989002
+    },
+    "T1": {
+     "days": 133,
+     "mean_day": 1751.3,
+     "p": 0.062993700629937
+    },
+    "T2": {
+     "days": 96,
+     "mean_day": 3039.9,
+     "p": 0.0058994100589941
+    },
+    "T3": {
+     "days": 70,
+     "mean_day": 1364.0,
+     "p": 0.13988601139886012
+    }
+   },
+   "COMBO_vs_R72_1": {
+    "pooled": {
+     "days": 299,
+     "mean_day": 3424.4,
+     "p": 9.999000099990002e-05
+    },
+    "T1": {
+     "days": 133,
+     "mean_day": 3194.3,
+     "p": 0.0014998500149985001
+    },
+    "T2": {
+     "days": 96,
+     "mean_day": 3736.2,
+     "p": 0.0015998400159984002
+    },
+    "T3": {
+     "days": 70,
+     "mean_day": 3433.8,
+     "p": 0.014798520147985201
+    }
+   },
+   "CORE_2_vs_R72_2": {
+    "pooled": {
+     "days": 299,
+     "mean_day": 1972.4,
+     "p": 0.0032996700329967
+    },
+    "T1": {
+     "days": 133,
+     "mean_day": 1852.5,
+     "p": 0.0598940105989401
+    },
+    "T2": {
+     "days": 96,
+     "mean_day": 2652.2,
+     "p": 0.020397960203979604
+    },
+    "T3": {
+     "days": 70,
+     "mean_day": 1267.8,
+     "p": 0.17178282171782822
+    }
+   },
+   "CORE_1_vs_R72_1": {
+    "pooled": {
+     "days": 299,
+     "mean_day": 1003.1,
+     "p": 0.0026997300269973002
+    },
+    "T1": {
+     "days": 133,
+     "mean_day": 957.5,
+     "p": 0.05349465053494651
+    },
+    "T2": {
+     "days": 96,
+     "mean_day": 1344.7,
+     "p": 0.0211978802119788
+    },
+    "T3": {
+     "days": 70,
+     "mean_day": 621.3,
+     "p": 0.17648235176482352
+    }
+   },
+   "LSIZE_vs_R72_2": {
+    "pooled": {
+     "days": 299,
+     "mean_day": 50.1,
+     "p": 0.3571642835716428
+    },
+    "T1": {
+     "days": 133,
+     "mean_day": -105.3,
+     "p": 0.7106289371062894
+    },
+    "T2": {
+     "days": 96,
+     "mean_day": 347.8,
+     "p": 0.1095890410958904
+    },
+    "T3": {
+     "days": 70,
+     "mean_day": -63.0,
+     "p": 0.6060393960603939
+    }
+   }
+  },
+  "1x": {
+   "COMBO_vs_R72_2": {
+    "pooled": {
+     "days": 299,
+     "mean_day": 1927.6,
+     "p": 0.0026997300269973002
+    },
+    "T1": {
+     "days": 133,
+     "mean_day": 1615.2,
+     "p": 0.0791920807919208
+    },
+    "T2": {
+     "days": 96,
+     "mean_day": 2967.0,
+     "p": 0.006999300069993001
+    },
+    "T3": {
+     "days": 70,
+     "mean_day": 1095.5,
+     "p": 0.18848115188481152
+    }
+   },
+   "COMBO_vs_R72_1": {
+    "pooled": {
+     "days": 299,
+     "mean_day": 3515.1,
+     "p": 9.999000099990002e-05
+    },
+    "T1": {
+     "days": 133,
+     "mean_day": 3237.4,
+     "p": 0.0013998600139986002
+    },
+    "T2": {
+     "days": 96,
+     "mean_day": 3888.3,
+     "p": 0.000999900009999
+    },
+    "T3": {
+     "days": 70,
+     "mean_day": 3530.8,
+     "p": 0.012398760123987601
+    }
+   },
+   "CORE_2_vs_R72_2": {
+    "pooled": {
+     "days": 299,
+     "mean_day": 1861.6,
+     "p": 0.0046995300469953
+    },
+    "T1": {
+     "days": 133,
+     "mean_day": 1747.1,
+     "p": 0.07279272072792721
+    },
+    "T2": {
+     "days": 96,
+     "mean_day": 2634.6,
+     "p": 0.0211978802119788
+    },
+    "T3": {
+     "days": 70,
+     "mean_day": 1018.9,
+     "p": 0.21937806219378062
+    }
+   },
+   "CORE_1_vs_R72_1": {
+    "pooled": {
+     "days": 299,
+     "mean_day": 960.5,
+     "p": 0.0034996500349965005
+    },
+    "T1": {
+     "days": 133,
+     "mean_day": 895.9,
+     "p": 0.06729327067293271
+    },
+    "T2": {
+     "days": 96,
+     "mean_day": 1325.8,
+     "p": 0.0202979702029797
+    },
+    "T3": {
+     "days": 70,
+     "mean_day": 582.3,
+     "p": 0.1892810718928107
+    }
+   },
+   "LSIZE_vs_R72_2": {
+    "pooled": {
+     "days": 299,
+     "mean_day": -56.0,
+     "p": 0.6548345165483451
+    },
+    "T1": {
+     "days": 133,
+     "mean_day": -198.4,
+     "p": 0.8585141485851415
+    },
+    "T2": {
+     "days": 96,
+     "mean_day": 227.1,
+     "p": 0.21677832216778323
+    },
+    "T3": {
+     "days": 70,
+     "mean_day": -173.5,
+     "p": 0.7290270972902709
+    }
+   }
+  }
+ },
+ "accounts": {
+  "s2": {
+   "R72_T1T3": {
+    "span": "T1-T3",
+    "compound": {
+     "final": 653488,
+     "profit": 603488,
+     "trades": 1626,
+     "skipped": 193,
+     "lots_2": 1509,
+     "lots_1": 117,
+     "max_dd": 88750,
+     "max_dd_pct": 55.5,
+     "low": 23120,
+     "worst_fall": [
+      "2025-04-02",
+      "2025-04-21",
+      51911,
+      23120
+     ],
+     "mc_p_hit_25k": 0.3738,
+     "mc": {
+      "n": 10000,
+      "final_p5": 268414,
+      "final_p50": 607277,
+      "final_p95": 948494,
+      "p_loss": 0.0016,
+      "dd_p50": 98637,
+      "dd_p95": 178197,
+      "dd_p99": 235106,
+      "dd_actual": 88750,
+      "p_hit_floor": 0.3738
+     }
+    },
+    "fixed": {
+     "final": 349334,
+     "profit": 299334,
+     "trades": 953,
+     "skipped": 866,
+     "lots_2": 497,
+     "lots_1": 456,
+     "max_dd": 49478,
+     "max_dd_pct": 57.5,
+     "low": 22701,
+     "worst_fall": [
+      "2025-04-02",
+      "2025-04-21",
+      53391,
+      22701
+     ],
+     "mc_p_hit_25k": 0.1321,
+     "mc": {
+      "n": 10000,
+      "final_p5": 144526,
+      "final_p50": 300250,
+      "final_p95": 458234,
+      "p_loss": 0.0005,
+      "dd_p50": 42444,
+      "dd_p95": 75116,
+      "dd_p99": 96652,
+      "dd_actual": 49478,
+      "p_hit_floor": 0.1321
+     }
+    }
+   },
+   "COMBO_T1T3": {
+    "span": "T1-T3",
+    "compound": {
+     "final": 1185109,
+     "profit": 1135109,
+     "trades": 1167,
+     "skipped": 131,
+     "lots_2": 934,
+     "lots_1": 233,
+     "max_dd": 61014,
+     "max_dd_pct": 73.9,
+     "low": 16867,
+     "worst_fall": [
+      "2025-04-02",
+      "2025-04-29",
+      64725,
+      16867
+     ],
+     "mc_p_hit_25k": 0.2563,
+     "mc": {
+      "n": 10000,
+      "final_p5": 721622,
+      "final_p50": 1131878,
+      "final_p95": 1547161,
+      "p_loss": 0.0,
+      "dd_p50": 89999,
+      "dd_p95": 154044,
+      "dd_p99": 197487,
+      "dd_actual": 61014,
+      "p_hit_floor": 0.2563
+     }
+    },
+    "fixed": {
+     "final": 574461,
+     "profit": 524461,
+     "trades": 645,
+     "skipped": 653,
+     "lots_2": 284,
+     "lots_1": 361,
+     "max_dd": 51253,
+     "max_dd_pct": 79.4,
+     "low": 13297,
+     "worst_fall": [
+      "2025-04-02",
+      "2025-04-29",
+      64550,
+      13297
+     ],
+     "mc_p_hit_25k": 0.1094,
+     "mc": {
+      "n": 10000,
+      "final_p5": 313766,
+      "final_p50": 521396,
+      "final_p95": 737923,
+      "p_loss": 0.0,
+      "dd_p50": 46227,
+      "dd_p95": 79927,
+      "dd_p99": 101837,
+      "dd_actual": 51253,
+      "p_hit_floor": 0.1094
+     }
+    }
+   },
+   "R72_whole": {
+    "span": "20 Nov 2024 - 13 Nov 2026",
+    "compound": {
+     "final": 544194,
+     "profit": 494194,
+     "trades": 1665,
+     "skipped": 650,
+     "lots_2": 1408,
+     "lots_1": 257,
+     "max_dd": 90750,
+     "max_dd_pct": 85.1,
+     "low": 11093,
+     "worst_fall": [
+      "2025-01-21",
+      "2025-04-21",
+      74348,
+      11093
+     ],
+     "mc_p_hit_25k": 0.4263,
+     "mc": {
+      "n": 10000,
+      "final_p5": 168771,
+      "final_p50": 494111,
+      "final_p95": 824105,
+      "p_loss": 0.0059,
+      "dd_p50": 103859,
+      "dd_p95": 191100,
+      "dd_p99": 248486,
+      "dd_actual": 90750,
+      "p_hit_floor": 0.4263
+     }
+    },
+    "fixed": {
+     "final": 311733,
+     "profit": 261733,
+     "trades": 1115,
+     "skipped": 1200,
+     "lots_2": 548,
+     "lots_1": 567,
+     "max_dd": 67873,
+     "max_dd_pct": 84.3,
+     "low": 12606,
+     "worst_fall": [
+      "2025-01-21",
+      "2025-04-21",
+      80478,
+      12606
+     ],
+     "mc_p_hit_25k": 0.1945,
+     "mc": {
+      "n": 10000,
+      "final_p5": 97902,
+      "final_p50": 261106,
+      "final_p95": 427186,
+      "p_loss": 0.0034,
+      "dd_p50": 49264,
+      "dd_p95": 89352,
+      "dd_p99": 115043,
+      "dd_actual": 67873,
+      "p_hit_floor": 0.1945
+     }
+    }
+   }
+  },
+  "1x": {
+   "R72_T1T3": {
+    "span": "T1-T3",
+    "compound": {
+     "final": 768416,
+     "profit": 718416,
+     "trades": 1628,
+     "skipped": 191,
+     "lots_2": 1510,
+     "lots_1": 118,
+     "max_dd": 79475,
+     "max_dd_pct": 52.9,
+     "low": 24554,
+     "worst_fall": [
+      "2025-04-02",
+      "2025-04-21",
+      52163,
+      24554
+     ],
+     "mc_p_hit_25k": 0.3198,
+     "mc": {
+      "n": 10000,
+      "final_p5": 374754,
+      "final_p50": 721704,
+      "final_p95": 1069291,
+      "p_loss": 0.0002,
+      "dd_p50": 90501,
+      "dd_p95": 160337,
+      "dd_p99": 209556,
+      "dd_actual": 79475,
+      "p_hit_floor": 0.3198
+     }
+    },
+    "fixed": {
+     "final": 411854,
+     "profit": 361854,
+     "trades": 950,
+     "skipped": 869,
+     "lots_2": 497,
+     "lots_1": 453,
+     "max_dd": 48184,
+     "max_dd_pct": 54.1,
+     "low": 24623,
+     "worst_fall": [
+      "2025-04-02",
+      "2025-04-21",
+      53618,
+      24623
+     ],
+     "mc_p_hit_25k": 0.0961,
+     "mc": {
+      "n": 10000,
+      "final_p5": 201292,
+      "final_p50": 360874,
+      "final_p95": 527965,
+      "p_loss": 0.0001,
+      "dd_p50": 38671,
+      "dd_p95": 67298,
+      "dd_p99": 85259,
+      "dd_actual": 48184,
+      "p_hit_floor": 0.0961
+     }
+    }
+   },
+   "COMBO_T1T3": {
+    "span": "T1-T3",
+    "compound": {
+     "final": 1261802,
+     "profit": 1211802,
+     "trades": 1169,
+     "skipped": 129,
+     "lots_2": 935,
+     "lots_1": 234,
+     "max_dd": 55368,
+     "max_dd_pct": 69.2,
+     "low": 20014,
+     "worst_fall": [
+      "2025-04-02",
+      "2025-04-29",
+      64930,
+      20014
+     ],
+     "mc_p_hit_25k": 0.2354,
+     "mc": {
+      "n": 10000,
+      "final_p5": 796566,
+      "final_p50": 1208170,
+      "final_p95": 1625594,
+      "p_loss": 0.0,
+      "dd_p50": 86083,
+      "dd_p95": 146577,
+      "dd_p99": 186375,
+      "dd_actual": 55368,
+      "p_hit_floor": 0.2354
+     }
+    },
+    "fixed": {
+     "final": 604124,
+     "profit": 554124,
+     "trades": 647,
+     "skipped": 651,
+     "lots_2": 285,
+     "lots_1": 362,
+     "max_dd": 47415,
+     "max_dd_pct": 73.2,
+     "low": 17337,
+     "worst_fall": [
+      "2025-04-02",
+      "2025-04-29",
+      64752,
+      17337
+     ],
+     "mc_p_hit_25k": 0.0968,
+     "mc": {
+      "n": 10000,
+      "final_p5": 343893,
+      "final_p50": 550845,
+      "final_p95": 767877,
+      "p_loss": 0.0,
+      "dd_p50": 44669,
+      "dd_p95": 77420,
+      "dd_p99": 96965,
+      "dd_actual": 47415,
+      "p_hit_floor": 0.0968
+     }
+    }
+   },
+   "R72_whole": {
+    "span": "20 Nov 2024 - 13 Nov 2026",
+    "compound": {
+     "final": 704668,
+     "profit": 654668,
+     "trades": 1767,
+     "skipped": 548,
+     "lots_2": 1517,
+     "lots_1": 250,
+     "max_dd": 81779,
+     "max_dd_pct": 86.4,
+     "low": 12821,
+     "worst_fall": [
+      "2025-01-21",
+      "2025-04-04",
+      94600,
+      12821
+     ],
+     "mc_p_hit_25k": 0.3566,
+     "mc": {
+      "n": 10000,
+      "final_p5": 304669,
+      "final_p50": 650576,
+      "final_p95": 1004071,
+      "p_loss": 0.0011,
+      "dd_p50": 96459,
+      "dd_p95": 172845,
+      "dd_p99": 223213,
+      "dd_actual": 81779,
+      "p_hit_floor": 0.3566
+     }
+    },
+    "fixed": {
+     "final": 397440,
+     "profit": 347440,
+     "trades": 1186,
+     "skipped": 1129,
+     "lots_2": 591,
+     "lots_1": 595,
+     "max_dd": 67748,
+     "max_dd_pct": 77.0,
+     "low": 20252,
+     "worst_fall": [
+      "2025-01-21",
+      "2025-04-09",
+      88000,
+      20252
+     ],
+     "mc_p_hit_25k": 0.1602,
+     "mc": {
+      "n": 10000,
+      "final_p5": 167994,
+      "final_p50": 345948,
+      "final_p95": 527566,
+      "p_loss": 0.0002,
+      "dd_p50": 48199,
+      "dd_p95": 84644,
+      "dd_p99": 108505,
+      "dd_actual": 67748,
+      "p_hit_floor": 0.1602
+     }
+    }
+   }
+  }
+ },
+ "notes": [
+  "win = share of taken trades with a positive net at their whole lots (both lots of a trade are bought and sold in one order, so it is also each lot's win rate)",
+  "max DD on day P&L over the row's own days (T1 - T3 for 'pooled'); worst month by calendar month",
+  "linear_formula_net = k x (1-lot net + Rs 47.20) - Rs 47.20 (r202account's per-order brokerage formula), shown only to size the effect of the bigger order's slippage the engine adds",
+  "control: R72 today, every T1 - T3 trade, exactly the combination's number of 2-lot trades in each block chosen at random (the rest at 1 lot); the combination's percentile = the share of draws below it",
+  "p: robust.sign_flip_p (one-sided, 10,000 flips, seed 2) on the day P&L difference over the union of days",
+  "accounts: one arm, Rs 50,000; lots setting 2 (the combination: 1 where its sizing wants 1); the buy's cost = the engine's real fill x quantity at that size; compounding (free cash includes profit) and fixed (profit set aside); the app's cheaper-strike step is not modelled (a skipped trade is an understatement, as R202)",
+  "the joint BH over C's 5,680 rows is unchanged (W adds no row to the selection): min q 0.148, no finalist"
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "study": "R211 X: the app's sizing (one T3 fit; 14 option-chain inputs median-filled)",
+ "written": "1 Dec 2026",
+ "cut": 0.41279848049750145,
+ "app_missing": [
+  "f_atm_iv",
+  "f_iv_chg_0920",
+  "f_str_0920",
+  "f_fk_park",
+  "f_fk_semi",
+  "f_oi_own_chg15",
+  "f_oi_own_chg30",
+  "f_oi_opp_chg15",
+  "f_oi_opp_chg30",
+  "f_pcr3",
+  "f_opt_vol5",
+  "nf_iv_pct20",
+  "nf_vix_pct20",
+  "nf_prem_proxy"
+ ],
+ "rows": {
+  "research (per-block fits)": {
+   "T1": {
+    "trades": 486,
+    "win": 0.7675,
+    "net": 586221,
+    "max_dd": 44691,
+    "lots_2": 405,
+    "lots_1": 81
+   },
+   "T2": {
+    "trades": 505,
+    "win": 0.7129,
+    "net": 399037,
+    "max_dd": 61014,
+    "lots_2": 401,
+    "lots_1": 104
+   },
+   "T3": {
+    "trades": 307,
+    "win": 0.6971,
+    "net": 373086,
+    "max_dd": 44445,
+    "lots_2": 270,
+    "lots_1": 37
+   },
+   "pooled": {
+    "trades": 1298,
+    "win": 0.7296,
+    "net": 1358343,
+    "max_dd": 61014,
+    "lots_2": 1076,
+    "lots_1": 222
+   }
+  },
+  "T3 fit, all 51 inputs": {
+   "T1": {
+    "trades": 486,
+    "win": 0.7675,
+    "net": 575864,
+    "max_dd": 46149,
+    "lots_2": 427,
+    "lots_1": 59
+   },
+   "T2": {
+    "trades": 505,
+    "win": 0.7129,
+    "net": 398590,
+    "max_dd": 59168,
+    "lots_2": 389,
+    "lots_1": 116
+   },
+   "T3": {
+    "trades": 307,
+    "win": 0.6971,
+    "net": 373086,
+    "max_dd": 44445,
+    "lots_2": 270,
+    "lots_1": 37
+   },
+   "pooled": {
+    "trades": 1298,
+    "win": 0.7296,
+    "net": 1347539,
+    "max_dd": 59168,
+    "lots_2": 1086,
+    "lots_1": 212
+   }
+  },
+  "T3 fit, the app's 37 inputs (14 median-filled)": {
+   "T1": {
+    "trades": 486,
+    "win": 0.7675,
+    "net": 584909,
+    "max_dd": 44691,
+    "lots_2": 429,
+    "lots_1": 57
+   },
+   "T2": {
+    "trades": 505,
+    "win": 0.7129,
+    "net": 374308,
+    "max_dd": 62274,
+    "lots_2": 411,
+    "lots_1": 94
+   },
+   "T3": {
+    "trades": 307,
+    "win": 0.6971,
+    "net": 348057,
+    "max_dd": 53774,
+    "lots_2": 272,
+    "lots_1": 35
+   },
+   "pooled": {
+    "trades": 1298,
+    "win": 0.7296,
+    "net": 1307274,
+    "max_dd": 62274,
+    "lots_2": 1112,
+    "lots_1": 186
+   }
+  }
+ },
+ "agreement": {
+  "research (per-block fits)": {
+   "T1": 1.0,
+   "T2": 1.0,
+   "T3": 1.0
+  },
+  "T3 fit, all 51 inputs": {
+   "T1": 0.9012,
+   "T2": 0.9406,
+   "T3": 1.0
+  },
+  "T3 fit, the app's 37 inputs (14 median-filled)": {
+   "T1": 0.9218,
+   "T2": 0.9327,
+   "T3": 0.9414
+  },
+  "app vs all-51 (scored trades)": {
+   "T1": 0.9519,
+   "T2": 0.9162,
+   "T3": 0.9241
+  }
+ },
+ "score_diff_app_vs_full": {
+  "mean_abs": 0.013010149989649805,
+  "max_abs": 0.11868007688800097
+ },
+ "unscored_taken": 305
+}

@@ -1,0 +1,183 @@
+{
+ "NIFTY": {
+  "2021": {
+   "index_days": 248,
+   "short_index_days": 1,
+   "option_days": 104,
+   "index_days_without_options": 144,
+   "first_option_day": "2021-08-02",
+   "expiry_days": 22,
+   "straddle_0920_days": 104
+  },
+  "2022": {
+   "index_days": 247,
+   "short_index_days": 0,
+   "option_days": 247,
+   "index_days_without_options": 0,
+   "first_option_day": "2022-01-03",
+   "expiry_days": 52,
+   "straddle_0920_days": 247
+  },
+  "2023": {
+   "index_days": 245,
+   "short_index_days": 0,
+   "option_days": 245,
+   "index_days_without_options": 0,
+   "first_option_day": "2023-01-02",
+   "expiry_days": 52,
+   "straddle_0920_days": 245
+  }
+ },
+ "BANKNIFTY": {
+  "2021": {
+   "index_days": 102,
+   "short_index_days": 19,
+   "option_days": 0,
+   "index_days_without_options": 102,
+   "first_option_day": null,
+   "expiry_days": 0,
+   "straddle_0920_days": 0
+  },
+  "2022": {
+   "index_days": 247,
+   "short_index_days": 0,
+   "option_days": 0,
+   "index_days_without_options": 247,
+   "first_option_day": null,
+   "expiry_days": 0,
+   "straddle_0920_days": 0
+  },
+  "2023": {
+   "index_days": 245,
+   "short_index_days": 0,
+   "option_days": 0,
+   "index_days_without_options": 245,
+   "first_option_day": null,
+   "expiry_days": 0,
+   "straddle_0920_days": 0
+  }
+ },
+ "FINNIFTY": {
+  "2021": {
+   "index_days": 102,
+   "short_index_days": 8,
+   "option_days": 92,
+   "index_days_without_options": 10,
+   "first_option_day": "2021-08-04",
+   "expiry_days": 7,
+   "straddle_0920_days": 3
+  },
+  "2022": {
+   "index_days": 247,
+   "short_index_days": 0,
+   "option_days": 247,
+   "index_days_without_options": 0,
+   "first_option_day": "2022-01-03",
+   "expiry_days": 45,
+   "straddle_0920_days": 140
+  },
+  "2023": {
+   "index_days": 245,
+   "short_index_days": 0,
+   "option_days": 245,
+   "index_days_without_options": 0,
+   "first_option_day": "2023-01-02",
+   "expiry_days": 52,
+   "straddle_0920_days": 245
+  }
+ },
+ "MIDCPNIFTY": {
+  "2021": {
+   "index_days": 0,
+   "short_index_days": 0,
+   "option_days": 0,
+   "index_days_without_options": 0,
+   "first_option_day": null,
+   "expiry_days": 0,
+   "straddle_0920_days": 0
+  },
+  "2022": {
+   "index_days": 228,
+   "short_index_days": 0,
+   "option_days": 44,
+   "index_days_without_options": 184,
+   "first_option_day": "2022-01-31",
+   "expiry_days": 0,
+   "straddle_0920_days": 0
+  },
+  "2023": {
+   "index_days": 245,
+   "short_index_days": 0,
+   "option_days": 182,
+   "index_days_without_options": 63,
+   "first_option_day": "2023-01-03",
+   "expiry_days": 31,
+   "straddle_0920_days": 132
+  }
+ },
+ "SENSEX": {
+  "2021": {
+   "index_days": 102,
+   "short_index_days": 3,
+   "option_days": 0,
+   "index_days_without_options": 102,
+   "first_option_day": null,
+   "expiry_days": 0,
+   "straddle_0920_days": 0
+  },
+  "2022": {
+   "index_days": 247,
+   "short_index_days": 0,
+   "option_days": 0,
+   "index_days_without_options": 247,
+   "first_option_day": null,
+   "expiry_days": 0,
+   "straddle_0920_days": 0
+  },
+  "2023": {
+   "index_days": 245,
+   "short_index_days": 0,
+   "option_days": 157,
+   "index_days_without_options": 88,
+   "first_option_day": "2023-05-15",
+   "expiry_days": 31,
+   "straddle_0920_days": 141
+  }
+ },
+ "_index_daily_rows": {
+  "BANKEX": {
+   "2021": 248,
+   "2022": 248,
+   "2023": 246
+  },
+  "BANKNIFTY": {
+   "2021": 248,
+   "2022": 248,
+   "2023": 246
+  },
+  "FINNIFTY": {
+   "2021": 248,
+   "2022": 248,
+   "2023": 246
+  },
+  "INDIAVIX": {
+   "2021": 246,
+   "2022": 248,
+   "2023": 246
+  },
+  "MIDCPNIFTY": {
+   "2022": 229,
+   "2023": 246
+  },
+  "NIFTY": {
+   "2021": 248,
+   "2022": 248,
+   "2023": 246
+  },
+  "SENSEX": {
+   "2021": 248,
+   "2022": 248,
+   "2023": 246
+  }
+ }
+}

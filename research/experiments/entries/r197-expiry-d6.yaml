@@ -1,0 +1,30 @@
+id: r197-expiry-d6
+title: 'R197: PR 19''s NIFTY expiry-day D6 ("DVOSR / gamma squeeze") arm, R195''s reading, re-run on Aug 2021 - Dec 2023
+  expiry days (outside PR 19) and by weekly / monthly expiry and strike offset'
+family: calendar-events
+date: '2026-11-29'
+doc: research/hunt/r197_gemini_catalogue/expiry_nn/results/summary.md
+hypothesis: Gemini claims D6 works as a selective 0DTE arm (PR 19 claimed 50 trades, 48% wins, +Rs 7,677)
+data_version: Drive lake NIFTY rolling WEEK options (ATM-10..+10 with OI, IV, volume) and NIFTY 1-minute index, Aug 2021 -
+  Dec 2023 copied 29 Nov 2026; R195's lake join for Nov 2024 - 13 Nov 2026
+period:
+  design: none fitted; R195's reading unchanged
+  holdout: 2 Aug 2021 - 29 Dec 2023, 126 NIFTY expiry days (outside PR 19's sample), read once
+instruments:
+- NIFTY
+features:
+- 'signal source: the NIFTY index 5-minute close crossing a round 100; chain filters (max-OI strike distance, CE/PE volume
+  ratio, ATM OI change, PCR change, call-delta surge)'
+model_or_rule: buy the ATM option (also 1-ITM / 1-OTM) at the next minute's open, one position at a time, exit 15:05 (D6) or
+  also a -15% stop (D6S); R195 fills and dated Zerodha charges
+settings: research/hunt/r197_gemini_catalogue/expiry_nn/r197d6.py
+prereg: research/hunt/r197_gemini_catalogue/expiry_nn/PREREG.md
+variants_tried: 6
+results:
+  summary: 'R195 window (104 expiry days): D6 39 tr, 30.8% win, +Rs 3,303, PF 1.06 (R195 reproduced exactly; D6S 53 tr,
+    +Rs 8,175). Aug 2021 - Dec 2023 (126 expiry days): D6 35 tr, 42.9%, +Rs 1,809, PF 1.07; D6S 39 tr, +Rs 655; 1-ITM 35 tr,
+    51.4%, +Rs 5,596, PF 1.18. Monthly expiries 2024-26: 15 tr, 26.7%, -Rs 689.'
+  costs: R195 / R186 fills (x1.0005 buy, x0.9995 sell, stop min(open, stop) x 0.999) and dated Zerodha charges, 1 lot
+holdout_read: true
+verdict: rejected
+notes: Positive but near zero in both eras (PF ~1.06-1.07), win rate below PR 19's 48%; not a working arm. Research only.

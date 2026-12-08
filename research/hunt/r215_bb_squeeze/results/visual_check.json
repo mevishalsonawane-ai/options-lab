@@ -1,0 +1,463 @@
+{
+ "R51V3|none": {
+  "calendar_total": 246321.42,
+  "results_net": 246321,
+  "trades": 1680
+ },
+ "R51V3|F1": {
+  "calendar_total": 80753.62,
+  "results_net": 80754,
+  "trades": 594
+ },
+ "R51V3|F1_X10": {
+  "calendar_total": 49373.46,
+  "results_net": 49373,
+  "trades": 371
+ },
+ "R51V3|F1_X30": {
+  "calendar_total": 101211.77,
+  "results_net": 101212,
+  "trades": 782
+ },
+ "R51V3|F1_K3": {
+  "calendar_total": 79889.78,
+  "results_net": 79890,
+  "trades": 482
+ },
+ "R51V3|F1_K12": {
+  "calendar_total": 107315.5,
+  "results_net": 107315,
+  "trades": 812
+ },
+ "R51V3|F1_L15": {
+  "calendar_total": 80144.35,
+  "results_net": 80144,
+  "trades": 580
+ },
+ "R51V3|F1_L30": {
+  "calendar_total": 146240.82,
+  "results_net": 146241,
+  "trades": 628
+ },
+ "R51V3|F1_m1.5": {
+  "calendar_total": 80753.62,
+  "results_net": 80754,
+  "trades": 594
+ },
+ "R51V3|F1_m2.5": {
+  "calendar_total": 80753.62,
+  "results_net": 80754,
+  "trades": 594
+ },
+ "R51V3|F2": {
+  "calendar_total": 165567.8,
+  "results_net": 165568,
+  "trades": 1086
+ },
+ "R51V3|F2_X10": {
+  "calendar_total": 196947.96,
+  "results_net": 196948,
+  "trades": 1309
+ },
+ "R51V3|F2_X30": {
+  "calendar_total": 145109.65,
+  "results_net": 145110,
+  "trades": 898
+ },
+ "R51V3|F2_K3": {
+  "calendar_total": 166431.64,
+  "results_net": 166432,
+  "trades": 1198
+ },
+ "R51V3|F2_K12": {
+  "calendar_total": 139005.92,
+  "results_net": 139006,
+  "trades": 868
+ },
+ "R51V3|F2_L15": {
+  "calendar_total": 166177.07,
+  "results_net": 166177,
+  "trades": 1100
+ },
+ "R51V3|F2_L30": {
+  "calendar_total": 100080.6,
+  "results_net": 100081,
+  "trades": 1052
+ },
+ "R51V3|F2_m1.5": {
+  "calendar_total": 165567.8,
+  "results_net": 165568,
+  "trades": 1086
+ },
+ "R51V3|F2_m2.5": {
+  "calendar_total": 165567.8,
+  "results_net": 165568,
+  "trades": 1086
+ },
+ "R51V3|F3": {
+  "calendar_total": 83956.59,
+  "results_net": 83957,
+  "trades": 576
+ },
+ "R51V3|F3_X10": {
+  "calendar_total": 46203.46,
+  "results_net": 46203,
+  "trades": 361
+ },
+ "R51V3|F3_X30": {
+  "calendar_total": 99221.7,
+  "results_net": 99222,
+  "trades": 748
+ },
+ "R51V3|F3_K3": {
+  "calendar_total": 79064.08,
+  "results_net": 79064,
+  "trades": 469
+ },
+ "R51V3|F3_K12": {
+  "calendar_total": 111442.73,
+  "results_net": 111443,
+  "trades": 767
+ },
+ "R51V3|F3_L15": {
+  "calendar_total": 66161.16,
+  "results_net": 66161,
+  "trades": 537
+ },
+ "R51V3|F3_L30": {
+  "calendar_total": 138390.72,
+  "results_net": 138391,
+  "trades": 592
+ },
+ "R51V3|F3_m1.5": {
+  "calendar_total": 80753.62,
+  "results_net": 80754,
+  "trades": 594
+ },
+ "R51V3|F3_m2.5": {
+  "calendar_total": 93958.77,
+  "results_net": 93959,
+  "trades": 484
+ },
+ "R72C|none": {
+  "calendar_total": 1358343.47,
+  "results_net": 1358343,
+  "trades": 1298
+ },
+ "R72C|F1": {
+  "calendar_total": 543774.43,
+  "results_net": 543774,
+  "trades": 476
+ },
+ "R72C|F1_X10": {
+  "calendar_total": 269953.86,
+  "results_net": 269954,
+  "trades": 277
+ },
+ "R72C|F1_X30": {
+  "calendar_total": 658391.11,
+  "results_net": 658391,
+  "trades": 628
+ },
+ "R72C|F1_K3": {
+  "calendar_total": 470043.63,
+  "results_net": 470044,
+  "trades": 394
+ },
+ "R72C|F1_K12": {
+  "calendar_total": 644201.68,
+  "results_net": 644202,
+  "trades": 657
+ },
+ "R72C|F1_L15": {
+  "calendar_total": 497350.71,
+  "results_net": 497351,
+  "trades": 466
+ },
+ "R72C|F1_L30": {
+  "calendar_total": 532986.24,
+  "results_net": 532986,
+  "trades": 523
+ },
+ "R72C|F1_m1.5": {
+  "calendar_total": 543774.43,
+  "results_net": 543774,
+  "trades": 476
+ },
+ "R72C|F1_m2.5": {
+  "calendar_total": 543774.43,
+  "results_net": 543774,
+  "trades": 476
+ },
+ "R72C|F2": {
+  "calendar_total": 814569.04,
+  "results_net": 814569,
+  "trades": 822
+ },
+ "R72C|F2_X10": {
+  "calendar_total": 1088389.61,
+  "results_net": 1088390,
+  "trades": 1021
+ },
+ "R72C|F2_X30": {
+  "calendar_total": 699952.36,
+  "results_net": 699952,
+  "trades": 670
+ },
+ "R72C|F2_K3": {
+  "calendar_total": 888299.84,
+  "results_net": 888300,
+  "trades": 904
+ },
+ "R72C|F2_K12": {
+  "calendar_total": 714141.79,
+  "results_net": 714142,
+  "trades": 641
+ },
+ "R72C|F2_L15": {
+  "calendar_total": 860992.76,
+  "results_net": 860993,
+  "trades": 832
+ },
+ "R72C|F2_L30": {
+  "calendar_total": 825357.23,
+  "results_net": 825357,
+  "trades": 775
+ },
+ "R72C|F2_m1.5": {
+  "calendar_total": 814569.04,
+  "results_net": 814569,
+  "trades": 822
+ },
+ "R72C|F2_m2.5": {
+  "calendar_total": 814569.04,
+  "results_net": 814569,
+  "trades": 822
+ },
+ "R72C|F3": {
+  "calendar_total": 534518.85,
+  "results_net": 534519,
+  "trades": 469
+ },
+ "R72C|F3_X10": {
+  "calendar_total": 264080.98,
+  "results_net": 264081,
+  "trades": 275
+ },
+ "R72C|F3_X30": {
+  "calendar_total": 644939.59,
+  "results_net": 644940,
+  "trades": 618
+ },
+ "R72C|F3_K3": {
+  "calendar_total": 469848.16,
+  "results_net": 469848,
+  "trades": 389
+ },
+ "R72C|F3_K12": {
+  "calendar_total": 645107.88,
+  "results_net": 645108,
+  "trades": 629
+ },
+ "R72C|F3_L15": {
+  "calendar_total": 495334.66,
+  "results_net": 495335,
+  "trades": 454
+ },
+ "R72C|F3_L30": {
+  "calendar_total": 516838.24,
+  "results_net": 516838,
+  "trades": 495
+ },
+ "R72C|F3_m1.5": {
+  "calendar_total": 543774.43,
+  "results_net": 543774,
+  "trades": 476
+ },
+ "R72C|F3_m2.5": {
+  "calendar_total": 489727.31,
+  "results_net": 489727,
+  "trades": 412
+ },
+ "LIQK75|none": {
+  "calendar_total": 196135.77,
+  "results_net": 196136,
+  "trades": 591
+ },
+ "LIQK75|F1": {
+  "calendar_total": 91154.9,
+  "results_net": 91155,
+  "trades": 240
+ },
+ "LIQK75|F1_X10": {
+  "calendar_total": 45767.05,
+  "results_net": 45767,
+  "trades": 155
+ },
+ "LIQK75|F1_X30": {
+  "calendar_total": 110231.73,
+  "results_net": 110232,
+  "trades": 324
+ },
+ "LIQK75|F1_K3": {
+  "calendar_total": 67121.46,
+  "results_net": 67121,
+  "trades": 190
+ },
+ "LIQK75|F1_K12": {
+  "calendar_total": 119623.58,
+  "results_net": 119624,
+  "trades": 326
+ },
+ "LIQK75|F1_L15": {
+  "calendar_total": 65424.49,
+  "results_net": 65424,
+  "trades": 244
+ },
+ "LIQK75|F1_L30": {
+  "calendar_total": 116914.21,
+  "results_net": 116914,
+  "trades": 248
+ },
+ "LIQK75|F1_m1.5": {
+  "calendar_total": 91154.9,
+  "results_net": 91155,
+  "trades": 240
+ },
+ "LIQK75|F1_m2.5": {
+  "calendar_total": 91154.9,
+  "results_net": 91155,
+  "trades": 240
+ },
+ "LIQK75|F2": {
+  "calendar_total": 113538.14,
+  "results_net": 113538,
+  "trades": 352
+ },
+ "LIQK75|F2_X10": {
+  "calendar_total": 158925.99,
+  "results_net": 158926,
+  "trades": 437
+ },
+ "LIQK75|F2_X30": {
+  "calendar_total": 85904.04,
+  "results_net": 85904,
+  "trades": 267
+ },
+ "LIQK75|F2_K3": {
+  "calendar_total": 129014.31,
+  "results_net": 129014,
+  "trades": 401
+ },
+ "LIQK75|F2_K12": {
+  "calendar_total": 76512.19,
+  "results_net": 76512,
+  "trades": 265
+ },
+ "LIQK75|F2_L15": {
+  "calendar_total": 136613.98,
+  "results_net": 136614,
+  "trades": 347
+ },
+ "LIQK75|F2_L30": {
+  "calendar_total": 87778.83,
+  "results_net": 87779,
+  "trades": 344
+ },
+ "LIQK75|F2_m1.5": {
+  "calendar_total": 113538.14,
+  "results_net": 113538,
+  "trades": 352
+ },
+ "LIQK75|F2_m2.5": {
+  "calendar_total": 113538.14,
+  "results_net": 113538,
+  "trades": 352
+ },
+ "LIQK75|F3": {
+  "calendar_total": 91491.25,
+  "results_net": 91491,
+  "trades": 230
+ },
+ "LIQK75|F3_X10": {
+  "calendar_total": 44061.68,
+  "results_net": 44062,
+  "trades": 149
+ },
+ "LIQK75|F3_X30": {
+  "calendar_total": 109457.12,
+  "results_net": 109457,
+  "trades": 311
+ },
+ "LIQK75|F3_K3": {
+  "calendar_total": 67460.56,
+  "results_net": 67461,
+  "trades": 182
+ },
+ "LIQK75|F3_K12": {
+  "calendar_total": 116465.65,
+  "results_net": 116466,
+  "trades": 303
+ },
+ "LIQK75|F3_L15": {
+  "calendar_total": 56349.33,
+  "results_net": 56349,
+  "trades": 227
+ },
+ "LIQK75|F3_L30": {
+  "calendar_total": 103145.52,
+  "results_net": 103146,
+  "trades": 236
+ },
+ "LIQK75|F3_m1.5": {
+  "calendar_total": 90982.76,
+  "results_net": 90983,
+  "trades": 239
+ },
+ "LIQK75|F3_m2.5": {
+  "calendar_total": 75452.86,
+  "results_net": 75453,
+  "trades": 195
+ },
+ "phone A_none": {
+  "final": 1861368,
+  "last_balance": 1861368
+ },
+ "phone B_none": {
+  "final": 1702266,
+  "last_balance": 1702266
+ },
+ "phone A_best_R51V3": {
+  "final": 1769408,
+  "last_balance": 1769408
+ },
+ "phone B_best_R51V3": {
+  "final": 1616160,
+  "last_balance": 1616160
+ },
+ "phone A_best_R72C": {
+  "final": 1360170,
+  "last_balance": 1360170
+ },
+ "phone B_best_R72C": {
+  "final": 1210449,
+  "last_balance": 1210449
+ },
+ "phone A_best_LIQK75": {
+  "final": 1778499,
+  "last_balance": 1778499
+ },
+ "phone B_best_LIQK75": {
+  "final": 1583701,
+  "last_balance": 1583701
+ },
+ "phone A_best_all": {
+  "final": 1138787,
+  "last_balance": 1138787
+ },
+ "phone B_best_all": {
+  "final": 1039804,
+  "last_balance": 1039804
+ },
+ "unseen": "years sum to pooled within Rs 4 (rounding); twins' real nets equal pooled"
+}

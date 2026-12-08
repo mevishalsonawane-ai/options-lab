@@ -1,0 +1,285 @@
+{
+ "C": {
+  "trades": 591,
+  "win": 0.7462,
+  "net": 196136,
+  "net_1x": 221726,
+  "max_dd": 24237,
+  "base_max_dd": 66469,
+  "payoff": 0.633,
+  "be_win": 0.6126,
+  "pf": 1.86,
+  "p": 0.19908009199080093,
+  "base_net": 124347,
+  "new_trades": 5,
+  "dropped_base": 486,
+  "T1": {
+   "trades": 250,
+   "win": 0.78,
+   "net": 87789,
+   "net_1x": 98958,
+   "base_win": 0.5117,
+   "base_net": 85726,
+   "g65": true
+  },
+  "T2": {
+   "trades": 183,
+   "win": 0.694,
+   "net": 66650,
+   "net_1x": 74788,
+   "base_win": 0.4231,
+   "base_net": -3036,
+   "g65": true
+  },
+  "T3": {
+   "trades": 158,
+   "win": 0.7532,
+   "net": 41697,
+   "net_1x": 47980,
+   "base_win": 0.4753,
+   "base_net": 41657,
+   "g65": true
+  }
+ },
+ "F": {
+  "trades": 615,
+  "win": 0.748,
+  "net": 195975,
+  "net_1x": 222102,
+  "max_dd": 15525,
+  "base_max_dd": 66469,
+  "payoff": 0.629,
+  "be_win": 0.6137,
+  "pf": 1.868,
+  "p": 0.19058094190580943,
+  "base_net": 124347,
+  "new_trades": 5,
+  "dropped_base": 462,
+  "T1": {
+   "trades": 276,
+   "win": 0.7717,
+   "net": 90179,
+   "net_1x": 102015,
+   "base_win": 0.5117,
+   "base_net": 85726,
+   "g65": true
+  },
+  "T2": {
+   "trades": 181,
+   "win": 0.7072,
+   "net": 64100,
+   "net_1x": 72107,
+   "base_win": 0.4231,
+   "base_net": -3036,
+   "g65": true
+  },
+  "T3": {
+   "trades": 158,
+   "win": 0.7532,
+   "net": 41697,
+   "net_1x": 47980,
+   "base_win": 0.4753,
+   "base_net": 41657,
+   "g65": true
+  }
+ },
+ "A": {
+  "trades": 622,
+  "win": 0.7412,
+  "net": 195799,
+  "net_1x": 222347,
+  "max_dd": 16407,
+  "base_max_dd": 66469,
+  "payoff": 0.648,
+  "be_win": 0.6068,
+  "pf": 1.855,
+  "p": 0.19268073192680732,
+  "base_net": 124347,
+  "new_trades": 5,
+  "dropped_base": 455,
+  "T1": {
+   "trades": 269,
+   "win": 0.7732,
+   "net": 90902,
+   "net_1x": 102503,
+   "base_win": 0.5117,
+   "base_net": 85726,
+   "g65": true
+  },
+  "T2": {
+   "trades": 182,
+   "win": 0.7033,
+   "net": 63640,
+   "net_1x": 71771,
+   "base_win": 0.4231,
+   "base_net": -3036,
+   "g65": true
+  },
+  "T3": {
+   "trades": 171,
+   "win": 0.731,
+   "net": 41257,
+   "net_1x": 48073,
+   "base_win": 0.4753,
+   "base_net": 41657,
+   "g65": true
+  },
+  "agreement": {
+   "gate": 0.9694,
+   "skip": 0.9387,
+   "both": 0.9526,
+   "taken_same": 593,
+   "taken_only_frozen": 22,
+   "taken_only_phone": 29,
+   "candidates_t1_t3": 1077,
+   "model_parity_max_abs": 0.15572053293964216,
+   "fk_research_recomputed_max_abs": NaN,
+   "fk_research_recomputed_n": 922,
+   "phone_iv_vs_vendor_median_ratio": 1.0106,
+   "fk_missing_research": 0.3036,
+   "fk_missing_phone": 0.3259,
+   "row5_outside_three_strikes": 904,
+   "rows_phone": 1299
+  }
+ },
+ "F-STOP": {
+  "trades": 615,
+  "win": 0.748,
+  "net": 195975,
+  "net_1x": 222102,
+  "max_dd": 15525,
+  "base_max_dd": 66469,
+  "payoff": 0.629,
+  "be_win": 0.6137,
+  "pf": 1.868,
+  "p": 0.19058094190580943,
+  "base_net": 124347,
+  "new_trades": 5,
+  "dropped_base": 462,
+  "T1": {
+   "trades": 276,
+   "win": 0.7717,
+   "net": 90179,
+   "net_1x": 102015,
+   "base_win": 0.5117,
+   "base_net": 85726,
+   "g65": true
+  },
+  "T2": {
+   "trades": 181,
+   "win": 0.7072,
+   "net": 64100,
+   "net_1x": 72107,
+   "base_win": 0.4231,
+   "base_net": -3036,
+   "g65": true
+  },
+  "T3": {
+   "trades": 158,
+   "win": 0.7532,
+   "net": 41697,
+   "net_1x": 47980,
+   "base_win": 0.4753,
+   "base_net": 41657,
+   "g65": true
+  },
+  "stop_exits": 0
+ },
+ "A-STOP": {
+  "trades": 622,
+  "win": 0.7412,
+  "net": 195799,
+  "net_1x": 222347,
+  "max_dd": 16407,
+  "base_max_dd": 66469,
+  "payoff": 0.648,
+  "be_win": 0.6068,
+  "pf": 1.855,
+  "p": 0.19268073192680732,
+  "base_net": 124347,
+  "new_trades": 5,
+  "dropped_base": 455,
+  "T1": {
+   "trades": 269,
+   "win": 0.7732,
+   "net": 90902,
+   "net_1x": 102503,
+   "base_win": 0.5117,
+   "base_net": 85726,
+   "g65": true
+  },
+  "T2": {
+   "trades": 182,
+   "win": 0.7033,
+   "net": 63640,
+   "net_1x": 71771,
+   "base_win": 0.4231,
+   "base_net": -3036,
+   "g65": true
+  },
+  "T3": {
+   "trades": 171,
+   "win": 0.731,
+   "net": 41257,
+   "net_1x": 48073,
+   "base_win": 0.4753,
+   "base_net": 41657,
+   "g65": true
+  },
+  "stop_exits": 0
+ },
+ "C-STOP": {
+  "trades": 591,
+  "win": 0.7462,
+  "net": 196136,
+  "net_1x": 221726,
+  "max_dd": 24237,
+  "base_max_dd": 66469,
+  "payoff": 0.633,
+  "be_win": 0.6126,
+  "pf": 1.86,
+  "p": 0.19908009199080093,
+  "base_net": 124347,
+  "new_trades": 5,
+  "dropped_base": 486,
+  "T1": {
+   "trades": 250,
+   "win": 0.78,
+   "net": 87789,
+   "net_1x": 98958,
+   "base_win": 0.5117,
+   "base_net": 85726,
+   "g65": true
+  },
+  "T2": {
+   "trades": 183,
+   "win": 0.694,
+   "net": 66650,
+   "net_1x": 74788,
+   "base_win": 0.4231,
+   "base_net": -3036,
+   "g65": true
+  },
+  "T3": {
+   "trades": 158,
+   "win": 0.7532,
+   "net": 41697,
+   "net_1x": 47980,
+   "base_win": 0.4753,
+   "base_net": 41657,
+   "g65": true
+  },
+  "stop_exits": 0
+ },
+ "stop_effect": {
+  "candidates_reaching_minus80": 0,
+  "candidates": 1303,
+  "max_net_change_any_candidate": 0.0
+ },
+ "notes": {
+  "gate_T3": 0.8127798311860422,
+  "cut_T3": 0.37124351891599044,
+  "exit": "E3|lock 750/250 tgt none stop none time 30|1ITM|noix",
+  "frozen_in_sample": "T1 and T2 are in-sample for F / A: T3's gate threshold and model were fitted on trades before 23 Jun 2026; only T3 is out of sample"
+ }
+}

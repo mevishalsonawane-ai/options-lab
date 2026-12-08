@@ -1,0 +1,30 @@
+id: r203-donchian-grid
+title: 'R203: Donchian across timeframes and lookbacks (TF 1 - 30 minutes x N 10 - 55, a higher-timeframe filter, three exits; 324 fixed variants)'
+family: patterns-indicators
+date: '2026-11-30'
+doc: research/hunt/r203_donchian_grid/results/r203.json
+hypothesis: Some timeframe / lookback of R51's Donchian break (or a 5- or 3-minute break filtered by a 15 / 30 / 60-minute mid-line), under R51's own exits, a -40% / 30-minute hold or a timeframe-scaled time stop, is profitable at 2x cost on Aug 2021 - Dec 2024 and on 2025, with a stable neighbourhood, and beats the app's 5 / 20 cell
+data_version: R199 / R200 index minutes and R29 option tables (Drive lake, Aug 2021 - 13 Nov 2026); no data after 13 Nov 2026
+period:
+  design: 'no fitting: 324 fixed variants walked on 1 Aug 2021 - 31 Dec 2024 (design table written first, results/DESIGN_WRITTEN), then 2025 (confirm) for every variant'
+  holdout: '1 Jan - 13 Nov 2026 locked; read only for finalists; there were none, so it was not read (no results/HOLDOUT_READ)'
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index''s own TF-minute bars (09:15-anchored, one continuous series); buy the 1-ITM option (ATM as a check)'
+- 'G1: TF {1, 3, 5, 10, 15, 30} x N {10, 15, 20, 30, 40, 55}; G2: TF 5 or 3 x N x HTF {15, 30, 60} mid-line of N_H {10, 20} bars'
+- 'exits OWN (-15% / +30% / 30 min), X4 (-40% / 30 min), SCALED (-15% / +30% / 6 bars of the TF, capped at 15:15)'
+model_or_rule: 'fixed rules (PREREG.md + Amendment A); walk one open trade per index, at most 2 a side a day, 09:20 - 15:10, no expiry day, 1 lot; finalists need net > 0 at 2x on design and 2025, pooled day t >= 2 with BH q <= 0.10 over 324, stable neighbours, drawdown no worse than the app cell'
+settings: research/hunt/r203_donchian_grid/r203run.py
+prereg: research/hunt/r203_donchian_grid/PREREG.md
+variants_tried: 324
+results:
+  summary: 'No finalist (0 of 324). Every variant loses on design at 2x (best G1 TF 30 / N 55 / X4 -Rs 1.11 lakh; worst TF 1 / N 10 / OWN -Rs 10.6 lakh); no pooled day t above -0.64, no q below 1.0. 2025 is positive for 98 variants (mostly 5-minute N 30 - 55 and 15-minute cells, best G1 TF 15 / N 30 / X4 +Rs 1.80 lakh), but none is positive on design. The app cell 5 / 20 / OWN: design 7,297 trades, 39.0% won, -Rs 6.09 lakh, day t -4.75; 2025 3,293 trades, 44.8%, +Rs 2,626, t 0.02. Longer lookbacks and slower timeframes lose less, mostly by trading less; the HTF filter cuts design losses (fewer trades) but not the 2025 result. Parity: the 5 / 20 raw breaks equal R200''s 57,715 rows and its OWN / X4 nets to the rupee (32,766 rows to 2025).'
+  costs: R29 fills (next minute's open + 5 bps + 1 / 2 / 4 half-spread ticks by volume; stops 10 bps and twice the ticks) at 2x half-spread primary, 1x reported; obuy Costs("dated") charges; 1 lot at the dated lot size
+holdout_read: false
+verdict: rejected
+notes: 'Nothing beats 5 / 20 in a way that counts: all 324 lose money on Aug 2021 - Dec 2024. 2025 looks better for slower / longer cells, but 2025 alone is not a pass by the plan. The app''s own one-position-a-side walk (a check) is within Rs 6k of the plan''s one-per-index walk. Research only: nothing in the app changes.'

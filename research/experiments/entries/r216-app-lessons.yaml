@@ -1,0 +1,67 @@
+id: r216-app-lessons
+title: 'R216: the phone''s lessons as rules (time-of-day gates G1 - G3, premium floor G4, move floor G5, no-progress exit X1) on R51 V3, R72 combo, Liquidity K75'
+family: daily-filters
+date: '2026-12-02'
+doc: research/hunt/r216_app_lessons/visual/r216.html
+hypothesis: 'Boss, 2 Dec 2026 ("create a new session and try to use this learning, and find if anything is useful"): a rule built from the phone''s lessons bundle (research/app_lessons/2026-11-05,
+  13 Oct - 5 Nov 2026, 285 lessons) beats the strategy without it in net and keeps its win rate in every block (T1 Apr - Dec 2025, T2 Jan - Jun 2026, T3 Jul - 13 Nov 2026) at 2x, BH q <= 0.10 over
+  93 rows (60 variants + 33 earlier time-of-day rows), neighbours agreeing and walk-forward holding (1x every block and the unseen years), for each of Boss''s three final strategies. Lessons: R51
+  morning won more (L1), big moves at midday (L2), charges ate the gross (L5), no move in the trade (L6).'
+data_version: 'R214''s S0 (1-ITM) rows and prices (~/.cache/iraalgo/r214, rebuilt in this container from the Drive lake to R214 parity); index minutes from R186ext_nov''s cleaned day stores
+  (R215''s bars) and, after results/UNSEEN_READ, R211 U''s (2 Aug 2021 - 19 Nov 2024). No rule equals R214 S0 in every span to the rupee (T1-T3: 1,349 / Rs 2,97,102; 1,298 / Rs 13,58,343; 591 /
+  Rs 1,96,136) and R214''s S0 phones (A Rs 18,61,368, B Rs 17,02,266).'
+period:
+  design: 20 Nov 2024 - 13 Nov 2026 (pre-T1, T1, T2, T3), already read by R186 - R215
+  holdout: unseen 2 Aug 2021 - 19 Nov 2024, every variant applied once after results/UNSEEN_READ (2 Dec 2026)
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (each arm''s own break / sweep, unchanged). G1 - G3 the signal minute; G4 the trade''s own 1-ITM option''s last closed minute in er_sig-5 .. er_sig-1 x qty (context);
+  G5 the mean |bar return| of the index''s 12 closed bars before the signal bar, ranked strictly in its own trailing 120 (R215''s bars, signal timeframe); X1 on the option premium (r207sim''s
+  no-progress block)'
+model_or_rule: 'G1 er_sig < 75 (before 10:30; neighbours < 60, < 90); G2 75 <= er_sig < 255 ([60, 240), [90, 270)); G3 er_sig < 255 (< 240, < 270); G4 lot premium >= Rs 3,000 (2,000 / 4,000;
+  missing taken); G5 skip the lowest 20% (10 / 30; missing taken); X1 sell at ef+N-1 if no 1-minute high reached the fill x (1+g), N 15 g 5% (N 10 / 20, g 3% / 10%). 20 variants per strategy.
+  R51 / R72 skips take 0 lots, no re-walk; Liquidity skips leave the eligible set and are re-walked (X1 too, freeing the book earlier)'
+settings: research/hunt/r216_app_lessons/PREREG.md; R214 S0 prices (E's engines at R186 SLIP2 and 1x, dated charges, whole lots); R72 2/1 lots; Liquidity K75 re-walked
+prereg: research/hunt/r216_app_lessons/PREREG.md
+variants_tried: 60
+results:
+  summary: 'No variant meets the goal on any strategy; every q 1.00; 2 of 60 beat the no-rule T1-T3 net (R51 G3 Rs 3,05,444 and G3_0-270 Rs 2,99,861 vs Rs 2,97,102), neither in every block. T1-T3
+    at 2x (trades, win, net), no rule first: R51 V3 1,349 70.3% Rs 2,97,102; G1 927 74.3% Rs 2,92,137 (won T3 only); G2 359 62.7% Rs 13,306; G3 1,286 71.1% Rs 3,05,444 (lost T3, Rs 93,477 vs
+    97,973); G4 = no rule; G5 1,104 70.2% Rs 2,15,596; X1 1,349 62.1% Rs 2,37,427. R72 combo 1,298 73.0% Rs 13,58,343; G1 783 73.7% Rs 8,54,601; G2 326 75.5% Rs 3,63,420; G3 1,109 74.2% Rs
+    12,18,021; G4 = no rule; G5 1,055 73.3% Rs 10,68,945; X1 1,298 62.1% Rs 9,95,865. Liquidity K75 591 74.6% Rs 1,96,136; G1 470 75.7% Rs 1,20,121; G2 98 68.4% Rs 64,066; G3 566 74.4% Rs 1,80,949;
+    G4 = no rule; G5 492 74.6% Rs 1,78,480; X1 593 67.6% Rs 1,45,633. G4 never binds in the window (one R51 lot under Rs 4,000). Pre-T1 (R51 only): none 331 -Rs 50,781, G1 241 -Rs 33,170, G3
+    320 -Rs 50,823, X1 331 -Rs 20,161. L7 check (descriptive): gave back most of its best, old app exit 291 of 1,072 (27.2%), K75 125 of 591 (21.2%). Two phones (Apr 2025 - Nov 2026, best primary
+    by T1-T3 net = R51 G3, R72 / Liquidity G4 = no rule; none met the goal): A Rs 18,73,981 / B Rs 17,14,879 vs no rule A Rs 18,61,368 / B Rs 17,02,266, max DD Rs 84,708 vs Rs 93,059. Unseen
+    2021-24 (exit-only versions, read once): every version loses pooled (single years: no rule R72 +Rs 464 in 2023, Liquidity +Rs 3,366 in 2021); R51 none -Rs 4,90,384, G1 -3,22,783, G2 -1,42,024, G3 -4,64,807, G4 -5,05,661, G5 -3,69,036, X1 -4,60,559; R72 none -Rs 3,52,240,
+    G1 -2,50,444, G2 -47,741, G3 -2,98,185, G4 -3,78,691, G5 -2,45,837, X1 -2,84,024; Liquidity none -Rs 56,048, G1 -57,471, G2 -7,660, G3 -65,131, G4 -60,110, G5 -24,230, X1 -74,546. L8 (trap /
+    pull / bots'' consensus), L9 (order flow), L10 (the app''s regime) not testable on history.'
+  costs: R214 S0's prices - 2x primary R186 SLIP2 with levels at SLIP2; 1x SLIP1; dated Zerodha charges on the k-lot quantity; brokerage once per order
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'fail: no primary beats no rule in every block at 2x or 1x; T1-T3 2x / 1x: R51 V3 none Rs 2,97,102 / 3,45,389, G1 2,92,137 / 3,24,629, G3 3,05,444 / 3,50,849 (lost T3 at both); R72 combo
+    none 13,58,343 / 14,47,724, best G3 12,18,021 / 12,93,658; Liquidity K75 none 1,96,136 / 2,21,726, best G3 1,80,949 / 2,05,624 (G5 wins T2 and T3 at 2x and 1x, loses T1)'
+  walk_forward: 'fail: no fitted parameter, each block out-of-sample; 0 of 60 variants beat no rule in all of T1, T2, T3 (14 single block cells did); unseen 2021-24: every version loses pooled, the gates
+    lose less because they trade less (G1 kept 47% of R51''s trades); R51 G3, the in-sample best, lost Rs 4,64,807 vs Rs 4,90,384 and not in every year; X1 lost more on Liquidity'
+  monte_carlo: 'pass (measured; the risk moves little either way, no edge): T1-T3 day P&L, chance of touching half the start Rs 50k / Rs 1L: R51 V3 none 16.0% / 3.1%, G1 8.7% / 0.9%, G3 13.2% / 2.2%; R72 combo
+    none 23.6% / 8.7%, G3 26.0% / 9.4%; Liquidity K75 none 1.3% / 0.01%, G5 0.7% / 0.01%'
+  permutation: 'fail: paired one-sided day sign flip vs no rule (T1-T3) p 0.40 - 1.00 for all 60; 200 random-skip twins (same count per block; X1: the same count of open trades cut at ef+N-1):
+    R51 G1 net p 0.010 / win p 0.005 (beats a random skip of its size but not no rule), R51 G3 net p 0.065, Liquidity G2 net p 0.040 (loses to no rule by Rs 1,32,070); every other primary net p 0.18 -
+    1.00'
+  overfitting: 'fail: BH over 93 (60 here + 33 earlier R209 G / R211 G / R213 G time-of-day rows), every q 1.00 (bar 0.10); neighbours beating no rule on T1-T3: R51 G3 1 of 2 (G3_0-270), every other
+    primary 0 of its 2 - 4'
+  lookahead: 'pass: robust.scramble_guard on the decision, every input from the signal minute on (X1: from its decision minute) replaced by noise: 0 of 1,800 decisions changed (200 rows x G4 / G5 /
+    X1 x 3 strategies); G1 - G3 read er_sig only; test_r216.py 15 pass (time edges, premium window and scramble, move floor by hand plus a leaky control caught, X1 equals r207sim''s no-progress exit
+    on 6,000 simulated trades, no exit before the fill, R214 S0 parity)'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: no testable variant passes; nothing goes to the app. Proposed only (Boss decides): a log-only shadow record of the trap-guard, pull and bots''-consensus flags on every arm''s
+    entries, so L8 can be tested later'
+notes: 'Research only, nothing changed in the app. Earlier tests of the same ideas, cited not re-run: R209 G / R211 G / R213 G fixed time-of-day gates (33 rows, all failed, counted in BH); the phone''s
+  own LAB (app-lab-*): time-of-day momentum, no-progress exits and plain time stops all failed there too. The caches were rebuilt in this container from the Drive lake (R186ext_nov) through R195 ->
+  R214 with every committed parity assert passing; R211 U''s read-once ledger refused one rebuild step (its e209 unseen lock files), which only feeds a parity check R216 does not use; R198''s unseen
+  signals were rebuilt by calling its own init() / run_liq() without touching its read flag. X1 on R51''s pre-T1 block lost less (-Rs 20,161 vs -50,781), not a goal block.'

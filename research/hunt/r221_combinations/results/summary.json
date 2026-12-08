@@ -1,0 +1,102 @@
+{
+ "written": "2026-12-04T19:40:50+00:00",
+ "variants": 538,
+ "by_family": {
+  "A-raw": 270,
+  "A-bal": 108,
+  "B": 108,
+  "C-port": 4,
+  "C-vote": 36,
+  "D": 6,
+  "E": 6
+ },
+ "profitable_2x": 19,
+ "profitable_1x": 22,
+ "every_year_2x": 0,
+ "every_year_2x_by_family": {
+  "A-raw": 0,
+  "A-bal": 0,
+  "B": 0,
+  "C-port": 0,
+  "C-vote": 0,
+  "D": 0,
+  "E": 0
+ },
+ "profitable_2x_by_family": {
+  "A-raw": 15,
+  "A-bal": 0,
+  "B": 0,
+  "C-port": 0,
+  "C-vote": 4,
+  "D": 0,
+  "E": 0
+ },
+ "q_lt_010": 0,
+ "min_q": 1.0,
+ "min_p": 0.12288771122887711,
+ "ruin_lt_010": 14,
+ "zero_trade_variants": 1,
+ "years_profit_hist": {
+  "(5, 0)": 12,
+  "(5, 1)": 19,
+  "(5, 2)": 15,
+  "(5, 3)": 6,
+  "(6, 0)": 193,
+  "(6, 1)": 176,
+  "(6, 2)": 81,
+  "(6, 3)": 26,
+  "(6, 4)": 9,
+  "(6, 5)": 1
+ },
+ "wf_fixed_all_blocks": {
+  "A-raw": false,
+  "A-bal": false,
+  "B": false
+ },
+ "any_passed": false,
+ "lookahead": {
+  "pool": {
+   "checked": 24,
+   "changed": 0,
+   "tradable_only": true,
+   "diffs": [],
+   "features_checked": 24,
+   "features_changed": 0
+  },
+  "pool_every_day": {
+   "checked": 24,
+   "changed": 2,
+   "tradable_only": false,
+   "diffs": [
+    {
+     "und": "SENSEX",
+     "first_day": 738015,
+     "cut_day": 17,
+     "cut_row": 307,
+     "day_has_options": false,
+     "strategies_changed": [
+      "S105"
+     ]
+    },
+    {
+     "und": "SENSEX",
+     "first_day": 738015,
+     "cut_day": 17,
+     "cut_row": 307,
+     "day_has_options": false,
+     "strategies_changed": [
+      "S105"
+     ]
+    }
+   ],
+   "features_checked": 24,
+   "features_changed": 2
+  },
+  "cvote5": {
+   "checked": 24,
+   "changed": 0,
+   "tradable_only": true,
+   "diffs": []
+  }
+ }
+}

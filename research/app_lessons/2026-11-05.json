@@ -1,0 +1,7982 @@
+{
+ "app": "1.0.0",
+ "day": "2026-11-05",
+ "findings": [
+  {
+   "count": 8618,
+   "days": 18,
+   "kind": "OTHER",
+   "who": "order flow"
+  },
+  {
+   "count": 7200,
+   "days": 18,
+   "kind": "PULL",
+   "who": "trap guard"
+  },
+  {
+   "count": 4922,
+   "days": 13,
+   "kind": "CANDLE",
+   "who": "Candle agent"
+  },
+  {
+   "count": 1393,
+   "days": 18,
+   "kind": "STOP_HUNT",
+   "who": "trap guard"
+  },
+  {
+   "count": 731,
+   "days": 18,
+   "kind": "ABSORPTION",
+   "who": "trap guard"
+  },
+  {
+   "count": 513,
+   "days": 18,
+   "kind": "DATA_HEALTH",
+   "who": "trap guard"
+  },
+  {
+   "count": 501,
+   "days": 18,
+   "kind": "BREAK",
+   "who": "trap guard"
+  },
+  {
+   "count": 143,
+   "days": 18,
+   "kind": "DATA_HEALTH",
+   "who": "self-healing"
+  },
+  {
+   "count": 126,
+   "days": 18,
+   "kind": "BIG_MOVE",
+   "who": "move recorder"
+  },
+  {
+   "count": 108,
+   "days": 9,
+   "kind": "OTHER",
+   "who": "time machine"
+  },
+  {
+   "count": 61,
+   "days": 11,
+   "kind": "DATA_UNRELIABLE",
+   "who": "self-healing"
+  },
+  {
+   "count": 45,
+   "days": 15,
+   "kind": "OTHER",
+   "who": "trade manager · Order flow"
+  },
+  {
+   "count": 44,
+   "days": 14,
+   "kind": "OTHER",
+   "who": "trade manager · Bots"
+  },
+  {
+   "count": 43,
+   "days": 10,
+   "kind": "OTHER",
+   "who": "trade manager · VWAP"
+  },
+  {
+   "count": 38,
+   "days": 13,
+   "kind": "SWEEP",
+   "who": "Liquidity 15+5"
+  },
+  {
+   "count": 29,
+   "days": 15,
+   "kind": "OTHER",
+   "who": "trade manager"
+  },
+  {
+   "count": 24,
+   "days": 6,
+   "kind": "STOP_HIT",
+   "who": "Liquidity 15+5"
+  },
+  {
+   "count": 16,
+   "days": 16,
+   "kind": "OTHER",
+   "who": "Jarvis"
+  },
+  {
+   "count": 15,
+   "days": 2,
+   "kind": "BREAK",
+   "who": "ORB"
+  },
+  {
+   "count": 15,
+   "days": 15,
+   "kind": "OTHER",
+   "who": "Order review"
+  },
+  {
+   "count": 10,
+   "days": 3,
+   "kind": "OTHER",
+   "who": "trade manager · Delta"
+  },
+  {
+   "count": 9,
+   "days": 9,
+   "kind": "OTHER",
+   "who": "Jarvis's goals"
+  },
+  {
+   "count": 9,
+   "days": 5,
+   "kind": "OTHER",
+   "who": "trade manager · Traps"
+  },
+  {
+   "count": 7,
+   "days": 6,
+   "kind": "NEWS_WINDOW",
+   "who": "calendar"
+  },
+  {
+   "count": 7,
+   "days": 6,
+   "kind": "OTHER",
+   "who": "trade manager · Absorption"
+  },
+  {
+   "count": 7,
+   "days": 6,
+   "kind": "OTHER",
+   "who": "trade manager · self-review"
+  },
+  {
+   "count": 5,
+   "days": 5,
+   "kind": "OTHER",
+   "who": "Autopilot"
+  },
+  {
+   "count": 5,
+   "days": 1,
+   "kind": "STOP_HIT",
+   "who": "orb"
+  },
+  {
+   "count": 4,
+   "days": 1,
+   "kind": "TARGET_HIT",
+   "who": "orb"
+  },
+  {
+   "count": 2,
+   "days": 1,
+   "kind": "BREAK",
+   "who": "ORB Fresh"
+  },
+  {
+   "count": 2,
+   "days": 2,
+   "kind": "OTHER",
+   "who": "learning freeze"
+  },
+  {
+   "count": 1,
+   "days": 1,
+   "kind": "OTHER",
+   "who": "health tuner"
+  },
+  {
+   "count": 1,
+   "days": 1,
+   "kind": "OTHER",
+   "who": "Strategy lab · ORB"
+  },
+  {
+   "count": 1,
+   "days": 1,
+   "kind": "OTHER",
+   "who": "Strategy lab · ORB Fresh"
+  },
+  {
+   "count": 1,
+   "days": 1,
+   "kind": "OTHER",
+   "who": "trade manager · Price action"
+  }
+ ],
+ "forge": {
+  "forward": 0,
+  "paper": 0,
+  "passed": 0,
+  "proposed": 0,
+  "rejected": 480,
+  "retired": 0,
+  "skipped": 0,
+  "tried": 480
+ },
+ "ideas": [
+  {
+   "entry": "GAP_FADE",
+   "exit": "NO_PROGRESS",
+   "filters": [
+    "BUSY_ONLY"
+   ],
+   "gate_failed": "at least 40 trades",
+   "id": "F461",
+   "stage": "REJECTED",
+   "trades": 7,
+   "twin_p": 1.0,
+   "underlying": "BANKNIFTY",
+   "win_rate": 28.5714
+  },
+  {
+   "entry": "TIME_OF_DAY",
+   "exit": "FIXED",
+   "filters": [
+    "VIX_HIGH"
+   ],
+   "gate_failed": "at least 40 trades",
+   "id": "F462",
+   "stage": "REJECTED",
+   "trades": 20,
+   "twin_p": 1.0,
+   "underlying": "NIFTY",
+   "win_rate": 45.0
+  },
+  {
+   "entry": "ORB_BREAK",
+   "exit": "TIME_STOP",
+   "filters": [
+    "VIX_LOW"
+   ],
+   "gate_failed": "at least 40 trades",
+   "id": "F463",
+   "stage": "REJECTED",
+   "trades": 12,
+   "twin_p": 1.0,
+   "underlying": "NIFTY",
+   "win_rate": 33.3333
+  },
+  {
+   "entry": "PREV_DAY_BREAK",
+   "exit": "NO_PROGRESS",
+   "filters": [
+    "EXPIRY_ONLY"
+   ],
+   "gate_failed": "at least 40 trades",
+   "id": "F464",
+   "stage": "REJECTED",
+   "trades": 0,
+   "twin_p": 1.0,
+   "underlying": "BANKNIFTY",
+   "win_rate": 0.0
+  },
+  {
+   "entry": "SQUEEZE_BREAK",
+   "exit": "INDEX_LEVEL",
+   "filters": [],
+   "gate_failed": "net positive after costs",
+   "id": "F465",
+   "stage": "REJECTED",
+   "trades": 57,
+   "twin_p": 1.0,
+   "underlying": "NIFTY",
+   "win_rate": 21.0526
+  },
+  {
+   "entry": "LEVEL_SWEEP",
+   "exit": "INDEX_LEVEL",
+   "filters": [
+    "VIX_HIGH"
+   ],
+   "gate_failed": "at least 40 trades",
+   "id": "F466",
+   "stage": "REJECTED",
+   "trades": 13,
+   "twin_p": 1.0,
+   "underlying": "NIFTY",
+   "win_rate": 30.7692
+  },
+  {
+   "entry": "SQUEEZE_BREAK",
+   "exit": "FIXED",
+   "filters": [],
+   "gate_failed": "net positive after costs",
+   "id": "F467",
+   "stage": "REJECTED",
+   "trades": 50,
+   "twin_p": 1.0,
+   "underlying": "BANKNIFTY",
+   "win_rate": 32.0
+  },
+  {
+   "entry": "VIX_DIVERGENCE",
+   "exit": "NO_PROGRESS",
+   "filters": [
+    "VIX_HIGH"
+   ],
+   "gate_failed": "at least 40 trades",
+   "id": "F468",
+   "stage": "REJECTED",
+   "trades": 4,
+   "twin_p": 1.0,
+   "underlying": "BANKNIFTY",
+   "win_rate": 75.0
+  },
+  {
+   "entry": "LEVEL_SWEEP",
+   "exit": "FIXED",
+   "filters": [],
+   "gate_failed": "at least 40 trades",
+   "id": "F469",
+   "stage": "REJECTED",
+   "trades": 17,
+   "twin_p": 1.0,
+   "underlying": "BANKNIFTY",
+   "win_rate": 52.9412
+  },
+  {
+   "entry": "LEVEL_SWEEP",
+   "exit": "FIXED",
+   "filters": [],
+   "gate_failed": "beats its random twin (p < 0.05)",
+   "id": "F470",
+   "stage": "REJECTED",
+   "trades": 45,
+   "twin_p": 0.1426,
+   "underlying": "NIFTY",
+   "win_rate": 26.6667
+  },
+  {
+   "entry": "SQUEEZE_BREAK",
+   "exit": "INDEX_LEVEL",
+   "filters": [
+    "BUSY_ONLY"
+   ],
+   "gate_failed": "at least 40 trades",
+   "id": "F471",
+   "stage": "REJECTED",
+   "trades": 20,
+   "twin_p": 1.0,
+   "underlying": "NIFTY",
+   "win_rate": 30.0
+  },
+  {
+   "entry": "PREV_DAY_BREAK",
+   "exit": "FIXED",
+   "filters": [],
+   "gate_failed": "at least 40 trades",
+   "id": "F472",
+   "stage": "REJECTED",
+   "trades": 30,
+   "twin_p": 1.0,
+   "underlying": "NIFTY",
+   "win_rate": 16.6667
+  },
+  {
+   "entry": "VWAP_RECLAIM",
+   "exit": "TIME_STOP",
+   "filters": [],
+   "gate_failed": "net positive after costs",
+   "id": "F473",
+   "stage": "REJECTED",
+   "trades": 84,
+   "twin_p": 1.0,
+   "underlying": "BANKNIFTY",
+   "win_rate": 41.6667
+  },
+  {
+   "entry": "VIX_DIVERGENCE",
+   "exit": "FIXED",
+   "filters": [
+    "EXPIRY_ONLY"
+   ],
+   "gate_failed": "at least 40 trades",
+   "id": "F474",
+   "stage": "REJECTED",
+   "trades": 1,
+   "twin_p": 1.0,
+   "underlying": "NIFTY",
+   "win_rate": 0.0
+  },
+  {
+   "entry": "PREV_DAY_BREAK",
+   "exit": "INDEX_LEVEL",
+   "filters": [],
+   "gate_failed": "at least 40 trades",
+   "id": "F475",
+   "stage": "REJECTED",
+   "trades": 17,
+   "twin_p": 1.0,
+   "underlying": "NIFTY",
+   "win_rate": 11.7647
+  },
+  {
+   "entry": "VIX_DIVERGENCE",
+   "exit": "INDEX_LEVEL",
+   "filters": [
+    "VIX_HIGH"
+   ],
+   "gate_failed": "at least 40 trades",
+   "id": "F476",
+   "stage": "REJECTED",
+   "trades": 5,
+   "twin_p": 1.0,
+   "underlying": "NIFTY",
+   "win_rate": 0.0
+  },
+  {
+   "entry": "ORB_BREAK",
+   "exit": "NO_PROGRESS",
+   "filters": [
+    "QUIET_ONLY"
+   ],
+   "gate_failed": "at least 40 trades",
+   "id": "F477",
+   "stage": "REJECTED",
+   "trades": 8,
+   "twin_p": 1.0,
+   "underlying": "NIFTY",
+   "win_rate": 37.5
+  },
+  {
+   "entry": "PREV_DAY_BREAK",
+   "exit": "NO_PROGRESS",
+   "filters": [],
+   "gate_failed": "at least 40 trades",
+   "id": "F478",
+   "stage": "REJECTED",
+   "trades": 36,
+   "twin_p": 1.0,
+   "underlying": "NIFTY",
+   "win_rate": 27.7778
+  },
+  {
+   "entry": "GAP_FADE",
+   "exit": "NO_PROGRESS",
+   "filters": [],
+   "gate_failed": "at least 40 trades",
+   "id": "F479",
+   "stage": "REJECTED",
+   "trades": 28,
+   "twin_p": 1.0,
+   "underlying": "NIFTY",
+   "win_rate": 32.1429
+  },
+  {
+   "entry": "LEVEL_SWEEP",
+   "exit": "INDEX_LEVEL",
+   "filters": [],
+   "gate_failed": "at least 40 trades",
+   "id": "F480",
+   "stage": "REJECTED",
+   "trades": 23,
+   "twin_p": 1.0,
+   "underlying": "BANKNIFTY",
+   "win_rate": 39.1304
+  }
+ ],
+ "kind": "iraalgo-app-lessons",
+ "lessons": [
+  {
+   "agents": [
+    "the findings bus"
+   ],
+   "confidence": "weak",
+   "effect": -0.2143,
+   "first": "2026-10-12",
+   "hits": 2,
+   "id": "bots:against",
+   "kind": "",
+   "last": "2026-10-19",
+   "n": 7,
+   "name": "Trades taken against the bots' consensus",
+   "q": 1.0,
+   "rate": 0.2857,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "bots",
+    "consensus",
+    "findings"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the findings bus"
+   ],
+   "confidence": "building",
+   "effect": -0.1444,
+   "first": "2026-10-12",
+   "hits": 16,
+   "id": "bots:with",
+   "kind": "",
+   "last": "2026-11-05",
+   "n": 45,
+   "name": "Trades taken with the bots' consensus",
+   "q": 1.0,
+   "rate": 0.3556,
+   "sign": -1,
+   "status": "weakened",
+   "tags": [
+    "bots",
+    "consensus",
+    "findings"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-26",
+   "hits": 0,
+   "id": "candle:banknifty:15:doji",
+   "kind": "SNAPSHOT",
+   "last": "2026-10-26",
+   "n": 159,
+   "name": "Doji on BANKNIFTY 15m",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "doji",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:15:green",
+   "kind": "SNAPSHOT",
+   "last": "2026-10-28",
+   "n": 167,
+   "name": "Green candle on BANKNIFTY 15m",
+   "q": 0.0852,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "green",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:15:inside_bar",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 219,
+   "name": "Inside bar on BANKNIFTY 15m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "inside_bar",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:15:red",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-03",
+   "n": 193,
+   "name": "Red candle on BANKNIFTY 15m",
+   "q": 0.0059,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "red",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:bear_engulfing",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 374,
+   "name": "Bearish engulfing on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "bear_engulfing",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:big_upper_wick",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-03",
+   "n": 187,
+   "name": "Big head (long upper wick) on BANKNIFTY 5m",
+   "q": 0.0059,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "big_upper_wick",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:bull_engulfing",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 232,
+   "name": "Bullish engulfing on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "bull_engulfing",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:bull_harami",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 220,
+   "name": "Bullish harami on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "bull_harami",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:doji",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 558,
+   "name": "Doji on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "doji",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:fp_stop_run_down",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 210,
+   "name": "Stop run below the day's low on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "fp_stop_run_down",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:green",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 716,
+   "name": "Green candle on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "green",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:huge_range",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-04",
+   "n": 195,
+   "name": "Huge candle on BANKNIFTY 5m",
+   "q": 0.0031,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "huge_range",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:inside_bar",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 761,
+   "name": "Inside bar on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "inside_bar",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:marubozu_red",
+   "kind": "SNAPSHOT",
+   "last": "2026-10-29",
+   "n": 172,
+   "name": "Red marubozu (all body) on BANKNIFTY 5m",
+   "q": 0.044,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "marubozu_red",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:outside_bar",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 461,
+   "name": "Outside bar on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "outside_bar",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:red",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 770,
+   "name": "Red candle on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "red",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:small_both_wicks",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 280,
+   "name": "Small head and tail on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "small_both_wicks",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:spinning_top",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 644,
+   "name": "Spinning top on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "spinning_top",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:tiny_range",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 246,
+   "name": "Tiny candle on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "tiny_range",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:tweezer_bottom",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 240,
+   "name": "Tweezer bottom on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "tweezer_bottom",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:banknifty:5:tweezer_top",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 268,
+   "name": "Tweezer top on BANKNIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "banknifty",
+    "tweezer_top",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-11-04",
+   "hits": 0,
+   "id": "candle:crudeoil:5:green",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 223,
+   "name": "Green candle on CRUDEOIL 5m",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "crudeoil",
+    "green",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-30",
+   "hits": 0,
+   "id": "candle:crudeoil:5:inside_bar",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 277,
+   "name": "Inside bar on CRUDEOIL 5m",
+   "q": 0.1632,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "crudeoil",
+    "inside_bar",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-11-05",
+   "hits": 0,
+   "id": "candle:goldm:5:doji",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 226,
+   "name": "Doji on GOLDM 5m",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "goldm",
+    "doji",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-30",
+   "hits": 0,
+   "id": "candle:goldm:5:inside_bar",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 346,
+   "name": "Inside bar on GOLDM 5m",
+   "q": 0.1632,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "goldm",
+    "inside_bar",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-11-05",
+   "hits": 0,
+   "id": "candle:goldm:5:tiny_range",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 266,
+   "name": "Tiny candle on GOLDM 5m",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "goldm",
+    "tiny_range",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-27",
+   "hits": 0,
+   "id": "candle:naturalgas:5:inside_bar",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 416,
+   "name": "Inside bar on NATURALGAS 5m",
+   "q": 0.0231,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "naturalgas",
+    "inside_bar",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:15:green",
+   "kind": "SNAPSHOT",
+   "last": "2026-10-22",
+   "n": 152,
+   "name": "Green candle on NIFTY 15m",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "green",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:15:inside_bar",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 232,
+   "name": "Inside bar on NIFTY 15m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "inside_bar",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:15:red",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-04",
+   "n": 200,
+   "name": "Red candle on NIFTY 15m",
+   "q": 0.0031,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "red",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:bear_engulfing",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 442,
+   "name": "Bearish engulfing on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "bear_engulfing",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:big_body_red",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 223,
+   "name": "Big red body on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "big_body_red",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:big_lower_wick",
+   "kind": "SNAPSHOT",
+   "last": "2026-10-29",
+   "n": 173,
+   "name": "Big tail (long lower wick) on NIFTY 5m",
+   "q": 0.044,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "big_lower_wick",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-23",
+   "hits": 0,
+   "id": "candle:nifty:5:big_upper_wick",
+   "kind": "SNAPSHOT",
+   "last": "2026-10-23",
+   "n": 154,
+   "name": "Big head (long upper wick) on NIFTY 5m",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "big_upper_wick",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:bull_harami",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 250,
+   "name": "Bullish harami on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "bull_harami",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:doji",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 495,
+   "name": "Doji on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "doji",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:fp_stop_run_down",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 258,
+   "name": "Stop run below the day's low on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "fp_stop_run_down",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:green",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 765,
+   "name": "Green candle on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "green",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:huge_range",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-03",
+   "n": 194,
+   "name": "Huge candle on NIFTY 5m",
+   "q": 0.0059,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "huge_range",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:inside_bar",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 696,
+   "name": "Inside bar on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "inside_bar",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:marubozu_red",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 235,
+   "name": "Red marubozu (all body) on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "marubozu_red",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:outside_bar",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 491,
+   "name": "Outside bar on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "outside_bar",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:red",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 786,
+   "name": "Red candle on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "red",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:small_both_wicks",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 342,
+   "name": "Small head and tail on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "small_both_wicks",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:spinning_top",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 577,
+   "name": "Spinning top on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "spinning_top",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:tiny_range",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 276,
+   "name": "Tiny candle on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "tiny_range",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:tweezer_bottom",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 219,
+   "name": "Tweezer bottom on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "tweezer_bottom",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-21",
+   "hits": 0,
+   "id": "candle:nifty:5:tweezer_top",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 213,
+   "name": "Tweezer top on NIFTY 5m",
+   "q": 0.0016,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "nifty",
+    "tweezer_top",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-29",
+   "hits": 0,
+   "id": "candle:silverm:5:inside_bar",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 304,
+   "name": "Inside bar on SILVERM 5m",
+   "q": 0.0852,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "silverm",
+    "inside_bar",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-11-04",
+   "hits": 0,
+   "id": "candle:silverm:5:red",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 232,
+   "name": "Red candle on SILVERM 5m",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "silverm",
+    "red",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the Candle agent"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-11-04",
+   "hits": 0,
+   "id": "candle:silverm:5:tiny_range",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 218,
+   "name": "Tiny candle on SILVERM 5m",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "candles",
+    "silverm",
+    "tiny_range",
+    "candle"
+   ],
+   "topic": "CANDLES"
+  },
+  {
+   "agents": [
+    "the self-review"
+   ],
+   "confidence": "strong",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "drift:liquidity:paper",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 32,
+   "name": "Liquidity 15+5 (paper)",
+   "q": 0.0006,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "confirmed",
+   "tags": [
+    "liquidity",
+    "15",
+    "health",
+    "backtest"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the slippage record"
+   ],
+   "confidence": "building",
+   "effect": -0.3462,
+   "first": "2026-11-02",
+   "hits": 2,
+   "id": "exec:fills:arms_(live):banknifty",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 13,
+   "name": "Arms (live)'s fills on BANKNIFTY",
+   "q": 1.0,
+   "rate": 0.1538,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "fills",
+    "banknifty",
+    "arms (live)",
+    "execution",
+    "costs"
+   ],
+   "topic": "EXECUTION"
+  },
+  {
+   "agents": [
+    "the slippage record"
+   ],
+   "confidence": "weak",
+   "effect": -0.25,
+   "first": "2026-11-02",
+   "hits": 1,
+   "id": "exec:fills:arms_(live):finnifty",
+   "kind": "RATE",
+   "last": "2026-11-04",
+   "n": 4,
+   "name": "Arms (live)'s fills on FINNIFTY",
+   "q": 1.0,
+   "rate": 0.25,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "fills",
+    "finnifty",
+    "arms (live)",
+    "execution",
+    "costs"
+   ],
+   "topic": "EXECUTION"
+  },
+  {
+   "agents": [
+    "the slippage record"
+   ],
+   "confidence": "weak",
+   "effect": -0.3,
+   "first": "2026-11-02",
+   "hits": 1,
+   "id": "exec:fills:arms_(live):midcpnifty",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 5,
+   "name": "Arms (live)'s fills on MIDCPNIFTY",
+   "q": 1.0,
+   "rate": 0.2,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "fills",
+    "midcpnifty",
+    "arms (live)",
+    "execution",
+    "costs"
+   ],
+   "topic": "EXECUTION"
+  },
+  {
+   "agents": [
+    "the slippage record"
+   ],
+   "confidence": "building",
+   "effect": -0.2143,
+   "first": "2026-11-02",
+   "hits": 4,
+   "id": "exec:fills:arms_(live):nifty",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 14,
+   "name": "Arms (live)'s fills on NIFTY",
+   "q": 1.0,
+   "rate": 0.2857,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "fills",
+    "nifty",
+    "arms (live)",
+    "execution",
+    "costs"
+   ],
+   "topic": "EXECUTION"
+  },
+  {
+   "agents": [
+    "the slippage record"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-11-04",
+   "hits": 0,
+   "id": "exec:fills:manual:nifty",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 2,
+   "name": "Manual's fills on NIFTY",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "fills",
+    "nifty",
+    "manual",
+    "execution",
+    "costs"
+   ],
+   "topic": "EXECUTION"
+  },
+  {
+   "agents": [
+    "the Liquidity paper test"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-15",
+   "hits": 0,
+   "id": "exec:spread:liquidity:banknifty",
+   "kind": "RATE",
+   "last": "2026-11-03",
+   "n": 6,
+   "name": "Liquidity's signal-time spread on BANKNIFTY",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "spread",
+    "banknifty",
+    "liquidity",
+    "execution",
+    "costs"
+   ],
+   "topic": "EXECUTION"
+  },
+  {
+   "agents": [
+    "the Liquidity paper test"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-30",
+   "hits": 0,
+   "id": "exec:spread:liquidity:midcpnifty",
+   "kind": "RATE",
+   "last": "2026-10-30",
+   "n": 1,
+   "name": "Liquidity's signal-time spread on MIDCPNIFTY",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "spread",
+    "midcpnifty",
+    "liquidity",
+    "execution",
+    "costs"
+   ],
+   "topic": "EXECUTION"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": -0.3,
+   "first": "2026-10-15",
+   "hits": 1,
+   "id": "flow:liquidity:banknifty:against",
+   "kind": "",
+   "last": "2026-10-30",
+   "n": 5,
+   "name": "Liquidity 15+5 BankNifty trades taken against the order flow",
+   "q": 1.0,
+   "rate": 0.2,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "liquidity",
+    "15",
+    "banknifty",
+    "flow",
+    "against"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-28",
+   "hits": 2,
+   "id": "flow:liquidity:banknifty:with",
+   "kind": "",
+   "last": "2026-10-29",
+   "n": 2,
+   "name": "Liquidity 15+5 BankNifty trades taken with the order flow",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "liquidity",
+    "15",
+    "banknifty",
+    "flow",
+    "with"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": -0.2143,
+   "first": "2026-10-16",
+   "hits": 2,
+   "id": "flow:liquidity:finnifty:against",
+   "kind": "",
+   "last": "2026-10-29",
+   "n": 7,
+   "name": "Liquidity 15+5 FinNifty trades taken against the order flow",
+   "q": 1.0,
+   "rate": 0.2857,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "liquidity",
+    "15",
+    "finnifty",
+    "flow",
+    "against"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": -0.125,
+   "first": "2026-10-13",
+   "hits": 3,
+   "id": "flow:liquidity:midcpnifty:against",
+   "kind": "",
+   "last": "2026-10-22",
+   "n": 8,
+   "name": "Liquidity 15+5 Midcap Nifty trades taken against the order flow",
+   "q": 1.0,
+   "rate": 0.375,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "liquidity",
+    "15",
+    "midcap",
+    "nifty",
+    "flow",
+    "against"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": 0.0,
+   "first": "2026-10-13",
+   "hits": 1,
+   "id": "flow:mcx_ng_eve:against",
+   "kind": "",
+   "last": "2026-10-14",
+   "n": 2,
+   "name": "MCX natural gas evening trades taken against the order flow",
+   "q": 1.0,
+   "rate": 0.5,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "natural",
+    "gas",
+    "evening",
+    "mcx_ng_eve",
+    "flow",
+    "against"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": -0.1667,
+   "first": "2026-10-12",
+   "hits": 1,
+   "id": "flow:mcx_ng_eve:with",
+   "kind": "",
+   "last": "2026-10-21",
+   "n": 3,
+   "name": "MCX natural gas evening trades taken with the order flow",
+   "q": 1.0,
+   "rate": 0.3333,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "natural",
+    "gas",
+    "evening",
+    "mcx_ng_eve",
+    "flow",
+    "with"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "flow:mcx_silverm_am:against",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "MCX silver morning call trades taken against the order flow",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "silver",
+    "morning",
+    "call",
+    "mcx_silverm_am",
+    "flow",
+    "against"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "flow:mcx_silverm_am:with",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "MCX silver morning call trades taken with the order flow",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "silver",
+    "morning",
+    "call",
+    "mcx_silverm_am",
+    "flow",
+    "with"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": -0.125,
+   "first": "2026-10-19",
+   "hits": 3,
+   "id": "flow:mcx_us_silver:against",
+   "kind": "",
+   "last": "2026-11-05",
+   "n": 8,
+   "name": "MCX US-night silver trades taken against the order flow",
+   "q": 1.0,
+   "rate": 0.375,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "us",
+    "night",
+    "silver",
+    "mcx_us_silver",
+    "flow",
+    "against"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": -0.1667,
+   "first": "2026-10-26",
+   "hits": 1,
+   "id": "flow:mcx_us_silver:with",
+   "kind": "",
+   "last": "2026-11-04",
+   "n": 3,
+   "name": "MCX US-night silver trades taken with the order flow",
+   "q": 1.0,
+   "rate": 0.3333,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "us",
+    "night",
+    "silver",
+    "mcx_us_silver",
+    "flow",
+    "with"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "building",
+   "effect": 0.0,
+   "first": "2026-10-12",
+   "hits": 6,
+   "id": "flow:orb:against",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 12,
+   "name": "ORB trades taken against the order flow",
+   "q": 1.0,
+   "rate": 0.5,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "flow",
+    "against"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": -0.1667,
+   "first": "2026-10-12",
+   "hits": 1,
+   "id": "flow:orb:with",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 3,
+   "name": "ORB trades taken with the order flow",
+   "q": 1.0,
+   "rate": 0.3333,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "flow",
+    "with"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-12",
+   "hits": 1,
+   "id": "flow:orb_fresh:against",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "ORB Fresh trades taken against the order flow",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "fresh",
+    "orb_fresh",
+    "flow",
+    "against"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": -0.25,
+   "first": "2026-10-12",
+   "hits": 1,
+   "id": "flow:pine:against",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 4,
+   "name": "Pine auto-trade arms trades taken against the order flow",
+   "q": 1.0,
+   "rate": 0.25,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "pine",
+    "auto",
+    "trade",
+    "arms",
+    "flow",
+    "against"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-15",
+   "hits": 1,
+   "id": "flow:pine:with",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 1,
+   "name": "Pine auto-trade arms trades taken with the order flow",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "pine",
+    "auto",
+    "trade",
+    "arms",
+    "flow",
+    "with"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the order flow"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "flow:solo:against",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 2,
+   "name": "Jarvis Solo trades taken against the order flow",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "jarvis",
+    "solo",
+    "flow",
+    "against"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "self-healing",
+    "the findings bus"
+   ],
+   "confidence": "building",
+   "effect": 0.4474,
+   "first": "2026-10-12",
+   "hits": 18,
+   "id": "health:data",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 19,
+   "name": "The market data",
+   "q": 0.0,
+   "rate": 0.9474,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "data",
+    "feed",
+    "feeds",
+    "health",
+    "stream"
+   ],
+   "topic": "DATA_HEALTH"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "strong",
+   "effect": -0.5,
+   "first": "2026-10-11",
+   "hits": 0,
+   "id": "lab:block:entry:gap_fade",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 73,
+   "name": "Ideas using gap fade",
+   "q": 0.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "gap",
+    "fade",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "strong",
+   "effect": -0.5,
+   "first": "2026-10-11",
+   "hits": 0,
+   "id": "lab:block:entry:level_sweep",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 49,
+   "name": "Ideas using liquidity level sweep",
+   "q": 0.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "liquidity",
+    "level",
+    "sweep",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-11",
+   "hits": 0,
+   "id": "lab:block:entry:oi_buildup",
+   "kind": "RATE",
+   "last": "2026-10-14",
+   "n": 11,
+   "name": "Ideas using OI build-up",
+   "q": 0.0032,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "build-up",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "strong",
+   "effect": -0.5,
+   "first": "2026-10-11",
+   "hits": 0,
+   "id": "lab:block:entry:orb_break",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 47,
+   "name": "Ideas using ORB break",
+   "q": 0.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "orb",
+    "break",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "strong",
+   "effect": -0.5,
+   "first": "2026-10-11",
+   "hits": 0,
+   "id": "lab:block:entry:prev_day_break",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 71,
+   "name": "Ideas using previous day high/low break",
+   "q": 0.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "previous",
+    "day",
+    "high/low",
+    "break",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "strong",
+   "effect": -0.5,
+   "first": "2026-10-11",
+   "hits": 0,
+   "id": "lab:block:entry:squeeze_break",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 76,
+   "name": "Ideas using range compression then expansion",
+   "q": 0.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "range",
+    "compression",
+    "then",
+    "expansion",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "strong",
+   "effect": -0.5,
+   "first": "2026-10-11",
+   "hits": 0,
+   "id": "lab:block:entry:time_of_day",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 56,
+   "name": "Ideas using time-of-day momentum",
+   "q": 0.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "time-of-day",
+    "momentum",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "strong",
+   "effect": -0.5,
+   "first": "2026-10-11",
+   "hits": 0,
+   "id": "lab:block:entry:vix_divergence",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 42,
+   "name": "Ideas using VIX divergence",
+   "q": 0.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "vix",
+    "divergence",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "strong",
+   "effect": -0.5,
+   "first": "2026-10-11",
+   "hits": 0,
+   "id": "lab:block:entry:vwap_reclaim",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 55,
+   "name": "Ideas using VWAP reclaim",
+   "q": 0.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "vwap",
+    "reclaim",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "strong",
+   "effect": -0.5,
+   "first": "2026-10-11",
+   "hits": 0,
+   "id": "lab:block:exit:fixed",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 119,
+   "name": "Ideas using fixed premium stop and target",
+   "q": 0.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "fixed",
+    "premium",
+    "stop",
+    "and",
+    "target",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "strong",
+   "effect": -0.5,
+   "first": "2026-10-11",
+   "hits": 0,
+   "id": "lab:block:exit:index_level",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 123,
+   "name": "Ideas using an index-level exit",
+   "q": 0.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "index-level",
+    "exit",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "strong",
+   "effect": -0.5,
+   "first": "2026-10-11",
+   "hits": 0,
+   "id": "lab:block:exit:no_progress",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 126,
+   "name": "Ideas using the no-progress exit",
+   "q": 0.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "the",
+    "no-progress",
+    "exit",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "strong",
+   "effect": -0.5,
+   "first": "2026-10-11",
+   "hits": 0,
+   "id": "lab:block:exit:time_stop",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 112,
+   "name": "Ideas using a time stop",
+   "q": 0.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "time",
+    "stop",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "lab:param:liquidity:lock:higher",
+   "kind": "RATE",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "Liquidity 15+5 with a higher profit lock",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "liquidity",
+    "variant",
+    "lock",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "lab:param:orb:buffer:higher",
+   "kind": "RATE",
+   "last": "2026-10-14",
+   "n": 3,
+   "name": "ORB with a higher breakout buffer",
+   "q": 0.43,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "variant",
+    "buffer",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "lab:param:orb:or:lower",
+   "kind": "RATE",
+   "last": "2026-10-16",
+   "n": 4,
+   "name": "ORB with a lower opening range",
+   "q": 0.2829,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "variant",
+    "or",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb:sidecap:higher",
+   "kind": "RATE",
+   "last": "2026-10-16",
+   "n": 4,
+   "name": "ORB with a higher entries a side a day",
+   "q": 0.2829,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "variant",
+    "sidecap",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb:sidecap:lower",
+   "kind": "RATE",
+   "last": "2026-10-19",
+   "n": 3,
+   "name": "ORB with a lower entries a side a day",
+   "q": 0.43,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "variant",
+    "sidecap",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "lab:param:orb:stoppts:tighter",
+   "kind": "RATE",
+   "last": "2026-10-12",
+   "n": 2,
+   "name": "ORB with a tighter stop",
+   "q": 0.6515,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "variant",
+    "stoppts",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb:targetpts:higher",
+   "kind": "RATE",
+   "last": "2026-10-14",
+   "n": 2,
+   "name": "ORB with a higher target",
+   "q": 0.6515,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "variant",
+    "targetpts",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb:targetpts:lower",
+   "kind": "RATE",
+   "last": "2026-10-21",
+   "n": 2,
+   "name": "ORB with a lower target",
+   "q": 0.6515,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "variant",
+    "targetpts",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "lab:param:orb:until:higher",
+   "kind": "RATE",
+   "last": "2026-10-14",
+   "n": 3,
+   "name": "ORB with a higher last entry",
+   "q": 0.43,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "variant",
+    "until",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb:until:lower",
+   "kind": "RATE",
+   "last": "2026-10-21",
+   "n": 4,
+   "name": "ORB with a lower last entry",
+   "q": 0.2829,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "variant",
+    "until",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb_fresh:buffer:higher",
+   "kind": "RATE",
+   "last": "2026-10-13",
+   "n": 1,
+   "name": "ORB Fresh with a higher breakout buffer",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_fresh",
+    "variant",
+    "buffer",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-15",
+   "hits": 0,
+   "id": "lab:param:orb_fresh:or:higher",
+   "kind": "RATE",
+   "last": "2026-10-15",
+   "n": 1,
+   "name": "ORB Fresh with a higher opening range",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_fresh",
+    "variant",
+    "or",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "lab:param:orb_fresh:or:lower",
+   "kind": "RATE",
+   "last": "2026-10-15",
+   "n": 3,
+   "name": "ORB Fresh with a lower opening range",
+   "q": 0.43,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_fresh",
+    "variant",
+    "or",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb_fresh:sidecap:higher",
+   "kind": "RATE",
+   "last": "2026-10-15",
+   "n": 2,
+   "name": "ORB Fresh with a higher entries a side a day",
+   "q": 0.6515,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_fresh",
+    "variant",
+    "sidecap",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb_fresh:sidecap:lower",
+   "kind": "RATE",
+   "last": "2026-10-15",
+   "n": 2,
+   "name": "ORB Fresh with a lower entries a side a day",
+   "q": 0.6515,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_fresh",
+    "variant",
+    "sidecap",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb_fresh:stoppts:tighter",
+   "kind": "RATE",
+   "last": "2026-10-13",
+   "n": 1,
+   "name": "ORB Fresh with a tighter stop",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_fresh",
+    "variant",
+    "stoppts",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "lab:param:orb_fresh:targetpts:higher",
+   "kind": "RATE",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "ORB Fresh with a higher target",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_fresh",
+    "variant",
+    "targetpts",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb_fresh:targetpts:lower",
+   "kind": "RATE",
+   "last": "2026-10-13",
+   "n": 1,
+   "name": "ORB Fresh with a lower target",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_fresh",
+    "variant",
+    "targetpts",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "lab:param:orb_fresh:until:higher",
+   "kind": "RATE",
+   "last": "2026-10-13",
+   "n": 2,
+   "name": "ORB Fresh with a higher last entry",
+   "q": 0.6515,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_fresh",
+    "variant",
+    "until",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "lab:param:orb_fresh:until:lower",
+   "kind": "RATE",
+   "last": "2026-10-13",
+   "n": 3,
+   "name": "ORB Fresh with a lower last entry",
+   "q": 0.43,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_fresh",
+    "variant",
+    "until",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb_sweep:stoppts:tighter",
+   "kind": "RATE",
+   "last": "2026-10-21",
+   "n": 4,
+   "name": "ORB Sweep with a tighter stop",
+   "q": 0.2829,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_sweep",
+    "variant",
+    "stoppts",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb_sweep:targetpts:higher",
+   "kind": "RATE",
+   "last": "2026-10-16",
+   "n": 2,
+   "name": "ORB Sweep with a higher target",
+   "q": 0.6515,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_sweep",
+    "variant",
+    "targetpts",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb_sweep:targetpts:lower",
+   "kind": "RATE",
+   "last": "2026-10-15",
+   "n": 3,
+   "name": "ORB Sweep with a lower target",
+   "q": 0.43,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_sweep",
+    "variant",
+    "targetpts",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:orb_sweep:until:lower",
+   "kind": "RATE",
+   "last": "2026-10-16",
+   "n": 4,
+   "name": "ORB Sweep with a lower last entry",
+   "q": 0.2829,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb_sweep",
+    "variant",
+    "until",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-15",
+   "hits": 0,
+   "id": "lab:param:range_fade:edge:higher",
+   "kind": "RATE",
+   "last": "2026-10-15",
+   "n": 1,
+   "name": "Range Fade with a higher edge of the range",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "range_fade",
+    "variant",
+    "edge",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:range_fade:stoppts:tighter",
+   "kind": "RATE",
+   "last": "2026-10-19",
+   "n": 4,
+   "name": "Range Fade with a tighter stop",
+   "q": 0.2829,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "range_fade",
+    "variant",
+    "stoppts",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:range_fade:targetpts:higher",
+   "kind": "RATE",
+   "last": "2026-10-13",
+   "n": 1,
+   "name": "Range Fade with a higher target",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "range_fade",
+    "variant",
+    "targetpts",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-16",
+   "hits": 0,
+   "id": "lab:param:range_fade:targetpts:lower",
+   "kind": "RATE",
+   "last": "2026-10-19",
+   "n": 2,
+   "name": "Range Fade with a lower target",
+   "q": 0.6515,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "range_fade",
+    "variant",
+    "targetpts",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-15",
+   "hits": 0,
+   "id": "lab:param:range_fade:until:higher",
+   "kind": "RATE",
+   "last": "2026-10-15",
+   "n": 1,
+   "name": "Range Fade with a higher last entry",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "range_fade",
+    "variant",
+    "until",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the strategy lab"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "lab:param:range_fade:until:lower",
+   "kind": "RATE",
+   "last": "2026-10-13",
+   "n": 1,
+   "name": "Range Fade with a lower last entry",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "range_fade",
+    "variant",
+    "until",
+    "lab",
+    "forge"
+   ],
+   "topic": "LAB"
+  },
+  {
+   "agents": [
+    "the trade manager"
+   ],
+   "confidence": "weak",
+   "effect": 0.25,
+   "first": "2026-10-12",
+   "hits": 3,
+   "id": "mgr:mcx-eve",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 4,
+   "name": "The trade manager on MCX evening",
+   "q": 1.0,
+   "rate": 0.75,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "evening",
+    "mcx-eve",
+    "manager"
+   ],
+   "topic": "MANAGER"
+  },
+  {
+   "agents": [
+    "the trade manager"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-12",
+   "hits": 2,
+   "id": "mgr:mcx-morning",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 2,
+   "name": "The trade manager on MCX morning",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "morning",
+    "mcx-morning",
+    "manager"
+   ],
+   "topic": "MANAGER"
+  },
+  {
+   "agents": [
+    "the trade manager"
+   ],
+   "confidence": "weak",
+   "effect": 0.1667,
+   "first": "2026-10-14",
+   "hits": 2,
+   "id": "mgr:night",
+   "kind": "",
+   "last": "2026-10-16",
+   "n": 3,
+   "name": "The trade manager on Night (R3)",
+   "q": 1.0,
+   "rate": 0.6667,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "night",
+    "r3",
+    "manager"
+   ],
+   "topic": "MANAGER"
+  },
+  {
+   "agents": [
+    "the trade manager"
+   ],
+   "confidence": "weak",
+   "effect": 0.0,
+   "first": "2026-10-12",
+   "hits": 1,
+   "id": "mgr:orb",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 2,
+   "name": "The trade manager on ORB",
+   "q": 1.0,
+   "rate": 0.5,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "manager"
+   ],
+   "topic": "MANAGER"
+  },
+  {
+   "agents": [
+    "the trade manager"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-12",
+   "hits": 1,
+   "id": "mgr:orb_fresh",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "The trade manager on ORB Fresh",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "fresh",
+    "orb_fresh",
+    "manager"
+   ],
+   "topic": "MANAGER"
+  },
+  {
+   "agents": [
+    "the trade manager"
+   ],
+   "confidence": "weak",
+   "effect": 0.1,
+   "first": "2026-10-12",
+   "hits": 3,
+   "id": "mgr:pine",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 5,
+   "name": "The trade manager on Pine",
+   "q": 1.0,
+   "rate": 0.6,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "pine",
+    "manager"
+   ],
+   "topic": "MANAGER"
+  },
+  {
+   "agents": [
+    "the trade manager"
+   ],
+   "confidence": "building",
+   "effect": 0.0,
+   "first": "2026-10-22",
+   "hits": 5,
+   "id": "mgr:silver-night",
+   "kind": "",
+   "last": "2026-11-05",
+   "n": 10,
+   "name": "The trade manager on US-night silver",
+   "q": 1.0,
+   "rate": 0.5,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "us",
+    "night",
+    "silver",
+    "silver-night",
+    "manager"
+   ],
+   "topic": "MANAGER"
+  },
+  {
+   "agents": [
+    "the trade manager"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "mgr:solo",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "The trade manager on Solo",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "solo",
+    "manager"
+   ],
+   "topic": "MANAGER"
+  },
+  {
+   "agents": [
+    "the move recorder"
+   ],
+   "confidence": "strong",
+   "effect": -0.2778,
+   "first": "2026-10-12",
+   "hits": 28,
+   "id": "moves:afternoon",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 126,
+   "name": "Big moves in the afternoon (13:30-15:40)",
+   "q": 0.0012,
+   "rate": 0.2222,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "moves",
+    "big",
+    "afternoon"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the move recorder"
+   ],
+   "confidence": "strong",
+   "effect": 0.0317,
+   "first": "2026-10-12",
+   "hits": 67,
+   "id": "moves:midday",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 126,
+   "name": "Big moves at midday (10:30-13:30)",
+   "q": 0.0103,
+   "rate": 0.5317,
+   "sign": 1,
+   "status": "confirmed",
+   "tags": [
+    "moves",
+    "big",
+    "midday"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the move recorder"
+   ],
+   "confidence": "strong",
+   "effect": -0.254,
+   "first": "2026-10-12",
+   "hits": 31,
+   "id": "moves:morning",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 126,
+   "name": "Big moves in the morning (before 10:30)",
+   "q": 0.0016,
+   "rate": 0.246,
+   "sign": -1,
+   "status": "confirmed",
+   "tags": [
+    "moves",
+    "big",
+    "morning"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the order review"
+   ],
+   "confidence": "building",
+   "effect": 0.5,
+   "first": "2026-10-13",
+   "hits": 27,
+   "id": "order:app:paper:err",
+   "kind": "RATE",
+   "last": "2026-11-03",
+   "n": 27,
+   "name": "App (paper): errors in the app's diary",
+   "q": 0.0,
+   "rate": 1.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orders",
+    "order",
+    "review",
+    "flaws",
+    "execution",
+    "paper",
+    "app"
+   ],
+   "topic": "ORDERS"
+  },
+  {
+   "agents": [
+    "the order review"
+   ],
+   "confidence": "building",
+   "effect": 0.5,
+   "first": "2026-11-02",
+   "hits": 14,
+   "id": "order:arms_live:live:rej",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 14,
+   "name": "Arms (live) (live): order rejected",
+   "q": 0.0,
+   "rate": 1.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orders",
+    "order",
+    "review",
+    "flaws",
+    "execution",
+    "live",
+    "arms"
+   ],
+   "topic": "ORDERS"
+  },
+  {
+   "agents": [
+    "the order review"
+   ],
+   "confidence": "weak",
+   "effect": 0.3333,
+   "first": "2026-10-15",
+   "hits": 5,
+   "id": "order:iraalgo_android:paper:can",
+   "kind": "RATE",
+   "last": "2026-10-30",
+   "n": 6,
+   "name": "IraAlgo-Android (paper): entry cancelled unfilled",
+   "q": 0.005,
+   "rate": 0.8333,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orders",
+    "order",
+    "review",
+    "flaws",
+    "execution",
+    "paper",
+    "iraalgo",
+    "android"
+   ],
+   "topic": "ORDERS"
+  },
+  {
+   "agents": [
+    "the order review"
+   ],
+   "confidence": "strong",
+   "effect": -0.4333,
+   "first": "2026-10-13",
+   "hits": 4,
+   "id": "order:liquidity_15_5:paper:early",
+   "kind": "RATE",
+   "last": "2026-10-30",
+   "n": 60,
+   "name": "Liquidity 15+5 (paper): exited early: price went much further",
+   "q": 0.0253,
+   "rate": 0.0667,
+   "sign": 1,
+   "status": "confirmed",
+   "tags": [
+    "orders",
+    "order",
+    "review",
+    "flaws",
+    "outcome",
+    "paper",
+    "liquidity",
+    "15+5"
+   ],
+   "topic": "ORDERS"
+  },
+  {
+   "agents": [
+    "the order review"
+   ],
+   "confidence": "building",
+   "effect": -0.4268,
+   "first": "2026-10-13",
+   "hits": 3,
+   "id": "order:liquidity_15_5:paper:gb",
+   "kind": "RATE",
+   "last": "2026-10-26",
+   "n": 41,
+   "name": "Liquidity 15+5 (paper): gave back most of its best gain",
+   "q": 0.1294,
+   "rate": 0.0732,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "orders",
+    "order",
+    "review",
+    "flaws",
+    "outcome",
+    "paper",
+    "liquidity",
+    "15+5"
+   ],
+   "topic": "ORDERS"
+  },
+  {
+   "agents": [
+    "the order review"
+   ],
+   "confidence": "building",
+   "effect": -0.4167,
+   "first": "2026-11-02",
+   "hits": 5,
+   "id": "order:manual:live:rej",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 60,
+   "name": "Manual (live): order rejected",
+   "q": 0.0635,
+   "rate": 0.0833,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "orders",
+    "order",
+    "review",
+    "flaws",
+    "execution",
+    "live",
+    "manual"
+   ],
+   "topic": "ORDERS"
+  },
+  {
+   "agents": [
+    "the order review"
+   ],
+   "confidence": "building",
+   "effect": 0.5,
+   "first": "2026-10-12",
+   "hits": 14,
+   "id": "order:order_path:live:slow",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 14,
+   "name": "Order path (live): order path slower than its normal",
+   "q": 0.0,
+   "rate": 1.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orders",
+    "order",
+    "review",
+    "flaws",
+    "execution",
+    "live",
+    "path"
+   ],
+   "topic": "ORDERS"
+  },
+  {
+   "agents": [
+    "the order review"
+   ],
+   "confidence": "building",
+   "effect": 0.5,
+   "first": "2026-10-13",
+   "hits": 23,
+   "id": "order:order_path:paper:slow",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 23,
+   "name": "Order path (paper): order path slower than its normal",
+   "q": 0.0,
+   "rate": 1.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orders",
+    "order",
+    "review",
+    "flaws",
+    "execution",
+    "paper",
+    "path"
+   ],
+   "topic": "ORDERS"
+  },
+  {
+   "agents": [
+    "the order review"
+   ],
+   "confidence": "strong",
+   "effect": -0.4412,
+   "first": "2026-11-02",
+   "hits": 3,
+   "id": "order:r51_donchian_20:live:chg",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 51,
+   "name": "R51 Donchian 20 (live): charges ate the day's gross",
+   "q": 0.0235,
+   "rate": 0.0588,
+   "sign": 1,
+   "status": "confirmed",
+   "tags": [
+    "orders",
+    "order",
+    "review",
+    "flaws",
+    "outcome",
+    "live",
+    "r51",
+    "donchian",
+    "20"
+   ],
+   "topic": "ORDERS"
+  },
+  {
+   "agents": [
+    "the order review"
+   ],
+   "confidence": "strong",
+   "effect": -0.4216,
+   "first": "2026-11-02",
+   "hits": 4,
+   "id": "order:r51_donchian_20:live:theta",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 51,
+   "name": "R51 Donchian 20 (live): time in the trade with no move",
+   "q": 0.0907,
+   "rate": 0.0784,
+   "sign": 1,
+   "status": "confirmed",
+   "tags": [
+    "orders",
+    "order",
+    "review",
+    "flaws",
+    "outcome",
+    "live",
+    "r51",
+    "donchian",
+    "20"
+   ],
+   "topic": "ORDERS"
+  },
+  {
+   "agents": [
+    "the order review"
+   ],
+   "confidence": "building",
+   "effect": -0.3929,
+   "first": "2026-10-13",
+   "hits": 3,
+   "id": "order:us_night_silver_not_proven_futures:paper:theta",
+   "kind": "RATE",
+   "last": "2026-11-05",
+   "n": 28,
+   "name": "US-night silver (not proven, futures) (paper): time in the trade with no move",
+   "q": 0.8743,
+   "rate": 0.1071,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "orders",
+    "order",
+    "review",
+    "flaws",
+    "outcome",
+    "paper",
+    "us",
+    "night",
+    "silver",
+    "not",
+    "proven",
+    "futures"
+   ],
+   "topic": "ORDERS"
+  },
+  {
+   "agents": [
+    "the market brain"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-30",
+   "hits": 0,
+   "id": "pause:bigmove",
+   "kind": "",
+   "last": "2026-10-30",
+   "n": 1,
+   "name": "Entries during a big move's first 60 s",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "pause",
+    "bigmove",
+    "regime",
+    "big",
+    "move",
+    "first",
+    "60"
+   ],
+   "topic": "REGIME"
+  },
+  {
+   "agents": [
+    "the market brain"
+   ],
+   "confidence": "building",
+   "effect": -0.1333,
+   "first": "2026-10-12",
+   "hits": 22,
+   "id": "pause:traps",
+   "kind": "",
+   "last": "2026-11-05",
+   "n": 60,
+   "name": "Entries during trap alerts",
+   "q": 1.0,
+   "rate": 0.3667,
+   "sign": -1,
+   "status": "weakened",
+   "tags": [
+    "pause",
+    "traps",
+    "regime",
+    "trap",
+    "alerts"
+   ],
+   "topic": "REGIME"
+  },
+  {
+   "agents": [
+    "the bot trades",
+    "the market brain"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-27",
+   "hits": 0,
+   "id": "regime:ft3:normal",
+   "kind": "",
+   "last": "2026-10-27",
+   "n": 2,
+   "name": "FT3 on normal days",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "ft3",
+    "normal",
+    "regime"
+   ],
+   "topic": "REGIME"
+  },
+  {
+   "agents": [
+    "the bot trades",
+    "the market brain"
+   ],
+   "confidence": "building",
+   "effect": -0.1364,
+   "first": "2026-10-16",
+   "hits": 4,
+   "id": "regime:liquidity_15+5:normal",
+   "kind": "",
+   "last": "2026-10-30",
+   "n": 11,
+   "name": "Liquidity 15+5 on normal days",
+   "q": 1.0,
+   "rate": 0.3636,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "liquidity",
+    "15",
+    "normal",
+    "regime"
+   ],
+   "topic": "REGIME"
+  },
+  {
+   "agents": [
+    "the bot trades",
+    "the market brain"
+   ],
+   "confidence": "weak",
+   "effect": 0.0,
+   "first": "2026-10-16",
+   "hits": 1,
+   "id": "regime:ng_evening_breakout:normal",
+   "kind": "",
+   "last": "2026-10-21",
+   "n": 2,
+   "name": "NG evening breakout on normal days",
+   "q": 1.0,
+   "rate": 0.5,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "ng",
+    "evening",
+    "breakout",
+    "normal",
+    "regime"
+   ],
+   "topic": "REGIME"
+  },
+  {
+   "agents": [
+    "the bot trades",
+    "the market brain"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-16",
+   "hits": 1,
+   "id": "regime:night_(r3):normal",
+   "kind": "",
+   "last": "2026-10-16",
+   "n": 1,
+   "name": "Night (R3) on normal days",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "night",
+    "r3",
+    "normal",
+    "regime"
+   ],
+   "topic": "REGIME"
+  },
+  {
+   "agents": [
+    "the bot trades",
+    "the market brain"
+   ],
+   "confidence": "weak",
+   "effect": -0.25,
+   "first": "2026-10-21",
+   "hits": 1,
+   "id": "regime:r52_open_outside_value:normal",
+   "kind": "",
+   "last": "2026-10-30",
+   "n": 4,
+   "name": "R52 Open outside value on normal days",
+   "q": 1.0,
+   "rate": 0.25,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "r52",
+    "open",
+    "outside",
+    "value",
+    "normal",
+    "regime"
+   ],
+   "topic": "REGIME"
+  },
+  {
+   "agents": [
+    "the bot trades",
+    "the market brain"
+   ],
+   "confidence": "building",
+   "effect": 0.141,
+   "first": "2026-10-21",
+   "hits": 25,
+   "id": "regime:r72_breadth_donchian:normal",
+   "kind": "",
+   "last": "2026-11-04",
+   "n": 39,
+   "name": "R72 Breadth Donchian on normal days",
+   "q": 1.0,
+   "rate": 0.641,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "r72",
+    "breadth",
+    "donchian",
+    "normal",
+    "regime"
+   ],
+   "topic": "REGIME"
+  },
+  {
+   "agents": [
+    "the bot trades",
+    "the market brain"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-30",
+   "hits": 1,
+   "id": "regime:s5trail:normal",
+   "kind": "",
+   "last": "2026-10-30",
+   "n": 1,
+   "name": "s5trail on normal days",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "s5trail",
+    "normal",
+    "regime"
+   ],
+   "topic": "REGIME"
+  },
+  {
+   "agents": [
+    "the bot trades",
+    "the market brain"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-23",
+   "hits": 0,
+   "id": "regime:solo_2.0:normal",
+   "kind": "",
+   "last": "2026-10-23",
+   "n": 1,
+   "name": "Solo 2.0 on normal days",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "solo",
+    "normal",
+    "regime"
+   ],
+   "topic": "REGIME"
+  },
+  {
+   "agents": [
+    "the bot trades",
+    "the market brain"
+   ],
+   "confidence": "building",
+   "effect": -0.1,
+   "first": "2026-10-22",
+   "hits": 4,
+   "id": "regime:us-night_silver_(not_proven;_futures):normal",
+   "kind": "",
+   "last": "2026-11-05",
+   "n": 10,
+   "name": "US-night silver (not proven, futures) on normal days",
+   "q": 1.0,
+   "rate": 0.4,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "us",
+    "night",
+    "silver",
+    "not",
+    "proven",
+    "futures",
+    "normal",
+    "regime"
+   ],
+   "topic": "REGIME"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-12",
+   "hits": 2,
+   "id": "spec:mcx-eve:bots",
+   "kind": "",
+   "last": "2026-10-14",
+   "n": 2,
+   "name": "The Bots specialist on MCX evening",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "evening",
+    "mcx-eve",
+    "bots",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "spec:mcx-eve:oi",
+   "kind": "",
+   "last": "2026-10-13",
+   "n": 1,
+   "name": "The OI specialist on MCX evening",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "evening",
+    "mcx-eve",
+    "oi",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.1667,
+   "first": "2026-10-13",
+   "hits": 2,
+   "id": "spec:mcx-eve:traps",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 3,
+   "name": "The Traps specialist on MCX evening",
+   "q": 1.0,
+   "rate": 0.6667,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "evening",
+    "mcx-eve",
+    "traps",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-12",
+   "hits": 1,
+   "id": "spec:mcx-morning:bots",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "The Bots specialist on MCX morning",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "morning",
+    "mcx-morning",
+    "bots",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-12",
+   "hits": 2,
+   "id": "spec:mcx-morning:oi",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 2,
+   "name": "The OI specialist on MCX morning",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "morning",
+    "mcx-morning",
+    "oi",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-12",
+   "hits": 2,
+   "id": "spec:mcx-morning:traps",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 2,
+   "name": "The Traps specialist on MCX morning",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "morning",
+    "mcx-morning",
+    "traps",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-13",
+   "hits": 1,
+   "id": "spec:night:absorption",
+   "kind": "",
+   "last": "2026-10-13",
+   "n": 1,
+   "name": "The Absorption specialist on Night (R3)",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "night",
+    "r3",
+    "absorption",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-13",
+   "hits": 2,
+   "id": "spec:night:bots",
+   "kind": "",
+   "last": "2026-10-14",
+   "n": 2,
+   "name": "The Bots specialist on Night (R3)",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "night",
+    "r3",
+    "bots",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-15",
+   "hits": 0,
+   "id": "spec:night:gamma",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 1,
+   "name": "The Gamma specialist on Night (R3)",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "night",
+    "r3",
+    "gamma",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.0,
+   "first": "2026-10-14",
+   "hits": 1,
+   "id": "spec:night:oi",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 2,
+   "name": "The OI specialist on Night (R3)",
+   "q": 1.0,
+   "rate": 0.5,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "night",
+    "r3",
+    "oi",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.0,
+   "first": "2026-10-14",
+   "hits": 1,
+   "id": "spec:night:traps",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 2,
+   "name": "The Traps specialist on Night (R3)",
+   "q": 1.0,
+   "rate": 0.5,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "night",
+    "r3",
+    "traps",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-15",
+   "hits": 0,
+   "id": "spec:night:volume",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 1,
+   "name": "The Volume specialist on Night (R3)",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "night",
+    "r3",
+    "volume",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "spec:orb:price",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "The Price action specialist on ORB",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "price",
+    "specialist",
+    "action"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "spec:orb:traps",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "The Traps specialist on ORB",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "traps",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "spec:orb:volume",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "The Volume specialist on ORB",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "volume",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.1667,
+   "first": "2026-10-14",
+   "hits": 2,
+   "id": "spec:pine:bots",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 3,
+   "name": "The Bots specialist on Pine",
+   "q": 1.0,
+   "rate": 0.6667,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "pine",
+    "bots",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": -0.1667,
+   "first": "2026-10-12",
+   "hits": 1,
+   "id": "spec:pine:oi",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 3,
+   "name": "The OI specialist on Pine",
+   "q": 1.0,
+   "rate": 0.3333,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "pine",
+    "oi",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.0,
+   "first": "2026-10-12",
+   "hits": 2,
+   "id": "spec:pine:traps",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 4,
+   "name": "The Traps specialist on Pine",
+   "q": 1.0,
+   "rate": 0.5,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "pine",
+    "traps",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-14",
+   "hits": 1,
+   "id": "spec:pine:volume",
+   "kind": "",
+   "last": "2026-10-14",
+   "n": 1,
+   "name": "The Volume specialist on Pine",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "pine",
+    "volume",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.0556,
+   "first": "2026-10-22",
+   "hits": 5,
+   "id": "spec:silver-night:bots",
+   "kind": "",
+   "last": "2026-11-05",
+   "n": 9,
+   "name": "The Bots specialist on US-night silver",
+   "q": 1.0,
+   "rate": 0.5556,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "us",
+    "night",
+    "silver",
+    "silver-night",
+    "bots",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.1667,
+   "first": "2026-10-22",
+   "hits": 4,
+   "id": "spec:silver-night:oi",
+   "kind": "",
+   "last": "2026-11-05",
+   "n": 6,
+   "name": "The OI specialist on US-night silver",
+   "q": 1.0,
+   "rate": 0.6667,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "us",
+    "night",
+    "silver",
+    "silver-night",
+    "oi",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-27",
+   "hits": 1,
+   "id": "spec:silver-night:price",
+   "kind": "",
+   "last": "2026-10-27",
+   "n": 1,
+   "name": "The Price action specialist on US-night silver",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "us",
+    "night",
+    "silver",
+    "silver-night",
+    "price",
+    "specialist",
+    "action"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": -0.0556,
+   "first": "2026-10-22",
+   "hits": 4,
+   "id": "spec:silver-night:traps",
+   "kind": "",
+   "last": "2026-11-05",
+   "n": 9,
+   "name": "The Traps specialist on US-night silver",
+   "q": 1.0,
+   "rate": 0.4444,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "us",
+    "night",
+    "silver",
+    "silver-night",
+    "traps",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "spec:solo:delta",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "The Delta specialist on Solo",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "solo",
+    "delta",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "spec:solo:oi",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "The OI specialist on Solo",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "solo",
+    "oi",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the specialists"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-12",
+   "hits": 0,
+   "id": "spec:solo:traps",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 1,
+   "name": "The Traps specialist on Solo",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "solo",
+    "traps",
+    "specialist"
+   ],
+   "topic": "SPECIALIST"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-27",
+   "hits": 0,
+   "id": "strat:ft3",
+   "kind": "",
+   "last": "2026-10-27",
+   "n": 2,
+   "name": "FT3",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "ft3",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-06",
+   "hits": 0,
+   "id": "strat:jarvis_news",
+   "kind": "",
+   "last": "2026-10-06",
+   "n": 1,
+   "name": "Jarvis news",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "jarvis",
+    "news",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": -0.0455,
+   "first": "2026-10-05",
+   "hits": 5,
+   "id": "strat:jarvis_solo",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 11,
+   "name": "Jarvis solo",
+   "q": 1.0,
+   "rate": 0.4545,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "jarvis",
+    "solo",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": -0.197,
+   "first": "2026-10-05",
+   "hits": 10,
+   "id": "strat:liquidity_15+5",
+   "kind": "",
+   "last": "2026-10-30",
+   "n": 33,
+   "name": "Liquidity 15+5",
+   "q": 0.3335,
+   "rate": 0.303,
+   "sign": -1,
+   "status": "weakened",
+   "tags": [
+    "liquidity",
+    "15",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.1667,
+   "first": "2026-10-09",
+   "hits": 2,
+   "id": "strat:mcx_12-month_trend",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 6,
+   "name": "MCX 12-month trend",
+   "q": 1.0,
+   "rate": 0.3333,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "12",
+    "month",
+    "trend",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.0714,
+   "first": "2026-10-09",
+   "hits": 3,
+   "id": "strat:ng_evening_breakout",
+   "kind": "",
+   "last": "2026-10-21",
+   "n": 7,
+   "name": "NG evening breakout",
+   "q": 1.0,
+   "rate": 0.4286,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "ng",
+    "evening",
+    "breakout",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": 0.1,
+   "first": "2026-10-12",
+   "hits": 3,
+   "id": "strat:night_(r3)",
+   "kind": "",
+   "last": "2026-10-16",
+   "n": 5,
+   "name": "Night (R3)",
+   "q": 1.0,
+   "rate": 0.6,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "night",
+    "r3",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": 0.0405,
+   "first": "2026-10-05",
+   "hits": 20,
+   "id": "strat:orb",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 37,
+   "name": "ORB",
+   "q": 1.0,
+   "rate": 0.5405,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": 0.1667,
+   "first": "2026-10-05",
+   "hits": 2,
+   "id": "strat:orb_fresh",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 3,
+   "name": "ORB Fresh",
+   "q": 1.0,
+   "rate": 0.6667,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "fresh",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.1667,
+   "first": "2026-10-05",
+   "hits": 2,
+   "id": "strat:orb_sweep",
+   "kind": "",
+   "last": "2026-10-08",
+   "n": 6,
+   "name": "ORB Sweep",
+   "q": 1.0,
+   "rate": 0.3333,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "sweep",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": -0.125,
+   "first": "2026-10-06",
+   "hits": 6,
+   "id": "strat:pine",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 16,
+   "name": "Pine",
+   "q": 1.0,
+   "rate": 0.375,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "pine",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.25,
+   "first": "2026-10-21",
+   "hits": 1,
+   "id": "strat:r52_open_outside_value",
+   "kind": "",
+   "last": "2026-10-30",
+   "n": 4,
+   "name": "R52 Open outside value",
+   "q": 1.0,
+   "rate": 0.25,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "r52",
+    "open",
+    "outside",
+    "value",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": 0.141,
+   "first": "2026-10-21",
+   "hits": 25,
+   "id": "strat:r72_breadth_donchian",
+   "kind": "",
+   "last": "2026-11-04",
+   "n": 39,
+   "name": "R72 Breadth Donchian",
+   "q": 1.0,
+   "rate": 0.641,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "r72",
+    "breadth",
+    "donchian",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.2143,
+   "first": "2026-10-05",
+   "hits": 2,
+   "id": "strat:range_fade",
+   "kind": "",
+   "last": "2026-10-09",
+   "n": 7,
+   "name": "Range Fade",
+   "q": 1.0,
+   "rate": 0.2857,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "range",
+    "fade",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-30",
+   "hits": 1,
+   "id": "strat:s5trail",
+   "kind": "",
+   "last": "2026-10-30",
+   "n": 1,
+   "name": "s5trail",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "s5trail",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": 0.0,
+   "first": "2026-10-09",
+   "hits": 1,
+   "id": "strat:silverm_morning_call",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 2,
+   "name": "SILVERM morning call",
+   "q": 1.0,
+   "rate": 0.5,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "silverm",
+    "morning",
+    "call",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-23",
+   "hits": 0,
+   "id": "strat:solo_2.0",
+   "kind": "",
+   "last": "2026-10-23",
+   "n": 1,
+   "name": "Solo 2.0",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "solo",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": -0.1,
+   "first": "2026-10-22",
+   "hits": 4,
+   "id": "strat:us-night_silver_(not_proven;_futures)",
+   "kind": "",
+   "last": "2026-11-05",
+   "n": 10,
+   "name": "US-night silver (not proven, futures)",
+   "q": 1.0,
+   "rate": 0.4,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "us",
+    "night",
+    "silver",
+    "not",
+    "proven",
+    "futures",
+    "strategy"
+   ],
+   "topic": "STRATEGY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.2759,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:banknifty:bigdown",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 58,
+   "name": "BankNifty: the day after a fall of 1% or more, it closed down again",
+   "q": 0.0014,
+   "rate": 0.2241,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "bigdown",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.2759,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:banknifty:bigup",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 58,
+   "name": "BankNifty: the day after a rise of 1% or more, it closed up again",
+   "q": 0.0014,
+   "rate": 0.2241,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "bigup",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3976,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:banknifty:closehigh",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 127,
+   "name": "BankNifty: the day after closing in the top fifth of its range, it opened higher",
+   "q": 0.0014,
+   "rate": 0.1024,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "closehigh",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3943,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:banknifty:closelow",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 123,
+   "name": "BankNifty: the day after closing in the bottom fifth of its range, it opened lower",
+   "q": 0.0014,
+   "rate": 0.1057,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "closelow",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3713,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:banknifty:dow-friday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 101,
+   "name": "BankNifty: on Fridays, it closed up",
+   "q": 0.0014,
+   "rate": 0.1287,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "dow-friday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3774,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:banknifty:dow-monday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 106,
+   "name": "BankNifty: on Mondays, it closed up",
+   "q": 0.0014,
+   "rate": 0.1226,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "dow-monday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3738,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:banknifty:dow-thursday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 103,
+   "name": "BankNifty: on Thursdays, it closed up",
+   "q": 0.0014,
+   "rate": 0.1262,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "dow-thursday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3785,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:banknifty:dow-tuesday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 107,
+   "name": "BankNifty: on Tuesdays, it closed up",
+   "q": 0.0014,
+   "rate": 0.1215,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "dow-tuesday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.375,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:banknifty:dow-wednesday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 104,
+   "name": "BankNifty: on Wednesdays, it closed up",
+   "q": 0.0014,
+   "rate": 0.125,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "dow-wednesday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.4921,
+   "first": "2026-10-13",
+   "hits": 1,
+   "id": "study:banknifty:f15down",
+   "kind": "SNAPSHOT",
+   "last": "2026-10-13",
+   "n": 127,
+   "name": "BankNifty: the first 15 minutes down 0.2% or more; it closed below its 09:30 price",
+   "q": 1.0,
+   "rate": 0.0079,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "f15down",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.4933,
+   "first": "2026-10-13",
+   "hits": 1,
+   "id": "study:banknifty:f15up",
+   "kind": "SNAPSHOT",
+   "last": "2026-10-13",
+   "n": 149,
+   "name": "BankNifty: the first 15 minutes up 0.2% or more; it closed above its 09:30 price",
+   "q": 1.0,
+   "rate": 0.0067,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "f15up",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "study:banknifty:gapdown",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 57,
+   "name": "BankNifty: a gap down of 0.5% or more, the gap filled (it came back to yesterday's close)",
+   "q": 0.0014,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "gapdown",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "study:banknifty:gapup",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 57,
+   "name": "BankNifty: a gap up of 0.5% or more, the gap filled (it came back to yesterday's close)",
+   "q": 0.0014,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "gapup",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "study:banknifty:narrowor",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 93,
+   "name": "BankNifty: a narrow opening range (under 0.7 of its 20-day average by 10:00), it closed outside that range",
+   "q": 0.0014,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "narrowor",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "study:banknifty:wideor",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 97,
+   "name": "BankNifty: a wide opening range (over 1.3 of its 20-day average by 10:00), it closed outside that range",
+   "q": 0.0014,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "banknifty",
+    "wideor",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3219,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:finnifty:bigdown",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 73,
+   "name": "FinNifty: the day after a fall of 1% or more, it closed down again",
+   "q": 0.0014,
+   "rate": 0.1781,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "bigdown",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.306,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:finnifty:bigup",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 67,
+   "name": "FinNifty: the day after a rise of 1% or more, it closed up again",
+   "q": 0.0014,
+   "rate": 0.194,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "bigup",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.4044,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:finnifty:closehigh",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 136,
+   "name": "FinNifty: the day after closing in the top fifth of its range, it opened higher",
+   "q": 0.0014,
+   "rate": 0.0956,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "closehigh",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3908,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:finnifty:closelow",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 119,
+   "name": "FinNifty: the day after closing in the bottom fifth of its range, it opened lower",
+   "q": 0.0014,
+   "rate": 0.1092,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "closelow",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3713,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:finnifty:dow-friday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 101,
+   "name": "FinNifty: on Fridays, it closed up",
+   "q": 0.0014,
+   "rate": 0.1287,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "dow-friday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3774,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:finnifty:dow-monday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 106,
+   "name": "FinNifty: on Mondays, it closed up",
+   "q": 0.0014,
+   "rate": 0.1226,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "dow-monday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3738,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:finnifty:dow-thursday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 103,
+   "name": "FinNifty: on Thursdays, it closed up",
+   "q": 0.0014,
+   "rate": 0.1262,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "dow-thursday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3785,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:finnifty:dow-tuesday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 107,
+   "name": "FinNifty: on Tuesdays, it closed up",
+   "q": 0.0014,
+   "rate": 0.1215,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "dow-tuesday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.375,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:finnifty:dow-wednesday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 104,
+   "name": "FinNifty: on Wednesdays, it closed up",
+   "q": 0.0014,
+   "rate": 0.125,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "dow-wednesday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.4921,
+   "first": "2026-10-13",
+   "hits": 1,
+   "id": "study:finnifty:f15down",
+   "kind": "SNAPSHOT",
+   "last": "2026-10-13",
+   "n": 126,
+   "name": "FinNifty: the first 15 minutes down 0.2% or more; it closed below its 09:30 price",
+   "q": 1.0,
+   "rate": 0.0079,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "f15down",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.493,
+   "first": "2026-10-13",
+   "hits": 1,
+   "id": "study:finnifty:f15up",
+   "kind": "SNAPSHOT",
+   "last": "2026-10-13",
+   "n": 143,
+   "name": "FinNifty: the first 15 minutes up 0.2% or more; it closed above its 09:30 price",
+   "q": 1.0,
+   "rate": 0.007,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "f15up",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "study:finnifty:gapdown",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 55,
+   "name": "FinNifty: a gap down of 0.5% or more, the gap filled (it came back to yesterday's close)",
+   "q": 0.0014,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "gapdown",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "study:finnifty:gapup",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 60,
+   "name": "FinNifty: a gap up of 0.5% or more, the gap filled (it came back to yesterday's close)",
+   "q": 0.0014,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "gapup",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3632,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:finnifty:narrowor",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 95,
+   "name": "FinNifty: a narrow opening range (under 0.7 of its 20-day average by 10:00), it closed outside that range",
+   "q": 0.0014,
+   "rate": 0.1368,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "finnifty",
+    "narrowor",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.2679,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:nifty:bigdown",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 56,
+   "name": "Nifty: the day after a fall of 1% or more, it closed down again",
+   "q": 0.0014,
+   "rate": 0.2321,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "bigdown",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.2174,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:nifty:bigup",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 46,
+   "name": "Nifty: the day after a rise of 1% or more, it closed up again",
+   "q": 0.0014,
+   "rate": 0.2826,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "bigup",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.4,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:nifty:closehigh",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 130,
+   "name": "Nifty: the day after closing in the top fifth of its range, it opened higher",
+   "q": 0.0014,
+   "rate": 0.1,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "closehigh",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3908,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:nifty:closelow",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 119,
+   "name": "Nifty: the day after closing in the bottom fifth of its range, it opened lower",
+   "q": 0.0014,
+   "rate": 0.1092,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "closelow",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3713,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:nifty:dow-friday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 101,
+   "name": "Nifty: on Fridays, it closed up",
+   "q": 0.0014,
+   "rate": 0.1287,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "dow-friday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3774,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:nifty:dow-monday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 106,
+   "name": "Nifty: on Mondays, it closed up",
+   "q": 0.0014,
+   "rate": 0.1226,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "dow-monday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3738,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:nifty:dow-thursday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 103,
+   "name": "Nifty: on Thursdays, it closed up",
+   "q": 0.0014,
+   "rate": 0.1262,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "dow-thursday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3785,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:nifty:dow-tuesday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 107,
+   "name": "Nifty: on Tuesdays, it closed up",
+   "q": 0.0014,
+   "rate": 0.1215,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "dow-tuesday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3738,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:nifty:dow-wednesday",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 103,
+   "name": "Nifty: on Wednesdays, it closed up",
+   "q": 0.0014,
+   "rate": 0.1262,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "dow-wednesday",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.4914,
+   "first": "2026-10-13",
+   "hits": 1,
+   "id": "study:nifty:f15down",
+   "kind": "SNAPSHOT",
+   "last": "2026-10-13",
+   "n": 116,
+   "name": "Nifty: the first 15 minutes down 0.2% or more; it closed below its 09:30 price",
+   "q": 1.0,
+   "rate": 0.0086,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "f15down",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.4892,
+   "first": "2026-10-13",
+   "hits": 1,
+   "id": "study:nifty:f15up",
+   "kind": "SNAPSHOT",
+   "last": "2026-10-13",
+   "n": 93,
+   "name": "Nifty: the first 15 minutes up 0.2% or more; it closed above its 09:30 price",
+   "q": 1.0,
+   "rate": 0.0108,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "f15up",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "study:nifty:gapdown",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 44,
+   "name": "Nifty: a gap down of 0.5% or more, the gap filled (it came back to yesterday's close)",
+   "q": 0.0014,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "gapdown",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.5,
+   "first": "2026-10-13",
+   "hits": 0,
+   "id": "study:nifty:gapup",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 45,
+   "name": "Nifty: a gap up of 0.5% or more, the gap filled (it came back to yesterday's close)",
+   "q": 0.0014,
+   "rate": 0.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "gapup",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.44,
+   "first": "2026-10-13",
+   "hits": 6,
+   "id": "study:nifty:narrowor",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 100,
+   "name": "Nifty: a narrow opening range (under 0.7 of its 20-day average by 10:00), it closed outside that range",
+   "q": 1.0,
+   "rate": 0.06,
+   "sign": -1,
+   "status": "weakened",
+   "tags": [
+    "nifty",
+    "narrowor",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the market study"
+   ],
+   "confidence": "building",
+   "effect": -0.3571,
+   "first": "2026-10-13",
+   "hits": 13,
+   "id": "study:nifty:wideor",
+   "kind": "SNAPSHOT",
+   "last": "2026-11-05",
+   "n": 91,
+   "name": "Nifty: a wide opening range (over 1.3 of its 20-day average by 10:00), it closed outside that range",
+   "q": 0.0014,
+   "rate": 0.1429,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "nifty",
+    "wideor",
+    "study"
+   ],
+   "topic": "STUDY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-27",
+   "hits": 0,
+   "id": "tod:ft3:midday",
+   "kind": "",
+   "last": "2026-10-27",
+   "n": 2,
+   "name": "FT3 entered at midday (10:30-13:30)",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "ft3",
+    "midday"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-06",
+   "hits": 0,
+   "id": "tod:jarvis_news:morning",
+   "kind": "",
+   "last": "2026-10-06",
+   "n": 1,
+   "name": "Jarvis news entered in the morning (before 10:30)",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "jarvis",
+    "news",
+    "morning"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-05",
+   "hits": 0,
+   "id": "tod:jarvis_solo:afternoon",
+   "kind": "",
+   "last": "2026-10-05",
+   "n": 1,
+   "name": "Jarvis solo entered in the afternoon (13:30-15:40)",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "jarvis",
+    "solo",
+    "afternoon"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.0556,
+   "first": "2026-10-05",
+   "hits": 4,
+   "id": "tod:jarvis_solo:midday",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 9,
+   "name": "Jarvis solo entered at midday (10:30-13:30)",
+   "q": 1.0,
+   "rate": 0.4444,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "jarvis",
+    "solo",
+    "midday"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-05",
+   "hits": 1,
+   "id": "tod:jarvis_solo:morning",
+   "kind": "",
+   "last": "2026-10-05",
+   "n": 1,
+   "name": "Jarvis solo entered in the morning (before 10:30)",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "jarvis",
+    "solo",
+    "morning"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": 0.0,
+   "first": "2026-10-14",
+   "hits": 1,
+   "id": "tod:liquidity_15+5:afternoon",
+   "kind": "",
+   "last": "2026-10-29",
+   "n": 2,
+   "name": "Liquidity 15+5 entered in the afternoon (13:30-15:40)",
+   "q": 1.0,
+   "rate": 0.5,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "liquidity",
+    "15",
+    "afternoon"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": -0.2857,
+   "first": "2026-10-06",
+   "hits": 3,
+   "id": "tod:liquidity_15+5:midday",
+   "kind": "",
+   "last": "2026-10-30",
+   "n": 14,
+   "name": "Liquidity 15+5 entered at midday (10:30-13:30)",
+   "q": 1.0,
+   "rate": 0.2143,
+   "sign": -1,
+   "status": "weakened",
+   "tags": [
+    "liquidity",
+    "15",
+    "midday"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": -0.1471,
+   "first": "2026-10-05",
+   "hits": 6,
+   "id": "tod:liquidity_15+5:morning",
+   "kind": "",
+   "last": "2026-10-29",
+   "n": 17,
+   "name": "Liquidity 15+5 entered in the morning (before 10:30)",
+   "q": 1.0,
+   "rate": 0.3529,
+   "sign": -1,
+   "status": "weakened",
+   "tags": [
+    "liquidity",
+    "15",
+    "morning"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.1667,
+   "first": "2026-10-09",
+   "hits": 2,
+   "id": "tod:mcx_12-month_trend:morning",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 6,
+   "name": "MCX 12-month trend entered in the morning (before 10:30)",
+   "q": 1.0,
+   "rate": 0.3333,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "mcx",
+    "12",
+    "month",
+    "trend",
+    "morning"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.0714,
+   "first": "2026-10-09",
+   "hits": 3,
+   "id": "tod:ng_evening_breakout:evening",
+   "kind": "",
+   "last": "2026-10-21",
+   "n": 7,
+   "name": "NG evening breakout entered in the evening (after 15:40)",
+   "q": 1.0,
+   "rate": 0.4286,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "ng",
+    "evening",
+    "breakout"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": 0.1,
+   "first": "2026-10-12",
+   "hits": 3,
+   "id": "tod:night_(r3):afternoon",
+   "kind": "",
+   "last": "2026-10-16",
+   "n": 5,
+   "name": "Night (R3) entered in the afternoon (13:30-15:40)",
+   "q": 1.0,
+   "rate": 0.6,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "night",
+    "r3",
+    "afternoon"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.0714,
+   "first": "2026-10-06",
+   "hits": 3,
+   "id": "tod:orb:afternoon",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 7,
+   "name": "ORB entered in the afternoon (13:30-15:40)",
+   "q": 1.0,
+   "rate": 0.4286,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "afternoon"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": 0.0667,
+   "first": "2026-10-05",
+   "hits": 17,
+   "id": "tod:orb:midday",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 30,
+   "name": "ORB entered at midday (10:30-13:30)",
+   "q": 1.0,
+   "rate": 0.5667,
+   "sign": 1,
+   "status": "weakened",
+   "tags": [
+    "orb",
+    "midday"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-06",
+   "hits": 0,
+   "id": "tod:orb_fresh:afternoon",
+   "kind": "",
+   "last": "2026-10-06",
+   "n": 1,
+   "name": "ORB Fresh entered in the afternoon (13:30-15:40)",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "fresh",
+    "afternoon"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-05",
+   "hits": 2,
+   "id": "tod:orb_fresh:midday",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 2,
+   "name": "ORB Fresh entered at midday (10:30-13:30)",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "fresh",
+    "midday"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.1667,
+   "first": "2026-10-05",
+   "hits": 1,
+   "id": "tod:orb_sweep:afternoon",
+   "kind": "",
+   "last": "2026-10-06",
+   "n": 3,
+   "name": "ORB Sweep entered in the afternoon (13:30-15:40)",
+   "q": 1.0,
+   "rate": 0.3333,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "sweep",
+    "afternoon"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.1667,
+   "first": "2026-10-06",
+   "hits": 1,
+   "id": "tod:orb_sweep:midday",
+   "kind": "",
+   "last": "2026-10-08",
+   "n": 3,
+   "name": "ORB Sweep entered at midday (10:30-13:30)",
+   "q": 1.0,
+   "rate": 0.3333,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "orb",
+    "sweep",
+    "midday"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.1667,
+   "first": "2026-10-08",
+   "hits": 1,
+   "id": "tod:pine:afternoon",
+   "kind": "",
+   "last": "2026-10-09",
+   "n": 3,
+   "name": "Pine entered in the afternoon (13:30-15:40)",
+   "q": 1.0,
+   "rate": 0.3333,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "pine",
+    "afternoon"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.2778,
+   "first": "2026-10-06",
+   "hits": 2,
+   "id": "tod:pine:midday",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 9,
+   "name": "Pine entered at midday (10:30-13:30)",
+   "q": 1.0,
+   "rate": 0.2222,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "pine",
+    "midday"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": 0.25,
+   "first": "2026-10-06",
+   "hits": 3,
+   "id": "tod:pine:morning",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 4,
+   "name": "Pine entered in the morning (before 10:30)",
+   "q": 1.0,
+   "rate": 0.75,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "pine",
+    "morning"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": -0.0714,
+   "first": "2026-10-16",
+   "hits": 6,
+   "id": "tod:r51_donchian_20:afternoon",
+   "kind": "",
+   "last": "2026-11-03",
+   "n": 14,
+   "name": "R51 Donchian 20 entered in the afternoon (13:30-15:40)",
+   "q": 1.0,
+   "rate": 0.4286,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "r51",
+    "donchian",
+    "20",
+    "afternoon"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": -0.1429,
+   "first": "2026-10-16",
+   "hits": 10,
+   "id": "tod:r51_donchian_20:midday",
+   "kind": "",
+   "last": "2026-11-05",
+   "n": 28,
+   "name": "R51 Donchian 20 entered at midday (10:30-13:30)",
+   "q": 1.0,
+   "rate": 0.3571,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "r51",
+    "donchian",
+    "20",
+    "midday"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": 0.217,
+   "first": "2026-10-16",
+   "hits": 38,
+   "id": "tod:r51_donchian_20:morning",
+   "kind": "",
+   "last": "2026-11-05",
+   "n": 53,
+   "name": "R51 Donchian 20 entered in the morning (before 10:30)",
+   "q": 1.0,
+   "rate": 0.717,
+   "sign": 1,
+   "status": "weakened",
+   "tags": [
+    "r51",
+    "donchian",
+    "20",
+    "morning"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.25,
+   "first": "2026-10-21",
+   "hits": 1,
+   "id": "tod:r52_open_outside_value:morning",
+   "kind": "",
+   "last": "2026-10-30",
+   "n": 4,
+   "name": "R52 Open outside value entered in the morning (before 10:30)",
+   "q": 1.0,
+   "rate": 0.25,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "r52",
+    "open",
+    "outside",
+    "value",
+    "morning"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.3571,
+   "first": "2026-10-26",
+   "hits": 1,
+   "id": "tod:r72_breadth_donchian:afternoon",
+   "kind": "",
+   "last": "2026-11-02",
+   "n": 7,
+   "name": "R72 Breadth Donchian entered in the afternoon (13:30-15:40)",
+   "q": 1.0,
+   "rate": 0.1429,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "r72",
+    "breadth",
+    "donchian",
+    "afternoon"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": 0.2692,
+   "first": "2026-10-21",
+   "hits": 10,
+   "id": "tod:r72_breadth_donchian:midday",
+   "kind": "",
+   "last": "2026-11-02",
+   "n": 13,
+   "name": "R72 Breadth Donchian entered at midday (10:30-13:30)",
+   "q": 1.0,
+   "rate": 0.7692,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "r72",
+    "breadth",
+    "donchian",
+    "midday"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": 0.2368,
+   "first": "2026-10-26",
+   "hits": 14,
+   "id": "tod:r72_breadth_donchian:morning",
+   "kind": "",
+   "last": "2026-11-04",
+   "n": 19,
+   "name": "R72 Breadth Donchian entered in the morning (before 10:30)",
+   "q": 1.0,
+   "rate": 0.7368,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "r72",
+    "breadth",
+    "donchian",
+    "morning"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-05",
+   "hits": 0,
+   "id": "tod:range_fade:afternoon",
+   "kind": "",
+   "last": "2026-10-05",
+   "n": 1,
+   "name": "Range Fade entered in the afternoon (13:30-15:40)",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "range",
+    "fade",
+    "afternoon"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.1667,
+   "first": "2026-10-05",
+   "hits": 2,
+   "id": "tod:range_fade:midday",
+   "kind": "",
+   "last": "2026-10-09",
+   "n": 6,
+   "name": "Range Fade entered at midday (10:30-13:30)",
+   "q": 1.0,
+   "rate": 0.3333,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "range",
+    "fade",
+    "midday"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": 0.5,
+   "first": "2026-10-30",
+   "hits": 1,
+   "id": "tod:s5trail:morning",
+   "kind": "",
+   "last": "2026-10-30",
+   "n": 1,
+   "name": "s5trail entered in the morning (before 10:30)",
+   "q": 1.0,
+   "rate": 1.0,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "s5trail",
+    "morning"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": 0.0,
+   "first": "2026-10-09",
+   "hits": 1,
+   "id": "tod:silverm_morning_call:morning",
+   "kind": "",
+   "last": "2026-10-12",
+   "n": 2,
+   "name": "SILVERM morning call entered in the morning (before 10:30)",
+   "q": 1.0,
+   "rate": 0.5,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "silverm",
+    "morning",
+    "call"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-23",
+   "hits": 0,
+   "id": "tod:solo_2.0:morning",
+   "kind": "",
+   "last": "2026-10-23",
+   "n": 1,
+   "name": "Solo 2.0 entered in the morning (before 10:30)",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "solo",
+    "morning"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the bot trades"
+   ],
+   "confidence": "building",
+   "effect": -0.1,
+   "first": "2026-10-22",
+   "hits": 4,
+   "id": "tod:us-night_silver_(not_proven;_futures):morning",
+   "kind": "",
+   "last": "2026-11-05",
+   "n": 10,
+   "name": "US-night silver (not proven, futures) entered in the morning (before 10:30)",
+   "q": 1.0,
+   "rate": 0.4,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "us",
+    "night",
+    "silver",
+    "not",
+    "proven",
+    "futures",
+    "morning"
+   ],
+   "topic": "TIME_OF_DAY"
+  },
+  {
+   "agents": [
+    "the trap guard"
+   ],
+   "confidence": "weak",
+   "effect": -0.25,
+   "first": "2026-10-12",
+   "hits": 1,
+   "id": "trap:contradiction",
+   "kind": "",
+   "last": "2026-10-29",
+   "n": 4,
+   "name": "Trades taken with the trap guard's \"futures and options disagree\" flag up",
+   "q": 1.0,
+   "rate": 0.25,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "trap",
+    "traps",
+    "contradiction"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the trap guard"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-15",
+   "hits": 0,
+   "id": "trap:exhaustion_buy",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 1,
+   "name": "Trades taken with the trap guard's \"exhaustion: a hidden seller gave way\" flag up",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "trap",
+    "traps",
+    "exhaustion_buy"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the trap guard"
+   ],
+   "confidence": "weak",
+   "effect": -0.5,
+   "first": "2026-10-19",
+   "hits": 0,
+   "id": "trap:failed_break",
+   "kind": "",
+   "last": "2026-10-19",
+   "n": 1,
+   "name": "Trades taken with the trap guard's \"failed break\" flag up",
+   "q": 1.0,
+   "rate": 0.0,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "trap",
+    "traps",
+    "failed_break"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the trap guard"
+   ],
+   "confidence": "weak",
+   "effect": 0.0556,
+   "first": "2026-10-12",
+   "hits": 5,
+   "id": "trap:no_executed",
+   "kind": "",
+   "last": "2026-10-29",
+   "n": 9,
+   "name": "Trades taken with the trap guard's \"no executed flow behind it\" flag up",
+   "q": 1.0,
+   "rate": 0.5556,
+   "sign": 1,
+   "status": "new",
+   "tags": [
+    "trap",
+    "traps",
+    "no_executed"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the trap guard"
+   ],
+   "confidence": "building",
+   "effect": -0.1275,
+   "first": "2026-10-12",
+   "hits": 19,
+   "id": "trap:pull_bid",
+   "kind": "",
+   "last": "2026-11-05",
+   "n": 51,
+   "name": "Trades taken with the trap guard's \"pull detected (bids)\" flag up",
+   "q": 1.0,
+   "rate": 0.3725,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "trap",
+    "traps",
+    "pull_bid"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the trap guard"
+   ],
+   "confidence": "weak",
+   "effect": -0.3571,
+   "first": "2026-10-12",
+   "hits": 1,
+   "id": "trap:stop_hunt",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 7,
+   "name": "Trades taken with the trap guard's \"possible stop hunt\" flag up",
+   "q": 1.0,
+   "rate": 0.1429,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "trap",
+    "traps",
+    "stop_hunt"
+   ],
+   "topic": "ORDER_FLOW"
+  },
+  {
+   "agents": [
+    "the trap guard"
+   ],
+   "confidence": "weak",
+   "effect": -0.25,
+   "first": "2026-10-12",
+   "hits": 1,
+   "id": "trap:time_window",
+   "kind": "",
+   "last": "2026-10-15",
+   "n": 4,
+   "name": "Trades taken with the trap guard's \"time window\" flag up",
+   "q": 1.0,
+   "rate": 0.25,
+   "sign": -1,
+   "status": "new",
+   "tags": [
+    "trap",
+    "traps",
+    "time_window"
+   ],
+   "topic": "ORDER_FLOW"
+  }
+ ],
+ "orders": [
+  {
+   "category": "order rejected",
+   "count": 14,
+   "days": 3,
+   "strategy": "Arms (live)",
+   "venue": "live"
+  },
+  {
+   "category": "errors in the app's diary",
+   "count": 12,
+   "days": 6,
+   "strategy": "App",
+   "venue": "paper"
+  },
+  {
+   "category": "order path slower than its normal",
+   "count": 12,
+   "days": 9,
+   "strategy": "Order path",
+   "venue": "paper"
+  },
+  {
+   "category": "order path slower than its normal",
+   "count": 8,
+   "days": 5,
+   "strategy": "Order path",
+   "venue": "live"
+  },
+  {
+   "category": "order rejected",
+   "count": 5,
+   "days": 2,
+   "strategy": "Manual",
+   "venue": "live"
+  },
+  {
+   "category": "time in the trade with no move",
+   "count": 4,
+   "days": 2,
+   "strategy": "R51 Donchian 20",
+   "venue": "live"
+  },
+  {
+   "category": "exited early: price went much further",
+   "count": 3,
+   "days": 2,
+   "strategy": "Liquidity 15+5",
+   "venue": "paper"
+  },
+  {
+   "category": "charges ate the day's gross",
+   "count": 3,
+   "days": 3,
+   "strategy": "R51 Donchian 20",
+   "venue": "live"
+  },
+  {
+   "category": "time in the trade with no move",
+   "count": 3,
+   "days": 3,
+   "strategy": "US-night silver (not proven, futures)",
+   "venue": "paper"
+  }
+ ],
+ "pack_version": "502b89a83c4d",
+ "rule": "rates, counts and effects only - no money (import_app_lessons.py)",
+ "schema": 1,
+ "shadow": [],
+ "skipped": [],
+ "variants": [
+  {
+   "better": true,
+   "n": 9,
+   "status": "ALIVE",
+   "strategy": "liquidity"
+  },
+  {
+   "better": true,
+   "n": 9,
+   "status": "ALIVE",
+   "strategy": "liquidity"
+  },
+  {
+   "better": true,
+   "n": 7,
+   "status": "ALIVE",
+   "strategy": "vix_div"
+  },
+  {
+   "better": true,
+   "n": 7,
+   "status": "ALIVE",
+   "strategy": "vix_div"
+  },
+  {
+   "better": true,
+   "n": 7,
+   "status": "ALIVE",
+   "strategy": "vix_div"
+  },
+  {
+   "better": false,
+   "n": 7,
+   "status": "ALIVE",
+   "strategy": "vix_div"
+  },
+  {
+   "better": true,
+   "n": 7,
+   "status": "ALIVE",
+   "strategy": "vix_div"
+  },
+  {
+   "better": true,
+   "n": 7,
+   "status": "ALIVE",
+   "strategy": "vix_div"
+  },
+  {
+   "better": false,
+   "n": 12,
+   "status": "ALIVE",
+   "strategy": "orb"
+  },
+  {
+   "better": true,
+   "n": 11,
+   "status": "ALIVE",
+   "strategy": "orb_sweep"
+  },
+  {
+   "better": true,
+   "n": 11,
+   "status": "ALIVE",
+   "strategy": "orb_sweep"
+  },
+  {
+   "better": false,
+   "n": 10,
+   "status": "ALIVE",
+   "strategy": "range_fade"
+  },
+  {
+   "better": false,
+   "n": 10,
+   "status": "ALIVE",
+   "strategy": "range_fade"
+  },
+  {
+   "better": false,
+   "n": 10,
+   "status": "ALIVE",
+   "strategy": "range_fade"
+  },
+  {
+   "better": false,
+   "n": 10,
+   "status": "ALIVE",
+   "strategy": "range_fade"
+  },
+  {
+   "better": true,
+   "n": 9,
+   "status": "ALIVE",
+   "strategy": "liquidity"
+  },
+  {
+   "better": true,
+   "n": 10,
+   "status": "ALIVE",
+   "strategy": "orb_sweep"
+  },
+  {
+   "better": true,
+   "n": 10,
+   "status": "ALIVE",
+   "strategy": "orb_sweep"
+  },
+  {
+   "better": true,
+   "n": 10,
+   "status": "ALIVE",
+   "strategy": "orb_sweep"
+  },
+  {
+   "better": false,
+   "n": 9,
+   "status": "ALIVE",
+   "strategy": "range_fade"
+  },
+  {
+   "better": false,
+   "n": 10,
+   "status": "ALIVE",
+   "strategy": "orb"
+  },
+  {
+   "better": false,
+   "n": 10,
+   "status": "ALIVE",
+   "strategy": "orb"
+  },
+  {
+   "better": true,
+   "n": 10,
+   "status": "ALIVE",
+   "strategy": "orb"
+  },
+  {
+   "better": true,
+   "n": 9,
+   "status": "ALIVE",
+   "strategy": "range_fade"
+  }
+ ],
+ "votes": [
+  {
+   "family": "mcx-eve",
+   "helped": 2,
+   "rate": 1.0,
+   "settled": 2,
+   "specialist": "bots"
+  },
+  {
+   "family": "mcx-eve",
+   "helped": 0,
+   "rate": 0.0,
+   "settled": 1,
+   "specialist": "oi"
+  },
+  {
+   "family": "mcx-eve",
+   "helped": 2,
+   "rate": 0.6667,
+   "settled": 3,
+   "specialist": "traps"
+  },
+  {
+   "family": "mcx-morning",
+   "helped": 1,
+   "rate": 1.0,
+   "settled": 1,
+   "specialist": "bots"
+  },
+  {
+   "family": "mcx-morning",
+   "helped": 2,
+   "rate": 1.0,
+   "settled": 2,
+   "specialist": "oi"
+  },
+  {
+   "family": "mcx-morning",
+   "helped": 2,
+   "rate": 1.0,
+   "settled": 2,
+   "specialist": "traps"
+  },
+  {
+   "family": "night",
+   "helped": 1,
+   "rate": 1.0,
+   "settled": 1,
+   "specialist": "absorption"
+  },
+  {
+   "family": "night",
+   "helped": 2,
+   "rate": 1.0,
+   "settled": 2,
+   "specialist": "bots"
+  },
+  {
+   "family": "night",
+   "helped": 0,
+   "rate": 0.0,
+   "settled": 1,
+   "specialist": "gamma"
+  },
+  {
+   "family": "night",
+   "helped": 1,
+   "rate": 0.5,
+   "settled": 2,
+   "specialist": "oi"
+  },
+  {
+   "family": "night",
+   "helped": 1,
+   "rate": 0.5,
+   "settled": 2,
+   "specialist": "traps"
+  },
+  {
+   "family": "night",
+   "helped": 0,
+   "rate": 0.0,
+   "settled": 1,
+   "specialist": "volume"
+  },
+  {
+   "family": "orb",
+   "helped": 0,
+   "rate": 0.0,
+   "settled": 1,
+   "specialist": "price"
+  },
+  {
+   "family": "orb",
+   "helped": 0,
+   "rate": 0.0,
+   "settled": 1,
+   "specialist": "traps"
+  },
+  {
+   "family": "orb",
+   "helped": 0,
+   "rate": 0.0,
+   "settled": 1,
+   "specialist": "volume"
+  },
+  {
+   "family": "pine",
+   "helped": 2,
+   "rate": 0.6667,
+   "settled": 3,
+   "specialist": "bots"
+  },
+  {
+   "family": "pine",
+   "helped": 1,
+   "rate": 0.3333,
+   "settled": 3,
+   "specialist": "oi"
+  },
+  {
+   "family": "pine",
+   "helped": 2,
+   "rate": 0.5,
+   "settled": 4,
+   "specialist": "traps"
+  },
+  {
+   "family": "pine",
+   "helped": 1,
+   "rate": 1.0,
+   "settled": 1,
+   "specialist": "volume"
+  },
+  {
+   "family": "silver-night",
+   "helped": 5,
+   "rate": 0.5556,
+   "settled": 9,
+   "specialist": "bots"
+  },
+  {
+   "family": "silver-night",
+   "helped": 4,
+   "rate": 0.6667,
+   "settled": 6,
+   "specialist": "oi"
+  },
+  {
+   "family": "silver-night",
+   "helped": 1,
+   "rate": 1.0,
+   "settled": 1,
+   "specialist": "price"
+  },
+  {
+   "family": "silver-night",
+   "helped": 4,
+   "rate": 0.4444,
+   "settled": 9,
+   "specialist": "traps"
+  },
+  {
+   "family": "solo",
+   "helped": 0,
+   "rate": 0.0,
+   "settled": 1,
+   "specialist": "delta"
+  },
+  {
+   "family": "solo",
+   "helped": 0,
+   "rate": 0.0,
+   "settled": 1,
+   "specialist": "oi"
+  },
+  {
+   "family": "solo",
+   "helped": 0,
+   "rate": 0.0,
+   "settled": 1,
+   "specialist": "traps"
+  }
+ ]
+}

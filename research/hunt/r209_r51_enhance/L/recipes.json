@@ -1,0 +1,6322 @@
+{
+ "L_skip_lr_app_raw": {
+  "use": "skip",
+  "model": "lr",
+  "label": "app",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.1,
+    "cut": 0.3355796305666743,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 3520
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.25,
+    "cut": 0.4776929750733628,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 10654
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.1,
+    "cut": 0.4483687497126212,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 15446
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_lr_app_raw": {
+  "use": "size",
+  "model": "lr",
+  "label": "app",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.48443677232782373,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 3520
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.501905810158553,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 10654
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.5237133516494585,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 15446
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_hgb_app_raw": {
+  "use": "skip",
+  "model": "hgb",
+  "label": "app",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.1,
+    "cut": 0.2836496359404547,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 3520
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.35,
+    "cut": 0.4997322595859453,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 10654
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.1,
+    "cut": 0.41211663291986894,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 15446
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_hgb_app_raw": {
+  "use": "size",
+  "model": "hgb",
+  "label": "app",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4696692334292802,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 3520
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4934857306416573,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 10654
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.5230016233115333,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 15446
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_nn_app_raw": {
+  "use": "skip",
+  "model": "nn",
+  "label": "app",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.4,
+    "cut": 0.4882377855237662,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 3520
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.4,
+    "cut": 0.5235281363405007,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 10654
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.1,
+    "cut": 0.44550132127613096,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 15446
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_nn_app_raw": {
+  "use": "size",
+  "model": "nn",
+  "label": "app",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4683523656664636,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 3520
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5027141489664886,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 10654
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.5244363453099319,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 15446
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_ens_app_raw": {
+  "use": "skip",
+  "model": "ens",
+  "label": "app",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.15,
+    "cut": 0.32552411872032183,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 3520
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3,
+    "cut": 0.5017368136770115,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 10654
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.1,
+    "cut": 0.2817630160420903,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 15446
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_ens_app_raw": {
+  "use": "size",
+  "model": "ens",
+  "label": "app",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4917206623470123,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 3520
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5273127706162424,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 10654
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.5664331902348752,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 15446
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_lr_r15_raw": {
+  "use": "skip",
+  "model": "lr",
+  "label": "r15",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.15,
+    "cut": 0.35119955161608185,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.25,
+    "cut": 0.399381400402984,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.15,
+    "cut": 0.39364299641241524,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_lr_r15_raw": {
+  "use": "size",
+  "model": "lr",
+  "label": "r15",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.38332872426510556,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4107430933511081,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.4166880010232129,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_hgb_r15_raw": {
+  "use": "skip",
+  "model": "hgb",
+  "label": "r15",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.2,
+    "cut": 0.3754823628487552,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.2,
+    "cut": 0.3859598116393794,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.15,
+    "cut": 0.3788838385255903,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_hgb_r15_raw": {
+  "use": "size",
+  "model": "hgb",
+  "label": "r15",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3925832312442132,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.41374866986918957,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.418341905574774,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_nn_r15_raw": {
+  "use": "skip",
+  "model": "nn",
+  "label": "r15",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.2,
+    "cut": 0.3609794908807706,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.25,
+    "cut": 0.3792491673796724,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.1,
+    "cut": 0.37068254380299925,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_nn_r15_raw": {
+  "use": "size",
+  "model": "nn",
+  "label": "r15",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.37812732361425494,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3936847745039285,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.4111040960265285,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_ens_r15_raw": {
+  "use": "skip",
+  "model": "ens",
+  "label": "r15",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.25,
+    "cut": 0.4284534829264095,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.2,
+    "cut": 0.4908649678704608,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.1,
+    "cut": 0.3897870373321059,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_ens_r15_raw": {
+  "use": "size",
+  "model": "ens",
+  "label": "r15",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4910492397118908,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.6291733200504518,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.6569082998644512,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_lr_r30_raw": {
+  "use": "skip",
+  "model": "lr",
+  "label": "r30",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.4,
+    "cut": 0.3853855293594237,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.35,
+    "cut": 0.4170746074751487,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.2,
+    "cut": 0.40622209492308575,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_lr_r30_raw": {
+  "use": "size",
+  "model": "lr",
+  "label": "r30",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3745447483574962,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4145455624269822,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.42390294360596026,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_hgb_r30_raw": {
+  "use": "skip",
+  "model": "hgb",
+  "label": "r30",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3,
+    "cut": 0.3895195625540381,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.35,
+    "cut": 0.42182950694532834,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.2,
+    "cut": 0.40178773529890327,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_hgb_r30_raw": {
+  "use": "size",
+  "model": "hgb",
+  "label": "r30",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.39478590949790615,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.41778831239257236,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.4232316768918764,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_nn_r30_raw": {
+  "use": "skip",
+  "model": "nn",
+  "label": "r30",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.2,
+    "cut": 0.3900578412590161,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.2,
+    "cut": 0.39174716022155637,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.2,
+    "cut": 0.39554391354472296,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_nn_r30_raw": {
+  "use": "size",
+  "model": "nn",
+  "label": "r30",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.40717280980707415,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4102015204063809,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.41701034825560784,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_ens_r30_raw": {
+  "use": "skip",
+  "model": "ens",
+  "label": "r30",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.15,
+    "cut": 0.2907220981986156,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.25,
+    "cut": 0.4975762612097919,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.15,
+    "cut": 0.3969878065402237,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_ens_r30_raw": {
+  "use": "size",
+  "model": "ens",
+  "label": "r30",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4495517223333644,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5746046647092513,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.6013650519660163,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_lr_bx1_raw": {
+  "use": "skip",
+  "model": "lr",
+  "label": "bx1",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.55,
+    "cut": 0.5751010951445737,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.2,
+    "cut": 0.5139591885652899,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.1,
+    "cut": 0.5077504091717887,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_lr_bx1_raw": {
+  "use": "size",
+  "model": "lr",
+  "label": "bx1",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5365755047861832,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5406222653228261,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.5606509073893274,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_hgb_bx1_raw": {
+  "use": "skip",
+  "model": "hgb",
+  "label": "bx1",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.2,
+    "cut": 0.5096083263537942,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.2,
+    "cut": 0.5157763826481949,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.1,
+    "cut": 0.4900518685539703,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_hgb_bx1_raw": {
+  "use": "size",
+  "model": "hgb",
+  "label": "bx1",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5378497430622932,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5725942356200857,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.5825925628080654,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_nn_bx1_raw": {
+  "use": "skip",
+  "model": "nn",
+  "label": "bx1",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.35,
+    "cut": 0.46009631358450925,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.15,
+    "cut": 0.46829340716570134,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.1,
+    "cut": 0.4835395159983958,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_nn_bx1_raw": {
+  "use": "size",
+  "model": "nn",
+  "label": "bx1",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.45771771196185024,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5005784137094784,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.5429279293291777,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_ens_bx1_raw": {
+  "use": "skip",
+  "model": "ens",
+  "label": "bx1",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.2,
+    "cut": 0.5728005824378025,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.2,
+    "cut": 0.6257585725332687,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.1,
+    "cut": 0.5447135086035158,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_ens_bx1_raw": {
+  "use": "size",
+  "model": "ens",
+  "label": "bx1",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.6852889282020321,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.7465886621885572,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.7694205328780193,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_lr_tb_raw": {
+  "use": "skip",
+  "model": "lr",
+  "label": "tb",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.45,
+    "cut": 0.3782258694355566,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.35,
+    "cut": 0.3985756559395552,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.15,
+    "cut": 0.37498656833662564,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_lr_tb_raw": {
+  "use": "size",
+  "model": "lr",
+  "label": "tb",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3632068303448603,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.39671988202411274,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.40577726290288824,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_hgb_tb_raw": {
+  "use": "skip",
+  "model": "hgb",
+  "label": "tb",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.4,
+    "cut": 0.37662066459042487,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.25,
+    "cut": 0.38273791365152093,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.15,
+    "cut": 0.36642453289309507,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_hgb_tb_raw": {
+  "use": "size",
+  "model": "hgb",
+  "label": "tb",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3636842529737353,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3965422175187734,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.4022510240699942,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_nn_tb_raw": {
+  "use": "skip",
+  "model": "nn",
+  "label": "tb",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.2,
+    "cut": 0.34500084037201295,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.25,
+    "cut": 0.3660078909046263,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.2,
+    "cut": 0.3793261026611647,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_nn_tb_raw": {
+  "use": "size",
+  "model": "nn",
+  "label": "tb",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.36528205952039555,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3780617598114972,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.4008394634679505,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_ens_tb_raw": {
+  "use": "skip",
+  "model": "ens",
+  "label": "tb",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.2,
+    "cut": 0.3188408220132358,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.25,
+    "cut": 0.5051467112672445,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.2,
+    "cut": 0.4991604220351395,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_ens_tb_raw": {
+  "use": "size",
+  "model": "ens",
+  "label": "tb",
+  "trainset": "raw",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 80, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4387460815047022,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 25409
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.589522523458329,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 32550
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.6281526800760031,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 37419
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_lr_app_app": {
+  "use": "skip",
+  "model": "lr",
+  "label": "app",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.35,
+    "cut": 0.5246786579540703,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.6,
+    "cut": 0.5999378247465595,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.2,
+    "cut": 0.4967384811679145,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_lr_app_app": {
+  "use": "size",
+  "model": "lr",
+  "label": "app",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.519660008782735,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.49889253353715507,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.5486388877000431,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_hgb_app_app": {
+  "use": "skip",
+  "model": "hgb",
+  "label": "app",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.1,
+    "cut": 0.22495624966373892,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.6,
+    "cut": 0.6394820931382303,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.45,
+    "cut": 0.595229711535052,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_hgb_app_app": {
+  "use": "size",
+  "model": "hgb",
+  "label": "app",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4978341210165205,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4819652485679944,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.5368642715971407,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_nn_app_app": {
+  "use": "skip",
+  "model": "nn",
+  "label": "app",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.55,
+    "cut": 0.6194499487113302,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.35,
+    "cut": 0.5176429010880716,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.25,
+    "cut": 0.49198362662165884,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_nn_app_app": {
+  "use": "size",
+  "model": "nn",
+  "label": "app",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5578474987401141,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5119638136259046,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.521055672757939,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_ens_app_app": {
+  "use": "skip",
+  "model": "ens",
+  "label": "app",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.4,
+    "cut": 0.39852402988234586,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.35,
+    "cut": 0.35805347661997056,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.2,
+    "cut": 0.25304017573641513,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_ens_app_app": {
+  "use": "size",
+  "model": "ens",
+  "label": "app",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3613774376863026,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.34799661194158243,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.35940633774568786,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_lr_r15_app": {
+  "use": "skip",
+  "model": "lr",
+  "label": "r15",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.25,
+    "cut": 0.35387362416874557,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.15,
+    "cut": 0.34007162629095755,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.4,
+    "cut": 0.44591987384549603,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_lr_r15_app": {
+  "use": "size",
+  "model": "lr",
+  "label": "r15",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4045618326380753,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4093227350054439,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.4259738521783694,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_hgb_r15_app": {
+  "use": "skip",
+  "model": "hgb",
+  "label": "r15",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.5,
+    "cut": 0.4231120278624912,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.25,
+    "cut": 0.31451048601675236,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.55,
+    "cut": 0.4996146224742097,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_hgb_r15_app": {
+  "use": "size",
+  "model": "hgb",
+  "label": "r15",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.2768158698530712,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.35942082418699356,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.4025514462403027,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_nn_r15_app": {
+  "use": "skip",
+  "model": "nn",
+  "label": "r15",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.6,
+    "cut": 0.5221746072335002,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.25,
+    "cut": 0.3800266892031271,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.35,
+    "cut": 0.40603836689997497,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_nn_r15_app": {
+  "use": "size",
+  "model": "nn",
+  "label": "r15",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4474228784306902,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4113237999316473,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.40012361255317025,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_ens_r15_app": {
+  "use": "skip",
+  "model": "ens",
+  "label": "r15",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.1,
+    "cut": 0.2559011143398169,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.15,
+    "cut": 0.23850574712643677,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.4,
+    "cut": 0.4177546798371159,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_ens_r15_app": {
+  "use": "size",
+  "model": "ens",
+  "label": "r15",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.40758266629197526,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.35690374147484105,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.37571867896777644,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_lr_r30_app": {
+  "use": "skip",
+  "model": "lr",
+  "label": "r30",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.15,
+    "cut": 0.3407845931907954,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.6,
+    "cut": 0.523543854808542,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.25,
+    "cut": 0.44052261817118166,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_lr_r30_app": {
+  "use": "size",
+  "model": "lr",
+  "label": "r30",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.43958486628626126,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.43835191094622467,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.4656205309726898,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_hgb_r30_app": {
+  "use": "skip",
+  "model": "hgb",
+  "label": "r30",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.1,
+    "cut": 0.12990221892365228,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.25,
+    "cut": 0.32679822818627696,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.45,
+    "cut": 0.48466591207280924,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_hgb_r30_app": {
+  "use": "size",
+  "model": "hgb",
+  "label": "r30",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.2841092425220889,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3705935564515272,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.4276266199635726,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_nn_r30_app": {
+  "use": "skip",
+  "model": "nn",
+  "label": "r30",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.6,
+    "cut": 0.5648176561834587,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.55,
+    "cut": 0.516002100230727,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3,
+    "cut": 0.4488421381181491,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_nn_r30_app": {
+  "use": "size",
+  "model": "nn",
+  "label": "r30",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.48596898025401253,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.46716626371067677,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.4570182263600387,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_ens_r30_app": {
+  "use": "skip",
+  "model": "ens",
+  "label": "r30",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.1,
+    "cut": 0.23952151952333428,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.6,
+    "cut": 0.536902705814623,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.2,
+    "cut": 0.2792431539316246,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_ens_r30_app": {
+  "use": "size",
+  "model": "ens",
+  "label": "r30",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.40859705545305763,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3652519751157248,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.37059852460263126,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_lr_bx1_app": {
+  "use": "skip",
+  "model": "lr",
+  "label": "bx1",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.1,
+    "cut": 0.46770978713281947,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.4,
+    "cut": 0.6136293719072402,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.2,
+    "cut": 0.5748389913360434,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_lr_bx1_app": {
+  "use": "size",
+  "model": "lr",
+  "label": "bx1",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.599105982294147,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5895504531169391,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.6272649487166386,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_hgb_bx1_app": {
+  "use": "skip",
+  "model": "hgb",
+  "label": "bx1",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.2,
+    "cut": 0.3907609277676522,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.5,
+    "cut": 0.682211054747117,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.35,
+    "cut": 0.6381131254054971,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_hgb_bx1_app": {
+  "use": "size",
+  "model": "hgb",
+  "label": "bx1",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5147182380406714,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5903113472865765,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.63024554123079,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_nn_bx1_app": {
+  "use": "skip",
+  "model": "nn",
+  "label": "bx1",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3,
+    "cut": 0.5003474405494431,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.25,
+    "cut": 0.5726864841110411,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.1,
+    "cut": 0.49495517322814203,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_nn_bx1_app": {
+  "use": "size",
+  "model": "nn",
+  "label": "bx1",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.5103217148858388,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.6033721441113068,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.620786139787775,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_ens_bx1_app": {
+  "use": "skip",
+  "model": "ens",
+  "label": "bx1",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.1,
+    "cut": 0.23939789508036224,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.4,
+    "cut": 0.3739723083784387,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.1,
+    "cut": 0.16680355920602327,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_ens_bx1_app": {
+  "use": "size",
+  "model": "ens",
+  "label": "bx1",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3693901236507064,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3367875647668394,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.3523259748935543,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_lr_tb_app": {
+  "use": "skip",
+  "model": "lr",
+  "label": "tb",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.5,
+    "cut": 0.45984271532329657,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.6,
+    "cut": 0.48088929081349396,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.35,
+    "cut": 0.4419077346566077,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_lr_tb_app": {
+  "use": "size",
+  "model": "lr",
+  "label": "tb",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3934502788082682,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.39330566189033134,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.4370566183408704,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_hgb_tb_app": {
+  "use": "skip",
+  "model": "hgb",
+  "label": "tb",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.1,
+    "cut": 0.102289572279907,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.55,
+    "cut": 0.4476601101402403,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.6,
+    "cut": 0.5324480229827009,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_hgb_tb_app": {
+  "use": "size",
+  "model": "hgb",
+  "label": "tb",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.24504520388834103,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3411588170096117,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.4059384993959412,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_nn_tb_app": {
+  "use": "skip",
+  "model": "nn",
+  "label": "tb",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.6,
+    "cut": 0.5204228512795371,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.25,
+    "cut": 0.38622724627369154,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3,
+    "cut": 0.42053024858769744,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_nn_tb_app": {
+  "use": "size",
+  "model": "nn",
+  "label": "tb",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.43755750700099255,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.4094872290660504,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.4299595529607306,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ },
+ "L_skip_ens_tb_app": {
+  "use": "skip",
+  "model": "ens",
+  "label": "tb",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.5,
+    "cut": 0.4789915966386554,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.35,
+    "cut": 0.33854285653364524,
+    "met_on_train": false,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3,
+    "cut": 0.3579903812811395,
+    "met_on_train": true,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "skip a trade scoring below cut (unscored: taken)"
+ },
+ "L_size_ens_tb_app": {
+  "use": "size",
+  "model": "ens",
+  "label": "tb",
+  "trainset": "app",
+  "features": "R200 'new' design (r209lstudy.design)",
+  "hyper": {
+   "lr": "Scaler + LogisticRegression(C=0.05)",
+   "hgb": "HGB(150, lr 0.05, 15 leaves, min leaf 20, l2 1.0, no early stop, seed 0)",
+   "nn": "r197nn.ResMLP x seeds (0,1,2), l2 1e-2, lr 1e-3, batch 256, <=60 epochs, patience 10 on the last 15% training days after a 5-day gap",
+   "ens": "mean of lr / hgb / nn ranks vs each model's own training scores"
+  },
+  "blocks": {
+   "T1": {
+    "train_before": "2025-03-24",
+    "q": 0.3333333333333333,
+    "cut": 0.40382970879829816,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2024-12-31"
+     ],
+     [
+      "2025-01-01",
+      "2025-02-06"
+     ],
+     [
+      "2025-02-07",
+      "2025-03-21"
+     ]
+    ],
+    "n_train_rows": 552
+   },
+   "T2": {
+    "train_before": "2025-12-24",
+    "q": 0.3333333333333333,
+    "cut": 0.3303182421393897,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-04-02"
+     ],
+     [
+      "2025-04-03",
+      "2025-08-12"
+     ],
+     [
+      "2025-08-13",
+      "2025-12-23"
+     ]
+    ],
+    "n_train_rows": 1788
+   },
+   "T3": {
+    "train_before": "2026-06-23",
+    "q": 0.3333333333333333,
+    "cut": 0.37571842810902417,
+    "met_on_train": null,
+    "oof_groups": [
+     [
+      "2024-11-21",
+      "2025-05-30"
+     ],
+     [
+      "2025-06-02",
+      "2025-12-02"
+     ],
+     [
+      "2025-12-03",
+      "2026-06-22"
+     ]
+    ],
+    "n_train_rows": 2432
+   }
+  },
+  "rule": "2 lots; 1 lot below cut (unscored: 2 lots)"
+ }
+}

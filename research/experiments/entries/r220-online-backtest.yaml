@@ -1,0 +1,70 @@
+id: r220-online-backtest
+title: 'R220: every online Indian option-buying strategy in R219''s catalogue (109 testable, 2,196 variants) backtested on NIFTY + SENSEX options, 1 lot, under R218''s account rules, Aug 2021 - Nov 2026'
+family: outside-strategies
+date: '2026-12-04'
+doc: research/hunt/r220_online_backtest/visual/r220.html
+hypothesis: 'Boss, 4 Dec 2026: "find all indian options buying strategies online, and test each and every strategies, with multiple parameters changes also". At least one of the 109 testable intraday
+  option-buying strategies published by Indian brokers, AlgoTest / Tradetron, TradingView and courses (R219), on its trimmed grid (signal settings x premium stop -20 / -30 / -40% x target +30 / +60% /
+  none, ATM, plus its own index exit), traded at 1 lot on NIFTY / SENSEX index options with one position at a time, at most 2 trades a day and a Rs 2,000 daily loss cap, makes money at 2x in every
+  calendar year 2021 - 2026, in every walk-forward block, with a Rs 50,000 ruin chance (touching Rs 25,000) under 10%, sign-flip and twin p < 0.05, BH q < 0.10 over all 2,196 variants, profitable
+  neighbours and a clean look-ahead scramble.'
+data_version: 'R218 cubes (~/.cache/iraalgo/r218: index and option minutes; R211 U unseen stores 2 Aug 2021 - 19 Nov 2024, R186 main stores 21 Nov 2024 - 13 Nov 2026; SENSEX options only from 15 May
+  2023), joined per index by r220data.Market; Dhan lake India VIX 1-minute (from 4 Aug 2021) and weekly chain OI at ATM +/- 10 (NIFTY 1,308 days; SENSEX 640 days, zero OI before 2024) packed by
+  r220data.py extras into ~/.cache/iraalgo/r220 (outside git); R219 catalog.json (113 strategies, commit e3f0fa2e4)'
+period:
+  design: 'none: every grid point priced on the whole span 2 Aug 2021 - 13 Nov 2026 (no tuning, nothing chosen by eye); walk-forward inside the span: per strategy, each year 2022 - 2026 traded by the
+    variant best on the years before (5 trading days'' embargo, >= 30 trades)'
+  holdout: 'none left untouched: R218 read 2021-24 and its 16 May - 13 Nov 2026 holdout on 4 Dec 2026 (results/UNSEEN_READ 17:46:28Z), and earlier studies read these years for other rules; stated in
+    PREREG.md before any R220 number. The guard against luck: every variant reported, BH over all 2,196, profit in every calendar year'
+instruments:
+- NIFTY
+- SENSEX
+features:
+- 'signal source: the index (NIFTY / SENSEX 1-minute bars and 3 / 5 / 15 / 60-minute bars built from them; indicators on one continuous series per index): opening ranges, gaps, CPR / Camarilla /
+  standard pivots, previous-day levels, EMAs, Supertrend, PSAR, ADX / DMI, Ichimoku, MACD, Donchian, Chandelier, Renko, RSI / StochRSI / Stochastic / Williams %R / CCI, Bollinger / Keltner / TTM,
+  candle patterns, swings, FVG / order blocks / CISD, a TWAP proxy for VWAP. Context around an index signal only (R219 proxies): India VIX, the weekly chain''s OI (PCR, build-up, walls, max pain), the
+  ATM option''s volume. The option is bought ATM at the decision minute (S101: an OTM premium band); stops and targets on its premium plus each strategy''s own index exit'
+model_or_rule: 'R219''s 109 testable strategies, each coded from its catalogue rule (PREREG.md lists the rule as coded); every combination of param_grid_trimmed (a missing parameter at the first value
+  of param_grid) x 9 exits = 2,196 variants. Account rules in every variant: 1 lot, one position at a time over both indices, max 2 trades a day, no new entry after -Rs 2,000 realised, no expiry-day
+  entry, no entry after 14:30, square-off 15:15. Pre-registered exceptions: S009 / S010 may enter after 14:30 (to 15:05 / 15:10); S096, S101 - S103 trade only expiry days (square-off 15:05, entries
+  to 14:30); S104 (BTST) held overnight to the next session''s 10:00. Not testable, skipped: S017 GIFT Nifty bias, S018 global cues, S097 option-chart signal, S100 VIX sizing'
+settings: research/hunt/r220_online_backtest/PREREG.md (commit 562d41f11, before any result); 2x = R186 SLIP2 (1.001 / 0.999 / 0.998, 2 x the half-spread ticks), 1x = SLIP1; dated Zerodha charges (BSE
+  rates for SENSEX); whole lots; dated lot sizes
+prereg: research/hunt/r220_online_backtest/PREREG.md
+variants_tried: 2196
+results:
+  summary: 'Nothing passed. 2,196 variants, 109 strategies, 1,308 calendar days. Profitable over the span at 2x 108 (4.9%), at 1x 133; profitable in every calendar year at 2x 0 (5 of 6 years: 10
+    variants; 4: 71; 3: 248; 2: 451; 1: 694; 0: 722); BH q < 0.10: 0 (lowest sign-flip p 0.064, every q 1.00); ruin under 10%: 90 (23 with 100+ trades, 30 profitable). Variants profitable per year
+    at 2x: 2021 691, 2022 452, 2023 394, 2024 347, 2025 325, 2026 465 (of 2,196). Top 10 by the rank (years profitable at 2x, q, net) - trades, win, 2x net, worst month, max DD, ruin (10,000
+    resamples): 1 S022 Camarilla H4 / L4 breakout 5-min, stop -20%, no target: 914, 30.0%, +Rs 1,07,645 (1x +1,20,542), -27,488 (Dec 2024), 41,645, 44.2%; per year 2021-26 +15,987 / +4,280 /
+    +7,680 / +3,168 / -5,649 / +82,179. 2 S105 volume breakout n 20 k 3 -20% +30%: 481, 47.0%, +40,550, -6,117 (Feb 2024), 27,949, 12.5%. 3 S077 three soldiers / crows 15-min -40% none: 123, 42.3%,
+    +30,063, -7,863 (Oct 2026), 19,599, 18.5%. 4 S022 -20% +60%: 915, 33.8%, +22,894, -20,854, 75,587, 61.9%. 5 S066 volatility breakout k 0.5 -40% none: 867, 38.0%, +20,735, -33,436, 70,526,
+    73.0%. 6-8 S106 momentum burst k 3 next-break (-30% / -20% / -40%, +60%): 167 / 168 / 166, 35.9 / 33.9 / 36.1%, +15,462 / +12,560 / +11,949, ruin 18.4 / 15.7 / 22.7%. 9 S012 gap and go 0.3%
+    hold 30 -20% none: 171, 29.2%, -2,158, ruin 49.8%. 10 S087 sweep + FVG PDH / PDL -40% none: 415, 33.0%, -14,964, DD 1,17,870, ruin 74.7%. Every top-10 variant lost in one year (most often 2025)
+    and none passed walk-forward. The four current strategies (R218 rows, not like for like): R51 V3 -Rs 2,30,396 ruin 98.5%; R72 combo +10,05,674 ruin 49.2%; Liquidity K75 +1,39,154 ruin 24.1%;
+    R52 +1,98,801 ruin 26.8%.'
+  costs: R206 / R29 engine via r218sim (fill at the next minute's open x FB plus half-spread ticks from volume; stops on the low x FST less 2 x ticks; targets at their level; index exits at the next
+    minute's open less ticks), 2x SLIP2 primary, 1x SLIP1, dated charges, brokerage once per order, whole lots
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'fail: at 2x over Aug 2021 - Nov 2026 only 108 of 2,196 variants are positive (133 at 1x), none in every calendar year; best by the rank S022 +Rs 1,07,645 at 2x / +1,20,542 at 1x over 914
+    trades but -5,649 in 2025; 1,867 variants made money in 2 or fewer of the 6 years'
+  walk_forward: 'fail: per strategy, each year 2022-26 traded by the variant best on the years before (5-day embargo, >= 30 trades): no strategy of 109 made money in every block; S022 (top 1) +4,280 /
+    +7,680 / +3,168 / -5,649 / +82,179; S105 (top 2) +43,119 / -5,344 / -22,487 / -53,250 / +16,755; no untouched holdout exists (stated in PREREG)'
+  monte_carlo: 'fail: robust.mc_days on 1,308 calendar days (no-trade days 0), Rs 50,000 start, chance of touching Rs 25,000 at 2x: top 10 (10,000 resamples) 44.2% / 12.5% / 18.5% / 61.9% / 73.0% /
+    18.4% / 15.7% / 22.7% / 49.8% / 74.7%; over all variants (1,000 resamples) 90 under 10%, but 67 of those have < 100 trades and only 30 are profitable, none every year'
+  permutation: 'fail: day sign-flip p (10,000 flips; 200,000 below 0.002) lowest 0.064 over all 2,196; top 10 p 0.12 - 0.60; 200 random-entry twins (same day and index, random minute in the window,
+    random side, same premium exits): p 0.050 (S022), 0.005 (S105), 0.149 - 0.498 for the rest; no variant under 0.05 on both'
+  overfitting: 'fail: 2,196 variants counted in one BH pass, every q 1.00 (bar 0.10); neighbours (one step on one axis, 2x net > 0) pass only for the top-1 S022 (+22,894 / +60,708 / +14,026) and fail
+    for the other nine (for example S105 k 2: -1,48,294; S066 k 0.3: -1,17,960; S106 k 2: -94,527)'
+  lookahead: 'pass: the study''s scramble guard on real data, every setting of all 109 strategies (index minutes and the lake''s VIX / OI after a random cut replaced by noise): 0 of 596 entry sets
+    changed; test_r220.py 154 pass (all 109 strategies scrambled on synthetic sessions, a leaky control caught, the simulator equal to r218sim without an index exit, 21 hand-made signal tests); fills
+    at the next minute''s open, never the signal close'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: nothing passed; nothing goes to the app, a paper arm or a shadow switch'
+notes: 'Research only, nothing in the app changes. Data limits: SENSEX options from 15 May 2023 only (NIFTY only before); SENSEX chain OI only on 640 days (OI strategies mostly NIFTY); the index has no
+  volume (VWAP = TWAP proxy); GIFT Nifty = the open gap. Online rules are loose; each vague word was fixed in PREREG.md before the run, and another reading could trade differently. One code bug found
+  after the first full run and fixed before the reported run: S083 (Darvas box) stored its box top under the entry''s own decision-row key, so it had 0 trades; the key was renamed (no rule changed), a
+  guard now refuses such names, and all 2,196 variants were re-run (the top 10 and every count but S083 and its q were unchanged). Some grid points are duplicates by construction (S103''s grid target
+  behind its own +10 / +20%); all are counted. S104 needed an overnight exception, pre-registered. Twins drop the index exit (premium exits only).'

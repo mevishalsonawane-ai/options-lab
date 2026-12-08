@@ -1,0 +1,6284 @@
+{
+ "A": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1083,
+    "wick": 275,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 115,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 304
+   }
+  },
+  "design": {
+   "trades": 182,
+   "days": 125,
+   "win": 0.7088,
+   "net": 75937,
+   "pf": 1.97,
+   "max_dd": 7003,
+   "worst_month": [
+    "2024-08",
+    -4745
+   ],
+   "worst_day": [
+    "2025-02-17",
+    -5208
+   ],
+   "day_t": 3.45,
+   "net_2x": 74160,
+   "pf_2x": 1.94,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 47,
+     "win": 0.6383,
+     "net": 13837
+    },
+    "MIDCPNIFTY": {
+     "trades": 63,
+     "win": 0.7619,
+     "net": 35825
+    },
+    "NIFTY": {
+     "trades": 37,
+     "win": 0.7838,
+     "net": 9742
+    },
+    "SENSEX": {
+     "trades": 35,
+     "win": 0.6286,
+     "net": 16533
+    }
+   }
+  },
+  "holdout": {
+   "trades": 121,
+   "days": 86,
+   "win": 0.6777,
+   "net": 21240,
+   "pf": 1.28,
+   "max_dd": 14293,
+   "worst_month": [
+    "2026-08",
+    -3007
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 1.04,
+   "net_2x": 20658,
+   "pf_2x": 1.27,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 20,
+     "win": 0.7,
+     "net": 3399
+    },
+    "MIDCPNIFTY": {
+     "trades": 53,
+     "win": 0.7736,
+     "net": 6885
+    },
+    "NIFTY": {
+     "trades": 29,
+     "win": 0.6552,
+     "net": 16066
+    },
+    "SENSEX": {
+     "trades": 19,
+     "win": 0.4211,
+     "net": -5110
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 1.0,
+   "net": 1245,
+   "pf": null,
+   "max_dd": 0,
+   "worst_month": [
+    "2026-11",
+    1245
+   ],
+   "worst_day": [
+    "2026-11-13",
+    1245
+   ],
+   "day_t": null,
+   "net_2x": 1233,
+   "pf_2x": null,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1245
+    }
+   }
+  },
+  "claim": {
+   "trades": 303,
+   "days": 211,
+   "win": 0.6964,
+   "net": 97177,
+   "pf": 1.63,
+   "max_dd": 14293,
+   "worst_month": [
+    "2024-08",
+    -4745
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 3.24,
+   "net_2x": 94817,
+   "pf_2x": 1.62,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 67,
+     "win": 0.6567,
+     "net": 17236
+    },
+    "MIDCPNIFTY": {
+     "trades": 116,
+     "win": 0.7672,
+     "net": 42710
+    },
+    "NIFTY": {
+     "trades": 66,
+     "win": 0.7273,
+     "net": 25808
+    },
+    "SENSEX": {
+     "trades": 54,
+     "win": 0.5556,
+     "net": 11423
+    }
+   },
+   "exit_reasons": {
+    "lock": 190,
+    "time_stop": 98,
+    "stop": 15
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 10,
+     "win": 0.8,
+     "net": 9506
+    },
+    "FIN5": {
+     "trades": 57,
+     "win": 0.6316,
+     "net": 7730
+    },
+    "MID15": {
+     "trades": 46,
+     "win": 0.8043,
+     "net": 28469
+    },
+    "MID5": {
+     "trades": 70,
+     "win": 0.7429,
+     "net": 14241
+    },
+    "NIFTY15": {
+     "trades": 21,
+     "win": 0.6667,
+     "net": 9672
+    },
+    "NIFTY5": {
+     "trades": 45,
+     "win": 0.7556,
+     "net": 16136
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.4375,
+     "net": -3404
+    },
+    "SENSEX5": {
+     "trades": 38,
+     "win": 0.6053,
+     "net": 14828
+    }
+   }
+  },
+  "all": {
+   "trades": 304,
+   "days": 212,
+   "win": 0.6974,
+   "net": 98422,
+   "pf": 1.64,
+   "max_dd": 14293,
+   "worst_month": [
+    "2024-08",
+    -4745
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 3.28,
+   "net_2x": 96050,
+   "pf_2x": 1.62,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 68,
+     "win": 0.6618,
+     "net": 18481
+    },
+    "MIDCPNIFTY": {
+     "trades": 116,
+     "win": 0.7672,
+     "net": 42710
+    },
+    "NIFTY": {
+     "trades": 66,
+     "win": 0.7273,
+     "net": 25808
+    },
+    "SENSEX": {
+     "trades": 54,
+     "win": 0.5556,
+     "net": 11423
+    }
+   },
+   "exit_reasons": {
+    "lock": 190,
+    "time_stop": 99,
+    "stop": 15
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 10,
+     "win": 0.8,
+     "net": 9506
+    },
+    "FIN5": {
+     "trades": 58,
+     "win": 0.6379,
+     "net": 8975
+    },
+    "MID15": {
+     "trades": 46,
+     "win": 0.8043,
+     "net": 28469
+    },
+    "MID5": {
+     "trades": 70,
+     "win": 0.7429,
+     "net": 14241
+    },
+    "NIFTY15": {
+     "trades": 21,
+     "win": 0.6667,
+     "net": 9672
+    },
+    "NIFTY5": {
+     "trades": 45,
+     "win": 0.7556,
+     "net": 16136
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.4375,
+     "net": -3404
+    },
+    "SENSEX5": {
+     "trades": 38,
+     "win": 0.6053,
+     "net": 14828
+    }
+   }
+  }
+ },
+ "B": {
+  "info": {
+   "signals": 678,
+   "short_day_books": 8,
+   "drops": {
+    "room": 195,
+    "wick": 65,
+    "expiry_day": 71,
+    "short_day": 8
+   },
+   "walk": {
+    "busy": 66,
+    "no_fill": 2,
+    "account": 0,
+    "taken": 279
+   }
+  },
+  "design": {
+   "trades": 177,
+   "days": 143,
+   "win": 0.6045,
+   "net": 26803,
+   "pf": 1.27,
+   "max_dd": 14805,
+   "worst_month": [
+    "2025-12",
+    -6601
+   ],
+   "worst_day": [
+    "2025-02-19",
+    -6524
+   ],
+   "day_t": 1.17,
+   "net_2x": 23749,
+   "pf_2x": 1.24,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 28,
+     "win": 0.6786,
+     "net": 9517
+    },
+    "MIDCPNIFTY": {
+     "trades": 65,
+     "win": 0.7385,
+     "net": 29320
+    },
+    "NIFTY": {
+     "trades": 48,
+     "win": 0.5625,
+     "net": 800
+    },
+    "SENSEX": {
+     "trades": 36,
+     "win": 0.3611,
+     "net": -12834
+    }
+   }
+  },
+  "holdout": {
+   "trades": 101,
+   "days": 78,
+   "win": 0.5941,
+   "net": -7967,
+   "pf": 0.9,
+   "max_dd": 19806,
+   "worst_month": [
+    "2026-02",
+    -7251
+   ],
+   "worst_day": [
+    "2026-03-13",
+    -5354
+   ],
+   "day_t": -0.42,
+   "net_2x": -8368,
+   "pf_2x": 0.9,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 13,
+     "win": 0.5385,
+     "net": -1390
+    },
+    "MIDCPNIFTY": {
+     "trades": 48,
+     "win": 0.625,
+     "net": -1420
+    },
+    "NIFTY": {
+     "trades": 25,
+     "win": 0.6,
+     "net": 1246
+    },
+    "SENSEX": {
+     "trades": 15,
+     "win": 0.5333,
+     "net": -6404
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 0.0,
+   "net": -1451,
+   "pf": 0.0,
+   "max_dd": 1451,
+   "worst_month": [
+    "2026-11",
+    -1451
+   ],
+   "worst_day": [
+    "2026-11-13",
+    -1451
+   ],
+   "day_t": null,
+   "net_2x": -1453,
+   "pf_2x": 0.0,
+   "per_index": {
+    "SENSEX": {
+     "trades": 1,
+     "win": 0.0,
+     "net": -1451
+    }
+   }
+  },
+  "claim": {
+   "trades": 278,
+   "days": 221,
+   "win": 0.6007,
+   "net": 18836,
+   "pf": 1.1,
+   "max_dd": 23809,
+   "worst_month": [
+    "2026-02",
+    -7251
+   ],
+   "worst_day": [
+    "2025-02-19",
+    -6524
+   ],
+   "day_t": 0.63,
+   "net_2x": 15381,
+   "pf_2x": 1.08,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 41,
+     "win": 0.6341,
+     "net": 8127
+    },
+    "MIDCPNIFTY": {
+     "trades": 113,
+     "win": 0.6903,
+     "net": 27901
+    },
+    "NIFTY": {
+     "trades": 73,
+     "win": 0.5753,
+     "net": 2046
+    },
+    "SENSEX": {
+     "trades": 51,
+     "win": 0.4118,
+     "net": -19237
+    }
+   },
+   "exit_reasons": {
+    "lock": 150,
+    "time_stop": 105,
+    "stop": 23
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 41,
+     "win": 0.6341,
+     "net": 8127
+    },
+    "MID15": {
+     "trades": 113,
+     "win": 0.6903,
+     "net": 27901
+    },
+    "NIFTY15": {
+     "trades": 73,
+     "win": 0.5753,
+     "net": 2046
+    },
+    "SENSEX15": {
+     "trades": 51,
+     "win": 0.4118,
+     "net": -19237
+    }
+   }
+  },
+  "all": {
+   "trades": 279,
+   "days": 222,
+   "win": 0.5986,
+   "net": 17385,
+   "pf": 1.1,
+   "max_dd": 23809,
+   "worst_month": [
+    "2026-02",
+    -7251
+   ],
+   "worst_day": [
+    "2025-02-19",
+    -6524
+   ],
+   "day_t": 0.58,
+   "net_2x": 13928,
+   "pf_2x": 1.08,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 41,
+     "win": 0.6341,
+     "net": 8127
+    },
+    "MIDCPNIFTY": {
+     "trades": 113,
+     "win": 0.6903,
+     "net": 27901
+    },
+    "NIFTY": {
+     "trades": 73,
+     "win": 0.5753,
+     "net": 2046
+    },
+    "SENSEX": {
+     "trades": 52,
+     "win": 0.4038,
+     "net": -20688
+    }
+   },
+   "exit_reasons": {
+    "lock": 150,
+    "time_stop": 106,
+    "stop": 23
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 41,
+     "win": 0.6341,
+     "net": 8127
+    },
+    "MID15": {
+     "trades": 113,
+     "win": 0.6903,
+     "net": 27901
+    },
+    "NIFTY15": {
+     "trades": 73,
+     "win": 0.5753,
+     "net": 2046
+    },
+    "SENSEX15": {
+     "trades": 52,
+     "win": 0.4038,
+     "net": -20688
+    }
+   }
+  }
+ },
+ "B0": {
+  "info": {
+   "signals": 678,
+   "short_day_books": 8,
+   "drops": {
+    "room": 195,
+    "expiry_day": 71,
+    "short_day": 8
+   },
+   "walk": {
+    "busy": 80,
+    "no_fill": 2,
+    "account": 0,
+    "taken": 330
+   }
+  },
+  "design": {
+   "trades": 207,
+   "days": 157,
+   "win": 0.6039,
+   "net": 29282,
+   "pf": 1.25,
+   "max_dd": 16191,
+   "worst_month": [
+    "2025-06",
+    -5796
+   ],
+   "worst_day": [
+    "2025-02-19",
+    -6524
+   ],
+   "day_t": 1.21,
+   "net_2x": 25918,
+   "pf_2x": 1.21,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 32,
+     "win": 0.6562,
+     "net": 10355
+    },
+    "MIDCPNIFTY": {
+     "trades": 78,
+     "win": 0.7308,
+     "net": 33851
+    },
+    "NIFTY": {
+     "trades": 57,
+     "win": 0.5263,
+     "net": -5856
+    },
+    "SENSEX": {
+     "trades": 40,
+     "win": 0.425,
+     "net": -9067
+    }
+   }
+  },
+  "holdout": {
+   "trades": 120,
+   "days": 90,
+   "win": 0.5917,
+   "net": -7808,
+   "pf": 0.91,
+   "max_dd": 18721,
+   "worst_month": [
+    "2026-08",
+    -4754
+   ],
+   "worst_day": [
+    "2026-03-13",
+    -5354
+   ],
+   "day_t": -0.39,
+   "net_2x": -8432,
+   "pf_2x": 0.91,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 17,
+     "win": 0.6471,
+     "net": 861
+    },
+    "MIDCPNIFTY": {
+     "trades": 56,
+     "win": 0.6071,
+     "net": -6349
+    },
+    "NIFTY": {
+     "trades": 27,
+     "win": 0.5926,
+     "net": 1068
+    },
+    "SENSEX": {
+     "trades": 20,
+     "win": 0.5,
+     "net": -3388
+    }
+   }
+  },
+  "post": {
+   "trades": 3,
+   "days": 2,
+   "win": 0.3333,
+   "net": -2497,
+   "pf": 0.38,
+   "max_dd": 4040,
+   "worst_month": [
+    "2026-11",
+    -2497
+   ],
+   "worst_day": [
+    "2026-11-13",
+    -4040
+   ],
+   "day_t": null,
+   "net_2x": -2515,
+   "pf_2x": 0.38,
+   "per_index": {
+    "NIFTY": {
+     "trades": 2,
+     "win": 0.5,
+     "net": -1046
+    },
+    "SENSEX": {
+     "trades": 1,
+     "win": 0.0,
+     "net": -1451
+    }
+   }
+  },
+  "claim": {
+   "trades": 327,
+   "days": 247,
+   "win": 0.5994,
+   "net": 21474,
+   "pf": 1.1,
+   "max_dd": 20538,
+   "worst_month": [
+    "2025-06",
+    -5796
+   ],
+   "worst_day": [
+    "2025-02-19",
+    -6524
+   ],
+   "day_t": 0.68,
+   "net_2x": 17487,
+   "pf_2x": 1.08,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 49,
+     "win": 0.6531,
+     "net": 11216
+    },
+    "MIDCPNIFTY": {
+     "trades": 134,
+     "win": 0.6791,
+     "net": 27502
+    },
+    "NIFTY": {
+     "trades": 84,
+     "win": 0.5476,
+     "net": -4788
+    },
+    "SENSEX": {
+     "trades": 60,
+     "win": 0.45,
+     "net": -12455
+    }
+   },
+   "exit_reasons": {
+    "lock": 176,
+    "time_stop": 126,
+    "stop": 25
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 49,
+     "win": 0.6531,
+     "net": 11216
+    },
+    "MID15": {
+     "trades": 134,
+     "win": 0.6791,
+     "net": 27502
+    },
+    "NIFTY15": {
+     "trades": 84,
+     "win": 0.5476,
+     "net": -4788
+    },
+    "SENSEX15": {
+     "trades": 60,
+     "win": 0.45,
+     "net": -12455
+    }
+   }
+  },
+  "all": {
+   "trades": 330,
+   "days": 249,
+   "win": 0.597,
+   "net": 18978,
+   "pf": 1.09,
+   "max_dd": 20538,
+   "worst_month": [
+    "2025-06",
+    -5796
+   ],
+   "worst_day": [
+    "2025-02-19",
+    -6524
+   ],
+   "day_t": 0.6,
+   "net_2x": 14972,
+   "pf_2x": 1.07,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 49,
+     "win": 0.6531,
+     "net": 11216
+    },
+    "MIDCPNIFTY": {
+     "trades": 134,
+     "win": 0.6791,
+     "net": 27502
+    },
+    "NIFTY": {
+     "trades": 86,
+     "win": 0.5465,
+     "net": -5834
+    },
+    "SENSEX": {
+     "trades": 61,
+     "win": 0.4426,
+     "net": -13906
+    }
+   },
+   "exit_reasons": {
+    "lock": 177,
+    "time_stop": 128,
+    "stop": 25
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 49,
+     "win": 0.6531,
+     "net": 11216
+    },
+    "MID15": {
+     "trades": 134,
+     "win": 0.6791,
+     "net": 27502
+    },
+    "NIFTY15": {
+     "trades": 86,
+     "win": 0.5465,
+     "net": -5834
+    },
+    "SENSEX15": {
+     "trades": 61,
+     "win": 0.4426,
+     "net": -13906
+    }
+   }
+  }
+ },
+ "C": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "wick": 275,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 570,
+    "no_fill": 15,
+    "account": 0,
+    "taken": 917
+   }
+  },
+  "design": {
+   "trades": 577,
+   "days": 310,
+   "win": 0.5927,
+   "net": 61203,
+   "pf": 1.19,
+   "max_dd": 37343,
+   "worst_month": [
+    "2025-02",
+    -16735
+   ],
+   "worst_day": [
+    "2024-12-26",
+    -8004
+   ],
+   "day_t": 1.51,
+   "net_2x": 54677,
+   "pf_2x": 1.17,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 174,
+     "win": 0.6264,
+     "net": 32523
+    },
+    "MIDCPNIFTY": {
+     "trades": 171,
+     "win": 0.6959,
+     "net": 43090
+    },
+    "NIFTY": {
+     "trades": 126,
+     "win": 0.5079,
+     "net": -11457
+    },
+    "SENSEX": {
+     "trades": 106,
+     "win": 0.4717,
+     "net": -2954
+    }
+   }
+  },
+  "holdout": {
+   "trades": 332,
+   "days": 169,
+   "win": 0.6114,
+   "net": 6682,
+   "pf": 1.03,
+   "max_dd": 48275,
+   "worst_month": [
+    "2026-04",
+    -21494
+   ],
+   "worst_day": [
+    "2026-02-25",
+    -7681
+   ],
+   "day_t": 0.19,
+   "net_2x": 5378,
+   "pf_2x": 1.02,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 95,
+     "win": 0.6421,
+     "net": 24835
+    },
+    "MIDCPNIFTY": {
+     "trades": 124,
+     "win": 0.6694,
+     "net": 7572
+    },
+    "NIFTY": {
+     "trades": 63,
+     "win": 0.5556,
+     "net": -4072
+    },
+    "SENSEX": {
+     "trades": 50,
+     "win": 0.48,
+     "net": -21653
+    }
+   }
+  },
+  "post": {
+   "trades": 8,
+   "days": 6,
+   "win": 0.625,
+   "net": 4250,
+   "pf": 2.28,
+   "max_dd": 1840,
+   "worst_month": [
+    "2026-11",
+    4250
+   ],
+   "worst_day": [
+    "2026-11-06",
+    -1840
+   ],
+   "day_t": 0.92,
+   "net_2x": 4141,
+   "pf_2x": 2.24,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 5,
+     "win": 0.6,
+     "net": 2548
+    },
+    "MIDCPNIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1572
+    },
+    "NIFTY": {
+     "trades": 2,
+     "win": 0.5,
+     "net": 129
+    }
+   }
+  },
+  "claim": {
+   "trades": 909,
+   "days": 479,
+   "win": 0.5996,
+   "net": 67885,
+   "pf": 1.12,
+   "max_dd": 48275,
+   "worst_month": [
+    "2026-04",
+    -21494
+   ],
+   "worst_day": [
+    "2024-12-26",
+    -8004
+   ],
+   "day_t": 1.26,
+   "net_2x": 60055,
+   "pf_2x": 1.11,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 269,
+     "win": 0.632,
+     "net": 57358
+    },
+    "MIDCPNIFTY": {
+     "trades": 295,
+     "win": 0.6847,
+     "net": 50663
+    },
+    "NIFTY": {
+     "trades": 189,
+     "win": 0.5238,
+     "net": -15529
+    },
+    "SENSEX": {
+     "trades": 156,
+     "win": 0.4744,
+     "net": -24607
+    }
+   },
+   "exit_reasons": {
+    "lock": 476,
+    "time_stop": 361,
+    "stop": 72
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 29,
+     "win": 0.7241,
+     "net": 17252
+    },
+    "FIN5": {
+     "trades": 240,
+     "win": 0.6208,
+     "net": 40106
+    },
+    "MID15": {
+     "trades": 79,
+     "win": 0.7342,
+     "net": 24668
+    },
+    "MID5": {
+     "trades": 216,
+     "win": 0.6667,
+     "net": 25995
+    },
+    "NIFTY15": {
+     "trades": 45,
+     "win": 0.6,
+     "net": 7819
+    },
+    "NIFTY5": {
+     "trades": 144,
+     "win": 0.5,
+     "net": -23348
+    },
+    "SENSEX15": {
+     "trades": 31,
+     "win": 0.3871,
+     "net": -15757
+    },
+    "SENSEX5": {
+     "trades": 125,
+     "win": 0.496,
+     "net": -8850
+    }
+   }
+  },
+  "all": {
+   "trades": 917,
+   "days": 485,
+   "win": 0.5998,
+   "net": 72135,
+   "pf": 1.13,
+   "max_dd": 48275,
+   "worst_month": [
+    "2026-04",
+    -21494
+   ],
+   "worst_day": [
+    "2024-12-26",
+    -8004
+   ],
+   "day_t": 1.34,
+   "net_2x": 64196,
+   "pf_2x": 1.11,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 274,
+     "win": 0.6314,
+     "net": 59907
+    },
+    "MIDCPNIFTY": {
+     "trades": 296,
+     "win": 0.6858,
+     "net": 52235
+    },
+    "NIFTY": {
+     "trades": 191,
+     "win": 0.5236,
+     "net": -15400
+    },
+    "SENSEX": {
+     "trades": 156,
+     "win": 0.4744,
+     "net": -24607
+    }
+   },
+   "exit_reasons": {
+    "lock": 480,
+    "time_stop": 365,
+    "stop": 72
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 29,
+     "win": 0.7241,
+     "net": 17252
+    },
+    "FIN5": {
+     "trades": 245,
+     "win": 0.6204,
+     "net": 42654
+    },
+    "MID15": {
+     "trades": 79,
+     "win": 0.7342,
+     "net": 24668
+    },
+    "MID5": {
+     "trades": 217,
+     "win": 0.6682,
+     "net": 27567
+    },
+    "NIFTY15": {
+     "trades": 45,
+     "win": 0.6,
+     "net": 7819
+    },
+    "NIFTY5": {
+     "trades": 146,
+     "win": 0.5,
+     "net": -23219
+    },
+    "SENSEX15": {
+     "trades": 31,
+     "win": 0.3871,
+     "net": -15757
+    },
+    "SENSEX5": {
+     "trades": 125,
+     "win": 0.496,
+     "net": -8850
+    }
+   }
+  }
+ },
+ "D": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1083,
+    "wick": 275,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 96,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 323
+   }
+  },
+  "design": {
+   "trades": 192,
+   "days": 125,
+   "win": 0.401,
+   "net": 43167,
+   "pf": 1.84,
+   "max_dd": 8734,
+   "worst_month": [
+    "2025-03",
+    -2754
+   ],
+   "worst_day": [
+    "2025-04-08",
+    -2330
+   ],
+   "day_t": 2.21,
+   "net_2x": 41739,
+   "pf_2x": 1.8,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 50,
+     "win": 0.44,
+     "net": 19838
+    },
+    "MIDCPNIFTY": {
+     "trades": 67,
+     "win": 0.4776,
+     "net": 24050
+    },
+    "NIFTY": {
+     "trades": 40,
+     "win": 0.25,
+     "net": -2859
+    },
+    "SENSEX": {
+     "trades": 35,
+     "win": 0.3714,
+     "net": 2138
+    }
+   }
+  },
+  "holdout": {
+   "trades": 130,
+   "days": 86,
+   "win": 0.4077,
+   "net": 5659,
+   "pf": 1.1,
+   "max_dd": 11549,
+   "worst_month": [
+    "2026-02",
+    -7562
+   ],
+   "worst_day": [
+    "2026-07-17",
+    -3797
+   ],
+   "day_t": 0.31,
+   "net_2x": 4525,
+   "pf_2x": 1.08,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 22,
+     "win": 0.5,
+     "net": -1612
+    },
+    "MIDCPNIFTY": {
+     "trades": 54,
+     "win": 0.4815,
+     "net": 9445
+    },
+    "NIFTY": {
+     "trades": 34,
+     "win": 0.2941,
+     "net": 14
+    },
+    "SENSEX": {
+     "trades": 20,
+     "win": 0.3,
+     "net": -2188
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 0.0,
+   "net": -254,
+   "pf": 0.0,
+   "max_dd": 254,
+   "worst_month": [
+    "2026-11",
+    -254
+   ],
+   "worst_day": [
+    "2026-11-13",
+    -254
+   ],
+   "day_t": null,
+   "net_2x": -266,
+   "pf_2x": 0.0,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 0.0,
+     "net": -254
+    }
+   }
+  },
+  "claim": {
+   "trades": 322,
+   "days": 211,
+   "win": 0.4037,
+   "net": 48825,
+   "pf": 1.44,
+   "max_dd": 11549,
+   "worst_month": [
+    "2026-02",
+    -7562
+   ],
+   "worst_day": [
+    "2026-07-17",
+    -3797
+   ],
+   "day_t": 1.83,
+   "net_2x": 46265,
+   "pf_2x": 1.42,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 72,
+     "win": 0.4583,
+     "net": 18226
+    },
+    "MIDCPNIFTY": {
+     "trades": 121,
+     "win": 0.4793,
+     "net": 33495
+    },
+    "NIFTY": {
+     "trades": 74,
+     "win": 0.2703,
+     "net": -2845
+    },
+    "SENSEX": {
+     "trades": 55,
+     "win": 0.3455,
+     "net": -50
+    }
+   },
+   "exit_reasons": {
+    "breakeven": 77,
+    "next_liquidity": 73,
+    "index_stop": 50,
+    "failed_break_or_new_liquidity": 48,
+    "time_stop_5pct": 47,
+    "stop": 18,
+    "square_off": 9
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 13,
+     "win": 0.4615,
+     "net": 11571
+    },
+    "FIN5": {
+     "trades": 59,
+     "win": 0.4576,
+     "net": 6654
+    },
+    "MID15": {
+     "trades": 49,
+     "win": 0.449,
+     "net": 20617
+    },
+    "MID5": {
+     "trades": 72,
+     "win": 0.5,
+     "net": 12878
+    },
+    "NIFTY15": {
+     "trades": 27,
+     "win": 0.2593,
+     "net": -3513
+    },
+    "NIFTY5": {
+     "trades": 47,
+     "win": 0.2766,
+     "net": 668
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.3125,
+     "net": -439
+    },
+    "SENSEX5": {
+     "trades": 39,
+     "win": 0.359,
+     "net": 389
+    }
+   }
+  },
+  "all": {
+   "trades": 323,
+   "days": 212,
+   "win": 0.4025,
+   "net": 48571,
+   "pf": 1.44,
+   "max_dd": 11549,
+   "worst_month": [
+    "2026-02",
+    -7562
+   ],
+   "worst_day": [
+    "2026-07-17",
+    -3797
+   ],
+   "day_t": 1.82,
+   "net_2x": 45998,
+   "pf_2x": 1.41,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 73,
+     "win": 0.4521,
+     "net": 17971
+    },
+    "MIDCPNIFTY": {
+     "trades": 121,
+     "win": 0.4793,
+     "net": 33495
+    },
+    "NIFTY": {
+     "trades": 74,
+     "win": 0.2703,
+     "net": -2845
+    },
+    "SENSEX": {
+     "trades": 55,
+     "win": 0.3455,
+     "net": -50
+    }
+   },
+   "exit_reasons": {
+    "breakeven": 77,
+    "next_liquidity": 73,
+    "index_stop": 50,
+    "failed_break_or_new_liquidity": 49,
+    "time_stop_5pct": 47,
+    "stop": 18,
+    "square_off": 9
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 13,
+     "win": 0.4615,
+     "net": 11571
+    },
+    "FIN5": {
+     "trades": 60,
+     "win": 0.45,
+     "net": 6400
+    },
+    "MID15": {
+     "trades": 49,
+     "win": 0.449,
+     "net": 20617
+    },
+    "MID5": {
+     "trades": 72,
+     "win": 0.5,
+     "net": 12878
+    },
+    "NIFTY15": {
+     "trades": 27,
+     "win": 0.2593,
+     "net": -3513
+    },
+    "NIFTY5": {
+     "trades": 47,
+     "win": 0.2766,
+     "net": 668
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.3125,
+     "net": -439
+    },
+    "SENSEX5": {
+     "trades": 39,
+     "win": 0.359,
+     "net": 389
+    }
+   }
+  }
+ },
+ "D2": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1083,
+    "wick": 275,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 98,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 321
+   }
+  },
+  "design": {
+   "trades": 192,
+   "days": 125,
+   "win": 0.3802,
+   "net": 35938,
+   "pf": 1.65,
+   "max_dd": 8773,
+   "worst_month": [
+    "2024-10",
+    -2798
+   ],
+   "worst_day": [
+    "2025-04-08",
+    -2714
+   ],
+   "day_t": 1.8,
+   "net_2x": 34118,
+   "pf_2x": 1.61,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 50,
+     "win": 0.4,
+     "net": 17806
+    },
+    "MIDCPNIFTY": {
+     "trades": 67,
+     "win": 0.403,
+     "net": 17682
+    },
+    "NIFTY": {
+     "trades": 41,
+     "win": 0.3171,
+     "net": -2299
+    },
+    "SENSEX": {
+     "trades": 34,
+     "win": 0.3824,
+     "net": 2749
+    }
+   }
+  },
+  "holdout": {
+   "trades": 128,
+   "days": 86,
+   "win": 0.375,
+   "net": 22536,
+   "pf": 1.37,
+   "max_dd": 10250,
+   "worst_month": [
+    "2026-08",
+    -6087
+   ],
+   "worst_day": [
+    "2026-07-17",
+    -3209
+   ],
+   "day_t": 0.93,
+   "net_2x": 7726,
+   "pf_2x": 1.13,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 22,
+     "win": 0.3636,
+     "net": -2256
+    },
+    "MIDCPNIFTY": {
+     "trades": 53,
+     "win": 0.4717,
+     "net": 27281
+    },
+    "NIFTY": {
+     "trades": 33,
+     "win": 0.2727,
+     "net": -26
+    },
+    "SENSEX": {
+     "trades": 20,
+     "win": 0.3,
+     "net": -2463
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 1.0,
+   "net": 876,
+   "pf": null,
+   "max_dd": 0,
+   "worst_month": [
+    "2026-11",
+    876
+   ],
+   "worst_day": [
+    "2026-11-13",
+    876
+   ],
+   "day_t": null,
+   "net_2x": 864,
+   "pf_2x": null,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 876
+    }
+   }
+  },
+  "claim": {
+   "trades": 320,
+   "days": 211,
+   "win": 0.3781,
+   "net": 58474,
+   "pf": 1.51,
+   "max_dd": 10250,
+   "worst_month": [
+    "2026-08",
+    -6087
+   ],
+   "worst_day": [
+    "2026-07-17",
+    -3209
+   ],
+   "day_t": 1.86,
+   "net_2x": 41843,
+   "pf_2x": 1.36,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 72,
+     "win": 0.3889,
+     "net": 15550
+    },
+    "MIDCPNIFTY": {
+     "trades": 120,
+     "win": 0.4333,
+     "net": 44964
+    },
+    "NIFTY": {
+     "trades": 74,
+     "win": 0.2973,
+     "net": -2325
+    },
+    "SENSEX": {
+     "trades": 54,
+     "win": 0.3519,
+     "net": 285
+    }
+   },
+   "exit_reasons": {
+    "breakeven": 79,
+    "next_liquidity": 72,
+    "time_stop_5pct": 49,
+    "index_stop": 49,
+    "failed_break_or_new_liquidity": 46,
+    "stop": 16,
+    "square_off": 9
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 13,
+     "win": 0.3846,
+     "net": 11642
+    },
+    "FIN5": {
+     "trades": 59,
+     "win": 0.3898,
+     "net": 3908
+    },
+    "MID15": {
+     "trades": 48,
+     "win": 0.4375,
+     "net": 33411
+    },
+    "MID5": {
+     "trades": 72,
+     "win": 0.4306,
+     "net": 11553
+    },
+    "NIFTY15": {
+     "trades": 27,
+     "win": 0.2963,
+     "net": -4146
+    },
+    "NIFTY5": {
+     "trades": 47,
+     "win": 0.2979,
+     "net": 1821
+    },
+    "SENSEX15": {
+     "trades": 15,
+     "win": 0.3333,
+     "net": -369
+    },
+    "SENSEX5": {
+     "trades": 39,
+     "win": 0.359,
+     "net": 654
+    }
+   }
+  },
+  "all": {
+   "trades": 321,
+   "days": 212,
+   "win": 0.3801,
+   "net": 59350,
+   "pf": 1.52,
+   "max_dd": 10250,
+   "worst_month": [
+    "2026-08",
+    -6087
+   ],
+   "worst_day": [
+    "2026-07-17",
+    -3209
+   ],
+   "day_t": 1.89,
+   "net_2x": 42707,
+   "pf_2x": 1.36,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 73,
+     "win": 0.3973,
+     "net": 16426
+    },
+    "MIDCPNIFTY": {
+     "trades": 120,
+     "win": 0.4333,
+     "net": 44964
+    },
+    "NIFTY": {
+     "trades": 74,
+     "win": 0.2973,
+     "net": -2325
+    },
+    "SENSEX": {
+     "trades": 54,
+     "win": 0.3519,
+     "net": 285
+    }
+   },
+   "exit_reasons": {
+    "breakeven": 79,
+    "next_liquidity": 72,
+    "time_stop_5pct": 49,
+    "index_stop": 49,
+    "failed_break_or_new_liquidity": 47,
+    "stop": 16,
+    "square_off": 9
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 13,
+     "win": 0.3846,
+     "net": 11642
+    },
+    "FIN5": {
+     "trades": 60,
+     "win": 0.4,
+     "net": 4784
+    },
+    "MID15": {
+     "trades": 48,
+     "win": 0.4375,
+     "net": 33411
+    },
+    "MID5": {
+     "trades": 72,
+     "win": 0.4306,
+     "net": 11553
+    },
+    "NIFTY15": {
+     "trades": 27,
+     "win": 0.2963,
+     "net": -4146
+    },
+    "NIFTY5": {
+     "trades": 47,
+     "win": 0.2979,
+     "net": 1821
+    },
+    "SENSEX15": {
+     "trades": 15,
+     "win": 0.3333,
+     "net": -369
+    },
+    "SENSEX5": {
+     "trades": 39,
+     "win": 0.359,
+     "net": 654
+    }
+   }
+  }
+ },
+ "E": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1287,
+    "wick": 326,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 140,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 321
+   }
+  },
+  "design": {
+   "trades": 196,
+   "days": 130,
+   "win": 0.6837,
+   "net": 67403,
+   "pf": 1.73,
+   "max_dd": 7556,
+   "worst_month": [
+    "2024-08",
+    -4745
+   ],
+   "worst_day": [
+    "2025-02-17",
+    -5208
+   ],
+   "day_t": 3.01,
+   "net_2x": 65496,
+   "pf_2x": 1.71,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 53,
+     "win": 0.5849,
+     "net": 8998
+    },
+    "MIDCPNIFTY": {
+     "trades": 64,
+     "win": 0.7656,
+     "net": 36519
+    },
+    "NIFTY": {
+     "trades": 47,
+     "win": 0.7234,
+     "net": 7253
+    },
+    "SENSEX": {
+     "trades": 32,
+     "win": 0.625,
+     "net": 14632
+    }
+   }
+  },
+  "holdout": {
+   "trades": 124,
+   "days": 88,
+   "win": 0.6774,
+   "net": 25135,
+   "pf": 1.33,
+   "max_dd": 9252,
+   "worst_month": [
+    "2026-08",
+    -3806
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 1.21,
+   "net_2x": 24538,
+   "pf_2x": 1.32,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 20,
+     "win": 0.7,
+     "net": 3399
+    },
+    "MIDCPNIFTY": {
+     "trades": 53,
+     "win": 0.7736,
+     "net": 6885
+    },
+    "NIFTY": {
+     "trades": 30,
+     "win": 0.6667,
+     "net": 17427
+    },
+    "SENSEX": {
+     "trades": 21,
+     "win": 0.4286,
+     "net": -2576
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 1.0,
+   "net": 1245,
+   "pf": null,
+   "max_dd": 0,
+   "worst_month": [
+    "2026-11",
+    1245
+   ],
+   "worst_day": [
+    "2026-11-13",
+    1245
+   ],
+   "day_t": null,
+   "net_2x": 1233,
+   "pf_2x": null,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1245
+    }
+   }
+  },
+  "claim": {
+   "trades": 320,
+   "days": 218,
+   "win": 0.6813,
+   "net": 92538,
+   "pf": 1.55,
+   "max_dd": 9252,
+   "worst_month": [
+    "2024-08",
+    -4745
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 3.04,
+   "net_2x": 90034,
+   "pf_2x": 1.54,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 73,
+     "win": 0.6164,
+     "net": 12397
+    },
+    "MIDCPNIFTY": {
+     "trades": 117,
+     "win": 0.7692,
+     "net": 43405
+    },
+    "NIFTY": {
+     "trades": 77,
+     "win": 0.7013,
+     "net": 24680
+    },
+    "SENSEX": {
+     "trades": 53,
+     "win": 0.5472,
+     "net": 12056
+    }
+   },
+   "exit_reasons": {
+    "lock": 197,
+    "time_stop": 97,
+    "stop": 26
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 11,
+     "win": 0.7273,
+     "net": 7935
+    },
+    "FIN5": {
+     "trades": 62,
+     "win": 0.5968,
+     "net": 4462
+    },
+    "MID15": {
+     "trades": 46,
+     "win": 0.8043,
+     "net": 28469
+    },
+    "MID5": {
+     "trades": 71,
+     "win": 0.7465,
+     "net": 14936
+    },
+    "NIFTY15": {
+     "trades": 28,
+     "win": 0.6071,
+     "net": 8334
+    },
+    "NIFTY5": {
+     "trades": 49,
+     "win": 0.7551,
+     "net": 16346
+    },
+    "SENSEX15": {
+     "trades": 11,
+     "win": 0.3636,
+     "net": -4605
+    },
+    "SENSEX5": {
+     "trades": 42,
+     "win": 0.5952,
+     "net": 16662
+    }
+   }
+  },
+  "all": {
+   "trades": 321,
+   "days": 219,
+   "win": 0.6822,
+   "net": 93783,
+   "pf": 1.56,
+   "max_dd": 9252,
+   "worst_month": [
+    "2024-08",
+    -4745
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 3.08,
+   "net_2x": 91267,
+   "pf_2x": 1.54,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 74,
+     "win": 0.6216,
+     "net": 13642
+    },
+    "MIDCPNIFTY": {
+     "trades": 117,
+     "win": 0.7692,
+     "net": 43405
+    },
+    "NIFTY": {
+     "trades": 77,
+     "win": 0.7013,
+     "net": 24680
+    },
+    "SENSEX": {
+     "trades": 53,
+     "win": 0.5472,
+     "net": 12056
+    }
+   },
+   "exit_reasons": {
+    "lock": 197,
+    "time_stop": 98,
+    "stop": 26
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 11,
+     "win": 0.7273,
+     "net": 7935
+    },
+    "FIN5": {
+     "trades": 63,
+     "win": 0.6032,
+     "net": 5707
+    },
+    "MID15": {
+     "trades": 46,
+     "win": 0.8043,
+     "net": 28469
+    },
+    "MID5": {
+     "trades": 71,
+     "win": 0.7465,
+     "net": 14936
+    },
+    "NIFTY15": {
+     "trades": 28,
+     "win": 0.6071,
+     "net": 8334
+    },
+    "NIFTY5": {
+     "trades": 49,
+     "win": 0.7551,
+     "net": 16346
+    },
+    "SENSEX15": {
+     "trades": 11,
+     "win": 0.3636,
+     "net": -4605
+    },
+    "SENSEX5": {
+     "trades": 42,
+     "win": 0.5952,
+     "net": 16662
+    }
+   }
+  }
+ },
+ "F": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1083,
+    "wick": 275,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 114,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 305
+   }
+  },
+  "design": {
+   "trades": 184,
+   "days": 125,
+   "win": 0.7337,
+   "net": 89517,
+   "pf": 2.18,
+   "max_dd": 6174,
+   "worst_month": [
+    "2024-08",
+    -4907
+   ],
+   "worst_day": [
+    "2025-02-17",
+    -5678
+   ],
+   "day_t": 4.03,
+   "net_2x": 87736,
+   "pf_2x": 2.16,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 47,
+     "win": 0.6596,
+     "net": 12327
+    },
+    "MIDCPNIFTY": {
+     "trades": 64,
+     "win": 0.8125,
+     "net": 50478
+    },
+    "NIFTY": {
+     "trades": 38,
+     "win": 0.7895,
+     "net": 10894
+    },
+    "SENSEX": {
+     "trades": 35,
+     "win": 0.6286,
+     "net": 15819
+    }
+   }
+  },
+  "holdout": {
+   "trades": 120,
+   "days": 86,
+   "win": 0.65,
+   "net": 19651,
+   "pf": 1.25,
+   "max_dd": 14387,
+   "worst_month": [
+    "2026-08",
+    -4995
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5999
+   ],
+   "day_t": 0.94,
+   "net_2x": 18084,
+   "pf_2x": 1.23,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 20,
+     "win": 0.6,
+     "net": 1310
+    },
+    "MIDCPNIFTY": {
+     "trades": 53,
+     "win": 0.7358,
+     "net": 8585
+    },
+    "NIFTY": {
+     "trades": 28,
+     "win": 0.6786,
+     "net": 15588
+    },
+    "SENSEX": {
+     "trades": 19,
+     "win": 0.4211,
+     "net": -5834
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 1.0,
+   "net": 194,
+   "pf": null,
+   "max_dd": 0,
+   "worst_month": [
+    "2026-11",
+    194
+   ],
+   "worst_day": [
+    "2026-11-13",
+    194
+   ],
+   "day_t": null,
+   "net_2x": 176,
+   "pf_2x": null,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 194
+    }
+   }
+  },
+  "claim": {
+   "trades": 304,
+   "days": 211,
+   "win": 0.7007,
+   "net": 109168,
+   "pf": 1.71,
+   "max_dd": 14387,
+   "worst_month": [
+    "2026-08",
+    -4995
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5999
+   ],
+   "day_t": 3.55,
+   "net_2x": 105820,
+   "pf_2x": 1.69,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 67,
+     "win": 0.6418,
+     "net": 13637
+    },
+    "MIDCPNIFTY": {
+     "trades": 117,
+     "win": 0.7778,
+     "net": 59063
+    },
+    "NIFTY": {
+     "trades": 66,
+     "win": 0.7424,
+     "net": 26482
+    },
+    "SENSEX": {
+     "trades": 54,
+     "win": 0.5556,
+     "net": 9985
+    }
+   },
+   "exit_reasons": {
+    "lock": 201,
+    "time_stop": 91,
+    "stop": 12
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 10,
+     "win": 0.8,
+     "net": 9006
+    },
+    "FIN5": {
+     "trades": 57,
+     "win": 0.614,
+     "net": 4631
+    },
+    "MID15": {
+     "trades": 47,
+     "win": 0.8085,
+     "net": 34712
+    },
+    "MID5": {
+     "trades": 70,
+     "win": 0.7571,
+     "net": 24351
+    },
+    "NIFTY15": {
+     "trades": 22,
+     "win": 0.6818,
+     "net": 11193
+    },
+    "NIFTY5": {
+     "trades": 44,
+     "win": 0.7727,
+     "net": 15290
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.4375,
+     "net": -2687
+    },
+    "SENSEX5": {
+     "trades": 38,
+     "win": 0.6053,
+     "net": 12673
+    }
+   }
+  },
+  "all": {
+   "trades": 305,
+   "days": 212,
+   "win": 0.7016,
+   "net": 109362,
+   "pf": 1.71,
+   "max_dd": 14387,
+   "worst_month": [
+    "2026-08",
+    -4995
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5999
+   ],
+   "day_t": 3.56,
+   "net_2x": 105996,
+   "pf_2x": 1.69,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 68,
+     "win": 0.6471,
+     "net": 13831
+    },
+    "MIDCPNIFTY": {
+     "trades": 117,
+     "win": 0.7778,
+     "net": 59063
+    },
+    "NIFTY": {
+     "trades": 66,
+     "win": 0.7424,
+     "net": 26482
+    },
+    "SENSEX": {
+     "trades": 54,
+     "win": 0.5556,
+     "net": 9985
+    }
+   },
+   "exit_reasons": {
+    "lock": 202,
+    "time_stop": 91,
+    "stop": 12
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 10,
+     "win": 0.8,
+     "net": 9006
+    },
+    "FIN5": {
+     "trades": 58,
+     "win": 0.6207,
+     "net": 4825
+    },
+    "MID15": {
+     "trades": 47,
+     "win": 0.8085,
+     "net": 34712
+    },
+    "MID5": {
+     "trades": 70,
+     "win": 0.7571,
+     "net": 24351
+    },
+    "NIFTY15": {
+     "trades": 22,
+     "win": 0.6818,
+     "net": 11193
+    },
+    "NIFTY5": {
+     "trades": 44,
+     "win": 0.7727,
+     "net": 15290
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.4375,
+     "net": -2687
+    },
+    "SENSEX5": {
+     "trades": 38,
+     "win": 0.6053,
+     "net": 12673
+    }
+   }
+  }
+ },
+ "G": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1301,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 128,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 348
+   }
+  },
+  "design": {
+   "trades": 210,
+   "days": 139,
+   "win": 0.6857,
+   "net": 59808,
+   "pf": 1.54,
+   "max_dd": 11665,
+   "worst_month": [
+    "2024-12",
+    -6090
+   ],
+   "worst_day": [
+    "2025-03-03",
+    -5999
+   ],
+   "day_t": 2.3,
+   "net_2x": 57736,
+   "pf_2x": 1.52,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 50,
+     "win": 0.64,
+     "net": 14423
+    },
+    "MIDCPNIFTY": {
+     "trades": 74,
+     "win": 0.7297,
+     "net": 22792
+    },
+    "NIFTY": {
+     "trades": 46,
+     "win": 0.6957,
+     "net": 8133
+    },
+    "SENSEX": {
+     "trades": 40,
+     "win": 0.65,
+     "net": 14460
+    }
+   }
+  },
+  "holdout": {
+   "trades": 135,
+   "days": 91,
+   "win": 0.6593,
+   "net": 8292,
+   "pf": 1.09,
+   "max_dd": 15861,
+   "worst_month": [
+    "2026-08",
+    -5322
+   ],
+   "worst_day": [
+    "2026-02-03",
+    -6670
+   ],
+   "day_t": 0.37,
+   "net_2x": 7552,
+   "pf_2x": 1.08,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 21,
+     "win": 0.7143,
+     "net": 3833
+    },
+    "MIDCPNIFTY": {
+     "trades": 59,
+     "win": 0.7458,
+     "net": 2825
+    },
+    "NIFTY": {
+     "trades": 33,
+     "win": 0.6061,
+     "net": 8212
+    },
+    "SENSEX": {
+     "trades": 22,
+     "win": 0.4545,
+     "net": -6578
+    }
+   }
+  },
+  "post": {
+   "trades": 3,
+   "days": 3,
+   "win": 0.6667,
+   "net": -1907,
+   "pf": 0.59,
+   "max_dd": 4695,
+   "worst_month": [
+    "2026-11",
+    -1907
+   ],
+   "worst_day": [
+    "2026-11-06",
+    -4695
+   ],
+   "day_t": -0.31,
+   "net_2x": -1937,
+   "pf_2x": 0.59,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 2,
+     "win": 0.5,
+     "net": -3450
+    },
+    "NIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1543
+    }
+   }
+  },
+  "claim": {
+   "trades": 345,
+   "days": 230,
+   "win": 0.6754,
+   "net": 68100,
+   "pf": 1.33,
+   "max_dd": 15861,
+   "worst_month": [
+    "2024-12",
+    -6090
+   ],
+   "worst_day": [
+    "2026-02-03",
+    -6670
+   ],
+   "day_t": 1.98,
+   "net_2x": 65289,
+   "pf_2x": 1.32,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 71,
+     "win": 0.662,
+     "net": 18255
+    },
+    "MIDCPNIFTY": {
+     "trades": 133,
+     "win": 0.7368,
+     "net": 25617
+    },
+    "NIFTY": {
+     "trades": 79,
+     "win": 0.6582,
+     "net": 16346
+    },
+    "SENSEX": {
+     "trades": 62,
+     "win": 0.5806,
+     "net": 7882
+    }
+   },
+   "exit_reasons": {
+    "lock": 211,
+    "time_stop": 115,
+    "stop": 19
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 12,
+     "win": 0.75,
+     "net": 9658
+    },
+    "FIN5": {
+     "trades": 59,
+     "win": 0.6441,
+     "net": 8598
+    },
+    "MID15": {
+     "trades": 56,
+     "win": 0.75,
+     "net": 22110
+    },
+    "MID5": {
+     "trades": 77,
+     "win": 0.7273,
+     "net": 3507
+    },
+    "NIFTY15": {
+     "trades": 27,
+     "win": 0.5926,
+     "net": 7196
+    },
+    "NIFTY5": {
+     "trades": 52,
+     "win": 0.6923,
+     "net": 9150
+    },
+    "SENSEX15": {
+     "trades": 20,
+     "win": 0.5,
+     "net": -1410
+    },
+    "SENSEX5": {
+     "trades": 42,
+     "win": 0.619,
+     "net": 9292
+    }
+   }
+  },
+  "all": {
+   "trades": 348,
+   "days": 233,
+   "win": 0.6753,
+   "net": 66194,
+   "pf": 1.32,
+   "max_dd": 15861,
+   "worst_month": [
+    "2024-12",
+    -6090
+   ],
+   "worst_day": [
+    "2026-02-03",
+    -6670
+   ],
+   "day_t": 1.9,
+   "net_2x": 63351,
+   "pf_2x": 1.3,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 73,
+     "win": 0.6575,
+     "net": 14805
+    },
+    "MIDCPNIFTY": {
+     "trades": 133,
+     "win": 0.7368,
+     "net": 25617
+    },
+    "NIFTY": {
+     "trades": 80,
+     "win": 0.6625,
+     "net": 17889
+    },
+    "SENSEX": {
+     "trades": 62,
+     "win": 0.5806,
+     "net": 7882
+    }
+   },
+   "exit_reasons": {
+    "lock": 212,
+    "time_stop": 117,
+    "stop": 19
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 12,
+     "win": 0.75,
+     "net": 9658
+    },
+    "FIN5": {
+     "trades": 61,
+     "win": 0.6393,
+     "net": 5148
+    },
+    "MID15": {
+     "trades": 56,
+     "win": 0.75,
+     "net": 22110
+    },
+    "MID5": {
+     "trades": 77,
+     "win": 0.7273,
+     "net": 3507
+    },
+    "NIFTY15": {
+     "trades": 28,
+     "win": 0.6071,
+     "net": 8739
+    },
+    "NIFTY5": {
+     "trades": 52,
+     "win": 0.6923,
+     "net": 9150
+    },
+    "SENSEX15": {
+     "trades": 20,
+     "win": 0.5,
+     "net": -1410
+    },
+    "SENSEX5": {
+     "trades": 42,
+     "win": 0.619,
+     "net": 9292
+    }
+   }
+  }
+ },
+ "H": {
+  "info": {
+   "signals": 4342,
+   "short_day_books": 20,
+   "drops": {
+    "room": 1656,
+    "straddle": 1422,
+    "wick": 370,
+    "expiry_day": 339,
+    "short_day": 20
+   },
+   "walk": {
+    "busy": 180,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 375
+   }
+  },
+  "design": {
+   "trades": 225,
+   "days": 145,
+   "win": 0.7067,
+   "net": 100559,
+   "pf": 2.13,
+   "max_dd": 7855,
+   "worst_month": [
+    "2024-12",
+    -5723
+   ],
+   "worst_day": [
+    "2025-02-17",
+    -4560
+   ],
+   "day_t": 4.31,
+   "net_2x": 98680,
+   "pf_2x": 2.1,
+   "per_index": {
+    "BANKNIFTY": {
+     "trades": 52,
+     "win": 0.7115,
+     "net": 26082
+    },
+    "FINNIFTY": {
+     "trades": 43,
+     "win": 0.6047,
+     "net": 12454
+    },
+    "MIDCPNIFTY": {
+     "trades": 60,
+     "win": 0.7667,
+     "net": 34896
+    },
+    "NIFTY": {
+     "trades": 35,
+     "win": 0.8,
+     "net": 10594
+    },
+    "SENSEX": {
+     "trades": 35,
+     "win": 0.6286,
+     "net": 16533
+    }
+   }
+  },
+  "holdout": {
+   "trades": 149,
+   "days": 95,
+   "win": 0.6443,
+   "net": -3757,
+   "pf": 0.97,
+   "max_dd": 30003,
+   "worst_month": [
+    "2026-03",
+    -11850
+   ],
+   "worst_day": [
+    "2026-03-05",
+    -9765
+   ],
+   "day_t": -0.14,
+   "net_2x": -4439,
+   "pf_2x": 0.96,
+   "per_index": {
+    "BANKNIFTY": {
+     "trades": 31,
+     "win": 0.4839,
+     "net": -26919
+    },
+    "FINNIFTY": {
+     "trades": 19,
+     "win": 0.7368,
+     "net": 4449
+    },
+    "MIDCPNIFTY": {
+     "trades": 52,
+     "win": 0.7692,
+     "net": 6388
+    },
+    "NIFTY": {
+     "trades": 29,
+     "win": 0.6552,
+     "net": 15073
+    },
+    "SENSEX": {
+     "trades": 18,
+     "win": 0.4444,
+     "net": -2749
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 1.0,
+   "net": 1245,
+   "pf": null,
+   "max_dd": 0,
+   "worst_month": [
+    "2026-11",
+    1245
+   ],
+   "worst_day": [
+    "2026-11-13",
+    1245
+   ],
+   "day_t": null,
+   "net_2x": 1233,
+   "pf_2x": null,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1245
+    }
+   }
+  },
+  "claim": {
+   "trades": 374,
+   "days": 240,
+   "win": 0.6818,
+   "net": 96802,
+   "pf": 1.47,
+   "max_dd": 30003,
+   "worst_month": [
+    "2026-03",
+    -11850
+   ],
+   "worst_day": [
+    "2026-03-05",
+    -9765
+   ],
+   "day_t": 2.74,
+   "net_2x": 94241,
+   "pf_2x": 1.45,
+   "per_index": {
+    "BANKNIFTY": {
+     "trades": 83,
+     "win": 0.6265,
+     "net": -837
+    },
+    "FINNIFTY": {
+     "trades": 62,
+     "win": 0.6452,
+     "net": 16902
+    },
+    "MIDCPNIFTY": {
+     "trades": 112,
+     "win": 0.7679,
+     "net": 41284
+    },
+    "NIFTY": {
+     "trades": 64,
+     "win": 0.7344,
+     "net": 25667
+    },
+    "SENSEX": {
+     "trades": 53,
+     "win": 0.566,
+     "net": 13785
+    }
+   },
+   "exit_reasons": {
+    "lock": 227,
+    "time_stop": 131,
+    "stop": 16
+   },
+   "per_book": {
+    "BN15": {
+     "trades": 29,
+     "win": 0.6207,
+     "net": -6727
+    },
+    "BN5": {
+     "trades": 54,
+     "win": 0.6296,
+     "net": 5891
+    },
+    "FIN30": {
+     "trades": 8,
+     "win": 0.875,
+     "net": 9744
+    },
+    "FIN5": {
+     "trades": 54,
+     "win": 0.6111,
+     "net": 7159
+    },
+    "MID15": {
+     "trades": 44,
+     "win": 0.7955,
+     "net": 26336
+    },
+    "MID5": {
+     "trades": 68,
+     "win": 0.75,
+     "net": 14948
+    },
+    "NIFTY15": {
+     "trades": 21,
+     "win": 0.6667,
+     "net": 9672
+    },
+    "NIFTY5": {
+     "trades": 43,
+     "win": 0.7674,
+     "net": 15996
+    },
+    "SENSEX15": {
+     "trades": 15,
+     "win": 0.4667,
+     "net": -1043
+    },
+    "SENSEX5": {
+     "trades": 38,
+     "win": 0.6053,
+     "net": 14828
+    }
+   }
+  },
+  "all": {
+   "trades": 375,
+   "days": 241,
+   "win": 0.6827,
+   "net": 98047,
+   "pf": 1.48,
+   "max_dd": 30003,
+   "worst_month": [
+    "2026-03",
+    -11850
+   ],
+   "worst_day": [
+    "2026-03-05",
+    -9765
+   ],
+   "day_t": 2.77,
+   "net_2x": 95474,
+   "pf_2x": 1.46,
+   "per_index": {
+    "BANKNIFTY": {
+     "trades": 83,
+     "win": 0.6265,
+     "net": -837
+    },
+    "FINNIFTY": {
+     "trades": 63,
+     "win": 0.6508,
+     "net": 18148
+    },
+    "MIDCPNIFTY": {
+     "trades": 112,
+     "win": 0.7679,
+     "net": 41284
+    },
+    "NIFTY": {
+     "trades": 64,
+     "win": 0.7344,
+     "net": 25667
+    },
+    "SENSEX": {
+     "trades": 53,
+     "win": 0.566,
+     "net": 13785
+    }
+   },
+   "exit_reasons": {
+    "lock": 227,
+    "time_stop": 132,
+    "stop": 16
+   },
+   "per_book": {
+    "BN15": {
+     "trades": 29,
+     "win": 0.6207,
+     "net": -6727
+    },
+    "BN5": {
+     "trades": 54,
+     "win": 0.6296,
+     "net": 5891
+    },
+    "FIN30": {
+     "trades": 8,
+     "win": 0.875,
+     "net": 9744
+    },
+    "FIN5": {
+     "trades": 55,
+     "win": 0.6182,
+     "net": 8404
+    },
+    "MID15": {
+     "trades": 44,
+     "win": 0.7955,
+     "net": 26336
+    },
+    "MID5": {
+     "trades": 68,
+     "win": 0.75,
+     "net": 14948
+    },
+    "NIFTY15": {
+     "trades": 21,
+     "win": 0.6667,
+     "net": 9672
+    },
+    "NIFTY5": {
+     "trades": 43,
+     "win": 0.7674,
+     "net": 15996
+    },
+    "SENSEX15": {
+     "trades": 15,
+     "win": 0.4667,
+     "net": -1043
+    },
+    "SENSEX5": {
+     "trades": 38,
+     "win": 0.6053,
+     "net": 14828
+    }
+   }
+  }
+ },
+ "I": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1083,
+    "wick": 275,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 115,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 304
+   }
+  },
+  "design": {
+   "trades": 182,
+   "days": 125,
+   "win": 0.7088,
+   "net": 76114,
+   "pf": 1.97,
+   "max_dd": 7003,
+   "worst_month": [
+    "2024-08",
+    -4745
+   ],
+   "worst_day": [
+    "2025-02-17",
+    -5208
+   ],
+   "day_t": 3.46,
+   "net_2x": 74332,
+   "pf_2x": 1.95,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 48,
+     "win": 0.625,
+     "net": 12312
+    },
+    "MIDCPNIFTY": {
+     "trades": 63,
+     "win": 0.7619,
+     "net": 35825
+    },
+    "NIFTY": {
+     "trades": 37,
+     "win": 0.7838,
+     "net": 9742
+    },
+    "SENSEX": {
+     "trades": 34,
+     "win": 0.6471,
+     "net": 18235
+    }
+   }
+  },
+  "holdout": {
+   "trades": 121,
+   "days": 86,
+   "win": 0.6694,
+   "net": 21835,
+   "pf": 1.29,
+   "max_dd": 14644,
+   "worst_month": [
+    "2026-08",
+    -2665
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 1.07,
+   "net_2x": 21234,
+   "pf_2x": 1.28,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 23,
+     "win": 0.7391,
+     "net": 14543
+    },
+    "MIDCPNIFTY": {
+     "trades": 50,
+     "win": 0.76,
+     "net": 4683
+    },
+    "NIFTY": {
+     "trades": 30,
+     "win": 0.6333,
+     "net": 8408
+    },
+    "SENSEX": {
+     "trades": 18,
+     "win": 0.3889,
+     "net": -5800
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 1.0,
+   "net": 1245,
+   "pf": null,
+   "max_dd": 0,
+   "worst_month": [
+    "2026-11",
+    1245
+   ],
+   "worst_day": [
+    "2026-11-13",
+    1245
+   ],
+   "day_t": null,
+   "net_2x": 1233,
+   "pf_2x": null,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1245
+    }
+   }
+  },
+  "claim": {
+   "trades": 303,
+   "days": 211,
+   "win": 0.6931,
+   "net": 97949,
+   "pf": 1.64,
+   "max_dd": 14644,
+   "worst_month": [
+    "2024-08",
+    -4745
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 3.26,
+   "net_2x": 95566,
+   "pf_2x": 1.62,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 71,
+     "win": 0.662,
+     "net": 26855
+    },
+    "MIDCPNIFTY": {
+     "trades": 113,
+     "win": 0.7611,
+     "net": 40508
+    },
+    "NIFTY": {
+     "trades": 67,
+     "win": 0.7164,
+     "net": 18150
+    },
+    "SENSEX": {
+     "trades": 52,
+     "win": 0.5577,
+     "net": 12435
+    }
+   },
+   "exit_reasons": {
+    "lock": 189,
+    "time_stop": 99,
+    "stop": 15
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 9,
+     "win": 0.8889,
+     "net": 10555
+    },
+    "FIN5": {
+     "trades": 62,
+     "win": 0.629,
+     "net": 16300
+    },
+    "MID15": {
+     "trades": 35,
+     "win": 0.8,
+     "net": 21635
+    },
+    "MID5": {
+     "trades": 78,
+     "win": 0.7436,
+     "net": 18873
+    },
+    "NIFTY15": {
+     "trades": 15,
+     "win": 0.7333,
+     "net": 5557
+    },
+    "NIFTY5": {
+     "trades": 52,
+     "win": 0.7115,
+     "net": 12594
+    },
+    "SENSEX15": {
+     "trades": 11,
+     "win": 0.3636,
+     "net": -3574
+    },
+    "SENSEX5": {
+     "trades": 41,
+     "win": 0.6098,
+     "net": 16009
+    }
+   }
+  },
+  "all": {
+   "trades": 304,
+   "days": 212,
+   "win": 0.6941,
+   "net": 99194,
+   "pf": 1.65,
+   "max_dd": 14644,
+   "worst_month": [
+    "2024-08",
+    -4745
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 3.3,
+   "net_2x": 96799,
+   "pf_2x": 1.63,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 72,
+     "win": 0.6667,
+     "net": 28101
+    },
+    "MIDCPNIFTY": {
+     "trades": 113,
+     "win": 0.7611,
+     "net": 40508
+    },
+    "NIFTY": {
+     "trades": 67,
+     "win": 0.7164,
+     "net": 18150
+    },
+    "SENSEX": {
+     "trades": 52,
+     "win": 0.5577,
+     "net": 12435
+    }
+   },
+   "exit_reasons": {
+    "lock": 189,
+    "time_stop": 100,
+    "stop": 15
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 9,
+     "win": 0.8889,
+     "net": 10555
+    },
+    "FIN5": {
+     "trades": 63,
+     "win": 0.6349,
+     "net": 17545
+    },
+    "MID15": {
+     "trades": 35,
+     "win": 0.8,
+     "net": 21635
+    },
+    "MID5": {
+     "trades": 78,
+     "win": 0.7436,
+     "net": 18873
+    },
+    "NIFTY15": {
+     "trades": 15,
+     "win": 0.7333,
+     "net": 5557
+    },
+    "NIFTY5": {
+     "trades": 52,
+     "win": 0.7115,
+     "net": 12594
+    },
+    "SENSEX15": {
+     "trades": 11,
+     "win": 0.3636,
+     "net": -3574
+    },
+    "SENSEX5": {
+     "trades": 41,
+     "win": 0.6098,
+     "net": 16009
+    }
+   }
+  }
+ },
+ "J": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1083,
+    "wick": 275,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 115,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 304
+   }
+  },
+  "design": {
+   "trades": 182,
+   "days": 125,
+   "win": 0.7088,
+   "net": 75937,
+   "pf": 1.97,
+   "max_dd": 7003,
+   "worst_month": [
+    "2024-08",
+    -4745
+   ],
+   "worst_day": [
+    "2025-02-17",
+    -5208
+   ],
+   "day_t": 3.45,
+   "net_2x": 74160,
+   "pf_2x": 1.94,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 47,
+     "win": 0.6383,
+     "net": 13837
+    },
+    "MIDCPNIFTY": {
+     "trades": 63,
+     "win": 0.7619,
+     "net": 35825
+    },
+    "NIFTY": {
+     "trades": 37,
+     "win": 0.7838,
+     "net": 9742
+    },
+    "SENSEX": {
+     "trades": 35,
+     "win": 0.6286,
+     "net": 16533
+    }
+   }
+  },
+  "holdout": {
+   "trades": 121,
+   "days": 86,
+   "win": 0.6777,
+   "net": 21240,
+   "pf": 1.28,
+   "max_dd": 14293,
+   "worst_month": [
+    "2026-08",
+    -3007
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 1.04,
+   "net_2x": 20658,
+   "pf_2x": 1.27,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 20,
+     "win": 0.7,
+     "net": 3399
+    },
+    "MIDCPNIFTY": {
+     "trades": 53,
+     "win": 0.7736,
+     "net": 6885
+    },
+    "NIFTY": {
+     "trades": 29,
+     "win": 0.6552,
+     "net": 16066
+    },
+    "SENSEX": {
+     "trades": 19,
+     "win": 0.4211,
+     "net": -5110
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 1.0,
+   "net": 1245,
+   "pf": null,
+   "max_dd": 0,
+   "worst_month": [
+    "2026-11",
+    1245
+   ],
+   "worst_day": [
+    "2026-11-13",
+    1245
+   ],
+   "day_t": null,
+   "net_2x": 1233,
+   "pf_2x": null,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1245
+    }
+   }
+  },
+  "claim": {
+   "trades": 303,
+   "days": 211,
+   "win": 0.6964,
+   "net": 97177,
+   "pf": 1.63,
+   "max_dd": 14293,
+   "worst_month": [
+    "2024-08",
+    -4745
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 3.24,
+   "net_2x": 94817,
+   "pf_2x": 1.62,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 67,
+     "win": 0.6567,
+     "net": 17236
+    },
+    "MIDCPNIFTY": {
+     "trades": 116,
+     "win": 0.7672,
+     "net": 42710
+    },
+    "NIFTY": {
+     "trades": 66,
+     "win": 0.7273,
+     "net": 25808
+    },
+    "SENSEX": {
+     "trades": 54,
+     "win": 0.5556,
+     "net": 11423
+    }
+   },
+   "exit_reasons": {
+    "lock": 190,
+    "time_stop": 98,
+    "stop": 15
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 10,
+     "win": 0.8,
+     "net": 9506
+    },
+    "FIN5": {
+     "trades": 57,
+     "win": 0.6316,
+     "net": 7730
+    },
+    "MID15": {
+     "trades": 46,
+     "win": 0.8043,
+     "net": 28469
+    },
+    "MID5": {
+     "trades": 70,
+     "win": 0.7429,
+     "net": 14241
+    },
+    "NIFTY15": {
+     "trades": 21,
+     "win": 0.6667,
+     "net": 9672
+    },
+    "NIFTY5": {
+     "trades": 45,
+     "win": 0.7556,
+     "net": 16136
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.4375,
+     "net": -3404
+    },
+    "SENSEX5": {
+     "trades": 38,
+     "win": 0.6053,
+     "net": 14828
+    }
+   }
+  },
+  "all": {
+   "trades": 304,
+   "days": 212,
+   "win": 0.6974,
+   "net": 98422,
+   "pf": 1.64,
+   "max_dd": 14293,
+   "worst_month": [
+    "2024-08",
+    -4745
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 3.28,
+   "net_2x": 96050,
+   "pf_2x": 1.62,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 68,
+     "win": 0.6618,
+     "net": 18481
+    },
+    "MIDCPNIFTY": {
+     "trades": 116,
+     "win": 0.7672,
+     "net": 42710
+    },
+    "NIFTY": {
+     "trades": 66,
+     "win": 0.7273,
+     "net": 25808
+    },
+    "SENSEX": {
+     "trades": 54,
+     "win": 0.5556,
+     "net": 11423
+    }
+   },
+   "exit_reasons": {
+    "lock": 190,
+    "time_stop": 99,
+    "stop": 15
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 10,
+     "win": 0.8,
+     "net": 9506
+    },
+    "FIN5": {
+     "trades": 58,
+     "win": 0.6379,
+     "net": 8975
+    },
+    "MID15": {
+     "trades": 46,
+     "win": 0.8043,
+     "net": 28469
+    },
+    "MID5": {
+     "trades": 70,
+     "win": 0.7429,
+     "net": 14241
+    },
+    "NIFTY15": {
+     "trades": 21,
+     "win": 0.6667,
+     "net": 9672
+    },
+    "NIFTY5": {
+     "trades": 45,
+     "win": 0.7556,
+     "net": 16136
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.4375,
+     "net": -3404
+    },
+    "SENSEX5": {
+     "trades": 38,
+     "win": 0.6053,
+     "net": 14828
+    }
+   }
+  }
+ },
+ "WR1": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1083,
+    "wick": 275,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 99,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 320
+   }
+  },
+  "design": {
+   "trades": 192,
+   "days": 125,
+   "win": 0.7969,
+   "net": 59566,
+   "pf": 2.0,
+   "max_dd": 5208,
+   "worst_month": [
+    "2024-08",
+    -3969
+   ],
+   "worst_day": [
+    "2025-02-17",
+    -5208
+   ],
+   "day_t": 3.47,
+   "net_2x": 57633,
+   "pf_2x": 1.97,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 49,
+     "win": 0.7755,
+     "net": 9878
+    },
+    "MIDCPNIFTY": {
+     "trades": 66,
+     "win": 0.8333,
+     "net": 22760
+    },
+    "NIFTY": {
+     "trades": 41,
+     "win": 0.8537,
+     "net": 16696
+    },
+    "SENSEX": {
+     "trades": 36,
+     "win": 0.6944,
+     "net": 10232
+    }
+   }
+  },
+  "holdout": {
+   "trades": 127,
+   "days": 86,
+   "win": 0.7165,
+   "net": 16585,
+   "pf": 1.28,
+   "max_dd": 9712,
+   "worst_month": [
+    "2026-03",
+    -6190
+   ],
+   "worst_day": [
+    "2026-03-13",
+    -4845
+   ],
+   "day_t": 0.98,
+   "net_2x": 16817,
+   "pf_2x": 1.28,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 21,
+     "win": 0.6667,
+     "net": 3930
+    },
+    "MIDCPNIFTY": {
+     "trades": 55,
+     "win": 0.8,
+     "net": 8752
+    },
+    "NIFTY": {
+     "trades": 31,
+     "win": 0.7419,
+     "net": 9418
+    },
+    "SENSEX": {
+     "trades": 20,
+     "win": 0.5,
+     "net": -5514
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 1.0,
+   "net": 1245,
+   "pf": null,
+   "max_dd": 0,
+   "worst_month": [
+    "2026-11",
+    1245
+   ],
+   "worst_day": [
+    "2026-11-13",
+    1245
+   ],
+   "day_t": null,
+   "net_2x": 1233,
+   "pf_2x": null,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1245
+    }
+   }
+  },
+  "claim": {
+   "trades": 319,
+   "days": 211,
+   "win": 0.7649,
+   "net": 76151,
+   "pf": 1.64,
+   "max_dd": 9712,
+   "worst_month": [
+    "2026-03",
+    -6190
+   ],
+   "worst_day": [
+    "2025-02-17",
+    -5208
+   ],
+   "day_t": 3.15,
+   "net_2x": 74449,
+   "pf_2x": 1.63,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 70,
+     "win": 0.7429,
+     "net": 13808
+    },
+    "MIDCPNIFTY": {
+     "trades": 121,
+     "win": 0.8182,
+     "net": 31512
+    },
+    "NIFTY": {
+     "trades": 72,
+     "win": 0.8056,
+     "net": 26114
+    },
+    "SENSEX": {
+     "trades": 56,
+     "win": 0.625,
+     "net": 4717
+    }
+   },
+   "exit_reasons": {
+    "lock": 243,
+    "time_stop": 63,
+    "stop": 13
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 12,
+     "win": 0.8333,
+     "net": 8895
+    },
+    "FIN5": {
+     "trades": 58,
+     "win": 0.7241,
+     "net": 4913
+    },
+    "MID15": {
+     "trades": 50,
+     "win": 0.86,
+     "net": 24762
+    },
+    "MID5": {
+     "trades": 71,
+     "win": 0.7887,
+     "net": 6750
+    },
+    "NIFTY15": {
+     "trades": 25,
+     "win": 0.8,
+     "net": 11989
+    },
+    "NIFTY5": {
+     "trades": 47,
+     "win": 0.8085,
+     "net": 14125
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.5,
+     "net": -3006
+    },
+    "SENSEX5": {
+     "trades": 40,
+     "win": 0.675,
+     "net": 7723
+    }
+   }
+  },
+  "all": {
+   "trades": 320,
+   "days": 212,
+   "win": 0.7656,
+   "net": 77396,
+   "pf": 1.65,
+   "max_dd": 9712,
+   "worst_month": [
+    "2026-03",
+    -6190
+   ],
+   "worst_day": [
+    "2025-02-17",
+    -5208
+   ],
+   "day_t": 3.2,
+   "net_2x": 75683,
+   "pf_2x": 1.64,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 71,
+     "win": 0.7465,
+     "net": 15053
+    },
+    "MIDCPNIFTY": {
+     "trades": 121,
+     "win": 0.8182,
+     "net": 31512
+    },
+    "NIFTY": {
+     "trades": 72,
+     "win": 0.8056,
+     "net": 26114
+    },
+    "SENSEX": {
+     "trades": 56,
+     "win": 0.625,
+     "net": 4717
+    }
+   },
+   "exit_reasons": {
+    "lock": 243,
+    "time_stop": 64,
+    "stop": 13
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 12,
+     "win": 0.8333,
+     "net": 8895
+    },
+    "FIN5": {
+     "trades": 59,
+     "win": 0.7288,
+     "net": 6158
+    },
+    "MID15": {
+     "trades": 50,
+     "win": 0.86,
+     "net": 24762
+    },
+    "MID5": {
+     "trades": 71,
+     "win": 0.7887,
+     "net": 6750
+    },
+    "NIFTY15": {
+     "trades": 25,
+     "win": 0.8,
+     "net": 11989
+    },
+    "NIFTY5": {
+     "trades": 47,
+     "win": 0.8085,
+     "net": 14125
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.5,
+     "net": -3006
+    },
+    "SENSEX5": {
+     "trades": 40,
+     "win": 0.675,
+     "net": 7723
+    }
+   }
+  }
+ },
+ "WR2": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1083,
+    "wick": 275,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 112,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 307
+   }
+  },
+  "design": {
+   "trades": 184,
+   "days": 125,
+   "win": 0.6196,
+   "net": 66536,
+   "pf": 1.94,
+   "max_dd": 6929,
+   "worst_month": [
+    "2024-08",
+    -4222
+   ],
+   "worst_day": [
+    "2025-05-22",
+    -3871
+   ],
+   "day_t": 3.47,
+   "net_2x": 64828,
+   "pf_2x": 1.91,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 47,
+     "win": 0.5957,
+     "net": 16402
+    },
+    "MIDCPNIFTY": {
+     "trades": 65,
+     "win": 0.6462,
+     "net": 24334
+    },
+    "NIFTY": {
+     "trades": 37,
+     "win": 0.6486,
+     "net": 7349
+    },
+    "SENSEX": {
+     "trades": 35,
+     "win": 0.5714,
+     "net": 18450
+    }
+   }
+  },
+  "holdout": {
+   "trades": 122,
+   "days": 86,
+   "win": 0.6066,
+   "net": 28439,
+   "pf": 1.51,
+   "max_dd": 7651,
+   "worst_month": [
+    "2026-08",
+    -3020
+   ],
+   "worst_day": [
+    "2026-07-30",
+    -3607
+   ],
+   "day_t": 1.58,
+   "net_2x": 27971,
+   "pf_2x": 1.5,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 20,
+     "win": 0.65,
+     "net": 3148
+    },
+    "MIDCPNIFTY": {
+     "trades": 53,
+     "win": 0.6792,
+     "net": 16279
+    },
+    "NIFTY": {
+     "trades": 29,
+     "win": 0.6207,
+     "net": 13738
+    },
+    "SENSEX": {
+     "trades": 20,
+     "win": 0.35,
+     "net": -4726
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 0.0,
+   "net": -398,
+   "pf": 0.0,
+   "max_dd": 398,
+   "worst_month": [
+    "2026-11",
+    -398
+   ],
+   "worst_day": [
+    "2026-11-13",
+    -398
+   ],
+   "day_t": null,
+   "net_2x": -416,
+   "pf_2x": 0.0,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 0.0,
+     "net": -398
+    }
+   }
+  },
+  "claim": {
+   "trades": 306,
+   "days": 211,
+   "win": 0.6144,
+   "net": 94975,
+   "pf": 1.75,
+   "max_dd": 7651,
+   "worst_month": [
+    "2024-08",
+    -4222
+   ],
+   "worst_day": [
+    "2025-05-22",
+    -3871
+   ],
+   "day_t": 3.62,
+   "net_2x": 92799,
+   "pf_2x": 1.73,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 67,
+     "win": 0.6119,
+     "net": 19550
+    },
+    "MIDCPNIFTY": {
+     "trades": 118,
+     "win": 0.661,
+     "net": 40613
+    },
+    "NIFTY": {
+     "trades": 66,
+     "win": 0.6364,
+     "net": 21087
+    },
+    "SENSEX": {
+     "trades": 55,
+     "win": 0.4909,
+     "net": 13724
+    }
+   },
+   "exit_reasons": {
+    "time_stop": 153,
+    "lock": 148,
+    "stop": 5
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 10,
+     "win": 0.8,
+     "net": 8899
+    },
+    "FIN5": {
+     "trades": 57,
+     "win": 0.5789,
+     "net": 10651
+    },
+    "MID15": {
+     "trades": 47,
+     "win": 0.7234,
+     "net": 22467
+    },
+    "MID5": {
+     "trades": 71,
+     "win": 0.6197,
+     "net": 18147
+    },
+    "NIFTY15": {
+     "trades": 21,
+     "win": 0.5238,
+     "net": 8399
+    },
+    "NIFTY5": {
+     "trades": 45,
+     "win": 0.6889,
+     "net": 12688
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.375,
+     "net": -379
+    },
+    "SENSEX5": {
+     "trades": 39,
+     "win": 0.5385,
+     "net": 14103
+    }
+   }
+  },
+  "all": {
+   "trades": 307,
+   "days": 212,
+   "win": 0.6124,
+   "net": 94577,
+   "pf": 1.75,
+   "max_dd": 7651,
+   "worst_month": [
+    "2024-08",
+    -4222
+   ],
+   "worst_day": [
+    "2025-05-22",
+    -3871
+   ],
+   "day_t": 3.6,
+   "net_2x": 92383,
+   "pf_2x": 1.72,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 68,
+     "win": 0.6029,
+     "net": 19152
+    },
+    "MIDCPNIFTY": {
+     "trades": 118,
+     "win": 0.661,
+     "net": 40613
+    },
+    "NIFTY": {
+     "trades": 66,
+     "win": 0.6364,
+     "net": 21087
+    },
+    "SENSEX": {
+     "trades": 55,
+     "win": 0.4909,
+     "net": 13724
+    }
+   },
+   "exit_reasons": {
+    "time_stop": 154,
+    "lock": 148,
+    "stop": 5
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 10,
+     "win": 0.8,
+     "net": 8899
+    },
+    "FIN5": {
+     "trades": 58,
+     "win": 0.569,
+     "net": 10253
+    },
+    "MID15": {
+     "trades": 47,
+     "win": 0.7234,
+     "net": 22467
+    },
+    "MID5": {
+     "trades": 71,
+     "win": 0.6197,
+     "net": 18147
+    },
+    "NIFTY15": {
+     "trades": 21,
+     "win": 0.5238,
+     "net": 8399
+    },
+    "NIFTY5": {
+     "trades": 45,
+     "win": 0.6889,
+     "net": 12688
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.375,
+     "net": -379
+    },
+    "SENSEX5": {
+     "trades": 39,
+     "win": 0.5385,
+     "net": 14103
+    }
+   }
+  }
+ },
+ "WR3": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1382,
+    "wick": 275,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 36,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 84
+   }
+  },
+  "design": {
+   "trades": 59,
+   "days": 45,
+   "win": 0.5932,
+   "net": 8210,
+   "pf": 1.27,
+   "max_dd": 11516,
+   "worst_month": [
+    "2024-12",
+    -7430
+   ],
+   "worst_day": [
+    "2024-12-26",
+    -4182
+   ],
+   "day_t": 0.75,
+   "net_2x": 7851,
+   "pf_2x": 1.26,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 12,
+     "win": 0.5833,
+     "net": -1778
+    },
+    "MIDCPNIFTY": {
+     "trades": 8,
+     "win": 0.5,
+     "net": -49
+    },
+    "NIFTY": {
+     "trades": 19,
+     "win": 0.6842,
+     "net": 2084
+    },
+    "SENSEX": {
+     "trades": 20,
+     "win": 0.55,
+     "net": 7953
+    }
+   }
+  },
+  "holdout": {
+   "trades": 25,
+   "days": 23,
+   "win": 0.48,
+   "net": -177,
+   "pf": 0.99,
+   "max_dd": 8953,
+   "worst_month": [
+    "2026-08",
+    -4764
+   ],
+   "worst_day": [
+    "2026-08-26",
+    -3483
+   ],
+   "day_t": -0.02,
+   "net_2x": -416,
+   "pf_2x": 0.98,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 4,
+     "win": 0.25,
+     "net": -3805
+    },
+    "MIDCPNIFTY": {
+     "trades": 6,
+     "win": 0.8333,
+     "net": 3232
+    },
+    "NIFTY": {
+     "trades": 11,
+     "win": 0.3636,
+     "net": 1424
+    },
+    "SENSEX": {
+     "trades": 4,
+     "win": 0.5,
+     "net": -1028
+    }
+   }
+  },
+  "post": {
+   "trades": 0,
+   "days": 0,
+   "win": null,
+   "net": 0.0,
+   "pf": null,
+   "max_dd": 0.0,
+   "worst_month": null,
+   "worst_day": null,
+   "day_t": null,
+   "net_2x": 0.0,
+   "pf_2x": null,
+   "per_index": {}
+  },
+  "claim": {
+   "trades": 84,
+   "days": 68,
+   "win": 0.5595,
+   "net": 8033,
+   "pf": 1.17,
+   "max_dd": 11516,
+   "worst_month": [
+    "2024-12",
+    -7430
+   ],
+   "worst_day": [
+    "2024-12-26",
+    -4182
+   ],
+   "day_t": 0.53,
+   "net_2x": 7435,
+   "pf_2x": 1.15,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 16,
+     "win": 0.5,
+     "net": -5583
+    },
+    "MIDCPNIFTY": {
+     "trades": 14,
+     "win": 0.6429,
+     "net": 3183
+    },
+    "NIFTY": {
+     "trades": 30,
+     "win": 0.5667,
+     "net": 3508
+    },
+    "SENSEX": {
+     "trades": 24,
+     "win": 0.5417,
+     "net": 6925
+    }
+   },
+   "exit_reasons": {
+    "lock": 42,
+    "time_stop": 35,
+    "stop": 7
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 3,
+     "win": 0.6667,
+     "net": -149
+    },
+    "FIN5": {
+     "trades": 13,
+     "win": 0.4615,
+     "net": -5433
+    },
+    "MID15": {
+     "trades": 7,
+     "win": 0.7143,
+     "net": 2772
+    },
+    "MID5": {
+     "trades": 7,
+     "win": 0.5714,
+     "net": 410
+    },
+    "NIFTY15": {
+     "trades": 12,
+     "win": 0.4167,
+     "net": -2408
+    },
+    "NIFTY5": {
+     "trades": 18,
+     "win": 0.6667,
+     "net": 5916
+    },
+    "SENSEX15": {
+     "trades": 6,
+     "win": 0.3333,
+     "net": -116
+    },
+    "SENSEX5": {
+     "trades": 18,
+     "win": 0.6111,
+     "net": 7041
+    }
+   }
+  },
+  "all": {
+   "trades": 84,
+   "days": 68,
+   "win": 0.5595,
+   "net": 8033,
+   "pf": 1.17,
+   "max_dd": 11516,
+   "worst_month": [
+    "2024-12",
+    -7430
+   ],
+   "worst_day": [
+    "2024-12-26",
+    -4182
+   ],
+   "day_t": 0.53,
+   "net_2x": 7435,
+   "pf_2x": 1.15,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 16,
+     "win": 0.5,
+     "net": -5583
+    },
+    "MIDCPNIFTY": {
+     "trades": 14,
+     "win": 0.6429,
+     "net": 3183
+    },
+    "NIFTY": {
+     "trades": 30,
+     "win": 0.5667,
+     "net": 3508
+    },
+    "SENSEX": {
+     "trades": 24,
+     "win": 0.5417,
+     "net": 6925
+    }
+   },
+   "exit_reasons": {
+    "lock": 42,
+    "time_stop": 35,
+    "stop": 7
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 3,
+     "win": 0.6667,
+     "net": -149
+    },
+    "FIN5": {
+     "trades": 13,
+     "win": 0.4615,
+     "net": -5433
+    },
+    "MID15": {
+     "trades": 7,
+     "win": 0.7143,
+     "net": 2772
+    },
+    "MID5": {
+     "trades": 7,
+     "win": 0.5714,
+     "net": 410
+    },
+    "NIFTY15": {
+     "trades": 12,
+     "win": 0.4167,
+     "net": -2408
+    },
+    "NIFTY5": {
+     "trades": 18,
+     "win": 0.6667,
+     "net": 5916
+    },
+    "SENSEX15": {
+     "trades": 6,
+     "win": 0.3333,
+     "net": -116
+    },
+    "SENSEX5": {
+     "trades": 18,
+     "win": 0.6111,
+     "net": 7041
+    }
+   }
+  }
+ },
+ "WR4": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 847,
+    "wick": 599,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 85,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 246
+   }
+  },
+  "design": {
+   "trades": 146,
+   "days": 111,
+   "win": 0.6849,
+   "net": 52297,
+   "pf": 1.75,
+   "max_dd": 8796,
+   "worst_month": [
+    "2024-08",
+    -4824
+   ],
+   "worst_day": [
+    "2025-02-17",
+    -5208
+   ],
+   "day_t": 2.68,
+   "net_2x": 50816,
+   "pf_2x": 1.72,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 36,
+     "win": 0.5556,
+     "net": -261
+    },
+    "MIDCPNIFTY": {
+     "trades": 53,
+     "win": 0.7547,
+     "net": 28925
+    },
+    "NIFTY": {
+     "trades": 36,
+     "win": 0.75,
+     "net": 11924
+    },
+    "SENSEX": {
+     "trades": 21,
+     "win": 0.619,
+     "net": 11709
+    }
+   }
+  },
+  "holdout": {
+   "trades": 99,
+   "days": 78,
+   "win": 0.6667,
+   "net": 21908,
+   "pf": 1.37,
+   "max_dd": 9290,
+   "worst_month": [
+    "2026-08",
+    -5299
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 1.16,
+   "net_2x": 20704,
+   "pf_2x": 1.35,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 19,
+     "win": 0.7368,
+     "net": 4478
+    },
+    "MIDCPNIFTY": {
+     "trades": 41,
+     "win": 0.7317,
+     "net": 6685
+    },
+    "NIFTY": {
+     "trades": 26,
+     "win": 0.6154,
+     "net": 13349
+    },
+    "SENSEX": {
+     "trades": 13,
+     "win": 0.4615,
+     "net": -2604
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 1.0,
+   "net": 1245,
+   "pf": null,
+   "max_dd": 0,
+   "worst_month": [
+    "2026-11",
+    1245
+   ],
+   "worst_day": [
+    "2026-11-13",
+    1245
+   ],
+   "day_t": null,
+   "net_2x": 1233,
+   "pf_2x": null,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1245
+    }
+   }
+  },
+  "claim": {
+   "trades": 245,
+   "days": 189,
+   "win": 0.6776,
+   "net": 74205,
+   "pf": 1.57,
+   "max_dd": 9290,
+   "worst_month": [
+    "2026-08",
+    -5299
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 2.73,
+   "net_2x": 71520,
+   "pf_2x": 1.55,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 55,
+     "win": 0.6182,
+     "net": 4217
+    },
+    "MIDCPNIFTY": {
+     "trades": 94,
+     "win": 0.7447,
+     "net": 35610
+    },
+    "NIFTY": {
+     "trades": 62,
+     "win": 0.6935,
+     "net": 25273
+    },
+    "SENSEX": {
+     "trades": 34,
+     "win": 0.5588,
+     "net": 9105
+    }
+   },
+   "exit_reasons": {
+    "lock": 154,
+    "time_stop": 77,
+    "stop": 14
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 7,
+     "win": 0.5714,
+     "net": 2607
+    },
+    "FIN5": {
+     "trades": 48,
+     "win": 0.625,
+     "net": 1610
+    },
+    "MID15": {
+     "trades": 36,
+     "win": 0.7778,
+     "net": 28039
+    },
+    "MID5": {
+     "trades": 58,
+     "win": 0.7241,
+     "net": 7570
+    },
+    "NIFTY15": {
+     "trades": 19,
+     "win": 0.5789,
+     "net": 9973
+    },
+    "NIFTY5": {
+     "trades": 43,
+     "win": 0.7442,
+     "net": 15300
+    },
+    "SENSEX15": {
+     "trades": 11,
+     "win": 0.5455,
+     "net": 987
+    },
+    "SENSEX5": {
+     "trades": 23,
+     "win": 0.5652,
+     "net": 8118
+    }
+   }
+  },
+  "all": {
+   "trades": 246,
+   "days": 190,
+   "win": 0.6789,
+   "net": 75450,
+   "pf": 1.58,
+   "max_dd": 9290,
+   "worst_month": [
+    "2026-08",
+    -5299
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 2.78,
+   "net_2x": 72754,
+   "pf_2x": 1.56,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 56,
+     "win": 0.625,
+     "net": 5462
+    },
+    "MIDCPNIFTY": {
+     "trades": 94,
+     "win": 0.7447,
+     "net": 35610
+    },
+    "NIFTY": {
+     "trades": 62,
+     "win": 0.6935,
+     "net": 25273
+    },
+    "SENSEX": {
+     "trades": 34,
+     "win": 0.5588,
+     "net": 9105
+    }
+   },
+   "exit_reasons": {
+    "lock": 154,
+    "time_stop": 78,
+    "stop": 14
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 7,
+     "win": 0.5714,
+     "net": 2607
+    },
+    "FIN5": {
+     "trades": 49,
+     "win": 0.6327,
+     "net": 2855
+    },
+    "MID15": {
+     "trades": 36,
+     "win": 0.7778,
+     "net": 28039
+    },
+    "MID5": {
+     "trades": 58,
+     "win": 0.7241,
+     "net": 7570
+    },
+    "NIFTY15": {
+     "trades": 19,
+     "win": 0.5789,
+     "net": 9973
+    },
+    "NIFTY5": {
+     "trades": 43,
+     "win": 0.7442,
+     "net": 15300
+    },
+    "SENSEX15": {
+     "trades": 11,
+     "win": 0.5455,
+     "net": 987
+    },
+    "SENSEX5": {
+     "trades": 23,
+     "win": 0.5652,
+     "net": 8118
+    }
+   }
+  }
+ },
+ "WR5": {
+  "info": {
+   "signals": 678,
+   "short_day_books": 8,
+   "drops": {
+    "room": 195,
+    "wick": 65,
+    "straddle": 215,
+    "expiry_day": 71,
+    "short_day": 8
+   },
+   "walk": {
+    "busy": 20,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 112
+   }
+  },
+  "design": {
+   "trades": 64,
+   "days": 55,
+   "win": 0.7188,
+   "net": 31573,
+   "pf": 2.25,
+   "max_dd": 8439,
+   "worst_month": [
+    "2025-06",
+    -4711
+   ],
+   "worst_day": [
+    "2025-06-18",
+    -3803
+   ],
+   "day_t": 2.32,
+   "net_2x": 30926,
+   "pf_2x": 2.22,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 9,
+     "win": 0.8889,
+     "net": 10573
+    },
+    "MIDCPNIFTY": {
+     "trades": 25,
+     "win": 0.8,
+     "net": 17216
+    },
+    "NIFTY": {
+     "trades": 17,
+     "win": 0.7059,
+     "net": 4621
+    },
+    "SENSEX": {
+     "trades": 13,
+     "win": 0.4615,
+     "net": -837
+    }
+   }
+  },
+  "holdout": {
+   "trades": 48,
+   "days": 39,
+   "win": 0.7083,
+   "net": 21859,
+   "pf": 1.77,
+   "max_dd": 11516,
+   "worst_month": [
+    "2026-08",
+    -4637
+   ],
+   "worst_day": [
+    "2026-03-13",
+    -6270
+   ],
+   "day_t": 1.33,
+   "net_2x": 22131,
+   "pf_2x": 1.77,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 2,
+     "win": 0.5,
+     "net": -590
+    },
+    "MIDCPNIFTY": {
+     "trades": 28,
+     "win": 0.7857,
+     "net": 14492
+    },
+    "NIFTY": {
+     "trades": 12,
+     "win": 0.5833,
+     "net": 7822
+    },
+    "SENSEX": {
+     "trades": 6,
+     "win": 0.6667,
+     "net": 135
+    }
+   }
+  },
+  "post": {
+   "trades": 0,
+   "days": 0,
+   "win": null,
+   "net": 0.0,
+   "pf": null,
+   "max_dd": 0.0,
+   "worst_month": null,
+   "worst_day": null,
+   "day_t": null,
+   "net_2x": 0.0,
+   "pf_2x": null,
+   "per_index": {}
+  },
+  "claim": {
+   "trades": 112,
+   "days": 94,
+   "win": 0.7143,
+   "net": 53432,
+   "pf": 2.0,
+   "max_dd": 11516,
+   "worst_month": [
+    "2025-06",
+    -4711
+   ],
+   "worst_day": [
+    "2026-03-13",
+    -6270
+   ],
+   "day_t": 2.52,
+   "net_2x": 53057,
+   "pf_2x": 1.98,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 11,
+     "win": 0.8182,
+     "net": 9984
+    },
+    "MIDCPNIFTY": {
+     "trades": 53,
+     "win": 0.7925,
+     "net": 31709
+    },
+    "NIFTY": {
+     "trades": 29,
+     "win": 0.6552,
+     "net": 12442
+    },
+    "SENSEX": {
+     "trades": 19,
+     "win": 0.5263,
+     "net": -702
+    }
+   },
+   "exit_reasons": {
+    "lock": 74,
+    "time_stop": 34,
+    "stop": 4
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 11,
+     "win": 0.8182,
+     "net": 9984
+    },
+    "MID15": {
+     "trades": 53,
+     "win": 0.7925,
+     "net": 31709
+    },
+    "NIFTY15": {
+     "trades": 29,
+     "win": 0.6552,
+     "net": 12442
+    },
+    "SENSEX15": {
+     "trades": 19,
+     "win": 0.5263,
+     "net": -702
+    }
+   }
+  },
+  "all": {
+   "trades": 112,
+   "days": 94,
+   "win": 0.7143,
+   "net": 53432,
+   "pf": 2.0,
+   "max_dd": 11516,
+   "worst_month": [
+    "2025-06",
+    -4711
+   ],
+   "worst_day": [
+    "2026-03-13",
+    -6270
+   ],
+   "day_t": 2.52,
+   "net_2x": 53057,
+   "pf_2x": 1.98,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 11,
+     "win": 0.8182,
+     "net": 9984
+    },
+    "MIDCPNIFTY": {
+     "trades": 53,
+     "win": 0.7925,
+     "net": 31709
+    },
+    "NIFTY": {
+     "trades": 29,
+     "win": 0.6552,
+     "net": 12442
+    },
+    "SENSEX": {
+     "trades": 19,
+     "win": 0.5263,
+     "net": -702
+    }
+   },
+   "exit_reasons": {
+    "lock": 74,
+    "time_stop": 34,
+    "stop": 4
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 11,
+     "win": 0.8182,
+     "net": 9984
+    },
+    "MID15": {
+     "trades": 53,
+     "win": 0.7925,
+     "net": 31709
+    },
+    "NIFTY15": {
+     "trades": 29,
+     "win": 0.6552,
+     "net": 12442
+    },
+    "SENSEX15": {
+     "trades": 19,
+     "win": 0.5263,
+     "net": -702
+    }
+   }
+  }
+ },
+ "WR6": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1083,
+    "wick": 275,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 113,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 306
+   }
+  },
+  "design": {
+   "trades": 184,
+   "days": 125,
+   "win": 0.663,
+   "net": 78125,
+   "pf": 2.09,
+   "max_dd": 7003,
+   "worst_month": [
+    "2024-08",
+    -4824
+   ],
+   "worst_day": [
+    "2025-02-17",
+    -5208
+   ],
+   "day_t": 3.62,
+   "net_2x": 76401,
+   "pf_2x": 2.06,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 48,
+     "win": 0.625,
+     "net": 14239
+    },
+    "MIDCPNIFTY": {
+     "trades": 64,
+     "win": 0.75,
+     "net": 35192
+    },
+    "NIFTY": {
+     "trades": 37,
+     "win": 0.6486,
+     "net": 13754
+    },
+    "SENSEX": {
+     "trades": 35,
+     "win": 0.5714,
+     "net": 14940
+    }
+   }
+  },
+  "holdout": {
+   "trades": 121,
+   "days": 86,
+   "win": 0.6777,
+   "net": 22403,
+   "pf": 1.3,
+   "max_dd": 13129,
+   "worst_month": [
+    "2026-08",
+    -3007
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 1.1,
+   "net_2x": 21823,
+   "pf_2x": 1.29,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 20,
+     "win": 0.7,
+     "net": 3399
+    },
+    "MIDCPNIFTY": {
+     "trades": 53,
+     "win": 0.7736,
+     "net": 6885
+    },
+    "NIFTY": {
+     "trades": 29,
+     "win": 0.6552,
+     "net": 16066
+    },
+    "SENSEX": {
+     "trades": 19,
+     "win": 0.4211,
+     "net": -3947
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 1.0,
+   "net": 1245,
+   "pf": null,
+   "max_dd": 0,
+   "worst_month": [
+    "2026-11",
+    1245
+   ],
+   "worst_day": [
+    "2026-11-13",
+    1245
+   ],
+   "day_t": null,
+   "net_2x": 1233,
+   "pf_2x": null,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1245
+    }
+   }
+  },
+  "claim": {
+   "trades": 305,
+   "days": 211,
+   "win": 0.6689,
+   "net": 100529,
+   "pf": 1.69,
+   "max_dd": 13129,
+   "worst_month": [
+    "2024-08",
+    -4824
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 3.39,
+   "net_2x": 98224,
+   "pf_2x": 1.67,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 68,
+     "win": 0.6471,
+     "net": 17638
+    },
+    "MIDCPNIFTY": {
+     "trades": 117,
+     "win": 0.7607,
+     "net": 42077
+    },
+    "NIFTY": {
+     "trades": 66,
+     "win": 0.6515,
+     "net": 29819
+    },
+    "SENSEX": {
+     "trades": 54,
+     "win": 0.5185,
+     "net": 10994
+    }
+   },
+   "exit_reasons": {
+    "lock": 188,
+    "time_stop": 89,
+    "breakeven": 17,
+    "stop": 11
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 10,
+     "win": 0.8,
+     "net": 9506
+    },
+    "FIN5": {
+     "trades": 58,
+     "win": 0.6207,
+     "net": 8133
+    },
+    "MID15": {
+     "trades": 47,
+     "win": 0.7872,
+     "net": 27915
+    },
+    "MID5": {
+     "trades": 70,
+     "win": 0.7429,
+     "net": 14163
+    },
+    "NIFTY15": {
+     "trades": 21,
+     "win": 0.5714,
+     "net": 11007
+    },
+    "NIFTY5": {
+     "trades": 45,
+     "win": 0.6889,
+     "net": 18813
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.4375,
+     "net": -3404
+    },
+    "SENSEX5": {
+     "trades": 38,
+     "win": 0.5526,
+     "net": 14398
+    }
+   }
+  },
+  "all": {
+   "trades": 306,
+   "days": 212,
+   "win": 0.6699,
+   "net": 101774,
+   "pf": 1.7,
+   "max_dd": 13129,
+   "worst_month": [
+    "2024-08",
+    -4824
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5733
+   ],
+   "day_t": 3.43,
+   "net_2x": 99457,
+   "pf_2x": 1.68,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 69,
+     "win": 0.6522,
+     "net": 18884
+    },
+    "MIDCPNIFTY": {
+     "trades": 117,
+     "win": 0.7607,
+     "net": 42077
+    },
+    "NIFTY": {
+     "trades": 66,
+     "win": 0.6515,
+     "net": 29819
+    },
+    "SENSEX": {
+     "trades": 54,
+     "win": 0.5185,
+     "net": 10994
+    }
+   },
+   "exit_reasons": {
+    "lock": 188,
+    "time_stop": 90,
+    "breakeven": 17,
+    "stop": 11
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 10,
+     "win": 0.8,
+     "net": 9506
+    },
+    "FIN5": {
+     "trades": 59,
+     "win": 0.6271,
+     "net": 9378
+    },
+    "MID15": {
+     "trades": 47,
+     "win": 0.7872,
+     "net": 27915
+    },
+    "MID5": {
+     "trades": 70,
+     "win": 0.7429,
+     "net": 14163
+    },
+    "NIFTY15": {
+     "trades": 21,
+     "win": 0.5714,
+     "net": 11007
+    },
+    "NIFTY5": {
+     "trades": 45,
+     "win": 0.6889,
+     "net": 18813
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.4375,
+     "net": -3404
+    },
+    "SENSEX5": {
+     "trades": 38,
+     "win": 0.5526,
+     "net": 14398
+    }
+   }
+  }
+ },
+ "WR7": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1083,
+    "wick": 275,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 98,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 321
+   }
+  },
+  "design": {
+   "trades": 195,
+   "days": 125,
+   "win": 0.7385,
+   "net": 52088,
+   "pf": 1.69,
+   "max_dd": 5693,
+   "worst_month": [
+    "2024-08",
+    -3806
+   ],
+   "worst_day": [
+    "2025-02-17",
+    -5208
+   ],
+   "day_t": 3.27,
+   "net_2x": 51701,
+   "pf_2x": 1.69,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 49,
+     "win": 0.7551,
+     "net": 14203
+    },
+    "MIDCPNIFTY": {
+     "trades": 68,
+     "win": 0.7794,
+     "net": 21351
+    },
+    "NIFTY": {
+     "trades": 42,
+     "win": 0.7619,
+     "net": 9961
+    },
+    "SENSEX": {
+     "trades": 36,
+     "win": 0.6111,
+     "net": 6574
+    }
+   }
+  },
+  "holdout": {
+   "trades": 125,
+   "days": 86,
+   "win": 0.696,
+   "net": 7634,
+   "pf": 1.11,
+   "max_dd": 8875,
+   "worst_month": [
+    "2026-03",
+    -4386
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5946
+   ],
+   "day_t": 0.49,
+   "net_2x": 7792,
+   "pf_2x": 1.11,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 21,
+     "win": 0.7143,
+     "net": 5080
+    },
+    "MIDCPNIFTY": {
+     "trades": 54,
+     "win": 0.7963,
+     "net": 1546
+    },
+    "NIFTY": {
+     "trades": 30,
+     "win": 0.6667,
+     "net": 5187
+    },
+    "SENSEX": {
+     "trades": 20,
+     "win": 0.45,
+     "net": -4179
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 1.0,
+   "net": 900,
+   "pf": null,
+   "max_dd": 0,
+   "worst_month": [
+    "2026-11",
+    900
+   ],
+   "worst_day": [
+    "2026-11-13",
+    900
+   ],
+   "day_t": null,
+   "net_2x": 900,
+   "pf_2x": null,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 900
+    }
+   }
+  },
+  "claim": {
+   "trades": 320,
+   "days": 211,
+   "win": 0.7219,
+   "net": 59722,
+   "pf": 1.42,
+   "max_dd": 8875,
+   "worst_month": [
+    "2026-03",
+    -4386
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5946
+   ],
+   "day_t": 2.67,
+   "net_2x": 59494,
+   "pf_2x": 1.41,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 70,
+     "win": 0.7429,
+     "net": 19283
+    },
+    "MIDCPNIFTY": {
+     "trades": 122,
+     "win": 0.7869,
+     "net": 22896
+    },
+    "NIFTY": {
+     "trades": 72,
+     "win": 0.7222,
+     "net": 15148
+    },
+    "SENSEX": {
+     "trades": 56,
+     "win": 0.5536,
+     "net": 2395
+    }
+   },
+   "exit_reasons": {
+    "target": 217,
+    "time_stop": 88,
+    "stop": 14,
+    "lock": 1
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 11,
+     "win": 0.8182,
+     "net": 5343
+    },
+    "FIN5": {
+     "trades": 59,
+     "win": 0.7288,
+     "net": 13940
+    },
+    "MID15": {
+     "trades": 50,
+     "win": 0.82,
+     "net": 21725
+    },
+    "MID5": {
+     "trades": 72,
+     "win": 0.7639,
+     "net": 1171
+    },
+    "NIFTY15": {
+     "trades": 25,
+     "win": 0.68,
+     "net": 2666
+    },
+    "NIFTY5": {
+     "trades": 47,
+     "win": 0.7447,
+     "net": 12482
+    },
+    "SENSEX15": {
+     "trades": 17,
+     "win": 0.4706,
+     "net": -5808
+    },
+    "SENSEX5": {
+     "trades": 39,
+     "win": 0.5897,
+     "net": 8203
+    }
+   }
+  },
+  "all": {
+   "trades": 321,
+   "days": 212,
+   "win": 0.7227,
+   "net": 60622,
+   "pf": 1.42,
+   "max_dd": 8875,
+   "worst_month": [
+    "2026-03",
+    -4386
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5946
+   ],
+   "day_t": 2.71,
+   "net_2x": 60394,
+   "pf_2x": 1.42,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 71,
+     "win": 0.7465,
+     "net": 20183
+    },
+    "MIDCPNIFTY": {
+     "trades": 122,
+     "win": 0.7869,
+     "net": 22896
+    },
+    "NIFTY": {
+     "trades": 72,
+     "win": 0.7222,
+     "net": 15148
+    },
+    "SENSEX": {
+     "trades": 56,
+     "win": 0.5536,
+     "net": 2395
+    }
+   },
+   "exit_reasons": {
+    "target": 218,
+    "time_stop": 88,
+    "stop": 14,
+    "lock": 1
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 11,
+     "win": 0.8182,
+     "net": 5343
+    },
+    "FIN5": {
+     "trades": 60,
+     "win": 0.7333,
+     "net": 14840
+    },
+    "MID15": {
+     "trades": 50,
+     "win": 0.82,
+     "net": 21725
+    },
+    "MID5": {
+     "trades": 72,
+     "win": 0.7639,
+     "net": 1171
+    },
+    "NIFTY15": {
+     "trades": 25,
+     "win": 0.68,
+     "net": 2666
+    },
+    "NIFTY5": {
+     "trades": 47,
+     "win": 0.7447,
+     "net": 12482
+    },
+    "SENSEX15": {
+     "trades": 17,
+     "win": 0.4706,
+     "net": -5808
+    },
+    "SENSEX5": {
+     "trades": 39,
+     "win": 0.5897,
+     "net": 8203
+    }
+   }
+  }
+ },
+ "WR8": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1083,
+    "wick": 275,
+    "expiry_day": 297,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 111,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 308
+   }
+  },
+  "design": {
+   "trades": 185,
+   "days": 125,
+   "win": 0.6811,
+   "net": 60765,
+   "pf": 1.65,
+   "max_dd": 9665,
+   "worst_month": [
+    "2024-12",
+    -7428
+   ],
+   "worst_day": [
+    "2025-05-20",
+    -4560
+   ],
+   "day_t": 2.75,
+   "net_2x": 59011,
+   "pf_2x": 1.63,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 47,
+     "win": 0.617,
+     "net": 10806
+    },
+    "MIDCPNIFTY": {
+     "trades": 64,
+     "win": 0.75,
+     "net": 29376
+    },
+    "NIFTY": {
+     "trades": 38,
+     "win": 0.6842,
+     "net": 6044
+    },
+    "SENSEX": {
+     "trades": 36,
+     "win": 0.6389,
+     "net": 14539
+    }
+   }
+  },
+  "holdout": {
+   "trades": 122,
+   "days": 86,
+   "win": 0.6721,
+   "net": 19020,
+   "pf": 1.25,
+   "max_dd": 14507,
+   "worst_month": [
+    "2026-08",
+    -2638
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5974
+   ],
+   "day_t": 0.93,
+   "net_2x": 18398,
+   "pf_2x": 1.24,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 20,
+     "win": 0.7,
+     "net": 2702
+    },
+    "MIDCPNIFTY": {
+     "trades": 54,
+     "win": 0.7593,
+     "net": 3651
+    },
+    "NIFTY": {
+     "trades": 29,
+     "win": 0.6552,
+     "net": 16863
+    },
+    "SENSEX": {
+     "trades": 19,
+     "win": 0.4211,
+     "net": -4197
+    }
+   }
+  },
+  "post": {
+   "trades": 1,
+   "days": 1,
+   "win": 1.0,
+   "net": 1245,
+   "pf": null,
+   "max_dd": 0,
+   "worst_month": [
+    "2026-11",
+    1245
+   ],
+   "worst_day": [
+    "2026-11-13",
+    1245
+   ],
+   "day_t": null,
+   "net_2x": 1233,
+   "pf_2x": null,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1245
+    }
+   }
+  },
+  "claim": {
+   "trades": 307,
+   "days": 211,
+   "win": 0.6775,
+   "net": 79785,
+   "pf": 1.47,
+   "max_dd": 14507,
+   "worst_month": [
+    "2024-12",
+    -7428
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5974
+   ],
+   "day_t": 2.64,
+   "net_2x": 77409,
+   "pf_2x": 1.45,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 67,
+     "win": 0.6418,
+     "net": 13508
+    },
+    "MIDCPNIFTY": {
+     "trades": 118,
+     "win": 0.7542,
+     "net": 33028
+    },
+    "NIFTY": {
+     "trades": 67,
+     "win": 0.6716,
+     "net": 22907
+    },
+    "SENSEX": {
+     "trades": 55,
+     "win": 0.5636,
+     "net": 10342
+    }
+   },
+   "exit_reasons": {
+    "lock": 191,
+    "time_stop": 67,
+    "stop": 49
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 10,
+     "win": 0.8,
+     "net": 9506
+    },
+    "FIN5": {
+     "trades": 57,
+     "win": 0.614,
+     "net": 4003
+    },
+    "MID15": {
+     "trades": 47,
+     "win": 0.7872,
+     "net": 23153
+    },
+    "MID5": {
+     "trades": 71,
+     "win": 0.7324,
+     "net": 9875
+    },
+    "NIFTY15": {
+     "trades": 21,
+     "win": 0.5714,
+     "net": 8688
+    },
+    "NIFTY5": {
+     "trades": 46,
+     "win": 0.7174,
+     "net": 14219
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.4375,
+     "net": -3320
+    },
+    "SENSEX5": {
+     "trades": 39,
+     "win": 0.6154,
+     "net": 13662
+    }
+   }
+  },
+  "all": {
+   "trades": 308,
+   "days": 212,
+   "win": 0.6786,
+   "net": 81030,
+   "pf": 1.47,
+   "max_dd": 14507,
+   "worst_month": [
+    "2024-12",
+    -7428
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -5974
+   ],
+   "day_t": 2.68,
+   "net_2x": 78642,
+   "pf_2x": 1.46,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 68,
+     "win": 0.6471,
+     "net": 14753
+    },
+    "MIDCPNIFTY": {
+     "trades": 118,
+     "win": 0.7542,
+     "net": 33028
+    },
+    "NIFTY": {
+     "trades": 67,
+     "win": 0.6716,
+     "net": 22907
+    },
+    "SENSEX": {
+     "trades": 55,
+     "win": 0.5636,
+     "net": 10342
+    }
+   },
+   "exit_reasons": {
+    "lock": 191,
+    "time_stop": 68,
+    "stop": 49
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 10,
+     "win": 0.8,
+     "net": 9506
+    },
+    "FIN5": {
+     "trades": 58,
+     "win": 0.6207,
+     "net": 5248
+    },
+    "MID15": {
+     "trades": 47,
+     "win": 0.7872,
+     "net": 23153
+    },
+    "MID5": {
+     "trades": 71,
+     "win": 0.7324,
+     "net": 9875
+    },
+    "NIFTY15": {
+     "trades": 21,
+     "win": 0.5714,
+     "net": 8688
+    },
+    "NIFTY5": {
+     "trades": 46,
+     "win": 0.7174,
+     "net": 14219
+    },
+    "SENSEX15": {
+     "trades": 16,
+     "win": 0.4375,
+     "net": -3320
+    },
+    "SENSEX5": {
+     "trades": 39,
+     "win": 0.6154,
+     "net": 13662
+    }
+   }
+  }
+ },
+ "FK": {
+  "info": {
+   "signals": 3371,
+   "short_day_books": 16,
+   "drops": {
+    "room": 1297,
+    "straddle": 1083,
+    "wick": 275,
+    "expiry_day": 297,
+    "fk": 153,
+    "short_day": 16
+   },
+   "walk": {
+    "busy": 76,
+    "no_fill": 0,
+    "account": 0,
+    "taken": 190
+   }
+  },
+  "design": {
+   "trades": 124,
+   "days": 99,
+   "win": 0.7339,
+   "net": 62046,
+   "pf": 2.15,
+   "max_dd": 7003,
+   "worst_month": [
+    "2024-08",
+    -3702
+   ],
+   "worst_day": [
+    "2025-02-17",
+    -5208
+   ],
+   "day_t": 3.13,
+   "net_2x": 60766,
+   "pf_2x": 2.12,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 36,
+     "win": 0.6111,
+     "net": 12503
+    },
+    "MIDCPNIFTY": {
+     "trades": 44,
+     "win": 0.8182,
+     "net": 30200
+    },
+    "NIFTY": {
+     "trades": 27,
+     "win": 0.8148,
+     "net": 10047
+    },
+    "SENSEX": {
+     "trades": 17,
+     "win": 0.6471,
+     "net": 9296
+    }
+   }
+  },
+  "holdout": {
+   "trades": 66,
+   "days": 56,
+   "win": 0.7727,
+   "net": 38087,
+   "pf": 2.22,
+   "max_dd": 7681,
+   "worst_month": [
+    "2026-06",
+    -1299
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -6875
+   ],
+   "day_t": 2.13,
+   "net_2x": 37213,
+   "pf_2x": 2.19,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 11,
+     "win": 0.8182,
+     "net": 5862
+    },
+    "MIDCPNIFTY": {
+     "trades": 33,
+     "win": 0.8788,
+     "net": 22554
+    },
+    "NIFTY": {
+     "trades": 11,
+     "win": 0.6364,
+     "net": 9012
+    },
+    "SENSEX": {
+     "trades": 11,
+     "win": 0.5455,
+     "net": 658
+    }
+   }
+  },
+  "post": {
+   "trades": 0,
+   "days": 0,
+   "win": null,
+   "net": 0.0,
+   "pf": null,
+   "max_dd": 0.0,
+   "worst_month": null,
+   "worst_day": null,
+   "day_t": null,
+   "net_2x": 0.0,
+   "pf_2x": null,
+   "per_index": {}
+  },
+  "claim": {
+   "trades": 190,
+   "days": 155,
+   "win": 0.7474,
+   "net": 100133,
+   "pf": 2.18,
+   "max_dd": 7681,
+   "worst_month": [
+    "2024-08",
+    -3702
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -6875
+   ],
+   "day_t": 3.76,
+   "net_2x": 97979,
+   "pf_2x": 2.15,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 47,
+     "win": 0.6596,
+     "net": 18365
+    },
+    "MIDCPNIFTY": {
+     "trades": 77,
+     "win": 0.8442,
+     "net": 52755
+    },
+    "NIFTY": {
+     "trades": 38,
+     "win": 0.7632,
+     "net": 19060
+    },
+    "SENSEX": {
+     "trades": 28,
+     "win": 0.6071,
+     "net": 9954
+    }
+   },
+   "exit_reasons": {
+    "lock": 127,
+    "time_stop": 50,
+    "stop": 13
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 7,
+     "win": 0.8571,
+     "net": 9322
+    },
+    "FIN5": {
+     "trades": 40,
+     "win": 0.625,
+     "net": 9043
+    },
+    "MID15": {
+     "trades": 39,
+     "win": 0.8718,
+     "net": 35459
+    },
+    "MID5": {
+     "trades": 38,
+     "win": 0.8158,
+     "net": 17295
+    },
+    "NIFTY15": {
+     "trades": 18,
+     "win": 0.7778,
+     "net": 14063
+    },
+    "NIFTY5": {
+     "trades": 20,
+     "win": 0.75,
+     "net": 4997
+    },
+    "SENSEX15": {
+     "trades": 12,
+     "win": 0.5833,
+     "net": -67
+    },
+    "SENSEX5": {
+     "trades": 16,
+     "win": 0.625,
+     "net": 10021
+    }
+   }
+  },
+  "all": {
+   "trades": 190,
+   "days": 155,
+   "win": 0.7474,
+   "net": 100133,
+   "pf": 2.18,
+   "max_dd": 7681,
+   "worst_month": [
+    "2024-08",
+    -3702
+   ],
+   "worst_day": [
+    "2026-06-01",
+    -6875
+   ],
+   "day_t": 3.76,
+   "net_2x": 97979,
+   "pf_2x": 2.15,
+   "per_index": {
+    "FINNIFTY": {
+     "trades": 47,
+     "win": 0.6596,
+     "net": 18365
+    },
+    "MIDCPNIFTY": {
+     "trades": 77,
+     "win": 0.8442,
+     "net": 52755
+    },
+    "NIFTY": {
+     "trades": 38,
+     "win": 0.7632,
+     "net": 19060
+    },
+    "SENSEX": {
+     "trades": 28,
+     "win": 0.6071,
+     "net": 9954
+    }
+   },
+   "exit_reasons": {
+    "lock": 127,
+    "time_stop": 50,
+    "stop": 13
+   },
+   "per_book": {
+    "FIN30": {
+     "trades": 7,
+     "win": 0.8571,
+     "net": 9322
+    },
+    "FIN5": {
+     "trades": 40,
+     "win": 0.625,
+     "net": 9043
+    },
+    "MID15": {
+     "trades": 39,
+     "win": 0.8718,
+     "net": 35459
+    },
+    "MID5": {
+     "trades": 38,
+     "win": 0.8158,
+     "net": 17295
+    },
+    "NIFTY15": {
+     "trades": 18,
+     "win": 0.7778,
+     "net": 14063
+    },
+    "NIFTY5": {
+     "trades": 20,
+     "win": 0.75,
+     "net": 4997
+    },
+    "SENSEX15": {
+     "trades": 12,
+     "win": 0.5833,
+     "net": -67
+    },
+    "SENSEX5": {
+     "trades": 16,
+     "win": 0.625,
+     "net": 10021
+    }
+   }
+  }
+ }
+}

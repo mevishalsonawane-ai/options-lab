@@ -1,0 +1,151 @@
+{
+ "by_year": {
+  "2009": {
+   "n": 241,
+   "mean_gap_volpts": -8.63,
+   "share_rv_above": 0.162
+  },
+  "2010": {
+   "n": 250,
+   "mean_gap_volpts": -6.61,
+   "share_rv_above": 0.136
+  },
+  "2011": {
+   "n": 242,
+   "mean_gap_volpts": -3.49,
+   "share_rv_above": 0.281
+  },
+  "2012": {
+   "n": 242,
+   "mean_gap_volpts": -5.25,
+   "share_rv_above": 0.136
+  },
+  "2013": {
+   "n": 247,
+   "mean_gap_volpts": -2.42,
+   "share_rv_above": 0.348
+  },
+  "2014": {
+   "n": 240,
+   "mean_gap_volpts": -4.86,
+   "share_rv_above": 0.212
+  },
+  "2015": {
+   "n": 244,
+   "mean_gap_volpts": -2.71,
+   "share_rv_above": 0.246
+  },
+  "2016": {
+   "n": 244,
+   "mean_gap_volpts": -2.8,
+   "share_rv_above": 0.234
+  },
+  "2017": {
+   "n": 248,
+   "mean_gap_volpts": -3.92,
+   "share_rv_above": 0.065
+  },
+  "2018": {
+   "n": 245,
+   "mean_gap_volpts": -3.24,
+   "share_rv_above": 0.204
+  },
+  "2019": {
+   "n": 241,
+   "mean_gap_volpts": -4.13,
+   "share_rv_above": 0.187
+  },
+  "2020": {
+   "n": 250,
+   "mean_gap_volpts": -3.28,
+   "share_rv_above": 0.216
+  },
+  "2021": {
+   "n": 248,
+   "mean_gap_volpts": -3.98,
+   "share_rv_above": 0.214
+  },
+  "2022": {
+   "n": 248,
+   "mean_gap_volpts": -3.64,
+   "share_rv_above": 0.238
+  },
+  "2023": {
+   "n": 245,
+   "mean_gap_volpts": -3.12,
+   "share_rv_above": 0.171
+  },
+  "2024": {
+   "n": 246,
+   "mean_gap_volpts": -2.53,
+   "share_rv_above": 0.224
+  },
+  "2025": {
+   "n": 249,
+   "mean_gap_volpts": -3.1,
+   "share_rv_above": 0.124
+  },
+  "2026": {
+   "n": 208,
+   "mean_gap_volpts": -1.3,
+   "share_rv_above": 0.399
+  }
+ },
+ "by_state": {
+  "all": {
+   "n": 4378,
+   "mean_gap_volpts": -3.85,
+   "share_rv_above": 0.209
+  },
+  "rv10/vix>=0.9": {
+   "n": 1312,
+   "mean_gap_volpts": -3.02,
+   "share_rv_above": 0.258
+  },
+  "rv10/vix>=1.1": {
+   "n": 423,
+   "mean_gap_volpts": -3.16,
+   "share_rv_above": 0.246
+  },
+  "vix pct<=0.2": {
+   "n": 1239,
+   "mean_gap_volpts": -4.19,
+   "share_rv_above": 0.156
+  },
+  "har/vix>=1.0": {
+   "n": 2986,
+   "mean_gap_volpts": -3.09,
+   "share_rv_above": 0.219
+  },
+  "nr7": {
+   "n": 671,
+   "mean_gap_volpts": -4.03,
+   "share_rv_above": 0.192
+  },
+  "rv20 low": {
+   "n": 786,
+   "mean_gap_volpts": -4.66,
+   "share_rv_above": 0.145
+  }
+ },
+ "real_weekly": {
+  "2024": {
+   "n": 145,
+   "iv": 13.08,
+   "rv": 9.16,
+   "share_rv_above": 0.172
+  },
+  "2025": {
+   "n": 194,
+   "iv": 11.99,
+   "rv": 8.9,
+   "share_rv_above": 0.227
+  },
+  "2026": {
+   "n": 52,
+   "iv": 17.58,
+   "rv": 16.66,
+   "share_rv_above": 0.462
+  }
+ }
+}

@@ -1,0 +1,383 @@
+{
+ "_meta": {
+  "written": "2026-11-29T19:55:21.924196+00:00",
+  "claim_window": [
+   "2024-07-01",
+   "2026-10-31"
+  ]
+ },
+ "_checks": {
+  "R72 B2x": {
+   "trades_mine": 908,
+   "trades_r196": 908,
+   "same_trades": true,
+   "net_mine": 173433.17,
+   "net_r196": 173433.17,
+   "max_abs_net_diff": 0.0
+  },
+  "Liquidity A": {
+   "trades_mine": 304,
+   "trades_r196": 304,
+   "same_trades": true,
+   "net_mine": 98422.29,
+   "net_r196": 98422.29,
+   "max_abs_net_diff": 0.0
+  },
+  "Liquidity FK": {
+   "trades_mine": 190,
+   "trades_r196": 190,
+   "same_trades": true,
+   "net_mine": 100132.51,
+   "net_r196": 100132.51,
+   "max_abs_net_diff": 0.0
+  }
+ },
+ "R72 B2x": {
+  "base": {
+   "trades": 895,
+   "win": 0.6201,
+   "net": 183508,
+   "pf": 1.32,
+   "max_dd": 20726
+  },
+  "claim": {
+   "trades": null,
+   "win": null,
+   "net": 211404,
+   "pf": 1.48
+  },
+  "gap": 27896,
+  "one_at_a_time": {
+   "fill at the signal minute's close": {
+    "trades": 898,
+    "win": 0.6325,
+    "net": 235776,
+    "pf": 1.44,
+    "max_dd": 18177,
+    "delta": 52268,
+    "sensitivity": false
+   },
+   "charges at the day's rates (dated)": {
+    "trades": 895,
+    "win": 0.6201,
+    "net": 188238,
+    "pf": 1.33,
+    "max_dd": 20655,
+    "delta": 4730,
+    "sensitivity": false
+   },
+   "slippage 1 tick, no bps": {
+    "trades": 895,
+    "win": 0.6235,
+    "net": 207180,
+    "pf": 1.37,
+    "max_dd": 20530,
+    "delta": 23672,
+    "sensitivity": false
+   },
+   "today's lot on every day": {
+    "trades": 906,
+    "win": 0.6369,
+    "net": 173535,
+    "pf": 1.28,
+    "max_dd": 39340,
+    "delta": -9973,
+    "sensitivity": false
+   },
+   "no X1 time stop": {
+    "trades": 873,
+    "win": 0.6747,
+    "net": 158329,
+    "pf": 1.24,
+    "max_dd": 32102,
+    "delta": -25179,
+    "sensitivity": false
+   },
+   "1-ITM strike (PR 19's arm code)": {
+    "trades": 899,
+    "win": 0.6374,
+    "net": 209512,
+    "pf": 1.37,
+    "max_dd": 28413,
+    "delta": 26004,
+    "sensitivity": false
+   },
+   "charges none (gross)": {
+    "trades": 895,
+    "win": 0.6291,
+    "net": 254708,
+    "pf": 1.47,
+    "max_dd": 19816,
+    "delta": 71200,
+    "sensitivity": true
+   },
+   "slippage zero": {
+    "trades": 895,
+    "win": 0.6257,
+    "net": 213830,
+    "pf": 1.38,
+    "max_dd": 20463,
+    "delta": 30322,
+    "sensitivity": true
+   },
+   "X1 time stop 30 min": {
+    "trades": 914,
+    "win": 0.5503,
+    "net": 133529,
+    "pf": 1.25,
+    "max_dd": 24684,
+    "delta": -49979,
+    "sensitivity": true
+   },
+   "X1 time stop 90 min": {
+    "trades": 893,
+    "win": 0.6338,
+    "net": 167660,
+    "pf": 1.27,
+    "max_dd": 34066,
+    "delta": -15848,
+    "sensitivity": true
+   },
+   "period from 28 Nov 2024": {
+    "trades": 766,
+    "win": 0.6488,
+    "net": 177651,
+    "pf": 1.35,
+    "max_dd": 20726,
+    "delta": -5857,
+    "sensitivity": true
+   }
+  },
+  "waterfall": [
+   {
+    "step": "fill at the signal minute's close",
+    "trades": 898,
+    "win": 0.6325,
+    "net": 235776,
+    "pf": 1.44,
+    "max_dd": 18177,
+    "step_delta": 52268
+   },
+   {
+    "step": "charges at the day's rates (dated)",
+    "trades": 898,
+    "win": 0.6336,
+    "net": 240515,
+    "pf": 1.45,
+    "max_dd": 18105,
+    "step_delta": 4739
+   },
+   {
+    "step": "slippage 1 tick, no bps",
+    "trades": 898,
+    "win": 0.6381,
+    "net": 259474,
+    "pf": 1.49,
+    "max_dd": 17905,
+    "step_delta": 18959
+   },
+   {
+    "step": "today's lot on every day",
+    "trades": 910,
+    "win": 0.6505,
+    "net": 255008,
+    "pf": 1.44,
+    "max_dd": 37957,
+    "step_delta": -4466
+   },
+   {
+    "step": "no X1 time stop",
+    "trades": 892,
+    "win": 0.7018,
+    "net": 226680,
+    "pf": 1.34,
+    "max_dd": 35887,
+    "step_delta": -28328
+   },
+   {
+    "step": "1-ITM strike (PR 19's arm code)",
+    "trades": 900,
+    "win": 0.7267,
+    "net": 283078,
+    "pf": 1.43,
+    "max_dd": 40840,
+    "step_delta": 56398
+   }
+  ],
+  "residual": -71674
+ },
+ "Liquidity A": {
+  "base": {
+   "trades": 303,
+   "win": 0.6964,
+   "net": 97177,
+   "pf": 1.63,
+   "max_dd": 14293
+  },
+  "claim": {
+   "trades": 292,
+   "win": 0.688,
+   "net": 120233,
+   "pf": 1.9
+  },
+  "gap": 23056,
+  "one_at_a_time": {
+   "fill at the signal minute's close": {
+    "trades": 305,
+    "win": 0.6852,
+    "net": 108704,
+    "pf": 1.72,
+    "max_dd": 13677,
+    "delta": 11527,
+    "sensitivity": false
+   },
+   "charges at the day's rates (dated)": {
+    "trades": 303,
+    "win": 0.6964,
+    "net": 98962,
+    "pf": 1.65,
+    "max_dd": 14055,
+    "delta": 1785,
+    "sensitivity": false
+   },
+   "slippage 1 tick, no bps": {
+    "trades": 303,
+    "win": 0.6964,
+    "net": 104044,
+    "pf": 1.69,
+    "max_dd": 13566,
+    "delta": 6867,
+    "sensitivity": false
+   },
+   "today's lot on every day": {
+    "trades": 307,
+    "win": 0.7036,
+    "net": 100956,
+    "pf": 1.61,
+    "max_dd": 14293,
+    "delta": 3779,
+    "sensitivity": false
+   },
+   "no X1 time stop": {
+    "trades": 285,
+    "win": 0.793,
+    "net": 140927,
+    "pf": 1.93,
+    "max_dd": 14360,
+    "delta": 43750,
+    "sensitivity": false
+   },
+   "1-ITM strike (PR 19's arm code)": {
+    "trades": 304,
+    "win": 0.7007,
+    "net": 109168,
+    "pf": 1.71,
+    "max_dd": 14387,
+    "delta": 11991,
+    "sensitivity": false
+   },
+   "charges none (gross)": {
+    "trades": 303,
+    "win": 0.6964,
+    "net": 122947,
+    "pf": 1.84,
+    "max_dd": 12027,
+    "delta": 25770,
+    "sensitivity": true
+   },
+   "slippage zero": {
+    "trades": 303,
+    "win": 0.6964,
+    "net": 105952,
+    "pf": 1.7,
+    "max_dd": 13379,
+    "delta": 8775,
+    "sensitivity": true
+   },
+   "X1 time stop 30 min": {
+    "trades": 306,
+    "win": 0.6144,
+    "net": 94975,
+    "pf": 1.75,
+    "max_dd": 7651,
+    "delta": -2202,
+    "sensitivity": true
+   },
+   "X1 time stop 90 min": {
+    "trades": 298,
+    "win": 0.7148,
+    "net": 103888,
+    "pf": 1.63,
+    "max_dd": 11846,
+    "delta": 6711,
+    "sensitivity": true
+   },
+   "period from 28 Nov 2024": {
+    "trades": 258,
+    "win": 0.7132,
+    "net": 90401,
+    "pf": 1.66,
+    "max_dd": 14293,
+    "delta": -6776,
+    "sensitivity": true
+   }
+  },
+  "waterfall": [
+   {
+    "step": "fill at the signal minute's close",
+    "trades": 305,
+    "win": 0.6852,
+    "net": 108704,
+    "pf": 1.72,
+    "max_dd": 13677,
+    "step_delta": 11527
+   },
+   {
+    "step": "charges at the day's rates (dated)",
+    "trades": 305,
+    "win": 0.6852,
+    "net": 110495,
+    "pf": 1.74,
+    "max_dd": 13439,
+    "step_delta": 1791
+   },
+   {
+    "step": "slippage 1 tick, no bps",
+    "trades": 305,
+    "win": 0.6885,
+    "net": 115103,
+    "pf": 1.77,
+    "max_dd": 12713,
+    "step_delta": 4608
+   },
+   {
+    "step": "today's lot on every day",
+    "trades": 308,
+    "win": 0.6981,
+    "net": 118979,
+    "pf": 1.75,
+    "max_dd": 12713,
+    "step_delta": 3876
+   },
+   {
+    "step": "no X1 time stop",
+    "trades": 291,
+    "win": 0.7973,
+    "net": 145337,
+    "pf": 1.86,
+    "max_dd": 18425,
+    "step_delta": 26358
+   },
+   {
+    "step": "1-ITM strike (PR 19's arm code)",
+    "trades": 296,
+    "win": 0.8176,
+    "net": 168892,
+    "pf": 2.07,
+    "max_dd": 19765,
+    "step_delta": 23555
+   }
+  ],
+  "residual": -48659
+ }
+}

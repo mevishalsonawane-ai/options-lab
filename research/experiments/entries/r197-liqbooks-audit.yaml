@@ -1,0 +1,44 @@
+id: r197-liqbooks-audit
+title: 'R197: Liquidity full book audit re-tested - 15 books (5 / 15 / 30 minutes x 5 indices) alone, and 12 single-filter
+  ablations on the pooled 10-chart raw base with a paired day-level test and Benjamini-Hochberg, Jul 2024 - 13 Nov 2026'
+family: liquidity
+date: '2026-11-29'
+doc: research/hunt/r197_gemini_catalogue/fk_liq/results/summary.md
+hypothesis: Gemini claims, on 10 Liquidity charts, that the expanding straddle makes PF 1.51 / +Rs 1,20,550 / DD Rs 19,179, the
+  opposing wick +Rs 1,02,650 vs +Rs 64,258 raw, and the decaying straddle -Rs 37,606; re-tested with each book alone and each of
+  12 filters applied alone to the raw base
+data_version: Drive lake copied 29 Nov 2026, R195's join (lake_joined, Jul 2024 - 13 Nov 2026), incl. option OI; R196's tables
+  and signals; extension books built with R196's signal code into ~/.cache/iraalgo/r197
+period:
+  design: nothing fitted (filters and thresholds fixed in PREREG.md); reported on Jul 2024 - Dec 2025
+  holdout: Jan - Oct 2026 and 1 - 13 Nov 2026 reported separately; Gemini picked these filters on Jul 2024 - Oct 2026 (in sample)
+instruments:
+- NIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+- BANKNIFTY
+features:
+- 'signal source: the index (LiquidityRules pool-on-swing break on 5 / 15 / 30-minute index candles); buy the ATM option'
+- 'filters: opposing wick, sub-bar 1-minute high / low order, directional body, straddle_vs_0920 sign, NIFTY 5-minute EMA20
+  alignment, 30-minute ATM OI unwinding of the bought option, DTE >= 3, morning / afternoon, 5m / HTF; all causal'
+model_or_rule: LiquidityRules' own signal with room and no expiry-day entry (raw), one account one position HTF-first, R29 X1 exit,
+  R29 fills and Costs('app'), 1 lot; per book alone raw and with UP-3's two gates
+settings: research/hunt/r197_gemini_catalogue/fk_liq/r197liq.py
+prereg: research/hunt/r197_gemini_catalogue/fk_liq/PREREG.md
+variants_tried: 42
+results:
+  summary: 'Raw pooled 10 books Jul 2024 - Oct 2026: 1,192 tr, 59.2%, Rs 26,135, PF 1.03, DD Rs 75,096, day-t 0.43 (Jan - Oct 2026
+    -Rs 20,298). 0 of 12 filters pass BH (q <= 0.10). Wick: 1,061 tr, Rs 83,609, paired p 0.019, q 0.23. Expanding straddle: 419
+    tr, 67.1%, Rs 77,726, PF 1.31, DD Rs 27,425, p 0.17 (Jan - Oct 2026 -Rs 2,913). Decaying straddle: 753 tr, -Rs 17,391. EMA20
+    passes 96% of signals; sub-HL, body, OI unwinding, DTE >= 3, morning, afternoon, 5m, HTF add nothing (paired t -1.3 to -0.1).
+    Gemini''s raw +Rs 64,258 and wick +Rs 1,02,650 match the books run alone and summed (Rs 68,388 / Rs 1,20,763); its expanding
+    PF 1.51 / DD Rs 19,179 is better than any reading here (PF 1.28 - 1.33). BANKNIFTY books lose with UP-3 (BN15 -Rs 1,982, BN5
+    -Rs 14,751).'
+  costs: Costs('app') charges (BSE for SENSEX), R29 liquidity-aware fills (5 bps + 1/2/4-tick half-spread; stops 10 bps and 2x
+    ticks); 2x = twice the half-spread on the same entries
+holdout_read: true
+verdict: rejected
+notes: No single filter adds money with a day-level test that survives BH; the wick is the only one with a nominal p < 0.05. The
+  straddle sign ranks the trades as Gemini said (expanding > raw > decaying) but the expanding version lost money in 2026. Nothing
+  in the app changes.

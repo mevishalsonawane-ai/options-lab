@@ -1,0 +1,177 @@
+{
+ "written": "2026-11-29T23:00:24.894851+00:00",
+ "arm": "r72",
+ "registry_rows": 677,
+ "rule": "PREREG.md: q <= 0.10, all three years beaten, DD no worse, ranked by day t (at most 3)",
+ "rows_meeting_1_to_3": 303,
+ "finalists": [
+  {
+   "variant_id": "E_rank_tb10_tb20_y15_new|size3|h15",
+   "description": "rank average of M2 tb10, tb20 and y15, + new features",
+   "entry_point": "python3 research/hunt/r200_overnight/r72/r200final.py",
+   "args": [
+    "--spec",
+    "E_rank_tb10_tb20_y15_new|size3|h15",
+    "--score-rows",
+    "<parquet of R199 R72 dataset rows dated 2026>",
+    "--out",
+    "<out>.json",
+    "--allow-holdout"
+   ],
+   "python_api": "r200final.score(hist=r200data.load(), rows=<2026 rows with new features>, variant='E_rank_tb10_tb20_y15_new|size3|h15', test_start='2026-01-01')",
+   "train": "every row of r200data.load() (pre-2026) dated before R199's cutoff for 1 Jan 2026 (5 trading days embargo); the inner validation slice = the last 20% of the training days",
+   "exit": "h15",
+   "exit_column": "ret15",
+   "baseline": "every 2026 row at the variant's average lots, same exit",
+   "spec": {
+    "model": "rank average of the members' percentiles within their own training scores",
+    "members": [
+     {
+      "id": "K_M2_tb10_new",
+      "model": "M2",
+      "label": "tb10",
+      "features": "new",
+      "split": ""
+     },
+     {
+      "id": "H_M2_tb20_new",
+      "model": "M2",
+      "label": "tb20",
+      "features": "new",
+      "split": ""
+     },
+     {
+      "id": "G_M2_y15_new",
+      "model": "M2",
+      "label": "y15",
+      "features": "new",
+      "split": ""
+     }
+    ]
+   },
+   "new_features": "built by r200final.py when the rows lack them (r200data.build_new_features over the full dataset + dropped candidates and the lake minutes, so early-2026 rows see their 20 prior days)",
+   "lots": "1 lot below the training scores' lower third, else 2",
+   "verified": "verify.json: the recipe pointed at 2025 reproduces the 2025 fold's scores and lots exactly",
+   "walk_forward": {
+    "d2023": 30599.53,
+    "d2024": 104358.81,
+    "d2025": 272350.11,
+    "sys_net": -538566.79,
+    "base_net": -945875.23,
+    "sys_pf": 0.91,
+    "base_pf": 0.848,
+    "sys_dd": 838645.03,
+    "base_dd": 1110977.07,
+    "day_t": 5.701,
+    "p_one_sided": 8.820715354049887e-09,
+    "bh_q": 5.9716242946917735e-06,
+    "auc": 0.5505,
+    "auc_lo": 0.5345,
+    "auc_hi": 0.5664
+   }
+  },
+  {
+   "variant_id": "K_M2_tb10_new|size3|h15",
+   "description": "M2, barrier +10% / -10% in 60 min, + new",
+   "entry_point": "python3 research/hunt/r200_overnight/r72/r200final.py",
+   "args": [
+    "--spec",
+    "K_M2_tb10_new|size3|h15",
+    "--score-rows",
+    "<parquet of R199 R72 dataset rows dated 2026>",
+    "--out",
+    "<out>.json",
+    "--allow-holdout"
+   ],
+   "python_api": "r200final.score(hist=r200data.load(), rows=<2026 rows with new features>, variant='K_M2_tb10_new|size3|h15', test_start='2026-01-01')",
+   "train": "every row of r200data.load() (pre-2026) dated before R199's cutoff for 1 Jan 2026 (5 trading days embargo); the inner validation slice = the last 20% of the training days",
+   "exit": "h15",
+   "exit_column": "ret15",
+   "baseline": "every 2026 row at the variant's average lots, same exit",
+   "spec": {
+    "model": "M2",
+    "label": "tb10",
+    "features": "new",
+    "split": ""
+   },
+   "new_features": "built by r200final.py when the rows lack them (r200data.build_new_features over the full dataset + dropped candidates and the lake minutes, so early-2026 rows see their 20 prior days)",
+   "lots": "1 lot below the training scores' lower third, else 2",
+   "verified": "verify.json: the recipe pointed at 2025 reproduces the 2025 fold's scores and lots exactly",
+   "walk_forward": {
+    "d2023": 38136.86,
+    "d2024": 87468.23,
+    "d2025": 252779.69,
+    "sys_net": -558289.24,
+    "base_net": -936674.02,
+    "sys_pf": 0.906,
+    "base_pf": 0.849,
+    "sys_dd": 840693.41,
+    "base_dd": 1102179.54,
+    "day_t": 5.447,
+    "p_one_sided": 3.5619857801126906e-08,
+    "bh_q": 1.2057321865681458e-05,
+    "auc": 0.6204,
+    "auc_lo": 0.6033,
+    "auc_hi": 0.6376
+   }
+  },
+  {
+   "variant_id": "E_rank_tb20_y15_new|size3|h15",
+   "description": "rank average of M2 barrier +20/-20 and M2 ret15 > 0, + new features",
+   "entry_point": "python3 research/hunt/r200_overnight/r72/r200final.py",
+   "args": [
+    "--spec",
+    "E_rank_tb20_y15_new|size3|h15",
+    "--score-rows",
+    "<parquet of R199 R72 dataset rows dated 2026>",
+    "--out",
+    "<out>.json",
+    "--allow-holdout"
+   ],
+   "python_api": "r200final.score(hist=r200data.load(), rows=<2026 rows with new features>, variant='E_rank_tb20_y15_new|size3|h15', test_start='2026-01-01')",
+   "train": "every row of r200data.load() (pre-2026) dated before R199's cutoff for 1 Jan 2026 (5 trading days embargo); the inner validation slice = the last 20% of the training days",
+   "exit": "h15",
+   "exit_column": "ret15",
+   "baseline": "every 2026 row at the variant's average lots, same exit",
+   "spec": {
+    "model": "rank average of the members' percentiles within their own training scores",
+    "members": [
+     {
+      "id": "H_M2_tb20_new",
+      "model": "M2",
+      "label": "tb20",
+      "features": "new",
+      "split": ""
+     },
+     {
+      "id": "G_M2_y15_new",
+      "model": "M2",
+      "label": "y15",
+      "features": "new",
+      "split": ""
+     }
+    ]
+   },
+   "new_features": "built by r200final.py when the rows lack them (r200data.build_new_features over the full dataset + dropped candidates and the lake minutes, so early-2026 rows see their 20 prior days)",
+   "lots": "1 lot below the training scores' lower third, else 2",
+   "verified": "verify.json: the recipe pointed at 2025 reproduces the 2025 fold's scores and lots exactly",
+   "walk_forward": {
+    "d2023": 15066.28,
+    "d2024": 109857.56,
+    "d2025": 221457.96,
+    "sys_net": -607968.9,
+    "base_net": -954350.7,
+    "sys_pf": 0.901,
+    "base_pf": 0.848,
+    "sys_dd": 901822.06,
+    "base_dd": 1121820.17,
+    "day_t": 5.193,
+    "p_one_sided": 1.3601682001487046e-07,
+    "bh_q": 2.8505819338440223e-05,
+    "auc": 0.5455,
+    "auc_lo": 0.5291,
+    "auc_hi": 0.5612
+   }
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "PR19 (R72 wick X1 + Liq UP-3)": {
+  "Jul 2024 - Dec 2025": {
+   "1 lot": {
+    "trades": 268,
+    "win": 0.6269,
+    "net": 58858,
+    "pf": 1.4,
+    "max_dd": 14339,
+    "worst_day": -6858,
+    "worst_month": [
+     "2024-08",
+     -6951
+    ]
+   },
+   "PR sizing": {
+    "trades": 267,
+    "win": 0.6255,
+    "net": 126050,
+    "pf": 1.35,
+    "max_dd": 40155,
+    "worst_day": -16416,
+    "worst_month": [
+     "2024-08",
+     -28974
+    ]
+   },
+   "by arm (1 lot)": {
+    "LIQ": {
+     "trades": 121,
+     "win": 0.7107,
+     "net": 50311,
+     "pf": 1.92,
+     "max_dd": 7003,
+     "worst_day": -5208,
+     "worst_month": [
+      "2024-08",
+      -4745
+     ]
+    },
+    "R72": {
+     "trades": 147,
+     "win": 0.5578,
+     "net": 8547,
+     "pf": 1.09,
+     "max_dd": 13884,
+     "worst_day": -6858,
+     "worst_month": [
+      "2025-12",
+      -5443
+     ]
+    }
+   }
+  },
+  "Jan - Oct 2026": {
+   "1 lot": {
+    "trades": 167,
+    "win": 0.7186,
+    "net": 44526,
+    "pf": 1.46,
+    "max_dd": 11693,
+    "worst_day": -9166,
+    "worst_month": [
+     "2026-02",
+     -5297
+    ]
+   },
+   "PR sizing": {
+    "trades": 165,
+    "win": 0.7212,
+    "net": 119169,
+    "pf": 1.68,
+    "max_dd": 30916,
+    "worst_day": -9995,
+    "worst_month": [
+     "2026-02",
+     -14004
+    ]
+   },
+   "by arm (1 lot)": {
+    "LIQ": {
+     "trades": 81,
+     "win": 0.7284,
+     "net": 16577,
+     "pf": 1.37,
+     "max_dd": 8742,
+     "worst_day": -6875,
+     "worst_month": [
+      "2026-02",
+      -2539
+     ]
+    },
+    "R72": {
+     "trades": 86,
+     "win": 0.7093,
+     "net": 27949,
+     "pf": 1.54,
+     "max_dd": 8725,
+     "worst_day": -6703,
+     "worst_month": [
+      "2026-10",
+      -3356
+     ]
+    }
+   }
+  },
+  "1 - 13 Nov 2026": {
+   "1 lot": {
+    "trades": 7,
+    "win": 0.4286,
+    "net": -7414,
+    "pf": 0.27,
+    "max_dd": 7414,
+    "worst_day": -3713,
+    "worst_month": [
+     "2026-11",
+     -7414
+    ]
+   },
+   "PR sizing": {
+    "trades": 7,
+    "win": 0.4286,
+    "net": -10856,
+    "pf": 0.27,
+    "max_dd": 11606,
+    "worst_day": -7427,
+    "worst_month": [
+     "2026-11",
+     -10856
+    ]
+   },
+   "by arm (1 lot)": {
+    "LIQ": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1245,
+     "pf": null,
+     "max_dd": 0,
+     "worst_day": 1245,
+     "worst_month": [
+      "2026-11",
+      1245
+     ]
+    },
+    "R72": {
+     "trades": 6,
+     "win": 0.3333,
+     "net": -8659,
+     "pf": 0.14,
+     "max_dd": 8659,
+     "worst_day": -3713,
+     "worst_month": [
+      "2026-11",
+      -8659
+     ]
+    }
+   }
+  }
+ },
+ "PR19 + FK (R72 F1 + Liq FK)": {
+  "Jul 2024 - Dec 2025": {
+   "1 lot": {
+    "trades": 215,
+    "win": 0.6977,
+    "net": 97032,
+    "pf": 2.08,
+    "max_dd": 9287,
+    "worst_day": -6858,
+    "worst_month": [
+     "2024-08",
+     -5775
+    ]
+   },
+   "PR sizing": {
+    "trades": 214,
+    "win": 0.6963,
+    "net": 236804,
+    "pf": 2.1,
+    "max_dd": 25148,
+    "worst_day": -13956,
+    "worst_month": [
+     "2024-08",
+     -23492
+    ]
+   },
+   "by arm (1 lot)": {
+    "LIQ": {
+     "trades": 95,
+     "win": 0.7684,
+     "net": 55382,
+     "pf": 2.53,
+     "max_dd": 7003,
+     "worst_day": -5208,
+     "worst_month": [
+      "2024-08",
+      -3702
+     ]
+    },
+    "R72": {
+     "trades": 120,
+     "win": 0.6417,
+     "net": 41649,
+     "pf": 1.77,
+     "max_dd": 9424,
+     "worst_day": -6858,
+     "worst_month": [
+      "2025-12",
+      -6687
+     ]
+    }
+   }
+  },
+  "Jan - Oct 2026": {
+   "1 lot": {
+    "trades": 113,
+    "win": 0.7876,
+    "net": 65230,
+    "pf": 2.42,
+    "max_dd": 6875,
+    "worst_day": -6875,
+    "worst_month": [
+     "2026-07",
+     -741
+    ]
+   },
+   "PR sizing": {
+    "trades": 112,
+    "win": 0.7857,
+    "net": 117384,
+    "pf": 2.19,
+    "max_dd": 18684,
+    "worst_day": -13930,
+    "worst_month": [
+     "2026-08",
+     -8518
+    ]
+   },
+   "by arm (1 lot)": {
+    "LIQ": {
+     "trades": 54,
+     "win": 0.7963,
+     "net": 27181,
+     "pf": 2.27,
+     "max_dd": 7681,
+     "worst_day": -6875,
+     "worst_month": [
+      "2026-08",
+      -1890
+     ]
+    },
+    "R72": {
+     "trades": 59,
+     "win": 0.7797,
+     "net": 38049,
+     "pf": 2.55,
+     "max_dd": 7167,
+     "worst_day": -4583,
+     "worst_month": [
+      "2026-07",
+      -4438
+     ]
+    }
+   }
+  },
+  "1 - 13 Nov 2026": {
+   "1 lot": {
+    "trades": 3,
+    "win": 0.3333,
+    "net": -5013,
+    "pf": 0.07,
+    "max_dd": 5013,
+    "worst_day": -3179,
+    "worst_month": [
+     "2026-11",
+     -5013
+    ]
+   },
+   "PR sizing": {
+    "trades": 3,
+    "win": 0.3333,
+    "net": -5013,
+    "pf": 0.07,
+    "max_dd": 5013,
+    "worst_day": -3179,
+    "worst_month": [
+     "2026-11",
+     -5013
+    ]
+   },
+   "by arm (1 lot)": {
+    "R72": {
+     "trades": 3,
+     "win": 0.3333,
+     "net": -5013,
+     "pf": 0.07,
+     "max_dd": 5013,
+     "worst_day": -3179,
+     "worst_month": [
+      "2026-11",
+      -5013
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R224 Point Stop</title>
+<style>
+:root { color-scheme: light; --surface:#ffffff; --border:#e4e4e0; --text:#191919; --muted:#666666; --grid:#ececea;
+  --good:#1f8a4c; --bad:#cc3a3b; --hl:#f4f6fa; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --surface:#17181a; --border:#33353a;
+  --text:#ececec; --muted:#a0a0a0; --grid:#2a2c30; --good:#4cc27e; --bad:#f07070; --hl:#20232a; } }
+:root[data-theme="dark"] { color-scheme: dark; --surface:#17181a; --border:#33353a; --text:#ececec; --muted:#a0a0a0;
+  --grid:#2a2c30; --good:#4cc27e; --bad:#f07070; --hl:#20232a; }
+body { margin:0; background:var(--surface); color:var(--text); font-family:-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { padding:20px 16px; max-width:1200px; margin:0 auto; box-sizing:border-box; }
+h1 { font-size:21px; margin:0 0 4px; } h2 { font-size:16px; margin:30px 0 6px; }
+.sub, li { color:var(--muted); font-size:13px; line-height:1.5; } .sub { margin:0 0 10px; }
+.verdict { border:2px solid var(--text); border-radius:10px; padding:4px 16px; font-size:14px; line-height:1.5; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; margin:12px 0; }
+.tile { border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+.tile .n, .tile .c { font-size:12px; color:var(--muted); } .tile .b { font-size:19px; font-weight:650; margin-top:2px; font-variant-numeric:tabular-nums; }
+.wrap { overflow-x:auto; }
+table.t { border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; width:100%; }
+table.t th, table.t td { padding:5px 7px; border-bottom:1px solid var(--grid); text-align:right; vertical-align:top; white-space:nowrap; }
+table.t th { font-weight:600; color:var(--muted); font-size:11.5px; } .l { text-align:left !important; white-space:normal !important; } table.t td.l { min-width:140px; }
+tr.base td { background:var(--hl); } .neg { color:var(--bad); } .pos { color:var(--good); } .na { color:var(--muted); }
+</style></head><body><main>
+<h1>R224: a 10-point stop on the app's four strategies</h1>
+<p class="sub">Boss: "What if we add a stop loss for the existing strategies we created liquidity, r51, r52, r72" and "Run the
+10 points stop test on all four". Pre-registered in PREREG.md (commit 5e7873628) before any trade with the new stop was
+priced. Each strategy is rebuilt exactly as the app runs it and checked to the rupee against the earlier studies, then a
+resting stop at the real fill minus P premium points is added (only where tighter than the strategy's own stop), with
+P = 10 (primary) and 5 / 15 / 20 as neighbours. Real NIFTY / BANKNIFTY / FINNIFTY / MIDCPNIFTY / SENSEX option minutes,
+20 Nov 2024 - 13 Nov 2026, 1 lot, 2x costs primary.</p>
+
+<div class="verdict"><p><b>Verdict: the 10-point stop makes every strategy worse.</b> 0 of 16 stop variants passed the bar.
+All 4 strategies together at 2x: Rs 7,25,473 as the app runs them, -Rs 2,44,450 with a 10-point stop
+(win rate per strategy: R51 62% -> 38%; R72 64% -> 37%; LIQ 48% -> 36%; R52 74% -> 37%).</p></div>
+<div class="tiles">
+<div class="tile"><div class="n">all four, as the app runs it</div><div class="b pos">Rs 7,25,473</div><div class="c">2x costs, 1 lot</div></div>
+<div class="tile"><div class="n">all four, + 5-point stop</div><div class="b neg">-Rs 5,25,552</div><div class="c">2x costs, 1 lot</div></div>
+<div class="tile"><div class="n">all four, + 10-point stop (primary)</div><div class="b neg">-Rs 2,44,450</div><div class="c">2x costs, 1 lot</div></div>
+<div class="tile"><div class="n">all four, + 15-point stop</div><div class="b neg">-Rs 37,111</div><div class="c">2x costs, 1 lot</div></div>
+<div class="tile"><div class="n">all four, + 20-point stop</div><div class="b pos">Rs 78,525</div><div class="c">2x costs, 1 lot</div></div>
+</div>
+<h2>R51 Donchian 20 (+ Supertrend) <span class='sub'>(own stop -15%)</span></h2>
+<div class="wrap"><table class="t"><tr><th class="l">version</th><th>trades</th><th>win</th><th>2x net</th><th>1x net</th><th>P1 2x<br>Nov 24 - Jun 25</th><th>P2 2x<br>Jul 25 - Feb 26</th><th>P3 2x<br>Mar - Nov 26</th><th>avg win</th><th>avg loss</th><th>worst trade</th><th>worst month</th><th>max DD</th><th>ruin</th><th>trades changed</th><th>p vs app</th><th>q</th><th>pass</th></tr>
+<tr class="base"><td class="l">as the app runs it</td><td>3,014</td><td>62.1%</td><td class="pos">Rs 1,11,318</td><td class="pos">Rs 2,26,092</td><td class="neg">-Rs 57,757</td><td class="pos">Rs 1,06,904</td><td class="pos">Rs 62,171</td><td>Rs 1,019</td><td>-Rs 1,571</td><td class="neg">-Rs 9,644</td><td class="neg">-Rs 38,551</td><td>Rs 1,17,873</td><td>58.4%</td><td></td><td></td><td></td><td></td></tr>
+<tr class=""><td class="l">+ 5-point stop</td><td>3,195</td><td>25.7%</td><td class="neg">-Rs 2,51,653</td><td class="neg">-Rs 1,15,138</td><td class="neg">-Rs 1,05,633</td><td class="neg">-Rs 14,165</td><td class="neg">-Rs 1,31,855</td><td>Rs 1,040</td><td>-Rs 466</td><td class="neg">-Rs 9,644</td><td class="neg">-Rs 46,214</td><td>Rs 2,59,202</td><td>100.0%</td><td>2376</td><td>0.9998</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+<tr class=""><td class="l">+ 10-point stop (primary)</td><td>3,128</td><td>37.7%</td><td class="neg">-Rs 1,71,642</td><td class="neg">-Rs 42,924</td><td class="neg">-Rs 1,03,771</td><td class="neg">-Rs 3,113</td><td class="neg">-Rs 64,758</td><td>Rs 1,040</td><td>-Rs 717</td><td class="neg">-Rs 9,644</td><td class="neg">-Rs 31,396</td><td>Rs 2,00,772</td><td>99.4%</td><td>1889</td><td>0.9991</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+<tr class=""><td class="l">+ 15-point stop</td><td>3,095</td><td>45.3%</td><td class="neg">-Rs 1,09,199</td><td class="pos">Rs 6,270</td><td class="neg">-Rs 97,161</td><td class="pos">Rs 38,121</td><td class="neg">-Rs 50,159</td><td>Rs 1,031</td><td>-Rs 917</td><td class="neg">-Rs 9,644</td><td class="neg">-Rs 37,431</td><td>Rs 1,64,494</td><td>95.5%</td><td>1524</td><td>0.9981</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+<tr class=""><td class="l">+ 20-point stop</td><td>3,068</td><td>50.0%</td><td class="neg">-Rs 85,915</td><td class="pos">Rs 33,347</td><td class="neg">-Rs 93,986</td><td class="pos">Rs 55,574</td><td class="neg">-Rs 47,503</td><td>Rs 1,018</td><td>-Rs 1,074</td><td class="neg">-Rs 9,644</td><td class="neg">-Rs 36,159</td><td>Rs 1,54,285</td><td>92.7%</td><td>1215</td><td>0.9991</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+</table></div>
+<h2>R72 Breadth Donchian <span class='sub'>(own stop -15%)</span></h2>
+<div class="wrap"><table class="t"><tr><th class="l">version</th><th>trades</th><th>win</th><th>2x net</th><th>1x net</th><th>P1 2x<br>Nov 24 - Jun 25</th><th>P2 2x<br>Jul 25 - Feb 26</th><th>P3 2x<br>Mar - Nov 26</th><th>avg win</th><th>avg loss</th><th>worst trade</th><th>worst month</th><th>max DD</th><th>ruin</th><th>trades changed</th><th>p vs app</th><th>q</th><th>pass</th></tr>
+<tr class="base"><td class="l">as the app runs it</td><td>2,315</td><td>64.0%</td><td class="pos">Rs 2,72,043</td><td class="pos">Rs 3,56,892</td><td class="neg">-Rs 7,569</td><td class="pos">Rs 1,57,998</td><td class="pos">Rs 1,21,614</td><td>Rs 1,081</td><td>-Rs 1,594</td><td class="neg">-Rs 9,644</td><td class="neg">-Rs 34,814</td><td>Rs 1,16,420</td><td>37.2%</td><td></td><td></td><td></td><td></td></tr>
+<tr class=""><td class="l">+ 5-point stop</td><td>2,387</td><td>24.2%</td><td class="neg">-Rs 1,63,723</td><td class="neg">-Rs 71,796</td><td class="neg">-Rs 90,922</td><td class="pos">Rs 27,354</td><td class="neg">-Rs 1,00,155</td><td>Rs 1,132</td><td>-Rs 451</td><td class="neg">-Rs 9,644</td><td class="neg">-Rs 34,930</td><td>Rs 1,78,110</td><td>99.7%</td><td>1790</td><td>1.0</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+<tr class=""><td class="l">+ 10-point stop (primary)</td><td>2,363</td><td>36.8%</td><td class="neg">-Rs 46,898</td><td class="pos">Rs 37,622</td><td class="neg">-Rs 90,256</td><td class="pos">Rs 74,802</td><td class="neg">-Rs 31,443</td><td>Rs 1,116</td><td>-Rs 680</td><td class="neg">-Rs 9,644</td><td class="neg">-Rs 31,496</td><td>Rs 1,29,535</td><td>86.2%</td><td>1433</td><td>0.9998</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+<tr class=""><td class="l">+ 15-point stop</td><td>2,344</td><td>44.9%</td><td class="pos">Rs 41,366</td><td class="pos">Rs 1,27,487</td><td class="neg">-Rs 71,793</td><td class="pos">Rs 99,190</td><td class="pos">Rs 13,969</td><td>Rs 1,103</td><td>-Rs 866</td><td class="neg">-Rs 9,644</td><td class="neg">-Rs 29,637</td><td>Rs 1,16,448</td><td>64.2%</td><td>1160</td><td>0.9963</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+<tr class=""><td class="l">+ 20-point stop</td><td>2,336</td><td>50.0%</td><td class="pos">Rs 82,826</td><td class="pos">Rs 1,73,248</td><td class="neg">-Rs 52,930</td><td class="pos">Rs 1,19,209</td><td class="pos">Rs 16,548</td><td>Rs 1,091</td><td>-Rs 1,022</td><td class="neg">-Rs 9,644</td><td class="neg">-Rs 34,747</td><td>Rs 1,13,959</td><td>54.9%</td><td>945</td><td>0.9955</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+</table></div>
+<h2>Liquidity 15+5 <span class='sub'>(own stop -15%)</span></h2>
+<div class="wrap"><table class="t"><tr><th class="l">version</th><th>trades</th><th>win</th><th>2x net</th><th>1x net</th><th>P1 2x<br>Nov 24 - Jun 25</th><th>P2 2x<br>Jul 25 - Feb 26</th><th>P3 2x<br>Mar - Nov 26</th><th>avg win</th><th>avg loss</th><th>worst trade</th><th>worst month</th><th>max DD</th><th>ruin</th><th>trades changed</th><th>p vs app</th><th>q</th><th>pass</th></tr>
+<tr class="base"><td class="l">as the app runs it</td><td>1,296</td><td>48.0%</td><td class="pos">Rs 1,43,311</td><td class="pos">Rs 2,28,558</td><td class="pos">Rs 76,305</td><td class="pos">Rs 67,097</td><td class="neg">-Rs 91</td><td>Rs 1,252</td><td>-Rs 942</td><td class="neg">-Rs 5,216</td><td class="neg">-Rs 34,718</td><td>Rs 66,469</td><td>28.7%</td><td></td><td></td><td></td><td></td></tr>
+<tr class=""><td class="l">+ 5-point stop</td><td>1,300</td><td>26.7%</td><td class="neg">-Rs 48,041</td><td class="pos">Rs 39,897</td><td class="neg">-Rs 18,161</td><td class="pos">Rs 24,978</td><td class="neg">-Rs 54,859</td><td>Rs 1,153</td><td>-Rs 470</td><td class="neg">-Rs 2,649</td><td class="neg">-Rs 18,604</td><td>Rs 72,068</td><td>86.8%</td><td>836</td><td>0.998</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+<tr class=""><td class="l">+ 10-point stop (primary)</td><td>1,298</td><td>36.4%</td><td class="pos">Rs 13,430</td><td class="pos">Rs 1,03,311</td><td class="pos">Rs 1,803</td><td class="pos">Rs 26,758</td><td class="neg">-Rs 15,131</td><td>Rs 1,189</td><td>-Rs 665</td><td class="neg">-Rs 2,649</td><td class="neg">-Rs 26,722</td><td>Rs 70,175</td><td>60.0%</td><td>596</td><td>0.9921</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+<tr class=""><td class="l">+ 15-point stop</td><td>1,297</td><td>40.9%</td><td class="pos">Rs 35,143</td><td class="pos">Rs 1,13,429</td><td class="pos">Rs 6,973</td><td class="pos">Rs 48,801</td><td class="neg">-Rs 20,631</td><td>Rs 1,179</td><td>-Rs 769</td><td class="neg">-Rs 2,649</td><td class="neg">-Rs 29,750</td><td>Rs 78,286</td><td>52.0%</td><td>428</td><td>0.9814</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+<tr class=""><td class="l">+ 20-point stop</td><td>1,297</td><td>43.4%</td><td class="pos">Rs 65,995</td><td class="pos">Rs 1,46,842</td><td class="pos">Rs 30,697</td><td class="pos">Rs 57,379</td><td class="neg">-Rs 22,082</td><td>Rs 1,204</td><td>-Rs 834</td><td class="neg">-Rs 2,753</td><td class="neg">-Rs 24,919</td><td>Rs 79,719</td><td>43.1%</td><td>308</td><td>0.9543</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+</table></div>
+<h2>R52 Open outside value (step lock) <span class='sub'>(own stop -30%)</span></h2>
+<div class="wrap"><table class="t"><tr><th class="l">version</th><th>trades</th><th>win</th><th>2x net</th><th>1x net</th><th>P1 2x<br>Nov 24 - Jun 25</th><th>P2 2x<br>Jul 25 - Feb 26</th><th>P3 2x<br>Mar - Nov 26</th><th>avg win</th><th>avg loss</th><th>worst trade</th><th>worst month</th><th>max DD</th><th>ruin</th><th>trades changed</th><th>p vs app</th><th>q</th><th>pass</th></tr>
+<tr class="base"><td class="l">as the app runs it</td><td>1,036</td><td>74.2%</td><td class="pos">Rs 1,98,801</td><td class="pos">Rs 2,37,371</td><td class="neg">-Rs 2,011</td><td class="pos">Rs 1,36,424</td><td class="pos">Rs 64,388</td><td>Rs 1,137</td><td>-Rs 2,530</td><td class="neg">-Rs 12,027</td><td class="neg">-Rs 37,864</td><td>Rs 68,572</td><td>26.3%</td><td></td><td></td><td></td><td></td></tr>
+<tr class=""><td class="l">+ 5-point stop</td><td>1,036</td><td>25.2%</td><td class="neg">-Rs 62,135</td><td class="neg">-Rs 16,101</td><td class="neg">-Rs 17,430</td><td class="pos">Rs 3,301</td><td class="neg">-Rs 48,005</td><td>Rs 1,167</td><td>-Rs 473</td><td class="neg">-Rs 8,328</td><td class="neg">-Rs 14,024</td><td>Rs 70,724</td><td>93.2%</td><td>742</td><td>0.9989</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+<tr class=""><td class="l">+ 10-point stop (primary)</td><td>1,036</td><td>37.0%</td><td class="neg">-Rs 39,340</td><td class="pos">Rs 3,290</td><td class="neg">-Rs 33,106</td><td class="pos">Rs 12,675</td><td class="neg">-Rs 18,909</td><td>Rs 1,139</td><td>-Rs 728</td><td class="neg">-Rs 8,328</td><td class="neg">-Rs 16,443</td><td>Rs 55,668</td><td>82.2%</td><td>618</td><td>0.9989</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+<tr class=""><td class="l">+ 15-point stop</td><td>1,036</td><td>44.9%</td><td class="neg">-Rs 4,421</td><td class="pos">Rs 42,648</td><td class="neg">-Rs 42,481</td><td class="pos">Rs 45,517</td><td class="neg">-Rs 7,457</td><td>Rs 1,145</td><td>-Rs 940</td><td class="neg">-Rs 8,328</td><td class="neg">-Rs 20,256</td><td>Rs 84,421</td><td>66.7%</td><td>532</td><td>0.9974</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+<tr class=""><td class="l">+ 20-point stop</td><td>1,036</td><td>50.7%</td><td class="pos">Rs 15,619</td><td class="pos">Rs 55,080</td><td class="neg">-Rs 53,841</td><td class="pos">Rs 52,113</td><td class="pos">Rs 17,347</td><td>Rs 1,142</td><td>-Rs 1,142</td><td class="neg">-Rs 8,328</td><td class="neg">-Rs 26,763</td><td>Rs 96,553</td><td>58.6%</td><td>468</td><td>0.9961</td><td>1.0</td><td><b class="neg">fail</b></td></tr>
+</table></div>
+<h2>The eight standard tests (for the 10-point stop on each strategy)</h2>
+<div class="wrap"><table class="t"><tr><th class="l">test</th><th class='l'>R51</th><th class='l'>R72</th><th class='l'>LIQ</th><th class='l'>R52</th></tr>
+<tr><td class="l">1. costs (1x and 2x)</td><td class="l"><b class="neg">fail</b>: 2x -Rs 1,71,642 vs Rs 1,11,318; 1x -Rs 42,924 vs Rs 2,26,092</td><td class="l"><b class="neg">fail</b>: 2x -Rs 46,898 vs Rs 2,72,043; 1x Rs 37,622 vs Rs 3,56,892</td><td class="l"><b class="neg">fail</b>: 2x Rs 13,430 vs Rs 1,43,311; 1x Rs 1,03,311 vs Rs 2,28,558</td><td class="l"><b class="neg">fail</b>: 2x -Rs 39,340 vs Rs 1,98,801; 1x Rs 3,290 vs Rs 2,37,371</td></tr>
+<tr><td class="l">2. walk-forward (fixed rule, each period)</td><td class="l"><b class="neg">fail</b>: -Rs 1,03,771 vs -Rs 57,757 / -Rs 3,113 vs Rs 1,06,904 / -Rs 64,758 vs Rs 62,171</td><td class="l"><b class="neg">fail</b>: -Rs 90,256 vs -Rs 7,569 / Rs 74,802 vs Rs 1,57,998 / -Rs 31,443 vs Rs 1,21,614</td><td class="l"><b class="neg">fail</b>: Rs 1,803 vs Rs 76,305 / Rs 26,758 vs Rs 67,097 / -Rs 15,131 vs -Rs 91</td><td class="l"><b class="neg">fail</b>: -Rs 33,106 vs -Rs 2,011 / Rs 12,675 vs Rs 1,36,424 / -Rs 18,909 vs Rs 64,388</td></tr>
+<tr><td class="l">3. Monte Carlo ruin (Rs 50k -> 25k)</td><td class="l"><b class="neg">fail</b>: 99.4% vs 58.4%</td><td class="l"><b class="neg">fail</b>: 86.2% vs 37.2%</td><td class="l"><b class="neg">fail</b>: 60.0% vs 28.7%</td><td class="l"><b class="neg">fail</b>: 82.2% vs 26.3%</td></tr>
+<tr><td class="l">4. permutation (paired day sign-flip)</td><td class="l"><b class="neg">fail</b>: p 0.9991 (one-sided: stop better)</td><td class="l"><b class="neg">fail</b>: p 0.9998 (one-sided: stop better)</td><td class="l"><b class="neg">fail</b>: p 0.9921 (one-sided: stop better)</td><td class="l"><b class="neg">fail</b>: p 0.9989 (one-sided: stop better)</td></tr>
+<tr><td class="l">5. overfitting (BH over 16, neighbours)</td><td class="l"><b class="neg">fail</b>: q 1.0; 5 / 15-point neighbours below the app</td><td class="l"><b class="neg">fail</b>: q 1.0; 5 / 15-point neighbours below the app</td><td class="l"><b class="neg">fail</b>: q 1.0; 5 / 15-point neighbours below the app</td><td class="l"><b class="neg">fail</b>: q 1.0; 5 / 15-point neighbours below the app</td></tr>
+<tr><td class="l">6. look-ahead</td><td class="l"><b class="pos">pass</b>: the stop reads minutes from the fill to the exit only (test_r224.py scrambles later minutes, catches a planted leak)</td><td class="l"><b class="pos">pass</b>: the stop reads minutes from the fill to the exit only (test_r224.py scrambles later minutes, catches a planted leak)</td><td class="l"><b class="pos">pass</b>: the stop reads minutes from the fill to the exit only (test_r224.py scrambles later minutes, catches a planted leak)</td><td class="l"><b class="pos">pass</b>: the stop reads minutes from the fill to the exit only (test_r224.py scrambles later minutes, catches a planted leak)</td></tr>
+<tr><td class="l">7. survivorship</td><td class="l"><span class="na">n/a</span>: index options</td><td class="l"><span class="na">n/a</span>: index options</td><td class="l"><span class="na">n/a</span>: index options</td><td class="l"><span class="na">n/a</span>: index options</td></tr>
+<tr><td class="l">8. paper / forward</td><td class="l"><span class="na">n/a</span>: nothing passed; nothing goes to the app</td><td class="l"><span class="na">n/a</span>: nothing passed; nothing goes to the app</td><td class="l"><span class="na">n/a</span>: nothing passed; nothing goes to the app</td><td class="l"><span class="na">n/a</span>: nothing passed; nothing goes to the app</td></tr>
+</table></div>
+<h2>How exact the rebuild is</h2><ul>
+<li>The Drive lake (2024 - 13 Nov 2026) was joined and R186's clean day stores rebuilt; R195's published results came out
+identical (only the timestamp differs) and R202's app trades matched: R51 3,014 trades, Rs 2,26,092 at 1x, Rs 1,11,318 at 2x (published Rs 1,11,318); R72 2,315 trades, Rs 3,56,892 at 1x, Rs 2,72,043 at 2x (published Rs 2,72,043); LIQ 1,296 trades, Rs 2,28,558 at 1x, Rs 1,43,311 at 2x (published Rs 1,43,311).</li>
+<li>R52: R206's dataset (Jul 2024 - Nov 2026 era) and R207's rows rebuilt; R217's R52 prices reproduced row by row (1,036
+trades, Rs 1,98,801 at 2x over the window; 859 / Rs 2,36,984 in R207's T1 - T3 at R207's cost level).</li>
+<li>The stop goes in through each engine's own entry-stop hook (R186 `stop_abs` for R51 / R72 / Liquidity, R207's `sabs` for
+R52): a stop order from the fill minute, R17 stop slippage; every other exit unchanged; the app's walk re-run, so an earlier
+exit can free the slot for a later signal (hence slightly more trades).</li>
+<li>Not covered: 2021 - 2024 (its stores need R198's lake and R211 U's build); R217's research versions (R51 V3, R72 combo,
+Liquidity K75), which need R199 / R200 learned datasets. The app's own rules are what is tested.</li></ul>
+<h2>What this means</h2><ul>
+<li>Do not add a 10-point (or 5 / 15 / 20-point) stop to these strategies. Their -15% / -30% stops are already the tighter
+choice that still lets normal noise pass; a fixed point stop is hit by ordinary wiggles in the first minutes.</li>
+<li>If the worry is a big single loss, the account-level limits (daily loss cap, the account stop rule, 1 lot) cap it without
+cutting the winners.</li></ul>
+<p class="sub">Files: research/hunt/r224_stop10 (PREREG.md, r224study.py, r224r52.py, r224_r52build.py, test_r224.py,
+results/results.json). Entry: research/experiments/entries/r224-stop10.yaml. Research only; nothing in the app changes.</p>
+</main></body></html>

@@ -1,0 +1,130 @@
+{
+ "written": "1 Dec 2026",
+ "format": "family U's price_rule(spec) (U/u_price.py); keep is a per-trade file built by r213cunseen.py from R199's signal table",
+ "rules": [
+  {
+   "kind": "best original-goal C row",
+   "top_row": "C-TR-FK-noskip-ZNN-nr",
+   "replaced": true,
+   "row": "C-X1-FK-SLR-Z200-rw",
+   "read_as": "C-X1-FK-SLR-Z200-nr",
+   "spec": {
+    "id": "R213C:C-X1-FK-SLR-Z200-nr",
+    "exit": {
+     "recipe": {
+      "money": 1,
+      "stop_f": -1.0,
+      "tgt_rs": 0.0,
+      "steps": "NONE",
+      "rs_arm": 2000.0,
+      "rs_step": 1000.0,
+      "tr_arm": -1.0,
+      "tr_gap": 0.0,
+      "tmax": 30,
+      "be_rs": 0.0
+     },
+     "e_vid": "E3|lock 2000/1000 tgt none stop none time 30|1ITM|noix"
+    },
+    "keep": null,
+    "note": "gate Q:fk_semi30:ge:q50 at T3's training threshold 0.81278 (T1 0.971981, T2 0.841362); L_skip_lr_r15_app with T3's model and cut (trained on the app's trades Nov 2024 - Jun 2026 only); sizing L_R200_SC_lr_c001_app29_pos_F0_size DROPPED (U prices 1 lot); read not re-walked (U prices lock exits on the app's walked trades only)"
+   },
+   "gate": {
+    "id": "Q:fk_semi30:ge:q50",
+    "column": "fk_semi30",
+    "op": "ge",
+    "thr_T3": 0.8127798311860422,
+    "thr": {
+     "T1": 0.9719807131563305,
+     "T2": 0.8413619642959204,
+     "T3": 0.8127798311860422
+    }
+   },
+   "skip": {
+    "id": "L_skip_lr_r15_app",
+    "cut_T3": 0.37124351891599044,
+    "model": "app|r15 lr, T3's training rows"
+   },
+   "exit_t3": "E3|lock 2000/1000 tgt none stop none time 30|1ITM|noix"
+  },
+  {
+   "kind": "best Goal-65 C row",
+   "top_row": "C-K10L-FK-SLR-ZNN-nr",
+   "replaced": true,
+   "row": "C-K10-FK-K30-Z200-rw",
+   "read_as": "C-K10-FK-K30-Z200-nr",
+   "spec": {
+    "id": "R213C:C-K10-FK-K30-Z200-nr",
+    "exit": {
+     "recipe": {
+      "money": 1,
+      "stop_f": -1.0,
+      "tgt_rs": 0.0,
+      "steps": "NONE",
+      "rs_arm": 1000.0,
+      "rs_step": 250.0,
+      "tr_arm": -1.0,
+      "tr_gap": 0.0,
+      "tmax": 30,
+      "be_rs": 0.0
+     },
+     "e_vid": "E3|lock 1000/250 tgt none stop none time 30|1ITM|noix"
+    },
+    "keep": null,
+    "note": "gate Q:fk_semi30:ge:q50 at T3's training threshold 0.81278 (T1 0.971981, T2 0.841362); L_keep30_ens_own_raw DROPPED (trained on raw rows from Aug 2021: not unseen there); sizing L_R200_SC_lr_c001_app29_pos_F0_size DROPPED (U prices 1 lot); read not re-walked (U prices lock exits on the app's walked trades only)"
+   },
+   "gate": {
+    "id": "Q:fk_semi30:ge:q50",
+    "column": "fk_semi30",
+    "op": "ge",
+    "thr_T3": 0.8127798311860422,
+    "thr": {
+     "T1": 0.9719807131563305,
+     "T2": 0.8413619642959204,
+     "T3": 0.8127798311860422
+    }
+   },
+   "skip": null,
+   "exit_t3": "E3|lock 1000/250 tgt none stop none time 30|1ITM|noix"
+  },
+  {
+   "kind": "lowest joint q C goal row",
+   "top_row": "C-TR-FK-SLR-Z200-nr",
+   "replaced": true,
+   "row": "C-X1-FK-noskip-ZNN-rw",
+   "read_as": "C-X1-FK-noskip-ZNN-nr",
+   "spec": {
+    "id": "R213C:C-X1-FK-noskip-ZNN-nr",
+    "exit": {
+     "recipe": {
+      "money": 1,
+      "stop_f": -1.0,
+      "tgt_rs": 0.0,
+      "steps": "NONE",
+      "rs_arm": 2000.0,
+      "rs_step": 1000.0,
+      "tr_arm": -1.0,
+      "tr_gap": 0.0,
+      "tmax": 30,
+      "be_rs": 0.0
+     },
+     "e_vid": "E3|lock 2000/1000 tgt none stop none time 30|1ITM|noix"
+    },
+    "keep": null,
+    "note": "gate Q:fk_semi30:ge:q50 at T3's training threshold 0.81278 (T1 0.971981, T2 0.841362); sizing L_size_nn_r15_app DROPPED (U prices 1 lot); read not re-walked (U prices lock exits on the app's walked trades only)"
+   },
+   "gate": {
+    "id": "Q:fk_semi30:ge:q50",
+    "column": "fk_semi30",
+    "op": "ge",
+    "thr_T3": 0.8127798311860422,
+    "thr": {
+     "T1": 0.9719807131563305,
+     "T2": 0.8413619642959204,
+     "T3": 0.8127798311860422
+    }
+   },
+   "skip": null,
+   "exit_t3": "E3|lock 2000/1000 tgt none stop none time 30|1ITM|noix"
+  }
+ ]
+}

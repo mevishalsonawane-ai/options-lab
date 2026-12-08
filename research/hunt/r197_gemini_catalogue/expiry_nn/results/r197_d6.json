@@ -1,0 +1,636 @@
+{
+ "_meta": {
+  "written": "2026-11-29T19:46:57.756718+00:00"
+ },
+ "2024-11..2026-11 (R195 window)": {
+  "expiry_days": 104,
+  "monthly_expiry_days": 25,
+  "missing": [],
+  "D6|itm-1": {
+   "all": {
+    "trades": 39,
+    "win": 0.2308,
+    "net": -5140,
+    "worst_day": [
+     "2026-01-27",
+     -4058
+    ],
+    "max_dd": 24431,
+    "worst_month": [
+     "2024-12",
+     -4773
+    ],
+    "days": 39,
+    "pf": 0.888
+   },
+   "monthly_expiry": {
+    "trades": 15,
+    "win": 0.2667,
+    "net": 454,
+    "worst_day": [
+     "2026-01-27",
+     -4058
+    ],
+    "max_dd": 17090,
+    "worst_month": [
+     "2026-01",
+     -4058
+    ],
+    "days": 15
+   },
+   "weekly_expiry": {
+    "trades": 24,
+    "win": 0.2083,
+    "net": -5595,
+    "worst_day": [
+     "2026-03-02",
+     -2995
+    ],
+    "max_dd": 9652,
+    "worst_month": [
+     "2026-03",
+     -3266
+    ],
+    "days": 24
+   }
+  },
+  "D6|itm+0": {
+   "all": {
+    "trades": 39,
+    "win": 0.3077,
+    "net": 3303,
+    "worst_day": [
+     "2026-01-27",
+     -5519
+    ],
+    "max_dd": 31018,
+    "worst_month": [
+     "2026-01",
+     -5519
+    ],
+    "days": 39,
+    "pf": 1.055
+   },
+   "monthly_expiry": {
+    "trades": 15,
+    "win": 0.2667,
+    "net": -689,
+    "worst_day": [
+     "2026-01-27",
+     -5519
+    ],
+    "max_dd": 22217,
+    "worst_month": [
+     "2026-01",
+     -5519
+    ],
+    "days": 15
+   },
+   "weekly_expiry": {
+    "trades": 24,
+    "win": 0.3333,
+    "net": 3991,
+    "worst_day": [
+     "2026-03-02",
+     -4488
+    ],
+    "max_dd": 13740,
+    "worst_month": [
+     "2025-09",
+     -3212
+    ],
+    "days": 24
+   }
+  },
+  "D6|itm+0|2024-11..2025-12": {
+   "trades": 21,
+   "win": 0.381,
+   "net": 20492,
+   "worst_day": [
+    "2025-10-28",
+    -4991
+   ],
+   "max_dd": 13923,
+   "worst_month": [
+    "2025-10",
+    -4991
+   ],
+   "days": 21
+  },
+  "D6|itm+0|2026-01..2026-10": {
+   "trades": 16,
+   "win": 0.25,
+   "net": -13783,
+   "worst_day": [
+    "2026-01-27",
+    -5519
+   ],
+   "max_dd": 14071,
+   "worst_month": [
+    "2026-01",
+    -5519
+   ],
+   "days": 16
+  },
+  "D6|itm+0|2026-11-01..13": {
+   "trades": 2,
+   "win": 0.0,
+   "net": -3407,
+   "worst_day": [
+    "2026-11-09",
+    -2033
+   ],
+   "max_dd": 3407,
+   "worst_month": [
+    "2026-11",
+    -3407
+   ],
+   "days": 2
+  },
+  "D6|itm+1": {
+   "all": {
+    "trades": 39,
+    "win": 0.4359,
+    "net": 3127,
+    "worst_day": [
+     "2026-01-27",
+     -7282
+    ],
+    "max_dd": 36608,
+    "worst_month": [
+     "2026-07",
+     -7944
+    ],
+    "days": 39,
+    "pf": 1.04
+   },
+   "monthly_expiry": {
+    "trades": 15,
+    "win": 0.3333,
+    "net": -4700,
+    "worst_day": [
+     "2026-01-27",
+     -7282
+    ],
+    "max_dd": 29909,
+    "worst_month": [
+     "2026-01",
+     -7282
+    ],
+    "days": 15
+   },
+   "weekly_expiry": {
+    "trades": 24,
+    "win": 0.5,
+    "net": 7826,
+    "worst_day": [
+     "2025-09-02",
+     -6687
+    ],
+    "max_dd": 15877,
+    "worst_month": [
+     "2025-09",
+     -5411
+    ],
+    "days": 24
+   }
+  },
+  "D6S|itm-1": {
+   "all": {
+    "trades": 54,
+    "win": 0.0556,
+    "net": 12362,
+    "worst_day": [
+     "2026-01-27",
+     -939
+    ],
+    "max_dd": 9672,
+    "worst_month": [
+     "2026-06",
+     -1792
+    ],
+    "days": 39,
+    "pf": 1.849
+   },
+   "monthly_expiry": {
+    "trades": 21,
+    "win": 0.0952,
+    "net": 12623,
+    "worst_day": [
+     "2026-01-27",
+     -939
+    ],
+    "max_dd": 4922,
+    "worst_month": [
+     "2026-01",
+     -939
+    ],
+    "days": 15
+   },
+   "weekly_expiry": {
+    "trades": 33,
+    "win": 0.0303,
+    "net": -260,
+    "worst_day": [
+     "2026-03-17",
+     -607
+    ],
+    "max_dd": 5437,
+    "worst_month": [
+     "2026-03",
+     -1111
+    ],
+    "days": 24
+   }
+  },
+  "D6S|itm+0": {
+   "all": {
+    "trades": 53,
+    "win": 0.0566,
+    "net": 8175,
+    "worst_day": [
+     "2026-06-30",
+     -1376
+    ],
+    "max_dd": 15069,
+    "worst_month": [
+     "2026-06",
+     -3201
+    ],
+    "days": 39,
+    "pf": 1.329
+   },
+   "monthly_expiry": {
+    "trades": 20,
+    "win": 0.1,
+    "net": 12906,
+    "worst_day": [
+     "2026-06-30",
+     -1376
+    ],
+    "max_dd": 6309,
+    "worst_month": [
+     "2026-06",
+     -1376
+    ],
+    "days": 15
+   },
+   "weekly_expiry": {
+    "trades": 33,
+    "win": 0.0303,
+    "net": -4732,
+    "worst_day": [
+     "2025-09-02",
+     -1090
+    ],
+    "max_dd": 9918,
+    "worst_month": [
+     "2025-03",
+     -2295
+    ],
+    "days": 24
+   }
+  },
+  "D6S|itm+1": {
+   "all": {
+    "trades": 53,
+    "win": 0.1509,
+    "net": 10637,
+    "worst_day": [
+     "2026-06-30",
+     -2377
+    ],
+    "max_dd": 18327,
+    "worst_month": [
+     "2025-07",
+     -3431
+    ],
+    "days": 39,
+    "pf": 1.273
+   },
+   "monthly_expiry": {
+    "trades": 20,
+    "win": 0.15,
+    "net": 10564,
+    "worst_day": [
+     "2026-06-30",
+     -2377
+    ],
+    "max_dd": 10631,
+    "worst_month": [
+     "2026-06",
+     -2377
+    ],
+    "days": 15
+   },
+   "weekly_expiry": {
+    "trades": 33,
+    "win": 0.1515,
+    "net": 73,
+    "worst_day": [
+     "2025-09-02",
+     -1915
+    ],
+    "max_dd": 9266,
+    "worst_month": [
+     "2025-07",
+     -2743
+    ],
+    "days": 24
+   }
+  }
+ },
+ "2021-08..2023-12 (outside PR 19)": {
+  "expiry_days": 126,
+  "monthly_expiry_days": 29,
+  "missing": [],
+  "D6|itm-1": {
+   "all": {
+    "trades": 35,
+    "win": 0.2286,
+    "net": -3983,
+    "worst_day": [
+     "2021-12-09",
+     -1682
+    ],
+    "max_dd": 7367,
+    "worst_month": [
+     "2021-12",
+     -1682
+    ],
+    "days": 35,
+    "pf": 0.741
+   },
+   "monthly_expiry": {
+    "trades": 6,
+    "win": 0.5,
+    "net": -174,
+    "worst_day": [
+     "2022-12-29",
+     -1236
+    ],
+    "max_dd": 2635,
+    "worst_month": [
+     "2022-12",
+     -1236
+    ],
+    "days": 6
+   },
+   "weekly_expiry": {
+    "trades": 29,
+    "win": 0.1724,
+    "net": -3809,
+    "worst_day": [
+     "2021-12-09",
+     -1682
+    ],
+    "max_dd": 7063,
+    "worst_month": [
+     "2021-12",
+     -1682
+    ],
+    "days": 29
+   }
+  },
+  "D6|itm+0": {
+   "all": {
+    "trades": 35,
+    "win": 0.4286,
+    "net": 1809,
+    "worst_day": [
+     "2021-12-09",
+     -2750
+    ],
+    "max_dd": 8237,
+    "worst_month": [
+     "2022-10",
+     -3372
+    ],
+    "days": 35,
+    "pf": 1.074
+   },
+   "monthly_expiry": {
+    "trades": 6,
+    "win": 0.5,
+    "net": 1135,
+    "worst_day": [
+     "2022-12-29",
+     -2255
+    ],
+    "max_dd": 2809,
+    "worst_month": [
+     "2022-12",
+     -2255
+    ],
+    "days": 6
+   },
+   "weekly_expiry": {
+    "trades": 29,
+    "win": 0.4138,
+    "net": 674,
+    "worst_day": [
+     "2021-12-09",
+     -2750
+    ],
+    "max_dd": 7137,
+    "worst_month": [
+     "2022-10",
+     -3372
+    ],
+    "days": 29
+   }
+  },
+  "D6|itm+1": {
+   "all": {
+    "trades": 35,
+    "win": 0.5143,
+    "net": 5596,
+    "worst_day": [
+     "2021-12-09",
+     -4222
+    ],
+    "max_dd": 9616,
+    "worst_month": [
+     "2022-10",
+     -4662
+    ],
+    "days": 35,
+    "pf": 1.175
+   },
+   "monthly_expiry": {
+    "trades": 6,
+    "win": 0.5,
+    "net": 1464,
+    "worst_day": [
+     "2022-12-29",
+     -3817
+    ],
+    "max_dd": 3817,
+    "worst_month": [
+     "2022-12",
+     -3817
+    ],
+    "days": 6
+   },
+   "weekly_expiry": {
+    "trades": 29,
+    "win": 0.5172,
+    "net": 4132,
+    "worst_day": [
+     "2021-12-09",
+     -4222
+    ],
+    "max_dd": 9288,
+    "worst_month": [
+     "2022-10",
+     -4662
+    ],
+    "days": 29
+   }
+  },
+  "D6S|itm-1": {
+   "all": {
+    "trades": 40,
+    "win": 0.05,
+    "net": -779,
+    "worst_day": [
+     "2023-10-12",
+     -355
+    ],
+    "max_dd": 1959,
+    "worst_month": [
+     "2022-10",
+     -365
+    ],
+    "days": 35,
+    "pf": 0.847
+   },
+   "monthly_expiry": {
+    "trades": 6,
+    "win": 0.1667,
+    "net": 1638,
+    "worst_day": [
+     "2022-12-29",
+     -231
+    ],
+    "max_dd": 824,
+    "worst_month": [
+     "2022-12",
+     -231
+    ],
+    "days": 6
+   },
+   "weekly_expiry": {
+    "trades": 34,
+    "win": 0.0294,
+    "net": -2417,
+    "worst_day": [
+     "2023-10-12",
+     -355
+    ],
+    "max_dd": 3208,
+    "worst_month": [
+     "2022-10",
+     -365
+    ],
+    "days": 29
+   }
+  },
+  "D6S|itm+0": {
+   "all": {
+    "trades": 39,
+    "win": 0.1282,
+    "net": 655,
+    "worst_day": [
+     "2023-10-12",
+     -695
+    ],
+    "max_dd": 3771,
+    "worst_month": [
+     "2023-06",
+     -860
+    ],
+    "days": 35,
+    "pf": 1.067
+   },
+   "monthly_expiry": {
+    "trades": 6,
+    "win": 0.1667,
+    "net": 2373,
+    "worst_day": [
+     "2022-12-29",
+     -388
+    ],
+    "max_dd": 1571,
+    "worst_month": [
+     "2022-12",
+     -388
+    ],
+    "days": 6
+   },
+   "weekly_expiry": {
+    "trades": 33,
+    "win": 0.1212,
+    "net": -1717,
+    "worst_day": [
+     "2023-10-12",
+     -695
+    ],
+    "max_dd": 4978,
+    "worst_month": [
+     "2023-06",
+     -860
+    ],
+    "days": 29
+   }
+  },
+  "D6S|itm+1": {
+   "all": {
+    "trades": 38,
+    "win": 0.2368,
+    "net": 5538,
+    "worst_day": [
+     "2023-10-12",
+     -1258
+    ],
+    "max_dd": 5973,
+    "worst_month": [
+     "2023-06",
+     -1715
+    ],
+    "days": 35,
+    "pf": 1.337
+   },
+   "monthly_expiry": {
+    "trades": 6,
+    "win": 0.3333,
+    "net": 5334,
+    "worst_day": [
+     "2022-12-29",
+     -627
+    ],
+    "max_dd": 1703,
+    "worst_month": [
+     "2022-12",
+     -627
+    ],
+    "days": 6
+   },
+   "weekly_expiry": {
+    "trades": 32,
+    "win": 0.2188,
+    "net": 203,
+    "worst_day": [
+     "2023-10-12",
+     -1258
+    ],
+    "max_dd": 5786,
+    "worst_month": [
+     "2023-06",
+     -1715
+    ],
+    "days": 29
+   }
+  }
+ }
+}

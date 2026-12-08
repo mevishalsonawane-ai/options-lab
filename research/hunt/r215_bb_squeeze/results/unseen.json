@@ -1,0 +1,4503 @@
+{
+ "read_at": "2026-12-02T14:08:06.432511+00:00",
+ "frozen_best": {
+  "R51V3": "F2",
+  "R72C": "F2",
+  "LIQK75": "F2"
+ },
+ "note": "exit-only versions as R214: R51 V3 with its breadth15 >= 4 keep (R210's rows); R72 the combo's exit at 1 lot (no gate or sizing: they cannot be priced there); Liquidity K75's exit at 1 lot, NOT re-walked (only the app's trades exist there; a skip just drops the trade)",
+ "rows": {
+  "R51V3": {
+   "none": {
+    "2021": {
+     "trades": 283,
+     "win": 0.5336,
+     "net": -31244,
+     "net_1x": -26624,
+     "max_dd": 50830,
+     "kept_share": 1.0
+    },
+    "2022": {
+     "trades": 1007,
+     "win": 0.5472,
+     "net": -134956,
+     "net_1x": -117705,
+     "max_dd": 139696,
+     "kept_share": 1.0
+    },
+    "2023": {
+     "trades": 1233,
+     "win": 0.4663,
+     "net": -105676,
+     "net_1x": -92382,
+     "max_dd": 129494,
+     "kept_share": 1.0
+    },
+    "2024": {
+     "trades": 1096,
+     "win": 0.4507,
+     "net": -218508,
+     "net_1x": -205982,
+     "max_dd": 236323,
+     "kept_share": 1.0
+    },
+    "pooled": {
+     "trades": 3619,
+     "win": 0.4894,
+     "net": -490384,
+     "net_1x": -442693,
+     "max_dd": 498267,
+     "worst_month": [
+      "2022-01",
+      -50474
+     ],
+     "kept_share": 1.0
+    }
+   },
+   "F1": {
+    "2021": {
+     "trades": 110,
+     "win": 0.5364,
+     "net": -11654,
+     "net_1x": -9946,
+     "max_dd": 32006,
+     "kept_share": 0.3887
+    },
+    "2022": {
+     "trades": 362,
+     "win": 0.5331,
+     "net": -58297,
+     "net_1x": -52001,
+     "max_dd": 62684,
+     "kept_share": 0.3595
+    },
+    "2023": {
+     "trades": 432,
+     "win": 0.4745,
+     "net": -21950,
+     "net_1x": -17287,
+     "max_dd": 35041,
+     "kept_share": 0.3504
+    },
+    "2024": {
+     "trades": 405,
+     "win": 0.4198,
+     "net": -106012,
+     "net_1x": -101537,
+     "max_dd": 117468,
+     "kept_share": 0.3695
+    },
+    "pooled": {
+     "trades": 1309,
+     "win": 0.479,
+     "net": -197913,
+     "net_1x": -180772,
+     "max_dd": 205651,
+     "worst_month": [
+      "2024-06",
+      -39464
+     ],
+     "kept_share": 0.3617
+    },
+    "p_vs_none": 0.0012,
+    "status": {
+     "missing": 1,
+     "none": 2310,
+     "squeeze": 1308
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_X10": {
+    "2021": {
+     "trades": 78,
+     "win": 0.5641,
+     "net": -9751,
+     "net_1x": -8547,
+     "max_dd": 23542,
+     "kept_share": 0.2756
+    },
+    "2022": {
+     "trades": 229,
+     "win": 0.4934,
+     "net": -58703,
+     "net_1x": -54740,
+     "max_dd": 62433,
+     "kept_share": 0.2274
+    },
+    "2023": {
+     "trades": 266,
+     "win": 0.4511,
+     "net": -24137,
+     "net_1x": -21273,
+     "max_dd": 30965,
+     "kept_share": 0.2157
+    },
+    "2024": {
+     "trades": 274,
+     "win": 0.4562,
+     "net": -64588,
+     "net_1x": -61472,
+     "max_dd": 82838,
+     "kept_share": 0.25
+    },
+    "pooled": {
+     "trades": 847,
+     "win": 0.4746,
+     "net": -157178,
+     "net_1x": -146031,
+     "max_dd": 165325,
+     "worst_month": [
+      "2024-06",
+      -30015
+     ],
+     "kept_share": 0.234
+    },
+    "p_vs_none": 0.0003,
+    "status": {
+     "missing": 1,
+     "none": 2772,
+     "squeeze": 846
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_X30": {
+    "2021": {
+     "trades": 132,
+     "win": 0.5152,
+     "net": -17111,
+     "net_1x": -15074,
+     "max_dd": 39310,
+     "kept_share": 0.4664
+    },
+    "2022": {
+     "trades": 466,
+     "win": 0.5429,
+     "net": -60762,
+     "net_1x": -52720,
+     "max_dd": 64840,
+     "kept_share": 0.4628
+    },
+    "2023": {
+     "trades": 589,
+     "win": 0.4737,
+     "net": -38885,
+     "net_1x": -32535,
+     "max_dd": 47166,
+     "kept_share": 0.4777
+    },
+    "2024": {
+     "trades": 514,
+     "win": 0.4397,
+     "net": -119323,
+     "net_1x": -113593,
+     "max_dd": 132977,
+     "kept_share": 0.469
+    },
+    "pooled": {
+     "trades": 1701,
+     "win": 0.4856,
+     "net": -236081,
+     "net_1x": -213921,
+     "max_dd": 246910,
+     "worst_month": [
+      "2024-06",
+      -38485
+     ],
+     "kept_share": 0.47
+    },
+    "p_vs_none": 0.0021,
+    "status": {
+     "missing": 1,
+     "none": 1918,
+     "squeeze": 1700
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_K3": {
+    "2021": {
+     "trades": 88,
+     "win": 0.5341,
+     "net": -7668,
+     "net_1x": -6323,
+     "max_dd": 17500,
+     "kept_share": 0.311
+    },
+    "2022": {
+     "trades": 289,
+     "win": 0.5329,
+     "net": -48202,
+     "net_1x": -43207,
+     "max_dd": 53815,
+     "kept_share": 0.287
+    },
+    "2023": {
+     "trades": 347,
+     "win": 0.464,
+     "net": -28282,
+     "net_1x": -24559,
+     "max_dd": 35614,
+     "kept_share": 0.2814
+    },
+    "2024": {
+     "trades": 330,
+     "win": 0.397,
+     "net": -107216,
+     "net_1x": -103570,
+     "max_dd": 117713,
+     "kept_share": 0.3011
+    },
+    "pooled": {
+     "trades": 1054,
+     "win": 0.4677,
+     "net": -191368,
+     "net_1x": -177659,
+     "max_dd": 194000,
+     "worst_month": [
+      "2024-06",
+      -34372
+     ],
+     "kept_share": 0.2912
+    },
+    "p_vs_none": 0.0016,
+    "status": {
+     "missing": 1,
+     "none": 2565,
+     "squeeze": 1053
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_K12": {
+    "2021": {
+     "trades": 132,
+     "win": 0.5379,
+     "net": -13218,
+     "net_1x": -11097,
+     "max_dd": 29381,
+     "kept_share": 0.4664
+    },
+    "2022": {
+     "trades": 487,
+     "win": 0.5339,
+     "net": -54476,
+     "net_1x": -46155,
+     "max_dd": 71397,
+     "kept_share": 0.4836
+    },
+    "2023": {
+     "trades": 619,
+     "win": 0.4669,
+     "net": -36569,
+     "net_1x": -29860,
+     "max_dd": 45684,
+     "kept_share": 0.502
+    },
+    "2024": {
+     "trades": 530,
+     "win": 0.4208,
+     "net": -121690,
+     "net_1x": -115826,
+     "max_dd": 135640,
+     "kept_share": 0.4836
+    },
+    "pooled": {
+     "trades": 1768,
+     "win": 0.4768,
+     "net": -225953,
+     "net_1x": -202938,
+     "max_dd": 232775,
+     "worst_month": [
+      "2022-08",
+      -34637
+     ],
+     "kept_share": 0.4885
+    },
+    "p_vs_none": 0.0006,
+    "status": {
+     "missing": 1,
+     "none": 1851,
+     "squeeze": 1767
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_L15": {
+    "2021": {
+     "trades": 109,
+     "win": 0.578,
+     "net": 5457,
+     "net_1x": 7153,
+     "max_dd": 18482,
+     "kept_share": 0.3852
+    },
+    "2022": {
+     "trades": 352,
+     "win": 0.5256,
+     "net": -48903,
+     "net_1x": -42819,
+     "max_dd": 55361,
+     "kept_share": 0.3496
+    },
+    "2023": {
+     "trades": 412,
+     "win": 0.4563,
+     "net": -27094,
+     "net_1x": -22736,
+     "max_dd": 37515,
+     "kept_share": 0.3341
+    },
+    "2024": {
+     "trades": 389,
+     "win": 0.4499,
+     "net": -75241,
+     "net_1x": -70894,
+     "max_dd": 93395,
+     "kept_share": 0.3549
+    },
+    "pooled": {
+     "trades": 1262,
+     "win": 0.4842,
+     "net": -145781,
+     "net_1x": -129296,
+     "max_dd": 158291,
+     "worst_month": [
+      "2024-06",
+      -28929
+     ],
+     "kept_share": 0.3487
+    },
+    "p_vs_none": 0.0001,
+    "status": {
+     "missing": 1,
+     "none": 2357,
+     "squeeze": 1261
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_L30": {
+    "2021": {
+     "trades": 103,
+     "win": 0.5631,
+     "net": -10588,
+     "net_1x": -8964,
+     "max_dd": 23793,
+     "kept_share": 0.364
+    },
+    "2022": {
+     "trades": 385,
+     "win": 0.5532,
+     "net": -26852,
+     "net_1x": -20211,
+     "max_dd": 46238,
+     "kept_share": 0.3823
+    },
+    "2023": {
+     "trades": 484,
+     "win": 0.4483,
+     "net": -65797,
+     "net_1x": -60562,
+     "max_dd": 71738,
+     "kept_share": 0.3925
+    },
+    "2024": {
+     "trades": 387,
+     "win": 0.4703,
+     "net": -60306,
+     "net_1x": -55850,
+     "max_dd": 79420,
+     "kept_share": 0.3531
+    },
+    "pooled": {
+     "trades": 1359,
+     "win": 0.493,
+     "net": -163542,
+     "net_1x": -145586,
+     "max_dd": 181897,
+     "worst_month": [
+      "2024-06",
+      -31099
+     ],
+     "kept_share": 0.3755
+    },
+    "p_vs_none": 0.0002,
+    "status": {
+     "missing": 1,
+     "none": 2260,
+     "squeeze": 1358
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_m1.5": {
+    "2021": {
+     "trades": 110,
+     "win": 0.5364,
+     "net": -11654,
+     "net_1x": -9946,
+     "max_dd": 32006,
+     "kept_share": 0.3887
+    },
+    "2022": {
+     "trades": 362,
+     "win": 0.5331,
+     "net": -58297,
+     "net_1x": -52001,
+     "max_dd": 62684,
+     "kept_share": 0.3595
+    },
+    "2023": {
+     "trades": 432,
+     "win": 0.4745,
+     "net": -21950,
+     "net_1x": -17287,
+     "max_dd": 35041,
+     "kept_share": 0.3504
+    },
+    "2024": {
+     "trades": 405,
+     "win": 0.4198,
+     "net": -106012,
+     "net_1x": -101537,
+     "max_dd": 117468,
+     "kept_share": 0.3695
+    },
+    "pooled": {
+     "trades": 1309,
+     "win": 0.479,
+     "net": -197913,
+     "net_1x": -180772,
+     "max_dd": 205651,
+     "worst_month": [
+      "2024-06",
+      -39464
+     ],
+     "kept_share": 0.3617
+    },
+    "p_vs_none": 0.0012,
+    "status": {
+     "missing": 1,
+     "none": 2310,
+     "squeeze": 1308
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_m2.5": {
+    "2021": {
+     "trades": 110,
+     "win": 0.5364,
+     "net": -11654,
+     "net_1x": -9946,
+     "max_dd": 32006,
+     "kept_share": 0.3887
+    },
+    "2022": {
+     "trades": 362,
+     "win": 0.5331,
+     "net": -58297,
+     "net_1x": -52001,
+     "max_dd": 62684,
+     "kept_share": 0.3595
+    },
+    "2023": {
+     "trades": 432,
+     "win": 0.4745,
+     "net": -21950,
+     "net_1x": -17287,
+     "max_dd": 35041,
+     "kept_share": 0.3504
+    },
+    "2024": {
+     "trades": 405,
+     "win": 0.4198,
+     "net": -106012,
+     "net_1x": -101537,
+     "max_dd": 117468,
+     "kept_share": 0.3695
+    },
+    "pooled": {
+     "trades": 1309,
+     "win": 0.479,
+     "net": -197913,
+     "net_1x": -180772,
+     "max_dd": 205651,
+     "worst_month": [
+      "2024-06",
+      -39464
+     ],
+     "kept_share": 0.3617
+    },
+    "p_vs_none": 0.0012,
+    "status": {
+     "missing": 1,
+     "none": 2310,
+     "squeeze": 1308
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2": {
+    "2021": {
+     "trades": 174,
+     "win": 0.5345,
+     "net": -17683,
+     "net_1x": -14755,
+     "max_dd": 29516,
+     "kept_share": 0.6148
+    },
+    "2022": {
+     "trades": 645,
+     "win": 0.555,
+     "net": -76658,
+     "net_1x": -65704,
+     "max_dd": 79688,
+     "kept_share": 0.6405
+    },
+    "2023": {
+     "trades": 801,
+     "win": 0.4619,
+     "net": -83726,
+     "net_1x": -75095,
+     "max_dd": 104270,
+     "kept_share": 0.6496
+    },
+    "2024": {
+     "trades": 691,
+     "win": 0.4689,
+     "net": -112497,
+     "net_1x": -104445,
+     "max_dd": 123339,
+     "kept_share": 0.6305
+    },
+    "pooled": {
+     "trades": 2311,
+     "win": 0.4955,
+     "net": -290563,
+     "net_1x": -259999,
+     "max_dd": 300463,
+     "worst_month": [
+      "2022-03",
+      -36822
+     ],
+     "kept_share": 0.6386
+    },
+    "p_vs_none": 0.0011,
+    "status": {
+     "missing": 1,
+     "none": 2310,
+     "squeeze": 1308
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2_X10": {
+    "2021": {
+     "trades": 206,
+     "win": 0.5243,
+     "net": -19586,
+     "net_1x": -16154,
+     "max_dd": 35051,
+     "kept_share": 0.7279
+    },
+    "2022": {
+     "trades": 778,
+     "win": 0.563,
+     "net": -76253,
+     "net_1x": -62966,
+     "max_dd": 79440,
+     "kept_share": 0.7726
+    },
+    "2023": {
+     "trades": 967,
+     "win": 0.4705,
+     "net": -81539,
+     "net_1x": -71110,
+     "max_dd": 103980,
+     "kept_share": 0.7843
+    },
+    "2024": {
+     "trades": 822,
+     "win": 0.4489,
+     "net": -153921,
+     "net_1x": -144510,
+     "max_dd": 165313,
+     "kept_share": 0.75
+    },
+    "pooled": {
+     "trades": 2773,
+     "win": 0.494,
+     "net": -331299,
+     "net_1x": -294740,
+     "max_dd": 344830,
+     "worst_month": [
+      "2022-03",
+      -31523
+     ],
+     "kept_share": 0.7662
+    },
+    "p_vs_none": 0.0018,
+    "status": {
+     "missing": 1,
+     "none": 2772,
+     "squeeze": 846
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2_X30": {
+    "2021": {
+     "trades": 152,
+     "win": 0.5526,
+     "net": -12226,
+     "net_1x": -9627,
+     "max_dd": 20688,
+     "kept_share": 0.5371
+    },
+    "2022": {
+     "trades": 541,
+     "win": 0.5508,
+     "net": -74193,
+     "net_1x": -64986,
+     "max_dd": 77223,
+     "kept_share": 0.5372
+    },
+    "2023": {
+     "trades": 644,
+     "win": 0.4596,
+     "net": -66790,
+     "net_1x": -59848,
+     "max_dd": 90156,
+     "kept_share": 0.5223
+    },
+    "2024": {
+     "trades": 582,
+     "win": 0.4605,
+     "net": -99185,
+     "net_1x": -92389,
+     "max_dd": 109195,
+     "kept_share": 0.531
+    },
+    "pooled": {
+     "trades": 1919,
+     "win": 0.493,
+     "net": -252395,
+     "net_1x": -226849,
+     "max_dd": 259008,
+     "worst_month": [
+      "2022-03",
+      -35839
+     ],
+     "kept_share": 0.5303
+    },
+    "p_vs_none": 0.0006,
+    "status": {
+     "missing": 1,
+     "none": 1918,
+     "squeeze": 1700
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2_K3": {
+    "2021": {
+     "trades": 196,
+     "win": 0.5357,
+     "net": -21668,
+     "net_1x": -18378,
+     "max_dd": 39690,
+     "kept_share": 0.6926
+    },
+    "2022": {
+     "trades": 718,
+     "win": 0.5529,
+     "net": -86754,
+     "net_1x": -74498,
+     "max_dd": 89783,
+     "kept_share": 0.713
+    },
+    "2023": {
+     "trades": 886,
+     "win": 0.4673,
+     "net": -77394,
+     "net_1x": -67823,
+     "max_dd": 99465,
+     "kept_share": 0.7186
+    },
+    "2024": {
+     "trades": 766,
+     "win": 0.4739,
+     "net": -111293,
+     "net_1x": -102412,
+     "max_dd": 124101,
+     "kept_share": 0.6989
+    },
+    "pooled": {
+     "trades": 2566,
+     "win": 0.4984,
+     "net": -297109,
+     "net_1x": -263112,
+     "max_dd": 310946,
+     "worst_month": [
+      "2022-03",
+      -33478
+     ],
+     "kept_share": 0.709
+    },
+    "p_vs_none": 0.0003,
+    "status": {
+     "missing": 1,
+     "none": 2565,
+     "squeeze": 1053
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2_K12": {
+    "2021": {
+     "trades": 152,
+     "win": 0.5329,
+     "net": -16119,
+     "net_1x": -13604,
+     "max_dd": 25350,
+     "kept_share": 0.5371
+    },
+    "2022": {
+     "trades": 520,
+     "win": 0.5596,
+     "net": -80480,
+     "net_1x": -71550,
+     "max_dd": 82215,
+     "kept_share": 0.5164
+    },
+    "2023": {
+     "trades": 614,
+     "win": 0.4658,
+     "net": -69106,
+     "net_1x": -62522,
+     "max_dd": 95419,
+     "kept_share": 0.498
+    },
+    "2024": {
+     "trades": 566,
+     "win": 0.4788,
+     "net": -96819,
+     "net_1x": -90156,
+     "max_dd": 108840,
+     "kept_share": 0.5164
+    },
+    "pooled": {
+     "trades": 1852,
+     "win": 0.5016,
+     "net": -262524,
+     "net_1x": -237833,
+     "max_dd": 269757,
+     "worst_month": [
+      "2022-03",
+      -34151
+     ],
+     "kept_share": 0.5117
+    },
+    "p_vs_none": 0.001,
+    "status": {
+     "missing": 1,
+     "none": 1851,
+     "squeeze": 1767
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2_L15": {
+    "2021": {
+     "trades": 175,
+     "win": 0.5086,
+     "net": -34794,
+     "net_1x": -31854,
+     "max_dd": 42397,
+     "kept_share": 0.6184
+    },
+    "2022": {
+     "trades": 655,
+     "win": 0.5588,
+     "net": -86053,
+     "net_1x": -74887,
+     "max_dd": 87689,
+     "kept_share": 0.6504
+    },
+    "2023": {
+     "trades": 821,
+     "win": 0.4714,
+     "net": -78581,
+     "net_1x": -69646,
+     "max_dd": 97469,
+     "kept_share": 0.6659
+    },
+    "2024": {
+     "trades": 707,
+     "win": 0.4512,
+     "net": -143267,
+     "net_1x": -135088,
+     "max_dd": 152867,
+     "kept_share": 0.6451
+    },
+    "pooled": {
+     "trades": 2358,
+     "win": 0.4924,
+     "net": -342696,
+     "net_1x": -311475,
+     "max_dd": 348365,
+     "worst_month": [
+      "2022-03",
+      -32250
+     ],
+     "kept_share": 0.6516
+    },
+    "p_vs_none": 0.0081,
+    "status": {
+     "missing": 1,
+     "none": 2357,
+     "squeeze": 1261
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F2_L30": {
+    "2021": {
+     "trades": 181,
+     "win": 0.5193,
+     "net": -18749,
+     "net_1x": -15737,
+     "max_dd": 29117,
+     "kept_share": 0.6396
+    },
+    "2022": {
+     "trades": 622,
+     "win": 0.5434,
+     "net": -108104,
+     "net_1x": -97494,
+     "max_dd": 112844,
+     "kept_share": 0.6177
+    },
+    "2023": {
+     "trades": 749,
+     "win": 0.478,
+     "net": -39879,
+     "net_1x": -31821,
+     "max_dd": 76829,
+     "kept_share": 0.6075
+    },
+    "2024": {
+     "trades": 709,
+     "win": 0.4401,
+     "net": -158202,
+     "net_1x": -150132,
+     "max_dd": 169395,
+     "kept_share": 0.6469
+    },
+    "pooled": {
+     "trades": 2261,
+     "win": 0.4874,
+     "net": -324935,
+     "net_1x": -295184,
+     "max_dd": 327669,
+     "worst_month": [
+      "2022-03",
+      -41673
+     ],
+     "kept_share": 0.6248
+    },
+    "p_vs_none": 0.0074,
+    "status": {
+     "missing": 1,
+     "none": 2260,
+     "squeeze": 1358
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2_m1.5": {
+    "2021": {
+     "trades": 174,
+     "win": 0.5345,
+     "net": -17683,
+     "net_1x": -14755,
+     "max_dd": 29516,
+     "kept_share": 0.6148
+    },
+    "2022": {
+     "trades": 645,
+     "win": 0.555,
+     "net": -76658,
+     "net_1x": -65704,
+     "max_dd": 79688,
+     "kept_share": 0.6405
+    },
+    "2023": {
+     "trades": 801,
+     "win": 0.4619,
+     "net": -83726,
+     "net_1x": -75095,
+     "max_dd": 104270,
+     "kept_share": 0.6496
+    },
+    "2024": {
+     "trades": 691,
+     "win": 0.4689,
+     "net": -112497,
+     "net_1x": -104445,
+     "max_dd": 123339,
+     "kept_share": 0.6305
+    },
+    "pooled": {
+     "trades": 2311,
+     "win": 0.4955,
+     "net": -290563,
+     "net_1x": -259999,
+     "max_dd": 300463,
+     "worst_month": [
+      "2022-03",
+      -36822
+     ],
+     "kept_share": 0.6386
+    },
+    "p_vs_none": 0.0011,
+    "status": {
+     "missing": 1,
+     "none": 2310,
+     "squeeze": 1308
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2_m2.5": {
+    "2021": {
+     "trades": 174,
+     "win": 0.5345,
+     "net": -17683,
+     "net_1x": -14755,
+     "max_dd": 29516,
+     "kept_share": 0.6148
+    },
+    "2022": {
+     "trades": 645,
+     "win": 0.555,
+     "net": -76658,
+     "net_1x": -65704,
+     "max_dd": 79688,
+     "kept_share": 0.6405
+    },
+    "2023": {
+     "trades": 801,
+     "win": 0.4619,
+     "net": -83726,
+     "net_1x": -75095,
+     "max_dd": 104270,
+     "kept_share": 0.6496
+    },
+    "2024": {
+     "trades": 691,
+     "win": 0.4689,
+     "net": -112497,
+     "net_1x": -104445,
+     "max_dd": 123339,
+     "kept_share": 0.6305
+    },
+    "pooled": {
+     "trades": 2311,
+     "win": 0.4955,
+     "net": -290563,
+     "net_1x": -259999,
+     "max_dd": 300463,
+     "worst_month": [
+      "2022-03",
+      -36822
+     ],
+     "kept_share": 0.6386
+    },
+    "p_vs_none": 0.0011,
+    "status": {
+     "missing": 1,
+     "none": 2310,
+     "squeeze": 1308
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3": {
+    "2021": {
+     "trades": 99,
+     "win": 0.5354,
+     "net": -11249,
+     "net_1x": -9683,
+     "max_dd": 30397,
+     "kept_share": 0.3498
+    },
+    "2022": {
+     "trades": 339,
+     "win": 0.531,
+     "net": -60766,
+     "net_1x": -54907,
+     "max_dd": 65152,
+     "kept_share": 0.3366
+    },
+    "2023": {
+     "trades": 391,
+     "win": 0.4885,
+     "net": -9754,
+     "net_1x": -5527,
+     "max_dd": 22776,
+     "kept_share": 0.3171
+    },
+    "2024": {
+     "trades": 386,
+     "win": 0.4301,
+     "net": -97499,
+     "net_1x": -93197,
+     "max_dd": 108955,
+     "kept_share": 0.3522
+    },
+    "pooled": {
+     "trades": 1215,
+     "win": 0.4856,
+     "net": -179268,
+     "net_1x": -163313,
+     "max_dd": 186616,
+     "worst_month": [
+      "2024-06",
+      -37249
+     ],
+     "kept_share": 0.3357
+    },
+    "p_vs_none": 0.0004,
+    "status": {
+     "missing": 1,
+     "none": 2404,
+     "squeeze": 1214
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_X10": {
+    "2021": {
+     "trades": 72,
+     "win": 0.5833,
+     "net": -6039,
+     "net_1x": -4904,
+     "max_dd": 21671,
+     "kept_share": 0.2544
+    },
+    "2022": {
+     "trades": 217,
+     "win": 0.4839,
+     "net": -63104,
+     "net_1x": -59387,
+     "max_dd": 66834,
+     "kept_share": 0.2155
+    },
+    "2023": {
+     "trades": 241,
+     "win": 0.4606,
+     "net": -14373,
+     "net_1x": -11774,
+     "max_dd": 22782,
+     "kept_share": 0.1955
+    },
+    "2024": {
+     "trades": 265,
+     "win": 0.4604,
+     "net": -60788,
+     "net_1x": -57753,
+     "max_dd": 78952,
+     "kept_share": 0.2418
+    },
+    "pooled": {
+     "trades": 795,
+     "win": 0.478,
+     "net": -144303,
+     "net_1x": -133819,
+     "max_dd": 152365,
+     "worst_month": [
+      "2024-06",
+      -29855
+     ],
+     "kept_share": 0.2197
+    },
+    "p_vs_none": 0.0002,
+    "status": {
+     "missing": 1,
+     "none": 2824,
+     "squeeze": 794
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_X30": {
+    "2021": {
+     "trades": 117,
+     "win": 0.5128,
+     "net": -16841,
+     "net_1x": -14998,
+     "max_dd": 36545,
+     "kept_share": 0.4134
+    },
+    "2022": {
+     "trades": 427,
+     "win": 0.5363,
+     "net": -60584,
+     "net_1x": -53264,
+     "max_dd": 64661,
+     "kept_share": 0.424
+    },
+    "2023": {
+     "trades": 530,
+     "win": 0.4811,
+     "net": -27871,
+     "net_1x": -22176,
+     "max_dd": 34075,
+     "kept_share": 0.4298
+    },
+    "2024": {
+     "trades": 484,
+     "win": 0.4463,
+     "net": -108598,
+     "net_1x": -103164,
+     "max_dd": 122252,
+     "kept_share": 0.4416
+    },
+    "pooled": {
+     "trades": 1558,
+     "win": 0.4878,
+     "net": -213895,
+     "net_1x": -193602,
+     "max_dd": 224332,
+     "worst_month": [
+      "2024-06",
+      -38151
+     ],
+     "kept_share": 0.4305
+    },
+    "p_vs_none": 0.0009,
+    "status": {
+     "missing": 1,
+     "none": 2061,
+     "squeeze": 1557
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_K3": {
+    "2021": {
+     "trades": 79,
+     "win": 0.5316,
+     "net": -8495,
+     "net_1x": -7266,
+     "max_dd": 18506,
+     "kept_share": 0.2792
+    },
+    "2022": {
+     "trades": 271,
+     "win": 0.524,
+     "net": -53819,
+     "net_1x": -49192,
+     "max_dd": 59432,
+     "kept_share": 0.2691
+    },
+    "2023": {
+     "trades": 314,
+     "win": 0.4777,
+     "net": -15371,
+     "net_1x": -12008,
+     "max_dd": 25514,
+     "kept_share": 0.2547
+    },
+    "2024": {
+     "trades": 315,
+     "win": 0.4032,
+     "net": -101352,
+     "net_1x": -97844,
+     "max_dd": 111850,
+     "kept_share": 0.2874
+    },
+    "pooled": {
+     "trades": 979,
+     "win": 0.4709,
+     "net": -179037,
+     "net_1x": -166309,
+     "max_dd": 181402,
+     "worst_month": [
+      "2024-06",
+      -32157
+     ],
+     "kept_share": 0.2705
+    },
+    "p_vs_none": 0.0011,
+    "status": {
+     "missing": 1,
+     "none": 2640,
+     "squeeze": 978
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_K12": {
+    "2021": {
+     "trades": 115,
+     "win": 0.5391,
+     "net": -11672,
+     "net_1x": -9803,
+     "max_dd": 26344,
+     "kept_share": 0.4064
+    },
+    "2022": {
+     "trades": 435,
+     "win": 0.5425,
+     "net": -42914,
+     "net_1x": -35513,
+     "max_dd": 63206,
+     "kept_share": 0.432
+    },
+    "2023": {
+     "trades": 531,
+     "win": 0.484,
+     "net": -15897,
+     "net_1x": -10149,
+     "max_dd": 25613,
+     "kept_share": 0.4307
+    },
+    "2024": {
+     "trades": 482,
+     "win": 0.4357,
+     "net": -101747,
+     "net_1x": -96348,
+     "max_dd": 115697,
+     "kept_share": 0.4398
+    },
+    "pooled": {
+     "trades": 1563,
+     "win": 0.4894,
+     "net": -172230,
+     "net_1x": -151812,
+     "max_dd": 178787,
+     "worst_month": [
+      "2022-01",
+      -33630
+     ],
+     "kept_share": 0.4319
+    },
+    "p_vs_none": 0.0001,
+    "status": {
+     "missing": 1,
+     "none": 2056,
+     "squeeze": 1562
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_L15": {
+    "2021": {
+     "trades": 91,
+     "win": 0.5934,
+     "net": 10871,
+     "net_1x": 12322,
+     "max_dd": 13945,
+     "kept_share": 0.3216
+    },
+    "2022": {
+     "trades": 307,
+     "win": 0.5277,
+     "net": -19563,
+     "net_1x": -14276,
+     "max_dd": 43407,
+     "kept_share": 0.3049
+    },
+    "2023": {
+     "trades": 369,
+     "win": 0.4607,
+     "net": -24589,
+     "net_1x": -20730,
+     "max_dd": 31783,
+     "kept_share": 0.2993
+    },
+    "2024": {
+     "trades": 365,
+     "win": 0.4384,
+     "net": -78475,
+     "net_1x": -74404,
+     "max_dd": 94741,
+     "kept_share": 0.333
+    },
+    "pooled": {
+     "trades": 1132,
+     "win": 0.4823,
+     "net": -111756,
+     "net_1x": -97089,
+     "max_dd": 145702,
+     "worst_month": [
+      "2024-06",
+      -30100
+     ],
+     "kept_share": 0.3128
+    },
+    "p_vs_none": 0.0001,
+    "status": {
+     "missing": 1,
+     "none": 2487,
+     "squeeze": 1131
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_L30": {
+    "2021": {
+     "trades": 79,
+     "win": 0.5443,
+     "net": -9737,
+     "net_1x": -8460,
+     "max_dd": 24718,
+     "kept_share": 0.2792
+    },
+    "2022": {
+     "trades": 339,
+     "win": 0.5693,
+     "net": 6449,
+     "net_1x": 12256,
+     "max_dd": 35936,
+     "kept_share": 0.3366
+    },
+    "2023": {
+     "trades": 418,
+     "win": 0.4474,
+     "net": -56779,
+     "net_1x": -52289,
+     "max_dd": 61105,
+     "kept_share": 0.339
+    },
+    "2024": {
+     "trades": 345,
+     "win": 0.4725,
+     "net": -51431,
+     "net_1x": -47433,
+     "max_dd": 66058,
+     "kept_share": 0.3148
+    },
+    "pooled": {
+     "trades": 1181,
+     "win": 0.4962,
+     "net": -111498,
+     "net_1x": -95926,
+     "max_dd": 144634,
+     "worst_month": [
+      "2024-06",
+      -21852
+     ],
+     "kept_share": 0.3263
+    },
+    "p_vs_none": 0.0001,
+    "status": {
+     "missing": 1,
+     "none": 2438,
+     "squeeze": 1180
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_m1.5": {
+    "2021": {
+     "trades": 110,
+     "win": 0.5364,
+     "net": -11654,
+     "net_1x": -9946,
+     "max_dd": 32006,
+     "kept_share": 0.3887
+    },
+    "2022": {
+     "trades": 362,
+     "win": 0.5331,
+     "net": -58297,
+     "net_1x": -52001,
+     "max_dd": 62684,
+     "kept_share": 0.3595
+    },
+    "2023": {
+     "trades": 432,
+     "win": 0.4745,
+     "net": -21950,
+     "net_1x": -17287,
+     "max_dd": 35041,
+     "kept_share": 0.3504
+    },
+    "2024": {
+     "trades": 402,
+     "win": 0.4229,
+     "net": -104150,
+     "net_1x": -99697,
+     "max_dd": 115606,
+     "kept_share": 0.3668
+    },
+    "pooled": {
+     "trades": 1306,
+     "win": 0.4801,
+     "net": -196051,
+     "net_1x": -178931,
+     "max_dd": 203789,
+     "worst_month": [
+      "2024-06",
+      -38442
+     ],
+     "kept_share": 0.3609
+    },
+    "p_vs_none": 0.0009,
+    "status": {
+     "missing": 1,
+     "none": 2313,
+     "squeeze": 1305
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_m2.5": {
+    "2021": {
+     "trades": 59,
+     "win": 0.6271,
+     "net": 11407,
+     "net_1x": 12300,
+     "max_dd": 9547,
+     "kept_share": 0.2085
+    },
+    "2022": {
+     "trades": 229,
+     "win": 0.559,
+     "net": -20456,
+     "net_1x": -16517,
+     "max_dd": 37346,
+     "kept_share": 0.2274
+    },
+    "2023": {
+     "trades": 269,
+     "win": 0.4721,
+     "net": -25026,
+     "net_1x": -22164,
+     "max_dd": 38807,
+     "kept_share": 0.2182
+    },
+    "2024": {
+     "trades": 323,
+     "win": 0.4149,
+     "net": -87097,
+     "net_1x": -83487,
+     "max_dd": 97649,
+     "kept_share": 0.2947
+    },
+    "pooled": {
+     "trades": 880,
+     "win": 0.4841,
+     "net": -121172,
+     "net_1x": -109867,
+     "max_dd": 144366,
+     "worst_month": [
+      "2024-06",
+      -32266
+     ],
+     "kept_share": 0.2432
+    },
+    "p_vs_none": 0.0001,
+    "status": {
+     "missing": 1,
+     "none": 2739,
+     "squeeze": 879
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   }
+  },
+  "R72C": {
+   "none": {
+    "2021": {
+     "trades": 221,
+     "win": 0.5023,
+     "net": -51150,
+     "net_1x": -47861,
+     "max_dd": 78132,
+     "kept_share": 1.0
+    },
+    "2022": {
+     "trades": 1183,
+     "win": 0.5165,
+     "net": -152571,
+     "net_1x": -133552,
+     "max_dd": 196654,
+     "kept_share": 1.0
+    },
+    "2023": {
+     "trades": 726,
+     "win": 0.4835,
+     "net": 464,
+     "net_1x": 8279,
+     "max_dd": 75691,
+     "kept_share": 1.0
+    },
+    "2024": {
+     "trades": 804,
+     "win": 0.4565,
+     "net": -148982,
+     "net_1x": -140070,
+     "max_dd": 187169,
+     "kept_share": 1.0
+    },
+    "pooled": {
+     "trades": 2934,
+     "win": 0.4908,
+     "net": -352240,
+     "net_1x": -313204,
+     "max_dd": 382359,
+     "worst_month": [
+      "2024-01",
+      -56994
+     ],
+     "kept_share": 1.0
+    }
+   },
+   "F1": {
+    "2021": {
+     "trades": 69,
+     "win": 0.5217,
+     "net": -15898,
+     "net_1x": -14971,
+     "max_dd": 37729,
+     "kept_share": 0.3122
+    },
+    "2022": {
+     "trades": 470,
+     "win": 0.5234,
+     "net": -76844,
+     "net_1x": -69263,
+     "max_dd": 105002,
+     "kept_share": 0.3973
+    },
+    "2023": {
+     "trades": 243,
+     "win": 0.535,
+     "net": 42058,
+     "net_1x": 44735,
+     "max_dd": 36182,
+     "kept_share": 0.3347
+    },
+    "2024": {
+     "trades": 305,
+     "win": 0.4459,
+     "net": -34930,
+     "net_1x": -31737,
+     "max_dd": 43285,
+     "kept_share": 0.3794
+    },
+    "pooled": {
+     "trades": 1087,
+     "win": 0.5041,
+     "net": -85615,
+     "net_1x": -71236,
+     "max_dd": 119095,
+     "worst_month": [
+      "2022-01",
+      -34754
+     ],
+     "kept_share": 0.3705
+    },
+    "p_vs_none": 0.0095,
+    "status": {
+     "none": 1847,
+     "squeeze": 1087
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_X10": {
+    "2021": {
+     "trades": 51,
+     "win": 0.5686,
+     "net": 8709,
+     "net_1x": 9397,
+     "max_dd": 11535,
+     "kept_share": 0.2308
+    },
+    "2022": {
+     "trades": 300,
+     "win": 0.4933,
+     "net": -76244,
+     "net_1x": -71439,
+     "max_dd": 93544,
+     "kept_share": 0.2536
+    },
+    "2023": {
+     "trades": 145,
+     "win": 0.5103,
+     "net": 36677,
+     "net_1x": 38291,
+     "max_dd": 25648,
+     "kept_share": 0.1997
+    },
+    "2024": {
+     "trades": 219,
+     "win": 0.4384,
+     "net": -18124,
+     "net_1x": -15791,
+     "max_dd": 25513,
+     "kept_share": 0.2724
+    },
+    "pooled": {
+     "trades": 715,
+     "win": 0.4853,
+     "net": -48983,
+     "net_1x": -39541,
+     "max_dd": 93544,
+     "worst_month": [
+      "2022-01",
+      -40286
+     ],
+     "kept_share": 0.2437
+    },
+    "p_vs_none": 0.0074,
+    "status": {
+     "none": 2219,
+     "squeeze": 715
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_X30": {
+    "2021": {
+     "trades": 87,
+     "win": 0.5172,
+     "net": -16861,
+     "net_1x": -15649,
+     "max_dd": 46427,
+     "kept_share": 0.3937
+    },
+    "2022": {
+     "trades": 601,
+     "win": 0.5341,
+     "net": -57665,
+     "net_1x": -47971,
+     "max_dd": 88922,
+     "kept_share": 0.508
+    },
+    "2023": {
+     "trades": 330,
+     "win": 0.5,
+     "net": 21362,
+     "net_1x": 24998,
+     "max_dd": 55316,
+     "kept_share": 0.4545
+    },
+    "2024": {
+     "trades": 389,
+     "win": 0.4602,
+     "net": -22396,
+     "net_1x": -18265,
+     "max_dd": 41085,
+     "kept_share": 0.4838
+    },
+    "pooled": {
+     "trades": 1407,
+     "win": 0.5046,
+     "net": -75560,
+     "net_1x": -56887,
+     "max_dd": 101828,
+     "worst_month": [
+      "2022-01",
+      -24868
+     ],
+     "kept_share": 0.4796
+    },
+    "p_vs_none": 0.0028,
+    "status": {
+     "none": 1527,
+     "squeeze": 1407
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_K3": {
+    "2021": {
+     "trades": 56,
+     "win": 0.5179,
+     "net": -9595,
+     "net_1x": -8843,
+     "max_dd": 26680,
+     "kept_share": 0.2534
+    },
+    "2022": {
+     "trades": 383,
+     "win": 0.5039,
+     "net": -87872,
+     "net_1x": -81787,
+     "max_dd": 103155,
+     "kept_share": 0.3238
+    },
+    "2023": {
+     "trades": 182,
+     "win": 0.5165,
+     "net": 31417,
+     "net_1x": 33432,
+     "max_dd": 31714,
+     "kept_share": 0.2507
+    },
+    "2024": {
+     "trades": 255,
+     "win": 0.4431,
+     "net": -27094,
+     "net_1x": -24383,
+     "max_dd": 34765,
+     "kept_share": 0.3172
+    },
+    "pooled": {
+     "trades": 876,
+     "win": 0.4897,
+     "net": -93143,
+     "net_1x": -81580,
+     "max_dd": 109797,
+     "worst_month": [
+      "2022-01",
+      -38886
+     ],
+     "kept_share": 0.2986
+    },
+    "p_vs_none": 0.0151,
+    "status": {
+     "none": 2058,
+     "squeeze": 876
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_K12": {
+    "2021": {
+     "trades": 93,
+     "win": 0.5376,
+     "net": -18939,
+     "net_1x": -17599,
+     "max_dd": 38379,
+     "kept_share": 0.4208
+    },
+    "2022": {
+     "trades": 604,
+     "win": 0.5149,
+     "net": -79834,
+     "net_1x": -70217,
+     "max_dd": 117914,
+     "kept_share": 0.5106
+    },
+    "2023": {
+     "trades": 352,
+     "win": 0.5057,
+     "net": 13096,
+     "net_1x": 16967,
+     "max_dd": 46660,
+     "kept_share": 0.4848
+    },
+    "2024": {
+     "trades": 398,
+     "win": 0.4296,
+     "net": -32678,
+     "net_1x": -28472,
+     "max_dd": 47129,
+     "kept_share": 0.495
+    },
+    "pooled": {
+     "trades": 1447,
+     "win": 0.4907,
+     "net": -118355,
+     "net_1x": -99321,
+     "max_dd": 129605,
+     "worst_month": [
+      "2022-09",
+      -30439
+     ],
+     "kept_share": 0.4932
+    },
+    "p_vs_none": 0.0131,
+    "status": {
+     "none": 1487,
+     "squeeze": 1447
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_L15": {
+    "2021": {
+     "trades": 69,
+     "win": 0.5362,
+     "net": -2480,
+     "net_1x": -1498,
+     "max_dd": 23981,
+     "kept_share": 0.3122
+    },
+    "2022": {
+     "trades": 451,
+     "win": 0.5144,
+     "net": -55097,
+     "net_1x": -47855,
+     "max_dd": 75519,
+     "kept_share": 0.3812
+    },
+    "2023": {
+     "trades": 228,
+     "win": 0.5,
+     "net": 30133,
+     "net_1x": 32586,
+     "max_dd": 42004,
+     "kept_share": 0.314
+    },
+    "2024": {
+     "trades": 287,
+     "win": 0.4564,
+     "net": -19555,
+     "net_1x": -16542,
+     "max_dd": 35774,
+     "kept_share": 0.357
+    },
+    "pooled": {
+     "trades": 1035,
+     "win": 0.4966,
+     "net": -46998,
+     "net_1x": -33309,
+     "max_dd": 76816,
+     "worst_month": [
+      "2022-01",
+      -36570
+     ],
+     "kept_share": 0.3528
+    },
+    "p_vs_none": 0.0023,
+    "status": {
+     "none": 1899,
+     "squeeze": 1035
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_L30": {
+    "2021": {
+     "trades": 72,
+     "win": 0.5417,
+     "net": -16435,
+     "net_1x": -15443,
+     "max_dd": 28682,
+     "kept_share": 0.3258
+    },
+    "2022": {
+     "trades": 477,
+     "win": 0.5241,
+     "net": -72441,
+     "net_1x": -64784,
+     "max_dd": 90988,
+     "kept_share": 0.4032
+    },
+    "2023": {
+     "trades": 271,
+     "win": 0.4797,
+     "net": -25390,
+     "net_1x": -22473,
+     "max_dd": 41289,
+     "kept_share": 0.3733
+    },
+    "2024": {
+     "trades": 298,
+     "win": 0.4396,
+     "net": -10953,
+     "net_1x": -7637,
+     "max_dd": 37288,
+     "kept_share": 0.3706
+    },
+    "pooled": {
+     "trades": 1118,
+     "win": 0.4919,
+     "net": -125219,
+     "net_1x": -110336,
+     "max_dd": 149208,
+     "worst_month": [
+      "2022-01",
+      -33930
+     ],
+     "kept_share": 0.381
+    },
+    "p_vs_none": 0.0231,
+    "status": {
+     "none": 1816,
+     "squeeze": 1118
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F1_m1.5": {
+    "2021": {
+     "trades": 69,
+     "win": 0.5217,
+     "net": -15898,
+     "net_1x": -14971,
+     "max_dd": 37729,
+     "kept_share": 0.3122
+    },
+    "2022": {
+     "trades": 470,
+     "win": 0.5234,
+     "net": -76844,
+     "net_1x": -69263,
+     "max_dd": 105002,
+     "kept_share": 0.3973
+    },
+    "2023": {
+     "trades": 243,
+     "win": 0.535,
+     "net": 42058,
+     "net_1x": 44735,
+     "max_dd": 36182,
+     "kept_share": 0.3347
+    },
+    "2024": {
+     "trades": 305,
+     "win": 0.4459,
+     "net": -34930,
+     "net_1x": -31737,
+     "max_dd": 43285,
+     "kept_share": 0.3794
+    },
+    "pooled": {
+     "trades": 1087,
+     "win": 0.5041,
+     "net": -85615,
+     "net_1x": -71236,
+     "max_dd": 119095,
+     "worst_month": [
+      "2022-01",
+      -34754
+     ],
+     "kept_share": 0.3705
+    },
+    "p_vs_none": 0.0095,
+    "status": {
+     "none": 1847,
+     "squeeze": 1087
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F1_m2.5": {
+    "2021": {
+     "trades": 69,
+     "win": 0.5217,
+     "net": -15898,
+     "net_1x": -14971,
+     "max_dd": 37729,
+     "kept_share": 0.3122
+    },
+    "2022": {
+     "trades": 470,
+     "win": 0.5234,
+     "net": -76844,
+     "net_1x": -69263,
+     "max_dd": 105002,
+     "kept_share": 0.3973
+    },
+    "2023": {
+     "trades": 243,
+     "win": 0.535,
+     "net": 42058,
+     "net_1x": 44735,
+     "max_dd": 36182,
+     "kept_share": 0.3347
+    },
+    "2024": {
+     "trades": 305,
+     "win": 0.4459,
+     "net": -34930,
+     "net_1x": -31737,
+     "max_dd": 43285,
+     "kept_share": 0.3794
+    },
+    "pooled": {
+     "trades": 1087,
+     "win": 0.5041,
+     "net": -85615,
+     "net_1x": -71236,
+     "max_dd": 119095,
+     "worst_month": [
+      "2022-01",
+      -34754
+     ],
+     "kept_share": 0.3705
+    },
+    "p_vs_none": 0.0095,
+    "status": {
+     "none": 1847,
+     "squeeze": 1087
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2": {
+    "2021": {
+     "trades": 152,
+     "win": 0.4934,
+     "net": -35252,
+     "net_1x": -32890,
+     "max_dd": 44425,
+     "kept_share": 0.6878
+    },
+    "2022": {
+     "trades": 713,
+     "win": 0.5119,
+     "net": -75726,
+     "net_1x": -64289,
+     "max_dd": 107088,
+     "kept_share": 0.6027
+    },
+    "2023": {
+     "trades": 483,
+     "win": 0.4576,
+     "net": -41594,
+     "net_1x": -36456,
+     "max_dd": 88087,
+     "kept_share": 0.6653
+    },
+    "2024": {
+     "trades": 499,
+     "win": 0.4629,
+     "net": -114052,
+     "net_1x": -108333,
+     "max_dd": 159375,
+     "kept_share": 0.6206
+    },
+    "pooled": {
+     "trades": 1847,
+     "win": 0.4829,
+     "net": -266624,
+     "net_1x": -241968,
+     "max_dd": 306907,
+     "worst_month": [
+      "2024-01",
+      -40809
+     ],
+     "kept_share": 0.6295
+    },
+    "p_vs_none": 0.16748,
+    "status": {
+     "none": 1847,
+     "squeeze": 1087
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F2_X10": {
+    "2021": {
+     "trades": 170,
+     "win": 0.4824,
+     "net": -59859,
+     "net_1x": -57258,
+     "max_dd": 71399,
+     "kept_share": 0.7692
+    },
+    "2022": {
+     "trades": 883,
+     "win": 0.5243,
+     "net": -76327,
+     "net_1x": -62114,
+     "max_dd": 113129,
+     "kept_share": 0.7464
+    },
+    "2023": {
+     "trades": 581,
+     "win": 0.4768,
+     "net": -36214,
+     "net_1x": -30012,
+     "max_dd": 83729,
+     "kept_share": 0.8003
+    },
+    "2024": {
+     "trades": 585,
+     "win": 0.4632,
+     "net": -130858,
+     "net_1x": -124279,
+     "max_dd": 169577,
+     "kept_share": 0.7276
+    },
+    "pooled": {
+     "trades": 2219,
+     "win": 0.4926,
+     "net": -303257,
+     "net_1x": -273663,
+     "max_dd": 336936,
+     "worst_month": [
+      "2024-01",
+      -52890
+     ],
+     "kept_share": 0.7563
+    },
+    "p_vs_none": 0.24078,
+    "status": {
+     "none": 2219,
+     "squeeze": 715
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F2_X30": {
+    "2021": {
+     "trades": 134,
+     "win": 0.4925,
+     "net": -34289,
+     "net_1x": -32212,
+     "max_dd": 40878,
+     "kept_share": 0.6063
+    },
+    "2022": {
+     "trades": 582,
+     "win": 0.4983,
+     "net": -94906,
+     "net_1x": -85582,
+     "max_dd": 116307,
+     "kept_share": 0.492
+    },
+    "2023": {
+     "trades": 396,
+     "win": 0.4697,
+     "net": -20898,
+     "net_1x": -16719,
+     "max_dd": 73458,
+     "kept_share": 0.5455
+    },
+    "2024": {
+     "trades": 415,
+     "win": 0.453,
+     "net": -126586,
+     "net_1x": -121805,
+     "max_dd": 159528,
+     "kept_share": 0.5162
+    },
+    "pooled": {
+     "trades": 1527,
+     "win": 0.4781,
+     "net": -276680,
+     "net_1x": -256317,
+     "max_dd": 304581,
+     "worst_month": [
+      "2024-01",
+      -41660
+     ],
+     "kept_share": 0.5204
+    },
+    "p_vs_none": 0.23208,
+    "status": {
+     "none": 1527,
+     "squeeze": 1407
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F2_K3": {
+    "2021": {
+     "trades": 165,
+     "win": 0.497,
+     "net": -41556,
+     "net_1x": -39018,
+     "max_dd": 53494,
+     "kept_share": 0.7466
+    },
+    "2022": {
+     "trades": 800,
+     "win": 0.5225,
+     "net": -64699,
+     "net_1x": -51766,
+     "max_dd": 102836,
+     "kept_share": 0.6762
+    },
+    "2023": {
+     "trades": 544,
+     "win": 0.4724,
+     "net": -30954,
+     "net_1x": -25153,
+     "max_dd": 86501,
+     "kept_share": 0.7493
+    },
+    "2024": {
+     "trades": 549,
+     "win": 0.4627,
+     "net": -121889,
+     "net_1x": -115687,
+     "max_dd": 162847,
+     "kept_share": 0.6828
+    },
+    "pooled": {
+     "trades": 2058,
+     "win": 0.4913,
+     "net": -259097,
+     "net_1x": -231624,
+     "max_dd": 295015,
+     "worst_month": [
+      "2024-01",
+      -47053
+     ],
+     "kept_share": 0.7014
+    },
+    "p_vs_none": 0.10999,
+    "status": {
+     "none": 2058,
+     "squeeze": 876
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F2_K12": {
+    "2021": {
+     "trades": 128,
+     "win": 0.4766,
+     "net": -32211,
+     "net_1x": -30262,
+     "max_dd": 40591,
+     "kept_share": 0.5792
+    },
+    "2022": {
+     "trades": 579,
+     "win": 0.5181,
+     "net": -72737,
+     "net_1x": -63336,
+     "max_dd": 93436,
+     "kept_share": 0.4894
+    },
+    "2023": {
+     "trades": 374,
+     "win": 0.4626,
+     "net": -12632,
+     "net_1x": -8688,
+     "max_dd": 62195,
+     "kept_share": 0.5152
+    },
+    "2024": {
+     "trades": 406,
+     "win": 0.4828,
+     "net": -116305,
+     "net_1x": -111597,
+     "max_dd": 155630,
+     "kept_share": 0.505
+    },
+    "pooled": {
+     "trades": 1487,
+     "win": 0.4909,
+     "net": -233884,
+     "net_1x": -213883,
+     "max_dd": 268345,
+     "worst_month": [
+      "2024-01",
+      -38271
+     ],
+     "kept_share": 0.5068
+    },
+    "p_vs_none": 0.13019,
+    "status": {
+     "none": 1487,
+     "squeeze": 1447
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F2_L15": {
+    "2021": {
+     "trades": 152,
+     "win": 0.4868,
+     "net": -48670,
+     "net_1x": -46363,
+     "max_dd": 62734,
+     "kept_share": 0.6878
+    },
+    "2022": {
+     "trades": 732,
+     "win": 0.5178,
+     "net": -97474,
+     "net_1x": -85697,
+     "max_dd": 135269,
+     "kept_share": 0.6188
+    },
+    "2023": {
+     "trades": 498,
+     "win": 0.4759,
+     "net": -29669,
+     "net_1x": -24307,
+     "max_dd": 82074,
+     "kept_share": 0.686
+    },
+    "2024": {
+     "trades": 517,
+     "win": 0.4565,
+     "net": -129428,
+     "net_1x": -123528,
+     "max_dd": 160977,
+     "kept_share": 0.643
+    },
+    "pooled": {
+     "trades": 1899,
+     "win": 0.4876,
+     "net": -305241,
+     "net_1x": -279895,
+     "max_dd": 331751,
+     "worst_month": [
+      "2024-01",
+      -46622
+     ],
+     "kept_share": 0.6472
+    },
+    "p_vs_none": 0.29047,
+    "status": {
+     "none": 1899,
+     "squeeze": 1035
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F2_L30": {
+    "2021": {
+     "trades": 149,
+     "win": 0.4832,
+     "net": -34715,
+     "net_1x": -32418,
+     "max_dd": 52954,
+     "kept_share": 0.6742
+    },
+    "2022": {
+     "trades": 706,
+     "win": 0.5113,
+     "net": -80130,
+     "net_1x": -68769,
+     "max_dd": 115989,
+     "kept_share": 0.5968
+    },
+    "2023": {
+     "trades": 455,
+     "win": 0.4857,
+     "net": 25854,
+     "net_1x": 30752,
+     "max_dd": 60022,
+     "kept_share": 0.6267
+    },
+    "2024": {
+     "trades": 506,
+     "win": 0.4664,
+     "net": -138029,
+     "net_1x": -132433,
+     "max_dd": 161386,
+     "kept_share": 0.6294
+    },
+    "pooled": {
+     "trades": 1816,
+     "win": 0.4901,
+     "net": -227021,
+     "net_1x": -202868,
+     "max_dd": 245338,
+     "worst_month": [
+      "2024-01",
+      -43455
+     ],
+     "kept_share": 0.619
+    },
+    "p_vs_none": 0.08789,
+    "status": {
+     "none": 1816,
+     "squeeze": 1118
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2_m1.5": {
+    "2021": {
+     "trades": 152,
+     "win": 0.4934,
+     "net": -35252,
+     "net_1x": -32890,
+     "max_dd": 44425,
+     "kept_share": 0.6878
+    },
+    "2022": {
+     "trades": 713,
+     "win": 0.5119,
+     "net": -75726,
+     "net_1x": -64289,
+     "max_dd": 107088,
+     "kept_share": 0.6027
+    },
+    "2023": {
+     "trades": 483,
+     "win": 0.4576,
+     "net": -41594,
+     "net_1x": -36456,
+     "max_dd": 88087,
+     "kept_share": 0.6653
+    },
+    "2024": {
+     "trades": 499,
+     "win": 0.4629,
+     "net": -114052,
+     "net_1x": -108333,
+     "max_dd": 159375,
+     "kept_share": 0.6206
+    },
+    "pooled": {
+     "trades": 1847,
+     "win": 0.4829,
+     "net": -266624,
+     "net_1x": -241968,
+     "max_dd": 306907,
+     "worst_month": [
+      "2024-01",
+      -40809
+     ],
+     "kept_share": 0.6295
+    },
+    "p_vs_none": 0.16748,
+    "status": {
+     "none": 1847,
+     "squeeze": 1087
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F2_m2.5": {
+    "2021": {
+     "trades": 152,
+     "win": 0.4934,
+     "net": -35252,
+     "net_1x": -32890,
+     "max_dd": 44425,
+     "kept_share": 0.6878
+    },
+    "2022": {
+     "trades": 713,
+     "win": 0.5119,
+     "net": -75726,
+     "net_1x": -64289,
+     "max_dd": 107088,
+     "kept_share": 0.6027
+    },
+    "2023": {
+     "trades": 483,
+     "win": 0.4576,
+     "net": -41594,
+     "net_1x": -36456,
+     "max_dd": 88087,
+     "kept_share": 0.6653
+    },
+    "2024": {
+     "trades": 499,
+     "win": 0.4629,
+     "net": -114052,
+     "net_1x": -108333,
+     "max_dd": 159375,
+     "kept_share": 0.6206
+    },
+    "pooled": {
+     "trades": 1847,
+     "win": 0.4829,
+     "net": -266624,
+     "net_1x": -241968,
+     "max_dd": 306907,
+     "worst_month": [
+      "2024-01",
+      -40809
+     ],
+     "kept_share": 0.6295
+    },
+    "p_vs_none": 0.16748,
+    "status": {
+     "none": 1847,
+     "squeeze": 1087
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F3": {
+    "2021": {
+     "trades": 64,
+     "win": 0.5625,
+     "net": -8044,
+     "net_1x": -7162,
+     "max_dd": 32385,
+     "kept_share": 0.2896
+    },
+    "2022": {
+     "trades": 426,
+     "win": 0.5352,
+     "net": -64861,
+     "net_1x": -57976,
+     "max_dd": 93019,
+     "kept_share": 0.3601
+    },
+    "2023": {
+     "trades": 222,
+     "win": 0.5405,
+     "net": 49039,
+     "net_1x": 51475,
+     "max_dd": 32905,
+     "kept_share": 0.3058
+    },
+    "2024": {
+     "trades": 295,
+     "win": 0.4508,
+     "net": -29301,
+     "net_1x": -26206,
+     "max_dd": 38059,
+     "kept_share": 0.3669
+    },
+    "pooled": {
+     "trades": 1007,
+     "win": 0.5134,
+     "net": -53167,
+     "net_1x": -39869,
+     "max_dd": 99257,
+     "worst_month": [
+      "2022-01",
+      -36644
+     ],
+     "kept_share": 0.3432
+    },
+    "p_vs_none": 0.0051,
+    "status": {
+     "none": 1927,
+     "squeeze": 1007
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_X10": {
+    "2021": {
+     "trades": 47,
+     "win": 0.617,
+     "net": 14830,
+     "net_1x": 15482,
+     "max_dd": 7925,
+     "kept_share": 0.2127
+    },
+    "2022": {
+     "trades": 273,
+     "win": 0.5055,
+     "net": -66286,
+     "net_1x": -61899,
+     "max_dd": 83585,
+     "kept_share": 0.2308
+    },
+    "2023": {
+     "trades": 131,
+     "win": 0.5115,
+     "net": 39283,
+     "net_1x": 40743,
+     "max_dd": 23656,
+     "kept_share": 0.1804
+    },
+    "2024": {
+     "trades": 211,
+     "win": 0.4455,
+     "net": -11461,
+     "net_1x": -9210,
+     "max_dd": 20287,
+     "kept_share": 0.2624
+    },
+    "pooled": {
+     "trades": 662,
+     "win": 0.4955,
+     "net": -23634,
+     "net_1x": -14884,
+     "max_dd": 83585,
+     "worst_month": [
+      "2022-01",
+      -37090
+     ],
+     "kept_share": 0.2256
+    },
+    "p_vs_none": 0.0043,
+    "status": {
+     "none": 2272,
+     "squeeze": 662
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_X30": {
+    "2021": {
+     "trades": 80,
+     "win": 0.5375,
+     "net": -9794,
+     "net_1x": -8668,
+     "max_dd": 41478,
+     "kept_share": 0.362
+    },
+    "2022": {
+     "trades": 532,
+     "win": 0.5376,
+     "net": -48289,
+     "net_1x": -39703,
+     "max_dd": 77396,
+     "kept_share": 0.4497
+    },
+    "2023": {
+     "trades": 298,
+     "win": 0.4966,
+     "net": 27671,
+     "net_1x": 30929,
+     "max_dd": 49802,
+     "kept_share": 0.4105
+    },
+    "2024": {
+     "trades": 370,
+     "win": 0.4676,
+     "net": -16410,
+     "net_1x": -12473,
+     "max_dd": 37252,
+     "kept_share": 0.4602
+    },
+    "pooled": {
+     "trades": 1280,
+     "win": 0.5078,
+     "net": -46823,
+     "net_1x": -29915,
+     "max_dd": 85385,
+     "worst_month": [
+      "2022-01",
+      -34969
+     ],
+     "kept_share": 0.4363
+    },
+    "p_vs_none": 0.0017,
+    "status": {
+     "none": 1654,
+     "squeeze": 1280
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_K3": {
+    "2021": {
+     "trades": 53,
+     "win": 0.5472,
+     "net": -6668,
+     "net_1x": -5945,
+     "max_dd": 26265,
+     "kept_share": 0.2398
+    },
+    "2022": {
+     "trades": 348,
+     "win": 0.5201,
+     "net": -72956,
+     "net_1x": -67422,
+     "max_dd": 88239,
+     "kept_share": 0.2942
+    },
+    "2023": {
+     "trades": 166,
+     "win": 0.5241,
+     "net": 39637,
+     "net_1x": 41463,
+     "max_dd": 30431,
+     "kept_share": 0.2287
+    },
+    "2024": {
+     "trades": 247,
+     "win": 0.4453,
+     "net": -22580,
+     "net_1x": -19954,
+     "max_dd": 30252,
+     "kept_share": 0.3072
+    },
+    "pooled": {
+     "trades": 814,
+     "win": 0.5,
+     "net": -62567,
+     "net_1x": -51858,
+     "max_dd": 91954,
+     "worst_month": [
+      "2022-01",
+      -37075
+     ],
+     "kept_share": 0.2774
+    },
+    "p_vs_none": 0.009,
+    "status": {
+     "none": 2120,
+     "squeeze": 814
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_K12": {
+    "2021": {
+     "trades": 82,
+     "win": 0.5732,
+     "net": -8678,
+     "net_1x": -7488,
+     "max_dd": 30235,
+     "kept_share": 0.371
+    },
+    "2022": {
+     "trades": 525,
+     "win": 0.5314,
+     "net": -53228,
+     "net_1x": -44819,
+     "max_dd": 91522,
+     "kept_share": 0.4438
+    },
+    "2023": {
+     "trades": 307,
+     "win": 0.5114,
+     "net": 25939,
+     "net_1x": 29310,
+     "max_dd": 39642,
+     "kept_share": 0.4229
+    },
+    "2024": {
+     "trades": 364,
+     "win": 0.4313,
+     "net": -29629,
+     "net_1x": -25809,
+     "max_dd": 43278,
+     "kept_share": 0.4527
+    },
+    "pooled": {
+     "trades": 1278,
+     "win": 0.5008,
+     "net": -65597,
+     "net_1x": -48806,
+     "max_dd": 93559,
+     "worst_month": [
+      "2022-01",
+      -33282
+     ],
+     "kept_share": 0.4356
+    },
+    "p_vs_none": 0.0044,
+    "status": {
+     "none": 1656,
+     "squeeze": 1278
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_L15": {
+    "2021": {
+     "trades": 62,
+     "win": 0.5806,
+     "net": 4771,
+     "net_1x": 5677,
+     "max_dd": 20786,
+     "kept_share": 0.2805
+    },
+    "2022": {
+     "trades": 393,
+     "win": 0.5242,
+     "net": -16984,
+     "net_1x": -10710,
+     "max_dd": 42911,
+     "kept_share": 0.3322
+    },
+    "2023": {
+     "trades": 204,
+     "win": 0.4902,
+     "net": 31058,
+     "net_1x": 33248,
+     "max_dd": 40058,
+     "kept_share": 0.281
+    },
+    "2024": {
+     "trades": 263,
+     "win": 0.4449,
+     "net": -22274,
+     "net_1x": -19531,
+     "max_dd": 34686,
+     "kept_share": 0.3271
+    },
+    "pooled": {
+     "trades": 922,
+     "win": 0.4978,
+     "net": -3429,
+     "net_1x": 8684,
+     "max_dd": 57435,
+     "worst_month": [
+      "2022-06",
+      -16899
+     ],
+     "kept_share": 0.3142
+    },
+    "p_vs_none": 0.0015,
+    "status": {
+     "none": 2012,
+     "squeeze": 922
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_L30": {
+    "2021": {
+     "trades": 53,
+     "win": 0.5472,
+     "net": -3963,
+     "net_1x": -3241,
+     "max_dd": 15492,
+     "kept_share": 0.2398
+    },
+    "2022": {
+     "trades": 398,
+     "win": 0.5477,
+     "net": -30815,
+     "net_1x": -24447,
+     "max_dd": 67056,
+     "kept_share": 0.3364
+    },
+    "2023": {
+     "trades": 239,
+     "win": 0.4728,
+     "net": -16153,
+     "net_1x": -13623,
+     "max_dd": 40170,
+     "kept_share": 0.3292
+    },
+    "2024": {
+     "trades": 272,
+     "win": 0.4265,
+     "net": -11861,
+     "net_1x": -8880,
+     "max_dd": 33365,
+     "kept_share": 0.3383
+    },
+    "pooled": {
+     "trades": 962,
+     "win": 0.4948,
+     "net": -62793,
+     "net_1x": -50191,
+     "max_dd": 97177,
+     "worst_month": [
+      "2022-09",
+      -23118
+     ],
+     "kept_share": 0.3279
+    },
+    "p_vs_none": 0.008,
+    "status": {
+     "none": 1972,
+     "squeeze": 962
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F3_m1.5": {
+    "2021": {
+     "trades": 69,
+     "win": 0.5217,
+     "net": -15898,
+     "net_1x": -14971,
+     "max_dd": 37729,
+     "kept_share": 0.3122
+    },
+    "2022": {
+     "trades": 470,
+     "win": 0.5234,
+     "net": -76844,
+     "net_1x": -69263,
+     "max_dd": 105002,
+     "kept_share": 0.3973
+    },
+    "2023": {
+     "trades": 243,
+     "win": 0.535,
+     "net": 42058,
+     "net_1x": 44735,
+     "max_dd": 36182,
+     "kept_share": 0.3347
+    },
+    "2024": {
+     "trades": 305,
+     "win": 0.4459,
+     "net": -34930,
+     "net_1x": -31737,
+     "max_dd": 43285,
+     "kept_share": 0.3794
+    },
+    "pooled": {
+     "trades": 1087,
+     "win": 0.5041,
+     "net": -85615,
+     "net_1x": -71236,
+     "max_dd": 119095,
+     "worst_month": [
+      "2022-01",
+      -34754
+     ],
+     "kept_share": 0.3705
+    },
+    "p_vs_none": 0.0095,
+    "status": {
+     "none": 1847,
+     "squeeze": 1087
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3_m2.5": {
+    "2021": {
+     "trades": 42,
+     "win": 0.5476,
+     "net": 1604,
+     "net_1x": 2174,
+     "max_dd": 15882,
+     "kept_share": 0.19
+    },
+    "2022": {
+     "trades": 266,
+     "win": 0.5602,
+     "net": -6139,
+     "net_1x": -1861,
+     "max_dd": 49022,
+     "kept_share": 0.2249
+    },
+    "2023": {
+     "trades": 163,
+     "win": 0.5215,
+     "net": 37438,
+     "net_1x": 39191,
+     "max_dd": 33576,
+     "kept_share": 0.2245
+    },
+    "2024": {
+     "trades": 252,
+     "win": 0.4325,
+     "net": -38107,
+     "net_1x": -35475,
+     "max_dd": 44810,
+     "kept_share": 0.3134
+    },
+    "pooled": {
+     "trades": 723,
+     "win": 0.5062,
+     "net": -5204,
+     "net_1x": 4029,
+     "max_dd": 58826,
+     "worst_month": [
+      "2024-01",
+      -15126
+     ],
+     "kept_share": 0.2464
+    },
+    "p_vs_none": 0.0028,
+    "status": {
+     "none": 2211,
+     "squeeze": 723
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   }
+  },
+  "LIQK75": {
+   "none": {
+    "2021": {
+     "trades": 76,
+     "win": 0.5658,
+     "net": 3366,
+     "net_1x": 4599,
+     "max_dd": 7206,
+     "kept_share": 1.0
+    },
+    "2022": {
+     "trades": 272,
+     "win": 0.5368,
+     "net": -20286,
+     "net_1x": -15792,
+     "max_dd": 35123,
+     "kept_share": 1.0
+    },
+    "2023": {
+     "trades": 388,
+     "win": 0.4845,
+     "net": -16156,
+     "net_1x": -11574,
+     "max_dd": 41828,
+     "kept_share": 1.0
+    },
+    "2024": {
+     "trades": 492,
+     "win": 0.563,
+     "net": -22973,
+     "net_1x": -15991,
+     "max_dd": 45399,
+     "kept_share": 1.0
+    },
+    "pooled": {
+     "trades": 1228,
+     "win": 0.5326,
+     "net": -56048,
+     "net_1x": -38758,
+     "max_dd": 80789,
+     "worst_month": [
+      "2024-04",
+      -14020
+     ],
+     "kept_share": 1.0
+    }
+   },
+   "F1": {
+    "2021": {
+     "trades": 30,
+     "win": 0.4667,
+     "net": -3349,
+     "net_1x": -2886,
+     "max_dd": 5421,
+     "kept_share": 0.3947
+    },
+    "2022": {
+     "trades": 108,
+     "win": 0.5278,
+     "net": -2804,
+     "net_1x": -934,
+     "max_dd": 11470,
+     "kept_share": 0.3971
+    },
+    "2023": {
+     "trades": 165,
+     "win": 0.4182,
+     "net": -22933,
+     "net_1x": -21124,
+     "max_dd": 33382,
+     "kept_share": 0.4253
+    },
+    "2024": {
+     "trades": 196,
+     "win": 0.5357,
+     "net": -18521,
+     "net_1x": -15953,
+     "max_dd": 25547,
+     "kept_share": 0.3984
+    },
+    "pooled": {
+     "trades": 499,
+     "win": 0.491,
+     "net": -47607,
+     "net_1x": -40898,
+     "max_dd": 55585,
+     "worst_month": [
+      "2022-05",
+      -8247
+     ],
+     "kept_share": 0.4064
+    },
+    "p_vs_none": 0.41616,
+    "status": {
+     "missing": 2,
+     "none": 729,
+     "squeeze": 497
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F1_X10": {
+    "2021": {
+     "trades": 20,
+     "win": 0.5,
+     "net": -3960,
+     "net_1x": -3646,
+     "max_dd": 5464,
+     "kept_share": 0.2632
+    },
+    "2022": {
+     "trades": 65,
+     "win": 0.5231,
+     "net": 700,
+     "net_1x": 1802,
+     "max_dd": 4232,
+     "kept_share": 0.239
+    },
+    "2023": {
+     "trades": 118,
+     "win": 0.4237,
+     "net": -15171,
+     "net_1x": -13873,
+     "max_dd": 26873,
+     "kept_share": 0.3041
+    },
+    "2024": {
+     "trades": 134,
+     "win": 0.5448,
+     "net": -12396,
+     "net_1x": -10625,
+     "max_dd": 15936,
+     "kept_share": 0.2724
+    },
+    "pooled": {
+     "trades": 337,
+     "win": 0.4955,
+     "net": -30828,
+     "net_1x": -26341,
+     "max_dd": 36923,
+     "worst_month": [
+      "2024-11",
+      -8115
+     ],
+     "kept_share": 0.2744
+    },
+    "p_vs_none": 0.26807,
+    "status": {
+     "missing": 2,
+     "none": 891,
+     "squeeze": 335
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F1_X30": {
+    "2021": {
+     "trades": 36,
+     "win": 0.5278,
+     "net": 1301,
+     "net_1x": 1868,
+     "max_dd": 5357,
+     "kept_share": 0.4737
+    },
+    "2022": {
+     "trades": 143,
+     "win": 0.5594,
+     "net": 2319,
+     "net_1x": 4778,
+     "max_dd": 14536,
+     "kept_share": 0.5257
+    },
+    "2023": {
+     "trades": 205,
+     "win": 0.439,
+     "net": -21814,
+     "net_1x": -19497,
+     "max_dd": 37406,
+     "kept_share": 0.5284
+    },
+    "2024": {
+     "trades": 243,
+     "win": 0.5391,
+     "net": -24496,
+     "net_1x": -21287,
+     "max_dd": 32415,
+     "kept_share": 0.4939
+    },
+    "pooled": {
+     "trades": 627,
+     "win": 0.5104,
+     "net": -42691,
+     "net_1x": -34138,
+     "max_dd": 63573,
+     "worst_month": [
+      "2023-09",
+      -8021
+     ],
+     "kept_share": 0.5106
+    },
+    "p_vs_none": 0.35216,
+    "status": {
+     "missing": 2,
+     "none": 601,
+     "squeeze": 625
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F1_K3": {
+    "2021": {
+     "trades": 27,
+     "win": 0.4815,
+     "net": -3505,
+     "net_1x": -3084,
+     "max_dd": 5376,
+     "kept_share": 0.3553
+    },
+    "2022": {
+     "trades": 86,
+     "win": 0.5,
+     "net": -8098,
+     "net_1x": -6622,
+     "max_dd": 11862,
+     "kept_share": 0.3162
+    },
+    "2023": {
+     "trades": 139,
+     "win": 0.4245,
+     "net": -16730,
+     "net_1x": -15201,
+     "max_dd": 27586,
+     "kept_share": 0.3582
+    },
+    "2024": {
+     "trades": 166,
+     "win": 0.5422,
+     "net": -13675,
+     "net_1x": -11532,
+     "max_dd": 24279,
+     "kept_share": 0.3374
+    },
+    "pooled": {
+     "trades": 418,
+     "win": 0.4904,
+     "net": -42008,
+     "net_1x": -36438,
+     "max_dd": 51034,
+     "worst_month": [
+      "2022-05",
+      -8264
+     ],
+     "kept_share": 0.3404
+    },
+    "p_vs_none": 0.36516,
+    "status": {
+     "missing": 2,
+     "none": 810,
+     "squeeze": 416
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F1_K12": {
+    "2021": {
+     "trades": 38,
+     "win": 0.5526,
+     "net": 3162,
+     "net_1x": 3748,
+     "max_dd": 3025,
+     "kept_share": 0.5
+    },
+    "2022": {
+     "trades": 131,
+     "win": 0.5191,
+     "net": -7365,
+     "net_1x": -5140,
+     "max_dd": 15610,
+     "kept_share": 0.4816
+    },
+    "2023": {
+     "trades": 212,
+     "win": 0.4151,
+     "net": -21746,
+     "net_1x": -19336,
+     "max_dd": 35575,
+     "kept_share": 0.5464
+    },
+    "2024": {
+     "trades": 248,
+     "win": 0.5726,
+     "net": -3154,
+     "net_1x": 266,
+     "max_dd": 18659,
+     "kept_share": 0.5041
+    },
+    "pooled": {
+     "trades": 629,
+     "win": 0.5072,
+     "net": -29104,
+     "net_1x": -20461,
+     "max_dd": 48458,
+     "worst_month": [
+      "2022-05",
+      -9997
+     ],
+     "kept_share": 0.5122
+    },
+    "p_vs_none": 0.19548,
+    "status": {
+     "missing": 2,
+     "none": 599,
+     "squeeze": 627
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F1_L15": {
+    "2021": {
+     "trades": 30,
+     "win": 0.5,
+     "net": -2685,
+     "net_1x": -2202,
+     "max_dd": 5312,
+     "kept_share": 0.3947
+    },
+    "2022": {
+     "trades": 107,
+     "win": 0.5234,
+     "net": -3065,
+     "net_1x": -1308,
+     "max_dd": 10691,
+     "kept_share": 0.3934
+    },
+    "2023": {
+     "trades": 165,
+     "win": 0.4303,
+     "net": -21423,
+     "net_1x": -19582,
+     "max_dd": 33100,
+     "kept_share": 0.4253
+    },
+    "2024": {
+     "trades": 201,
+     "win": 0.5423,
+     "net": -17832,
+     "net_1x": -15171,
+     "max_dd": 27581,
+     "kept_share": 0.4085
+    },
+    "pooled": {
+     "trades": 503,
+     "win": 0.499,
+     "net": -45004,
+     "net_1x": -38264,
+     "max_dd": 53352,
+     "worst_month": [
+      "2023-02",
+      -8234
+     ],
+     "kept_share": 0.4096
+    },
+    "p_vs_none": 0.38916,
+    "status": {
+     "missing": 2,
+     "none": 725,
+     "squeeze": 501
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F1_L30": {
+    "2021": {
+     "trades": 36,
+     "win": 0.4444,
+     "net": -2809,
+     "net_1x": -2279,
+     "max_dd": 5233,
+     "kept_share": 0.4737
+    },
+    "2022": {
+     "trades": 104,
+     "win": 0.5,
+     "net": -3983,
+     "net_1x": -2181,
+     "max_dd": 6828,
+     "kept_share": 0.3824
+    },
+    "2023": {
+     "trades": 168,
+     "win": 0.3929,
+     "net": -35809,
+     "net_1x": -33936,
+     "max_dd": 40423,
+     "kept_share": 0.433
+    },
+    "2024": {
+     "trades": 191,
+     "win": 0.5759,
+     "net": -12135,
+     "net_1x": -9522,
+     "max_dd": 23227,
+     "kept_share": 0.3882
+    },
+    "pooled": {
+     "trades": 499,
+     "win": 0.489,
+     "net": -54737,
+     "net_1x": -47919,
+     "max_dd": 63797,
+     "worst_month": [
+      "2024-11",
+      -8275
+     ],
+     "kept_share": 0.4064
+    },
+    "p_vs_none": 0.48955,
+    "status": {
+     "missing": 2,
+     "none": 729,
+     "squeeze": 497
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F1_m1.5": {
+    "2021": {
+     "trades": 30,
+     "win": 0.4667,
+     "net": -3349,
+     "net_1x": -2886,
+     "max_dd": 5421,
+     "kept_share": 0.3947
+    },
+    "2022": {
+     "trades": 108,
+     "win": 0.5278,
+     "net": -2804,
+     "net_1x": -934,
+     "max_dd": 11470,
+     "kept_share": 0.3971
+    },
+    "2023": {
+     "trades": 165,
+     "win": 0.4182,
+     "net": -22933,
+     "net_1x": -21124,
+     "max_dd": 33382,
+     "kept_share": 0.4253
+    },
+    "2024": {
+     "trades": 196,
+     "win": 0.5357,
+     "net": -18521,
+     "net_1x": -15953,
+     "max_dd": 25547,
+     "kept_share": 0.3984
+    },
+    "pooled": {
+     "trades": 499,
+     "win": 0.491,
+     "net": -47607,
+     "net_1x": -40898,
+     "max_dd": 55585,
+     "worst_month": [
+      "2022-05",
+      -8247
+     ],
+     "kept_share": 0.4064
+    },
+    "p_vs_none": 0.41616,
+    "status": {
+     "missing": 2,
+     "none": 729,
+     "squeeze": 497
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F1_m2.5": {
+    "2021": {
+     "trades": 30,
+     "win": 0.4667,
+     "net": -3349,
+     "net_1x": -2886,
+     "max_dd": 5421,
+     "kept_share": 0.3947
+    },
+    "2022": {
+     "trades": 108,
+     "win": 0.5278,
+     "net": -2804,
+     "net_1x": -934,
+     "max_dd": 11470,
+     "kept_share": 0.3971
+    },
+    "2023": {
+     "trades": 165,
+     "win": 0.4182,
+     "net": -22933,
+     "net_1x": -21124,
+     "max_dd": 33382,
+     "kept_share": 0.4253
+    },
+    "2024": {
+     "trades": 196,
+     "win": 0.5357,
+     "net": -18521,
+     "net_1x": -15953,
+     "max_dd": 25547,
+     "kept_share": 0.3984
+    },
+    "pooled": {
+     "trades": 499,
+     "win": 0.491,
+     "net": -47607,
+     "net_1x": -40898,
+     "max_dd": 55585,
+     "worst_month": [
+      "2022-05",
+      -8247
+     ],
+     "kept_share": 0.4064
+    },
+    "p_vs_none": 0.41616,
+    "status": {
+     "missing": 2,
+     "none": 729,
+     "squeeze": 497
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F2": {
+    "2021": {
+     "trades": 48,
+     "win": 0.625,
+     "net": 7499,
+     "net_1x": 8292,
+     "max_dd": 5095,
+     "kept_share": 0.6316
+    },
+    "2022": {
+     "trades": 164,
+     "win": 0.5427,
+     "net": -17482,
+     "net_1x": -14858,
+     "max_dd": 27470,
+     "kept_share": 0.6029
+    },
+    "2023": {
+     "trades": 223,
+     "win": 0.5336,
+     "net": 6776,
+     "net_1x": 9550,
+     "max_dd": 16129,
+     "kept_share": 0.5747
+    },
+    "2024": {
+     "trades": 296,
+     "win": 0.5811,
+     "net": -4452,
+     "net_1x": -38,
+     "max_dd": 27628,
+     "kept_share": 0.6016
+    },
+    "pooled": {
+     "trades": 731,
+     "win": 0.5609,
+     "net": -7659,
+     "net_1x": 2946,
+     "max_dd": 33470,
+     "worst_month": [
+      "2024-04",
+      -12919
+     ],
+     "kept_share": 0.5953
+    },
+    "p_vs_none": 0.0192,
+    "status": {
+     "missing": 2,
+     "none": 729,
+     "squeeze": 497
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2_X10": {
+    "2021": {
+     "trades": 58,
+     "win": 0.5862,
+     "net": 8110,
+     "net_1x": 9051,
+     "max_dd": 6064,
+     "kept_share": 0.7632
+    },
+    "2022": {
+     "trades": 207,
+     "win": 0.5411,
+     "net": -20986,
+     "net_1x": -17595,
+     "max_dd": 33203,
+     "kept_share": 0.761
+    },
+    "2023": {
+     "trades": 270,
+     "win": 0.5111,
+     "net": -985,
+     "net_1x": 2299,
+     "max_dd": 24696,
+     "kept_share": 0.6959
+    },
+    "2024": {
+     "trades": 358,
+     "win": 0.5698,
+     "net": -10576,
+     "net_1x": -5366,
+     "max_dd": 35455,
+     "kept_share": 0.7276
+    },
+    "pooled": {
+     "trades": 893,
+     "win": 0.5465,
+     "net": -24437,
+     "net_1x": -11611,
+     "max_dd": 55196,
+     "worst_month": [
+      "2024-04",
+      -13424
+     ],
+     "kept_share": 0.7272
+    },
+    "p_vs_none": 0.05199,
+    "status": {
+     "missing": 2,
+     "none": 891,
+     "squeeze": 335
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F2_X30": {
+    "2021": {
+     "trades": 42,
+     "win": 0.5952,
+     "net": 2849,
+     "net_1x": 3538,
+     "max_dd": 5837,
+     "kept_share": 0.5526
+    },
+    "2022": {
+     "trades": 129,
+     "win": 0.5116,
+     "net": -22604,
+     "net_1x": -20570,
+     "max_dd": 30339,
+     "kept_share": 0.4743
+    },
+    "2023": {
+     "trades": 183,
+     "win": 0.5355,
+     "net": 5658,
+     "net_1x": 7923,
+     "max_dd": 13240,
+     "kept_share": 0.4716
+    },
+    "2024": {
+     "trades": 249,
+     "win": 0.5863,
+     "net": 1523,
+     "net_1x": 5296,
+     "max_dd": 21732,
+     "kept_share": 0.5061
+    },
+    "pooled": {
+     "trades": 603,
+     "win": 0.5556,
+     "net": -12575,
+     "net_1x": -3814,
+     "max_dd": 32931,
+     "worst_month": [
+      "2022-04",
+      -8281
+     ],
+     "kept_share": 0.491
+    },
+    "p_vs_none": 0.0494,
+    "status": {
+     "missing": 2,
+     "none": 601,
+     "squeeze": 625
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F2_K3": {
+    "2021": {
+     "trades": 51,
+     "win": 0.6078,
+     "net": 7655,
+     "net_1x": 8489,
+     "max_dd": 4902,
+     "kept_share": 0.6711
+    },
+    "2022": {
+     "trades": 186,
+     "win": 0.5538,
+     "net": -12187,
+     "net_1x": -9170,
+     "max_dd": 26657,
+     "kept_share": 0.6838
+    },
+    "2023": {
+     "trades": 249,
+     "win": 0.5181,
+     "net": 574,
+     "net_1x": 3627,
+     "max_dd": 23351,
+     "kept_share": 0.6418
+    },
+    "2024": {
+     "trades": 326,
+     "win": 0.5736,
+     "net": -9298,
+     "net_1x": -4459,
+     "max_dd": 30271,
+     "kept_share": 0.6626
+    },
+    "pooled": {
+     "trades": 812,
+     "win": 0.5542,
+     "net": -13257,
+     "net_1x": -1514,
+     "max_dd": 37469,
+     "worst_month": [
+      "2024-04",
+      -13079
+     ],
+     "kept_share": 0.6612
+    },
+    "p_vs_none": 0.0241,
+    "status": {
+     "missing": 2,
+     "none": 810,
+     "squeeze": 416
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2_K12": {
+    "2021": {
+     "trades": 40,
+     "win": 0.575,
+     "net": 987,
+     "net_1x": 1658,
+     "max_dd": 5852,
+     "kept_share": 0.5263
+    },
+    "2022": {
+     "trades": 141,
+     "win": 0.5532,
+     "net": -12920,
+     "net_1x": -10653,
+     "max_dd": 24973,
+     "kept_share": 0.5184
+    },
+    "2023": {
+     "trades": 176,
+     "win": 0.5682,
+     "net": 5590,
+     "net_1x": 7762,
+     "max_dd": 10891,
+     "kept_share": 0.4536
+    },
+    "2024": {
+     "trades": 244,
+     "win": 0.5533,
+     "net": -19818,
+     "net_1x": -16257,
+     "max_dd": 38223,
+     "kept_share": 0.4959
+    },
+    "pooled": {
+     "trades": 601,
+     "win": 0.5591,
+     "net": -26162,
+     "net_1x": -17491,
+     "max_dd": 42195,
+     "worst_month": [
+      "2024-04",
+      -10229
+     ],
+     "kept_share": 0.4894
+    },
+    "p_vs_none": 0.16408,
+    "status": {
+     "missing": 2,
+     "none": 599,
+     "squeeze": 627
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F2_L15": {
+    "2021": {
+     "trades": 48,
+     "win": 0.6042,
+     "net": 6834,
+     "net_1x": 7608,
+     "max_dd": 4902,
+     "kept_share": 0.6316
+    },
+    "2022": {
+     "trades": 165,
+     "win": 0.5455,
+     "net": -17221,
+     "net_1x": -14485,
+     "max_dd": 30553,
+     "kept_share": 0.6066
+    },
+    "2023": {
+     "trades": 223,
+     "win": 0.5247,
+     "net": 5266,
+     "net_1x": 8008,
+     "max_dd": 24539,
+     "kept_share": 0.5747
+    },
+    "2024": {
+     "trades": 291,
+     "win": 0.5773,
+     "net": -5141,
+     "net_1x": -820,
+     "max_dd": 27512,
+     "kept_share": 0.5915
+    },
+    "pooled": {
+     "trades": 727,
+     "win": 0.5557,
+     "net": -10261,
+     "net_1x": 312,
+     "max_dd": 38156,
+     "worst_month": [
+      "2024-04",
+      -12721
+     ],
+     "kept_share": 0.592
+    },
+    "p_vs_none": 0.0311,
+    "status": {
+     "missing": 2,
+     "none": 725,
+     "squeeze": 501
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2_L30": {
+    "2021": {
+     "trades": 42,
+     "win": 0.6667,
+     "net": 6959,
+     "net_1x": 7685,
+     "max_dd": 3051,
+     "kept_share": 0.5526
+    },
+    "2022": {
+     "trades": 168,
+     "win": 0.5595,
+     "net": -16303,
+     "net_1x": -13611,
+     "max_dd": 32079,
+     "kept_share": 0.6176
+    },
+    "2023": {
+     "trades": 220,
+     "win": 0.5545,
+     "net": 19653,
+     "net_1x": 22362,
+     "max_dd": 13101,
+     "kept_share": 0.567
+    },
+    "2024": {
+     "trades": 301,
+     "win": 0.5548,
+     "net": -10837,
+     "net_1x": -6469,
+     "max_dd": 31917,
+     "kept_share": 0.6118
+    },
+    "pooled": {
+     "trades": 731,
+     "win": 0.5622,
+     "net": -528,
+     "net_1x": 9967,
+     "max_dd": 32079,
+     "worst_month": [
+      "2024-04",
+      -13443
+     ],
+     "kept_share": 0.5953
+    },
+    "p_vs_none": 0.0071,
+    "status": {
+     "missing": 2,
+     "none": 729,
+     "squeeze": 497
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2_m1.5": {
+    "2021": {
+     "trades": 48,
+     "win": 0.625,
+     "net": 7499,
+     "net_1x": 8292,
+     "max_dd": 5095,
+     "kept_share": 0.6316
+    },
+    "2022": {
+     "trades": 164,
+     "win": 0.5427,
+     "net": -17482,
+     "net_1x": -14858,
+     "max_dd": 27470,
+     "kept_share": 0.6029
+    },
+    "2023": {
+     "trades": 223,
+     "win": 0.5336,
+     "net": 6776,
+     "net_1x": 9550,
+     "max_dd": 16129,
+     "kept_share": 0.5747
+    },
+    "2024": {
+     "trades": 296,
+     "win": 0.5811,
+     "net": -4452,
+     "net_1x": -38,
+     "max_dd": 27628,
+     "kept_share": 0.6016
+    },
+    "pooled": {
+     "trades": 731,
+     "win": 0.5609,
+     "net": -7659,
+     "net_1x": 2946,
+     "max_dd": 33470,
+     "worst_month": [
+      "2024-04",
+      -12919
+     ],
+     "kept_share": 0.5953
+    },
+    "p_vs_none": 0.0192,
+    "status": {
+     "missing": 2,
+     "none": 729,
+     "squeeze": 497
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F2_m2.5": {
+    "2021": {
+     "trades": 48,
+     "win": 0.625,
+     "net": 7499,
+     "net_1x": 8292,
+     "max_dd": 5095,
+     "kept_share": 0.6316
+    },
+    "2022": {
+     "trades": 164,
+     "win": 0.5427,
+     "net": -17482,
+     "net_1x": -14858,
+     "max_dd": 27470,
+     "kept_share": 0.6029
+    },
+    "2023": {
+     "trades": 223,
+     "win": 0.5336,
+     "net": 6776,
+     "net_1x": 9550,
+     "max_dd": 16129,
+     "kept_share": 0.5747
+    },
+    "2024": {
+     "trades": 296,
+     "win": 0.5811,
+     "net": -4452,
+     "net_1x": -38,
+     "max_dd": 27628,
+     "kept_share": 0.6016
+    },
+    "pooled": {
+     "trades": 731,
+     "win": 0.5609,
+     "net": -7659,
+     "net_1x": 2946,
+     "max_dd": 33470,
+     "worst_month": [
+      "2024-04",
+      -12919
+     ],
+     "kept_share": 0.5953
+    },
+    "p_vs_none": 0.0192,
+    "status": {
+     "missing": 2,
+     "none": 729,
+     "squeeze": 497
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": true
+   },
+   "F3": {
+    "2021": {
+     "trades": 25,
+     "win": 0.48,
+     "net": -2190,
+     "net_1x": -1791,
+     "max_dd": 5421,
+     "kept_share": 0.3289
+    },
+    "2022": {
+     "trades": 85,
+     "win": 0.5294,
+     "net": -4283,
+     "net_1x": -2902,
+     "max_dd": 11922,
+     "kept_share": 0.3125
+    },
+    "2023": {
+     "trades": 143,
+     "win": 0.4406,
+     "net": -17408,
+     "net_1x": -15844,
+     "max_dd": 26474,
+     "kept_share": 0.3686
+    },
+    "2024": {
+     "trades": 165,
+     "win": 0.5455,
+     "net": -16348,
+     "net_1x": -14122,
+     "max_dd": 23602,
+     "kept_share": 0.3354
+    },
+    "pooled": {
+     "trades": 418,
+     "win": 0.5024,
+     "net": -40229,
+     "net_1x": -34658,
+     "max_dd": 47739,
+     "worst_month": [
+      "2024-11",
+      -7784
+     ],
+     "kept_share": 0.3404
+    },
+    "p_vs_none": 0.33847,
+    "status": {
+     "missing": 2,
+     "none": 810,
+     "squeeze": 416
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F3_X10": {
+    "2021": {
+     "trades": 17,
+     "win": 0.5294,
+     "net": -2422,
+     "net_1x": -2149,
+     "max_dd": 5464,
+     "kept_share": 0.2237
+    },
+    "2022": {
+     "trades": 53,
+     "win": 0.5283,
+     "net": 294,
+     "net_1x": 1146,
+     "max_dd": 5105,
+     "kept_share": 0.1949
+    },
+    "2023": {
+     "trades": 105,
+     "win": 0.4476,
+     "net": -9654,
+     "net_1x": -8514,
+     "max_dd": 21355,
+     "kept_share": 0.2706
+    },
+    "2024": {
+     "trades": 114,
+     "win": 0.5614,
+     "net": -9978,
+     "net_1x": -8413,
+     "max_dd": 14181,
+     "kept_share": 0.2317
+    },
+    "pooled": {
+     "trades": 289,
+     "win": 0.5121,
+     "net": -21759,
+     "net_1x": -17930,
+     "max_dd": 28987,
+     "worst_month": [
+      "2024-11",
+      -8518
+     ],
+     "kept_share": 0.2353
+    },
+    "p_vs_none": 0.19768,
+    "status": {
+     "missing": 2,
+     "none": 939,
+     "squeeze": 287
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F3_X30": {
+    "2021": {
+     "trades": 30,
+     "win": 0.5667,
+     "net": 2605,
+     "net_1x": 3075,
+     "max_dd": 5357,
+     "kept_share": 0.3947
+    },
+    "2022": {
+     "trades": 110,
+     "win": 0.5364,
+     "net": -3755,
+     "net_1x": -1946,
+     "max_dd": 16947,
+     "kept_share": 0.4044
+    },
+    "2023": {
+     "trades": 177,
+     "win": 0.452,
+     "net": -17242,
+     "net_1x": -15245,
+     "max_dd": 32754,
+     "kept_share": 0.4562
+    },
+    "2024": {
+     "trades": 202,
+     "win": 0.5545,
+     "net": -20526,
+     "net_1x": -17788,
+     "max_dd": 30115,
+     "kept_share": 0.4106
+    },
+    "pooled": {
+     "trades": 519,
+     "win": 0.5164,
+     "net": -38919,
+     "net_1x": -31904,
+     "max_dd": 57615,
+     "worst_month": [
+      "2023-09",
+      -8021
+     ],
+     "kept_share": 0.4226
+    },
+    "p_vs_none": 0.31667,
+    "status": {
+     "missing": 2,
+     "none": 709,
+     "squeeze": 517
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F3_K3": {
+    "2021": {
+     "trades": 23,
+     "win": 0.4783,
+     "net": -2381,
+     "net_1x": -2015,
+     "max_dd": 5376,
+     "kept_share": 0.3026
+    },
+    "2022": {
+     "trades": 71,
+     "win": 0.493,
+     "net": -6908,
+     "net_1x": -5732,
+     "max_dd": 10681,
+     "kept_share": 0.261
+    },
+    "2023": {
+     "trades": 122,
+     "win": 0.4426,
+     "net": -12277,
+     "net_1x": -10954,
+     "max_dd": 21734,
+     "kept_share": 0.3144
+    },
+    "2024": {
+     "trades": 141,
+     "win": 0.5674,
+     "net": -10031,
+     "net_1x": -8152,
+     "max_dd": 20864,
+     "kept_share": 0.2866
+    },
+    "pooled": {
+     "trades": 357,
+     "win": 0.5042,
+     "net": -31597,
+     "net_1x": -26853,
+     "max_dd": 41280,
+     "worst_month": [
+      "2024-11",
+      -8152
+     ],
+     "kept_share": 0.2907
+    },
+    "p_vs_none": 0.27057,
+    "status": {
+     "missing": 2,
+     "none": 871,
+     "squeeze": 355
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F3_K12": {
+    "2021": {
+     "trades": 31,
+     "win": 0.5484,
+     "net": 1631,
+     "net_1x": 2111,
+     "max_dd": 5059,
+     "kept_share": 0.4079
+    },
+    "2022": {
+     "trades": 102,
+     "win": 0.5196,
+     "net": -7464,
+     "net_1x": -5833,
+     "max_dd": 15086,
+     "kept_share": 0.375
+    },
+    "2023": {
+     "trades": 180,
+     "win": 0.4333,
+     "net": -16376,
+     "net_1x": -14328,
+     "max_dd": 30362,
+     "kept_share": 0.4639
+    },
+    "2024": {
+     "trades": 204,
+     "win": 0.5882,
+     "net": -1112,
+     "net_1x": 1787,
+     "max_dd": 16583,
+     "kept_share": 0.4146
+    },
+    "pooled": {
+     "trades": 517,
+     "win": 0.5184,
+     "net": -23322,
+     "net_1x": -16262,
+     "max_dd": 39841,
+     "worst_month": [
+      "2022-08",
+      -8837
+     ],
+     "kept_share": 0.421
+    },
+    "p_vs_none": 0.15768,
+    "status": {
+     "missing": 2,
+     "none": 711,
+     "squeeze": 515
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F3_L15": {
+    "2021": {
+     "trades": 25,
+     "win": 0.56,
+     "net": -666,
+     "net_1x": -276,
+     "max_dd": 5312,
+     "kept_share": 0.3289
+    },
+    "2022": {
+     "trades": 88,
+     "win": 0.5227,
+     "net": 282,
+     "net_1x": 1695,
+     "max_dd": 7327,
+     "kept_share": 0.3235
+    },
+    "2023": {
+     "trades": 132,
+     "win": 0.4773,
+     "net": -10555,
+     "net_1x": -9098,
+     "max_dd": 23798,
+     "kept_share": 0.3402
+    },
+    "2024": {
+     "trades": 170,
+     "win": 0.5706,
+     "net": -16982,
+     "net_1x": -14702,
+     "max_dd": 26862,
+     "kept_share": 0.3455
+    },
+    "pooled": {
+     "trades": 415,
+     "win": 0.5301,
+     "net": -27920,
+     "net_1x": -22381,
+     "max_dd": 41554,
+     "worst_month": [
+      "2024-11",
+      -9187
+     ],
+     "kept_share": 0.3379
+    },
+    "p_vs_none": 0.22438,
+    "status": {
+     "missing": 2,
+     "none": 813,
+     "squeeze": 413
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F3_L30": {
+    "2021": {
+     "trades": 28,
+     "win": 0.5,
+     "net": 2271,
+     "net_1x": 2681,
+     "max_dd": 2885,
+     "kept_share": 0.3684
+    },
+    "2022": {
+     "trades": 88,
+     "win": 0.5341,
+     "net": 282,
+     "net_1x": 1780,
+     "max_dd": 5886,
+     "kept_share": 0.3235
+    },
+    "2023": {
+     "trades": 140,
+     "win": 0.3857,
+     "net": -30921,
+     "net_1x": -29360,
+     "max_dd": 38730,
+     "kept_share": 0.3608
+    },
+    "2024": {
+     "trades": 150,
+     "win": 0.5933,
+     "net": -10390,
+     "net_1x": -8226,
+     "max_dd": 20814,
+     "kept_share": 0.3049
+    },
+    "pooled": {
+     "trades": 406,
+     "win": 0.5025,
+     "net": -38757,
+     "net_1x": -33125,
+     "max_dd": 56205,
+     "worst_month": [
+      "2023-09",
+      -8429
+     ],
+     "kept_share": 0.3306
+    },
+    "p_vs_none": 0.32527,
+    "status": {
+     "missing": 2,
+     "none": 822,
+     "squeeze": 404
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F3_m1.5": {
+    "2021": {
+     "trades": 28,
+     "win": 0.4286,
+     "net": -4172,
+     "net_1x": -3738,
+     "max_dd": 5421,
+     "kept_share": 0.3684
+    },
+    "2022": {
+     "trades": 107,
+     "win": 0.5234,
+     "net": -3187,
+     "net_1x": -1341,
+     "max_dd": 11853,
+     "kept_share": 0.3934
+    },
+    "2023": {
+     "trades": 164,
+     "win": 0.4207,
+     "net": -22233,
+     "net_1x": -20434,
+     "max_dd": 32682,
+     "kept_share": 0.4227
+    },
+    "2024": {
+     "trades": 192,
+     "win": 0.5417,
+     "net": -17561,
+     "net_1x": -15034,
+     "max_dd": 24934,
+     "kept_share": 0.3902
+    },
+    "pooled": {
+     "trades": 491,
+     "win": 0.4908,
+     "net": -47153,
+     "net_1x": -40547,
+     "max_dd": 54656,
+     "worst_month": [
+      "2022-05",
+      -8630
+     ],
+     "kept_share": 0.3998
+    },
+    "p_vs_none": 0.41146,
+    "status": {
+     "missing": 2,
+     "none": 737,
+     "squeeze": 489
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   },
+   "F3_m2.5": {
+    "2021": {
+     "trades": 18,
+     "win": 0.5556,
+     "net": 2675,
+     "net_1x": 2959,
+     "max_dd": 1839,
+     "kept_share": 0.2368
+    },
+    "2022": {
+     "trades": 61,
+     "win": 0.5738,
+     "net": -1668,
+     "net_1x": -641,
+     "max_dd": 12122,
+     "kept_share": 0.2243
+    },
+    "2023": {
+     "trades": 101,
+     "win": 0.4455,
+     "net": -11120,
+     "net_1x": -10006,
+     "max_dd": 25509,
+     "kept_share": 0.2603
+    },
+    "2024": {
+     "trades": 136,
+     "win": 0.5809,
+     "net": -12264,
+     "net_1x": -10426,
+     "max_dd": 21486,
+     "kept_share": 0.2764
+    },
+    "pooled": {
+     "trades": 316,
+     "win": 0.5348,
+     "net": -22377,
+     "net_1x": -18114,
+     "max_dd": 39867,
+     "worst_month": [
+      "2023-08",
+      -7324
+     ],
+     "kept_share": 0.2573
+    },
+    "p_vs_none": 0.18888,
+    "status": {
+     "missing": 2,
+     "none": 912,
+     "squeeze": 314
+    },
+    "beats_none_pooled": true,
+    "beats_none_every_year": false
+   }
+  }
+ },
+ "missing": {}
+}

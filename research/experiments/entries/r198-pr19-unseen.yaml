@@ -1,0 +1,44 @@
+id: r198-pr19-unseen
+title: 'R198: PR 19''s R72 and Liquidity 15+5 rules (with and without the FK gates, and the combined PR 19 sizing) on
+  2021-2023, the years never used to choose them'
+family: patterns-indicators
+date: '2026-11-29'
+doc: research/hunt/r198_pr19_unseen/results/tables.md
+hypothesis: PR 19's filters (straddle_vs_0920 > 0, break strength >= 0.50, opposing wick < 0.35, FK semi-vol / Parkinson
+  gates) and its HybridBudgetSizing, chosen on Jul 2024 - Oct 2026 (R196 in sample 62-75% wins), keep net > 0 at 2x, day-t
+  >= 2 and their win rate within 10 points on unseen 2021-2023
+data_version: Drive lake index_1m and options_rolling_1m (WEEK = nearest expiry) 2021-2023, copied 29 Nov 2026 to
+  ~/.cache/iraalgo/r198_lake (NIFTY hard-linked from R197's copy); R29 tables, straddle and IV grids built with R196's code
+  in ~/.cache/iraalgo/r198
+period:
+  design: none fitted here; R196's thresholds frozen (chosen on Jul 2024 - Oct 2026)
+  holdout: 2021-2023 (options from Aug 2021; SENSEX options from May 2023), read once (results/UNSEEN_READ)
+instruments:
+- NIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index. R72: the five indices'' 5-minute Donchian-20 breadth break (4 of 5; BANKNIFTY votes, not
+  traded); Liquidity: pool-on-swing break on each book''s index candles. Filters on the index bar (wick, break strength) and
+  the option chain (ATM straddle vs 09:20, ATM IV for the FK gates)'
+model_or_rule: ATM option at the next minute's open, R29 X1 exit (-30% stop, Rs 1,000 lock, 60 min); R72 slot models MS /
+  S1 / B2; Liquidity one position Rs 56k; combos under PR 19's B2-50k Asym sizing (r196combine functions)
+settings: research/hunt/r198_pr19_unseen/r198cfg.py
+prereg: research/hunt/r198_pr19_unseen/PREREG.md
+variants_tried: 9
+results:
+  summary: '2021-2023, 1 lot, dated charges: R72 B2x 376 tr, 51.1% win (in sample 62.0%), -Rs 29,286 (2x -Rs 32,294), PF
+    0.85, day-t(2x) -0.91; D 177 tr 48.6% -Rs 20,537; F1 224 tr 50.0% -Rs 30,310; F1s 185 tr 46.5% -Rs 41,306; FD 107 tr
+    43.0% -Rs 26,764; Liq A 107 tr 44.9% (in sample 69.6%) -Rs 7,713; Liq FK 58 tr 44.8% (74.7%) +Rs 755 (2x +Rs 430), t
+    0.04; PR19 combo sized 268 tr 47.0% -Rs 97,797; PR19+FK sized 159 tr 43.4% -Rs 68,371. 0 of 9 pass; BH q 0.95. Post hoc:
+    at today''s lots wins rise 3-7 pts (R72 F1 55.2%, Liq FK 51.7%), still far from 70%; without FINNIFTY 2021 R72 B2x is
+    still -Rs 6,083 at 2x.'
+  costs: R29 fills (Fills liq), Costs dated (STT 0.05% to Mar 2023, then 0.0625%), 1 lot at the dated lot; 2x half-spread
+    reported; app-rate nets kept as a sensitivity (moves totals < Rs 1,100)
+holdout_read: true
+verdict: rejected
+notes: The first genuinely out-of-sample test of PR 19's filters. The FK variants' 70-78% win rates do not hold (43-50%
+  unseen). Caveats - 2021 is Aug-Dec only; SENSEX options only from May 2023, MIDCPNIFTY options thin in 2022, FINNIFTY thin
+  in 2021-22 (bad prints); R29 mined X1 on 2021-2022, so X1 itself is not unseen (a bias toward passing). Nothing in the
+  app changes.

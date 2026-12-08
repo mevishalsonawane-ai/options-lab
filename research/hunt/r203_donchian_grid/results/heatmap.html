@@ -1,0 +1,1103 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>R203 Donchian grid</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#191919;margin:24px;max-width:1180px}
+h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:28px 0 6px} h3{font-size:14px;margin:14px 0 6px;color:#333}
+p,li{font-size:14px;line-height:1.5;color:#333} .note{color:#666;font-size:13px}
+.grid{display:flex;flex-wrap:wrap;gap:22px}
+table.heat{border-collapse:separate;border-spacing:2px;font-size:12px}
+table.heat th{font-weight:600;color:#666;padding:4px 6px;text-align:center}
+table.heat td{width:64px;height:34px;text-align:center;font-variant-numeric:tabular-nums;border-radius:4px;cursor:default}
+table.heat td.app{outline:3px solid #191919;outline-offset:-3px}
+table.list{border-collapse:collapse;font-size:12px;margin-top:6px}
+table.list th,table.list td{border-bottom:1px solid #e6e6e6;padding:4px 8px;text-align:left}
+table.list td.num{text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;align-items:center;gap:8px;font-size:12px;color:#666;margin:6px 0}
+.bar{width:220px;height:12px;border-radius:3px;background:linear-gradient(90deg,#c02b2c,#efefef,#1a5cb0)}
+#tip{position:fixed;pointer-events:none;background:#fff;border:1px solid #ccc;border-radius:6px;padding:6px 9px;
+font-size:12px;white-space:pre;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;color:#191919}
+</style></head><body><div id='tip'></div><h1>R203: Donchian across timeframes and lookbacks</h1><p class='note'>Research only, nothing in the app changes. Signal: the index's own bars of TF minutes; a close beyond the previous N bars' high / low buys the 1-ITM option. One open trade per index, at most 2 a side a day, entries 09:20 - 15:10, never on the index's expiry day, five indices, 1 lot. Nets are rupees at twice the half-spread (2x) with dated charges, R29's engine. Design = Aug 2021 - Dec 2024; confirm = 2025. The outlined cell is the app's own R51 (5 minutes, N 20). Hover a cell for trades, win % and day t.</p><h2>Design (Aug 2021 - Dec 2024) net at 2x</h2><div class='legend'><span>loss Rs -1,063,762</span><div class='bar'></div><span>profit Rs 1,063,762</span><span>(gray = about zero; one scale for the three maps)</span></div><div class='grid'><div><h3>OWN: R51&#x27;s own -15% stop / +30% target / 30 minutes</h3><table class='heat'><tr><th class='corner'>TF \ N</th><th>10</th><th>15</th><th>20</th><th>30</th><th>40</th><th>55</th></tr><tr><th>1 min</th><td style='background:#c02b2c;color:#ffffff' data-tip='TF 1 min, N 10, OWN (design, 2x, 1-ITM)
+net Rs -1,063,762
+trades 9531
+win 38.14%
+day t -7.563
+max drawdown Rs 1,078,399'>-1,064k</td><td style='background:#c12e2f;color:#ffffff' data-tip='TF 1 min, N 15, OWN (design, 2x, 1-ITM)
+net Rs -1,033,309
+trades 9527
+win 38.49%
+day t -7.148
+max drawdown Rs 1,046,217'>-1,033k</td><td style='background:#c02d2e;color:#ffffff' data-tip='TF 1 min, N 20, OWN (design, 2x, 1-ITM)
+net Rs -1,048,391
+trades 9520
+win 38.55%
+day t -7.141
+max drawdown Rs 1,064,282'>-1,048k</td><td style='background:#c33637;color:#ffffff' data-tip='TF 1 min, N 30, OWN (design, 2x, 1-ITM)
+net Rs -965,432
+trades 9464
+win 38.32%
+day t -6.494
+max drawdown Rs 986,140'>-965k</td><td style='background:#c53f40;color:#ffffff' data-tip='TF 1 min, N 40, OWN (design, 2x, 1-ITM)
+net Rs -886,458
+trades 9322
+win 38.49%
+day t -6.209
+max drawdown Rs 912,473'>-886k</td><td style='background:#c74849;color:#ffffff' data-tip='TF 1 min, N 55, OWN (design, 2x, 1-ITM)
+net Rs -811,959
+trades 8943
+win 38.53%
+day t -5.721
+max drawdown Rs 822,442'>-812k</td></tr><tr><th>3 min</th><td style='background:#c43a3b;color:#ffffff' data-tip='TF 3 min, N 10, OWN (design, 2x, 1-ITM)
+net Rs -930,484
+trades 9328
+win 38.81%
+day t -6.394
+max drawdown Rs 966,075'>-930k</td><td style='background:#c74748;color:#ffffff' data-tip='TF 3 min, N 15, OWN (design, 2x, 1-ITM)
+net Rs -824,383
+trades 8910
+win 38.7%
+day t -6.004
+max drawdown Rs 879,623'>-824k</td><td style='background:#ca5455;color:#ffffff' data-tip='TF 3 min, N 20, OWN (design, 2x, 1-ITM)
+net Rs -721,314
+trades 8414
+win 39.1%
+day t -5.314
+max drawdown Rs 767,491'>-721k</td><td style='background:#cf6b6c;color:#ffffff' data-tip='TF 3 min, N 30, OWN (design, 2x, 1-ITM)
+net Rs -550,622
+trades 7501
+win 39.39%
+day t -4.422
+max drawdown Rs 588,612'>-551k</td><td style='background:#d27778;color:#ffffff' data-tip='TF 3 min, N 40, OWN (design, 2x, 1-ITM)
+net Rs -469,564
+trades 6741
+win 39.34%
+day t -3.995
+max drawdown Rs 549,599'>-470k</td><td style='background:#d27576;color:#ffffff' data-tip='TF 3 min, N 55, OWN (design, 2x, 1-ITM)
+net Rs -481,283
+trades 5873
+win 39.35%
+day t -4.757
+max drawdown Rs 497,965'>-481k</td></tr><tr><th>5 min</th><td style='background:#c64445;color:#ffffff' data-tip='TF 5 min, N 10, OWN (design, 2x, 1-ITM)
+net Rs -849,960
+trades 8680
+win 38.62%
+day t -6.171
+max drawdown Rs 868,289'>-850k</td><td style='background:#cc5b5c;color:#ffffff' data-tip='TF 5 min, N 15, OWN (design, 2x, 1-ITM)
+net Rs -663,383
+trades 7939
+win 38.95%
+day t -5.048
+max drawdown Rs 697,327'>-663k</td><td class='app' style='background:#cd6363;color:#ffffff' data-tip='TF 5 min, N 20, OWN (design, 2x, 1-ITM)
+net Rs -608,771
+trades 7297
+win 38.99%
+day t -4.747
+max drawdown Rs 617,629'>-609k</td><td style='background:#cf6a6a;color:#ffffff' data-tip='TF 5 min, N 30, OWN (design, 2x, 1-ITM)
+net Rs -559,140
+trades 6303
+win 39.3%
+day t -4.822
+max drawdown Rs 579,115'>-559k</td><td style='background:#d17071;color:#ffffff' data-tip='TF 5 min, N 40, OWN (design, 2x, 1-ITM)
+net Rs -515,824
+trades 5603
+win 39.57%
+day t -4.644
+max drawdown Rs 532,749'>-516k</td><td style='background:#d47f80;color:#191919' data-tip='TF 5 min, N 55, OWN (design, 2x, 1-ITM)
+net Rs -416,351
+trades 4814
+win 39.9%
+day t -3.966
+max drawdown Rs 419,958'>-416k</td></tr><tr><th>10 min</th><td style='background:#ca5657;color:#ffffff' data-tip='TF 10 min, N 10, OWN (design, 2x, 1-ITM)
+net Rs -703,137
+trades 6791
+win 38.98%
+day t -6.222
+max drawdown Rs 703,137'>-703k</td><td style='background:#cb5a5b;color:#ffffff' data-tip='TF 10 min, N 15, OWN (design, 2x, 1-ITM)
+net Rs -674,946
+trades 5821
+win 38.98%
+day t -6.224
+max drawdown Rs 685,948'>-675k</td><td style='background:#cb5b5c;color:#ffffff' data-tip='TF 10 min, N 20, OWN (design, 2x, 1-ITM)
+net Rs -666,860
+trades 5174
+win 38.94%
+day t -6.721
+max drawdown Rs 678,489'>-667k</td><td style='background:#d27475;color:#ffffff' data-tip='TF 10 min, N 30, OWN (design, 2x, 1-ITM)
+net Rs -487,722
+trades 4183
+win 39.35%
+day t -5.414
+max drawdown Rs 499,181'>-488k</td><td style='background:#d58383;color:#191919' data-tip='TF 10 min, N 40, OWN (design, 2x, 1-ITM)
+net Rs -395,566
+trades 3570
+win 39.83%
+day t -4.817
+max drawdown Rs 405,497'>-396k</td><td style='background:#d78b8c;color:#191919' data-tip='TF 10 min, N 55, OWN (design, 2x, 1-ITM)
+net Rs -344,984
+trades 3099
+win 39.56%
+day t -4.634
+max drawdown Rs 347,018'>-345k</td></tr><tr><th>15 min</th><td style='background:#cb5859;color:#ffffff' data-tip='TF 15 min, N 10, OWN (design, 2x, 1-ITM)
+net Rs -686,410
+trades 5291
+win 37.84%
+day t -6.98
+max drawdown Rs 710,020'>-686k</td><td style='background:#ce6566;color:#ffffff' data-tip='TF 15 min, N 15, OWN (design, 2x, 1-ITM)
+net Rs -592,489
+trades 4424
+win 37.97%
+day t -6.614
+max drawdown Rs 613,621'>-592k</td><td style='background:#d37879;color:#ffffff' data-tip='TF 15 min, N 20, OWN (design, 2x, 1-ITM)
+net Rs -460,641
+trades 3792
+win 38.29%
+day t -5.779
+max drawdown Rs 474,509'>-461k</td><td style='background:#d99596;color:#191919' data-tip='TF 15 min, N 30, OWN (design, 2x, 1-ITM)
+net Rs -289,387
+trades 3128
+win 39.19%
+day t -3.972
+max drawdown Rs 303,404'>-289k</td><td style='background:#d78b8c;color:#191919' data-tip='TF 15 min, N 40, OWN (design, 2x, 1-ITM)
+net Rs -343,912
+trades 2752
+win 38.01%
+day t -4.948
+max drawdown Rs 354,955'>-344k</td><td style='background:#d88e8f;color:#191919' data-tip='TF 15 min, N 55, OWN (design, 2x, 1-ITM)
+net Rs -327,871
+trades 2340
+win 37.26%
+day t -5.17
+max drawdown Rs 333,385'>-328k</td></tr><tr><th>30 min</th><td style='background:#d7898a;color:#191919' data-tip='TF 30 min, N 10, OWN (design, 2x, 1-ITM)
+net Rs -357,461
+trades 3346
+win 39.09%
+day t -4.934
+max drawdown Rs 371,116'>-357k</td><td style='background:#db9d9d;color:#191919' data-tip='TF 30 min, N 15, OWN (design, 2x, 1-ITM)
+net Rs -248,991
+trades 2814
+win 39.62%
+day t -3.667
+max drawdown Rs 270,305'>-249k</td><td style='background:#da9697;color:#191919' data-tip='TF 30 min, N 20, OWN (design, 2x, 1-ITM)
+net Rs -284,643
+trades 2476
+win 38.33%
+day t -4.555
+max drawdown Rs 312,442'>-285k</td><td style='background:#da9797;color:#191919' data-tip='TF 30 min, N 30, OWN (design, 2x, 1-ITM)
+net Rs -281,968
+trades 2044
+win 37.92%
+day t -4.95
+max drawdown Rs 291,389'>-282k</td><td style='background:#dc9fa0;color:#191919' data-tip='TF 30 min, N 40, OWN (design, 2x, 1-ITM)
+net Rs -237,333
+trades 1768
+win 37.84%
+day t -4.63
+max drawdown Rs 251,996'>-237k</td><td style='background:#dfaaab;color:#191919' data-tip='TF 30 min, N 55, OWN (design, 2x, 1-ITM)
+net Rs -184,986
+trades 1505
+win 37.74%
+day t -4.116
+max drawdown Rs 196,910'>-185k</td></tr></table></div><div><h3>X4: a -40% stop and a 30-minute hold</h3><table class='heat'><tr><th class='corner'>TF \ N</th><th>10</th><th>15</th><th>20</th><th>30</th><th>40</th><th>55</th></tr><tr><th>1 min</th><td style='background:#c02d2e;color:#ffffff' data-tip='TF 1 min, N 10, X4 (design, 2x, 1-ITM)
+net Rs -1,046,148
+trades 9526
+win 38.88%
+day t -7.043
+max drawdown Rs 1,069,147'>-1,046k</td><td style='background:#c13031;color:#ffffff' data-tip='TF 1 min, N 15, X4 (design, 2x, 1-ITM)
+net Rs -1,020,925
+trades 9523
+win 39.59%
+day t -6.748
+max drawdown Rs 1,045,338'>-1,021k</td><td style='background:#c23233;color:#ffffff' data-tip='TF 1 min, N 20, X4 (design, 2x, 1-ITM)
+net Rs -998,599
+trades 9512
+win 39.46%
+day t -6.269
+max drawdown Rs 1,025,002'>-999k</td><td style='background:#c33637;color:#ffffff' data-tip='TF 1 min, N 30, X4 (design, 2x, 1-ITM)
+net Rs -966,731
+trades 9429
+win 39.23%
+day t -5.759
+max drawdown Rs 992,980'>-967k</td><td style='background:#c53f40;color:#ffffff' data-tip='TF 1 min, N 40, X4 (design, 2x, 1-ITM)
+net Rs -885,521
+trades 9262
+win 39.22%
+day t -5.292
+max drawdown Rs 923,112'>-886k</td><td style='background:#c54040;color:#ffffff' data-tip='TF 1 min, N 55, X4 (design, 2x, 1-ITM)
+net Rs -884,075
+trades 8861
+win 39.09%
+day t -5.263
+max drawdown Rs 913,268'>-884k</td></tr><tr><th>3 min</th><td style='background:#c43b3c;color:#ffffff' data-tip='TF 3 min, N 10, X4 (design, 2x, 1-ITM)
+net Rs -920,955
+trades 9275
+win 39.5%
+day t -5.256
+max drawdown Rs 967,910'>-921k</td><td style='background:#c84b4b;color:#ffffff' data-tip='TF 3 min, N 15, X4 (design, 2x, 1-ITM)
+net Rs -793,576
+trades 8814
+win 39.62%
+day t -4.881
+max drawdown Rs 850,049'>-794k</td><td style='background:#c95051;color:#ffffff' data-tip='TF 3 min, N 20, X4 (design, 2x, 1-ITM)
+net Rs -747,240
+trades 8315
+win 39.78%
+day t -4.58
+max drawdown Rs 793,012'>-747k</td><td style='background:#cf6a6a;color:#ffffff' data-tip='TF 3 min, N 30, X4 (design, 2x, 1-ITM)
+net Rs -559,182
+trades 7373
+win 40.5%
+day t -3.78
+max drawdown Rs 615,942'>-559k</td><td style='background:#d17474;color:#ffffff' data-tip='TF 3 min, N 40, X4 (design, 2x, 1-ITM)
+net Rs -491,264
+trades 6600
+win 40.76%
+day t -3.446
+max drawdown Rs 556,502'>-491k</td><td style='background:#d27576;color:#ffffff' data-tip='TF 3 min, N 55, X4 (design, 2x, 1-ITM)
+net Rs -479,422
+trades 5727
+win 41.12%
+day t -3.699
+max drawdown Rs 523,372'>-479k</td></tr><tr><th>5 min</th><td style='background:#c43d3e;color:#ffffff' data-tip='TF 5 min, N 10, X4 (design, 2x, 1-ITM)
+net Rs -901,955
+trades 8573
+win 39.76%
+day t -5.151
+max drawdown Rs 952,785'>-902k</td><td style='background:#cc5b5c;color:#ffffff' data-tip='TF 5 min, N 15, X4 (design, 2x, 1-ITM)
+net Rs -663,638
+trades 7829
+win 40.27%
+day t -3.914
+max drawdown Rs 724,026'>-664k</td><td class='app' style='background:#cd6061;color:#ffffff' data-tip='TF 5 min, N 20, X4 (design, 2x, 1-ITM)
+net Rs -626,399
+trades 7172
+win 40.37%
+day t -3.906
+max drawdown Rs 672,057'>-626k</td><td style='background:#ce6465;color:#ffffff' data-tip='TF 5 min, N 30, X4 (design, 2x, 1-ITM)
+net Rs -601,088
+trades 6155
+win 40.86%
+day t -4.087
+max drawdown Rs 621,058'>-601k</td><td style='background:#cf696a;color:#ffffff' data-tip='TF 5 min, N 40, X4 (design, 2x, 1-ITM)
+net Rs -561,005
+trades 5469
+win 41.23%
+day t -3.968
+max drawdown Rs 590,498'>-561k</td><td style='background:#d27777;color:#ffffff' data-tip='TF 5 min, N 55, X4 (design, 2x, 1-ITM)
+net Rs -472,629
+trades 4676
+win 41.87%
+day t -3.447
+max drawdown Rs 478,642'>-473k</td></tr><tr><th>10 min</th><td style='background:#cb595a;color:#ffffff' data-tip='TF 10 min, N 10, X4 (design, 2x, 1-ITM)
+net Rs -683,128
+trades 6645
+win 40.95%
+day t -4.816
+max drawdown Rs 687,312'>-683k</td><td style='background:#cc5c5d;color:#ffffff' data-tip='TF 10 min, N 15, X4 (design, 2x, 1-ITM)
+net Rs -657,255
+trades 5681
+win 40.7%
+day t -4.873
+max drawdown Rs 667,692'>-657k</td><td style='background:#cc5b5c;color:#ffffff' data-tip='TF 10 min, N 20, X4 (design, 2x, 1-ITM)
+net Rs -663,716
+trades 5032
+win 40.8%
+day t -5.296
+max drawdown Rs 676,274'>-664k</td><td style='background:#d27576;color:#ffffff' data-tip='TF 10 min, N 30, X4 (design, 2x, 1-ITM)
+net Rs -482,423
+trades 4052
+win 41.78%
+day t -4.164
+max drawdown Rs 492,953'>-482k</td><td style='background:#d37a7a;color:#191919' data-tip='TF 10 min, N 40, X4 (design, 2x, 1-ITM)
+net Rs -452,774
+trades 3481
+win 41.77%
+day t -4.199
+max drawdown Rs 457,609'>-453k</td><td style='background:#d68788;color:#191919' data-tip='TF 10 min, N 55, X4 (design, 2x, 1-ITM)
+net Rs -367,759
+trades 3015
+win 41.99%
+day t -3.669
+max drawdown Rs 369,390'>-368k</td></tr><tr><th>15 min</th><td style='background:#cd6262;color:#ffffff' data-tip='TF 15 min, N 10, X4 (design, 2x, 1-ITM)
+net Rs -617,404
+trades 5162
+win 39.73%
+day t -4.842
+max drawdown Rs 637,184'>-617k</td><td style='background:#d06d6e;color:#ffffff' data-tip='TF 15 min, N 15, X4 (design, 2x, 1-ITM)
+net Rs -536,880
+trades 4304
+win 39.85%
+day t -4.572
+max drawdown Rs 561,595'>-537k</td><td style='background:#d47f80;color:#191919' data-tip='TF 15 min, N 20, X4 (design, 2x, 1-ITM)
+net Rs -415,474
+trades 3674
+win 40.42%
+day t -3.767
+max drawdown Rs 425,209'>-415k</td><td style='background:#da9696;color:#191919' data-tip='TF 15 min, N 30, X4 (design, 2x, 1-ITM)
+net Rs -286,635
+trades 3037
+win 41.26%
+day t -2.853
+max drawdown Rs 290,224'>-287k</td><td style='background:#d88f8f;color:#191919' data-tip='TF 15 min, N 40, X4 (design, 2x, 1-ITM)
+net Rs -325,622
+trades 2671
+win 40.4%
+day t -3.339
+max drawdown Rs 327,021'>-326k</td><td style='background:#d99495;color:#191919' data-tip='TF 15 min, N 55, X4 (design, 2x, 1-ITM)
+net Rs -294,691
+trades 2276
+win 39.46%
+day t -3.307
+max drawdown Rs 296,376'>-295k</td></tr><tr><th>30 min</th><td style='background:#db9d9d;color:#191919' data-tip='TF 30 min, N 10, X4 (design, 2x, 1-ITM)
+net Rs -249,649
+trades 3241
+win 41.41%
+day t -2.659
+max drawdown Rs 260,446'>-250k</td><td style='background:#e1b4b5;color:#191919' data-tip='TF 30 min, N 15, X4 (design, 2x, 1-ITM)
+net Rs -142,344
+trades 2731
+win 42.11%
+day t -1.693
+max drawdown Rs 165,953'>-142k</td><td style='background:#deaaaa;color:#191919' data-tip='TF 30 min, N 20, X4 (design, 2x, 1-ITM)
+net Rs -187,522
+trades 2408
+win 40.91%
+day t -2.344
+max drawdown Rs 231,575'>-188k</td><td style='background:#dea7a7;color:#191919' data-tip='TF 30 min, N 30, X4 (design, 2x, 1-ITM)
+net Rs -201,835
+trades 1992
+win 40.36%
+day t -2.755
+max drawdown Rs 210,335'>-202k</td><td style='background:#e0b1b1;color:#191919' data-tip='TF 30 min, N 40, X4 (design, 2x, 1-ITM)
+net Rs -156,895
+trades 1722
+win 40.48%
+day t -2.315
+max drawdown Rs 183,521'>-157k</td><td style='background:#e3bdbd;color:#191919' data-tip='TF 30 min, N 55, X4 (design, 2x, 1-ITM)
+net Rs -110,732
+trades 1464
+win 40.71%
+day t -1.782
+max drawdown Rs 147,214'>-111k</td></tr></table></div><div><h3>SCALED: -15% / +30%, time stop 6 bars of the timeframe (capped at 15:15)</h3><table class='heat'><tr><th class='corner'>TF \ N</th><th>10</th><th>15</th><th>20</th><th>30</th><th>40</th><th>55</th></tr><tr><th>1 min</th><td style='background:#c64243;color:#ffffff' data-tip='TF 1 min, N 10, SCALED (design, 2x, 1-ITM)
+net Rs -864,072
+trades 9548
+win 37.81%
+day t -10.035
+max drawdown Rs 864,072'>-864k</td><td style='background:#c64243;color:#ffffff' data-tip='TF 1 min, N 15, SCALED (design, 2x, 1-ITM)
+net Rs -863,612
+trades 9543
+win 37.24%
+day t -10.264
+max drawdown Rs 869,628'>-864k</td><td style='background:#c64445;color:#ffffff' data-tip='TF 1 min, N 20, SCALED (design, 2x, 1-ITM)
+net Rs -845,355
+trades 9534
+win 37.14%
+day t -10.091
+max drawdown Rs 853,417'>-845k</td><td style='background:#c64546;color:#ffffff' data-tip='TF 1 min, N 30, SCALED (design, 2x, 1-ITM)
+net Rs -836,351
+trades 9488
+win 36.22%
+day t -10.921
+max drawdown Rs 839,603'>-836k</td><td style='background:#c54141;color:#ffffff' data-tip='TF 1 min, N 40, SCALED (design, 2x, 1-ITM)
+net Rs -875,809
+trades 9384
+win 35.85%
+day t -11.624
+max drawdown Rs 877,903'>-876k</td><td style='background:#c95051;color:#ffffff' data-tip='TF 1 min, N 55, SCALED (design, 2x, 1-ITM)
+net Rs -751,208
+trades 9093
+win 36.25%
+day t -10.016
+max drawdown Rs 754,794'>-751k</td></tr><tr><th>3 min</th><td style='background:#c43b3c;color:#ffffff' data-tip='TF 3 min, N 10, SCALED (design, 2x, 1-ITM)
+net Rs -924,292
+trades 9358
+win 38.36%
+day t -7.876
+max drawdown Rs 951,343'>-924k</td><td style='background:#c84b4c;color:#ffffff' data-tip='TF 3 min, N 15, SCALED (design, 2x, 1-ITM)
+net Rs -789,785
+trades 8965
+win 38.73%
+day t -7.112
+max drawdown Rs 802,538'>-790k</td><td style='background:#ca5353;color:#ffffff' data-tip='TF 3 min, N 20, SCALED (design, 2x, 1-ITM)
+net Rs -729,473
+trades 8495
+win 38.87%
+day t -6.51
+max drawdown Rs 742,106'>-729k</td><td style='background:#d06e6f;color:#ffffff' data-tip='TF 3 min, N 30, SCALED (design, 2x, 1-ITM)
+net Rs -529,286
+trades 7592
+win 40.07%
+day t -5.068
+max drawdown Rs 539,963'>-529k</td><td style='background:#d37b7c;color:#191919' data-tip='TF 3 min, N 40, SCALED (design, 2x, 1-ITM)
+net Rs -444,327
+trades 6849
+win 40.09%
+day t -4.652
+max drawdown Rs 465,029'>-444k</td><td style='background:#d37a7b;color:#191919' data-tip='TF 3 min, N 55, SCALED (design, 2x, 1-ITM)
+net Rs -449,501
+trades 5979
+win 40.19%
+day t -5.014
+max drawdown Rs 460,172'>-450k</td></tr><tr><th>5 min</th><td style='background:#c64445;color:#ffffff' data-tip='TF 5 min, N 10, SCALED (design, 2x, 1-ITM)
+net Rs -843,932
+trades 8680
+win 38.72%
+day t -6.121
+max drawdown Rs 859,543'>-844k</td><td style='background:#cc5d5e;color:#ffffff' data-tip='TF 5 min, N 15, SCALED (design, 2x, 1-ITM)
+net Rs -649,834
+trades 7939
+win 39.17%
+day t -4.958
+max drawdown Rs 684,086'>-650k</td><td class='app' style='background:#ce6566;color:#ffffff' data-tip='TF 5 min, N 20, SCALED (design, 2x, 1-ITM)
+net Rs -590,787
+trades 7297
+win 39.24%
+day t -4.608
+max drawdown Rs 600,900'>-591k</td><td style='background:#d06c6d;color:#ffffff' data-tip='TF 5 min, N 30, SCALED (design, 2x, 1-ITM)
+net Rs -540,759
+trades 6303
+win 39.49%
+day t -4.68
+max drawdown Rs 560,819'>-541k</td><td style='background:#d17374;color:#ffffff' data-tip='TF 5 min, N 40, SCALED (design, 2x, 1-ITM)
+net Rs -494,214
+trades 5603
+win 39.87%
+day t -4.466
+max drawdown Rs 511,224'>-494k</td><td style='background:#d58181;color:#191919' data-tip='TF 5 min, N 55, SCALED (design, 2x, 1-ITM)
+net Rs -409,073
+trades 4814
+win 40.05%
+day t -3.911
+max drawdown Rs 412,680'>-409k</td></tr><tr><th>10 min</th><td style='background:#c95051;color:#ffffff' data-tip='TF 10 min, N 10, SCALED (design, 2x, 1-ITM)
+net Rs -747,154
+trades 6665
+win 37.43%
+day t -5.431
+max drawdown Rs 747,289'>-747k</td><td style='background:#cb595a;color:#ffffff' data-tip='TF 10 min, N 15, SCALED (design, 2x, 1-ITM)
+net Rs -682,203
+trades 5696
+win 37.48%
+day t -5.4
+max drawdown Rs 683,244'>-682k</td><td style='background:#cc5c5d;color:#ffffff' data-tip='TF 10 min, N 20, SCALED (design, 2x, 1-ITM)
+net Rs -659,926
+trades 5044
+win 37.15%
+day t -5.966
+max drawdown Rs 660,967'>-660k</td><td style='background:#d27576;color:#ffffff' data-tip='TF 10 min, N 30, SCALED (design, 2x, 1-ITM)
+net Rs -482,878
+trades 4085
+win 37.53%
+day t -4.851
+max drawdown Rs 485,190'>-483k</td><td style='background:#d68687;color:#191919' data-tip='TF 10 min, N 40, SCALED (design, 2x, 1-ITM)
+net Rs -373,599
+trades 3492
+win 37.94%
+day t -4.122
+max drawdown Rs 376,353'>-374k</td><td style='background:#d78b8c;color:#191919' data-tip='TF 10 min, N 55, SCALED (design, 2x, 1-ITM)
+net Rs -345,179
+trades 3024
+win 37.47%
+day t -4.163
+max drawdown Rs 346,008'>-345k</td></tr><tr><th>15 min</th><td style='background:#cb5859;color:#ffffff' data-tip='TF 15 min, N 10, SCALED (design, 2x, 1-ITM)
+net Rs -686,181
+trades 5125
+win 35.88%
+day t -5.726
+max drawdown Rs 688,537'>-686k</td><td style='background:#ce6667;color:#ffffff' data-tip='TF 15 min, N 15, SCALED (design, 2x, 1-ITM)
+net Rs -582,705
+trades 4279
+win 36.15%
+day t -5.43
+max drawdown Rs 585,627'>-583k</td><td style='background:#d27576;color:#ffffff' data-tip='TF 15 min, N 20, SCALED (design, 2x, 1-ITM)
+net Rs -480,107
+trades 3668
+win 35.99%
+day t -4.927
+max drawdown Rs 482,183'>-480k</td><td style='background:#d99394;color:#191919' data-tip='TF 15 min, N 30, SCALED (design, 2x, 1-ITM)
+net Rs -300,732
+trades 3021
+win 36.51%
+day t -3.22
+max drawdown Rs 302,809'>-301k</td><td style='background:#d68586;color:#191919' data-tip='TF 15 min, N 40, SCALED (design, 2x, 1-ITM)
+net Rs -380,937
+trades 2657
+win 35.23%
+day t -4.37
+max drawdown Rs 383,881'>-381k</td><td style='background:#d7898a;color:#191919' data-tip='TF 15 min, N 55, SCALED (design, 2x, 1-ITM)
+net Rs -357,912
+trades 2260
+win 34.73%
+day t -4.439
+max drawdown Rs 359,989'>-358k</td></tr><tr><th>30 min</th><td style='background:#d17272;color:#ffffff' data-tip='TF 30 min, N 10, SCALED (design, 2x, 1-ITM)
+net Rs -503,808
+trades 3191
+win 33.34%
+day t -5.09
+max drawdown Rs 511,780'>-504k</td><td style='background:#d78c8c;color:#191919' data-tip='TF 30 min, N 15, SCALED (design, 2x, 1-ITM)
+net Rs -341,979
+trades 2678
+win 34.24%
+day t -3.654
+max drawdown Rs 352,479'>-342k</td><td style='background:#d58283;color:#191919' data-tip='TF 30 min, N 20, SCALED (design, 2x, 1-ITM)
+net Rs -399,648
+trades 2368
+win 32.73%
+day t -4.68
+max drawdown Rs 409,167'>-400k</td><td style='background:#d88f8f;color:#191919' data-tip='TF 30 min, N 30, SCALED (design, 2x, 1-ITM)
+net Rs -324,979
+trades 1947
+win 33.03%
+day t -4.189
+max drawdown Rs 334,944'>-325k</td><td style='background:#d99292;color:#191919' data-tip='TF 30 min, N 40, SCALED (design, 2x, 1-ITM)
+net Rs -307,432
+trades 1684
+win 32.84%
+day t -4.365
+max drawdown Rs 317,651'>-307k</td><td style='background:#db9d9d;color:#191919' data-tip='TF 30 min, N 55, SCALED (design, 2x, 1-ITM)
+net Rs -250,613
+trades 1434
+win 33.05%
+day t -3.885
+max drawdown Rs 260,711'>-251k</td></tr></table></div></div><h2>2025 (confirm) net at 2x</h2><div class='legend'><span>loss Rs -509,605</span><div class='bar'></div><span>profit Rs 509,605</span><span>(gray = about zero; one scale for the three maps)</span></div><div class='grid'><div><h3>OWN: R51&#x27;s own -15% stop / +30% target / 30 minutes</h3><table class='heat'><tr><th class='corner'>TF \ N</th><th>10</th><th>15</th><th>20</th><th>30</th><th>40</th><th>55</th></tr><tr><th>1 min</th><td style='background:#ca5556;color:#ffffff' data-tip='TF 1 min, N 10, OWN (confirm, 2x, 1-ITM)
+net Rs -341,730
+trades 4411
+win 42.96%
+day t -1.645
+max drawdown Rs 424,140'>-342k</td><td style='background:#cd6363;color:#ffffff' data-tip='TF 1 min, N 15, OWN (confirm, 2x, 1-ITM)
+net Rs -292,482
+trades 4411
+win 43.14%
+day t -1.414
+max drawdown Rs 338,016'>-292k</td><td style='background:#c84b4b;color:#ffffff' data-tip='TF 1 min, N 20, OWN (confirm, 2x, 1-ITM)
+net Rs -380,363
+trades 4404
+win 42.14%
+day t -1.881
+max drawdown Rs 411,983'>-380k</td><td style='background:#ce6565;color:#ffffff' data-tip='TF 1 min, N 30, OWN (confirm, 2x, 1-ITM)
+net Rs -285,339
+trades 4382
+win 41.99%
+day t -1.445
+max drawdown Rs 307,925'>-285k</td><td style='background:#d06f70;color:#ffffff' data-tip='TF 1 min, N 40, OWN (confirm, 2x, 1-ITM)
+net Rs -250,973
+trades 4319
+win 42.49%
+day t -1.297
+max drawdown Rs 284,863'>-251k</td><td style='background:#da9999;color:#191919' data-tip='TF 1 min, N 55, OWN (confirm, 2x, 1-ITM)
+net Rs -129,038
+trades 4127
+win 43.4%
+day t -0.711
+max drawdown Rs 227,447'>-129k</td></tr><tr><th>3 min</th><td style='background:#da9999;color:#191919' data-tip='TF 3 min, N 10, OWN (confirm, 2x, 1-ITM)
+net Rs -128,992
+trades 4336
+win 42.78%
+day t -0.691
+max drawdown Rs 216,967'>-129k</td><td style='background:#d99292;color:#191919' data-tip='TF 3 min, N 15, OWN (confirm, 2x, 1-ITM)
+net Rs -147,664
+trades 4154
+win 42.42%
+day t -0.815
+max drawdown Rs 244,592'>-148k</td><td style='background:#dca1a1;color:#191919' data-tip='TF 3 min, N 20, OWN (confirm, 2x, 1-ITM)
+net Rs -110,444
+trades 3896
+win 42.68%
+day t -0.656
+max drawdown Rs 199,557'>-110k</td><td style='background:#d5dde7;color:#191919' data-tip='TF 3 min, N 30, OWN (confirm, 2x, 1-ITM)
+net Rs 14,898
+trades 3394
+win 43.52%
+day t 0.089
+max drawdown Rs 115,320'>+15k</td><td style='background:#afc3dc;color:#191919' data-tip='TF 3 min, N 40, OWN (confirm, 2x, 1-ITM)
+net Rs 68,507
+trades 3042
+win 43.79%
+day t 0.421
+max drawdown Rs 103,636'>+69k</td><td style='background:#c8d4e3;color:#191919' data-tip='TF 3 min, N 55, OWN (confirm, 2x, 1-ITM)
+net Rs 30,066
+trades 2632
+win 43.73%
+day t 0.202
+max drawdown Rs 109,910'>+30k</td></tr><tr><th>5 min</th><td style='background:#d88e8e;color:#191919' data-tip='TF 5 min, N 10, OWN (confirm, 2x, 1-ITM)
+net Rs -158,359
+trades 4028
+win 42.87%
+day t -0.885
+max drawdown Rs 260,194'>-158k</td><td style='background:#e5c6c7;color:#191919' data-tip='TF 5 min, N 15, OWN (confirm, 2x, 1-ITM)
+net Rs -37,038
+trades 3598
+win 44.27%
+day t -0.212
+max drawdown Rs 217,059'>-37k</td><td class='app' style='background:#e6e9ec;color:#191919' data-tip='TF 5 min, N 20, OWN (confirm, 2x, 1-ITM)
+net Rs 2,626
+trades 3293
+win 44.76%
+day t 0.016
+max drawdown Rs 204,814'>+3k</td><td style='background:#99b4d6;color:#191919' data-tip='TF 5 min, N 30, OWN (confirm, 2x, 1-ITM)
+net Rs 112,185
+trades 2775
+win 45.91%
+day t 0.753
+max drawdown Rs 162,349'>+112k</td><td style='background:#9db6d7;color:#191919' data-tip='TF 5 min, N 40, OWN (confirm, 2x, 1-ITM)
+net Rs 104,287
+trades 2433
+win 46.53%
+day t 0.734
+max drawdown Rs 138,844'>+104k</td><td style='background:#9db6d7;color:#191919' data-tip='TF 5 min, N 55, OWN (confirm, 2x, 1-ITM)
+net Rs 104,016
+trades 2091
+win 46.87%
+day t 0.743
+max drawdown Rs 119,913'>+104k</td></tr><tr><th>10 min</th><td style='background:#ce6666;color:#ffffff' data-tip='TF 10 min, N 10, OWN (confirm, 2x, 1-ITM)
+net Rs -281,716
+trades 3089
+win 42.83%
+day t -1.732
+max drawdown Rs 348,363'>-282k</td><td style='background:#dda3a3;color:#191919' data-tip='TF 10 min, N 15, OWN (confirm, 2x, 1-ITM)
+net Rs -105,842
+trades 2596
+win 43.8%
+day t -0.787
+max drawdown Rs 214,955'>-106k</td><td style='background:#dc9e9f;color:#191919' data-tip='TF 10 min, N 20, OWN (confirm, 2x, 1-ITM)
+net Rs -116,220
+trades 2261
+win 44.49%
+day t -0.897
+max drawdown Rs 198,552'>-116k</td><td style='background:#e6c9ca;color:#191919' data-tip='TF 10 min, N 30, OWN (confirm, 2x, 1-ITM)
+net Rs -32,526
+trades 1894
+win 45.62%
+day t -0.265
+max drawdown Rs 154,995'>-33k</td><td style='background:#e4c1c2;color:#191919' data-tip='TF 10 min, N 40, OWN (confirm, 2x, 1-ITM)
+net Rs -45,041
+trades 1625
+win 44.74%
+day t -0.394
+max drawdown Rs 108,666'>-45k</td><td style='background:#e1b4b4;color:#191919' data-tip='TF 10 min, N 55, OWN (confirm, 2x, 1-ITM)
+net Rs -69,669
+trades 1421
+win 43.91%
+day t -0.67
+max drawdown Rs 96,108'>-70k</td></tr><tr><th>15 min</th><td style='background:#d4dce7;color:#191919' data-tip='TF 15 min, N 10, OWN (confirm, 2x, 1-ITM)
+net Rs 16,727
+trades 2355
+win 44.37%
+day t 0.128
+max drawdown Rs 157,172'>+17k</td><td style='background:#e7cccc;color:#191919' data-tip='TF 15 min, N 15, OWN (confirm, 2x, 1-ITM)
+net Rs -29,263
+trades 1979
+win 44.82%
+day t -0.257
+max drawdown Rs 143,949'>-29k</td><td style='background:#b1c4dd;color:#191919' data-tip='TF 15 min, N 20, OWN (confirm, 2x, 1-ITM)
+net Rs 64,623
+trades 1737
+win 46.34%
+day t 0.592
+max drawdown Rs 117,286'>+65k</td><td style='background:#abc0db;color:#191919' data-tip='TF 15 min, N 30, OWN (confirm, 2x, 1-ITM)
+net Rs 75,579
+trades 1414
+win 46.96%
+day t 0.761
+max drawdown Rs 132,269'>+76k</td><td style='background:#bdcce0;color:#191919' data-tip='TF 15 min, N 40, OWN (confirm, 2x, 1-ITM)
+net Rs 46,130
+trades 1248
+win 45.99%
+day t 0.52
+max drawdown Rs 129,220'>+46k</td><td style='background:#b9c9df;color:#191919' data-tip='TF 15 min, N 55, OWN (confirm, 2x, 1-ITM)
+net Rs 52,529
+trades 1073
+win 46.6%
+day t 0.661
+max drawdown Rs 113,403'>+53k</td></tr><tr><th>30 min</th><td style='background:#dca1a1;color:#191919' data-tip='TF 30 min, N 10, OWN (confirm, 2x, 1-ITM)
+net Rs -110,417
+trades 1568
+win 42.35%
+day t -1.117
+max drawdown Rs 159,819'>-110k</td><td style='background:#dea6a7;color:#191919' data-tip='TF 30 min, N 15, OWN (confirm, 2x, 1-ITM)
+net Rs -97,554
+trades 1318
+win 41.27%
+day t -1.058
+max drawdown Rs 155,817'>-98k</td><td style='background:#dfacac;color:#191919' data-tip='TF 30 min, N 20, OWN (confirm, 2x, 1-ITM)
+net Rs -85,998
+trades 1158
+win 40.5%
+day t -1.002
+max drawdown Rs 142,314'>-86k</td><td style='background:#e0b1b2;color:#191919' data-tip='TF 30 min, N 30, OWN (confirm, 2x, 1-ITM)
+net Rs -73,989
+trades 971
+win 40.99%
+day t -0.976
+max drawdown Rs 126,912'>-74k</td><td style='background:#e1b6b7;color:#191919' data-tip='TF 30 min, N 40, OWN (confirm, 2x, 1-ITM)
+net Rs -64,224
+trades 861
+win 40.88%
+day t -0.896
+max drawdown Rs 114,095'>-64k</td><td style='background:#e7cccc;color:#191919' data-tip='TF 30 min, N 55, OWN (confirm, 2x, 1-ITM)
+net Rs -28,450
+trades 682
+win 41.2%
+day t -0.436
+max drawdown Rs 81,978'>-28k</td></tr></table></div><div><h3>X4: a -40% stop and a 30-minute hold</h3><table class='heat'><tr><th class='corner'>TF \ N</th><th>10</th><th>15</th><th>20</th><th>30</th><th>40</th><th>55</th></tr><tr><th>1 min</th><td style='background:#cd6364;color:#ffffff' data-tip='TF 1 min, N 10, X4 (confirm, 2x, 1-ITM)
+net Rs -290,418
+trades 4408
+win 43.78%
+day t -1.471
+max drawdown Rs 336,814'>-290k</td><td style='background:#cb5b5c;color:#ffffff' data-tip='TF 1 min, N 15, X4 (confirm, 2x, 1-ITM)
+net Rs -319,430
+trades 4408
+win 43.35%
+day t -1.553
+max drawdown Rs 364,326'>-319k</td><td style='background:#c43e3e;color:#ffffff' data-tip='TF 1 min, N 20, X4 (confirm, 2x, 1-ITM)
+net Rs -431,733
+trades 4403
+win 42.38%
+day t -2.076
+max drawdown Rs 458,145'>-432k</td><td style='background:#c64344;color:#ffffff' data-tip='TF 1 min, N 30, X4 (confirm, 2x, 1-ITM)
+net Rs -411,231
+trades 4375
+win 41.99%
+day t -1.917
+max drawdown Rs 444,509'>-411k</td><td style='background:#c95050;color:#ffffff' data-tip='TF 1 min, N 40, X4 (confirm, 2x, 1-ITM)
+net Rs -361,445
+trades 4308
+win 42.6%
+day t -1.754
+max drawdown Rs 380,286'>-361k</td><td style='background:#d47f80;color:#191919' data-tip='TF 1 min, N 55, X4 (confirm, 2x, 1-ITM)
+net Rs -200,468
+trades 4102
+win 43.86%
+day t -1.044
+max drawdown Rs 228,617'>-200k</td></tr><tr><th>3 min</th><td style='background:#d68787;color:#191919' data-tip='TF 3 min, N 10, X4 (confirm, 2x, 1-ITM)
+net Rs -177,447
+trades 4324
+win 42.95%
+day t -0.864
+max drawdown Rs 234,679'>-177k</td><td style='background:#d47f80;color:#191919' data-tip='TF 3 min, N 15, X4 (confirm, 2x, 1-ITM)
+net Rs -200,389
+trades 4130
+win 42.54%
+day t -0.955
+max drawdown Rs 266,901'>-200k</td><td style='background:#dfacac;color:#191919' data-tip='TF 3 min, N 20, X4 (confirm, 2x, 1-ITM)
+net Rs -84,932
+trades 3861
+win 43.64%
+day t -0.459
+max drawdown Rs 175,185'>-85k</td><td style='background:#c1cfe1;color:#191919' data-tip='TF 3 min, N 30, X4 (confirm, 2x, 1-ITM)
+net Rs 39,356
+trades 3349
+win 43.92%
+day t 0.215
+max drawdown Rs 126,192'>+39k</td><td style='background:#9db7d7;color:#191919' data-tip='TF 3 min, N 40, X4 (confirm, 2x, 1-ITM)
+net Rs 103,514
+trades 2992
+win 44.49%
+day t 0.599
+max drawdown Rs 127,667'>+104k</td><td style='background:#d3dce7;color:#191919' data-tip='TF 3 min, N 55, X4 (confirm, 2x, 1-ITM)
+net Rs 17,284
+trades 2580
+win 44.5%
+day t 0.108
+max drawdown Rs 134,415'>+17k</td></tr><tr><th>5 min</th><td style='background:#d68686;color:#191919' data-tip='TF 5 min, N 10, X4 (confirm, 2x, 1-ITM)
+net Rs -180,990
+trades 4000
+win 43.77%
+day t -0.929
+max drawdown Rs 316,685'>-181k</td><td style='background:#e5c4c4;color:#191919' data-tip='TF 5 min, N 15, X4 (confirm, 2x, 1-ITM)
+net Rs -40,807
+trades 3568
+win 44.9%
+day t -0.218
+max drawdown Rs 249,240'>-41k</td><td class='app' style='background:#d3dce7;color:#191919' data-tip='TF 5 min, N 20, X4 (confirm, 2x, 1-ITM)
+net Rs 17,291
+trades 3257
+win 45.72%
+day t 0.099
+max drawdown Rs 203,964'>+17k</td><td style='background:#84a5cf;color:#191919' data-tip='TF 5 min, N 30, X4 (confirm, 2x, 1-ITM)
+net Rs 161,359
+trades 2730
+win 47.18%
+day t 1.015
+max drawdown Rs 160,592'>+161k</td><td style='background:#9fb8d7;color:#191919' data-tip='TF 5 min, N 40, X4 (confirm, 2x, 1-ITM)
+net Rs 98,601
+trades 2394
+win 47.79%
+day t 0.669
+max drawdown Rs 134,393'>+99k</td><td style='background:#b1c4dd;color:#191919' data-tip='TF 5 min, N 55, X4 (confirm, 2x, 1-ITM)
+net Rs 65,606
+trades 2055
+win 47.74%
+day t 0.436
+max drawdown Rs 128,316'>+66k</td></tr><tr><th>10 min</th><td style='background:#d17071;color:#ffffff' data-tip='TF 10 min, N 10, X4 (confirm, 2x, 1-ITM)
+net Rs -245,856
+trades 3034
+win 44.03%
+day t -1.508
+max drawdown Rs 309,164'>-246k</td><td style='background:#dea7a7;color:#191919' data-tip='TF 10 min, N 15, X4 (confirm, 2x, 1-ITM)
+net Rs -95,954
+trades 2550
+win 45.29%
+day t -0.66
+max drawdown Rs 195,164'>-96k</td><td style='background:#dea7a7;color:#191919' data-tip='TF 10 min, N 20, X4 (confirm, 2x, 1-ITM)
+net Rs -97,132
+trades 2225
+win 46.07%
+day t -0.721
+max drawdown Rs 190,996'>-97k</td><td style='background:#e8d1d2;color:#191919' data-tip='TF 10 min, N 30, X4 (confirm, 2x, 1-ITM)
+net Rs -21,880
+trades 1868
+win 47.27%
+day t -0.163
+max drawdown Rs 137,938'>-22k</td><td style='background:#dbe1e9;color:#191919' data-tip='TF 10 min, N 40, X4 (confirm, 2x, 1-ITM)
+net Rs 10,142
+trades 1605
+win 46.54%
+day t 0.082
+max drawdown Rs 102,488'>+10k</td><td style='background:#eadada;color:#191919' data-tip='TF 10 min, N 55, X4 (confirm, 2x, 1-ITM)
+net Rs -12,776
+trades 1402
+win 45.58%
+day t -0.116
+max drawdown Rs 94,607'>-13k</td></tr><tr><th>15 min</th><td style='background:#8eacd2;color:#191919' data-tip='TF 15 min, N 10, X4 (confirm, 2x, 1-ITM)
+net Rs 136,730
+trades 2316
+win 46.03%
+day t 0.877
+max drawdown Rs 161,998'>+137k</td><td style='background:#b4c6de;color:#191919' data-tip='TF 15 min, N 15, X4 (confirm, 2x, 1-ITM)
+net Rs 59,648
+trades 1945
+win 46.27%
+day t 0.403
+max drawdown Rs 170,839'>+60k</td><td style='background:#83a5cf;color:#191919' data-tip='TF 15 min, N 20, X4 (confirm, 2x, 1-ITM)
+net Rs 163,465
+trades 1708
+win 47.78%
+day t 1.152
+max drawdown Rs 123,870'>+163k</td><td style='background:#7da0cd;color:#191919' data-tip='TF 15 min, N 30, X4 (confirm, 2x, 1-ITM)
+net Rs 180,133
+trades 1390
+win 48.2%
+day t 1.356
+max drawdown Rs 129,265'>+180k</td><td style='background:#89a9d1;color:#191919' data-tip='TF 15 min, N 40, X4 (confirm, 2x, 1-ITM)
+net Rs 149,099
+trades 1224
+win 47.55%
+day t 1.231
+max drawdown Rs 126,529'>+149k</td><td style='background:#83a4cf;color:#191919' data-tip='TF 15 min, N 55, X4 (confirm, 2x, 1-ITM)
+net Rs 165,388
+trades 1052
+win 48.57%
+day t 1.457
+max drawdown Rs 101,221'>+165k</td></tr><tr><th>30 min</th><td style='background:#deaaaa;color:#191919' data-tip='TF 30 min, N 10, X4 (confirm, 2x, 1-ITM)
+net Rs -89,575
+trades 1541
+win 43.09%
+day t -0.812
+max drawdown Rs 146,646'>-90k</td><td style='background:#dfaeaf;color:#191919' data-tip='TF 30 min, N 15, X4 (confirm, 2x, 1-ITM)
+net Rs -80,347
+trades 1295
+win 41.78%
+day t -0.778
+max drawdown Rs 142,065'>-80k</td><td style='background:#e0afaf;color:#191919' data-tip='TF 30 min, N 20, X4 (confirm, 2x, 1-ITM)
+net Rs -78,693
+trades 1137
+win 40.99%
+day t -0.843
+max drawdown Rs 137,252'>-79k</td><td style='background:#e1b5b5;color:#191919' data-tip='TF 30 min, N 30, X4 (confirm, 2x, 1-ITM)
+net Rs -67,895
+trades 953
+win 41.76%
+day t -0.802
+max drawdown Rs 108,695'>-68k</td><td style='background:#e3bdbd;color:#191919' data-tip='TF 30 min, N 40, X4 (confirm, 2x, 1-ITM)
+net Rs -52,062
+trades 847
+win 41.68%
+day t -0.622
+max drawdown Rs 97,748'>-52k</td><td style='background:#e7cece;color:#191919' data-tip='TF 30 min, N 55, X4 (confirm, 2x, 1-ITM)
+net Rs -25,957
+trades 674
+win 42.14%
+day t -0.352
+max drawdown Rs 75,896'>-26k</td></tr></table></div><div><h3>SCALED: -15% / +30%, time stop 6 bars of the timeframe (capped at 15:15)</h3><table class='heat'><tr><th class='corner'>TF \ N</th><th>10</th><th>15</th><th>20</th><th>30</th><th>40</th><th>55</th></tr><tr><th>1 min</th><td style='background:#c02b2c;color:#ffffff' data-tip='TF 1 min, N 10, SCALED (confirm, 2x, 1-ITM)
+net Rs -509,605
+trades 4415
+win 43.24%
+day t -4.81
+max drawdown Rs 513,671'>-510k</td><td style='background:#c23435;color:#ffffff' data-tip='TF 1 min, N 15, SCALED (confirm, 2x, 1-ITM)
+net Rs -471,503
+trades 4414
+win 42.61%
+day t -4.339
+max drawdown Rs 488,684'>-472k</td><td style='background:#c43b3c;color:#ffffff' data-tip='TF 1 min, N 20, SCALED (confirm, 2x, 1-ITM)
+net Rs -443,849
+trades 4412
+win 42.5%
+day t -4.468
+max drawdown Rs 456,441'>-444k</td><td style='background:#c43b3c;color:#ffffff' data-tip='TF 1 min, N 30, SCALED (confirm, 2x, 1-ITM)
+net Rs -441,917
+trades 4406
+win 41.72%
+day t -4.574
+max drawdown Rs 446,950'>-442k</td><td style='background:#c74647;color:#ffffff' data-tip='TF 1 min, N 40, SCALED (confirm, 2x, 1-ITM)
+net Rs -396,590
+trades 4375
+win 41.53%
+day t -4.547
+max drawdown Rs 396,733'>-397k</td><td style='background:#cb5959;color:#ffffff' data-tip='TF 1 min, N 55, SCALED (confirm, 2x, 1-ITM)
+net Rs -327,570
+trades 4248
+win 41.48%
+day t -3.799
+max drawdown Rs 336,092'>-328k</td></tr><tr><th>3 min</th><td style='background:#d88e8e;color:#191919' data-tip='TF 3 min, N 10, SCALED (confirm, 2x, 1-ITM)
+net Rs -159,079
+trades 4358
+win 43.85%
+day t -1.065
+max drawdown Rs 188,081'>-159k</td><td style='background:#d37879;color:#ffffff' data-tip='TF 3 min, N 15, SCALED (confirm, 2x, 1-ITM)
+net Rs -221,099
+trades 4191
+win 42.69%
+day t -1.518
+max drawdown Rs 236,613'>-221k</td><td style='background:#db9a9b;color:#191919' data-tip='TF 3 min, N 20, SCALED (confirm, 2x, 1-ITM)
+net Rs -125,385
+trades 3959
+win 43.22%
+day t -0.922
+max drawdown Rs 167,360'>-125k</td><td style='background:#e2b8b8;color:#191919' data-tip='TF 3 min, N 30, SCALED (confirm, 2x, 1-ITM)
+net Rs -61,142
+trades 3483
+win 44.19%
+day t -0.476
+max drawdown Rs 91,104'>-61k</td><td style='background:#e6c8c8;color:#191919' data-tip='TF 3 min, N 40, SCALED (confirm, 2x, 1-ITM)
+net Rs -35,172
+trades 3111
+win 44.1%
+day t -0.272
+max drawdown Rs 99,609'>-35k</td><td style='background:#dea9aa;color:#191919' data-tip='TF 3 min, N 55, SCALED (confirm, 2x, 1-ITM)
+net Rs -91,246
+trades 2702
+win 43.86%
+day t -0.78
+max drawdown Rs 129,226'>-91k</td></tr><tr><th>5 min</th><td style='background:#d99595;color:#191919' data-tip='TF 5 min, N 10, SCALED (confirm, 2x, 1-ITM)
+net Rs -140,566
+trades 4028
+win 43.02%
+day t -0.787
+max drawdown Rs 250,064'>-141k</td><td style='background:#eadada;color:#191919' data-tip='TF 5 min, N 15, SCALED (confirm, 2x, 1-ITM)
+net Rs -12,574
+trades 3598
+win 44.72%
+day t -0.072
+max drawdown Rs 212,562'>-13k</td><td class='app' style='background:#ced8e5;color:#191919' data-tip='TF 5 min, N 20, SCALED (confirm, 2x, 1-ITM)
+net Rs 22,564
+trades 3293
+win 45.13%
+day t 0.134
+max drawdown Rs 201,545'>+23k</td><td style='background:#91aed3;color:#191919' data-tip='TF 5 min, N 30, SCALED (confirm, 2x, 1-ITM)
+net Rs 130,697
+trades 2775
+win 46.49%
+day t 0.877
+max drawdown Rs 158,443'>+131k</td><td style='background:#97b3d5;color:#191919' data-tip='TF 5 min, N 40, SCALED (confirm, 2x, 1-ITM)
+net Rs 115,744
+trades 2433
+win 46.94%
+day t 0.818
+max drawdown Rs 131,533'>+116k</td><td style='background:#9bb5d6;color:#191919' data-tip='TF 5 min, N 55, SCALED (confirm, 2x, 1-ITM)
+net Rs 107,822
+trades 2091
+win 47.3%
+day t 0.771
+max drawdown Rs 114,840'>+108k</td></tr><tr><th>10 min</th><td style='background:#d3797a;color:#191919' data-tip='TF 10 min, N 10, SCALED (confirm, 2x, 1-ITM)
+net Rs -218,168
+trades 2991
+win 42.13%
+day t -1.095
+max drawdown Rs 347,088'>-218k</td><td style='background:#e4c2c2;color:#191919' data-tip='TF 10 min, N 15, SCALED (confirm, 2x, 1-ITM)
+net Rs -44,174
+trades 2515
+win 43.5%
+day t -0.266
+max drawdown Rs 191,828'>-44k</td><td style='background:#dda4a4;color:#191919' data-tip='TF 10 min, N 20, SCALED (confirm, 2x, 1-ITM)
+net Rs -102,712
+trades 2192
+win 43.48%
+day t -0.661
+max drawdown Rs 192,795'>-103k</td><td style='background:#e9d5d5;color:#191919' data-tip='TF 10 min, N 30, SCALED (confirm, 2x, 1-ITM)
+net Rs -17,631
+trades 1833
+win 44.3%
+day t -0.118
+max drawdown Rs 183,950'>-18k</td><td style='background:#e1b5b6;color:#191919' data-tip='TF 10 min, N 40, SCALED (confirm, 2x, 1-ITM)
+net Rs -66,348
+trades 1572
+win 43.96%
+day t -0.48
+max drawdown Rs 158,762'>-66k</td><td style='background:#e1b4b4;color:#191919' data-tip='TF 10 min, N 55, SCALED (confirm, 2x, 1-ITM)
+net Rs -69,100
+trades 1363
+win 42.48%
+day t -0.557
+max drawdown Rs 139,649'>-69k</td></tr><tr><th>15 min</th><td style='background:#e7cece;color:#191919' data-tip='TF 15 min, N 10, SCALED (confirm, 2x, 1-ITM)
+net Rs -26,381
+trades 2218
+win 42.61%
+day t -0.153
+max drawdown Rs 190,315'>-26k</td><td style='background:#e6caca;color:#191919' data-tip='TF 15 min, N 15, SCALED (confirm, 2x, 1-ITM)
+net Rs -32,026
+trades 1867
+win 43.6%
+day t -0.205
+max drawdown Rs 174,248'>-32k</td><td style='background:#c6d3e3;color:#191919' data-tip='TF 15 min, N 20, SCALED (confirm, 2x, 1-ITM)
+net Rs 32,375
+trades 1643
+win 43.58%
+day t 0.215
+max drawdown Rs 165,548'>+32k</td><td style='background:#dee3ea;color:#191919' data-tip='TF 15 min, N 30, SCALED (confirm, 2x, 1-ITM)
+net Rs 7,693
+trades 1333
+win 44.11%
+day t 0.056
+max drawdown Rs 206,415'>+8k</td><td style='background:#ebe0e0;color:#191919' data-tip='TF 15 min, N 40, SCALED (confirm, 2x, 1-ITM)
+net Rs -6,897
+trades 1185
+win 43.12%
+day t -0.053
+max drawdown Rs 197,388'>-7k</td><td style='background:#e2e6eb;color:#191919' data-tip='TF 15 min, N 55, SCALED (confirm, 2x, 1-ITM)
+net Rs 4,953
+trades 1019
+win 43.28%
+day t 0.045
+max drawdown Rs 177,151'>+5k</td></tr><tr><th>30 min</th><td style='background:#e2b9b9;color:#191919' data-tip='TF 30 min, N 10, SCALED (confirm, 2x, 1-ITM)
+net Rs -60,342
+trades 1399
+win 41.1%
+day t -0.361
+max drawdown Rs 244,707'>-60k</td><td style='background:#dda3a4;color:#191919' data-tip='TF 30 min, N 15, SCALED (confirm, 2x, 1-ITM)
+net Rs -104,739
+trades 1173
+win 39.9%
+day t -0.673
+max drawdown Rs 249,526'>-105k</td><td style='background:#e1b5b5;color:#191919' data-tip='TF 30 min, N 20, SCALED (confirm, 2x, 1-ITM)
+net Rs -67,773
+trades 1035
+win 40.48%
+day t -0.472
+max drawdown Rs 243,046'>-68k</td><td style='background:#dfadad;color:#191919' data-tip='TF 30 min, N 30, SCALED (confirm, 2x, 1-ITM)
+net Rs -83,397
+trades 876
+win 39.95%
+day t -0.662
+max drawdown Rs 234,626'>-83k</td><td style='background:#e1b6b6;color:#191919' data-tip='TF 30 min, N 40, SCALED (confirm, 2x, 1-ITM)
+net Rs -65,035
+trades 769
+win 40.18%
+day t -0.565
+max drawdown Rs 200,160'>-65k</td><td style='background:#e4c2c2;color:#191919' data-tip='TF 30 min, N 55, SCALED (confirm, 2x, 1-ITM)
+net Rs -43,763
+trades 622
+win 41.16%
+day t -0.427
+max drawdown Rs 152,675'>-44k</td></tr></table></div></div><h2>The app's own cell (5 minutes, N 20, OWN, 1-ITM)</h2><p>Design: 7297 trades, net Rs -608,771 at 2x (Rs -582,723 at 1x), day t -4.747. 2025: 3293 trades, net Rs 2,626 at 2x, day t 0.016. Max drawdown, design + 2025: Rs 748,744.</p><h2>Finalists</h2><p>None. No variant met all four bars (net above 0 at 2x on design and 2025; pooled day t 2.0 or more with BH q 0.10 or less over all 324; stable neighbours; drawdown no worse than the app's cell). The 2026 holdout was therefore not read.</p><h2>G2: two timeframes (an entry on 5 or 3 minutes kept only when the higher timeframe agrees)</h2><p class='note'>Agreement: the last closed higher-timeframe bar closes above (call) or below (put) the middle of its own N_H-bar channel. Sorted by the pooled design + 2025 day t; 'Stable' judges the cells around its base 5- or 3-minute cell.</p><table class='list'><tr><th>Entry TF</th><th>N</th><th>HTF</th><th>N_H</th><th>Exit</th><th>Design net 2x</th><th>Trades</th><th>Win %</th><th>2025 net 2x</th><th>Pooled day t</th><th>q</th><th>Stable</th></tr><tr><td>3</td><td>40</td><td>60</td><td>10</td><td>X4</td><td class='num'>Rs -359,603</td><td class='num'>4222</td><td class='num'>41.54</td><td class='num'>Rs 62,960</td><td class='num'>-1.744</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>60</td><td>20</td><td>X4</td><td class='num'>Rs -392,103</td><td class='num'>4511</td><td class='num'>40.97</td><td class='num'>Rs 47,712</td><td class='num'>-1.867</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>60</td><td>10</td><td>X4</td><td class='num'>Rs -403,392</td><td class='num'>4870</td><td class='num'>40.74</td><td class='num'>Rs 58,494</td><td class='num'>-1.873</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>60</td><td>10</td><td>X4</td><td class='num'>Rs -400,112</td><td class='num'>4492</td><td class='num'>41.12</td><td class='num'>Rs 66,673</td><td class='num'>-1.93</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>30</td><td>20</td><td>X4</td><td class='num'>Rs -376,251</td><td class='num'>4541</td><td class='num'>41.64</td><td class='num'>Rs 22,134</td><td class='num'>-1.97</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>60</td><td>10</td><td>X4</td><td class='num'>Rs -345,107</td><td class='num'>3931</td><td class='num'>41.44</td><td class='num'>Rs 17,869</td><td class='num'>-2.021</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>60</td><td>10</td><td>X4</td><td class='num'>Rs -397,124</td><td class='num'>3976</td><td class='num'>42.35</td><td class='num'>Rs 31,357</td><td class='num'>-2.114</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>60</td><td>20</td><td>X4</td><td class='num'>Rs -429,774</td><td class='num'>4259</td><td class='num'>40.88</td><td class='num'>Rs 45,867</td><td class='num'>-2.146</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>30</td><td>20</td><td>X4</td><td class='num'>Rs -352,294</td><td class='num'>4224</td><td class='num'>41.52</td><td class='num'>Rs -13,933</td><td class='num'>-2.147</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>60</td><td>10</td><td>X4</td><td class='num'>Rs -488,918</td><td class='num'>5571</td><td class='num'>40.85</td><td class='num'>Rs 76,457</td><td class='num'>-2.152</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>60</td><td>10</td><td>X4</td><td class='num'>Rs -466,225</td><td class='num'>4542</td><td class='num'>41.41</td><td class='num'>Rs 64,709</td><td class='num'>-2.168</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>60</td><td>20</td><td>X4</td><td class='num'>Rs -394,629</td><td class='num'>4665</td><td class='num'>40.51</td><td class='num'>Rs -4,539</td><td class='num'>-2.207</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>60</td><td>20</td><td>X4</td><td class='num'>Rs -419,287</td><td class='num'>3652</td><td class='num'>41.32</td><td class='num'>Rs 57,091</td><td class='num'>-2.229</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>60</td><td>20</td><td>X4</td><td class='num'>Rs -452,649</td><td class='num'>3892</td><td class='num'>40.85</td><td class='num'>Rs 71,553</td><td class='num'>-2.239</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>30</td><td>20</td><td>X4</td><td class='num'>Rs -419,419</td><td class='num'>4252</td><td class='num'>42.26</td><td class='num'>Rs 20,498</td><td class='num'>-2.256</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>60</td><td>10</td><td>X4</td><td class='num'>Rs -473,217</td><td class='num'>4211</td><td class='num'>41.63</td><td class='num'>Rs 67,161</td><td class='num'>-2.28</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>60</td><td>20</td><td>X4</td><td class='num'>Rs -370,966</td><td class='num'>3984</td><td class='num'>40.76</td><td class='num'>Rs -9,385</td><td class='num'>-2.295</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>30</td><td>20</td><td>X4</td><td class='num'>Rs -394,831</td><td class='num'>3955</td><td class='num'>42.23</td><td class='num'>Rs -12,857</td><td class='num'>-2.301</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>60</td><td>10</td><td>X4</td><td class='num'>Rs -409,680</td><td class='num'>5143</td><td class='num'>40.83</td><td class='num'>Rs -16,534</td><td class='num'>-2.302</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>30</td><td>20</td><td>X4</td><td class='num'>Rs -439,874</td><td class='num'>4828</td><td class='num'>41.38</td><td class='num'>Rs 22,115</td><td class='num'>-2.307</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>30</td><td>10</td><td>X4</td><td class='num'>Rs -412,270</td><td class='num'>5585</td><td class='num'>41.04</td><td class='num'>Rs -63,592</td><td class='num'>-2.322</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>60</td><td>10</td><td>OWN</td><td class='num'>Rs -345,140</td><td class='num'>4074</td><td class='num'>40.5</td><td class='num'>Rs 902</td><td class='num'>-2.334</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>60</td><td>10</td><td>SCALED</td><td class='num'>Rs -339,360</td><td class='num'>4074</td><td class='num'>40.7</td><td class='num'>Rs -4,843</td><td class='num'>-2.336</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>60</td><td>10</td><td>X4</td><td class='num'>Rs -503,361</td><td class='num'>4802</td><td class='num'>40.92</td><td class='num'>Rs 61,843</td><td class='num'>-2.344</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>60</td><td>20</td><td>X4</td><td class='num'>Rs -388,896</td><td class='num'>4290</td><td class='num'>40.56</td><td class='num'>Rs -6,515</td><td class='num'>-2.369</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>30</td><td>20</td><td>X4</td><td class='num'>Rs -462,421</td><td class='num'>5693</td><td class='num'>40.96</td><td class='num'>Rs -9,918</td><td class='num'>-2.371</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>15</td><td>20</td><td>X4</td><td class='num'>Rs -511,651</td><td class='num'>5442</td><td class='num'>40.63</td><td class='num'>Rs 36,519</td><td class='num'>-2.38</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>30</td><td>20</td><td>SCALED</td><td class='num'>Rs -360,224</td><td class='num'>4073</td><td class='num'>40.0</td><td class='num'>Rs 1,193</td><td class='num'>-2.38</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>30</td><td>20</td><td>OWN</td><td class='num'>Rs -363,775</td><td class='num'>4073</td><td class='num'>39.82</td><td class='num'>Rs 2,425</td><td class='num'>-2.384</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>30</td><td>20</td><td>X4</td><td class='num'>Rs -447,762</td><td class='num'>5207</td><td class='num'>40.85</td><td class='num'>Rs -11,259</td><td class='num'>-2.391</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>60</td><td>20</td><td>X4</td><td class='num'>Rs -383,727</td><td class='num'>3356</td><td class='num'>41.24</td><td class='num'>Rs 4,436</td><td class='num'>-2.391</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>60</td><td>20</td><td>SCALED</td><td class='num'>Rs -355,117</td><td class='num'>3731</td><td class='num'>39.88</td><td class='num'>Rs 24,957</td><td class='num'>-2.402</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>30</td><td>10</td><td>X4</td><td class='num'>Rs -394,535</td><td class='num'>4985</td><td class='num'>41.28</td><td class='num'>Rs -58,655</td><td class='num'>-2.403</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>30</td><td>20</td><td>X4</td><td class='num'>Rs -475,318</td><td class='num'>4864</td><td class='num'>41.78</td><td class='num'>Rs 15,698</td><td class='num'>-2.416</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>60</td><td>20</td><td>OWN</td><td class='num'>Rs -360,702</td><td class='num'>3731</td><td class='num'>39.69</td><td class='num'>Rs 25,173</td><td class='num'>-2.441</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>30</td><td>10</td><td>X4</td><td class='num'>Rs -395,894</td><td class='num'>4651</td><td class='num'>41.32</td><td class='num'>Rs -46,592</td><td class='num'>-2.457</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>30</td><td>20</td><td>SCALED</td><td class='num'>Rs -388,838</td><td class='num'>4364</td><td class='num'>40.31</td><td class='num'>Rs 14,220</td><td class='num'>-2.471</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>30</td><td>20</td><td>X4</td><td class='num'>Rs -481,194</td><td class='num'>4512</td><td class='num'>41.62</td><td class='num'>Rs 28,120</td><td class='num'>-2.483</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>60</td><td>20</td><td>SCALED</td><td class='num'>Rs -326,907</td><td class='num'>3446</td><td class='num'>39.47</td><td class='num'>Rs 1,583</td><td class='num'>-2.484</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>30</td><td>20</td><td>OWN</td><td class='num'>Rs -398,806</td><td class='num'>4364</td><td class='num'>39.96</td><td class='num'>Rs 19,622</td><td class='num'>-2.492</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>60</td><td>20</td><td>OWN</td><td class='num'>Rs -326,081</td><td class='num'>3446</td><td class='num'>39.5</td><td class='num'>Rs -839</td><td class='num'>-2.496</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>15</td><td>20</td><td>X4</td><td class='num'>Rs -540,836</td><td class='num'>5765</td><td class='num'>40.62</td><td class='num'>Rs 37,538</td><td class='num'>-2.498</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>30</td><td>10</td><td>X4</td><td class='num'>Rs -415,363</td><td class='num'>5272</td><td class='num'>41.33</td><td class='num'>Rs -65,507</td><td class='num'>-2.501</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>60</td><td>10</td><td>X4</td><td class='num'>Rs -525,626</td><td class='num'>5128</td><td class='num'>40.82</td><td class='num'>Rs 29,459</td><td class='num'>-2.513</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>15</td><td>20</td><td>X4</td><td class='num'>Rs -544,360</td><td class='num'>6060</td><td class='num'>41.14</td><td class='num'>Rs 6,373</td><td class='num'>-2.521</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>30</td><td>20</td><td>X4</td><td class='num'>Rs -491,839</td><td class='num'>5135</td><td class='num'>41.4</td><td class='num'>Rs 4,206</td><td class='num'>-2.525</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>60</td><td>20</td><td>X4</td><td class='num'>Rs -352,955</td><td class='num'>3651</td><td class='num'>40.67</td><td class='num'>Rs -35,983</td><td class='num'>-2.526</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>60</td><td>10</td><td>OWN</td><td class='num'>Rs -385,215</td><td class='num'>4935</td><td class='num'>39.19</td><td class='num'>Rs -1,912</td><td class='num'>-2.527</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>60</td><td>10</td><td>OWN</td><td class='num'>Rs -341,418</td><td class='num'>3822</td><td class='num'>40.11</td><td class='num'>Rs -23,678</td><td class='num'>-2.541</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>60</td><td>10</td><td>SCALED</td><td class='num'>Rs -339,881</td><td class='num'>3822</td><td class='num'>40.14</td><td class='num'>Rs -25,390</td><td class='num'>-2.544</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>15</td><td>10</td><td>SCALED</td><td class='num'>Rs -419,613</td><td class='num'>4630</td><td class='num'>39.42</td><td class='num'>Rs 12,176</td><td class='num'>-2.545</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>60</td><td>10</td><td>X4</td><td class='num'>Rs -414,659</td><td class='num'>3720</td><td class='num'>41.96</td><td class='num'>Rs -19,115</td><td class='num'>-2.546</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>30</td><td>10</td><td>X4</td><td class='num'>Rs -421,887</td><td class='num'>4277</td><td class='num'>41.78</td><td class='num'>Rs -50,141</td><td class='num'>-2.556</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>30</td><td>10</td><td>SCALED</td><td class='num'>Rs -390,490</td><td class='num'>4394</td><td class='num'>39.9</td><td class='num'>Rs -14,751</td><td class='num'>-2.564</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>15</td><td>20</td><td>SCALED</td><td class='num'>Rs -427,227</td><td class='num'>4598</td><td class='num'>39.65</td><td class='num'>Rs 8,250</td><td class='num'>-2.574</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>15</td><td>10</td><td>OWN</td><td class='num'>Rs -423,488</td><td class='num'>4630</td><td class='num'>39.31</td><td class='num'>Rs 10,169</td><td class='num'>-2.575</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>60</td><td>10</td><td>OWN</td><td class='num'>Rs -384,571</td><td class='num'>4586</td><td class='num'>39.38</td><td class='num'>Rs 3,914</td><td class='num'>-2.583</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>15</td><td>10</td><td>X4</td><td class='num'>Rs -473,953</td><td class='num'>5557</td><td class='num'>40.99</td><td class='num'>Rs -26,730</td><td class='num'>-2.588</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>15</td><td>20</td><td>X4</td><td class='num'>Rs -549,407</td><td class='num'>5799</td><td class='num'>40.92</td><td class='num'>Rs 17,111</td><td class='num'>-2.589</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>30</td><td>10</td><td>X4</td><td class='num'>Rs -446,458</td><td class='num'>5350</td><td class='num'>41.29</td><td class='num'>Rs -75,614</td><td class='num'>-2.594</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>30</td><td>10</td><td>X4</td><td class='num'>Rs -456,847</td><td class='num'>4681</td><td class='num'>41.62</td><td class='num'>Rs -29,508</td><td class='num'>-2.598</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>30</td><td>10</td><td>X4</td><td class='num'>Rs -408,054</td><td class='num'>5789</td><td class='num'>40.89</td><td class='num'>Rs -128,119</td><td class='num'>-2.606</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>60</td><td>20</td><td>SCALED</td><td class='num'>Rs -391,541</td><td class='num'>4571</td><td class='num'>39.55</td><td class='num'>Rs -1,670</td><td class='num'>-2.611</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>60</td><td>10</td><td>OWN</td><td class='num'>Rs -368,146</td><td class='num'>4322</td><td class='num'>39.36</td><td class='num'>Rs -9,096</td><td class='num'>-2.619</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>15</td><td>20</td><td>OWN</td><td class='num'>Rs -433,041</td><td class='num'>4598</td><td class='num'>39.56</td><td class='num'>Rs 5,524</td><td class='num'>-2.621</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>30</td><td>10</td><td>OWN</td><td class='num'>Rs -397,919</td><td class='num'>4394</td><td class='num'>39.67</td><td class='num'>Rs -19,306</td><td class='num'>-2.628</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>60</td><td>10</td><td>OWN</td><td class='num'>Rs -467,006</td><td class='num'>5643</td><td class='num'>39.38</td><td class='num'>Rs 29,948</td><td class='num'>-2.638</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>30</td><td>10</td><td>X4</td><td class='num'>Rs -463,072</td><td class='num'>5849</td><td class='num'>41.63</td><td class='num'>Rs -97,221</td><td class='num'>-2.641</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>60</td><td>20</td><td>OWN</td><td class='num'>Rs -396,038</td><td class='num'>4571</td><td class='num'>39.4</td><td class='num'>Rs -4,721</td><td class='num'>-2.655</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>15</td><td>20</td><td>X4</td><td class='num'>Rs -582,434</td><td class='num'>6358</td><td class='num'>41.32</td><td class='num'>Rs -1,243</td><td class='num'>-2.664</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>15</td><td>20</td><td>X4</td><td class='num'>Rs -591,183</td><td class='num'>6112</td><td class='num'>40.23</td><td class='num'>Rs 32,933</td><td class='num'>-2.665</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>15</td><td>20</td><td>X4</td><td class='num'>Rs -621,818</td><td class='num'>6616</td><td class='num'>40.13</td><td class='num'>Rs 19,761</td><td class='num'>-2.671</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>60</td><td>10</td><td>OWN</td><td class='num'>Rs -427,435</td><td class='num'>5184</td><td class='num'>39.56</td><td class='num'>Rs -15,434</td><td class='num'>-2.678</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>60</td><td>10</td><td>SCALED</td><td class='num'>Rs -422,281</td><td class='num'>5184</td><td class='num'>39.72</td><td class='num'>Rs -21,055</td><td class='num'>-2.683</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>60</td><td>10</td><td>OWN</td><td class='num'>Rs -438,181</td><td class='num'>4877</td><td class='num'>39.33</td><td class='num'>Rs 12,972</td><td class='num'>-2.697</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>60</td><td>10</td><td>SCALED</td><td class='num'>Rs -433,485</td><td class='num'>4877</td><td class='num'>39.47</td><td class='num'>Rs 9,089</td><td class='num'>-2.697</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>30</td><td>10</td><td>X4</td><td class='num'>Rs -459,412</td><td class='num'>5573</td><td class='num'>41.56</td><td class='num'>Rs -104,666</td><td class='num'>-2.699</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>30</td><td>10</td><td>X4</td><td class='num'>Rs -486,454</td><td class='num'>6111</td><td class='num'>40.75</td><td class='num'>Rs -102,214</td><td class='num'>-2.712</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>60</td><td>10</td><td>SCALED</td><td class='num'>Rs -399,129</td><td class='num'>4310</td><td class='num'>40.0</td><td class='num'>Rs -6,784</td><td class='num'>-2.722</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>60</td><td>20</td><td>X4</td><td class='num'>Rs -488,069</td><td class='num'>4824</td><td class='num'>40.55</td><td class='num'>Rs -36,740</td><td class='num'>-2.723</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>15</td><td>10</td><td>X4</td><td class='num'>Rs -542,897</td><td class='num'>6209</td><td class='num'>40.43</td><td class='num'>Rs -26,790</td><td class='num'>-2.729</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>60</td><td>10</td><td>OWN</td><td class='num'>Rs -354,677</td><td class='num'>4039</td><td class='num'>39.22</td><td class='num'>Rs -29,949</td><td class='num'>-2.729</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>60</td><td>10</td><td>OWN</td><td class='num'>Rs -404,423</td><td class='num'>4310</td><td class='num'>39.86</td><td class='num'>Rs -3,173</td><td class='num'>-2.732</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>60</td><td>10</td><td>SCALED</td><td class='num'>Rs -426,031</td><td class='num'>4630</td><td class='num'>39.85</td><td class='num'>Rs 5,658</td><td class='num'>-2.732</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>60</td><td>10</td><td>OWN</td><td class='num'>Rs -431,323</td><td class='num'>4630</td><td class='num'>39.65</td><td class='num'>Rs 10,458</td><td class='num'>-2.735</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>15</td><td>20</td><td>X4</td><td class='num'>Rs -508,953</td><td class='num'>5032</td><td class='num'>40.68</td><td class='num'>Rs -2,194</td><td class='num'>-2.743</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>15</td><td>20</td><td>OWN</td><td class='num'>Rs -516,522</td><td class='num'>5868</td><td class='num'>39.28</td><td class='num'>Rs 28,938</td><td class='num'>-2.747</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>15</td><td>20</td><td>OWN</td><td class='num'>Rs -476,009</td><td class='num'>5157</td><td class='num'>39.01</td><td class='num'>Rs 16,917</td><td class='num'>-2.75</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>15</td><td>20</td><td>SCALED</td><td class='num'>Rs -532,396</td><td class='num'>6176</td><td class='num'>39.51</td><td class='num'>Rs 24,277</td><td class='num'>-2.755</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>15</td><td>20</td><td>OWN</td><td class='num'>Rs -490,287</td><td class='num'>5549</td><td class='num'>39.05</td><td class='num'>Rs 9,756</td><td class='num'>-2.755</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>15</td><td>10</td><td>X4</td><td class='num'>Rs -479,024</td><td class='num'>4501</td><td class='num'>41.26</td><td class='num'>Rs -26,898</td><td class='num'>-2.768</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>55</td><td>15</td><td>20</td><td>X4</td><td class='num'>Rs -498,473</td><td class='num'>4474</td><td class='num'>41.57</td><td class='num'>Rs -26,582</td><td class='num'>-2.78</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>30</td><td>20</td><td>X4</td><td class='num'>Rs -448,823</td><td class='num'>5415</td><td class='num'>40.65</td><td class='num'>Rs -95,704</td><td class='num'>-2.79</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>30</td><td>20</td><td>X4</td><td class='num'>Rs -497,600</td><td class='num'>5424</td><td class='num'>41.43</td><td class='num'>Rs -66,647</td><td class='num'>-2.791</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>30</td><td>10</td><td>OWN</td><td class='num'>Rs -451,942</td><td class='num'>5682</td><td class='num'>39.39</td><td class='num'>Rs -32,403</td><td class='num'>-2.803</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>30</td><td>10</td><td>OWN</td><td class='num'>Rs -510,016</td><td class='num'>6194</td><td class='num'>39.65</td><td class='num'>Rs -23,963</td><td class='num'>-2.808</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>30</td><td>10</td><td>SCALED</td><td class='num'>Rs -459,150</td><td class='num'>5943</td><td class='num'>40.15</td><td class='num'>Rs -60,993</td><td class='num'>-2.823</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>15</td><td>20</td><td>X4</td><td class='num'>Rs -615,295</td><td class='num'>5344</td><td class='num'>40.77</td><td class='num'>Rs 62,207</td><td class='num'>-2.824</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>15</td><td>10</td><td>OWN</td><td class='num'>Rs -460,636</td><td class='num'>5693</td><td class='num'>39.22</td><td class='num'>Rs -27,001</td><td class='num'>-2.827</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>15</td><td>20</td><td>OWN</td><td class='num'>Rs -544,832</td><td class='num'>6176</td><td class='num'>39.28</td><td class='num'>Rs 20,275</td><td class='num'>-2.839</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>15</td><td>20</td><td>X4</td><td class='num'>Rs -547,492</td><td class='num'>4989</td><td class='num'>41.03</td><td class='num'>Rs 2,262</td><td class='num'>-2.848</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>30</td><td>10</td><td>SCALED</td><td class='num'>Rs -468,773</td><td class='num'>5670</td><td class='num'>39.81</td><td class='num'>Rs -39,216</td><td class='num'>-2.849</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>30</td><td>20</td><td>OWN</td><td class='num'>Rs -388,132</td><td class='num'>4338</td><td class='num'>39.0</td><td class='num'>Rs -33,142</td><td class='num'>-2.849</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>30</td><td>10</td><td>OWN</td><td class='num'>Rs -405,040</td><td class='num'>4766</td><td class='num'>39.45</td><td class='num'>Rs -44,567</td><td class='num'>-2.858</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>60</td><td>10</td><td>OWN</td><td class='num'>Rs -393,932</td><td class='num'>5206</td><td class='num'>39.4</td><td class='num'>Rs -55,116</td><td class='num'>-2.858</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>15</td><td>10</td><td>X4</td><td class='num'>Rs -597,780</td><td class='num'>5895</td><td class='num'>40.41</td><td class='num'>Rs 36,024</td><td class='num'>-2.86</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>30</td><td>10</td><td>OWN</td><td class='num'>Rs -469,104</td><td class='num'>5943</td><td class='num'>39.93</td><td class='num'>Rs -59,850</td><td class='num'>-2.863</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>15</td><td>20</td><td>SCALED</td><td class='num'>Rs -485,631</td><td class='num'>5107</td><td class='num'>39.55</td><td class='num'>Rs 13,964</td><td class='num'>-2.864</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>30</td><td>10</td><td>SCALED</td><td class='num'>Rs -441,230</td><td class='num'>4787</td><td class='num'>39.92</td><td class='num'>Rs -15,538</td><td class='num'>-2.867</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>15</td><td>20</td><td>OWN</td><td class='num'>Rs -579,257</td><td class='num'>6217</td><td class='num'>38.97</td><td class='num'>Rs 44,368</td><td class='num'>-2.904</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>30</td><td>10</td><td>OWN</td><td class='num'>Rs -480,955</td><td class='num'>5670</td><td class='num'>39.59</td><td class='num'>Rs -40,316</td><td class='num'>-2.916</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>30</td><td>20</td><td>SCALED</td><td class='num'>Rs -454,983</td><td class='num'>4628</td><td class='num'>39.63</td><td class='num'>Rs 4,530</td><td class='num'>-2.919</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>15</td><td>20</td><td>X4</td><td class='num'>Rs -584,712</td><td class='num'>6318</td><td class='num'>40.09</td><td class='num'>Rs -46,534</td><td class='num'>-2.925</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>30</td><td>10</td><td>OWN</td><td class='num'>Rs -410,101</td><td class='num'>5084</td><td class='num'>39.46</td><td class='num'>Rs -69,267</td><td class='num'>-2.938</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>30</td><td>10</td><td>X4</td><td class='num'>Rs -518,033</td><td class='num'>4968</td><td class='num'>41.18</td><td class='num'>Rs -40,206</td><td class='num'>-2.939</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>15</td><td>20</td><td>OWN</td><td class='num'>Rs -499,571</td><td class='num'>5107</td><td class='num'>39.26</td><td class='num'>Rs 12,928</td><td class='num'>-2.945</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>30</td><td>20</td><td>OWN</td><td class='num'>Rs -462,928</td><td class='num'>4628</td><td class='num'>39.43</td><td class='num'>Rs 6,649</td><td class='num'>-2.948</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>30</td><td>10</td><td>OWN</td><td class='num'>Rs -457,203</td><td class='num'>4787</td><td class='num'>39.59</td><td class='num'>Rs -15,050</td><td class='num'>-2.95</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>15</td><td>10</td><td>OWN</td><td class='num'>Rs -495,229</td><td class='num'>6338</td><td class='num'>38.83</td><td class='num'>Rs -56,948</td><td class='num'>-2.966</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>60</td><td>20</td><td>SCALED</td><td class='num'>Rs -402,404</td><td class='num'>3970</td><td class='num'>39.32</td><td class='num'>Rs -10,975</td><td class='num'>-2.968</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>15</td><td>20</td><td>OWN</td><td class='num'>Rs -649,825</td><td class='num'>6717</td><td class='num'>39.02</td><td class='num'>Rs 61,840</td><td class='num'>-2.992</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>30</td><td>20</td><td>OWN</td><td class='num'>Rs -496,039</td><td class='num'>5773</td><td class='num'>39.08</td><td class='num'>Rs -31,717</td><td class='num'>-3.004</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>30</td><td>20</td><td>SCALED</td><td class='num'>Rs -476,726</td><td class='num'>5230</td><td class='num'>39.41</td><td class='num'>Rs -10,394</td><td class='num'>-3.005</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>15</td><td>20</td><td>SCALED</td><td class='num'>Rs -545,100</td><td class='num'>5471</td><td class='num'>39.37</td><td class='num'>Rs 40,293</td><td class='num'>-3.012</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>30</td><td>10</td><td>OWN</td><td class='num'>Rs -448,632</td><td class='num'>5369</td><td class='num'>39.65</td><td class='num'>Rs -53,724</td><td class='num'>-3.014</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>30</td><td>20</td><td>OWN</td><td class='num'>Rs -414,467</td><td class='num'>4646</td><td class='num'>39.22</td><td class='num'>Rs -50,081</td><td class='num'>-3.024</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>60</td><td>20</td><td>OWN</td><td class='num'>Rs -407,319</td><td class='num'>3970</td><td class='num'>39.17</td><td class='num'>Rs -15,180</td><td class='num'>-3.026</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>30</td><td>20</td><td>OWN</td><td class='num'>Rs -486,536</td><td class='num'>5230</td><td class='num'>39.27</td><td class='num'>Rs -6,133</td><td class='num'>-3.027</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>15</td><td>10</td><td>SCALED</td><td class='num'>Rs -495,588</td><td class='num'>5388</td><td class='num'>39.35</td><td class='num'>Rs -2,174</td><td class='num'>-3.029</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>60</td><td>20</td><td>SCALED</td><td class='num'>Rs -416,803</td><td class='num'>4875</td><td class='num'>39.61</td><td class='num'>Rs -68,214</td><td class='num'>-3.033</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>30</td><td>10</td><td>SCALED</td><td class='num'>Rs -476,080</td><td class='num'>5082</td><td class='num'>39.65</td><td class='num'>Rs -17,651</td><td class='num'>-3.034</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>15</td><td>20</td><td>SCALED</td><td class='num'>Rs -578,350</td><td class='num'>6484</td><td class='num'>39.87</td><td class='num'>Rs 3,502</td><td class='num'>-3.037</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>60</td><td>20</td><td>OWN</td><td class='num'>Rs -419,841</td><td class='num'>4875</td><td class='num'>39.49</td><td class='num'>Rs -66,018</td><td class='num'>-3.038</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>30</td><td>10</td><td>SCALED</td><td class='num'>Rs -484,858</td><td class='num'>5458</td><td class='num'>39.47</td><td class='num'>Rs -46,747</td><td class='num'>-3.084</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>15</td><td>10</td><td>X4</td><td class='num'>Rs -574,226</td><td class='num'>6637</td><td class='num'>40.35</td><td class='num'>Rs -77,013</td><td class='num'>-3.089</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>15</td><td>20</td><td>OWN</td><td class='num'>Rs -556,318</td><td class='num'>5471</td><td class='num'>39.17</td><td class='num'>Rs 36,659</td><td class='num'>-3.09</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>15</td><td>20</td><td>OWN</td><td class='num'>Rs -588,016</td><td class='num'>6484</td><td class='num'>39.57</td><td class='num'>Rs 1,758</td><td class='num'>-3.092</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>15</td><td>10</td><td>SCALED</td><td class='num'>Rs -544,993</td><td class='num'>6022</td><td class='num'>39.12</td><td class='num'>Rs 5,208</td><td class='num'>-3.098</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>30</td><td>20</td><td>OWN</td><td class='num'>Rs -456,671</td><td class='num'>5283</td><td class='num'>38.99</td><td class='num'>Rs -45,557</td><td class='num'>-3.105</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>60</td><td>20</td><td>SCALED</td><td class='num'>Rs -424,045</td><td class='num'>4328</td><td class='num'>39.44</td><td class='num'>Rs -29,913</td><td class='num'>-3.113</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>30</td><td>20</td><td>OWN</td><td class='num'>Rs -455,939</td><td class='num'>4931</td><td class='num'>39.24</td><td class='num'>Rs -27,615</td><td class='num'>-3.117</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>30</td><td>10</td><td>OWN</td><td class='num'>Rs -490,660</td><td class='num'>5082</td><td class='num'>39.37</td><td class='num'>Rs -19,734</td><td class='num'>-3.122</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>15</td><td>10</td><td>X4</td><td class='num'>Rs -613,741</td><td class='num'>7038</td><td class='num'>40.17</td><td class='num'>Rs -72,476</td><td class='num'>-3.131</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>15</td><td>10</td><td>X4</td><td class='num'>Rs -587,570</td><td class='num'>6915</td><td class='num'>40.77</td><td class='num'>Rs -95,680</td><td class='num'>-3.14</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>30</td><td>20</td><td>SCALED</td><td class='num'>Rs -490,154</td><td class='num'>4972</td><td class='num'>39.68</td><td class='num'>Rs -14,384</td><td class='num'>-3.14</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>15</td><td>10</td><td>X4</td><td class='num'>Rs -565,691</td><td class='num'>5271</td><td class='num'>40.66</td><td class='num'>Rs -15,067</td><td class='num'>-3.142</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>30</td><td>10</td><td>OWN</td><td class='num'>Rs -474,283</td><td class='num'>5888</td><td class='num'>39.33</td><td class='num'>Rs -80,312</td><td class='num'>-3.144</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>60</td><td>20</td><td>OWN</td><td class='num'>Rs -428,185</td><td class='num'>4328</td><td class='num'>39.23</td><td class='num'>Rs -31,517</td><td class='num'>-3.145</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>60</td><td>10</td><td>SCALED</td><td class='num'>Rs -336,621</td><td class='num'>4660</td><td class='num'>39.94</td><td class='num'>Rs -50,711</td><td class='num'>-3.159</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>30</td><td>10</td><td>OWN</td><td class='num'>Rs -499,755</td><td class='num'>5458</td><td class='num'>39.21</td><td class='num'>Rs -46,884</td><td class='num'>-3.16</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>30</td><td>20</td><td>OWN</td><td class='num'>Rs -499,689</td><td class='num'>4972</td><td class='num'>39.48</td><td class='num'>Rs -9,662</td><td class='num'>-3.161</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>40</td><td>15</td><td>10</td><td>OWN</td><td class='num'>Rs -513,899</td><td class='num'>5388</td><td class='num'>39.05</td><td class='num'>Rs -7,662</td><td class='num'>-3.165</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>30</td><td>20</td><td>OWN</td><td class='num'>Rs -464,672</td><td class='num'>5508</td><td class='num'>39.6</td><td class='num'>Rs -84,078</td><td class='num'>-3.166</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>30</td><td>20</td><td>SCALED</td><td class='num'>Rs -458,168</td><td class='num'>5508</td><td class='num'>39.74</td><td class='num'>Rs -88,439</td><td class='num'>-3.169</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>60</td><td>20</td><td>OWN</td><td class='num'>Rs -345,997</td><td class='num'>3734</td><td class='num'>38.75</td><td class='num'>Rs -72,767</td><td class='num'>-3.18</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>15</td><td>20</td><td>SCALED</td><td class='num'>Rs -562,947</td><td class='num'>5919</td><td class='num'>39.18</td><td class='num'>Rs -1,849</td><td class='num'>-3.189</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>15</td><td>10</td><td>X4</td><td class='num'>Rs -611,370</td><td class='num'>6585</td><td class='num'>40.27</td><td class='num'>Rs -62,750</td><td class='num'>-3.2</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>60</td><td>10</td><td>SCALED</td><td class='num'>Rs -362,077</td><td class='num'>5008</td><td class='num'>39.46</td><td class='num'>Rs -46,000</td><td class='num'>-3.2</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>60</td><td>20</td><td>OWN</td><td class='num'>Rs -396,632</td><td class='num'>4714</td><td class='num'>39.05</td><td class='num'>Rs -78,234</td><td class='num'>-3.207</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>60</td><td>10</td><td>SCALED</td><td class='num'>Rs -453,596</td><td class='num'>5697</td><td class='num'>39.58</td><td class='num'>Rs 1,884</td><td class='num'>-3.221</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>60</td><td>20</td><td>X4</td><td class='num'>Rs -458,149</td><td class='num'>5211</td><td class='num'>40.78</td><td class='num'>Rs -137,979</td><td class='num'>-3.224</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>15</td><td>10</td><td>X4</td><td class='num'>Rs -677,823</td><td class='num'>7610</td><td class='num'>40.05</td><td class='num'>Rs -73,110</td><td class='num'>-3.227</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>15</td><td>10</td><td>OWN</td><td class='num'>Rs -551,309</td><td class='num'>6762</td><td class='num'>38.78</td><td class='num'>Rs -71,167</td><td class='num'>-3.246</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>15</td><td>20</td><td>OWN</td><td class='num'>Rs -603,564</td><td class='num'>6418</td><td class='num'>38.81</td><td class='num'>Rs -4,427</td><td class='num'>-3.248</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>30</td><td>15</td><td>10</td><td>OWN</td><td class='num'>Rs -558,965</td><td class='num'>6022</td><td class='num'>38.84</td><td class='num'>Rs -8,287</td><td class='num'>-3.252</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>60</td><td>20</td><td>OWN</td><td class='num'>Rs -360,110</td><td class='num'>4059</td><td class='num'>38.88</td><td class='num'>Rs -92,596</td><td class='num'>-3.274</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>15</td><td>20</td><td>OWN</td><td class='num'>Rs -577,129</td><td class='num'>5919</td><td class='num'>38.86</td><td class='num'>Rs -6,446</td><td class='num'>-3.286</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>60</td><td>20</td><td>OWN</td><td class='num'>Rs -368,990</td><td class='num'>4360</td><td class='num'>39.08</td><td class='num'>Rs -94,918</td><td class='num'>-3.303</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>60</td><td>20</td><td>X4</td><td class='num'>Rs -449,552</td><td class='num'>4902</td><td class='num'>40.21</td><td class='num'>Rs -153,606</td><td class='num'>-3.318</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>15</td><td>10</td><td>OWN</td><td class='num'>Rs -604,988</td><td class='num'>7157</td><td class='num'>38.82</td><td class='num'>Rs -53,631</td><td class='num'>-3.324</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>15</td><td>10</td><td>OWN</td><td class='num'>Rs -692,645</td><td class='num'>7718</td><td class='num'>38.88</td><td class='num'>Rs -3,652</td><td class='num'>-3.349</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>15</td><td>10</td><td>X4</td><td class='num'>Rs -626,158</td><td class='num'>7294</td><td class='num'>40.69</td><td class='num'>Rs -141,727</td><td class='num'>-3.406</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>30</td><td>10</td><td>SCALED</td><td class='num'>Rs -437,273</td><td class='num'>5765</td><td class='num'>39.48</td><td class='num'>Rs -43,864</td><td class='num'>-3.407</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>15</td><td>10</td><td>X4</td><td class='num'>Rs -641,567</td><td class='num'>7290</td><td class='num'>40.07</td><td class='num'>Rs -132,455</td><td class='num'>-3.417</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>60</td><td>10</td><td>SCALED</td><td class='num'>Rs -336,212</td><td class='num'>4394</td><td class='num'>40.01</td><td class='num'>Rs -75,426</td><td class='num'>-3.474</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>60</td><td>10</td><td>SCALED</td><td class='num'>Rs -367,625</td><td class='num'>5267</td><td class='num'>39.97</td><td class='num'>Rs -96,022</td><td class='num'>-3.503</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>30</td><td>20</td><td>OWN</td><td class='num'>Rs -464,647</td><td class='num'>5491</td><td class='num'>38.81</td><td class='num'>Rs -126,715</td><td class='num'>-3.547</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>15</td><td>20</td><td>SCALED</td><td class='num'>Rs -436,198</td><td class='num'>5940</td><td class='num'>40.37</td><td class='num'>Rs -67,156</td><td class='num'>-3.557</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>15</td><td>10</td><td>SCALED</td><td class='num'>Rs -584,645</td><td class='num'>7032</td><td class='num'>39.46</td><td class='num'>Rs -99,074</td><td class='num'>-3.561</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>30</td><td>20</td><td>SCALED</td><td class='num'>Rs -376,580</td><td class='num'>4998</td><td class='num'>39.84</td><td class='num'>Rs -68,919</td><td class='num'>-3.57</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>30</td><td>20</td><td>SCALED</td><td class='num'>Rs -407,721</td><td class='num'>5350</td><td class='num'>39.12</td><td class='num'>Rs -68,424</td><td class='num'>-3.593</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>30</td><td>10</td><td>SCALED</td><td class='num'>Rs -398,081</td><td class='num'>5444</td><td class='num'>40.19</td><td class='num'>Rs -87,362</td><td class='num'>-3.655</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>15</td><td>10</td><td>OWN</td><td class='num'>Rs -657,665</td><td class='num'>7393</td><td class='num'>38.58</td><td class='num'>Rs -76,532</td><td class='num'>-3.674</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>15</td><td>15</td><td>10</td><td>OWN</td><td class='num'>Rs -600,824</td><td class='num'>7032</td><td class='num'>39.12</td><td class='num'>Rs -113,087</td><td class='num'>-3.717</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>15</td><td>10</td><td>SCALED</td><td class='num'>Rs -549,478</td><td class='num'>7261</td><td class='num'>39.87</td><td class='num'>Rs -51,763</td><td class='num'>-3.729</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>30</td><td>10</td><td>SCALED</td><td class='num'>Rs -494,451</td><td class='num'>6260</td><td class='num'>39.35</td><td class='num'>Rs -77,312</td><td class='num'>-3.731</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>15</td><td>10</td><td>SCALED</td><td class='num'>Rs -645,407</td><td class='num'>7791</td><td class='num'>39.07</td><td class='num'>Rs -561</td><td class='num'>-3.741</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>15</td><td>10</td><td>SCALED</td><td class='num'>Rs -453,235</td><td class='num'>6456</td><td class='num'>40.01</td><td class='num'>Rs -117,116</td><td class='num'>-3.753</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>30</td><td>20</td><td>SCALED</td><td class='num'>Rs -450,384</td><td class='num'>5821</td><td class='num'>39.6</td><td class='num'>Rs -95,216</td><td class='num'>-3.775</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>30</td><td>20</td><td>SCALED</td><td class='num'>Rs -358,359</td><td class='num'>4716</td><td class='num'>40.03</td><td class='num'>Rs -112,187</td><td class='num'>-3.785</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>15</td><td>20</td><td>SCALED</td><td class='num'>Rs -537,214</td><td class='num'>6297</td><td class='num'>39.51</td><td class='num'>Rs -23,999</td><td class='num'>-3.788</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>30</td><td>10</td><td>SCALED</td><td class='num'>Rs -454,238</td><td class='num'>5961</td><td class='num'>39.66</td><td class='num'>Rs -95,570</td><td class='num'>-3.805</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>30</td><td>10</td><td>SCALED</td><td class='num'>Rs -382,829</td><td class='num'>4852</td><td class='num'>40.25</td><td class='num'>Rs -103,499</td><td class='num'>-3.815</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>30</td><td>10</td><td>SCALED</td><td class='num'>Rs -382,230</td><td class='num'>5173</td><td class='num'>40.13</td><td class='num'>Rs -122,861</td><td class='num'>-3.82</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>15</td><td>10</td><td>SCALED</td><td class='num'>Rs -428,132</td><td class='num'>5805</td><td class='num'>40.28</td><td class='num'>Rs -113,051</td><td class='num'>-3.841</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>60</td><td>10</td><td>SCALED</td><td class='num'>Rs -337,937</td><td class='num'>4107</td><td class='num'>40.27</td><td class='num'>Rs -111,249</td><td class='num'>-3.843</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>15</td><td>10</td><td>SCALED</td><td class='num'>Rs -497,053</td><td class='num'>6862</td><td class='num'>40.18</td><td class='num'>Rs -101,226</td><td class='num'>-3.853</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>15</td><td>20</td><td>SCALED</td><td class='num'>Rs -441,103</td><td class='num'>5641</td><td class='num'>40.12</td><td class='num'>Rs -112,434</td><td class='num'>-3.941</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>15</td><td>20</td><td>SCALED</td><td class='num'>Rs -614,836</td><td class='num'>6775</td><td class='num'>39.01</td><td class='num'>Rs -6,837</td><td class='num'>-3.95</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>30</td><td>20</td><td>SCALED</td><td class='num'>Rs -357,808</td><td class='num'>4404</td><td class='num'>40.15</td><td class='num'>Rs -120,578</td><td class='num'>-3.983</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>15</td><td>10</td><td>SCALED</td><td class='num'>Rs -639,984</td><td class='num'>6701</td><td class='num'>38.79</td><td class='num'>Rs -103,219</td><td class='num'>-3.988</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>20</td><td>60</td><td>20</td><td>SCALED</td><td class='num'>Rs -367,567</td><td class='num'>4778</td><td class='num'>39.12</td><td class='num'>Rs -136,128</td><td class='num'>-4.002</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>60</td><td>20</td><td>OWN</td><td class='num'>Rs -472,811</td><td class='num'>5251</td><td class='num'>39.14</td><td class='num'>Rs -165,790</td><td class='num'>-4.022</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>30</td><td>20</td><td>SCALED</td><td class='num'>Rs -407,208</td><td class='num'>5548</td><td class='num'>39.56</td><td class='num'>Rs -148,894</td><td class='num'>-4.041</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>15</td><td>20</td><td>SCALED</td><td class='num'>Rs -551,398</td><td class='num'>6486</td><td class='num'>39.45</td><td class='num'>Rs -61,405</td><td class='num'>-4.048</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>15</td><td>10</td><td>SCALED</td><td class='num'>Rs -666,611</td><td class='num'>7417</td><td class='num'>39.44</td><td class='num'>Rs -134,446</td><td class='num'>-4.081</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>60</td><td>20</td><td>OWN</td><td class='num'>Rs -439,709</td><td class='num'>4944</td><td class='num'>38.94</td><td class='num'>Rs -186,670</td><td class='num'>-4.09</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>15</td><td>10</td><td>SCALED</td><td class='num'>Rs -599,106</td><td class='num'>7489</td><td class='num'>39.42</td><td class='num'>Rs -78,805</td><td class='num'>-4.112</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>15</td><td>20</td><td>SCALED</td><td class='num'>Rs -449,362</td><td class='num'>5248</td><td class='num'>40.15</td><td class='num'>Rs -107,452</td><td class='num'>-4.12</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>20</td><td>15</td><td>10</td><td>OWN</td><td class='num'>Rs -657,743</td><td class='num'>6701</td><td class='num'>38.38</td><td class='num'>Rs -116,203</td><td class='num'>-4.15</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>30</td><td>60</td><td>20</td><td>SCALED</td><td class='num'>Rs -345,474</td><td class='num'>4424</td><td class='num'>39.33</td><td class='num'>Rs -141,737</td><td class='num'>-4.164</td><td class='num'>1.000</td><td>no</td></tr><tr><td>5</td><td>10</td><td>15</td><td>10</td><td>OWN</td><td class='num'>Rs -682,983</td><td class='num'>7417</td><td class='num'>39.14</td><td class='num'>Rs -146,503</td><td class='num'>-4.223</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>40</td><td>60</td><td>20</td><td>SCALED</td><td class='num'>Rs -344,749</td><td class='num'>4126</td><td class='num'>39.05</td><td class='num'>Rs -134,752</td><td class='num'>-4.255</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>55</td><td>60</td><td>20</td><td>SCALED</td><td class='num'>Rs -335,482</td><td class='num'>3801</td><td class='num'>39.52</td><td class='num'>Rs -145,938</td><td class='num'>-4.416</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>10</td><td>60</td><td>20</td><td>SCALED</td><td class='num'>Rs -457,420</td><td class='num'>5291</td><td class='num'>39.78</td><td class='num'>Rs -172,993</td><td class='num'>-4.642</td><td class='num'>1.000</td><td>no</td></tr><tr><td>3</td><td>15</td><td>60</td><td>20</td><td>SCALED</td><td class='num'>Rs -386,346</td><td class='num'>4992</td><td class='num'>39.62</td><td class='num'>Rs -253,073</td><td class='num'>-4.932</td><td class='num'>1.000</td><td>no</td></tr></table><script>
+const tip=document.getElementById('tip');
+document.querySelectorAll('td[data-tip]').forEach(td=>{
+ td.addEventListener('mousemove',e=>{tip.textContent=td.dataset.tip;tip.style.display='block';
+  tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';});
+ td.addEventListener('mouseleave',()=>{tip.style.display='none';});});
+</script></body></html>

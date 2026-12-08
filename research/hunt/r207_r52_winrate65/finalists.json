@@ -1,0 +1,7 @@
+{
+ "finalists": [],
+ "checks": [],
+ "amendment": "C",
+ "note": "none met the PREREG's finalist rule with Amendment C (goal on the lower per-lot win in T1, T2, T3; paired q <= 0.10; drawdown <= baseline at the same lots; neighbours, inherited by B / C / D; learned rows must filter)",
+ "holdout": "none left: the blocks T1-T3 are the test; 2026 was read once before by R206's holdout; the remaining evidence is a forward shadow on new days"
+}

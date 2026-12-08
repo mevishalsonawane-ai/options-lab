@@ -1,0 +1,143 @@
+{
+ "R213U U-a R51-V3 exit": {
+  "at": "2026-12-01T17:48:49.740707+00:00",
+  "hash": "880838587277",
+  "spec": {
+   "id": "R213U U-a R51-V3 exit",
+   "exit": {
+    "recipe_id": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "keep": null
+  },
+  "trades": 1228,
+  "dropped": 0,
+  "net2": -34327
+ },
+ "R213U U-b R72 combo exit": {
+  "at": "2026-12-01T17:48:52.145394+00:00",
+  "hash": "e48fe9fb9a95",
+  "spec": {
+   "id": "R213U U-b R72 combo exit",
+   "exit": {
+    "recipe": {
+     "money": 1,
+     "stop_f": -1.0,
+     "tgt_rs": 0.0,
+     "steps": "NONE",
+     "rs_arm": 1500.0,
+     "rs_step": 1000.0,
+     "tr_arm": -1.0,
+     "tr_gap": 0.0,
+     "tmax": 90,
+     "be_rs": 0.0
+    }
+   },
+   "keep": null
+  },
+  "trades": 1228,
+  "dropped": 0,
+  "net2": 26111
+ },
+ "R213U U-c R195 wick<0.35 rewalk": {
+  "at": "2026-12-01T17:48:52.579167+00:00",
+  "hash": "b96782c6ddf8",
+  "spec": {
+   "id": "R213U U-c R195 wick<0.35 rewalk",
+   "exit": "app",
+   "keep": {
+    "column": "wick",
+    "op": "<",
+    "thr": 0.35,
+    "nan": "take"
+   },
+   "rewalk": true
+  },
+  "trades": 1042,
+  "dropped": 210,
+  "net2": 23657
+ },
+ "R213C:C-X1-FK-SLR-Z200-nr": {
+  "at": "2026-12-01T18:16:28.230809+00:00",
+  "hash": "703790bab44d",
+  "spec": {
+   "id": "R213C:C-X1-FK-SLR-Z200-nr",
+   "exit": {
+    "recipe": {
+     "money": 1,
+     "stop_f": -1.0,
+     "tgt_rs": 0.0,
+     "steps": "NONE",
+     "rs_arm": 2000.0,
+     "rs_step": 1000.0,
+     "tr_arm": -1.0,
+     "tr_gap": 0.0,
+     "tmax": 30,
+     "be_rs": 0.0
+    }
+   },
+   "keep": {
+    "file": "/root/.cache/iraalgo/r213/C/keep_unseen_1997506.parquet",
+    "column": "keep"
+   }
+  },
+  "trades": 803,
+  "dropped": 425,
+  "net2": -25759
+ },
+ "R213C:C-K10-FK-K30-Z200-nr": {
+  "at": "2026-12-01T18:16:30.398670+00:00",
+  "hash": "b018bd345089",
+  "spec": {
+   "id": "R213C:C-K10-FK-K30-Z200-nr",
+   "exit": {
+    "recipe": {
+     "money": 1,
+     "stop_f": -1.0,
+     "tgt_rs": 0.0,
+     "steps": "NONE",
+     "rs_arm": 1000.0,
+     "rs_step": 250.0,
+     "tr_arm": -1.0,
+     "tr_gap": 0.0,
+     "tmax": 30,
+     "be_rs": 0.0
+    }
+   },
+   "keep": {
+    "file": "/root/.cache/iraalgo/r213/C/keep_unseen_20962646.parquet",
+    "column": "keep"
+   }
+  },
+  "trades": 837,
+  "dropped": 391,
+  "net2": -51176
+ },
+ "R213C:C-X1-FK-noskip-ZNN-nr": {
+  "at": "2026-12-01T18:16:32.199543+00:00",
+  "hash": "8003cbd31676",
+  "spec": {
+   "id": "R213C:C-X1-FK-noskip-ZNN-nr",
+   "exit": {
+    "recipe": {
+     "money": 1,
+     "stop_f": -1.0,
+     "tgt_rs": 0.0,
+     "steps": "NONE",
+     "rs_arm": 2000.0,
+     "rs_step": 1000.0,
+     "tr_arm": -1.0,
+     "tr_gap": 0.0,
+     "tmax": 30,
+     "be_rs": 0.0
+    }
+   },
+   "keep": {
+    "file": "/root/.cache/iraalgo/r213/C/keep_unseen_25938401.parquet",
+    "column": "keep"
+   }
+  },
+  "trades": 837,
+  "dropped": 391,
+  "net2": -11208
+ }
+}

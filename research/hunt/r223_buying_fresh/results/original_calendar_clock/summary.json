@@ -1,0 +1,510 @@
+{
+ "written": "2026-12-04T20:52:42Z",
+ "variants": 93,
+ "runtime_s": 96,
+ "proxy_span": [
+  "2009-01-01",
+  "2026-11-13"
+ ],
+ "real_span": [
+  "2024-04-01",
+  "2026-04-13"
+ ],
+ "expiry_mismatch": [
+  [
+   "2025-10-14",
+   "2025-10-20",
+   "2025-10-21"
+  ],
+  [
+   "2025-10-15",
+   "2025-10-20",
+   "2025-10-21"
+  ],
+  [
+   "2025-10-16",
+   "2025-10-20",
+   "2025-10-21"
+  ],
+  [
+   "2025-10-17",
+   "2025-10-20",
+   "2025-10-21"
+  ],
+  [
+   "2025-10-20",
+   "2025-10-28",
+   "2025-10-21"
+  ]
+ ],
+ "expiry_mismatch_n": 5,
+ "real_days_not_in_daily": [],
+ "real_missing_exit_marks": 5268,
+ "scramble": {
+  "checked": 252,
+  "changed": 0
+ },
+ "walk_forward": {
+  "F1": {
+   "rows": [
+    {
+     "year": 2013,
+     "pick": "F1 straddle RV10/VIX>=0.9 h1_s30",
+     "pick_train_net": 620724,
+     "test_net": 279245,
+     "test_n": 112
+    },
+    {
+     "year": 2014,
+     "pick": "F1 straddle RV10/VIX>=0.9 h1_s30",
+     "pick_train_net": 899528,
+     "test_net": 68833,
+     "test_n": 68
+    },
+    {
+     "year": 2015,
+     "pick": "F1 straddle HAR/VIX>=1.0 h1_s30",
+     "pick_train_net": 1025591,
+     "test_net": 369446,
+     "test_n": 211
+    },
+    {
+     "year": 2016,
+     "pick": "F1 straddle HAR/VIX>=1.0 h1_s30",
+     "pick_train_net": 1389146,
+     "test_net": 378057,
+     "test_n": 229
+    },
+    {
+     "year": 2017,
+     "pick": "F1 straddle HAR/VIX>=1.0 h1_s30",
+     "pick_train_net": 1755664,
+     "test_net": 84253,
+     "test_n": 247
+    },
+    {
+     "year": 2018,
+     "pick": "F1 straddle HAR/VIX>=1.0 h1_s30",
+     "pick_train_net": 1855562,
+     "test_net": 271175,
+     "test_n": 207
+    },
+    {
+     "year": 2019,
+     "pick": "F1 straddle HAR/VIX>=1.0 h1_s30",
+     "pick_train_net": 2121042,
+     "test_net": 209564,
+     "test_n": 146
+    },
+    {
+     "year": 2020,
+     "pick": "F1 straddle HAR/VIX>=1.0 h1_s30",
+     "pick_train_net": 2333461,
+     "test_net": 203495,
+     "test_n": 66
+    },
+    {
+     "year": 2021,
+     "pick": "F1 straddle HAR/VIX>=1.0 h1_s30",
+     "pick_train_net": 2540943,
+     "test_net": 108466,
+     "test_n": 130
+    },
+    {
+     "year": 2022,
+     "pick": "F1 straddle HAR/VIX>=1.0 h1_s30",
+     "pick_train_net": 2649456,
+     "test_net": 96161,
+     "test_n": 103
+    },
+    {
+     "year": 2023,
+     "pick": "F1 straddle HAR/VIX>=1.0 h1_s30",
+     "pick_train_net": 2742864,
+     "test_net": 132284,
+     "test_n": 239
+    },
+    {
+     "year": 2024,
+     "pick": "F1 straddle HAR/VIX>=1.0 h1_s30",
+     "pick_train_net": 2876027,
+     "test_net": 279368,
+     "test_n": 204
+    },
+    {
+     "year": 2025,
+     "pick": "F1 straddle HAR/VIX>=1.0 h1_s30",
+     "pick_train_net": 3156471,
+     "test_net": 198774,
+     "test_n": 215
+    },
+    {
+     "year": 2026,
+     "pick": "F1 straddle HAR/VIX>=1.0 h1_s30",
+     "pick_train_net": 3353687,
+     "test_net": 242288,
+     "test_n": 170
+    }
+   ],
+   "total": 2921409,
+   "positive_years": 14,
+   "years": 14,
+   "passed": true
+  },
+  "F2": {
+   "rows": [
+    {
+     "year": 2023,
+     "pick": "F2 event straddle ALL x1",
+     "pick_train_net": 59267,
+     "test_net": -6821,
+     "test_n": 14
+    },
+    {
+     "year": 2024,
+     "pick": "F2 event straddle FOMC x1",
+     "pick_train_net": 70375,
+     "test_net": -17379,
+     "test_n": 8
+    },
+    {
+     "year": 2025,
+     "pick": "F2 event straddle ALL x1",
+     "pick_train_net": 56351,
+     "test_net": -40756,
+     "test_n": 15
+    },
+    {
+     "year": 2026,
+     "pick": "F2 event straddle FOMC x2",
+     "pick_train_net": 34741,
+     "test_net": -17182,
+     "test_n": 6
+    }
+   ],
+   "total": -82138,
+   "positive_years": 0,
+   "years": 4,
+   "passed": false
+  },
+  "F3": {
+   "rows": [
+    {
+     "year": 2013,
+     "pick": "F3 trend 20-day VIX<=median h2_i0",
+     "pick_train_net": 70441,
+     "test_net": 27158,
+     "test_n": 18
+    },
+    {
+     "year": 2014,
+     "pick": "F3 trend 10-day VIX<=median h4_i1",
+     "pick_train_net": 106848,
+     "test_net": 50894,
+     "test_n": 54
+    },
+    {
+     "year": 2015,
+     "pick": "F3 trend 10-day VIX<=median h4_i1",
+     "pick_train_net": 150747,
+     "test_net": -31394,
+     "test_n": 20
+    },
+    {
+     "year": 2016,
+     "pick": "F3 trend 20-day VIX<=median h2_i0",
+     "pick_train_net": 133121,
+     "test_net": -51495,
+     "test_n": 31
+    },
+    {
+     "year": 2017,
+     "pick": "F3 trend 20-day VIX<=median h2_i0",
+     "pick_train_net": 81626,
+     "test_net": -21246,
+     "test_n": 51
+    },
+    {
+     "year": 2018,
+     "pick": "F3 trend 10-day VIX<=median h2_i0",
+     "pick_train_net": 71012,
+     "test_net": 1679,
+     "test_n": 17
+    },
+    {
+     "year": 2019,
+     "pick": "F3 trend 10-day VIX<=median h2_i0",
+     "pick_train_net": 69590,
+     "test_net": -35997,
+     "test_n": 31
+    },
+    {
+     "year": 2020,
+     "pick": "F3 trend 10-day VIX<=median h2_i0",
+     "pick_train_net": 36831,
+     "test_net": 15336,
+     "test_n": 27
+    },
+    {
+     "year": 2021,
+     "pick": "F3 trend 10-day h2_i0",
+     "pick_train_net": 112698,
+     "test_net": -73266,
+     "test_n": 70
+    },
+    {
+     "year": 2022,
+     "pick": "F3 trend 10-day h2_i0",
+     "pick_train_net": 43053,
+     "test_net": 100227,
+     "test_n": 71
+    },
+    {
+     "year": 2023,
+     "pick": "F3 trend 10-day h2_i0",
+     "pick_train_net": 150153,
+     "test_net": 6182,
+     "test_n": 70
+    },
+    {
+     "year": 2024,
+     "pick": "F3 trend 10-day h2_i0",
+     "pick_train_net": 151058,
+     "test_net": -78761,
+     "test_n": 80
+    },
+    {
+     "year": 2025,
+     "pick": "F3 trend 10-day h2_i0",
+     "pick_train_net": 73361,
+     "test_net": -9521,
+     "test_n": 68
+    },
+    {
+     "year": 2026,
+     "pick": "F3 trend 10-day VIX<=median h2_i0",
+     "pick_train_net": 68250,
+     "test_net": 28078,
+     "test_n": 19
+    }
+   ],
+   "total": -72126,
+   "positive_years": 7,
+   "years": 14,
+   "passed": false
+  },
+  "F4": {
+   "rows": [
+    {
+     "year": 2013,
+     "pick": "F4 compression rvlow h1_s30",
+     "pick_train_net": 389464,
+     "test_net": 37359,
+     "test_n": 47
+    },
+    {
+     "year": 2014,
+     "pick": "F4 compression rvlow h1_s30",
+     "pick_train_net": 427978,
+     "test_net": 80017,
+     "test_n": 64
+    },
+    {
+     "year": 2015,
+     "pick": "F4 compression rvlow h1_s30",
+     "pick_train_net": 506423,
+     "test_net": 50782,
+     "test_n": 35
+    },
+    {
+     "year": 2016,
+     "pick": "F4 compression rvlow h1_s30",
+     "pick_train_net": 557206,
+     "test_net": 31415,
+     "test_n": 35
+    },
+    {
+     "year": 2017,
+     "pick": "F4 compression rvlow h1_s30",
+     "pick_train_net": 588620,
+     "test_net": 23028,
+     "test_n": 43
+    },
+    {
+     "year": 2018,
+     "pick": "F4 compression rvlow h1_s30",
+     "pick_train_net": 611649,
+     "test_net": 10946,
+     "test_n": 19
+    },
+    {
+     "year": 2019,
+     "pick": "F4 compression rvlow h1_s30",
+     "pick_train_net": 622595,
+     "test_net": 21665,
+     "test_n": 36
+    },
+    {
+     "year": 2020,
+     "pick": "F4 compression rvlow h1_s30",
+     "pick_train_net": 642995,
+     "test_net": 60532,
+     "test_n": 32
+    },
+    {
+     "year": 2021,
+     "pick": "F4 compression rvlow h1_s30",
+     "pick_train_net": 704792,
+     "test_net": 3214,
+     "test_n": 33
+    },
+    {
+     "year": 2022,
+     "pick": "F4 compression nr7 h1_s30",
+     "pick_train_net": 726130,
+     "test_net": 23373,
+     "test_n": 41
+    },
+    {
+     "year": 2023,
+     "pick": "F4 compression rvlow h1_s30",
+     "pick_train_net": 759011,
+     "test_net": 20765,
+     "test_n": 48
+    },
+    {
+     "year": 2024,
+     "pick": "F4 compression rvlow h1_s30",
+     "pick_train_net": 779776,
+     "test_net": 39112,
+     "test_n": 17
+    },
+    {
+     "year": 2025,
+     "pick": "F4 compression rvlow h1_s30",
+     "pick_train_net": 818888,
+     "test_net": 61362,
+     "test_n": 57
+    },
+    {
+     "year": 2026,
+     "pick": "F4 compression rvlow h1_s30",
+     "pick_train_net": 879338,
+     "test_net": 18100,
+     "test_n": 34
+    }
+   ],
+   "total": 481670,
+   "positive_years": 14,
+   "years": 14,
+   "passed": true
+  },
+  "F6": {
+   "rows": [
+    {
+     "year": 2013,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -9034,
+     "test_net": -865,
+     "test_n": 6
+    },
+    {
+     "year": 2014,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -9907,
+     "test_net": -2285,
+     "test_n": 18
+    },
+    {
+     "year": 2015,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -12331,
+     "test_net": 0,
+     "test_n": 0
+    },
+    {
+     "year": 2016,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -12331,
+     "test_net": -482,
+     "test_n": 10
+    },
+    {
+     "year": 2017,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -12814,
+     "test_net": -1862,
+     "test_n": 25
+    },
+    {
+     "year": 2018,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -14676,
+     "test_net": -176,
+     "test_n": 1
+    },
+    {
+     "year": 2019,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -14851,
+     "test_net": 311,
+     "test_n": 7
+    },
+    {
+     "year": 2020,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -14423,
+     "test_net": -273,
+     "test_n": 4
+    },
+    {
+     "year": 2021,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -14813,
+     "test_net": -11699,
+     "test_n": 16
+    },
+    {
+     "year": 2022,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -26512,
+     "test_net": -6272,
+     "test_n": 6
+    },
+    {
+     "year": 2023,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -32785,
+     "test_net": -6987,
+     "test_n": 12
+    },
+    {
+     "year": 2024,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -39772,
+     "test_net": 3635,
+     "test_n": 2
+    },
+    {
+     "year": 2025,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -36138,
+     "test_net": -5635,
+     "test_n": 7
+    },
+    {
+     "year": 2026,
+     "pick": "F6 tail calm put_d10_3x",
+     "pick_train_net": -40749,
+     "test_net": 4578,
+     "test_n": 1
+    }
+   ],
+   "total": -28012,
+   "positive_years": 3,
+   "years": 14,
+   "passed": false
+  }
+ },
+ "passed": []
+}

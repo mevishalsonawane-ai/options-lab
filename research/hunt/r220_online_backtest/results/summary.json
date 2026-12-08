@@ -1,0 +1,50 @@
+{
+ "written": "2026-12-04T18:50:06+00:00",
+ "variants": 2196,
+ "strategies": 109,
+ "calendar_days": 1308,
+ "profitable_2x": 108,
+ "profitable_1x": 133,
+ "every_year_2x": 0,
+ "q_lt_010": 0,
+ "min_q": 1.0,
+ "min_p": 0.0638936106389361,
+ "ruin_lt_010": 90,
+ "by_year_profitable": {
+  "2021": 691,
+  "2022": 452,
+  "2023": 394,
+  "2024": 347,
+  "2025": 325,
+  "2026": 465
+ },
+ "by_year_traded": {
+  "2021": 2169,
+  "2022": 2187,
+  "2023": 2160,
+  "2024": 2187,
+  "2025": 2187,
+  "2026": 2196
+ },
+ "years_profit_hist": {
+  "0": 722,
+  "1": 694,
+  "2": 451,
+  "3": 248,
+  "4": 71,
+  "5": 10
+ },
+ "wf_all_blocks": [],
+ "any_passed": false,
+ "lookahead_all": {
+  "checked": 596,
+  "changed": 0,
+  "by_strategy_changed": {}
+ },
+ "not_testable": [
+  "S017",
+  "S018",
+  "S097",
+  "S100"
+ ]
+}

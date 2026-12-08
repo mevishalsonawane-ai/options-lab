@@ -1,0 +1,38 @@
+id: r209-r51-v3-live
+title: 'R209 follow-up V3: R51 with lock 45, -30% stop and breadth15 >= 4 (Boss''s owner exception for live, 1 Dec 2026)'
+family: trade-management
+date: '2026-12-01'
+doc: research/hunt/r209_r51_enhance/results/live_variants.json
+hypothesis: 'Recorded after the fact (not pre-registered): V3 was one of six live candidates read from R209''s window after its families had been run, to answer Boss''s "i want more winrate". No pass is claimed; this entry records the eight standard tests for the rule Boss chose to run live as an owner exception (failed gates).'
+data_version: 'R202''s R51 trades (R186 engine, R151 picker, the app''s walk, 1-ITM) and R209 E''s path cache; R200''s f_breadth15; R210''s unseen-years tables for the related leads'
+period:
+  design: '20 Nov 2024 - 13 Nov 2026 (blocks T1 Apr - Dec 2025, T2 Jan - Jun 2026, T3 Jul - 13 Nov 2026; pre-T1 20 Nov 2024 - Mar 2025), already read by R186 - R209'
+  holdout: 'none left for this window; R210 read 2021 - Oct 2024 once for R209''s frozen leads (B15 = the same breadth gate on the app exit, LOCK30), not for V3 itself'
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (each index''s own 5-minute Donchian-20 break; breadth15 = distinct indices of the five with a same-way raw Donchian-20 break in the last 3 five-minute bars today); the 1-ITM option is bought'
+- 'exit on the option premium: -30% stop, R207 gross rupee step lock (+Rs 1,000 a lot locks +Rs 500, steps Rs 500, from the next minute), no target, 45 minutes'
+model_or_rule: 'R51 as the app runs it (R202 walk, no re-walk), keep a trade only when breadth15 >= 4 (missing: taken), replace its exit by the V3 exit above; 1 lot'
+settings: research/hunt/r209_r51_enhance/live_variants.py
+prereg: research/hunt/r209_r51_enhance/PREREG.md
+variants_tried: 6
+results:
+  summary: 'At 2x (SLIP2), 1 lot: whole window 1,680 trades, 69.0% won, +Rs 2,46,321 (1x +Rs 3,05,275), PF 1.25, max DD Rs 1,11,937, worst day -Rs 19,855, worst month -Rs 33,408 (2025-01), worst trade -Rs 12,461; pre-T1 331 trades, 63.8%, -Rs 50,781; T1 614 / 70.2% / +Rs 1,03,593; T2 406 / 71.4% / +Rs 95,536; T3 329 / 69.0% / +Rs 97,973; T1 - T3 1,349 trades, 70.3%, +Rs 2,97,102, max DD Rs 37,874. Paired day test vs R51 today: p 0.056 (whole), 0.045 (T1 - T3), no BH over R209''s rows passes. 40 entries (31 in T1 - T3) come while a 45-minute hold of the same index would still be open (not re-walked). R51 itself lost every unseen year (R210: 6,954 trades, 49.4%, -Rs 7.09 lakh at 2x); the breadth gate there did no better than random skips of the same count (twin p 0.76).'
+  costs: '1x = R186 SLIP1, 2x = SLIP2 with the lock levels at that slip (R209 Amendment C); dated Zerodha charges'
+holdout_read: false
+verdict: rejected
+validation:
+  costs: 'pass: positive at 1x (+Rs 3,05,275) and 2x (+Rs 2,46,321) over 1,680 trades in the read window; pre-T1 negative at both (-Rs 40,114 / -Rs 50,781)'
+  walk_forward: 'fail: not walk-forward - V3 was chosen after reading every block; the related B15 gate and lock exit lost every unseen year 2021 - 2024 (R210) and V3 itself was never run there'
+  monte_carlo: 'fail: Rs 50,000 start at 1 lot, chance of touching Rs 25,000 = 32% (whole window, 371 days resampled) / 16% (T1 - T3); DD p95 Rs 1,20,022'
+  permutation: 'fail: paired sign-flip vs R51 today p 0.056 (whole) / 0.045 (T1 - T3); R210''s random-skip twins for the breadth gate p 0.76 on net'
+  overfitting: 'fail: one of 6 candidates picked in-sample after R209''s ~1,000+ rows; R209''s joint BH had no finalist; neighbours not required here'
+  lookahead: 'pass: breadth15 and the exit read only bars and minutes up to the decision (R200 / R209 / R210 scramble tests); the app''s parity fixtures reproduce the research''s exit and breadth count'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'fail: Boss chose live directly as an owner exception (1 Dec 2026, "Live, owner exception"), behind its own switch (off by default, PIN to turn on), labelled "failed gates, Boss''s exception"; its paper record runs beside the live copy from the day it is switched on'
+notes: 'Verdict rejected = failed the research gates; it runs live only as Boss''s owner exception. Research only for this entry; the app rule is Boss''s exception (CLAUDE.md). The app may take fewer trades than 1,680: its 45-minute holds keep their side, so later same-side breaks the research counted can be skipped.'

@@ -1,0 +1,7 @@
+{
+ "finalists": [],
+ "checks": [],
+ "amendment": "A",
+ "note": "none met the PREREG's finalist rule (goal on the lower per-lot win in T1, T2, T3; joint-BH q <= 0.10 over 2,489 rows; drawdown <= R52 today at 2 lots; every grid neighbour meeting the goal)",
+ "holdout": "none left: the blocks are in-sample; the only real test is a logged-only shadow on new days"
+}

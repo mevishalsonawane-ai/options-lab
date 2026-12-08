@@ -1,0 +1,6638 @@
+{
+ "study": "R211 family C (combinations) and the joint selection",
+ "written": "1 Dec 2026",
+ "primary_2x": "R186's engine at SLIP2 (1.001 / 0.999 / 0.998, two half-spread ticks), levels at that SLIP (E / G's net2)",
+ "reconciliation": {
+  "cause": "L's r211lbase priced 2x with R198's Engine.price(slip=SLIP2): SLIP2 reaches the fills only; the V4 breakeven and V5 L500 lock levels read the engine's module E.SLIP (still SLIP1)",
+  "flipped_win_to_loss": 65,
+  "L_rows_rescored": 81,
+  "parity": {
+   "eg": {
+    "E:E3|lock 1000/500 tgt none stop 30% time 45|1ITM": {
+     "net": [
+      396861,
+      396861
+     ],
+     "goal": [
+      true,
+      true
+     ],
+     "p": [
+      0.1519,
+      0.1519
+     ],
+     "overlaps": [
+      46,
+      71
+     ],
+     "blocks_ok": true
+    },
+    "E:E3|lock 1000/500 tgt none stop none time 90|1ITM": {
+     "net": [
+      442762,
+      442762
+     ],
+     "goal": [
+      true,
+      true
+     ],
+     "p": [
+      0.1196,
+      0.1196
+     ],
+     "overlaps": [
+      80,
+      134
+     ],
+     "blocks_ok": true
+    },
+    "E:E3|lock 1500/1000 tgt none stop none time 90|1ITM": {
+     "net": [
+      637293,
+      637293
+     ],
+     "goal": [
+      true,
+      true
+     ],
+     "p": [
+      0.0164,
+      0.0164
+     ],
+     "overlaps": [
+      213,
+      311
+     ],
+     "blocks_ok": true
+    },
+    "E:E-WF": {
+     "net": [
+      356038,
+      356038
+     ],
+     "goal": [
+      false,
+      false
+     ],
+     "p": [
+      0.4485,
+      0.4485
+     ]
+    },
+    "G:Q:f_ret5:ge:q20": {
+     "net": [
+      380858,
+      380858
+     ],
+     "goal": [
+      true,
+      true
+     ],
+     "p": [
+      0.0735,
+      0.0735
+     ],
+     "trades": [
+      1496,
+      1496
+     ]
+    },
+    "G:Q:f_ret5:ge:q33": {
+     "net": [
+      366520,
+      366520
+     ],
+     "goal": [
+      false,
+      false
+     ],
+     "p": [
+      0.2408,
+      0.2408
+     ],
+     "trades": [
+      1298,
+      1298
+     ]
+    },
+    "BASE": {
+     "net": 334454,
+     "win": 0.6542,
+     "max_dd": 49299
+    }
+   },
+   "lfits": {
+    "T1": {
+     "lr": {
+      "n": 1780,
+      "max_abs": 0.0,
+      "nan_mismatch": 0
+     },
+     "hgb": {
+      "n": 1780,
+      "max_abs": 0.0,
+      "nan_mismatch": 0
+     },
+     "nn": {
+      "n": 1780,
+      "max_abs": 0.0,
+      "nan_mismatch": 0
+     },
+     "ens": {
+      "n": 1780,
+      "max_abs": 0.0,
+      "nan_mismatch": 0
+     }
+    },
+    "T2": {
+     "lr": {
+      "n": 1780,
+      "max_abs": 0.0,
+      "nan_mismatch": 0
+     },
+     "hgb": {
+      "n": 1780,
+      "max_abs": 0.0,
+      "nan_mismatch": 0
+     },
+     "nn": {
+      "n": 1780,
+      "max_abs": 0.0,
+      "nan_mismatch": 0
+     },
+     "ens": {
+      "n": 1780,
+      "max_abs": 0.0,
+      "nan_mismatch": 0
+     }
+    },
+    "T3": {
+     "lr": {
+      "n": 1780,
+      "max_abs": 0.0,
+      "nan_mismatch": 0
+     },
+     "hgb": {
+      "n": 1780,
+      "max_abs": 0.0,
+      "nan_mismatch": 0
+     },
+     "nn": {
+      "n": 1780,
+      "max_abs": 0.0,
+      "nan_mismatch": 0
+     },
+     "ens": {
+      "n": 1780,
+      "max_abs": 0.0,
+      "nan_mismatch": 0
+     }
+    }
+   },
+   "cands": {
+    "candidates": 8568,
+    "units": 2053,
+    "base_trades": 2315,
+    "base_idx": "(omitted)",
+    "has_path": {
+     "ATM": 8544,
+     "1ITM": 8568,
+     "2ITM": 8549
+    }
+   },
+   "L_own_2x": {
+    "rows": 81,
+    "mismatch_vs_L_registry": 0,
+    "first": []
+   }
+  }
+ },
+ "baseline": {
+  "id": "BASE",
+  "family": "BASE",
+  "recipe": "R72 today: the app's exit, R202's trades, 1 lot",
+  "goal": false,
+  "goal_tk": false,
+  "net_s2": 334454,
+  "net_tk": 378636,
+  "net_1x": 396723,
+  "net_per_lot": 334454,
+  "trades": 1819,
+  "lots": 1819.0,
+  "win": 0.6542,
+  "pf": 1.341,
+  "max_dd": 49299,
+  "base_max_dd": 49299,
+  "dd_ok": true,
+  "payoff": 0.709,
+  "be_win": 0.5852,
+  "p": 1.0,
+  "q_joint": null,
+  "neighbours_ok": null,
+  "nb_failing": null,
+  "overlaps": 0,
+  "new_trades": 0,
+  "dropped_base": 0,
+  "rewalked": null,
+  "in_sample_pick": null,
+  "blocks": {
+   "T1": {
+    "trades": 764,
+    "win": 0.6702,
+    "net": 161377,
+    "base_net": 161377,
+    "base_win": 0.6702,
+    "avg_lots": 1.0,
+    "goal": false
+   },
+   "T2": {
+    "trades": 662,
+    "win": 0.6495,
+    "net": 40357,
+    "base_net": 40357,
+    "base_win": 0.6495,
+    "avg_lots": 1.0,
+    "goal": false
+   },
+   "T3": {
+    "trades": 393,
+    "win": 0.631,
+    "net": 132720,
+    "base_net": 132720,
+    "base_win": 0.631,
+    "avg_lots": 1.0,
+    "goal": false
+   }
+  }
+ },
+ "counts": {
+  "total_rows": 5680,
+  "by_family": {
+   "E": {
+    "rows": 4372,
+    "goal": 41,
+    "goal_nb": 0,
+    "goal_nb_dd": 0,
+    "min_p": 0.0016998300169983,
+    "min_q_joint": 0.16364465248390414,
+    "q_le_010": 0
+   },
+   "G": {
+    "rows": 663,
+    "goal": 1,
+    "goal_nb": 0,
+    "goal_nb_dd": 0,
+    "min_p": 0.06819,
+    "min_q_joint": 0.3159357799945943,
+    "q_le_010": 0
+   },
+   "L": {
+    "rows": 81,
+    "goal": 21,
+    "goal_nb": 10,
+    "goal_nb_dd": 6,
+    "min_p": 0.0006,
+    "min_q_joint": 0.14817391304347827,
+    "q_le_010": 0
+   },
+   "C": {
+    "rows": 564,
+    "goal": 301,
+    "goal_nb": 2,
+    "goal_nb_dd": 2,
+    "min_p": 0.00029997000299970003,
+    "min_q_joint": 0.14817391304347827,
+    "q_le_010": 0
+   }
+  },
+  "goal": 364,
+  "q_le_010": 0,
+  "min_q_joint": 0.14817391304347827,
+  "finalists": 0
+ },
+ "finalists": [],
+ "top_rows_for_information": [
+  {
+   "id": "C-L1590-R33-SLR-nr",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q33; size SLR",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1309112,
+   "net_tk": 1374228.0,
+   "net_1x": 1397716,
+   "net_per_lot": 715766,
+   "trades": 1298,
+   "lots": 2374.0,
+   "win": 0.728,
+   "pf": 1.825,
+   "max_dd": 63244,
+   "base_max_dd": 88444.0,
+   "dd_ok": true,
+   "payoff": 0.634,
+   "be_win": 0.612,
+   "p": 0.00039996000399960006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": true,
+   "nb_failing": [],
+   "overlaps": 82.0,
+   "new_trades": 0.0,
+   "dropped_base": 521.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 486,
+     "win": 0.7675,
+     "net": 567546,
+     "base_net": 295858.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.8333,
+     "goal": true
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.7089,
+     "net": 380757,
+     "base_net": 72402.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7941,
+     "goal": true
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.6963,
+     "net": 360810,
+     "base_net": 249444.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8795,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "L_size_lr_r15_raw",
+   "family": "L",
+   "recipe": "L_size_lr_r15_raw; q T1: 0.3333333333333333, T2: 0.3333333333333333, T3: 0.3333333333333333",
+   "goal": true,
+   "goal_tk": null,
+   "net_s2": 698772,
+   "net_tk": null,
+   "net_1x": 805918,
+   "net_per_lot": 398161,
+   "trades": 1819,
+   "lots": null,
+   "win": null,
+   "pf": 1.415,
+   "max_dd": 74450,
+   "base_max_dd": 84522.0,
+   "dd_ok": true,
+   "payoff": 0.709,
+   "be_win": 0.5852,
+   "p": 0.0006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": true,
+   "nb_failing": null,
+   "overlaps": null,
+   "new_trades": null,
+   "dropped_base": null,
+   "rewalked": null,
+   "in_sample_pick": null,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.6702,
+     "net": 320346,
+     "base_net": 283889.0,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6495,
+     "net": 113518,
+     "base_net": 69192.0,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.631,
+     "net": 264908,
+     "base_net": 237748.0,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "Q:f_ret5:ge:q20",
+   "family": "G",
+   "recipe": "Q:f_ret5:ge:q20",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 380858,
+   "net_tk": 418036.0,
+   "net_1x": 429721,
+   "net_per_lot": 380858,
+   "trades": 1496,
+   "lots": null,
+   "win": 0.6852,
+   "pf": 1.48,
+   "max_dd": 49222,
+   "base_max_dd": null,
+   "dd_ok": true,
+   "payoff": 0.68,
+   "be_win": 0.5951,
+   "p": 0.07349,
+   "q_joint": 0.325296653214056,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": null,
+   "new_trades": null,
+   "dropped_base": null,
+   "rewalked": null,
+   "in_sample_pick": null,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7215,
+     "net": 188724,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": null
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6615,
+     "net": 46462,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": null
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6637,
+     "net": 145672,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": null
+    }
+   }
+  }
+ ],
+ "c_parent_rows": [
+  {
+   "id": "C-L1590-R20-SLR-nr",
+   "goal": true,
+   "net_s2": 1422179,
+   "net_per_lot": 790628,
+   "win": 0.7206,
+   "max_dd": 84743,
+   "base_max_dd": 86677.0,
+   "p": 0.00029997000299970003,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 323.0
+  },
+  {
+   "id": "C-L1590-R20-SEN-nr",
+   "goal": true,
+   "net_s2": 1378718,
+   "net_per_lot": 768466,
+   "win": 0.7206,
+   "max_dd": 84463,
+   "base_max_dd": 85996.0,
+   "p": 0.00039996000399960006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 323.0
+  },
+  {
+   "id": "C-L1590-nogate-SLR-nr",
+   "goal": true,
+   "net_s2": 1340260,
+   "net_per_lot": 765923,
+   "win": 0.6877,
+   "max_dd": 105660,
+   "base_max_dd": 84522.0,
+   "p": 0.0012998700129987,
+   "q_joint": 0.16364465248390414,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 0.0
+  },
+  {
+   "id": "C-L1590-nogate-SEN-nr",
+   "goal": true,
+   "net_s2": 1300618,
+   "net_per_lot": 752728,
+   "win": 0.6877,
+   "max_dd": 90466,
+   "base_max_dd": 83405.0,
+   "p": 0.0013998600139986002,
+   "q_joint": 0.16364465248390414,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 0.0
+  },
+  {
+   "id": "C-L1590-R33-SLR-nr",
+   "goal": true,
+   "net_s2": 1309112,
+   "net_per_lot": 715766,
+   "win": 0.728,
+   "max_dd": 63244,
+   "base_max_dd": 88444.0,
+   "p": 0.00039996000399960006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": true,
+   "nb_failing": [],
+   "new_trades": 0.0,
+   "dropped_base": 521.0
+  },
+  {
+   "id": "C-L1590-R20-SLR-rw",
+   "goal": true,
+   "net_s2": 1266411,
+   "net_per_lot": 705337,
+   "win": 0.719,
+   "max_dd": 85091,
+   "base_max_dd": 86804.0,
+   "p": 0.0008999100089991,
+   "q_joint": 0.15973402659734026,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "new_trades": 79.0,
+   "dropped_base": 485.0
+  },
+  {
+   "id": "C-L1590-R33-SEN-nr",
+   "goal": true,
+   "net_s2": 1286404,
+   "net_per_lot": 703054,
+   "win": 0.728,
+   "max_dd": 65989,
+   "base_max_dd": 88152.0,
+   "p": 0.0005999400059994001,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 521.0
+  },
+  {
+   "id": "C-L1590-nogate-SLR-rw",
+   "goal": true,
+   "net_s2": 1201503,
+   "net_per_lot": 687149,
+   "win": 0.6846,
+   "max_dd": 105658,
+   "base_max_dd": 84500.0,
+   "p": 0.0038996100389961006,
+   "q_joint": 0.1982083670827548,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "new_trades": 106.0,
+   "dropped_base": 219.0
+  },
+  {
+   "id": "C-L1590-R20-SEN-rw",
+   "goal": true,
+   "net_s2": 1224316,
+   "net_per_lot": 682968,
+   "win": 0.719,
+   "max_dd": 86569,
+   "base_max_dd": 86450.0,
+   "p": 0.0012998700129987,
+   "q_joint": 0.16364465248390414,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "new_trades": 79.0,
+   "dropped_base": 485.0
+  },
+  {
+   "id": "C-L1590-R20-1lot-nr",
+   "goal": true,
+   "net_s2": 682699,
+   "net_per_lot": 682699,
+   "win": 0.7206,
+   "max_dd": 61801,
+   "base_max_dd": 49299.0,
+   "p": 0.0015998400159984002,
+   "q_joint": 0.16364465248390414,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 323.0
+  },
+  {
+   "id": "C-L1590-nogate-SEN-rw",
+   "goal": true,
+   "net_s2": 1165144,
+   "net_per_lot": 674037,
+   "win": 0.6846,
+   "max_dd": 90094,
+   "base_max_dd": 83870.0,
+   "p": 0.0045995400459954,
+   "q_joint": 0.1982083670827548,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "new_trades": 106.0,
+   "dropped_base": 219.0
+  },
+  {
+   "id": "C-L1590-R33-SLR-rw",
+   "goal": true,
+   "net_s2": 1182264,
+   "net_per_lot": 647881,
+   "win": 0.7275,
+   "max_dd": 58239,
+   "base_max_dd": 88960.0,
+   "p": 0.0030996900309969004,
+   "q_joint": 0.18730041889428078,
+   "neighbours_ok": true,
+   "nb_failing": [],
+   "new_trades": 61.0,
+   "dropped_base": 647.0
+  },
+  {
+   "id": "C-L1590-R33-SEN-rw",
+   "goal": true,
+   "net_s2": 1164267,
+   "net_per_lot": 636039,
+   "win": 0.7275,
+   "max_dd": 60985,
+   "base_max_dd": 89163.0,
+   "p": 0.0034996500349965005,
+   "q_joint": 0.1968316831683168,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 61.0,
+   "dropped_base": 647.0
+  },
+  {
+   "id": "C-L1590-R33-1lot-nr",
+   "goal": true,
+   "net_s2": 634388,
+   "net_per_lot": 634388,
+   "win": 0.728,
+   "max_dd": 43190,
+   "base_max_dd": 49299.0,
+   "p": 0.0026997300269973002,
+   "q_joint": 0.18730041889428078,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 521.0
+  },
+  {
+   "id": "C-L1590-R20-1lot-rw",
+   "goal": true,
+   "net_s2": 609395,
+   "net_per_lot": 609395,
+   "win": 0.719,
+   "max_dd": 56881,
+   "base_max_dd": 49299.0,
+   "p": 0.007999200079992,
+   "q_joint": 0.22381998253376634,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "new_trades": 79.0,
+   "dropped_base": 485.0
+  },
+  {
+   "id": "C-L1590-R33-1lot-rw",
+   "goal": true,
+   "net_s2": 576851,
+   "net_per_lot": 576851,
+   "win": 0.7275,
+   "max_dd": 41755,
+   "base_max_dd": 49299.0,
+   "p": 0.013598640135986401,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 61.0,
+   "dropped_base": 647.0
+  },
+  {
+   "id": "C-L90-R20-SLR-nr",
+   "goal": true,
+   "net_s2": 1024045,
+   "net_per_lot": 569294,
+   "win": 0.7741,
+   "max_dd": 84459,
+   "base_max_dd": 86677.0,
+   "p": 0.0040995900409959,
+   "q_joint": 0.1982083670827548,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 323.0
+  },
+  {
+   "id": "C-L1590-nogate-1lot-rw",
+   "goal": true,
+   "net_s2": 567859,
+   "net_per_lot": 567859,
+   "win": 0.6846,
+   "max_dd": 67990,
+   "base_max_dd": 49299.0,
+   "p": 0.034596540345965404,
+   "q_joint": 0.2548923363036642,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "new_trades": 106.0,
+   "dropped_base": 219.0
+  },
+  {
+   "id": "C-L90-R20-SLR-rw",
+   "goal": true,
+   "net_s2": 1008539,
+   "net_per_lot": 561616,
+   "win": 0.7774,
+   "max_dd": 77565,
+   "base_max_dd": 86533.0,
+   "p": 0.0040995900409959,
+   "q_joint": 0.1982083670827548,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 40.0,
+   "dropped_base": 390.0
+  },
+  {
+   "id": "C-L90-R20-SEN-nr",
+   "goal": true,
+   "net_s2": 999980,
+   "net_per_lot": 557366,
+   "win": 0.7741,
+   "max_dd": 81423,
+   "base_max_dd": 85996.0,
+   "p": 0.005599440055994401,
+   "q_joint": 0.2025784682678229,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 323.0
+  },
+  {
+   "id": "C-L90-R20-SEN-rw",
+   "goal": true,
+   "net_s2": 994386,
+   "net_per_lot": 554576,
+   "win": 0.7774,
+   "max_dd": 78509,
+   "base_max_dd": 86012.0,
+   "p": 0.0051994800519948,
+   "q_joint": 0.1982083670827548,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 40.0,
+   "dropped_base": 390.0
+  },
+  {
+   "id": "C-WF-nr",
+   "goal": false,
+   "net_s2": 1005271,
+   "net_per_lot": 549303,
+   "win": 0.6851,
+   "max_dd": 102199,
+   "base_max_dd": 88218.0,
+   "p": 0.029697030296970302,
+   "q_joint": 0.2526050782256089,
+   "neighbours_ok": false,
+   "nb_failing": [],
+   "new_trades": 0.0,
+   "dropped_base": 536.0
+  },
+  {
+   "id": "C-WF-rw",
+   "goal": false,
+   "net_s2": 973572,
+   "net_per_lot": 532254,
+   "win": 0.6899,
+   "max_dd": 123918,
+   "base_max_dd": 88246.0,
+   "p": 0.04409559044095591,
+   "q_joint": 0.2651187163441332,
+   "neighbours_ok": false,
+   "nb_failing": [],
+   "new_trades": 49.0,
+   "dropped_base": 633.0
+  },
+  {
+   "id": "C-L90-nogate-SLR-nr",
+   "goal": true,
+   "net_s2": 925750,
+   "net_per_lot": 529042,
+   "win": 0.7455,
+   "max_dd": 97139,
+   "base_max_dd": 84522.0,
+   "p": 0.022797720227977204,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 0.0
+  },
+  {
+   "id": "C-EWF-R20-SLR-nr",
+   "goal": false,
+   "net_s2": 944824,
+   "net_per_lot": 525732,
+   "win": 0.716,
+   "max_dd": 110726,
+   "base_max_dd": 86490.0,
+   "p": 0.07089291070892911,
+   "q_joint": 0.32162278979769754,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "gate:Q:f_ret5:ge:q33",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 340.0
+  },
+  {
+   "id": "C-L90-nogate-SEN-nr",
+   "goal": true,
+   "net_s2": 905575,
+   "net_per_lot": 524098,
+   "win": 0.7455,
+   "max_dd": 88791,
+   "base_max_dd": 83405.0,
+   "p": 0.023297670232976703,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 0.0
+  },
+  {
+   "id": "C-L90-nogate-SLR-rw",
+   "goal": true,
+   "net_s2": 915649,
+   "net_per_lot": 523855,
+   "win": 0.7485,
+   "max_dd": 96146,
+   "base_max_dd": 84250.0,
+   "p": 0.0217978202179782,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 61.0,
+   "dropped_base": 91.0
+  },
+  {
+   "id": "C-L90-nogate-SEN-rw",
+   "goal": true,
+   "net_s2": 903802,
+   "net_per_lot": 523439,
+   "win": 0.7485,
+   "max_dd": 87798,
+   "base_max_dd": 83334.0,
+   "p": 0.0231976802319768,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 61.0,
+   "dropped_base": 91.0
+  },
+  {
+   "id": "C-L90-R33-SLR-nr",
+   "goal": true,
+   "net_s2": 953204,
+   "net_per_lot": 521170,
+   "win": 0.775,
+   "max_dd": 65294,
+   "base_max_dd": 88444.0,
+   "p": 0.013798620137986202,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+    "gate:Q:f_ret5:ge:q50",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 521.0
+  },
+  {
+   "id": "C-L90-R33-SEN-nr",
+   "goal": true,
+   "net_s2": 943154,
+   "net_per_lot": 515459,
+   "win": 0.775,
+   "max_dd": 68085,
+   "base_max_dd": 88152.0,
+   "p": 0.017598240175982403,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+    "gate:Q:f_ret5:ge:q50"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 521.0
+  },
+  {
+   "id": "C-EWF-R20-SEN-nr",
+   "goal": false,
+   "net_s2": 923180,
+   "net_per_lot": 515045,
+   "win": 0.716,
+   "max_dd": 113464,
+   "base_max_dd": 85793.0,
+   "p": 0.0867913208679132,
+   "q_joint": 0.35706306802629034,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "gate:Q:f_ret5:ge:q33",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 340.0
+  },
+  {
+   "id": "C-L90-R33-SLR-rw",
+   "goal": true,
+   "net_s2": 923796,
+   "net_per_lot": 505728,
+   "win": 0.7773,
+   "max_dd": 59726,
+   "base_max_dd": 88439.0,
+   "p": 0.0226977302269773,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 30.0,
+   "dropped_base": 574.0
+  },
+  {
+   "id": "C-L90-R33-SEN-rw",
+   "goal": true,
+   "net_s2": 925358,
+   "net_per_lot": 505498,
+   "win": 0.7773,
+   "max_dd": 61737,
+   "base_max_dd": 88439.0,
+   "p": 0.025097490250974904,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 30.0,
+   "dropped_base": 574.0
+  },
+  {
+   "id": "C-EWF-nogate-SLR-nr",
+   "goal": false,
+   "net_s2": 882642,
+   "net_per_lot": 504888,
+   "win": 0.6826,
+   "max_dd": 119186,
+   "base_max_dd": 84316.0,
+   "p": 0.12378762123787622,
+   "q_joint": 0.43972088094505124,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 20.0
+  },
+  {
+   "id": "C-EWF-nogate-SEN-nr",
+   "goal": false,
+   "net_s2": 870316,
+   "net_per_lot": 504251,
+   "win": 0.6826,
+   "max_dd": 121924,
+   "base_max_dd": 83177.0,
+   "p": 0.13388661133886612,
+   "q_joint": 0.4622954117962064,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 20.0
+  },
+  {
+   "id": "C-L90-R20-1lot-nr",
+   "goal": true,
+   "net_s2": 497698,
+   "net_per_lot": 497698,
+   "win": 0.7741,
+   "max_dd": 52932,
+   "base_max_dd": 49299.0,
+   "p": 0.03189681031896811,
+   "q_joint": 0.25267996616316324,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM",
+    "gate:Q:f_ret5:ge:q33"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 323.0
+  },
+  {
+   "id": "C-V3-R20-SLR-rw",
+   "goal": true,
+   "net_s2": 883963,
+   "net_per_lot": 491867,
+   "win": 0.7329,
+   "max_dd": 52770,
+   "base_max_dd": 86724.0,
+   "p": 0.0082991700829917,
+   "q_joint": 0.22772601966856454,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+    "gate:Q:f_ret5:ge:q33"
+   ],
+   "new_trades": 34.0,
+   "dropped_base": 374.0
+  },
+  {
+   "id": "C-L90-R20-1lot-rw",
+   "goal": true,
+   "net_s2": 490067,
+   "net_per_lot": 490067,
+   "win": 0.7774,
+   "max_dd": 51350,
+   "base_max_dd": 49299.0,
+   "p": 0.035096490350964904,
+   "q_joint": 0.2548923363036642,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM",
+    "gate:Q:f_ret5:ge:q33"
+   ],
+   "new_trades": 40.0,
+   "dropped_base": 390.0
+  },
+  {
+   "id": "C-EWF-R20-SLR-rw",
+   "goal": false,
+   "net_s2": 872885,
+   "net_per_lot": 486172,
+   "win": 0.7198,
+   "max_dd": 126863,
+   "base_max_dd": 86155.0,
+   "p": 0.11388861113888611,
+   "q_joint": 0.4184264626577445,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "gate:Q:f_ret5:ge:q33",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 110.0,
+   "dropped_base": 487.0
+  },
+  {
+   "id": "C-V3-R20-SLR-nr",
+   "goal": true,
+   "net_s2": 869210,
+   "net_per_lot": 483218,
+   "win": 0.7299,
+   "max_dd": 52009,
+   "base_max_dd": 86677.0,
+   "p": 0.009499050094990502,
+   "q_joint": 0.23873718822807985,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+    "gate:Q:f_ret5:ge:q33"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 323.0
+  },
+  {
+   "id": "C-V3-nogate-SLR-rw",
+   "goal": true,
+   "net_s2": 831917,
+   "net_per_lot": 475721,
+   "win": 0.7037,
+   "max_dd": 76106,
+   "base_max_dd": 84436.0,
+   "p": 0.013498650134986502,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM"
+   ],
+   "new_trades": 51.0,
+   "dropped_base": 71.0
+  },
+  {
+   "id": "C-V3-R20-SEN-rw",
+   "goal": true,
+   "net_s2": 851775,
+   "net_per_lot": 474850,
+   "win": 0.7329,
+   "max_dd": 66869,
+   "base_max_dd": 86122.0,
+   "p": 0.0193980601939806,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+    "gate:Q:f_ret5:ge:q33"
+   ],
+   "new_trades": 34.0,
+   "dropped_base": 374.0
+  },
+  {
+   "id": "C-V3-nogate-SLR-nr",
+   "goal": true,
+   "net_s2": 830767,
+   "net_per_lot": 474761,
+   "win": 0.7031,
+   "max_dd": 78633,
+   "base_max_dd": 84522.0,
+   "p": 0.015198480151984802,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 0.0
+  },
+  {
+   "id": "C-EWF-R20-SEN-rw",
+   "goal": false,
+   "net_s2": 852313,
+   "net_per_lot": 474714,
+   "win": 0.7198,
+   "max_dd": 126578,
+   "base_max_dd": 86062.0,
+   "p": 0.13878612138786123,
+   "q_joint": 0.47034914646960135,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "gate:Q:f_ret5:ge:q33",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 110.0,
+   "dropped_base": 487.0
+  },
+  {
+   "id": "C-L90-R33-1lot-nr",
+   "goal": false,
+   "net_s2": 474673,
+   "net_per_lot": 474673,
+   "win": 0.775,
+   "max_dd": 44320,
+   "base_max_dd": 49299.0,
+   "p": 0.049295070492950704,
+   "q_joint": 0.2747752702649264,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+    "gate:Q:f_ret5:ge:q50"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 521.0
+  },
+  {
+   "id": "C-V3-R20-SEN-nr",
+   "goal": true,
+   "net_s2": 833299,
+   "net_per_lot": 464462,
+   "win": 0.7299,
+   "max_dd": 59844,
+   "base_max_dd": 85996.0,
+   "p": 0.024197580241975804,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+    "gate:Q:f_ret5:ge:q33"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 323.0
+  },
+  {
+   "id": "C-V3-nogate-SEN-rw",
+   "goal": true,
+   "net_s2": 801984,
+   "net_per_lot": 464211,
+   "win": 0.7037,
+   "max_dd": 88850,
+   "base_max_dd": 83527.0,
+   "p": 0.025197480251974803,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM"
+   ],
+   "new_trades": 51.0,
+   "dropped_base": 71.0
+  },
+  {
+   "id": "C-V3-nogate-SEN-nr",
+   "goal": true,
+   "net_s2": 799833,
+   "net_per_lot": 462900,
+   "win": 0.7031,
+   "max_dd": 78377,
+   "base_max_dd": 83405.0,
+   "p": 0.025197480251974803,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 0.0
+  },
+  {
+   "id": "C-EWF-R33-SLR-nr",
+   "goal": false,
+   "net_s2": 839664,
+   "net_per_lot": 459594,
+   "win": 0.7225,
+   "max_dd": 102199,
+   "base_max_dd": 88218.0,
+   "p": 0.1568843115688431,
+   "q_joint": 0.5109534918067826,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "gate:Q:f_ret5:ge:q20",
+    "gate:Q:f_ret5:ge:q50",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 536.0
+  },
+  {
+   "id": "C-L90-R33-1lot-rw",
+   "goal": false,
+   "net_s2": 459293,
+   "net_per_lot": 459293,
+   "win": 0.7773,
+   "max_dd": 40468,
+   "base_max_dd": 49299.0,
+   "p": 0.06719328067193281,
+   "q_joint": 0.3137653447769977,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop none time 60|1ITM"
+   ],
+   "new_trades": 30.0,
+   "dropped_base": 574.0
+  },
+  {
+   "id": "C-EWF-R33-SEN-nr",
+   "goal": false,
+   "net_s2": 835530,
+   "net_per_lot": 457136,
+   "win": 0.7225,
+   "max_dd": 103132,
+   "base_max_dd": 87919.0,
+   "p": 0.17148285171482852,
+   "q_joint": 0.539357568667912,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "gate:Q:f_ret5:ge:q20",
+    "gate:Q:f_ret5:ge:q50",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 536.0
+  },
+  {
+   "id": "C-EWF-nogate-SLR-rw",
+   "goal": false,
+   "net_s2": 793905,
+   "net_per_lot": 453440,
+   "win": 0.6835,
+   "max_dd": 126863,
+   "base_max_dd": 83898.0,
+   "p": 0.20267973202679732,
+   "q_joint": 0.6002202294056309,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 171.0,
+   "dropped_base": 224.0
+  },
+  {
+   "id": "C-EWF-R33-SLR-rw",
+   "goal": false,
+   "net_s2": 825463,
+   "net_per_lot": 451920,
+   "win": 0.7287,
+   "max_dd": 123918,
+   "base_max_dd": 88246.0,
+   "p": 0.17168283171682833,
+   "q_joint": 0.539357568667912,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "gate:Q:f_ret5:ge:q20",
+    "gate:Q:f_ret5:ge:q50",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 86.0,
+   "dropped_base": 648.0
+  },
+  {
+   "id": "C-EWF-nogate-SEN-rw",
+   "goal": false,
+   "net_s2": 778892,
+   "net_per_lot": 450400,
+   "win": 0.6835,
+   "max_dd": 126578,
+   "base_max_dd": 83403.0,
+   "p": 0.21337866213378662,
+   "q_joint": 0.6183626535305653,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 171.0,
+   "dropped_base": 224.0
+  },
+  {
+   "id": "C-EWF-R33-SEN-rw",
+   "goal": false,
+   "net_s2": 821791,
+   "net_per_lot": 447570,
+   "win": 0.7287,
+   "max_dd": 121828,
+   "base_max_dd": 88780.0,
+   "p": 0.18738126187381263,
+   "q_joint": 0.571599492411274,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "gate:Q:f_ret5:ge:q20",
+    "gate:Q:f_ret5:ge:q50",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 86.0,
+   "dropped_base": 648.0
+  },
+  {
+   "id": "C-V3-R33-SLR-rw",
+   "goal": false,
+   "net_s2": 810411,
+   "net_per_lot": 443393,
+   "win": 0.7381,
+   "max_dd": 49993,
+   "base_max_dd": 88520.0,
+   "p": 0.06029397060293971,
+   "q_joint": 0.29472440019337137,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+    "gate:Q:f_ret5:ge:q50",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 26.0,
+   "dropped_base": 562.0
+  },
+  {
+   "id": "C-L90-nogate-1lot-rw",
+   "goal": true,
+   "net_s2": 441788,
+   "net_per_lot": 441788,
+   "win": 0.7485,
+   "max_dd": 54665,
+   "base_max_dd": 49299.0,
+   "p": 0.1156884311568843,
+   "q_joint": 0.4223073836575211,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "new_trades": 61.0,
+   "dropped_base": 91.0
+  },
+  {
+   "id": "C-V3-R33-SLR-nr",
+   "goal": false,
+   "net_s2": 806171,
+   "net_per_lot": 440779,
+   "win": 0.7357,
+   "max_dd": 53245,
+   "base_max_dd": 88444.0,
+   "p": 0.059494050594940506,
+   "q_joint": 0.2933387216833872,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+    "gate:Q:f_ret5:ge:q50",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 521.0
+  },
+  {
+   "id": "C-app-R20-SLR-nr",
+   "goal": true,
+   "net_s2": 780857,
+   "net_per_lot": 434099,
+   "win": 0.6852,
+   "max_dd": 79528,
+   "base_max_dd": 86677.0,
+   "p": 0.0029997000299970002,
+   "q_joint": 0.18730041889428078,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "gate:Q:f_ret5:ge:q33"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 323.0
+  },
+  {
+   "id": "C-V3-R33-SEN-rw",
+   "goal": false,
+   "net_s2": 789409,
+   "net_per_lot": 431167,
+   "win": 0.7381,
+   "max_dd": 56464,
+   "base_max_dd": 88421.0,
+   "p": 0.09209079092090791,
+   "q_joint": 0.36940373759234246,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+    "gate:Q:f_ret5:ge:q50",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 26.0,
+   "dropped_base": 562.0
+  },
+  {
+   "id": "C-V3-R20-1lot-rw",
+   "goal": true,
+   "net_s2": 428213,
+   "net_per_lot": 428213,
+   "win": 0.7329,
+   "max_dd": 38526,
+   "base_max_dd": 49299.0,
+   "p": 0.07029297070292971,
+   "q_joint": 0.3206940350141693,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+    "gate:Q:f_ret5:ge:q33"
+   ],
+   "new_trades": 34.0,
+   "dropped_base": 374.0
+  },
+  {
+   "id": "C-V3-R33-SEN-nr",
+   "goal": false,
+   "net_s2": 779642,
+   "net_per_lot": 426095,
+   "win": 0.7357,
+   "max_dd": 59717,
+   "base_max_dd": 88152.0,
+   "p": 0.0932906709329067,
+   "q_joint": 0.37133217301955856,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+    "gate:Q:f_ret5:ge:q50",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 521.0
+  },
+  {
+   "id": "C-V3-R20-1lot-nr",
+   "goal": true,
+   "net_s2": 424452,
+   "net_per_lot": 424452,
+   "win": 0.7299,
+   "max_dd": 34058,
+   "base_max_dd": 49299.0,
+   "p": 0.07269273072692731,
+   "q_joint": 0.32434776946500166,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+    "gate:Q:f_ret5:ge:q33"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 323.0
+  },
+  {
+   "id": "C-app-R20-SEN-nr",
+   "goal": true,
+   "net_s2": 750007,
+   "net_per_lot": 418036,
+   "win": 0.6852,
+   "max_dd": 84850,
+   "base_max_dd": 85996.0,
+   "p": 0.0173982601739826,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "gate:Q:f_ret5:ge:q33"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 323.0
+  },
+  {
+   "id": "C-app-R33-SLR-nr",
+   "goal": false,
+   "net_s2": 733295,
+   "net_per_lot": 400934,
+   "win": 0.6949,
+   "max_dd": 79791,
+   "base_max_dd": 88444.0,
+   "p": 0.09159084091590841,
+   "q_joint": 0.36791794653632237,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "gate:Q:f_ret5:ge:q50",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 521.0
+  },
+  {
+   "id": "C-V3-R33-1lot-nr",
+   "goal": false,
+   "net_s2": 400276,
+   "net_per_lot": 400276,
+   "win": 0.7357,
+   "max_dd": 34003,
+   "base_max_dd": 49299.0,
+   "p": 0.1571842815718428,
+   "q_joint": 0.5110513562267127,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+    "gate:Q:f_ret5:ge:q50"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 521.0
+  },
+  {
+   "id": "C-V3-R33-1lot-rw",
+   "goal": false,
+   "net_s2": 399944,
+   "net_per_lot": 399944,
+   "win": 0.7381,
+   "max_dd": 32376,
+   "base_max_dd": 49299.0,
+   "p": 0.1723827617238276,
+   "q_joint": 0.5403609749400335,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+    "gate:Q:f_ret5:ge:q50"
+   ],
+   "new_trades": 26.0,
+   "dropped_base": 562.0
+  },
+  {
+   "id": "C-EWF-R20-1lot-nr",
+   "goal": false,
+   "net_s2": 395853,
+   "net_per_lot": 395853,
+   "win": 0.716,
+   "max_dd": 115931,
+   "base_max_dd": 49299.0,
+   "p": 0.34856514348565143,
+   "q_joint": 0.8544885692699613,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "gate:Q:f_ret5:ge:q33"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 340.0
+  },
+  {
+   "id": "C-V3-nogate-1lot-rw",
+   "goal": true,
+   "net_s2": 392449,
+   "net_per_lot": 392449,
+   "win": 0.7037,
+   "max_dd": 58639,
+   "base_max_dd": 49299.0,
+   "p": 0.1740825917408259,
+   "q_joint": 0.5429923784118019,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/1000 tgt none stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+    "exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM"
+   ],
+   "new_trades": 51.0,
+   "dropped_base": 71.0
+  },
+  {
+   "id": "C-app-R33-SEN-nr",
+   "goal": false,
+   "net_s2": 707334,
+   "net_per_lot": 386577,
+   "win": 0.6949,
+   "max_dd": 85208,
+   "base_max_dd": 88152.0,
+   "p": 0.16698330166983302,
+   "q_joint": 0.5304614952375009,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "gate:Q:f_ret5:ge:q50",
+    "size:q0.250",
+    "size:q0.417"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 521.0
+  },
+  {
+   "id": "C-EWF-R20-1lot-rw",
+   "goal": false,
+   "net_s2": 355052,
+   "net_per_lot": 355052,
+   "win": 0.7198,
+   "max_dd": 109930,
+   "base_max_dd": 49299.0,
+   "p": 0.44545545445455453,
+   "q_joint": 0.9837429942853304,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "gate:Q:f_ret5:ge:q33"
+   ],
+   "new_trades": 110.0,
+   "dropped_base": 487.0
+  },
+  {
+   "id": "C-EWF-R33-1lot-nr",
+   "goal": false,
+   "net_s2": 353760,
+   "net_per_lot": 353760,
+   "win": 0.7225,
+   "max_dd": 106820,
+   "base_max_dd": 49299.0,
+   "p": 0.4470552944705529,
+   "q_joint": 0.985743040602772,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "gate:Q:f_ret5:ge:q20",
+    "gate:Q:f_ret5:ge:q50"
+   ],
+   "new_trades": 0.0,
+   "dropped_base": 536.0
+  },
+  {
+   "id": "C-EWF-R33-1lot-rw",
+   "goal": false,
+   "net_s2": 342081,
+   "net_per_lot": 342081,
+   "win": 0.7287,
+   "max_dd": 108458,
+   "base_max_dd": 49299.0,
+   "p": 0.4781521847815218,
+   "q_joint": 1.0,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2",
+    "gate:Q:f_ret5:ge:q20",
+    "gate:Q:f_ret5:ge:q50"
+   ],
+   "new_trades": 86.0,
+   "dropped_base": 648.0
+  },
+  {
+   "id": "C-EWF-nogate-1lot-rw",
+   "goal": false,
+   "net_s2": 306573,
+   "net_per_lot": 306573,
+   "win": 0.6835,
+   "max_dd": 109930,
+   "base_max_dd": 49299.0,
+   "p": 0.5672432756724327,
+   "q_joint": 1.0,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:EWF-rank2"
+   ],
+   "new_trades": 171.0,
+   "dropped_base": 224.0
+  }
+ ],
+ "c_goal_rows_top20": [
+  {
+   "id": "C-L1590-R33-SLR-nr~nb:gate:Q:f_ret5:ge:q20",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q20; size SLR",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1422179,
+   "net_tk": 1495435.0,
+   "net_1x": 1521635,
+   "net_per_lot": 790628,
+   "trades": 1496,
+   "lots": 2691.0,
+   "win": 0.7206,
+   "pf": 1.777,
+   "max_dd": 84743,
+   "base_max_dd": 86677.0,
+   "dd_ok": true,
+   "payoff": 0.634,
+   "be_win": 0.6121,
+   "p": 0.00029997000299970003,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 120.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7595,
+     "net": 640461,
+     "base_net": 292042.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.8097,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6995,
+     "net": 383465,
+     "base_net": 70955.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7582,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6903,
+     "net": 398253,
+     "base_net": 245473.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8496,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R20-SLR-nr",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q20; size SLR",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1422179,
+   "net_tk": 1495435.0,
+   "net_1x": 1521635,
+   "net_per_lot": 790628,
+   "trades": 1496,
+   "lots": 2691.0,
+   "win": 0.7206,
+   "pf": 1.777,
+   "max_dd": 84743,
+   "base_max_dd": 86677.0,
+   "dd_ok": true,
+   "payoff": 0.634,
+   "be_win": 0.6121,
+   "p": 0.00029997000299970003,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "overlaps": 120.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7595,
+     "net": 640461,
+     "base_net": 292042.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.8097,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6995,
+     "net": 383465,
+     "base_net": 70955.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7582,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6903,
+     "net": 398253,
+     "base_net": 245473.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8496,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R20-SLR-nr~nb:exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 2000/250 tgt none stop none time 90|1ITM / T2: E3|lock 2000/250 tgt none stop none time 90|1ITM / T3: E3|lock 2000/250 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q20; size SLR",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1402567,
+   "net_tk": 1474650.0,
+   "net_1x": 1499969,
+   "net_per_lot": 779725,
+   "trades": 1496,
+   "lots": 2691.0,
+   "win": 0.6832,
+   "pf": 1.661,
+   "max_dd": 103064,
+   "base_max_dd": 86677.0,
+   "dd_ok": false,
+   "payoff": 0.709,
+   "be_win": 0.585,
+   "p": 0.0005999400059994001,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 76.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7215,
+     "net": 684808,
+     "base_net": 292042.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.8097,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6649,
+     "net": 428069,
+     "base_net": 70955.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7582,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.649,
+     "net": 289690,
+     "base_net": 245473.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8496,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R20-SLR-nr~nb:size:q0.417",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q20; size SLR cut q0.417",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1345857,
+   "net_tk": 1416822.0,
+   "net_1x": 1442053,
+   "net_per_lot": 772899,
+   "trades": 1496,
+   "lots": 2605.0,
+   "win": 0.7206,
+   "pf": 1.752,
+   "max_dd": 79121,
+   "base_max_dd": 84123.0,
+   "dd_ok": true,
+   "payoff": 0.634,
+   "be_win": 0.6121,
+   "p": 0.00039996000399960006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 120.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7595,
+     "net": 622340,
+     "base_net": 281433.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7439,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6995,
+     "net": 353277,
+     "base_net": 68864.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7064,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6852,
+     "net": 370240,
+     "base_net": 238426.0,
+     "base_win": 0.631,
+     "avg_lots": 1.7965,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R20-SEN-nr",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q20; size SEN",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1378718,
+   "net_tk": 1451763.0,
+   "net_1x": 1478062,
+   "net_per_lot": 768466,
+   "trades": 1496,
+   "lots": 2684.0,
+   "win": 0.7206,
+   "pf": 1.75,
+   "max_dd": 84463,
+   "base_max_dd": 85996.0,
+   "dd_ok": true,
+   "payoff": 0.634,
+   "be_win": 0.6121,
+   "p": 0.00039996000399960006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "overlaps": 120.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7595,
+     "net": 617622,
+     "base_net": 287854.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7837,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6995,
+     "net": 365493,
+     "base_net": 70398.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7444,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6903,
+     "net": 395604,
+     "base_net": 251737.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8968,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R33-SEN-nr~nb:gate:Q:f_ret5:ge:q20",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q20; size SEN",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1378718,
+   "net_tk": 1451763.0,
+   "net_1x": 1478062,
+   "net_per_lot": 768466,
+   "trades": 1496,
+   "lots": 2684.0,
+   "win": 0.7206,
+   "pf": 1.75,
+   "max_dd": 84463,
+   "base_max_dd": 85996.0,
+   "dd_ok": true,
+   "payoff": 0.634,
+   "be_win": 0.6121,
+   "p": 0.00039996000399960006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 120.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7595,
+     "net": 617622,
+     "base_net": 287854.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7837,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6995,
+     "net": 365493,
+     "base_net": 70398.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7444,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6903,
+     "net": 395604,
+     "base_net": 251737.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8968,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-nogate-SLR-nr",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate none; size SLR",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1340260,
+   "net_tk": 1423525.0,
+   "net_1x": 1453522,
+   "net_per_lot": 765923,
+   "trades": 1819,
+   "lots": 3183.0,
+   "win": 0.6877,
+   "pf": 1.576,
+   "max_dd": 105660,
+   "base_max_dd": 84522.0,
+   "dd_ok": false,
+   "payoff": 0.662,
+   "be_win": 0.6016,
+   "p": 0.0012998700129987,
+   "q_joint": 0.16364465248390414,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "overlaps": 213.0,
+   "new_trades": 0.0,
+   "dropped_base": 0.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.7055,
+     "net": 580332,
+     "base_net": 283889.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7592,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6888,
+     "net": 369137,
+     "base_net": 69192.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7145,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.6514,
+     "net": 390791,
+     "base_net": 237748.0,
+     "base_win": 0.631,
+     "avg_lots": 1.7913,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R20-SEN-nr~nb:size:q0.417",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q20; size SEN cut q0.417",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1330187,
+   "net_tk": 1401046.0,
+   "net_1x": 1426369,
+   "net_per_lot": 765369,
+   "trades": 1496,
+   "lots": 2600.0,
+   "win": 0.7206,
+   "pf": 1.743,
+   "max_dd": 84166,
+   "base_max_dd": 83016.0,
+   "dd_ok": false,
+   "payoff": 0.634,
+   "be_win": 0.6121,
+   "p": 0.00039996000399960006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 120.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7595,
+     "net": 591571,
+     "base_net": 279758.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7336,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6995,
+     "net": 355981,
+     "base_net": 67958.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.6839,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6903,
+     "net": 382634,
+     "base_net": 243907.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8378,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R20-SLR-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM); gate Q:f_ret5:ge:q20; size SLR",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1374756,
+   "net_tk": 1448238.0,
+   "net_1x": 1474627,
+   "net_per_lot": 764264,
+   "trades": 1496,
+   "lots": 2691.0,
+   "win": 0.7193,
+   "pf": 1.735,
+   "max_dd": 83222,
+   "base_max_dd": 86677.0,
+   "dd_ok": true,
+   "payoff": 0.623,
+   "be_win": 0.6161,
+   "p": 0.00039996000399960006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 112.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7561,
+     "net": 619206,
+     "base_net": 292042.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.8097,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6995,
+     "net": 363903,
+     "base_net": 70955.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7582,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6903,
+     "net": 391647,
+     "base_net": 245473.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8496,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-nogate-SEN-nr~nb:size:q0.417",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate none; size SEN cut q0.417",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1271014,
+   "net_tk": 1351033.0,
+   "net_1x": 1379770,
+   "net_per_lot": 761520,
+   "trades": 1819,
+   "lots": 3036.0,
+   "win": 0.6877,
+   "pf": 1.572,
+   "max_dd": 87106,
+   "base_max_dd": 80501.0,
+   "dd_ok": false,
+   "payoff": 0.662,
+   "be_win": 0.6016,
+   "p": 0.0013998600139986002,
+   "q_joint": 0.16364465248390414,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 213.0,
+   "new_trades": 0.0,
+   "dropped_base": 0.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.7055,
+     "net": 545466,
+     "base_net": 266146.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.6492,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6888,
+     "net": 342508,
+     "base_net": 65900.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.6329,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.6514,
+     "net": 383041,
+     "base_net": 234708.0,
+     "base_win": 0.631,
+     "avg_lots": 1.7684,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R20-SLR-nr~nb:size:q0.250",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q20; size SLR cut q0.250",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1408327,
+   "net_tk": 1483498.0,
+   "net_1x": 1510593,
+   "net_per_lot": 760324,
+   "trades": 1496,
+   "lots": 2771.0,
+   "win": 0.7206,
+   "pf": 1.737,
+   "max_dd": 84375,
+   "base_max_dd": 89231.0,
+   "dd_ok": true,
+   "payoff": 0.634,
+   "be_win": 0.6121,
+   "p": 0.0005999400059994001,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 120.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7595,
+     "net": 646994,
+     "base_net": 301535.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.8685,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6995,
+     "net": 371762,
+     "base_net": 73046.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.81,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6903,
+     "net": 389571,
+     "base_net": 251737.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8968,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-nogate-SEN-nr",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate none; size SEN",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1300618,
+   "net_tk": 1383160.0,
+   "net_1x": 1413051,
+   "net_per_lot": 752728,
+   "trades": 1819,
+   "lots": 3143.0,
+   "win": 0.6877,
+   "pf": 1.566,
+   "max_dd": 90466,
+   "base_max_dd": 83405.0,
+   "dd_ok": false,
+   "payoff": 0.662,
+   "be_win": 0.6016,
+   "p": 0.0013998600139986002,
+   "q_joint": 0.16364465248390414,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM"
+   ],
+   "overlaps": 213.0,
+   "new_trades": 0.0,
+   "dropped_base": 0.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.7055,
+     "net": 558420,
+     "base_net": 275017.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7042,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6888,
+     "net": 351250,
+     "base_net": 68277.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.6918,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.6514,
+     "net": 390947,
+     "base_net": 243489.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8346,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-nogate-SLR-nr~nb:size:q0.417",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate none; size SLR cut q0.417",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1266652,
+   "net_tk": 1347147.0,
+   "net_1x": 1375942,
+   "net_per_lot": 751971,
+   "trades": 1819,
+   "lots": 3064.0,
+   "win": 0.6877,
+   "pf": 1.562,
+   "max_dd": 100270,
+   "base_max_dd": 81767.0,
+   "dd_ok": false,
+   "payoff": 0.662,
+   "be_win": 0.6016,
+   "p": 0.0014998500149985001,
+   "q_joint": 0.16364465248390414,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 213.0,
+   "new_trades": 0.0,
+   "dropped_base": 0.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.7055,
+     "net": 560216,
+     "base_net": 270793.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.678,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6888,
+     "net": 343697,
+     "base_net": 66936.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.6586,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.6514,
+     "net": 362739,
+     "base_net": 230994.0,
+     "base_win": 0.631,
+     "avg_lots": 1.7405,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R20-SEN-nr~nb:exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 2000/250 tgt none stop none time 90|1ITM / T2: E3|lock 2000/250 tgt none stop none time 90|1ITM / T3: E3|lock 2000/250 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q20; size SEN",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1346118,
+   "net_tk": 1417964.0,
+   "net_1x": 1443396,
+   "net_per_lot": 750295,
+   "trades": 1496,
+   "lots": 2684.0,
+   "win": 0.6832,
+   "pf": 1.63,
+   "max_dd": 117929,
+   "base_max_dd": 85996.0,
+   "dd_ok": false,
+   "payoff": 0.709,
+   "be_win": 0.585,
+   "p": 0.0007999200079992001,
+   "q_joint": 0.15973402659734026,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 76.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7215,
+     "net": 667131,
+     "base_net": 287854.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7837,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6649,
+     "net": 396564,
+     "base_net": 70398.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7444,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.649,
+     "net": 282423,
+     "base_net": 251737.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8968,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R20-SEN-nr~nb:size:q0.250",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q20; size SEN cut q0.250",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1381840,
+   "net_tk": 1457006.0,
+   "net_1x": 1484275,
+   "net_per_lot": 747913,
+   "trades": 1496,
+   "lots": 2764.0,
+   "win": 0.7206,
+   "pf": 1.72,
+   "max_dd": 87707,
+   "base_max_dd": 88550.0,
+   "dd_ok": true,
+   "payoff": 0.634,
+   "be_win": 0.6121,
+   "p": 0.0005999400059994001,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 120.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7566,
+     "net": 615386,
+     "base_net": 297906.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.846,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6995,
+     "net": 360061,
+     "base_net": 72489.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7962,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6903,
+     "net": 406393,
+     "base_net": 257218.0,
+     "base_win": 0.631,
+     "avg_lots": 1.9381,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-nogate-SLR-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM); gate none; size SLR",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1307366,
+   "net_tk": 1390921.0,
+   "net_1x": 1421165,
+   "net_per_lot": 747125,
+   "trades": 1819,
+   "lots": 3183.0,
+   "win": 0.6866,
+   "pf": 1.556,
+   "max_dd": 104470,
+   "base_max_dd": 84522.0,
+   "dd_ok": false,
+   "payoff": 0.657,
+   "be_win": 0.6033,
+   "p": 0.0014998500149985001,
+   "q_joint": 0.16364465248390414,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 198.0,
+   "new_trades": 0.0,
+   "dropped_base": 0.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.7029,
+     "net": 574465,
+     "base_net": 283889.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7592,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6888,
+     "net": 351443,
+     "base_net": 69192.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7145,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.6514,
+     "net": 381457,
+     "base_net": 237748.0,
+     "base_win": 0.631,
+     "avg_lots": 1.7913,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R20-SEN-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM); gate Q:f_ret5:ge:q20; size SEN",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1337050,
+   "net_tk": 1410327.0,
+   "net_1x": 1436816,
+   "net_per_lot": 745241,
+   "trades": 1496,
+   "lots": 2684.0,
+   "win": 0.7193,
+   "pf": 1.713,
+   "max_dd": 82942,
+   "base_max_dd": 85996.0,
+   "dd_ok": true,
+   "payoff": 0.623,
+   "be_win": 0.6161,
+   "p": 0.00039996000399960006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 112.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7561,
+     "net": 599741,
+     "base_net": 287854.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7837,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6995,
+     "net": 348274,
+     "base_net": 70398.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7444,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6903,
+     "net": 389035,
+     "base_net": 251737.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8968,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-nogate-SEN-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM); gate none; size SEN",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1271132,
+   "net_tk": 1353964.0,
+   "net_1x": 1384095,
+   "net_per_lot": 735663,
+   "trades": 1819,
+   "lots": 3143.0,
+   "win": 0.6866,
+   "pf": 1.547,
+   "max_dd": 89275,
+   "base_max_dd": 83405.0,
+   "dd_ok": false,
+   "payoff": 0.657,
+   "be_win": 0.6033,
+   "p": 0.0021997800219978004,
+   "q_joint": 0.17894101000858817,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 198.0,
+   "new_trades": 0.0,
+   "dropped_base": 0.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.7029,
+     "net": 553004,
+     "base_net": 275017.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7042,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6888,
+     "net": 335900,
+     "base_net": 68277.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.6918,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.6514,
+     "net": 382228,
+     "base_net": 243489.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8346,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-nogate-SEN-nr~nb:size:q0.250",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate none; size SEN cut q0.250",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1312248,
+   "net_tk": 1397349.0,
+   "net_1x": 1428458,
+   "net_per_lot": 734455,
+   "trades": 1819,
+   "lots": 3250.0,
+   "win": 0.6877,
+   "pf": 1.547,
+   "max_dd": 104605,
+   "base_max_dd": 85863.0,
+   "dd_ok": false,
+   "payoff": 0.662,
+   "be_win": 0.6016,
+   "p": 0.0028997100289971,
+   "q_joint": 0.18730041889428078,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 213.0,
+   "new_trades": 0.0,
+   "dropped_base": 0.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.7055,
+     "net": 554439,
+     "base_net": 286635.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7762,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6888,
+     "net": 356028,
+     "base_net": 70289.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7417,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.6514,
+     "net": 401781,
+     "base_net": 249905.0,
+     "base_win": 0.631,
+     "avg_lots": 1.883,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-nogate-SLR-nr~nb:size:q0.250",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate none; size SLR cut q0.250",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1327778,
+   "net_tk": 1413493.0,
+   "net_1x": 1444621,
+   "net_per_lot": 733666,
+   "trades": 1819,
+   "lots": 3292.0,
+   "win": 0.6877,
+   "pf": 1.547,
+   "max_dd": 108795,
+   "base_max_dd": 87427.0,
+   "dd_ok": false,
+   "payoff": 0.662,
+   "be_win": 0.6016,
+   "p": 0.0024997500249975004,
+   "q_joint": 0.18439714470111432,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 213.0,
+   "new_trades": 0.0,
+   "dropped_base": 0.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.7055,
+     "net": 593777,
+     "base_net": 295084.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.8285,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6888,
+     "net": 353099,
+     "base_net": 71569.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7734,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.6514,
+     "net": 380902,
+     "base_net": 243489.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8346,
+     "goal": true
+    }
+   }
+  }
+ ],
+ "c_goal_row_ids": [
+  "C-L1590-R33-SLR-nr~nb:gate:Q:f_ret5:ge:q20",
+  "C-L1590-R20-SLR-nr",
+  "C-L1590-R20-SLR-nr~nb:exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+  "C-L1590-R20-SLR-nr~nb:size:q0.417",
+  "C-L1590-R20-SEN-nr",
+  "C-L1590-R33-SEN-nr~nb:gate:Q:f_ret5:ge:q20",
+  "C-L1590-nogate-SLR-nr",
+  "C-L1590-R20-SEN-nr~nb:size:q0.417",
+  "C-L1590-R20-SLR-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-nogate-SEN-nr~nb:size:q0.417",
+  "C-L1590-R20-SLR-nr~nb:size:q0.250",
+  "C-L1590-nogate-SEN-nr",
+  "C-L1590-nogate-SLR-nr~nb:size:q0.417",
+  "C-L1590-R20-SEN-nr~nb:exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+  "C-L1590-R20-SEN-nr~nb:size:q0.250",
+  "C-L1590-nogate-SLR-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-R20-SEN-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-nogate-SEN-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-nogate-SEN-nr~nb:size:q0.250",
+  "C-L1590-nogate-SLR-nr~nb:size:q0.250",
+  "C-L1590-R20-SLR-rw~nb:exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+  "C-WF-nr~nb:rank2",
+  "C-L1590-R20-SLR-nr~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-R20-SLR-nr~nb:gate:Q:f_ret5:ge:q33",
+  "C-L1590-R33-SLR-nr",
+  "C-L1590-R33-SLR-rw~nb:gate:Q:f_ret5:ge:q20",
+  "C-L1590-R20-SLR-rw",
+  "C-L1590-R20-SEN-rw~nb:exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+  "C-L1590-R33-SEN-nr",
+  "C-L1590-R20-SEN-nr~nb:gate:Q:f_ret5:ge:q33",
+  "C-L1590-R33-SLR-nr~nb:size:q0.417",
+  "C-L1590-R20-SLR-nr~nb:exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+  "C-L1590-R33-SEN-nr~nb:size:q0.417",
+  "C-L1590-R33-SLR-nr~nb:size:q0.250",
+  "C-L1590-R20-SEN-nr~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-R33-SLR-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-R33-SLR-nr~nb:exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+  "C-L1590-nogate-SLR-rw",
+  "C-WF-rw~nb:rank2",
+  "C-L1590-R33-SEN-nr~nb:size:q0.250",
+  "C-L1590-R20-SLR-rw~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-R20-SLR-rw~nb:size:q0.417",
+  "C-L1590-R33-SEN-rw~nb:gate:Q:f_ret5:ge:q20",
+  "C-L1590-R20-SEN-rw",
+  "C-L1590-R33-1lot-nr~nb:gate:Q:f_ret5:ge:q20",
+  "C-L1590-R20-1lot-nr",
+  "C-L1590-nogate-SEN-rw~nb:size:q0.417",
+  "C-L1590-R33-SEN-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-R20-SEN-rw~nb:size:q0.417",
+  "C-L1590-R20-SLR-rw~nb:size:q0.250",
+  "C-L1590-R20-SLR-rw~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-nogate-SEN-rw",
+  "C-L1590-nogate-SLR-nr~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-nogate-SLR-rw~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-nogate-SLR-rw~nb:size:q0.417",
+  "C-L1590-R20-SEN-nr~nb:exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+  "C-L1590-R33-SLR-rw~nb:exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+  "C-L1590-R20-SEN-rw~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-nogate-SEN-rw~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-nogate-SLR-rw~nb:size:q0.250",
+  "C-L1590-R33-SLR-nr~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-R20-1lot-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-nogate-SEN-nr~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-R33-SEN-rw~nb:exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+  "C-L1590-R20-SEN-rw~nb:size:q0.250",
+  "C-L1590-R20-SEN-rw~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-nogate-SEN-rw~nb:size:q0.250",
+  "C-L1590-R20-SLR-rw~nb:gate:Q:f_ret5:ge:q33",
+  "C-L1590-R33-SLR-rw",
+  "C-L1590-R20-SLR-rw~nb:exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+  "C-L1590-R33-SEN-nr~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-nogate-SLR-nr~nb:exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+  "C-L1590-nogate-SLR-rw~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-R33-SEN-rw",
+  "C-L1590-R20-SEN-rw~nb:gate:Q:f_ret5:ge:q33",
+  "C-L1590-R33-SLR-nr~nb:gate:Q:f_ret5:ge:q50",
+  "C-L1590-R20-1lot-nr~nb:gate:Q:f_ret5:ge:q33",
+  "C-L1590-R33-1lot-nr",
+  "C-L1590-R33-SLR-rw~nb:size:q0.417",
+  "C-L1590-R33-SLR-rw~nb:size:q0.250",
+  "C-L1590-R33-SLR-rw~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-R33-SEN-rw~nb:size:q0.417",
+  "C-L1590-R33-SLR-rw~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-nogate-SEN-nr~nb:exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+  "C-L1590-R20-1lot-nr~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-R33-SEN-rw~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-R33-SLR-nr~nb:exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM",
+  "C-L1590-nogate-SEN-rw~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-R33-SEN-rw~nb:size:q0.250",
+  "C-L1590-R20-SEN-rw~nb:exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+  "C-L1590-R33-SLR-nr~nb:exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+  "C-L1590-R33-SEN-nr~nb:exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM",
+  "C-L1590-R33-SEN-rw~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-R20-1lot-rw",
+  "C-L1590-R33-1lot-rw~nb:gate:Q:f_ret5:ge:q20",
+  "C-L1590-R33-1lot-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-R33-SLR-rw~nb:gate:Q:f_ret5:ge:q50",
+  "C-L1590-R33-SEN-nr~nb:gate:Q:f_ret5:ge:q50",
+  "C-L1590-R20-1lot-nr~nb:exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+  "C-L1590-R33-SLR-rw~nb:exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM",
+  "C-L1590-R33-1lot-nr~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-R20-1lot-rw~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-R33-SEN-rw~nb:gate:Q:f_ret5:ge:q50",
+  "C-L1590-R33-SEN-rw~nb:exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM",
+  "C-L1590-R33-SLR-rw~nb:exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+  "C-L1590-nogate-SLR-rw~nb:exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+  "C-L1590-R20-1lot-rw~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L1590-R20-1lot-rw~nb:gate:Q:f_ret5:ge:q33",
+  "C-L1590-R33-1lot-rw",
+  "C-L90-R33-SLR-nr~nb:gate:Q:f_ret5:ge:q20",
+  "C-L90-R20-SLR-nr",
+  "C-L1590-nogate-1lot-rw",
+  "C-L1590-nogate-SEN-rw~nb:exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+  "C-L1590-R33-1lot-nr~nb:gate:Q:f_ret5:ge:q50",
+  "C-L90-R33-SLR-rw~nb:gate:Q:f_ret5:ge:q20",
+  "C-L90-R20-SLR-rw",
+  "C-L90-R20-SLR-nr~nb:size:q0.417",
+  "C-L1590-R33-1lot-rw~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L90-R20-SEN-nr",
+  "C-L90-R33-SEN-nr~nb:gate:Q:f_ret5:ge:q20",
+  "C-L90-R20-SEN-nr~nb:size:q0.417",
+  "C-L90-R33-SEN-rw~nb:gate:Q:f_ret5:ge:q20",
+  "C-L90-R20-SEN-rw",
+  "C-L1590-R33-1lot-rw~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L1590-nogate-1lot-rw~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+  "C-L90-R20-SLR-nr~nb:size:q0.250",
+  "C-L1590-R20-1lot-rw~nb:exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM",
+  "C-L90-R20-SEN-rw~nb:size:q0.417",
+  "C-L1590-R33-1lot-rw~nb:gate:Q:f_ret5:ge:q50",
+  "C-L1590-R33-1lot-nr~nb:exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM",
+  "C-L90-R20-SLR-rw~nb:size:q0.417",
+  "C-L90-R20-SLR-rw~nb:size:q0.250",
+  "C-L90-R20-SEN-nr~nb:size:q0.250",
+  "C-L90-R20-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+  "C-L90-nogate-SLR-nr",
+  "C-L1590-R33-1lot-rw~nb:exit:E3|lock 1500/1000 tgt none stop none time 60|1ITM",
+  "C-L90-R20-SEN-rw~nb:size:q0.250",
+  "C-L90-R20-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+  "C-L90-nogate-SEN-nr~nb:size:q0.417",
+  "C-L90-nogate-SEN-nr",
+  "C-L90-nogate-SLR-rw",
+  "C-L90-R20-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+  "C-L90-nogate-SEN-rw~nb:size:q0.417",
+  "C-L90-nogate-SEN-rw",
+  "C-L90-R20-SEN-nr~nb:exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+  "C-L90-nogate-SLR-nr~nb:size:q0.417",
+  "C-L90-R20-SLR-nr~nb:gate:Q:f_ret5:ge:q33",
+  "C-L90-R33-SLR-nr",
+  "C-L1590-nogate-1lot-rw~nb:exit:E3|lock 1500/500 tgt none stop none time 90|1ITM",
+  "C-L90-R33-SEN-nr",
+  "C-L90-R20-SEN-nr~nb:gate:Q:f_ret5:ge:q33",
+  "C-L90-nogate-SLR-nr~nb:size:q0.250",
+  "C-V3-R20-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-L90-R33-SEN-nr~nb:size:q0.417",
+  "C-L90-nogate-SLR-rw~nb:size:q0.417",
+  "C-L90-nogate-SLR-rw~nb:size:q0.250",
+  "C-L90-R33-SLR-rw",
+  "C-L90-R20-SLR-rw~nb:gate:Q:f_ret5:ge:q33",
+  "C-L90-R33-SEN-rw",
+  "C-L90-R20-SEN-rw~nb:gate:Q:f_ret5:ge:q33",
+  "C-L90-nogate-SEN-nr~nb:size:q0.250",
+  "C-V3-R20-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-L90-nogate-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+  "C-L90-nogate-SEN-rw~nb:size:q0.250",
+  "C-L90-R33-SEN-rw~nb:size:q0.417",
+  "C-L90-R33-SEN-nr~nb:size:q0.250",
+  "C-L90-R20-1lot-nr",
+  "C-L90-R33-1lot-nr~nb:gate:Q:f_ret5:ge:q20",
+  "C-V3-R20-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-V3-nogate-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-L90-nogate-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+  "C-L90-R33-SLR-rw~nb:size:q0.417",
+  "C-L90-nogate-SEN-nr~nb:exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+  "C-L90-nogate-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+  "C-L90-R33-SLR-rw~nb:size:q0.250",
+  "C-V3-nogate-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-V3-R20-SLR-rw",
+  "C-V3-R33-SLR-rw~nb:gate:Q:f_ret5:ge:q20",
+  "C-L90-R33-1lot-rw~nb:gate:Q:f_ret5:ge:q20",
+  "C-L90-R20-1lot-rw",
+  "C-L90-R20-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-V3-R20-SEN-nr~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-V3-nogate-SEN-nr~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-V3-nogate-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-V3-R33-SLR-nr~nb:gate:Q:f_ret5:ge:q20",
+  "C-V3-R20-SLR-nr",
+  "C-L90-R20-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-L90-R33-SEN-rw~nb:size:q0.250",
+  "C-L90-R20-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-L90-R33-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+  "C-L90-nogate-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-L90-nogate-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-V3-R20-SEN-rw~nb:size:q0.417",
+  "C-V3-R20-SLR-rw~nb:size:q0.250",
+  "C-L90-nogate-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-V3-nogate-SLR-rw",
+  "C-V3-R33-SEN-rw~nb:gate:Q:f_ret5:ge:q20",
+  "C-V3-R20-SEN-rw",
+  "C-V3-R20-SLR-rw~nb:size:q0.417",
+  "C-V3-nogate-SLR-nr",
+  "C-L90-R33-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+  "C-L90-nogate-SEN-nr~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-L90-R20-SEN-nr~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-V3-R20-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+  "C-V3-R20-SLR-nr~nb:size:q0.250",
+  "C-V3-R20-SEN-nr~nb:size:q0.417",
+  "C-V3-nogate-SEN-nr~nb:size:q0.417",
+  "C-V3-nogate-SEN-rw~nb:size:q0.417",
+  "C-V3-R20-SLR-nr~nb:size:q0.417",
+  "C-V3-R33-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-V3-R33-SEN-nr~nb:gate:Q:f_ret5:ge:q20",
+  "C-V3-R20-SEN-nr",
+  "C-V3-nogate-SEN-rw",
+  "C-V3-nogate-SLR-rw~nb:size:q0.417",
+  "C-V3-nogate-SLR-nr~nb:size:q0.417",
+  "C-V3-nogate-SEN-nr",
+  "C-V3-R33-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-V3-nogate-SLR-nr~nb:size:q0.250",
+  "C-L90-R20-1lot-nr~nb:exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+  "C-V3-R20-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+  "C-V3-R20-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+  "C-V3-nogate-SLR-rw~nb:size:q0.250",
+  "C-V3-R20-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+  "C-L90-R20-1lot-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+  "C-V3-R33-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-L90-R33-SLR-rw~nb:gate:Q:f_ret5:ge:q50",
+  "C-V3-R20-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+  "C-V3-R20-SEN-rw~nb:size:q0.250",
+  "C-V3-R20-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+  "C-V3-R33-SEN-nr~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-L90-R33-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-V3-nogate-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+  "C-V3-R20-1lot-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-V3-nogate-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+  "C-V3-R20-SEN-nr~nb:size:q0.250",
+  "C-V3-nogate-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+  "C-V3-nogate-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+  "C-L90-R33-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-V3-R20-SEN-nr~nb:exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+  "C-V3-R20-SLR-rw~nb:exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+  "C-L90-nogate-1lot-rw",
+  "C-V3-nogate-SEN-nr~nb:size:q0.250",
+  "C-V3-R20-SEN-nr~nb:exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+  "C-V3-nogate-SEN-rw~nb:size:q0.250",
+  "C-L90-R33-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-V3-R20-1lot-nr~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-V3-R20-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+  "C-L90-R33-SEN-rw~nb:gate:Q:f_ret5:ge:q50",
+  "C-V3-nogate-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+  "C-V3-nogate-SEN-nr~nb:exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+  "C-V3-R20-SLR-nr~nb:exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+  "C-app-R20-SLR-nr",
+  "C-app-R33-SLR-nr~nb:gate:Q:f_ret5:ge:q20",
+  "C-V3-nogate-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+  "C-V3-R33-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+  "C-V3-nogate-SEN-nr~nb:exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+  "C-V3-R20-1lot-rw",
+  "C-V3-R33-1lot-rw~nb:gate:Q:f_ret5:ge:q20",
+  "C-V3-R20-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+  "C-V3-R20-SEN-rw~nb:exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+  "C-V3-R20-1lot-nr",
+  "C-V3-R33-1lot-nr~nb:gate:Q:f_ret5:ge:q20",
+  "C-V3-nogate-SLR-rw~nb:exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+  "C-V3-R20-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+  "C-app-R20-SLR-nr~nb:size:q0.250",
+  "C-V3-nogate-SLR-nr~nb:exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+  "C-app-R33-SEN-nr~nb:gate:Q:f_ret5:ge:q20",
+  "C-app-R20-SEN-nr",
+  "C-V3-R20-SEN-nr~nb:exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+  "C-app-R20-SEN-nr~nb:size:q0.417",
+  "C-V3-nogate-SLR-nr~nb:exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+  "C-V3-nogate-SLR-rw~nb:exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+  "C-L90-nogate-1lot-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 90|1ITM",
+  "C-V3-R20-SLR-rw~nb:exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+  "C-L90-R20-1lot-rw~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-app-R20-SLR-nr~nb:size:q0.417",
+  "C-L90-R33-1lot-rw~nb:gate:Q:f_ret5:ge:q50",
+  "C-V3-R20-1lot-rw~nb:exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+  "C-V3-nogate-SEN-rw~nb:exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+  "C-L90-R20-1lot-nr~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-V3-nogate-SEN-nr~nb:exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+  "C-V3-R20-SEN-nr~nb:exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+  "C-V3-nogate-SEN-rw~nb:exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+  "C-app-R20-SEN-nr~nb:size:q0.250",
+  "C-V3-nogate-1lot-rw~nb:exit:E3|lock 1000/500 tgt none stop 40% time 45|1ITM",
+  "C-V3-nogate-SEN-nr~nb:exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+  "C-V3-R20-1lot-nr~nb:exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+  "C-V3-R33-SLR-rw~nb:exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+  "C-V3-R33-SLR-nr~nb:exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+  "C-V3-R20-SEN-rw~nb:exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+  "C-V3-nogate-1lot-rw",
+  "C-V3-R20-1lot-rw~nb:exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+  "C-V3-nogate-SLR-rw~nb:exit:E3|lock 1000/250 tgt none stop 30% time 45|1ITM",
+  "C-L90-nogate-1lot-rw~nb:exit:E3|lock 1000/500 tgt none stop none time 60|1ITM",
+  "C-V3-R20-1lot-nr~nb:exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM",
+  "C-V3-R20-1lot-rw~nb:exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+  "C-V3-R20-1lot-rw~nb:exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+  "C-V3-R20-1lot-nr~nb:exit:E3|lock 1000/500 tgt Rs3000 stop 30% time 45|1ITM",
+  "C-V3-R20-1lot-nr~nb:exit:E3|lock 1000/500 tgt none stop 20% time 45|1ITM",
+  "C-V3-nogate-1lot-rw~nb:exit:E3|lock 1000/500 tgt none stop 30% time 30|1ITM",
+  "C-V3-nogate-1lot-rw~nb:exit:E3|lock 1000/500 tgt none stop 30% time 60|1ITM"
+ ],
+ "leads_rescored_at_primary": {
+  "E3|lock 1000/500 tgt none stop 30% time 45|1ITM": {
+   "id": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+   "family": "E",
+   "recipe": "lock 1000/500 tgt none stop 30% time 45",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 396861,
+   "net_tk": 445826.0,
+   "net_1x": 463463,
+   "net_per_lot": 396861,
+   "trades": 1819,
+   "lots": null,
+   "win": 0.7031,
+   "pf": 1.403,
+   "max_dd": 50637,
+   "base_max_dd": null,
+   "dd_ok": false,
+   "payoff": 0.592,
+   "be_win": 0.6281,
+   "p": 0.1518848115188481,
+   "q_joint": 0.4998295071999173,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 71.0,
+   "new_trades": null,
+   "dropped_base": null,
+   "rewalked": null,
+   "in_sample_pick": null,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.7212,
+     "net": 173612,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6888,
+     "net": 63193,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.6921,
+     "net": 160056,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    }
+   }
+  },
+  "E3|lock 1000/500 tgt none stop none time 90|1ITM": {
+   "id": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+   "family": "E",
+   "recipe": "lock 1000/500 tgt none stop none time 90",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 442762,
+   "net_tk": 493139.0,
+   "net_1x": 511408,
+   "net_per_lot": 442762,
+   "trades": 1819,
+   "lots": null,
+   "win": 0.7455,
+   "pf": 1.416,
+   "max_dd": 55161,
+   "base_max_dd": null,
+   "dd_ok": false,
+   "payoff": 0.484,
+   "be_win": 0.6741,
+   "p": 0.1195880411958804,
+   "q_joint": 0.43155023760648076,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 134.0,
+   "new_trades": null,
+   "dropped_base": null,
+   "rewalked": null,
+   "in_sample_pick": null,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.7605,
+     "net": 195386,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.7417,
+     "net": 113164,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.7226,
+     "net": 134211,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    }
+   }
+  },
+  "E3|lock 1500/1000 tgt none stop none time 90|1ITM": {
+   "id": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+   "family": "E",
+   "recipe": "lock 1500/1000 tgt none stop none time 90",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 637293,
+   "net_tk": 685242.0,
+   "net_1x": 703161,
+   "net_per_lot": 637293,
+   "trades": 1819,
+   "lots": null,
+   "win": 0.6877,
+   "pf": 1.458,
+   "max_dd": 63155,
+   "base_max_dd": null,
+   "dd_ok": false,
+   "payoff": 0.662,
+   "be_win": 0.6016,
+   "p": 0.0163983601639836,
+   "q_joint": 0.24713456404770032,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 311.0,
+   "new_trades": null,
+   "dropped_base": null,
+   "rewalked": null,
+   "in_sample_pick": null,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.7055,
+     "net": 303857,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6888,
+     "net": 148396,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.6514,
+     "net": 185040,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    }
+   }
+  },
+  "E-WF": {
+   "id": "E-WF",
+   "family": "E",
+   "recipe": "walk-forward pick per block: {\"T1\": \"E1R|stop none tgt Rs500 time 15|ATM\", \"T2\": \"E3|lock 2000/1000 tgt none stop none time 90|2ITM\", \"T3\": \"E3|lock 2000/1000 tgt none stop none time 90|2ITM\"}",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 356038,
+   "net_tk": 396769.0,
+   "net_1x": 412951,
+   "net_per_lot": 356038,
+   "trades": 1799,
+   "lots": null,
+   "win": 0.6826,
+   "pf": 1.271,
+   "max_dd": 111487,
+   "base_max_dd": null,
+   "dd_ok": false,
+   "payoff": 0.591,
+   "be_win": 0.6286,
+   "p": 0.4484551544845515,
+   "q_joint": 0.9865318657909575,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 143.0,
+   "new_trades": null,
+   "dropped_base": null,
+   "rewalked": null,
+   "in_sample_pick": null,
+   "blocks": {
+    "T1": {
+     "trades": 763,
+     "win": 0.7418,
+     "net": 27099,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": false
+    },
+    "T2": {
+     "trades": 649,
+     "win": 0.6518,
+     "net": 131777,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T3": {
+     "trades": 387,
+     "win": 0.6176,
+     "net": 197163,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": false
+    }
+   }
+  },
+  "Q:f_ret5:ge:q20": {
+   "id": "Q:f_ret5:ge:q20",
+   "family": "G",
+   "recipe": "Q:f_ret5:ge:q20",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 380858,
+   "net_tk": 418036.0,
+   "net_1x": 429721,
+   "net_per_lot": 380858,
+   "trades": 1496,
+   "lots": null,
+   "win": 0.6852,
+   "pf": 1.48,
+   "max_dd": 49222,
+   "base_max_dd": null,
+   "dd_ok": true,
+   "payoff": 0.68,
+   "be_win": 0.5951,
+   "p": 0.07349,
+   "q_joint": 0.325296653214056,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": null,
+   "new_trades": null,
+   "dropped_base": null,
+   "rewalked": null,
+   "in_sample_pick": null,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7215,
+     "net": 188724,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": null
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6615,
+     "net": 46462,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": null
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6637,
+     "net": 145672,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": null
+    }
+   }
+  },
+  "Q:f_ret5:ge:q33": {
+   "id": "Q:f_ret5:ge:q33",
+   "family": "G",
+   "recipe": "Q:f_ret5:ge:q33",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 366520,
+   "net_tk": 395455.0,
+   "net_1x": 406841,
+   "net_per_lot": 366520,
+   "trades": 1298,
+   "lots": null,
+   "win": 0.6949,
+   "pf": 1.542,
+   "max_dd": 47384,
+   "base_max_dd": null,
+   "dd_ok": true,
+   "payoff": 0.677,
+   "be_win": 0.5963,
+   "p": 0.24078,
+   "q_joint": 0.6706351788339049,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": null,
+   "new_trades": null,
+   "dropped_base": null,
+   "rewalked": null,
+   "in_sample_pick": null,
+   "blocks": {
+    "T1": {
+     "trades": 486,
+     "win": 0.714,
+     "net": 142235,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": null
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.6772,
+     "net": 76031,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": null
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.6938,
+     "net": 148254,
+     "base_net": null,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": null
+    }
+   }
+  },
+  "L_size_lr_r15_raw": {
+   "id": "L_size_lr_r15_raw",
+   "family": "L",
+   "recipe": "L_size_lr_r15_raw; q T1: 0.3333333333333333, T2: 0.3333333333333333, T3: 0.3333333333333333",
+   "goal": true,
+   "goal_tk": null,
+   "net_s2": 698772,
+   "net_tk": null,
+   "net_1x": 805918,
+   "net_per_lot": 398161,
+   "trades": 1819,
+   "lots": null,
+   "win": null,
+   "pf": 1.415,
+   "max_dd": 74450,
+   "base_max_dd": 84522.0,
+   "dd_ok": true,
+   "payoff": 0.709,
+   "be_win": 0.5852,
+   "p": 0.0006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": true,
+   "nb_failing": null,
+   "overlaps": null,
+   "new_trades": null,
+   "dropped_base": null,
+   "rewalked": null,
+   "in_sample_pick": null,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.6702,
+     "net": 320346,
+     "base_net": 283889.0,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6495,
+     "net": 113518,
+     "base_net": 69192.0,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.631,
+     "net": 264908,
+     "base_net": 237748.0,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    }
+   },
+   "L_r198_goal": false,
+   "L_r198_net": 692825.0,
+   "L_r198_p": 0.0003,
+   "L_r198_T1_win": 0.6387,
+   "L_r198_T2_win": 0.6344,
+   "L_r198_T3_win": 0.598
+  },
+  "L_size_ens_r15_raw": {
+   "id": "L_size_ens_r15_raw",
+   "family": "L",
+   "recipe": "L_size_ens_r15_raw; q T1: 0.3333333333333333, T2: 0.3333333333333333, T3: 0.3333333333333333",
+   "goal": true,
+   "goal_tk": null,
+   "net_s2": 680797,
+   "net_tk": null,
+   "net_1x": 792799,
+   "net_per_lot": 390440,
+   "trades": 1819,
+   "lots": null,
+   "win": null,
+   "pf": 1.409,
+   "max_dd": 82053,
+   "base_max_dd": 83405.0,
+   "dd_ok": true,
+   "payoff": 0.709,
+   "be_win": 0.5852,
+   "p": 0.0035,
+   "q_joint": 0.1968316831683168,
+   "neighbours_ok": true,
+   "nb_failing": null,
+   "overlaps": null,
+   "new_trades": null,
+   "dropped_base": null,
+   "rewalked": null,
+   "in_sample_pick": null,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.6702,
+     "net": 308155,
+     "base_net": 275017.0,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6495,
+     "net": 108907,
+     "base_net": 68277.0,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.631,
+     "net": 263734,
+     "base_net": 243489.0,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    }
+   },
+   "L_r198_goal": false,
+   "L_r198_net": 680641.0,
+   "L_r198_p": 0.0012,
+   "L_r198_T1_win": 0.6387,
+   "L_r198_T2_win": 0.6344,
+   "L_r198_T3_win": 0.598
+  }
+ },
+ "lowest_q_joint": [
+  {
+   "id": "L_size_lr_r15_raw",
+   "family": "L",
+   "recipe": "L_size_lr_r15_raw; q T1: 0.3333333333333333, T2: 0.3333333333333333, T3: 0.3333333333333333",
+   "goal": true,
+   "goal_tk": null,
+   "net_s2": 698772,
+   "net_tk": null,
+   "net_1x": 805918,
+   "net_per_lot": 398161,
+   "trades": 1819,
+   "lots": null,
+   "win": null,
+   "pf": 1.415,
+   "max_dd": 74450,
+   "base_max_dd": 84522.0,
+   "dd_ok": true,
+   "payoff": 0.709,
+   "be_win": 0.5852,
+   "p": 0.0006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": true,
+   "nb_failing": null,
+   "overlaps": null,
+   "new_trades": null,
+   "dropped_base": null,
+   "rewalked": null,
+   "in_sample_pick": null,
+   "blocks": {
+    "T1": {
+     "trades": 764,
+     "win": 0.6702,
+     "net": 320346,
+     "base_net": 283889.0,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6495,
+     "net": 113518,
+     "base_net": 69192.0,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.631,
+     "net": 264908,
+     "base_net": 237748.0,
+     "base_win": null,
+     "avg_lots": null,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L90-R20-SEN-nr~nb:exit:E3|lock 1000/1000 tgt none stop none time 90|1ITM",
+   "family": "C",
+   "recipe": "exit L90 (T1: E3|lock 1000/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1000/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1000/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q20; size SEN",
+   "goal": false,
+   "goal_tk": false,
+   "net_s2": 1244893,
+   "net_tk": 1320058.0,
+   "net_1x": 1347026,
+   "net_per_lot": 693875,
+   "trades": 1496,
+   "lots": 2684.0,
+   "win": 0.49,
+   "pf": 1.812,
+   "max_dd": 110551,
+   "base_max_dd": 85996.0,
+   "dd_ok": false,
+   "payoff": 1.746,
+   "be_win": 0.3642,
+   "p": 0.0004999500049995,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 120.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.5052,
+     "net": 511593,
+     "base_net": 287854.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7837,
+     "goal": false
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.4577,
+     "net": 349681,
+     "base_net": 70398.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7444,
+     "goal": false
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.5192,
+     "net": 383619,
+     "base_net": 251737.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8968,
+     "goal": false
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R33-SLR-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM); gate Q:f_ret5:ge:q33; size SLR",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1263944,
+   "net_tk": 1329235.0,
+   "net_1x": 1352888,
+   "net_per_lot": 691070,
+   "trades": 1298,
+   "lots": 2374.0,
+   "win": 0.7265,
+   "pf": 1.778,
+   "max_dd": 63244,
+   "base_max_dd": 88444.0,
+   "dd_ok": true,
+   "payoff": 0.622,
+   "be_win": 0.6166,
+   "p": 0.0004999500049995,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 77.0,
+   "new_trades": 0.0,
+   "dropped_base": 521.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 486,
+     "win": 0.7634,
+     "net": 540256,
+     "base_net": 295858.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.8333,
+     "goal": true
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.7089,
+     "net": 368706,
+     "base_net": 72402.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7941,
+     "goal": true
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.6963,
+     "net": 354982,
+     "base_net": 249444.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8795,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R33-SLR-nr~nb:gate:Q:f_ret5:ge:q20",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q20; size SLR",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1422179,
+   "net_tk": 1495435.0,
+   "net_1x": 1521635,
+   "net_per_lot": 790628,
+   "trades": 1496,
+   "lots": 2691.0,
+   "win": 0.7206,
+   "pf": 1.777,
+   "max_dd": 84743,
+   "base_max_dd": 86677.0,
+   "dd_ok": true,
+   "payoff": 0.634,
+   "be_win": 0.6121,
+   "p": 0.00029997000299970003,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 120.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7595,
+     "net": 640461,
+     "base_net": 292042.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.8097,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6995,
+     "net": 383465,
+     "base_net": 70955.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7582,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6903,
+     "net": 398253,
+     "base_net": 245473.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8496,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R33-SLR-nr~nb:size:q0.417",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q33; size SLR cut q0.417",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1242365,
+   "net_tk": 1305559.0,
+   "net_1x": 1328258,
+   "net_per_lot": 699301,
+   "trades": 1298,
+   "lots": 2306.0,
+   "win": 0.728,
+   "pf": 1.798,
+   "max_dd": 65091,
+   "base_max_dd": 85906.0,
+   "dd_ok": true,
+   "payoff": 0.634,
+   "be_win": 0.612,
+   "p": 0.0004999500049995,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 82.0,
+   "new_trades": 0.0,
+   "dropped_base": 521.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 486,
+     "win": 0.7675,
+     "net": 553563,
+     "base_net": 286893.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7778,
+     "goal": true
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.7089,
+     "net": 349797,
+     "base_net": 70325.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7426,
+     "goal": true
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.6863,
+     "net": 339004,
+     "base_net": 242960.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8306,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R33-SEN-nr",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q33; size SEN",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1286404,
+   "net_tk": 1351515.0,
+   "net_1x": 1375153,
+   "net_per_lot": 703054,
+   "trades": 1298,
+   "lots": 2375.0,
+   "win": 0.728,
+   "pf": 1.81,
+   "max_dd": 65989,
+   "base_max_dd": 88152.0,
+   "dd_ok": true,
+   "payoff": 0.634,
+   "be_win": 0.612,
+   "p": 0.0005999400059994001,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": [
+    "exit:E3|lock 2000/250 tgt none stop none time 90|1ITM",
+    "exit:E3|lock 1500/1000 tgt Rs3000 stop none time 90|1ITM"
+   ],
+   "overlaps": 82.0,
+   "new_trades": 0.0,
+   "dropped_base": 521.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 486,
+     "win": 0.7675,
+     "net": 555008,
+     "base_net": 292870.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.8148,
+     "goal": true
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.7089,
+     "net": 380023,
+     "base_net": 72163.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7881,
+     "goal": true
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.6961,
+     "net": 351373,
+     "base_net": 255065.0,
+     "base_win": 0.631,
+     "avg_lots": 1.9218,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R33-SLR-nr~nb:size:q0.250",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q33; size SLR cut q0.250",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1299372,
+   "net_tk": 1366032.0,
+   "net_1x": 1390204,
+   "net_per_lot": 692927,
+   "trades": 1298,
+   "lots": 2434.0,
+   "win": 0.728,
+   "pf": 1.789,
+   "max_dd": 60213,
+   "base_max_dd": 90787.0,
+   "dd_ok": true,
+   "payoff": 0.634,
+   "be_win": 0.612,
+   "p": 0.0005999400059994001,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 82.0,
+   "new_trades": 0.0,
+   "dropped_base": 521.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 486,
+     "win": 0.7675,
+     "net": 571697,
+     "base_net": 303827.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.8827,
+     "goal": true
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.7089,
+     "net": 379216,
+     "base_net": 74320.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.8416,
+     "goal": true
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.6915,
+     "net": 348459,
+     "base_net": 254632.0,
+     "base_win": 0.631,
+     "avg_lots": 1.9186,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R20-SEN-nr~nb:gate:Q:f_ret5:ge:q33",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q33; size SEN",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1286404,
+   "net_tk": 1351515.0,
+   "net_1x": 1375153,
+   "net_per_lot": 703054,
+   "trades": 1298,
+   "lots": 2375.0,
+   "win": 0.728,
+   "pf": 1.81,
+   "max_dd": 65989,
+   "base_max_dd": 88152.0,
+   "dd_ok": true,
+   "payoff": 0.634,
+   "be_win": 0.612,
+   "p": 0.0005999400059994001,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 82.0,
+   "new_trades": 0.0,
+   "dropped_base": 521.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 486,
+     "win": 0.7675,
+     "net": 555008,
+     "base_net": 292870.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.8148,
+     "goal": true
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.7089,
+     "net": 380023,
+     "base_net": 72163.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7881,
+     "goal": true
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.6961,
+     "net": 351373,
+     "base_net": 255065.0,
+     "base_win": 0.631,
+     "avg_lots": 1.9218,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R20-SEN-nr~nb:exit:E3|lock 1500/1000 tgt none stop 40% time 90|1ITM",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop 40% time 90|1ITM); gate Q:f_ret5:ge:q20; size SEN",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1337050,
+   "net_tk": 1410327.0,
+   "net_1x": 1436816,
+   "net_per_lot": 745241,
+   "trades": 1496,
+   "lots": 2684.0,
+   "win": 0.7193,
+   "pf": 1.713,
+   "max_dd": 82942,
+   "base_max_dd": 85996.0,
+   "dd_ok": true,
+   "payoff": 0.623,
+   "be_win": 0.6161,
+   "p": 0.00039996000399960006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 112.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7561,
+     "net": 599741,
+     "base_net": 287854.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7837,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6995,
+     "net": 348274,
+     "base_net": 70398.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.7444,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6903,
+     "net": 389035,
+     "base_net": 251737.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8968,
+     "goal": true
+    }
+   }
+  },
+  {
+   "id": "C-L1590-R20-SEN-nr~nb:size:q0.417",
+   "family": "C",
+   "recipe": "exit L1590 (T1: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T2: E3|lock 1500/1000 tgt none stop none time 90|1ITM / T3: E3|lock 1500/1000 tgt none stop none time 90|1ITM); gate Q:f_ret5:ge:q20; size SEN cut q0.417",
+   "goal": true,
+   "goal_tk": true,
+   "net_s2": 1330187,
+   "net_tk": 1401046.0,
+   "net_1x": 1426369,
+   "net_per_lot": 765369,
+   "trades": 1496,
+   "lots": 2600.0,
+   "win": 0.7206,
+   "pf": 1.743,
+   "max_dd": 84166,
+   "base_max_dd": 83016.0,
+   "dd_ok": false,
+   "payoff": 0.634,
+   "be_win": 0.6121,
+   "p": 0.00039996000399960006,
+   "q_joint": 0.14817391304347827,
+   "neighbours_ok": false,
+   "nb_failing": null,
+   "overlaps": 120.0,
+   "new_trades": 0.0,
+   "dropped_base": 323.0,
+   "rewalked": false,
+   "in_sample_pick": true,
+   "blocks": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7595,
+     "net": 591571,
+     "base_net": 279758.0,
+     "base_win": 0.6702,
+     "avg_lots": 1.7336,
+     "goal": true
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6995,
+     "net": 355981,
+     "base_net": 67958.0,
+     "base_win": 0.6495,
+     "avg_lots": 1.6839,
+     "goal": true
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6903,
+     "net": 382634,
+     "base_net": 243907.0,
+     "base_win": 0.631,
+     "avg_lots": 1.8378,
+     "goal": true
+    }
+   }
+  }
+ ],
+ "wf_rank_top5": {
+  "T1": [
+   {
+    "recipe": [
+     null,
+     "R33",
+     "SEN"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 13917
+   },
+   {
+    "recipe": [
+     "L1590",
+     "R33",
+     "SEN"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 10544
+   },
+   {
+    "recipe": [
+     null,
+     "R33",
+     "SLR"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 8007
+   },
+   {
+    "recipe": [
+     "L1590",
+     "R20",
+     "SEN"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 5196
+   },
+   {
+    "recipe": [
+     "EWF",
+     "R33",
+     "SEN"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 2691
+   }
+  ],
+  "T2": [
+   {
+    "recipe": [
+     "EWF",
+     "R33",
+     "SLR"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 470761
+   },
+   {
+    "recipe": [
+     "EWF",
+     "R33",
+     "SEN"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 460504
+   },
+   {
+    "recipe": [
+     "EWF",
+     "R33",
+     null
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 451524
+   },
+   {
+    "recipe": [
+     "EWF",
+     "R20",
+     "SLR"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 414574
+   },
+   {
+    "recipe": [
+     "EWF",
+     "R20",
+     "SEN"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 412328
+   }
+  ],
+  "T3": [
+   {
+    "recipe": [
+     "EWF",
+     "R33",
+     "SEN"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 679949
+   },
+   {
+    "recipe": [
+     "EWF",
+     "R33",
+     "SLR"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 670658
+   },
+   {
+    "recipe": [
+     "EWF",
+     "R20",
+     "SEN"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 652044
+   },
+   {
+    "recipe": [
+     "EWF",
+     "R20",
+     "SLR"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 645597
+   },
+   {
+    "recipe": [
+     "EWF",
+     null,
+     "SEN"
+    ],
+    "train_goal": true,
+    "train_net_per_lot": 638340
+   }
+  ]
+ },
+ "wf_shapes_E": {
+  "T1": [
+   "E1R|stop none tgt Rs500 time 15|ATM",
+   "E1R|stop 40% tgt Rs500 time 15|ATM"
+  ],
+  "T2": [
+   "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+   "E3|lock 2000/500 tgt none stop none time 90|2ITM"
+  ],
+  "T3": [
+   "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+   "E3|lock 2000/1000 tgt none stop 40% time 90|2ITM"
+  ]
+ },
+ "l_primary_goal_rows": [
+  "L_size_hgb_app_raw",
+  "L_size_nn_app_raw",
+  "L_size_ens_app_raw",
+  "L_size_lr_r15_raw",
+  "L_size_hgb_r15_raw",
+  "L_size_nn_r15_raw",
+  "L_size_ens_r15_raw",
+  "L_size_lr_r30_raw",
+  "L_size_hgb_r30_raw",
+  "L_size_ens_r30_raw",
+  "L_size_lr_bx1_raw",
+  "L_size_nn_bx1_raw",
+  "L_size_ens_tb_raw",
+  "L_size_ens_app_app",
+  "L_size_lr_r15_app",
+  "L_size_hgb_r15_app",
+  "L_size_ens_r15_app",
+  "L_size_hgb_r30_app",
+  "L_size_hgb_bx1_app",
+  "L_size_hgb_tb_app",
+  "L_R200_E_rank_tb10_tb20_y15_size3"
+ ],
+ "eight_tests": {
+  "BASE": {
+   "costs": {
+    "s2": {
+     "trades": 1819,
+     "win": 0.6542,
+     "net": 334454,
+     "pf": 1.341,
+     "max_dd": 49299,
+     "worst_day": -23630,
+     "worst_month": [
+      "2026-04",
+      -18596
+     ],
+     "day_t": 2.967
+    },
+    "tk": {
+     "trades": 1819,
+     "win": 0.657,
+     "net": 378636,
+     "pf": 1.392,
+     "max_dd": 43525,
+     "worst_day": -23135,
+     "worst_month": [
+      "2026-04",
+      -14920
+     ],
+     "day_t": 3.365
+    },
+    "1x": {
+     "trades": 1819,
+     "win": 0.6564,
+     "net": 396723,
+     "pf": 1.413,
+     "max_dd": 42286,
+     "worst_day": -23042,
+     "worst_month": [
+      "2026-04",
+      -13690
+     ],
+     "day_t": 3.49
+    }
+   },
+   "walk_forward": {
+    "T1": {
+     "trades": 764,
+     "win": 0.6702,
+     "net": 161377,
+     "base_win": 0.6702,
+     "base_net": 161377.0,
+     "goal": false
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6495,
+     "net": 40357,
+     "base_win": 0.6495,
+     "base_net": 40357.0,
+     "goal": false
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.631,
+     "net": 132720,
+     "base_win": 0.631,
+     "base_net": 132720.0,
+     "goal": false
+    }
+   },
+   "monte_carlo": {
+    "n": 10000,
+    "final_p5": 149801,
+    "final_p50": 333654,
+    "final_p95": 521094,
+    "p_loss": 0.0012,
+    "dd_p50": 54381,
+    "dd_p95": 97727,
+    "dd_p99": 127465,
+    "dd_actual": 49299,
+    "p_hit_floor": 0.2017,
+    "p_ruin_floor0": 0.0552,
+    "p_losing_year": 0.009,
+    "days_per_year": 195,
+    "start": 50000.0,
+    "floor": 25000.0
+   },
+   "sign_flip_vs_base_p": 1.0,
+   "sign_flip_own_p": 0.0013998600139986002,
+   "twins": {
+    "n": 200,
+    "engine": "E's (R207 Amendment C) at SLIP2; the app's exit as APPX",
+    "real_net_same_engine": 307601,
+    "real_win_same_engine": 0.641,
+    "twin_net_mean": -80030,
+    "twin_net_p95": 16235,
+    "p_net": 0.004975124378109453,
+    "twin_win_mean": 0.5311,
+    "p_win": 0.004975124378109453
+   },
+   "overfitting": {
+    "q_joint": null,
+    "neighbours_ok": null,
+    "rows_in_bh": 5681
+   },
+   "lookahead": "C/test_r211c.py (per-block choices and thresholds read training rows only; the re-walk decides a candidate from earlier exits only) and E / G / L's scramble guards",
+   "survivorship": "n/a (indices)",
+   "paper_forward": "shadow only (no locked data is left)"
+  },
+  "C-L1590-R33-SLR-nr": {
+   "costs": {
+    "s2": {
+     "trades": 1298,
+     "win": 0.728,
+     "net": 1309112,
+     "pf": 1.825,
+     "max_dd": 63244,
+     "worst_day": -48130,
+     "worst_month": [
+      "2026-11",
+      -1888
+     ],
+     "day_t": 4.853
+    },
+    "tk": {
+     "trades": 1298,
+     "win": 0.7327,
+     "net": 1374228,
+     "pf": 1.873,
+     "max_dd": 58690,
+     "worst_day": -47766,
+     "worst_month": [
+      "2026-11",
+      1087
+     ],
+     "day_t": 5.075
+    },
+    "1x": {
+     "trades": 1298,
+     "win": 0.7334,
+     "net": 1397716,
+     "pf": 1.891,
+     "max_dd": 57616,
+     "worst_day": -47634,
+     "worst_month": [
+      "2026-11",
+      2197
+     ],
+     "day_t": 5.155
+    }
+   },
+   "walk_forward": {
+    "T1": {
+     "trades": 486,
+     "win": 0.7675,
+     "net": 567546,
+     "base_win": 0.6702,
+     "base_net": 295858.0,
+     "goal": true
+    },
+    "T2": {
+     "trades": 505,
+     "win": 0.7089,
+     "net": 380757,
+     "base_win": 0.6495,
+     "base_net": 72402.0,
+     "goal": true
+    },
+    "T3": {
+     "trades": 307,
+     "win": 0.6963,
+     "net": 360810,
+     "base_win": 0.631,
+     "base_net": 249444.0,
+     "goal": true
+    }
+   },
+   "monte_carlo": {
+    "n": 10000,
+    "final_p5": 871811,
+    "final_p50": 1312206,
+    "final_p95": 1756291,
+    "p_loss": 0.0,
+    "dd_p50": 91832,
+    "dd_p95": 155705,
+    "dd_p99": 193658,
+    "dd_actual": 63244,
+    "p_hit_floor": 0.2481,
+    "p_ruin_floor0": 0.094,
+    "p_losing_year": 0.0,
+    "days_per_year": 178,
+    "start": 50000.0,
+    "floor": 25000.0
+   },
+   "sign_flip_vs_base_p": 0.00039996000399960006,
+   "sign_flip_own_p": 0.00019998000199980003,
+   "twins": {
+    "n": 200,
+    "engine": "E's (R207 Amendment C) at SLIP2; the app's exit as APPX",
+    "real_net_same_engine": 1309112,
+    "real_win_same_engine": 0.728,
+    "twin_net_mean": 491829,
+    "twin_net_p95": 714518,
+    "p_net": 0.004975124378109453,
+    "twin_win_mean": 0.609,
+    "p_win": 0.004975124378109453
+   },
+   "overfitting": {
+    "q_joint": 0.14817391304347827,
+    "neighbours_ok": true,
+    "rows_in_bh": 5681
+   },
+   "lookahead": "C/test_r211c.py (per-block choices and thresholds read training rows only; the re-walk decides a candidate from earlier exits only) and E / G / L's scramble guards",
+   "survivorship": "n/a (indices)",
+   "paper_forward": "shadow only (no locked data is left)"
+  },
+  "L_size_lr_r15_raw": {
+   "costs": {
+    "s2": {
+     "trades": 1819,
+     "win": 0.6542,
+     "net": 698772,
+     "pf": 1.415,
+     "max_dd": 74450,
+     "worst_day": -39978,
+     "worst_month": [
+      "2026-04",
+      -28565
+     ],
+     "day_t": 3.435
+    },
+    "tk": {
+     "trades": 1819,
+     "win": 0.657,
+     "net": 773273,
+     "pf": 1.466,
+     "max_dd": 68999,
+     "worst_day": -39072,
+     "worst_month": [
+      "2026-04",
+      -22207
+     ],
+     "day_t": 3.813
+    },
+    "1x": {
+     "trades": 1819,
+     "win": 0.6564,
+     "net": 805918,
+     "pf": 1.489,
+     "max_dd": 67012,
+     "worst_day": -38918,
+     "worst_month": [
+      "2026-04",
+      -20206
+     ],
+     "day_t": 3.922
+    }
+   },
+   "walk_forward": {
+    "T1": {
+     "trades": 764,
+     "win": 0.6702,
+     "net": 320346,
+     "base_win": null,
+     "base_net": 283889.0,
+     "goal": true
+    },
+    "T2": {
+     "trades": 662,
+     "win": 0.6495,
+     "net": 113518,
+     "base_win": null,
+     "base_net": 69192.0,
+     "goal": true
+    },
+    "T3": {
+     "trades": 393,
+     "win": 0.631,
+     "net": 264908,
+     "base_win": null,
+     "base_net": 237748.0,
+     "goal": true
+    }
+   },
+   "monte_carlo": {
+    "n": 10000,
+    "final_p5": 363575,
+    "final_p50": 699821,
+    "final_p95": 1040295,
+    "p_loss": 0.0004,
+    "dd_p50": 90856,
+    "dd_p95": 160732,
+    "dd_p99": 206714,
+    "dd_actual": 74450,
+    "p_hit_floor": 0.3161,
+    "p_ruin_floor0": 0.1336,
+    "p_losing_year": 0.0031,
+    "days_per_year": 195,
+    "start": 50000.0,
+    "floor": 25000.0
+   },
+   "sign_flip_vs_base_p": 0.0006,
+   "sign_flip_own_p": 0.00039996000399960006,
+   "twins": {
+    "n": 200,
+    "engine": "E's (R207 Amendment C) at SLIP2; the app's exit as APPX",
+    "real_net_same_engine": 638487,
+    "real_win_same_engine": 0.641,
+    "twin_net_mean": -117147,
+    "twin_net_p95": 53269,
+    "p_net": 0.004975124378109453,
+    "twin_win_mean": 0.5311,
+    "p_win": 0.004975124378109453
+   },
+   "overfitting": {
+    "q_joint": 0.14817391304347827,
+    "neighbours_ok": true,
+    "rows_in_bh": 5681
+   },
+   "lookahead": "C/test_r211c.py (per-block choices and thresholds read training rows only; the re-walk decides a candidate from earlier exits only) and E / G / L's scramble guards",
+   "survivorship": "n/a (indices)",
+   "paper_forward": "shadow only (no locked data is left)"
+  },
+  "Q:f_ret5:ge:q20": {
+   "costs": {
+    "s2": {
+     "trades": 1496,
+     "win": 0.6852,
+     "net": 380858,
+     "pf": 1.48,
+     "max_dd": 49222,
+     "worst_day": -23630,
+     "worst_month": [
+      "2026-04",
+      -24581
+     ],
+     "day_t": 3.67
+    },
+    "tk": {
+     "trades": 1496,
+     "win": 0.6872,
+     "net": 418036,
+     "pf": 1.535,
+     "max_dd": 45614,
+     "worst_day": -23135,
+     "worst_month": [
+      "2026-04",
+      -21322
+     ],
+     "day_t": 4.045
+    },
+    "1x": {
+     "trades": 1496,
+     "win": 0.6865,
+     "net": 429721,
+     "pf": 1.553,
+     "max_dd": 44429,
+     "worst_day": -23042,
+     "worst_month": [
+      "2026-04",
+      -20211
+     ],
+     "day_t": 4.119
+    }
+   },
+   "walk_forward": {
+    "T1": {
+     "trades": 578,
+     "win": 0.7215,
+     "net": 188724,
+     "base_win": null,
+     "base_net": null,
+     "goal": null
+    },
+    "T2": {
+     "trades": 579,
+     "win": 0.6615,
+     "net": 46462,
+     "base_win": null,
+     "base_net": null,
+     "goal": null
+    },
+    "T3": {
+     "trades": 339,
+     "win": 0.6637,
+     "net": 145672,
+     "base_win": null,
+     "base_net": null,
+     "goal": null
+    }
+   },
+   "monte_carlo": {
+    "n": 10000,
+    "final_p5": 211450,
+    "final_p50": 381254,
+    "final_p95": 553909,
+    "p_loss": 0.0002,
+    "dd_p50": 44870,
+    "dd_p95": 79737,
+    "dd_p99": 101675,
+    "dd_actual": 49222,
+    "p_hit_floor": 0.1289,
+    "p_ruin_floor0": 0.0228,
+    "p_losing_year": 0.0011,
+    "days_per_year": 182,
+    "start": 50000.0,
+    "floor": 25000.0
+   },
+   "sign_flip_vs_base_p": 0.07349,
+   "sign_flip_own_p": 0.0004999500049995,
+   "twins": {
+    "n": 200,
+    "engine": "E's (R207 Amendment C) at SLIP2; the app's exit as APPX",
+    "real_net_same_engine": 340450,
+    "real_win_same_engine": 0.6684,
+    "twin_net_mean": -57807,
+    "twin_net_p95": 37947,
+    "p_net": 0.004975124378109453,
+    "twin_win_mean": 0.5371,
+    "p_win": 0.004975124378109453
+   },
+   "overfitting": {
+    "q_joint": 0.325296653214056,
+    "neighbours_ok": false,
+    "rows_in_bh": 5681
+   },
+   "lookahead": "C/test_r211c.py (per-block choices and thresholds read training rows only; the re-walk decides a candidate from earlier exits only) and E / G / L's scramble guards",
+   "survivorship": "n/a (indices)",
+   "paper_forward": "shadow only (no locked data is left)"
+  },
+  "C-L1590-R33-SLR-rw": {
+   "costs": {
+    "s2": {
+     "trades": 1233,
+     "win": 0.7275,
+     "net": 1182264,
+     "pf": 1.778,
+     "max_dd": 58239,
+     "worst_day": -45847,
+     "worst_month": [
+      "2026-04",
+      -4054
+     ],
+     "day_t": 4.72
+    },
+    "tk": {
+     "trades": 1233,
+     "win": 0.7315,
+     "net": 1244021,
+     "pf": 1.825,
+     "max_dd": 54626,
+     "worst_day": -45076,
+     "worst_month": [
+      "2026-04",
+      2655
+     ],
+     "day_t": 4.951
+    },
+    "1x": {
+     "trades": 1233,
+     "win": 0.7324,
+     "net": 1266333,
+     "pf": 1.842,
+     "max_dd": 54246,
+     "worst_day": -44903,
+     "worst_month": [
+      "2026-04",
+      4632
+     ],
+     "day_t": 5.033
+    }
+   },
+   "walk_forward": {
+    "T1": {
+     "trades": 454,
+     "win": 0.7687,
+     "net": 511344,
+     "base_win": 0.6702,
+     "base_net": 293962.0,
+     "goal": true
+    },
+    "T2": {
+     "trades": 486,
+     "win": 0.6955,
+     "net": 296337,
+     "base_win": 0.6495,
+     "base_net": 72825.0,
+     "goal": true
+    },
+    "T3": {
+     "trades": 293,
+     "win": 0.7154,
+     "net": 374583,
+     "base_win": 0.631,
+     "base_net": 247321.0,
+     "goal": true
+    }
+   },
+   "monte_carlo": {
+    "n": 10000,
+    "final_p5": 773837,
+    "final_p50": 1178178,
+    "final_p95": 1578831,
+    "p_loss": 0.0,
+    "dd_p50": 90171,
+    "dd_p95": 155110,
+    "dd_p99": 198703,
+    "dd_actual": 58239,
+    "p_hit_floor": 0.2479,
+    "p_ruin_floor0": 0.0934,
+    "p_losing_year": 0.0001,
+    "days_per_year": 174,
+    "start": 50000.0,
+    "floor": 25000.0
+   },
+   "sign_flip_vs_base_p": 0.0030996900309969004,
+   "sign_flip_own_p": 9.999000099990002e-05,
+   "twins": {
+    "n": 200,
+    "engine": "E's (R207 Amendment C) at SLIP2; the app's exit as APPX",
+    "real_net_same_engine": 1182264,
+    "real_win_same_engine": 0.7275,
+    "twin_net_mean": 427276,
+    "twin_net_p95": 649784,
+    "p_net": 0.004975124378109453,
+    "twin_win_mean": 0.6041,
+    "p_win": 0.004975124378109453
+   },
+   "overfitting": {
+    "q_joint": 0.18730041889428078,
+    "neighbours_ok": true,
+    "rows_in_bh": 5681
+   },
+   "lookahead": "C/test_r211c.py (per-block choices and thresholds read training rows only; the re-walk decides a candidate from earlier exits only) and E / G / L's scramble guards",
+   "survivorship": "n/a (indices)",
+   "paper_forward": "shadow only (no locked data is left)"
+  }
+ },
+ "recipes": {
+  "C-V3-R20-1lot-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": null,
+   "rewalked": false
+  },
+  "C-V3-R33-1lot-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": null,
+   "rewalked": false
+  },
+  "C-L90-R20-1lot-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": null,
+   "rewalked": false
+  },
+  "C-L90-R33-1lot-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": null,
+   "rewalked": false
+  },
+  "C-L1590-R20-1lot-nr": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": null,
+   "rewalked": false
+  },
+  "C-L1590-R33-1lot-nr": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": null,
+   "rewalked": false
+  },
+  "C-EWF-R20-1lot-nr": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": null,
+   "rewalked": false
+  },
+  "C-EWF-R33-1lot-nr": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": null,
+   "rewalked": false
+  },
+  "C-V3-nogate-SLR-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-V3-nogate-SEN-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-L90-nogate-SLR-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-L90-nogate-SEN-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-L1590-nogate-SLR-nr": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-L1590-nogate-SEN-nr": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-EWF-nogate-SLR-nr": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-EWF-nogate-SEN-nr": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-app-R20-SLR-nr": {
+   "exit": {
+    "T1": null,
+    "T2": null,
+    "T3": null
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-app-R20-SEN-nr": {
+   "exit": {
+    "T1": null,
+    "T2": null,
+    "T3": null
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-app-R33-SLR-nr": {
+   "exit": {
+    "T1": null,
+    "T2": null,
+    "T3": null
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-app-R33-SEN-nr": {
+   "exit": {
+    "T1": null,
+    "T2": null,
+    "T3": null
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-V3-R20-SLR-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-V3-R20-SEN-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-V3-R33-SLR-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-V3-R33-SEN-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-L90-R20-SLR-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-L90-R20-SEN-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-L90-R33-SLR-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-L90-R33-SEN-nr": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-L1590-R20-SLR-nr": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-L1590-R20-SEN-nr": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-L1590-R33-SLR-nr": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-L1590-R33-SEN-nr": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-EWF-R20-SLR-nr": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-EWF-R20-SEN-nr": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-EWF-R33-SLR-nr": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": false
+  },
+  "C-EWF-R33-SEN-nr": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": false
+  },
+  "C-V3-nogate-1lot-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": null,
+   "rewalked": true
+  },
+  "C-L90-nogate-1lot-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": null,
+   "rewalked": true
+  },
+  "C-L1590-nogate-1lot-rw": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": null,
+   "rewalked": true
+  },
+  "C-EWF-nogate-1lot-rw": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": null,
+   "rewalked": true
+  },
+  "C-V3-R20-1lot-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": null,
+   "rewalked": true
+  },
+  "C-V3-R33-1lot-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": null,
+   "rewalked": true
+  },
+  "C-L90-R20-1lot-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": null,
+   "rewalked": true
+  },
+  "C-L90-R33-1lot-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": null,
+   "rewalked": true
+  },
+  "C-L1590-R20-1lot-rw": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": null,
+   "rewalked": true
+  },
+  "C-L1590-R33-1lot-rw": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": null,
+   "rewalked": true
+  },
+  "C-EWF-R20-1lot-rw": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": null,
+   "rewalked": true
+  },
+  "C-EWF-R33-1lot-rw": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": null,
+   "rewalked": true
+  },
+  "C-V3-nogate-SLR-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": true
+  },
+  "C-V3-nogate-SEN-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": true
+  },
+  "C-L90-nogate-SLR-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": true
+  },
+  "C-L90-nogate-SEN-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": true
+  },
+  "C-L1590-nogate-SLR-rw": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": true
+  },
+  "C-L1590-nogate-SEN-rw": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": true
+  },
+  "C-EWF-nogate-SLR-rw": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": true
+  },
+  "C-EWF-nogate-SEN-rw": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": null,
+   "gate_thr": null,
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": true
+  },
+  "C-V3-R20-SLR-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": true
+  },
+  "C-V3-R20-SEN-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": true
+  },
+  "C-V3-R33-SLR-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": true
+  },
+  "C-V3-R33-SEN-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop 30% time 45|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": true
+  },
+  "C-L90-R20-SLR-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": true
+  },
+  "C-L90-R20-SEN-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": true
+  },
+  "C-L90-R33-SLR-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": true
+  },
+  "C-L90-R33-SEN-rw": {
+   "exit": {
+    "T1": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1000/500 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1000/500 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": true
+  },
+  "C-L1590-R20-SLR-rw": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": true
+  },
+  "C-L1590-R20-SEN-rw": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": true
+  },
+  "C-L1590-R33-SLR-rw": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": true
+  },
+  "C-L1590-R33-SEN-rw": {
+   "exit": {
+    "T1": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T2": "E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+    "T3": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": true
+  },
+  "C-EWF-R20-SLR-rw": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": true
+  },
+  "C-EWF-R20-SEN-rw": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": "Q:f_ret5:ge:q20",
+   "gate_thr": {
+    "T1": 0.0009108131732092018,
+    "T2": 0.0007355807251142599,
+    "T3": 0.0007402869250011657
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": true
+  },
+  "C-EWF-R33-SLR-rw": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "rewalked": true
+  },
+  "C-EWF-R33-SEN-rw": {
+   "exit": {
+    "T1": "E1R|stop none tgt Rs500 time 15|ATM",
+    "T2": "E3|lock 2000/1000 tgt none stop none time 90|2ITM",
+    "T3": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "gate": "Q:f_ret5:ge:q33",
+   "gate_thr": {
+    "T1": 0.0012938378170908038,
+    "T2": 0.0010191668211387097,
+    "T3": 0.0010168349798553855
+   },
+   "size": {
+    "recipe": "L_size_ens_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.4280225058323041,
+     "T2": 0.5222539930104265,
+     "T3": 0.511506373185249
+    }
+   },
+   "rewalked": true
+  },
+  "C-WF-nr": {
+   "T1": {
+    "recipe": [
+     null,
+     "R33",
+     "SEN"
+    ],
+    "exit": null
+   },
+   "T2": {
+    "recipe": [
+     "EWF",
+     "R33",
+     "SLR"
+    ],
+    "exit": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "T3": {
+    "recipe": [
+     "EWF",
+     "R33",
+     "SEN"
+    ],
+    "exit": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   }
+  },
+  "C-WF-rw": {
+   "T1": {
+    "recipe": [
+     null,
+     "R33",
+     "SEN"
+    ],
+    "exit": null
+   },
+   "T2": {
+    "recipe": [
+     "EWF",
+     "R33",
+     "SLR"
+    ],
+    "exit": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   },
+   "T3": {
+    "recipe": [
+     "EWF",
+     "R33",
+     "SEN"
+    ],
+    "exit": "E3|lock 2000/1000 tgt none stop none time 90|2ITM"
+   }
+  }
+ },
+ "notes": [
+  "p = one-sided paired sign-flip (robust.sign_flip_p, 10,000 flips, seed 2) of day P&L (row - baseline at the same lots), T1 - T3 days; q_joint = BH across every row of E, G, L (primary) and C",
+  "fixed C rows are in-sample picks (their components chosen after reading E / G / L over the whole window); C-WF is chosen per block on training rows only",
+  "-rw rows re-run the app's walk (one open trade per index and side, 2 fresh fills a side a day, the R151 picker after the walk) under the row's exit; -nr rows keep the app's entries",
+  "no locked data is left: a pass leads at most to a logged-only shadow switch"
+ ],
+ "seconds": 98
+}

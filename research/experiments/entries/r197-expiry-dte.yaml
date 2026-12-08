@@ -1,0 +1,38 @@
+id: r197-expiry-dte
+title: 'R197: Gemini''s NIFTY expiry / lifecycle audit of R72 re-tested (trading DTE 0-4+, weekly vs monthly, VIX regime,
+  strike offset) on R196''s lists, Jul 2024 - 13 Nov 2026, and a NIFTY extension 1 Mar 2022 - 29 Dec 2023'
+family: calendar-events
+date: '2026-11-29'
+doc: research/hunt/r197_gemini_catalogue/expiry_nn/results/summary.md
+hypothesis: Gemini claims R72 on DTE 0 of a monthly NIFTY expiry did very badly (25.0% wins, PF 0.25) and that DTE >= 3 gave
+  R72's best returns, on 2021-2026 NIFTY expiry days
+data_version: R196's R72 trade lists and R29 tables (Drive lake joined to 13 Nov 2026); 2021-2023 NIFTY options and five-index
+  1-minute files copied from gdrive:IraAlgo-data-lake on 29 Nov 2026 into ~/.cache/iraalgo/r197 (outside git)
+period:
+  design: none fitted; buckets fixed in PREREG.md. Jul 2024 - Oct 2026 is PR 19's and Gemini's own sample
+  holdout: 1 Mar 2022 - 29 Dec 2023 (outside PR 19, inside Gemini's window) and 1 - 13 Nov 2026 (9 sessions)
+instruments:
+- NIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the five indices'' 5-minute Donchian-20 breadth break (R72); trading DTE and expiry type from R29''s expiry
+  rule (a public calendar); India VIX at the signal minute vs its prior-250-session median'
+model_or_rule: R196 lists B0 (raw, X1), A0 (raw, X4), B2x (PR 19 filters), F1 (+FK), ATM option at the next minute's open, multi-slot;
+  strike scan itm +2..-2 on B0
+settings: research/hunt/r197_gemini_catalogue/expiry_nn/r197cfg.py
+prereg: research/hunt/r197_gemini_catalogue/expiry_nn/PREREG.md
+variants_tried: 9
+results:
+  summary: 'B0 NIFTY DTE 0 monthly: Jul 2024 - Oct 2026 N=60, 23.3% win, PF 0.24, -Rs 38,826 (two-sided BH q 0.03); 2022-23
+    N=54, 44.4%, PF 1.25, +Rs 4,464 (reverses). DTE 0 overall bad in both eras (N=264 31.8% PF 0.59; N=239 30.5% PF 0.72).
+    DTE >= 3: 2024-26 N=472 +Rs 31/trade PF 1.05 day-t 0.38 (best bucket); 2022-23 N=393 -Rs 134/trade PF 0.73 (worst).
+    In-the-money strikes raise win rate (2024-26 B0 itm+2 57.2% vs ATM 49.0%, N~1,290) without making B0 profitable.
+    131 DTE cells, one-sided BH: none q < 0.10.'
+  costs: R29 fills (Fills liq) and Costs app, 1 lot; 2x half-spread kept in the JSON
+holdout_read: true
+verdict: rejected
+notes: A1 partly reproduces (2024-26 only), A2 partly (2024-26 only, not significant). The R72 rebuild for the extension matches
+  R196's B0 NIFTY list exactly (1,302 trades, -Rs 73,015). 2021 cannot run R72 (MIDCPNIFTY starts 31 Jan 2022). Research
+  only; nothing in the app changes.

@@ -1,0 +1,133 @@
+{
+ "written": "1 Dec 2026",
+ "format": "family U's price_rule(spec) (research/hunt/r211_r72_enhance/U/u_price.py): id, exit ('app' or {'recipe': r209esim / r211esim shape, money 1 = the trade's own 1-ITM path}), keep (None or {column, op, thr, nan}); 'lots' and 'note' are extra keys U ignores (U prices 1 lot, no re-walk); the shapes carry r211esim's tgt_f = -1 (no % target), a key r209esim's Pricer does not read",
+ "status": "candidates only: no finalist (joint BH q >= 0.148); each id is read on the unseen years once by U",
+ "rules": [
+  {
+   "id": "R211C:C-L1590-R33-SLR-nr",
+   "note": "gate threshold frozen at T3's training value (0.00101683; T1 0.00129384, T2 0.00101917); U's f_ret5 comes from R199's dataset, which has no BANKNIFTY rows, so U takes every BANKNIFTY trade while G / C gated them; sizing by L's r15 model: trained on raw rows from Aug 2021, so it cannot be scored on unseen 2021 - 2024 (as U-d); U prices it at 1 lot only",
+   "exit": {
+    "recipe": {
+     "money": 1,
+     "stop_f": -1.0,
+     "tgt_rs": 0.0,
+     "tgt_f": -1.0,
+     "steps": "NONE",
+     "rs_arm": 1500.0,
+     "rs_step": 1000.0,
+     "tr_arm": -1.0,
+     "tr_gap": 0.0,
+     "tmax": 90,
+     "be_rs": 0.0
+    },
+    "e_vid": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "keep": {
+    "column": "f_ret5",
+    "op": ">=",
+    "thr": 0.0010168349798553855,
+    "nan": "take"
+   },
+   "lots": {
+    "recipe": "L_size_lr_r15_raw",
+    "q": 0.3333333333333333,
+    "cut": {
+     "T1": 0.3782776816093048,
+     "T2": 0.4177219920130111,
+     "T3": 0.41279848049750145
+    }
+   },
+   "c_row": {
+    "family": "C",
+    "goal": true,
+    "net_s2": 1309112,
+    "p": 0.00039996000399960006,
+    "q_joint": 0.14817391304347827
+   }
+  },
+  {
+   "id": "R211C:L_size_lr_r15_raw",
+   "note": "an L row: a learned model trained on raw rows from Aug 2021, so 2021 - 2024 are not unseen for it",
+   "exit": "app",
+   "keep": null,
+   "c_row": {
+    "family": "L",
+    "goal": true,
+    "net_s2": 698772,
+    "p": 0.0006,
+    "q_joint": 0.14817391304347827
+   }
+  },
+  {
+   "id": "R211C:Q:f_ret5:ge:q20",
+   "note": "gate threshold frozen at T3's training value (0.000740287; T1 0.000910813, T2 0.000735581); U's f_ret5 comes from R199's dataset, which has no BANKNIFTY rows, so U takes every BANKNIFTY trade while G / C gated them",
+   "exit": "app",
+   "keep": {
+    "column": "f_ret5",
+    "op": ">=",
+    "thr": 0.0007402869250011657,
+    "nan": "take"
+   },
+   "c_row": {
+    "family": "G",
+    "goal": true,
+    "net_s2": 380858,
+    "p": 0.07349,
+    "q_joint": 0.325296653214056
+   }
+  }
+ ],
+ "u_priceable_cores": [
+  {
+   "id": "R211C:core:E3|lock 1500/1000 tgt none stop none time 90|1ITM+Q:f_ret5:ge:q33",
+   "of": "C-L1590-R33-SLR-nr",
+   "part": "exit+gate",
+   "exit": {
+    "recipe": {
+     "money": 1,
+     "stop_f": -1.0,
+     "tgt_rs": 0.0,
+     "tgt_f": -1.0,
+     "steps": "NONE",
+     "rs_arm": 1500.0,
+     "rs_step": 1000.0,
+     "tr_arm": -1.0,
+     "tr_gap": 0.0,
+     "tmax": 90,
+     "be_rs": 0.0
+    },
+    "e_vid": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "keep": {
+    "column": "f_ret5",
+    "op": ">=",
+    "thr": 0.0010168349798553855,
+    "nan": "take"
+   },
+   "note": "1 lot, not re-walked; gate threshold frozen at T3's training value (T1 0.00129384, T2 0.00101917, T3 0.00101683)"
+  },
+  {
+   "id": "R211C:core:E3|lock 1500/1000 tgt none stop none time 90|1ITM",
+   "of": "C-L1590-R33-SLR-nr",
+   "part": "exit",
+   "exit": {
+    "recipe": {
+     "money": 1,
+     "stop_f": -1.0,
+     "tgt_rs": 0.0,
+     "tgt_f": -1.0,
+     "steps": "NONE",
+     "rs_arm": 1500.0,
+     "rs_step": 1000.0,
+     "tr_arm": -1.0,
+     "tr_gap": 0.0,
+     "tmax": 90,
+     "be_rs": 0.0
+    },
+    "e_vid": "E3|lock 1500/1000 tgt none stop none time 90|1ITM"
+   },
+   "keep": null,
+   "note": "1 lot, not re-walked; gate threshold frozen at T3's training value"
+  }
+ ]
+}

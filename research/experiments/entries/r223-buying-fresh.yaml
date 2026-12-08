@@ -1,0 +1,83 @@
+id: r223-buying-fresh
+title: 'R223: option buying with a fresh angle (cheap-volatility straddles, event straddles, positional trend, compression, far-OTM tail, monthly options held 5 - 10 sessions), 103 variants,
+  NIFTY, real prices from the Drive lake Aug 2021 - Nov 2026 + 18-year Black-Scholes proxy, 1 lot'
+family: option-structure
+date: '2026-12-04'
+doc: research/hunt/r223_buying_fresh/visual/r223.html
+hypothesis: 'Boss, 4 Dec 2026: "Only option buying, start a new session with fresh perspective." A bought option wins only from direction or from realised volatility beating implied,
+  while costs are a fixed toll per trade; so a buyer that trades rarely, holds for days where the data allow, and buys only in states where implied looks cheap (realised / VIX, low VIX
+  percentile, HAR forecast / VIX), before scheduled events (RBI, FOMC, Budget, election results), on daily closing breakouts (10 / 20 / 55 days), after compression (NR7, inside day,
+  very low 20-day volatility), or far out of the money in calm markets, makes money at 2x in every year on real NIFTY option prices and on an 18-year proxy, passes walk-forward, has
+  Rs 50k ruin (touching Rs 25k) under 10%, sign-flip and twin p < 0.05, BH q < 0.10 over 103 variants (93 + F7 monthly-option positional buys, Amendment B), profitable neighbours and
+  a clean look-ahead scramble.'
+data_version: 'Real (headline, Amendment B): the Drive data lake Boss shared on 5 Dec 2026 (IraAlgo-data-lake: index_1m NIFTY / INDIAVIX 2021 - 2026 with the 16 Nov fill and gap files;
+  options_rolling_1m opt_NIFTY_WEEK 2 Aug 2021 - 13 Nov 2026 and opt_NIFTY_MONTH 2 Aug 2021 - 19 Oct 2026, Dhan rolling ATM-10..+10), packed to ~/.cache/iraalgo/r223/lake_{WEEK,MONTH}.npz;
+  it matched the release files on their overlap (median 15:20 close difference Rs 0.15 over 888 contracts, index identical). First real read: the repo public release research-data (NIFTY
+  weekly 1 Apr 2024 - 13 Apr 2026). Daily: NIFTY 50 and India VIX from Yahoo Finance public chart API (2007 / 2008 - 3 Dec 2026). Events: research/hunt/r98/events.csv (Aug 2021 on).'
+period:
+  design: 'none tuned: every grid point of PREREG.md (commit a50800900) priced on the proxy 1 Jan 2009 - 13 Nov 2026 and on real prices; amendments A (5d1fa6865, trading-time clock for
+    the proxy), B (5f865c94c, Drive lake real layer 2 Aug 2021 - 13 Nov 2026 and family F7) and C (b1a3c40a6, a missing real leg valued at intrinsic instead of Rs 0) each written before
+    the numbers they touch; walk-forward per family on the proxy (2013 - 2026) and on real prices (2023 - 2026), 5-session embargo.'
+  holdout: lake Aug 2021 - Mar 2024 and 14 Apr - 13 Nov 2026 unseen for these rules, read once by the Amendment B run; locked slice 14 Nov - 3 Dec 2026 (13 sessions, proxy only, 93 weekly
+    variants), read once (results/LOCKED_READ, 2026-12-04T20:56:03Z). The lake dates were read by R186 - R222 for other rules.
+instruments:
+- NIFTY
+features:
+- 'signal source: the NIFTY index (daily closes / highs / lows: realised volatility 10 / 20 sessions, HAR forecast refitted each January on earlier years, 10 / 20 / 55-day closing highs
+  / lows, NR7, inside day, 252-session high), India VIX daily closes as context (level, 252-session percentile and median), and the event calendar. Decisions after the close of t-1 from
+  completed bars only; entry at the open of session t (09:17 minute). No rule reads an option price. Stops and targets on the position''s premium, judged at 15:20 each session'
+model_or_rule: 'F1 ATM straddle when implied looks cheap: 6 triggers (RV10 / VIX >= 0.9 / 1.0 / 1.1; VIX 252-session percentile <= 0.2; HAR / VIX >= 1.0 / 1.1) x hold 1 / 2 / 3 sessions
+  x exit (stop -30%; stop -30% + target +40%) = 36. F2 ATM straddle bought the session before an event (RBI; FOMC India session; Budget + Lok Sabha results; all) x exit (event session
+  15:20; the session after) = 8, stop -30%. F3 call / put on a 10 / 20 / 55-day closing breakout x hold 2 / 4 x ATM / 1-ITM x VIX filter (none; <= 252-session median) = 24, stop -35%
+  target +60%. F4 ATM straddle after NR7 / NR7 + inside day / RV20 in its lowest 10% of 120 sessions x hold 1 / 2 / 3 = 9, stop -30%. F6 400 / 500-point OTM put or strangle, the session
+  after each weekly expiry, every week or only when VIX percentile <= 0.2 and NIFTY within 2% of its 252-session high, target 3x / 5x premium, stop -60% = 16. F7 (Amendment B) near-month
+  options, entered only with expiry >= hold + 3 sessions away: 20 / 55-day breakout call / put x hold 5 / 10 (stop -35% target +60%) = 4; ATM straddle on RV10 / VIX >= 1.0 or VIX percentile
+  <= 0.2 x hold 5 / 10 (stop -30%) = 4; drift call always or above the 200-session average, hold 10 = 2. Total 103. Common: nearest weekly expiry that is not today, held at most to 15:20
+  of the session before its expiry (F2 may exit on the expiry session), one position at a time, 1 lot of 65 (real; dated lots also reported), proxy constant notional 65 x 25,000 / index.'
+settings: research/hunt/r223_buying_fresh/PREREG.md (commit a50800900; amendments A 5d1fa6865, B 5f865c94c, C b1a3c40a6); 2x = R186 SLIP2 (1.001 / 0.999 / 0.998, 2 x ticks), 1x = SLIP1;
+  real ticks from the leg 5-minute volume (R218), proxy 1 tick near the money / 2 beyond 3 strikes, doubled before 2016; obuy Costs("dated") per order and leg
+prereg: research/hunt/r223_buying_fresh/PREREG.md
+variants_tried: 103
+results:
+  summary: 'Nothing passed. Real prices (Drive lake, Aug 2021 - Nov 2026, 2x): 3 of 103 variants positive in total, 0 positive in every year 2021 - 2026; every BH q 1.00 (real and proxy);
+    lowest real sign-flip p 0.457, lowest real twin p 0.085. Proxy (trading clock, 2009 - Nov 2026, 2x): 23 of 103 positive, 0 in every year. M0: India VIX exceeded the next 5 sessions
+    realised volatility in every year 2009 - 2026 (by 1.3 - 8.6 vol points; realised above on 21% of 4,378 days) and in every state tested; real weekly ATM implied vs realised to expiry
+    13.5 / 10.0% (2021), 17.4 / 13.2 (2022), 10.3 / 8.0 (2023), 13.3 / 9.5 (2024), 11.9 / 8.2 (2025), 14.9 / 12.9 (2026). Best per family by real 2x net (trades, 2x, 1x, by year 2021
+    / 22 / 23 / 24 / 25 / 26, win, worst month, max DD, ruin real; proxy 2x, years +): F1 straddle RV10 / VIX >= 1.0 hold 3 stop 30 target 40: 99, +Rs 11,040, +14,651, +39,870 / -31,227
+    / -12,300 / -45,207 / +40,622 / +19,282, 34.3%, -42,302 (Mar 2022), 1,13,413, 71.5%; proxy +2,47,608, 9 / 18. F2 FOMC straddle out on the event session: 39, -Rs 27,197, -26,372,
+    +2,997 / +37,213 / -6,884 / -36,560 / -20,410 / -3,551, 28.2%, -11,780, 72,512, 72.4%; proxy -3,387, 2 / 6. F3 20-day breakout, VIX <= median, 1-ITM, hold 2: 111, +Rs 3,750, +5,715,
+    +20,870 / +52,917 / +7,481 / -34,215 / -39,823 / -3,480, 40.5%, -12,436 (Oct 2025), 94,476, 66.7%; proxy -3,36,151, 6 / 18. F4 straddle after RV20 in its lowest 10%, hold 2: 96,
+    -Rs 18,865, 1 of 5 years +, 34.4%, max DD 59,549, ruin 68.0%. F6 calm-market 400-point strangle, 5x target: 34, -Rs 2,801, 3 / 6, 20.6%, max DD 17,329, ruin 13.8%; proxy -83,217,
+    2 / 16. F7 monthly straddle RV10 / VIX >= 1.0 hold 10: 23, -Rs 25,261, -11,203 / +50,377 / +24,915 / -23,470 / -16,947 / -48,933, 34.8%, max DD 1,02,463, ruin 80.8%; proxy +2,55,869,
+    8 / 18. F7 monthly drift call above the 200-day average: 95 trades, -Rs 33,537 (proxy +5,35,801, 12 / 18). Family medians real / proxy at 2x: F1 -98,113 / -84,886, F2 -50,047 / -19,503,
+    F3 -75,977 / -5,53,424, F4 -77,433 / -2,74,417, F6 -96,256 / -1,88,686, F7 -1,02,667 / -1,66,388. Proxy vs real on the same entries (2021 - 26): correlation 0.48 - 0.89; the proxy
+    is optimistic for a buyer (weekly straddles Rs 90 - 460 a trade, monthly options Rs 900 - 2,250). First real read (release files, Apr 2024 - Apr 2026, re-run with Amendment C): 14
+    of 93 positive, none in each of 2024 / 25 / 26. Locked slice (13 sessions, proxy, 93 weekly variants): 56 traded; F1 198 trades +Rs 2,74,692 summed, F3 -45,726, F4 -37,047, F6 -46,036
+    (too short; proxy optimistic). Comparison (as reported, not like for like): R220 best (S022) +Rs 1,07,645 / 914 trades / 5 of 6 years / ruin 43.5%; app R51 V3 -2,30,396 (98.5%),
+    R72 combo +10,05,674 (49.2%), Liquidity K75 +1,39,154 (24.1%), R52 +1,98,801 (26.8%).'
+  costs: 'Real: R218 fills on each leg (09:17 open x FB plus half-spread ticks from the 5-minute volume; exits at the 15:20 open x FS less ticks; stop exits x FST and twice the ticks),
+    2x SLIP2 primary, 1x SLIP1; a missing 15:20 mark is valued at intrinsic on the 15:20 index (no time value, against the buyer; Amendment C), 4 ticks. Proxy: Black-Scholes on VIX x
+    k(DTE) x skew with the same multipliers and tick counts per PREREG. obuy Costs("dated") on every order (brokerage, STT on each sale, exchange, SEBI, stamp, GST).'
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'fail: real (lake, Aug 2021 - Nov 2026) 0 of 103 positive at 2x in every year, 3 positive in total (best +Rs 11,040 over 99 trades, lost 2022, 2023, 2024); 1x does not change
+    it (best +14,651); proxy 0 of 103 in every year; every family median negative on both layers at 2x'
+  walk_forward: 'fail: family walk-forward on real prices 2023 - 2026 (picks on earlier lake years, 5-session embargo): F1 -Rs 82,146 (0 / 4 years +), F2 -77,278 (0 / 4), F3 -74,273
+    (1 / 4), F4 -27,455 (0 / 4), F6 +1,776 (2 / 4), F7 -1,89,565 (1 / 4); on the proxy 2013 - 2026: F1 -3,99,729 (5 / 14), F2 +188 (3 / 4), F3 -3,17,286 (5 / 14), F4 -54,773 (3 / 14),
+    F6 -34,030 (3 / 14), F7 +3,91,794 (7 / 14). Locked slice read once (proxy only, 13 sessions), not judged'
+  monte_carlo: 'fail: Rs 50,000 start touching Rs 25,000, 10,000 resampled paths (real 1,309 sessions, proxy 1,250): family bests real 71.5% / 72.4% / 66.7% / 68.0% / 13.8% / 80.8% (F1
+    / F2 / F3 / F4 / F6 / F7); only 3 of 103 under 10% on real prices (all far-OTM calm-market puts, each losing money)'
+  permutation: 'fail: lowest real day sign-flip p 0.457 (F1 best), lowest real random-entry twin p 0.085; proxy lowest sign-flip 0.133'
+  overfitting: 'fail: 103 variants in one BH pass, every q 1.00 (real and proxy); neighbours of the family bests lose on the proxy'
+  lookahead: 'pass: robust.scramble_guard on the real daily data, 27 rule settings x 12 random cuts = 324 checks, 0 decisions changed; entries at the next session 09:17 open; test_r223.py
+    (27 pass) scrambles every signal family including F7 on synthetic data, catches a planted leak, checks the HAR fit ignores later bars and the monthly entry rule'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: nothing passed; nothing goes to the app, a paper arm or a shadow switch'
+notes: 'Research only, nothing in the app changes. Data limits: only the nearest weekly and near-month NIFTY series exist in the lake (nothing can be held into a later expiry; F7 enters
+  only with expiry >= hold + 3 sessions away); strikes beyond ATM +/- 10 drift out and are valued at intrinsic (400-point puts 285 of 1,026 trades, 500-point strangles 824 of 891, monthly
+  10-session straddles 213 of 471 have such a mark), so F6 real numbers are rough; weekly expiries matched the price roll on 272 of 276 (two Diwali weeks corrected: 2021-11-03, 2025-10-20);
+  monthly expiries are the 62 price-roll dates; SENSEX not run; events only from Aug 2021. The proxy is synthetic (Black-Scholes on VIX; weekly k 0.84 - 0.89, monthly k 0.90 - 0.95 by
+  DTE, skew from Apr - Dec 2024; overnight share g 0.265) and optimistic for a buyer. The first proxy run (calendar clock, results/original_calendar_clock/) showed +Rs 29 lakh on F1:
+  a clock artefact (Amendment A), used for nothing. A pricing bug (missing leg valued at Rs 0) was found by checking the first lake run and fixed before reporting (Amendment C). Gap
+  continuation was not re-run (R192 K6, R146). ATM is the index at the entry minute rounded to 50; the decision uses only t-1 bars.'

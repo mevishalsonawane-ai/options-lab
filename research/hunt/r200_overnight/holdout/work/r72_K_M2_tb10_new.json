@@ -1,0 +1,29 @@
+{
+ "variant": "K_M2_tb10_new|size3|h15",
+ "rows": 3502,
+ "trained_before": "2026-01-01 less 5 trading days",
+ "sized": {
+  "rows": 3502,
+  "net": 151979.46,
+  "pf": 1.045,
+  "max_dd": 516531.67,
+  "worst_month": -179345.68,
+  "worst_month_at": "2026-03"
+ },
+ "base": {
+  "rows": 3502,
+  "net": 49597.23,
+  "pf": 1.014,
+  "max_dd": 571444.91,
+  "worst_month": -223895.97,
+  "worst_month_at": "2026-03"
+ },
+ "diff": 102382.23,
+ "t": {
+  "days": 209,
+  "t": 1.257,
+  "p": 0.1051521103145562,
+  "mean": 489.87
+ },
+ "avg_lots": 1.7204
+}

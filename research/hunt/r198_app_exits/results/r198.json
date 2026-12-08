@@ -1,0 +1,10175 @@
+{
+ "_meta": {
+  "written": "2026-11-29T20:22:42.662471+00:00",
+  "window": "2024-11-20 .. 2026-11-13",
+  "periods": {
+   "P1": [
+    "2024-11-20",
+    "2025-12-31"
+   ],
+   "P2": [
+    "2026-01-01",
+    "2026-10-31"
+   ],
+   "P3": [
+    "2026-11-01",
+    "2026-11-13"
+   ],
+   "all": [
+    "2024-11-20",
+    "2026-11-13"
+   ]
+  },
+  "parity_app_vs_r186": {
+   "R72": {
+    "compared": 8568,
+    "mismatched_fill": 0,
+    "max_abs_diff": 0.0
+   },
+   "LIQ": {
+    "compared": 1969,
+    "mismatched_fill": 0,
+    "max_abs_diff": 0.0
+   }
+  },
+  "gate_coverage": {
+   "r72": {
+    "cands": 8681,
+    "str_known": 7317,
+    "fk_known": 5778
+   },
+   "liq": {
+    "cands": 1984,
+    "str_known": 1546,
+    "fk_known": 1546
+   }
+  },
+  "cells": 65
+ },
+ "part1": {
+  "R72:APP|APP": {
+   "P1": {
+    "trades": 1260,
+    "win": 0.6421,
+    "net": 147392,
+    "pf": 1.208,
+    "max_dd": 100582,
+    "worst_month": [
+     "2025-02",
+     -26420
+    ],
+    "worst_day": [
+     "2025-02-01",
+     -30007
+    ],
+    "days": 214,
+    "day_t": 1.609,
+    "net_2x": 104605,
+    "pf_2x": 1.145,
+    "day_t_2x": 1.148
+   },
+   "P2": {
+    "trades": 987,
+    "win": 0.6484,
+    "net": 215794,
+    "pf": 1.394,
+    "max_dd": 42286,
+    "worst_month": [
+     "2026-04",
+     -13690
+    ],
+    "worst_day": [
+     "2026-04-01",
+     -23042
+    ],
+    "days": 156,
+    "day_t": 2.397,
+    "net_2x": 179014,
+    "pf_2x": 1.32,
+    "day_t_2x": 1.997
+   },
+   "P3": {
+    "trades": 68,
+    "win": 0.5441,
+    "net": -6294,
+    "pf": 0.863,
+    "max_dd": 24005,
+    "worst_month": [
+     "2026-11",
+     -6294
+    ],
+    "worst_day": [
+     "2026-11-06",
+     -14547
+    ],
+    "days": 10,
+    "day_t": -0.31,
+    "net_2x": -8835,
+    "pf_2x": 0.812,
+    "day_t_2x": -0.434
+   },
+   "all": {
+    "trades": 2315,
+    "win": 0.6419,
+    "net": 356892,
+    "pf": 1.274,
+    "max_dd": 100582,
+    "worst_month": [
+     "2025-02",
+     -26420
+    ],
+    "worst_day": [
+     "2025-02-01",
+     -30007
+    ],
+    "days": 380,
+    "day_t": 2.746,
+    "net_2x": 274783,
+    "pf_2x": 1.207,
+    "day_t_2x": 2.125,
+    "exit_reasons": {
+     "step_lock": 1266,
+     "time": 612,
+     "stop": 331,
+     "lock": 65,
+     "squareoff": 39,
+     "missing_price": 2
+    },
+    "by_index": {
+     "BANKNIFTY": {
+      "trades": 506,
+      "win": 0.6502,
+      "net": 79905,
+      "pf": 1.264,
+      "max_dd": 25866,
+      "worst_month": [
+       "2025-02",
+       -9600
+      ],
+      "worst_day": [
+       "2025-02-19",
+       -7207
+      ],
+      "days": 293,
+      "day_t": 1.992,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "FINNIFTY": {
+      "trades": 471,
+      "win": 0.6306,
+      "net": 117846,
+      "pf": 1.443,
+      "max_dd": 32336,
+      "worst_month": [
+       "2025-03",
+       -7653
+      ],
+      "worst_day": [
+       "2025-03-06",
+       -7604
+      ],
+      "days": 290,
+      "day_t": 2.89,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 466,
+      "win": 0.6545,
+      "net": 70121,
+      "pf": 1.238,
+      "max_dd": 35892,
+      "worst_month": [
+       "2026-04",
+       -15528
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -7396
+      ],
+      "days": 288,
+      "day_t": 1.624,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 444,
+      "win": 0.6464,
+      "net": 56381,
+      "pf": 1.242,
+      "max_dd": 27559,
+      "worst_month": [
+       "2025-02",
+       -8672
+      ],
+      "worst_day": [
+       "2025-01-27",
+       -6807
+      ],
+      "days": 249,
+      "day_t": 1.766,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 428,
+      "win": 0.6262,
+      "net": 32638,
+      "pf": 1.157,
+      "max_dd": 19985,
+      "worst_month": [
+       "2026-04",
+       -6917
+      ],
+      "worst_day": [
+       "2026-04-01",
+       -6436
+      ],
+      "days": 253,
+      "day_t": 1.163,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:APP|X1": {
+   "P1": {
+    "trades": 1222,
+    "win": 0.6939,
+    "net": 232715,
+    "pf": 1.267,
+    "max_dd": 92339,
+    "worst_month": [
+     "2025-02",
+     -49023
+    ],
+    "worst_day": [
+     "2025-02-01",
+     -67295
+    ],
+    "days": 214,
+    "day_t": 1.698,
+    "net_2x": 189170,
+    "pf_2x": 1.213,
+    "day_t_2x": 1.38
+   },
+   "P2": {
+    "trades": 965,
+    "win": 0.6715,
+    "net": 195377,
+    "pf": 1.286,
+    "max_dd": 70831,
+    "worst_month": [
+     "2026-05",
+     -33903
+    ],
+    "worst_day": [
+     "2026-04-01",
+     -27016
+    ],
+    "days": 155,
+    "day_t": 1.71,
+    "net_2x": 163195,
+    "pf_2x": 1.236,
+    "day_t_2x": 1.433
+   },
+   "P3": {
+    "trades": 67,
+    "win": 0.7612,
+    "net": 33019,
+    "pf": 1.869,
+    "max_dd": 16228,
+    "worst_month": [
+     "2026-11",
+     33019
+    ],
+    "worst_day": [
+     "2026-11-08",
+     -8782
+    ],
+    "days": 10,
+    "day_t": 1.311,
+    "net_2x": 31600,
+    "pf_2x": 1.82,
+    "day_t_2x": 1.286
+   },
+   "all": {
+    "trades": 2254,
+    "win": 0.6863,
+    "net": 461111,
+    "pf": 1.29,
+    "max_dd": 92339,
+    "worst_month": [
+     "2025-02",
+     -49023
+    ],
+    "worst_day": [
+     "2025-02-01",
+     -67295
+    ],
+    "days": 379,
+    "day_t": 2.563,
+    "net_2x": 383966,
+    "pf_2x": 1.238,
+    "day_t_2x": 2.137,
+    "exit_reasons": {
+     "trail": 1454,
+     "time": 597,
+     "stop": 128,
+     "squareoff": 75
+    },
+    "by_index": {
+     "BANKNIFTY": {
+      "trades": 491,
+      "win": 0.7149,
+      "net": 115593,
+      "pf": 1.332,
+      "max_dd": 30241,
+      "worst_month": [
+       "2025-02",
+       -13717
+      ],
+      "worst_day": [
+       "2025-10-31",
+       -11645
+      ],
+      "days": 292,
+      "day_t": 2.204,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "FINNIFTY": {
+      "trades": 462,
+      "win": 0.6797,
+      "net": 117805,
+      "pf": 1.376,
+      "max_dd": 25494,
+      "worst_month": [
+       "2025-06",
+       -7211
+      ],
+      "worst_day": [
+       "2025-10-31",
+       -9760
+      ],
+      "days": 290,
+      "day_t": 2.433,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 456,
+      "win": 0.7171,
+      "net": 65846,
+      "pf": 1.175,
+      "max_dd": 46536,
+      "worst_month": [
+       "2026-05",
+       -14797
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -28806
+      ],
+      "days": 285,
+      "day_t": 1.059,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 430,
+      "win": 0.6814,
+      "net": 101152,
+      "pf": 1.359,
+      "max_dd": 20393,
+      "worst_month": [
+       "2025-02",
+       -14574
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -11670
+      ],
+      "days": 249,
+      "day_t": 2.469,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 415,
+      "win": 0.6313,
+      "net": 60716,
+      "pf": 1.224,
+      "max_dd": 36745,
+      "worst_month": [
+       "2026-06",
+       -16178
+      ],
+      "worst_day": [
+       "2026-01-27",
+       -9795
+      ],
+      "days": 252,
+      "day_t": 1.526,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:APP|X4": {
+   "P1": {
+    "trades": 1181,
+    "win": 0.5487,
+    "net": 346287,
+    "pf": 1.384,
+    "max_dd": 101302,
+    "worst_month": [
+     "2025-02",
+     -23326
+    ],
+    "worst_day": [
+     "2025-02-01",
+     -63085
+    ],
+    "days": 214,
+    "day_t": 2.192,
+    "net_2x": 316743,
+    "pf_2x": 1.346,
+    "day_t_2x": 2.01
+   },
+   "P2": {
+    "trades": 942,
+    "win": 0.5393,
+    "net": 464615,
+    "pf": 1.732,
+    "max_dd": 38189,
+    "worst_month": [
+     "2026-05",
+     -15913
+    ],
+    "worst_day": [
+     "2026-03-12",
+     -25230
+    ],
+    "days": 155,
+    "day_t": 3.098,
+    "net_2x": 437588,
+    "pf_2x": 1.676,
+    "day_t_2x": 2.924
+   },
+   "P3": {
+    "trades": 67,
+    "win": 0.4776,
+    "net": -8605,
+    "pf": 0.871,
+    "max_dd": 41097,
+    "worst_month": [
+     "2026-11",
+     -8605
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -20926
+    ],
+    "days": 10,
+    "day_t": -0.242,
+    "net_2x": -10560,
+    "pf_2x": 0.843,
+    "day_t_2x": -0.296
+   },
+   "all": {
+    "trades": 2190,
+    "win": 0.5425,
+    "net": 802296,
+    "pf": 1.5,
+    "max_dd": 101302,
+    "worst_month": [
+     "2025-02",
+     -23326
+    ],
+    "worst_day": [
+     "2025-02-01",
+     -63085
+    ],
+    "days": 379,
+    "day_t": 3.635,
+    "net_2x": 743771,
+    "pf_2x": 1.457,
+    "day_t_2x": 3.377,
+    "exit_reasons": {
+     "time": 2085,
+     "squareoff": 80,
+     "stop": 25
+    },
+    "by_index": {
+     "BANKNIFTY": {
+      "trades": 480,
+      "win": 0.5396,
+      "net": 187740,
+      "pf": 1.541,
+      "max_dd": 29041,
+      "worst_month": [
+       "2025-02",
+       -11618
+      ],
+      "worst_day": [
+       "2025-02-19",
+       -11511
+      ],
+      "days": 293,
+      "day_t": 3.457,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "FINNIFTY": {
+      "trades": 456,
+      "win": 0.5724,
+      "net": 219500,
+      "pf": 1.724,
+      "max_dd": 25979,
+      "worst_month": [
+       "2026-11",
+       -9865
+      ],
+      "worst_day": [
+       "2025-02-19",
+       -10758
+      ],
+      "days": 293,
+      "day_t": 3.916,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 434,
+      "win": 0.5138,
+      "net": 162932,
+      "pf": 1.415,
+      "max_dd": 31889,
+      "worst_month": [
+       "2026-04",
+       -12718
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -19742
+      ],
+      "days": 285,
+      "day_t": 2.388,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 410,
+      "win": 0.5585,
+      "net": 143358,
+      "pf": 1.485,
+      "max_dd": 28987,
+      "worst_month": [
+       "2026-05",
+       -13322
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -15487
+      ],
+      "days": 249,
+      "day_t": 2.624,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 410,
+      "win": 0.5268,
+      "net": 88766,
+      "pf": 1.336,
+      "max_dd": 20458,
+      "worst_month": [
+       "2026-06",
+       -8130
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -10176
+      ],
+      "days": 252,
+      "day_t": 1.948,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:APP|HYB": {
+   "P1": {
+    "trades": 1244,
+    "win": 0.6375,
+    "net": 204904,
+    "pf": 1.28,
+    "max_dd": 93286,
+    "worst_month": [
+     "2025-02",
+     -30685
+    ],
+    "worst_day": [
+     "2025-02-01",
+     -44106
+    ],
+    "days": 214,
+    "day_t": 1.98,
+    "net_2x": 156884,
+    "pf_2x": 1.209,
+    "day_t_2x": 1.51
+   },
+   "P2": {
+    "trades": 979,
+    "win": 0.6333,
+    "net": 209922,
+    "pf": 1.365,
+    "max_dd": 40501,
+    "worst_month": [
+     "2026-04",
+     -17051
+    ],
+    "worst_day": [
+     "2026-04-01",
+     -21912
+    ],
+    "days": 155,
+    "day_t": 2.271,
+    "net_2x": 177381,
+    "pf_2x": 1.302,
+    "day_t_2x": 1.926
+   },
+   "P3": {
+    "trades": 67,
+    "win": 0.597,
+    "net": -601,
+    "pf": 0.987,
+    "max_dd": 23983,
+    "worst_month": [
+     "2026-11",
+     -601
+    ],
+    "worst_day": [
+     "2026-11-06",
+     -14625
+    ],
+    "days": 10,
+    "day_t": -0.027,
+    "net_2x": -1866,
+    "pf_2x": 0.96,
+    "day_t_2x": -0.084
+   },
+   "all": {
+    "trades": 2290,
+    "win": 0.6345,
+    "net": 414225,
+    "pf": 1.306,
+    "max_dd": 93286,
+    "worst_month": [
+     "2025-02",
+     -30685
+    ],
+    "worst_day": [
+     "2025-02-01",
+     -44106
+    ],
+    "days": 379,
+    "day_t": 2.953,
+    "net_2x": 332399,
+    "pf_2x": 1.24,
+    "day_t_2x": 2.369,
+    "exit_reasons": {
+     "trail": 1153,
+     "time": 645,
+     "stop": 344,
+     "lock": 109,
+     "squareoff": 38,
+     "missing_price": 1
+    },
+    "by_index": {
+     "BANKNIFTY": {
+      "trades": 499,
+      "win": 0.6413,
+      "net": 102620,
+      "pf": 1.328,
+      "max_dd": 28850,
+      "worst_month": [
+       "2025-02",
+       -10811
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -9580
+      ],
+      "days": 292,
+      "day_t": 2.291,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "FINNIFTY": {
+      "trades": 468,
+      "win": 0.6218,
+      "net": 119406,
+      "pf": 1.43,
+      "max_dd": 32442,
+      "worst_month": [
+       "2025-02",
+       -9889
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -9932
+      ],
+      "days": 290,
+      "day_t": 2.831,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 459,
+      "win": 0.6471,
+      "net": 82267,
+      "pf": 1.267,
+      "max_dd": 41106,
+      "worst_month": [
+       "2026-04",
+       -21056
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -12899
+      ],
+      "days": 286,
+      "day_t": 1.791,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 440,
+      "win": 0.65,
+      "net": 60123,
+      "pf": 1.251,
+      "max_dd": 25915,
+      "worst_month": [
+       "2025-02",
+       -10546
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -7762
+      ],
+      "days": 249,
+      "day_t": 1.835,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 424,
+      "win": 0.6108,
+      "net": 49808,
+      "pf": 1.234,
+      "max_dd": 15944,
+      "worst_month": [
+       "2026-04",
+       -6666
+      ],
+      "worst_day": [
+       "2026-04-01",
+       -6436
+      ],
+      "days": 253,
+      "day_t": 1.693,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:APP|X1BE": {
+   "P1": {
+    "trades": 1225,
+    "win": 0.7135,
+    "net": 216221,
+    "pf": 1.261,
+    "max_dd": 92339,
+    "worst_month": [
+     "2025-02",
+     -46612
+    ],
+    "worst_day": [
+     "2025-02-01",
+     -67295
+    ],
+    "days": 214,
+    "day_t": 1.619,
+    "net_2x": 171965,
+    "pf_2x": 1.204,
+    "day_t_2x": 1.288
+   },
+   "P2": {
+    "trades": 969,
+    "win": 0.6904,
+    "net": 207554,
+    "pf": 1.32,
+    "max_dd": 67882,
+    "worst_month": [
+     "2026-05",
+     -33841
+    ],
+    "worst_day": [
+     "2026-05-20",
+     -26880
+    ],
+    "days": 155,
+    "day_t": 1.851,
+    "net_2x": 175106,
+    "pf_2x": 1.266,
+    "day_t_2x": 1.567
+   },
+   "P3": {
+    "trades": 67,
+    "win": 0.7612,
+    "net": 34397,
+    "pf": 1.955,
+    "max_dd": 16228,
+    "worst_month": [
+     "2026-11",
+     34397
+    ],
+    "worst_day": [
+     "2026-11-08",
+     -8782
+    ],
+    "days": 10,
+    "day_t": 1.365,
+    "net_2x": 32970,
+    "pf_2x": 1.902,
+    "day_t_2x": 1.341
+   },
+   "all": {
+    "trades": 2261,
+    "win": 0.705,
+    "net": 458172,
+    "pf": 1.303,
+    "max_dd": 92339,
+    "worst_month": [
+     "2025-02",
+     -46612
+    ],
+    "worst_day": [
+     "2025-02-01",
+     -67295
+    ],
+    "days": 379,
+    "day_t": 2.604,
+    "net_2x": 380041,
+    "pf_2x": 1.247,
+    "day_t_2x": 2.164,
+    "exit_reasons": {
+     "trail": 1399,
+     "time": 547,
+     "lock": 126,
+     "stop": 115,
+     "squareoff": 74
+    },
+    "by_index": {
+     "BANKNIFTY": {
+      "trades": 492,
+      "win": 0.7175,
+      "net": 114534,
+      "pf": 1.33,
+      "max_dd": 29136,
+      "worst_month": [
+       "2025-02",
+       -12612
+      ],
+      "worst_day": [
+       "2025-10-31",
+       -11645
+      ],
+      "days": 292,
+      "day_t": 2.183,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "FINNIFTY": {
+      "trades": 462,
+      "win": 0.6883,
+      "net": 126186,
+      "pf": 1.418,
+      "max_dd": 25494,
+      "worst_month": [
+       "2025-02",
+       -6099
+      ],
+      "worst_day": [
+       "2025-10-31",
+       -9760
+      ],
+      "days": 290,
+      "day_t": 2.643,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 456,
+      "win": 0.7193,
+      "net": 84680,
+      "pf": 1.237,
+      "max_dd": 46536,
+      "worst_month": [
+       "2026-05",
+       -14797
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -28806
+      ],
+      "days": 285,
+      "day_t": 1.4,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 434,
+      "win": 0.7166,
+      "net": 87174,
+      "pf": 1.335,
+      "max_dd": 20180,
+      "worst_month": [
+       "2026-05",
+       -12451
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -11670
+      ],
+      "days": 249,
+      "day_t": 2.213,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 417,
+      "win": 0.6811,
+      "net": 45597,
+      "pf": 1.184,
+      "max_dd": 32439,
+      "worst_month": [
+       "2026-06",
+       -13135
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -7863
+      ],
+      "days": 253,
+      "day_t": 1.224,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19|APP": {
+   "P1": {
+    "trades": 209,
+    "win": 0.6507,
+    "net": 13912,
+    "pf": 1.121,
+    "max_dd": 12761,
+    "worst_month": [
+     "2025-03",
+     -7952
+    ],
+    "worst_day": [
+     "2025-01-29",
+     -8105
+    ],
+    "days": 84,
+    "day_t": 0.584,
+    "net_2x": 7148,
+    "pf_2x": 1.061,
+    "day_t_2x": 0.302
+   },
+   "P2": {
+    "trades": 184,
+    "win": 0.6304,
+    "net": 87916,
+    "pf": 1.896,
+    "max_dd": 11953,
+    "worst_month": [
+     "2026-06",
+     -5043
+    ],
+    "worst_day": [
+     "2026-06-23",
+     -7137
+    ],
+    "days": 66,
+    "day_t": 2.172,
+    "net_2x": 80915,
+    "pf_2x": 1.805,
+    "day_t_2x": 2.023
+   },
+   "P3": {
+    "trades": 9,
+    "win": 0.6667,
+    "net": -1668,
+    "pf": 0.664,
+    "max_dd": 2974,
+    "worst_month": [
+     "2026-11",
+     -1668
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -2974
+    ],
+    "days": 5,
+    "day_t": -0.342,
+    "net_2x": -2085,
+    "pf_2x": 0.589,
+    "day_t_2x": -0.438
+   },
+   "all": {
+    "trades": 402,
+    "win": 0.6418,
+    "net": 100160,
+    "pf": 1.46,
+    "max_dd": 12761,
+    "worst_month": [
+     "2025-03",
+     -7952
+    ],
+    "worst_day": [
+     "2025-01-29",
+     -8105
+    ],
+    "days": 155,
+    "day_t": 2.105,
+    "net_2x": 85979,
+    "pf_2x": 1.387,
+    "day_t_2x": 1.827,
+    "exit_reasons": {
+     "step_lock": 230,
+     "time": 96,
+     "stop": 54,
+     "lock": 15,
+     "squareoff": 7
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 93,
+      "win": 0.5806,
+      "net": 34255,
+      "pf": 1.636,
+      "max_dd": 4977,
+      "worst_month": [
+       "2025-03",
+       -3432
+      ],
+      "worst_day": [
+       "2025-03-06",
+       -3329
+      ],
+      "days": 73,
+      "day_t": 1.797,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 99,
+      "win": 0.6566,
+      "net": 7376,
+      "pf": 1.105,
+      "max_dd": 18340,
+      "worst_month": [
+       "2025-04",
+       -6460
+      ],
+      "worst_day": [
+       "2025-04-25",
+       -6460
+      ],
+      "days": 65,
+      "day_t": 0.323,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 101,
+      "win": 0.6931,
+      "net": 50834,
+      "pf": 2.418,
+      "max_dd": 4333,
+      "worst_month": [
+       "2025-03",
+       -1675
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -2825
+      ],
+      "days": 72,
+      "day_t": 3.198,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 109,
+      "win": 0.633,
+      "net": 7695,
+      "pf": 1.134,
+      "max_dd": 11058,
+      "worst_month": [
+       "2025-01",
+       -7744
+      ],
+      "worst_day": [
+       "2025-01-29",
+       -3658
+      ],
+      "days": 82,
+      "day_t": 0.507,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19|X1": {
+   "P1": {
+    "trades": 203,
+    "win": 0.6552,
+    "net": 13738,
+    "pf": 1.095,
+    "max_dd": 17943,
+    "worst_month": [
+     "2025-03",
+     -12094
+    ],
+    "worst_day": [
+     "2025-03-24",
+     -10270
+    ],
+    "days": 84,
+    "day_t": 0.435,
+    "net_2x": 2763,
+    "pf_2x": 1.018,
+    "day_t_2x": 0.088
+   },
+   "P2": {
+    "trades": 178,
+    "win": 0.7472,
+    "net": 151414,
+    "pf": 2.739,
+    "max_dd": 11451,
+    "worst_month": [
+     "2026-06",
+     -3029
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 67,
+    "day_t": 2.681,
+    "net_2x": 139306,
+    "pf_2x": 2.498,
+    "day_t_2x": 2.485
+   },
+   "P3": {
+    "trades": 9,
+    "win": 0.6667,
+    "net": -1468,
+    "pf": 0.762,
+    "max_dd": 3333,
+    "worst_month": [
+     "2026-11",
+     -1468
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -3333
+    ],
+    "days": 5,
+    "day_t": -0.253,
+    "net_2x": -1882,
+    "pf_2x": 0.7,
+    "day_t_2x": -0.331
+   },
+   "all": {
+    "trades": 390,
+    "win": 0.6974,
+    "net": 163684,
+    "pf": 1.687,
+    "max_dd": 17943,
+    "worst_month": [
+     "2025-03",
+     -12094
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 156,
+    "day_t": 2.481,
+    "net_2x": 140187,
+    "pf_2x": 1.562,
+    "day_t_2x": 2.142,
+    "exit_reasons": {
+     "trail": 254,
+     "time": 99,
+     "stop": 22,
+     "squareoff": 15
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 91,
+      "win": 0.6264,
+      "net": 26234,
+      "pf": 1.426,
+      "max_dd": 15255,
+      "worst_month": [
+       "2025-03",
+       -6584
+      ],
+      "worst_day": [
+       "2025-05-02",
+       -4848
+      ],
+      "days": 74,
+      "day_t": 1.216,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 98,
+      "win": 0.7857,
+      "net": 45051,
+      "pf": 1.678,
+      "max_dd": 15915,
+      "worst_month": [
+       "2025-04",
+       -6193
+      ],
+      "worst_day": [
+       "2025-05-22",
+       -6901
+      ],
+      "days": 65,
+      "day_t": 1.783,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 96,
+      "win": 0.7604,
+      "net": 66008,
+      "pf": 2.503,
+      "max_dd": 8587,
+      "worst_month": [
+       "2026-05",
+       -3465
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -7681
+      ],
+      "days": 71,
+      "day_t": 2.81,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 105,
+      "win": 0.619,
+      "net": 26390,
+      "pf": 1.399,
+      "max_dd": 12808,
+      "worst_month": [
+       "2025-01",
+       -6314
+      ],
+      "worst_day": [
+       "2024-11-28",
+       -3991
+      ],
+      "days": 82,
+      "day_t": 1.217,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19|X4": {
+   "P1": {
+    "trades": 186,
+    "win": 0.4785,
+    "net": 24479,
+    "pf": 1.147,
+    "max_dd": 27823,
+    "worst_month": [
+     "2025-05",
+     -13250
+    ],
+    "worst_day": [
+     "2025-01-29",
+     -11057
+    ],
+    "days": 83,
+    "day_t": 0.57,
+    "net_2x": 20020,
+    "pf_2x": 1.119,
+    "day_t_2x": 0.468
+   },
+   "P2": {
+    "trades": 170,
+    "win": 0.5118,
+    "net": 97930,
+    "pf": 1.817,
+    "max_dd": 13088,
+    "worst_month": [
+     "2026-05",
+     -8267
+    ],
+    "worst_day": [
+     "2026-03-02",
+     -12963
+    ],
+    "days": 66,
+    "day_t": 1.689,
+    "net_2x": 92978,
+    "pf_2x": 1.761,
+    "day_t_2x": 1.609
+   },
+   "P3": {
+    "trades": 9,
+    "win": 0.4444,
+    "net": -5586,
+    "pf": 0.319,
+    "max_dd": 6867,
+    "worst_month": [
+     "2026-11",
+     -5586
+    ],
+    "worst_day": [
+     "2026-11-11",
+     -3655
+    ],
+    "days": 5,
+    "day_t": -1.11,
+    "net_2x": -5899,
+    "pf_2x": 0.297,
+    "day_t_2x": -1.17
+   },
+   "all": {
+    "trades": 365,
+    "win": 0.4932,
+    "net": 116823,
+    "pf": 1.397,
+    "max_dd": 27823,
+    "worst_month": [
+     "2025-05",
+     -13250
+    ],
+    "worst_day": [
+     "2026-03-02",
+     -12963
+    ],
+    "days": 154,
+    "day_t": 1.611,
+    "net_2x": 107098,
+    "pf_2x": 1.358,
+    "day_t_2x": 1.483,
+    "exit_reasons": {
+     "time": 340,
+     "squareoff": 19,
+     "stop": 6
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 89,
+      "win": 0.5393,
+      "net": 43535,
+      "pf": 1.755,
+      "max_dd": 9580,
+      "worst_month": [
+       "2025-03",
+       -5862
+      ],
+      "worst_day": [
+       "2025-03-06",
+       -4306
+      ],
+      "days": 73,
+      "day_t": 1.787,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 90,
+      "win": 0.4667,
+      "net": 47953,
+      "pf": 1.505,
+      "max_dd": 14808,
+      "worst_month": [
+       "2025-05",
+       -7940
+      ],
+      "worst_day": [
+       "2026-03-02",
+       -9665
+      ],
+      "days": 64,
+      "day_t": 1.502,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 91,
+      "win": 0.4945,
+      "net": 11601,
+      "pf": 1.162,
+      "max_dd": 21797,
+      "worst_month": [
+       "2025-01",
+       -15864
+      ],
+      "worst_day": [
+       "2025-01-21",
+       -9220
+      ],
+      "days": 72,
+      "day_t": 0.468,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 95,
+      "win": 0.4737,
+      "net": 13734,
+      "pf": 1.196,
+      "max_dd": 10507,
+      "worst_month": [
+       "2026-01",
+       -4475
+      ],
+      "worst_day": [
+       "2026-01-27",
+       -4913
+      ],
+      "days": 79,
+      "day_t": 0.581,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19|HYB": {
+   "P1": {
+    "trades": 206,
+    "win": 0.6505,
+    "net": 16664,
+    "pf": 1.146,
+    "max_dd": 11497,
+    "worst_month": [
+     "2025-03",
+     -8073
+    ],
+    "worst_day": [
+     "2025-01-29",
+     -8105
+    ],
+    "days": 84,
+    "day_t": 0.638,
+    "net_2x": 6517,
+    "pf_2x": 1.055,
+    "day_t_2x": 0.251
+   },
+   "P2": {
+    "trades": 183,
+    "win": 0.6776,
+    "net": 130901,
+    "pf": 2.484,
+    "max_dd": 11456,
+    "worst_month": [
+     "2026-06",
+     -4792
+    ],
+    "worst_day": [
+     "2026-06-23",
+     -5324
+    ],
+    "days": 67,
+    "day_t": 2.612,
+    "net_2x": 123273,
+    "pf_2x": 2.364,
+    "day_t_2x": 2.487
+   },
+   "P3": {
+    "trades": 9,
+    "win": 0.6667,
+    "net": -1930,
+    "pf": 0.611,
+    "max_dd": 2974,
+    "worst_month": [
+     "2026-11",
+     -1930
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -2974
+    ],
+    "days": 5,
+    "day_t": -0.406,
+    "net_2x": -2325,
+    "pf_2x": 0.543,
+    "day_t_2x": -0.501
+   },
+   "all": {
+    "trades": 398,
+    "win": 0.6633,
+    "net": 145635,
+    "pf": 1.701,
+    "max_dd": 11497,
+    "worst_month": [
+     "2025-03",
+     -8073
+    ],
+    "worst_day": [
+     "2025-01-29",
+     -8105
+    ],
+    "days": 156,
+    "day_t": 2.531,
+    "net_2x": 127465,
+    "pf_2x": 1.593,
+    "day_t_2x": 2.236,
+    "exit_reasons": {
+     "trail": 208,
+     "time": 105,
+     "stop": 52,
+     "lock": 26,
+     "squareoff": 7
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 93,
+      "win": 0.5914,
+      "net": 34845,
+      "pf": 1.687,
+      "max_dd": 6138,
+      "worst_month": [
+       "2025-03",
+       -3353
+      ],
+      "worst_day": [
+       "2025-03-06",
+       -3329
+      ],
+      "days": 74,
+      "day_t": 1.743,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 99,
+      "win": 0.7172,
+      "net": 28695,
+      "pf": 1.427,
+      "max_dd": 15301,
+      "worst_month": [
+       "2024-12",
+       -4972
+      ],
+      "worst_day": [
+       "2026-06-23",
+       -5154
+      ],
+      "days": 65,
+      "day_t": 1.244,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 99,
+      "win": 0.697,
+      "net": 57928,
+      "pf": 2.626,
+      "max_dd": 4139,
+      "worst_month": [
+       "2025-03",
+       -1898
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -2825
+      ],
+      "days": 72,
+      "day_t": 2.814,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 107,
+      "win": 0.6449,
+      "net": 24168,
+      "pf": 1.447,
+      "max_dd": 11704,
+      "worst_month": [
+       "2025-01",
+       -8153
+      ],
+      "worst_day": [
+       "2025-01-29",
+       -3658
+      ],
+      "days": 83,
+      "day_t": 1.296,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19|X1BE": {
+   "P1": {
+    "trades": 203,
+    "win": 0.6847,
+    "net": 1640,
+    "pf": 1.012,
+    "max_dd": 17664,
+    "worst_month": [
+     "2025-03",
+     -14343
+    ],
+    "worst_day": [
+     "2025-03-24",
+     -10270
+    ],
+    "days": 84,
+    "day_t": 0.055,
+    "net_2x": -9373,
+    "pf_2x": 0.936,
+    "day_t_2x": -0.317
+   },
+   "P2": {
+    "trades": 179,
+    "win": 0.7598,
+    "net": 153824,
+    "pf": 2.86,
+    "max_dd": 10895,
+    "worst_month": [
+     "2026-06",
+     -3029
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 67,
+    "day_t": 2.756,
+    "net_2x": 141664,
+    "pf_2x": 2.597,
+    "day_t_2x": 2.558
+   },
+   "P3": {
+    "trades": 9,
+    "win": 0.6667,
+    "net": -2099,
+    "pf": 0.659,
+    "max_dd": 3333,
+    "worst_month": [
+     "2026-11",
+     -2099
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -3333
+    ],
+    "days": 5,
+    "day_t": -0.367,
+    "net_2x": -2512,
+    "pf_2x": 0.601,
+    "day_t_2x": -0.45
+   },
+   "all": {
+    "trades": 391,
+    "win": 0.7187,
+    "net": 153364,
+    "pf": 1.671,
+    "max_dd": 17664,
+    "worst_month": [
+     "2025-03",
+     -14343
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 156,
+    "day_t": 2.367,
+    "net_2x": 129779,
+    "pf_2x": 1.54,
+    "day_t_2x": 2.02,
+    "exit_reasons": {
+     "trail": 239,
+     "time": 85,
+     "lock": 31,
+     "stop": 21,
+     "squareoff": 15
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 91,
+      "win": 0.6374,
+      "net": 28572,
+      "pf": 1.482,
+      "max_dd": 13585,
+      "worst_month": [
+       "2025-03",
+       -6584
+      ],
+      "worst_day": [
+       "2025-05-02",
+       -4848
+      ],
+      "days": 74,
+      "day_t": 1.336,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 98,
+      "win": 0.7857,
+      "net": 45051,
+      "pf": 1.678,
+      "max_dd": 15915,
+      "worst_month": [
+       "2025-04",
+       -6193
+      ],
+      "worst_day": [
+       "2025-05-22",
+       -6901
+      ],
+      "days": 65,
+      "day_t": 1.783,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 96,
+      "win": 0.7812,
+      "net": 60004,
+      "pf": 2.464,
+      "max_dd": 8587,
+      "worst_month": [
+       "2026-05",
+       -3465
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -7681
+      ],
+      "days": 71,
+      "day_t": 2.619,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 106,
+      "win": 0.6698,
+      "net": 19738,
+      "pf": 1.319,
+      "max_dd": 12863,
+      "worst_month": [
+       "2025-01",
+       -6875
+      ],
+      "worst_day": [
+       "2024-11-28",
+       -3991
+      ],
+      "days": 83,
+      "day_t": 0.936,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19FK|APP": {
+   "P1": {
+    "trades": 164,
+    "win": 0.7073,
+    "net": 41125,
+    "pf": 1.586,
+    "max_dd": 6744,
+    "worst_month": [
+     "2025-03",
+     -3740
+    ],
+    "worst_day": [
+     "2025-03-06",
+     -4813
+    ],
+    "days": 68,
+    "day_t": 2.284,
+    "net_2x": 35713,
+    "pf_2x": 1.499,
+    "day_t_2x": 2.009
+   },
+   "P2": {
+    "trades": 119,
+    "win": 0.6134,
+    "net": 71885,
+    "pf": 2.162,
+    "max_dd": 11200,
+    "worst_month": [
+     "2026-05",
+     -8510
+    ],
+    "worst_day": [
+     "2026-06-23",
+     -7137
+    ],
+    "days": 48,
+    "day_t": 1.965,
+    "net_2x": 67338,
+    "pf_2x": 2.061,
+    "day_t_2x": 1.861
+   },
+   "P3": {
+    "trades": 5,
+    "win": 0.2,
+    "net": -7232,
+    "pf": 0.016,
+    "max_dd": 7232,
+    "worst_month": [
+     "2026-11",
+     -7232
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -2974
+    ],
+    "days": 4,
+    "day_t": -2.774,
+    "net_2x": -7439,
+    "pf_2x": 0.009,
+    "day_t_2x": -2.909
+   },
+   "all": {
+    "trades": 288,
+    "win": 0.6597,
+    "net": 105778,
+    "pf": 1.759,
+    "max_dd": 11200,
+    "worst_month": [
+     "2026-05",
+     -8510
+    ],
+    "worst_day": [
+     "2026-06-23",
+     -7137
+    ],
+    "days": 120,
+    "day_t": 2.565,
+    "net_2x": 95611,
+    "pf_2x": 1.67,
+    "day_t_2x": 2.345,
+    "exit_reasons": {
+     "step_lock": 167,
+     "time": 71,
+     "stop": 30,
+     "lock": 12,
+     "squareoff": 8
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 75,
+      "win": 0.5733,
+      "net": 25477,
+      "pf": 1.569,
+      "max_dd": 5106,
+      "worst_month": [
+       "2025-05",
+       -4317
+      ],
+      "worst_day": [
+       "2025-03-06",
+       -3329
+      ],
+      "days": 61,
+      "day_t": 1.38,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 74,
+      "win": 0.6622,
+      "net": 5719,
+      "pf": 1.116,
+      "max_dd": 12179,
+      "worst_month": [
+       "2025-04",
+       -6460
+      ],
+      "worst_day": [
+       "2025-04-25",
+       -6460
+      ],
+      "days": 52,
+      "day_t": 0.301,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 73,
+      "win": 0.6712,
+      "net": 41373,
+      "pf": 2.516,
+      "max_dd": 5179,
+      "worst_month": [
+       "2026-05",
+       -1773
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -2825
+      ],
+      "days": 52,
+      "day_t": 2.947,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 66,
+      "win": 0.7424,
+      "net": 33210,
+      "pf": 2.862,
+      "max_dd": 4663,
+      "worst_month": [
+       "2025-01",
+       -3043
+      ],
+      "worst_day": [
+       "2025-01-01",
+       -1604
+      ],
+      "days": 49,
+      "day_t": 2.862,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19FK|X1": {
+   "P1": {
+    "trades": 159,
+    "win": 0.7107,
+    "net": 50428,
+    "pf": 1.575,
+    "max_dd": 11789,
+    "worst_month": [
+     "2025-03",
+     -8930
+    ],
+    "worst_day": [
+     "2025-03-06",
+     -7452
+    ],
+    "days": 68,
+    "day_t": 1.979,
+    "net_2x": 40699,
+    "pf_2x": 1.44,
+    "day_t_2x": 1.602
+   },
+   "P2": {
+    "trades": 115,
+    "win": 0.7739,
+    "net": 129691,
+    "pf": 3.535,
+    "max_dd": 11130,
+    "worst_month": [
+     "2026-05",
+     -5805
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 48,
+    "day_t": 2.484,
+    "net_2x": 120023,
+    "pf_2x": 3.12,
+    "day_t_2x": 2.312
+   },
+   "P3": {
+    "trades": 5,
+    "win": 0.2,
+    "net": -8399,
+    "pf": 0.014,
+    "max_dd": 8399,
+    "worst_month": [
+     "2026-11",
+     -8399
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -3333
+    ],
+    "days": 4,
+    "day_t": -2.843,
+    "net_2x": -8600,
+    "pf_2x": 0.007,
+    "day_t_2x": -2.967
+   },
+   "all": {
+    "trades": 279,
+    "win": 0.7276,
+    "net": 171720,
+    "pf": 2.165,
+    "max_dd": 11789,
+    "worst_month": [
+     "2025-03",
+     -8930
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 120,
+    "day_t": 2.901,
+    "net_2x": 152122,
+    "pf_2x": 1.965,
+    "day_t_2x": 2.586,
+    "exit_reasons": {
+     "trail": 188,
+     "time": 70,
+     "squareoff": 12,
+     "stop": 9
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 74,
+      "win": 0.6216,
+      "net": 15043,
+      "pf": 1.255,
+      "max_dd": 15927,
+      "worst_month": [
+       "2025-05",
+       -6895
+      ],
+      "worst_day": [
+       "2025-05-02",
+       -4848
+      ],
+      "days": 62,
+      "day_t": 0.719,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 73,
+      "win": 0.8219,
+      "net": 48112,
+      "pf": 2.369,
+      "max_dd": 6193,
+      "worst_month": [
+       "2025-04",
+       -6193
+      ],
+      "worst_day": [
+       "2025-04-25",
+       -6193
+      ],
+      "days": 51,
+      "day_t": 2.327,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 68,
+      "win": 0.7794,
+      "net": 62032,
+      "pf": 3.341,
+      "max_dd": 7681,
+      "worst_month": [
+       "2026-05",
+       -3465
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -7681
+      ],
+      "days": 51,
+      "day_t": 2.963,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 64,
+      "win": 0.6875,
+      "net": 46533,
+      "pf": 2.744,
+      "max_dd": 9341,
+      "worst_month": [
+       "2025-01",
+       -5951
+      ],
+      "worst_day": [
+       "2025-01-01",
+       -3121
+      ],
+      "days": 49,
+      "day_t": 2.649,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19FK|X4": {
+   "P1": {
+    "trades": 142,
+    "win": 0.5,
+    "net": 55482,
+    "pf": 1.505,
+    "max_dd": 16766,
+    "worst_month": [
+     "2025-03",
+     -8393
+    ],
+    "worst_day": [
+     "2025-03-06",
+     -7674
+    ],
+    "days": 67,
+    "day_t": 1.545,
+    "net_2x": 51980,
+    "pf_2x": 1.465,
+    "day_t_2x": 1.455
+   },
+   "P2": {
+    "trades": 109,
+    "win": 0.5046,
+    "net": 93611,
+    "pf": 2.445,
+    "max_dd": 11244,
+    "worst_month": [
+     "2026-05",
+     -7823
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -6710
+    ],
+    "days": 48,
+    "day_t": 1.819,
+    "net_2x": 90382,
+    "pf_2x": 2.364,
+    "day_t_2x": 1.764
+   },
+   "P3": {
+    "trades": 5,
+    "win": 0.2,
+    "net": -5875,
+    "pf": 0.152,
+    "max_dd": 5875,
+    "worst_month": [
+     "2026-11",
+     -5875
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -2532
+    ],
+    "days": 4,
+    "day_t": -1.785,
+    "net_2x": -6062,
+    "pf_2x": 0.144,
+    "day_t_2x": -1.862
+   },
+   "all": {
+    "trades": 256,
+    "win": 0.4961,
+    "net": 143217,
+    "pf": 1.788,
+    "max_dd": 16766,
+    "worst_month": [
+     "2025-03",
+     -8393
+    ],
+    "worst_day": [
+     "2025-03-06",
+     -7674
+    ],
+    "days": 119,
+    "day_t": 2.273,
+    "net_2x": 136300,
+    "pf_2x": 1.737,
+    "day_t_2x": 2.174,
+    "exit_reasons": {
+     "time": 235,
+     "squareoff": 20,
+     "stop": 1
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 71,
+      "win": 0.507,
+      "net": 30415,
+      "pf": 1.597,
+      "max_dd": 10791,
+      "worst_month": [
+       "2025-05",
+       -7854
+      ],
+      "worst_day": [
+       "2025-03-06",
+       -4306
+      ],
+      "days": 61,
+      "day_t": 1.33,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 66,
+      "win": 0.5,
+      "net": 53037,
+      "pf": 1.92,
+      "max_dd": 7037,
+      "worst_month": [
+       "2026-11",
+       -4944
+      ],
+      "worst_day": [
+       "2025-04-25",
+       -4243
+      ],
+      "days": 50,
+      "day_t": 2.133,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 63,
+      "win": 0.4603,
+      "net": 17761,
+      "pf": 1.37,
+      "max_dd": 17210,
+      "worst_month": [
+       "2025-01",
+       -11277
+      ],
+      "worst_day": [
+       "2025-01-21",
+       -9220
+      ],
+      "days": 52,
+      "day_t": 0.787,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 56,
+      "win": 0.5179,
+      "net": 42004,
+      "pf": 2.676,
+      "max_dd": 5218,
+      "worst_month": [
+       "2026-05",
+       -4110
+      ],
+      "worst_day": [
+       "2025-03-06",
+       -3368
+      ],
+      "days": 47,
+      "day_t": 2.169,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19FK|HYB": {
+   "P1": {
+    "trades": 161,
+    "win": 0.7205,
+    "net": 49659,
+    "pf": 1.742,
+    "max_dd": 6695,
+    "worst_month": [
+     "2025-03",
+     -3862
+    ],
+    "worst_day": [
+     "2025-01-17",
+     -5910
+    ],
+    "days": 68,
+    "day_t": 2.372,
+    "net_2x": 40857,
+    "pf_2x": 1.574,
+    "day_t_2x": 1.959
+   },
+   "P2": {
+    "trades": 116,
+    "win": 0.6552,
+    "net": 102433,
+    "pf": 2.843,
+    "max_dd": 11191,
+    "worst_month": [
+     "2026-05",
+     -8817
+    ],
+    "worst_day": [
+     "2026-06-23",
+     -5324
+    ],
+    "days": 48,
+    "day_t": 2.259,
+    "net_2x": 97258,
+    "pf_2x": 2.698,
+    "day_t_2x": 2.166
+   },
+   "P3": {
+    "trades": 5,
+    "win": 0.2,
+    "net": -7232,
+    "pf": 0.016,
+    "max_dd": 7232,
+    "worst_month": [
+     "2026-11",
+     -7232
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -2974
+    ],
+    "days": 4,
+    "day_t": -2.774,
+    "net_2x": -7439,
+    "pf_2x": 0.009,
+    "day_t_2x": -2.909
+   },
+   "all": {
+    "trades": 282,
+    "win": 0.6844,
+    "net": 144859,
+    "pf": 2.116,
+    "max_dd": 11191,
+    "worst_month": [
+     "2026-05",
+     -8817
+    ],
+    "worst_day": [
+     "2025-01-17",
+     -5910
+    ],
+    "days": 120,
+    "day_t": 2.861,
+    "net_2x": 130677,
+    "pf_2x": 1.961,
+    "day_t_2x": 2.603,
+    "exit_reasons": {
+     "trail": 153,
+     "time": 73,
+     "stop": 27,
+     "lock": 21,
+     "squareoff": 8
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 75,
+      "win": 0.5733,
+      "net": 22814,
+      "pf": 1.498,
+      "max_dd": 5555,
+      "worst_month": [
+       "2025-05",
+       -4245
+      ],
+      "worst_day": [
+       "2025-03-06",
+       -3329
+      ],
+      "days": 62,
+      "day_t": 1.206,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 73,
+      "win": 0.7397,
+      "net": 25518,
+      "pf": 1.588,
+      "max_dd": 5932,
+      "worst_month": [
+       "2026-11",
+       -5368
+      ],
+      "worst_day": [
+       "2026-06-23",
+       -5154
+      ],
+      "days": 51,
+      "day_t": 1.329,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 70,
+      "win": 0.6857,
+      "net": 51051,
+      "pf": 3.115,
+      "max_dd": 5179,
+      "worst_month": [
+       "2026-05",
+       -2080
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -2825
+      ],
+      "days": 52,
+      "day_t": 2.67,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 64,
+      "win": 0.75,
+      "net": 45477,
+      "pf": 3.753,
+      "max_dd": 5420,
+      "worst_month": [
+       "2025-01",
+       -3404
+      ],
+      "worst_day": [
+       "2025-01-10",
+       -1656
+      ],
+      "days": 49,
+      "day_t": 2.906,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19FK|X1BE": {
+   "P1": {
+    "trades": 159,
+    "win": 0.7484,
+    "net": 42811,
+    "pf": 1.519,
+    "max_dd": 10999,
+    "worst_month": [
+     "2025-03",
+     -8165
+    ],
+    "worst_day": [
+     "2025-03-06",
+     -7452
+    ],
+    "days": 68,
+    "day_t": 1.798,
+    "net_2x": 33041,
+    "pf_2x": 1.378,
+    "day_t_2x": 1.393
+   },
+   "P2": {
+    "trades": 115,
+    "win": 0.7826,
+    "net": 129241,
+    "pf": 3.62,
+    "max_dd": 11130,
+    "worst_month": [
+     "2026-05",
+     -5805
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 48,
+    "day_t": 2.503,
+    "net_2x": 119549,
+    "pf_2x": 3.18,
+    "day_t_2x": 2.328
+   },
+   "P3": {
+    "trades": 5,
+    "win": 0.2,
+    "net": -8399,
+    "pf": 0.014,
+    "max_dd": 8399,
+    "worst_month": [
+     "2026-11",
+     -8399
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -3333
+    ],
+    "days": 4,
+    "day_t": -2.843,
+    "net_2x": -8600,
+    "pf_2x": 0.007,
+    "day_t_2x": -2.967
+   },
+   "all": {
+    "trades": 279,
+    "win": 0.7527,
+    "net": 163654,
+    "pf": 2.166,
+    "max_dd": 11130,
+    "worst_month": [
+     "2026-11",
+     -8399
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 120,
+    "day_t": 2.818,
+    "net_2x": 143990,
+    "pf_2x": 1.954,
+    "day_t_2x": 2.495,
+    "exit_reasons": {
+     "trail": 176,
+     "time": 57,
+     "lock": 25,
+     "squareoff": 12,
+     "stop": 9
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 74,
+      "win": 0.6351,
+      "net": 17380,
+      "pf": 1.306,
+      "max_dd": 14365,
+      "worst_month": [
+       "2025-05",
+       -6895
+      ],
+      "worst_day": [
+       "2025-05-02",
+       -4848
+      ],
+      "days": 62,
+      "day_t": 0.838,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 73,
+      "win": 0.8219,
+      "net": 48112,
+      "pf": 2.369,
+      "max_dd": 6193,
+      "worst_month": [
+       "2025-04",
+       -6193
+      ],
+      "worst_day": [
+       "2025-04-25",
+       -6193
+      ],
+      "days": 51,
+      "day_t": 2.327,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 68,
+      "win": 0.7941,
+      "net": 56495,
+      "pf": 3.165,
+      "max_dd": 7681,
+      "worst_month": [
+       "2026-05",
+       -3465
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -7681
+      ],
+      "days": 51,
+      "day_t": 2.725,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 64,
+      "win": 0.7656,
+      "net": 41667,
+      "pf": 2.863,
+      "max_dd": 9397,
+      "worst_month": [
+       "2025-01",
+       -6512
+      ],
+      "worst_day": [
+       "2025-01-10",
+       -3224
+      ],
+      "days": 49,
+      "day_t": 2.444,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19_NP|APP": {
+   "P1": {
+    "trades": 377,
+    "win": 0.6074,
+    "net": 19767,
+    "pf": 1.098,
+    "max_dd": 23042,
+    "worst_month": [
+     "2025-03",
+     -8053
+    ],
+    "worst_day": [
+     "2025-01-29",
+     -8105
+    ],
+    "days": 122,
+    "day_t": 0.619,
+    "net_2x": 7644,
+    "pf_2x": 1.037,
+    "day_t_2x": 0.241
+   },
+   "P2": {
+    "trades": 321,
+    "win": 0.6168,
+    "net": 78127,
+    "pf": 1.427,
+    "max_dd": 12916,
+    "worst_month": [
+     "2026-05",
+     -5641
+    ],
+    "worst_day": [
+     "2026-03-23",
+     -6133
+    ],
+    "days": 98,
+    "day_t": 1.746,
+    "net_2x": 67147,
+    "pf_2x": 1.359,
+    "day_t_2x": 1.518
+   },
+   "P3": {
+    "trades": 12,
+    "win": 0.5,
+    "net": -7308,
+    "pf": 0.31,
+    "max_dd": 7537,
+    "worst_month": [
+     "2026-11",
+     -7308
+    ],
+    "worst_day": [
+     "2026-11-04",
+     -5641
+    ],
+    "days": 6,
+    "day_t": -1.024,
+    "net_2x": -7801,
+    "pf_2x": 0.277,
+    "day_t_2x": -1.106
+   },
+   "all": {
+    "trades": 710,
+    "win": 0.6099,
+    "net": 90585,
+    "pf": 1.23,
+    "max_dd": 23042,
+    "worst_month": [
+     "2025-03",
+     -8053
+    ],
+    "worst_day": [
+     "2025-01-29",
+     -8105
+    ],
+    "days": 226,
+    "day_t": 1.631,
+    "net_2x": 66990,
+    "pf_2x": 1.166,
+    "day_t_2x": 1.218,
+    "exit_reasons": {
+     "step_lock": 371,
+     "time": 191,
+     "stop": 108,
+     "lock": 28,
+     "squareoff": 12
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 168,
+      "win": 0.5833,
+      "net": 56302,
+      "pf": 1.668,
+      "max_dd": 5813,
+      "worst_month": [
+       "2026-11",
+       -3955
+      ],
+      "worst_day": [
+       "2025-06-24",
+       -3386
+      ],
+      "days": 122,
+      "day_t": 2.525,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 162,
+      "win": 0.6296,
+      "net": -8406,
+      "pf": 0.932,
+      "max_dd": 26957,
+      "worst_month": [
+       "2026-03",
+       -6336
+      ],
+      "worst_day": [
+       "2026-01-08",
+       -5726
+      ],
+      "days": 106,
+      "day_t": -0.308,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 176,
+      "win": 0.608,
+      "net": 30687,
+      "pf": 1.353,
+      "max_dd": 10796,
+      "worst_month": [
+       "2025-06",
+       -3380
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -2825
+      ],
+      "days": 114,
+      "day_t": 1.633,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 204,
+      "win": 0.6176,
+      "net": 12002,
+      "pf": 1.121,
+      "max_dd": 12453,
+      "worst_month": [
+       "2025-01",
+       -6742
+      ],
+      "worst_day": [
+       "2025-01-29",
+       -3658
+      ],
+      "days": 133,
+      "day_t": 0.649,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19_NP|X1": {
+   "P1": {
+    "trades": 369,
+    "win": 0.6423,
+    "net": 40252,
+    "pf": 1.16,
+    "max_dd": 20647,
+    "worst_month": [
+     "2025-03",
+     -12097
+    ],
+    "worst_day": [
+     "2025-03-24",
+     -10270
+    ],
+    "days": 122,
+    "day_t": 0.94,
+    "net_2x": 23986,
+    "pf_2x": 1.093,
+    "day_t_2x": 0.562
+   },
+   "P2": {
+    "trades": 312,
+    "win": 0.7179,
+    "net": 181244,
+    "pf": 2.078,
+    "max_dd": 13346,
+    "worst_month": [
+     "2026-05",
+     -3052
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 98,
+    "day_t": 2.929,
+    "net_2x": 167416,
+    "pf_2x": 1.956,
+    "day_t_2x": 2.719
+   },
+   "P3": {
+    "trades": 12,
+    "win": 0.5,
+    "net": -8739,
+    "pf": 0.349,
+    "max_dd": 10011,
+    "worst_month": [
+     "2026-11",
+     -8739
+    ],
+    "worst_day": [
+     "2026-11-04",
+     -7271
+    ],
+    "days": 6,
+    "day_t": -0.971,
+    "net_2x": -9212,
+    "pf_2x": 0.323,
+    "day_t_2x": -1.034
+   },
+   "all": {
+    "trades": 693,
+    "win": 0.6739,
+    "net": 212756,
+    "pf": 1.492,
+    "max_dd": 20647,
+    "worst_month": [
+     "2025-03",
+     -12097
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 226,
+    "day_t": 2.779,
+    "net_2x": 182190,
+    "pf_2x": 1.408,
+    "day_t_2x": 2.39,
+    "exit_reasons": {
+     "trail": 431,
+     "time": 186,
+     "stop": 43,
+     "squareoff": 33
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 165,
+      "win": 0.6667,
+      "net": 67085,
+      "pf": 1.792,
+      "max_dd": 9912,
+      "worst_month": [
+       "2025-03",
+       -6584
+      ],
+      "worst_day": [
+       "2026-02-03",
+       -4871
+      ],
+      "days": 122,
+      "day_t": 2.767,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 158,
+      "win": 0.7532,
+      "net": 53115,
+      "pf": 1.452,
+      "max_dd": 16526,
+      "worst_month": [
+       "2025-04",
+       -5124
+      ],
+      "worst_day": [
+       "2025-12-09",
+       -8468
+      ],
+      "days": 106,
+      "day_t": 1.639,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 171,
+      "win": 0.6725,
+      "net": 56927,
+      "pf": 1.533,
+      "max_dd": 12725,
+      "worst_month": [
+       "2025-01",
+       -9429
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -7681
+      ],
+      "days": 114,
+      "day_t": 2.076,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 199,
+      "win": 0.6181,
+      "net": 35629,
+      "pf": 1.288,
+      "max_dd": 11694,
+      "worst_month": [
+       "2025-03",
+       -6108
+      ],
+      "worst_day": [
+       "2025-01-01",
+       -4826
+      ],
+      "days": 133,
+      "day_t": 1.354,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19_NP|X4": {
+   "P1": {
+    "trades": 342,
+    "win": 0.462,
+    "net": 38541,
+    "pf": 1.14,
+    "max_dd": 25397,
+    "worst_month": [
+     "2025-05",
+     -16918
+    ],
+    "worst_day": [
+     "2025-01-29",
+     -11057
+    ],
+    "days": 122,
+    "day_t": 0.738,
+    "net_2x": 30349,
+    "pf_2x": 1.109,
+    "day_t_2x": 0.583
+   },
+   "P2": {
+    "trades": 296,
+    "win": 0.5034,
+    "net": 79254,
+    "pf": 1.38,
+    "max_dd": 32179,
+    "worst_month": [
+     "2026-10",
+     -11068
+    ],
+    "worst_day": [
+     "2026-03-02",
+     -12963
+    ],
+    "days": 98,
+    "day_t": 1.251,
+    "net_2x": 71408,
+    "pf_2x": 1.336,
+    "day_t_2x": 1.131
+   },
+   "P3": {
+    "trades": 12,
+    "win": 0.3333,
+    "net": -11536,
+    "pf": 0.185,
+    "max_dd": 12817,
+    "worst_month": [
+     "2026-11",
+     -11536
+    ],
+    "worst_day": [
+     "2026-11-04",
+     -5950
+    ],
+    "days": 6,
+    "day_t": -1.671,
+    "net_2x": -11911,
+    "pf_2x": 0.173,
+    "day_t_2x": -1.724
+   },
+   "all": {
+    "trades": 650,
+    "win": 0.4785,
+    "net": 106258,
+    "pf": 1.214,
+    "max_dd": 32179,
+    "worst_month": [
+     "2025-05",
+     -16918
+    ],
+    "worst_day": [
+     "2026-03-02",
+     -12963
+    ],
+    "days": 226,
+    "day_t": 1.289,
+    "net_2x": 89846,
+    "pf_2x": 1.178,
+    "day_t_2x": 1.093,
+    "exit_reasons": {
+     "time": 616,
+     "squareoff": 27,
+     "stop": 7
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 160,
+      "win": 0.5437,
+      "net": 62063,
+      "pf": 1.708,
+      "max_dd": 8541,
+      "worst_month": [
+       "2025-03",
+       -5862
+      ],
+      "worst_day": [
+       "2025-03-06",
+       -4306
+      ],
+      "days": 122,
+      "day_t": 2.32,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 147,
+      "win": 0.4286,
+      "net": 19865,
+      "pf": 1.119,
+      "max_dd": 37119,
+      "worst_month": [
+       "2025-05",
+       -9434
+      ],
+      "worst_day": [
+       "2025-12-09",
+       -9957
+      ],
+      "days": 106,
+      "day_t": 0.495,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 161,
+      "win": 0.4658,
+      "net": 6736,
+      "pf": 1.054,
+      "max_dd": 23721,
+      "worst_month": [
+       "2025-01",
+       -15130
+      ],
+      "worst_day": [
+       "2025-01-21",
+       -9220
+      ],
+      "days": 114,
+      "day_t": 0.23,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 182,
+      "win": 0.4725,
+      "net": 17594,
+      "pf": 1.15,
+      "max_dd": 13908,
+      "worst_month": [
+       "2026-05",
+       -5252
+      ],
+      "worst_day": [
+       "2026-01-27",
+       -4913
+      ],
+      "days": 133,
+      "day_t": 0.656,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19_NP|HYB": {
+   "P1": {
+    "trades": 375,
+    "win": 0.5947,
+    "net": 29442,
+    "pf": 1.144,
+    "max_dd": 24758,
+    "worst_month": [
+     "2025-03",
+     -8555
+    ],
+    "worst_day": [
+     "2025-05-12",
+     -8837
+    ],
+    "days": 122,
+    "day_t": 0.852,
+    "net_2x": 14052,
+    "pf_2x": 1.066,
+    "day_t_2x": 0.409
+   },
+   "P2": {
+    "trades": 319,
+    "win": 0.6489,
+    "net": 130818,
+    "pf": 1.771,
+    "max_dd": 12815,
+    "worst_month": [
+     "2026-05",
+     -4924
+    ],
+    "worst_day": [
+     "2026-10-19",
+     -6122
+    ],
+    "days": 98,
+    "day_t": 2.403,
+    "net_2x": 121480,
+    "pf_2x": 1.7,
+    "day_t_2x": 2.244
+   },
+   "P3": {
+    "trades": 12,
+    "win": 0.5,
+    "net": -7570,
+    "pf": 0.286,
+    "max_dd": 7571,
+    "worst_month": [
+     "2026-11",
+     -7570
+    ],
+    "worst_day": [
+     "2026-11-04",
+     -5641
+    ],
+    "days": 6,
+    "day_t": -1.078,
+    "net_2x": -8041,
+    "pf_2x": 0.256,
+    "day_t_2x": -1.158
+   },
+   "all": {
+    "trades": 706,
+    "win": 0.6176,
+    "net": 152690,
+    "pf": 1.397,
+    "max_dd": 24758,
+    "worst_month": [
+     "2025-03",
+     -8555
+    ],
+    "worst_day": [
+     "2025-05-12",
+     -8837
+    ],
+    "days": 226,
+    "day_t": 2.338,
+    "net_2x": 127491,
+    "pf_2x": 1.322,
+    "day_t_2x": 1.962,
+    "exit_reasons": {
+     "trail": 334,
+     "time": 204,
+     "stop": 109,
+     "lock": 48,
+     "squareoff": 11
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 169,
+      "win": 0.5917,
+      "net": 60539,
+      "pf": 1.764,
+      "max_dd": 6066,
+      "worst_month": [
+       "2026-11",
+       -3955
+      ],
+      "worst_day": [
+       "2025-06-24",
+       -3386
+      ],
+      "days": 122,
+      "day_t": 2.632,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 159,
+      "win": 0.6667,
+      "net": 27734,
+      "pf": 1.238,
+      "max_dd": 20497,
+      "worst_month": [
+       "2025-05",
+       -5924
+      ],
+      "worst_day": [
+       "2026-01-08",
+       -5726
+      ],
+      "days": 106,
+      "day_t": 0.966,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 175,
+      "win": 0.6,
+      "net": 37020,
+      "pf": 1.407,
+      "max_dd": 14506,
+      "worst_month": [
+       "2025-06",
+       -3733
+      ],
+      "worst_day": [
+       "2025-05-12",
+       -3808
+      ],
+      "days": 114,
+      "day_t": 1.601,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 203,
+      "win": 0.6158,
+      "net": 27398,
+      "pf": 1.279,
+      "max_dd": 12960,
+      "worst_month": [
+       "2025-01",
+       -8203
+      ],
+      "worst_day": [
+       "2025-01-29",
+       -3658
+      ],
+      "days": 133,
+      "day_t": 1.278,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19_NP|X1BE": {
+   "P1": {
+    "trades": 370,
+    "win": 0.6595,
+    "net": 16681,
+    "pf": 1.069,
+    "max_dd": 25748,
+    "worst_month": [
+     "2025-03",
+     -14346
+    ],
+    "worst_day": [
+     "2025-03-24",
+     -10270
+    ],
+    "days": 122,
+    "day_t": 0.414,
+    "net_2x": 345,
+    "pf_2x": 1.001,
+    "day_t_2x": 0.009
+   },
+   "P2": {
+    "trades": 313,
+    "win": 0.7444,
+    "net": 177439,
+    "pf": 2.107,
+    "max_dd": 13346,
+    "worst_month": [
+     "2026-05",
+     -3160
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 98,
+    "day_t": 2.931,
+    "net_2x": 163498,
+    "pf_2x": 1.976,
+    "day_t_2x": 2.713
+   },
+   "P3": {
+    "trades": 12,
+    "win": 0.5,
+    "net": -9371,
+    "pf": 0.302,
+    "max_dd": 10011,
+    "worst_month": [
+     "2026-11",
+     -9371
+    ],
+    "worst_day": [
+     "2026-11-04",
+     -7271
+    ],
+    "days": 6,
+    "day_t": -1.059,
+    "net_2x": -9842,
+    "pf_2x": 0.277,
+    "day_t_2x": -1.125
+   },
+   "all": {
+    "trades": 695,
+    "win": 0.695,
+    "net": 184749,
+    "pf": 1.443,
+    "max_dd": 25748,
+    "worst_month": [
+     "2025-03",
+     -14346
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 226,
+    "day_t": 2.487,
+    "net_2x": 154001,
+    "pf_2x": 1.357,
+    "day_t_2x": 2.082,
+    "exit_reasons": {
+     "trail": 404,
+     "time": 159,
+     "lock": 60,
+     "stop": 42,
+     "squareoff": 30
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 165,
+      "win": 0.6727,
+      "net": 69400,
+      "pf": 1.843,
+      "max_dd": 9912,
+      "worst_month": [
+       "2025-03",
+       -6584
+      ],
+      "worst_day": [
+       "2026-02-03",
+       -4871
+      ],
+      "days": 122,
+      "day_t": 2.883,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 158,
+      "win": 0.7532,
+      "net": 51372,
+      "pf": 1.437,
+      "max_dd": 16526,
+      "worst_month": [
+       "2025-04",
+       -5124
+      ],
+      "worst_day": [
+       "2025-12-09",
+       -8468
+      ],
+      "days": 106,
+      "day_t": 1.587,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 171,
+      "win": 0.6959,
+      "net": 44107,
+      "pf": 1.432,
+      "max_dd": 20235,
+      "worst_month": [
+       "2025-01",
+       -9429
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -7681
+      ],
+      "days": 114,
+      "day_t": 1.657,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 201,
+      "win": 0.6667,
+      "net": 19870,
+      "pf": 1.173,
+      "max_dd": 20379,
+      "worst_month": [
+       "2025-01",
+       -9033
+      ],
+      "worst_day": [
+       "2025-01-01",
+       -4826
+      ],
+      "days": 133,
+      "day_t": 0.802,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19FK_NP|APP": {
+   "P1": {
+    "trades": 288,
+    "win": 0.6458,
+    "net": 51105,
+    "pf": 1.379,
+    "max_dd": 14693,
+    "worst_month": [
+     "2025-03",
+     -5024
+    ],
+    "worst_day": [
+     "2025-05-12",
+     -5383
+    ],
+    "days": 103,
+    "day_t": 1.977,
+    "net_2x": 41620,
+    "pf_2x": 1.303,
+    "day_t_2x": 1.626
+   },
+   "P2": {
+    "trades": 205,
+    "win": 0.5902,
+    "net": 71016,
+    "pf": 1.62,
+    "max_dd": 13648,
+    "worst_month": [
+     "2026-05",
+     -9654
+    ],
+    "worst_day": [
+     "2026-05-29",
+     -4533
+    ],
+    "days": 73,
+    "day_t": 1.791,
+    "net_2x": 63755,
+    "pf_2x": 1.544,
+    "day_t_2x": 1.629
+   },
+   "P3": {
+    "trades": 5,
+    "win": 0.2,
+    "net": -7232,
+    "pf": 0.016,
+    "max_dd": 7232,
+    "worst_month": [
+     "2026-11",
+     -7232
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -2974
+    ],
+    "days": 4,
+    "day_t": -2.774,
+    "net_2x": -7439,
+    "pf_2x": 0.009,
+    "day_t_2x": -2.909
+   },
+   "all": {
+    "trades": 498,
+    "win": 0.6185,
+    "net": 114889,
+    "pf": 1.448,
+    "max_dd": 14693,
+    "worst_month": [
+     "2026-05",
+     -9654
+    ],
+    "worst_day": [
+     "2025-05-12",
+     -5383
+    ],
+    "days": 180,
+    "day_t": 2.415,
+    "net_2x": 97936,
+    "pf_2x": 1.373,
+    "day_t_2x": 2.083,
+    "exit_reasons": {
+     "step_lock": 264,
+     "time": 139,
+     "stop": 64,
+     "lock": 18,
+     "squareoff": 13
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 131,
+      "win": 0.5649,
+      "net": 45119,
+      "pf": 1.667,
+      "max_dd": 6438,
+      "worst_month": [
+       "2026-03",
+       -3804
+      ],
+      "worst_day": [
+       "2025-03-06",
+       -3329
+      ],
+      "days": 100,
+      "day_t": 2.131,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 122,
+      "win": 0.6557,
+      "net": 5795,
+      "pf": 1.068,
+      "max_dd": 13978,
+      "worst_month": [
+       "2025-02",
+       -6278
+      ],
+      "worst_day": [
+       "2026-01-08",
+       -5726
+      ],
+      "days": 83,
+      "day_t": 0.252,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 127,
+      "win": 0.5906,
+      "net": 25755,
+      "pf": 1.4,
+      "max_dd": 6010,
+      "worst_month": [
+       "2025-02",
+       -1673
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -2825
+      ],
+      "days": 88,
+      "day_t": 1.592,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 118,
+      "win": 0.6695,
+      "net": 38220,
+      "pf": 1.958,
+      "max_dd": 4314,
+      "worst_month": [
+       "2026-05",
+       -4250
+      ],
+      "worst_day": [
+       "2026-02-20",
+       -2146
+      ],
+      "days": 78,
+      "day_t": 2.694,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19FK_NP|X1": {
+   "P1": {
+    "trades": 279,
+    "win": 0.6918,
+    "net": 92640,
+    "pf": 1.601,
+    "max_dd": 14832,
+    "worst_month": [
+     "2025-03",
+     -9617
+    ],
+    "worst_day": [
+     "2025-12-09",
+     -8468
+    ],
+    "days": 103,
+    "day_t": 2.6,
+    "net_2x": 78942,
+    "pf_2x": 1.495,
+    "day_t_2x": 2.22
+   },
+   "P2": {
+    "trades": 199,
+    "win": 0.7387,
+    "net": 152942,
+    "pf": 2.55,
+    "max_dd": 11130,
+    "worst_month": [
+     "2026-05",
+     -6168
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 73,
+    "day_t": 2.73,
+    "net_2x": 142332,
+    "pf_2x": 2.357,
+    "day_t_2x": 2.551
+   },
+   "P3": {
+    "trades": 5,
+    "win": 0.2,
+    "net": -8399,
+    "pf": 0.014,
+    "max_dd": 8399,
+    "worst_month": [
+     "2026-11",
+     -8399
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -3333
+    ],
+    "days": 4,
+    "day_t": -2.843,
+    "net_2x": -8600,
+    "pf_2x": 0.007,
+    "day_t_2x": -2.967
+   },
+   "all": {
+    "trades": 483,
+    "win": 0.706,
+    "net": 237183,
+    "pf": 1.908,
+    "max_dd": 14832,
+    "worst_month": [
+     "2025-03",
+     -9617
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 180,
+    "day_t": 3.539,
+    "net_2x": 212674,
+    "pf_2x": 1.779,
+    "day_t_2x": 3.185,
+    "exit_reasons": {
+     "trail": 317,
+     "time": 122,
+     "squareoff": 25,
+     "stop": 19
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 130,
+      "win": 0.6385,
+      "net": 40567,
+      "pf": 1.502,
+      "max_dd": 13088,
+      "worst_month": [
+       "2025-03",
+       -6584
+      ],
+      "worst_day": [
+       "2026-02-03",
+       -4871
+      ],
+      "days": 100,
+      "day_t": 1.728,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 118,
+      "win": 0.8136,
+      "net": 70867,
+      "pf": 2.096,
+      "max_dd": 11101,
+      "worst_month": [
+       "2026-11",
+       -5691
+      ],
+      "worst_day": [
+       "2025-12-09",
+       -8468
+      ],
+      "days": 83,
+      "day_t": 2.692,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 121,
+      "win": 0.7025,
+      "net": 63031,
+      "pf": 1.952,
+      "max_dd": 7681,
+      "worst_month": [
+       "2026-05",
+       -3936
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -7681
+      ],
+      "days": 88,
+      "day_t": 2.692,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 114,
+      "win": 0.6754,
+      "net": 62718,
+      "pf": 2.263,
+      "max_dd": 5562,
+      "worst_month": [
+       "2026-05",
+       -3825
+      ],
+      "worst_day": [
+       "2025-01-01",
+       -3121
+      ],
+      "days": 78,
+      "day_t": 3.056,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19FK_NP|X4": {
+   "P1": {
+    "trades": 253,
+    "win": 0.4901,
+    "net": 82383,
+    "pf": 1.461,
+    "max_dd": 16877,
+    "worst_month": [
+     "2025-03",
+     -10426
+    ],
+    "worst_day": [
+     "2025-12-09",
+     -9957
+    ],
+    "days": 103,
+    "day_t": 1.93,
+    "net_2x": 76194,
+    "pf_2x": 1.419,
+    "day_t_2x": 1.794
+   },
+   "P2": {
+    "trades": 187,
+    "win": 0.4866,
+    "net": 91916,
+    "pf": 1.758,
+    "max_dd": 14786,
+    "worst_month": [
+     "2026-01",
+     -10437
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -6710
+    ],
+    "days": 73,
+    "day_t": 1.636,
+    "net_2x": 86680,
+    "pf_2x": 1.7,
+    "day_t_2x": 1.55
+   },
+   "P3": {
+    "trades": 5,
+    "win": 0.2,
+    "net": -5875,
+    "pf": 0.152,
+    "max_dd": 5875,
+    "worst_month": [
+     "2026-11",
+     -5875
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -2532
+    ],
+    "days": 4,
+    "day_t": -1.785,
+    "net_2x": -6062,
+    "pf_2x": 0.144,
+    "day_t_2x": -1.862
+   },
+   "all": {
+    "trades": 445,
+    "win": 0.4854,
+    "net": 168423,
+    "pf": 1.549,
+    "max_dd": 24858,
+    "worst_month": [
+     "2026-01",
+     -10437
+    ],
+    "worst_day": [
+     "2025-12-09",
+     -9957
+    ],
+    "days": 180,
+    "day_t": 2.386,
+    "net_2x": 156813,
+    "pf_2x": 1.502,
+    "day_t_2x": 2.231,
+    "exit_reasons": {
+     "time": 416,
+     "squareoff": 28,
+     "stop": 1
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 125,
+      "win": 0.512,
+      "net": 44881,
+      "pf": 1.609,
+      "max_dd": 8880,
+      "worst_month": [
+       "2025-03",
+       -5862
+      ],
+      "worst_day": [
+       "2025-03-06",
+       -4306
+      ],
+      "days": 100,
+      "day_t": 1.806,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 108,
+      "win": 0.463,
+      "net": 42453,
+      "pf": 1.393,
+      "max_dd": 24123,
+      "worst_month": [
+       "2026-01",
+       -11063
+      ],
+      "worst_day": [
+       "2025-12-09",
+       -9957
+      ],
+      "days": 83,
+      "day_t": 1.247,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 111,
+      "win": 0.4414,
+      "net": 22714,
+      "pf": 1.277,
+      "max_dd": 14017,
+      "worst_month": [
+       "2025-05",
+       -8952
+      ],
+      "worst_day": [
+       "2025-01-21",
+       -9220
+      ],
+      "days": 88,
+      "day_t": 0.892,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 101,
+      "win": 0.5248,
+      "net": 58375,
+      "pf": 2.353,
+      "max_dd": 5814,
+      "worst_month": [
+       "2026-05",
+       -3372
+      ],
+      "worst_day": [
+       "2025-03-06",
+       -3368
+      ],
+      "days": 78,
+      "day_t": 2.767,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19FK_NP|HYB": {
+   "P1": {
+    "trades": 283,
+    "win": 0.6431,
+    "net": 71423,
+    "pf": 1.556,
+    "max_dd": 16354,
+    "worst_month": [
+     "2025-03",
+     -5028
+    ],
+    "worst_day": [
+     "2025-05-12",
+     -6987
+    ],
+    "days": 103,
+    "day_t": 2.577,
+    "net_2x": 58755,
+    "pf_2x": 1.438,
+    "day_t_2x": 2.135
+   },
+   "P2": {
+    "trades": 201,
+    "win": 0.6169,
+    "net": 107636,
+    "pf": 2.005,
+    "max_dd": 13825,
+    "worst_month": [
+     "2026-05",
+     -9831
+    ],
+    "worst_day": [
+     "2026-05-29",
+     -4533
+    ],
+    "days": 73,
+    "day_t": 2.206,
+    "net_2x": 101659,
+    "pf_2x": 1.924,
+    "day_t_2x": 2.094
+   },
+   "P3": {
+    "trades": 5,
+    "win": 0.2,
+    "net": -7232,
+    "pf": 0.016,
+    "max_dd": 7232,
+    "worst_month": [
+     "2026-11",
+     -7232
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -2974
+    ],
+    "days": 4,
+    "day_t": -2.774,
+    "net_2x": -7439,
+    "pf_2x": 0.009,
+    "day_t_2x": -2.909
+   },
+   "all": {
+    "trades": 489,
+    "win": 0.6278,
+    "net": 171828,
+    "pf": 1.707,
+    "max_dd": 16354,
+    "worst_month": [
+     "2026-05",
+     -9831
+    ],
+    "worst_day": [
+     "2025-05-12",
+     -6987
+    ],
+    "days": 180,
+    "day_t": 3.043,
+    "net_2x": 152975,
+    "pf_2x": 1.608,
+    "day_t_2x": 2.723,
+    "exit_reasons": {
+     "trail": 238,
+     "time": 145,
+     "stop": 62,
+     "lock": 32,
+     "squareoff": 12
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 131,
+      "win": 0.5573,
+      "net": 42557,
+      "pf": 1.618,
+      "max_dd": 6438,
+      "worst_month": [
+       "2026-03",
+       -3804
+      ],
+      "worst_day": [
+       "2025-03-06",
+       -3329
+      ],
+      "days": 100,
+      "day_t": 2.014,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 118,
+      "win": 0.7119,
+      "net": 44983,
+      "pf": 1.649,
+      "max_dd": 8749,
+      "worst_month": [
+       "2026-11",
+       -5368
+      ],
+      "worst_day": [
+       "2026-01-08",
+       -5726
+      ],
+      "days": 83,
+      "day_t": 1.896,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 123,
+      "win": 0.5854,
+      "net": 34256,
+      "pf": 1.535,
+      "max_dd": 6761,
+      "worst_month": [
+       "2025-02",
+       -2394
+      ],
+      "worst_day": [
+       "2025-05-12",
+       -3808
+      ],
+      "days": 88,
+      "day_t": 1.623,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 117,
+      "win": 0.6667,
+      "net": 50032,
+      "pf": 2.229,
+      "max_dd": 4678,
+      "worst_month": [
+       "2026-05",
+       -4250
+      ],
+      "worst_day": [
+       "2026-02-20",
+       -2146
+      ],
+      "days": 78,
+      "day_t": 2.814,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "R72:PR19FK_NP|X1BE": {
+   "P1": {
+    "trades": 280,
+    "win": 0.7143,
+    "net": 74525,
+    "pf": 1.502,
+    "max_dd": 15392,
+    "worst_month": [
+     "2025-03",
+     -8852
+    ],
+    "worst_day": [
+     "2025-12-09",
+     -8468
+    ],
+    "days": 103,
+    "day_t": 2.236,
+    "net_2x": 60768,
+    "pf_2x": 1.393,
+    "day_t_2x": 1.826
+   },
+   "P2": {
+    "trades": 200,
+    "win": 0.745,
+    "net": 145290,
+    "pf": 2.471,
+    "max_dd": 11130,
+    "worst_month": [
+     "2026-05",
+     -6276
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 73,
+    "day_t": 2.648,
+    "net_2x": 134614,
+    "pf_2x": 2.28,
+    "day_t_2x": 2.462
+   },
+   "P3": {
+    "trades": 5,
+    "win": 0.2,
+    "net": -8399,
+    "pf": 0.014,
+    "max_dd": 8399,
+    "worst_month": [
+     "2026-11",
+     -8399
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -3333
+    ],
+    "days": 4,
+    "day_t": -2.843,
+    "net_2x": -8600,
+    "pf_2x": 0.007,
+    "day_t_2x": -2.967
+   },
+   "all": {
+    "trades": 485,
+    "win": 0.7216,
+    "net": 211416,
+    "pf": 1.826,
+    "max_dd": 15392,
+    "worst_month": [
+     "2025-03",
+     -8852
+    ],
+    "worst_day": [
+     "2026-05-13",
+     -10427
+    ],
+    "days": 180,
+    "day_t": 3.258,
+    "net_2x": 186782,
+    "pf_2x": 1.696,
+    "day_t_2x": 2.888,
+    "exit_reasons": {
+     "trail": 296,
+     "time": 102,
+     "lock": 43,
+     "squareoff": 23,
+     "stop": 21
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 130,
+      "win": 0.6462,
+      "net": 42883,
+      "pf": 1.547,
+      "max_dd": 12353,
+      "worst_month": [
+       "2025-03",
+       -6584
+      ],
+      "worst_day": [
+       "2026-02-03",
+       -4871
+      ],
+      "days": 100,
+      "day_t": 1.84,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 118,
+      "win": 0.8136,
+      "net": 70867,
+      "pf": 2.096,
+      "max_dd": 11101,
+      "worst_month": [
+       "2026-11",
+       -5691
+      ],
+      "worst_day": [
+       "2025-12-09",
+       -8468
+      ],
+      "days": 83,
+      "day_t": 2.692,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 121,
+      "win": 0.719,
+      "net": 51688,
+      "pf": 1.797,
+      "max_dd": 7681,
+      "worst_month": [
+       "2026-05",
+       -3936
+      ],
+      "worst_day": [
+       "2026-05-13",
+       -7681
+      ],
+      "days": 88,
+      "day_t": 2.27,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 116,
+      "win": 0.7155,
+      "net": 45979,
+      "pf": 1.962,
+      "max_dd": 10410,
+      "worst_month": [
+       "2025-01",
+       -6512
+      ],
+      "worst_day": [
+       "2025-01-10",
+       -3224
+      ],
+      "days": 78,
+      "day_t": 2.409,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:APP|APP": {
+   "P1": {
+    "trades": 695,
+    "win": 0.5209,
+    "net": 132029,
+    "pf": 1.449,
+    "max_dd": 25771,
+    "worst_month": [
+     "2025-09",
+     -9714
+    ],
+    "worst_day": [
+     "2025-09-08",
+     -6363
+    ],
+    "days": 230,
+    "day_t": 2.116,
+    "net_2x": 108225,
+    "pf_2x": 1.349,
+    "day_t_2x": 1.742
+   },
+   "P2": {
+    "trades": 588,
+    "win": 0.4507,
+    "net": 93968,
+    "pf": 1.302,
+    "max_dd": 60281,
+    "worst_month": [
+     "2026-04",
+     -32670
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -9918
+    ],
+    "days": 176,
+    "day_t": 1.267,
+    "net_2x": 73222,
+    "pf_2x": 1.225,
+    "day_t_2x": 0.99
+   },
+   "P3": {
+    "trades": 13,
+    "win": 0.5385,
+    "net": 2562,
+    "pf": 1.331,
+    "max_dd": 1916,
+    "worst_month": [
+     "2026-11",
+     2562
+    ],
+    "worst_day": [
+     "2026-11-06",
+     -1916
+    ],
+    "days": 6,
+    "day_t": 0.578,
+    "net_2x": 2038,
+    "pf_2x": 1.252,
+    "day_t_2x": 0.457
+   },
+   "all": {
+    "trades": 1296,
+    "win": 0.4892,
+    "net": 228558,
+    "pf": 1.373,
+    "max_dd": 60281,
+    "worst_month": [
+     "2026-04",
+     -32670
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -9918
+    ],
+    "days": 412,
+    "day_t": 2.359,
+    "net_2x": 183484,
+    "pf_2x": 1.285,
+    "day_t_2x": 1.9,
+    "exit_reasons": {
+     "index_exit": 747,
+     "time": 245,
+     "step_lock": 155,
+     "lock": 97,
+     "stop": 27,
+     "squareoff": 23,
+     "missing_price": 2
+    },
+    "by_index": {
+     "BANKNIFTY": {
+      "trades": 489,
+      "win": 0.4908,
+      "net": 95347,
+      "pf": 1.422,
+      "max_dd": 26607,
+      "worst_month": [
+       "2026-10",
+       -13637
+      ],
+      "worst_day": [
+       "2026-04-15",
+       -6910
+      ],
+      "days": 296,
+      "day_t": 1.931,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "FINNIFTY": {
+      "trades": 373,
+      "win": 0.4558,
+      "net": 94517,
+      "pf": 1.644,
+      "max_dd": 10749,
+      "worst_month": [
+       "2025-12",
+       -7942
+      ],
+      "worst_day": [
+       "2026-05-08",
+       -4362
+      ],
+      "days": 255,
+      "day_t": 2.346,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 434,
+      "win": 0.5161,
+      "net": 38694,
+      "pf": 1.161,
+      "max_dd": 39341,
+      "worst_month": [
+       "2026-04",
+       -24109
+      ],
+      "worst_day": [
+       "2026-04-23",
+       -6682
+      ],
+      "days": 271,
+      "day_t": 0.7,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:APP|X1": {
+   "P1": {
+    "trades": 671,
+    "win": 0.6617,
+    "net": 91268,
+    "pf": 1.194,
+    "max_dd": 44363,
+    "worst_month": [
+     "2025-12",
+     -25585
+    ],
+    "worst_day": [
+     "2025-02-07",
+     -26028
+    ],
+    "days": 230,
+    "day_t": 1.396,
+    "net_2x": 70038,
+    "pf_2x": 1.147,
+    "day_t_2x": 1.075
+   },
+   "P2": {
+    "trades": 571,
+    "win": 0.634,
+    "net": 61435,
+    "pf": 1.148,
+    "max_dd": 57573,
+    "worst_month": [
+     "2026-06",
+     -23275
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -16379
+    ],
+    "days": 176,
+    "day_t": 0.827,
+    "net_2x": 35687,
+    "pf_2x": 1.084,
+    "day_t_2x": 0.493
+   },
+   "P3": {
+    "trades": 12,
+    "win": 0.8333,
+    "net": 6943,
+    "pf": 1.926,
+    "max_dd": 1150,
+    "worst_month": [
+     "2026-11",
+     6943
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -1150
+    ],
+    "days": 6,
+    "day_t": 2.33,
+    "net_2x": 6366,
+    "pf_2x": 1.84,
+    "day_t_2x": 2.147
+   },
+   "all": {
+    "trades": 1254,
+    "win": 0.6507,
+    "net": 159645,
+    "pf": 1.179,
+    "max_dd": 57573,
+    "worst_month": [
+     "2025-12",
+     -25585
+    ],
+    "worst_day": [
+     "2025-02-07",
+     -26028
+    ],
+    "days": 412,
+    "day_t": 1.614,
+    "net_2x": 112091,
+    "pf_2x": 1.123,
+    "day_t_2x": 1.152,
+    "exit_reasons": {
+     "trail": 779,
+     "time": 448,
+     "stop": 27
+    },
+    "by_index": {
+     "BANKNIFTY": {
+      "trades": 470,
+      "win": 0.6383,
+      "net": 42258,
+      "pf": 1.128,
+      "max_dd": 35778,
+      "worst_month": [
+       "2025-12",
+       -19877
+      ],
+      "worst_day": [
+       "2025-02-07",
+       -17007
+      ],
+      "days": 296,
+      "day_t": 0.883,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "FINNIFTY": {
+      "trades": 355,
+      "win": 0.6169,
+      "net": 21857,
+      "pf": 1.086,
+      "max_dd": 24044,
+      "worst_month": [
+       "2025-02",
+       -12630
+      ],
+      "worst_day": [
+       "2025-02-07",
+       -9022
+      ],
+      "days": 255,
+      "day_t": 0.561,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 429,
+      "win": 0.6923,
+      "net": 95531,
+      "pf": 1.309,
+      "max_dd": 48666,
+      "worst_month": [
+       "2026-04",
+       -20435
+      ],
+      "worst_day": [
+       "2026-02-04",
+       -10652
+      ],
+      "days": 271,
+      "day_t": 1.715,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:APP|X4": {
+   "P1": {
+    "trades": 654,
+    "win": 0.5229,
+    "net": 195201,
+    "pf": 1.42,
+    "max_dd": 29651,
+    "worst_month": [
+     "2025-12",
+     -22415
+    ],
+    "worst_day": [
+     "2025-02-07",
+     -16318
+    ],
+    "days": 230,
+    "day_t": 2.523,
+    "net_2x": 174863,
+    "pf_2x": 1.369,
+    "day_t_2x": 2.269
+   },
+   "P2": {
+    "trades": 553,
+    "win": 0.4973,
+    "net": 209481,
+    "pf": 1.567,
+    "max_dd": 29499,
+    "worst_month": [
+     "2026-04",
+     -4819
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -18291
+    ],
+    "days": 176,
+    "day_t": 2.396,
+    "net_2x": 191375,
+    "pf_2x": 1.506,
+    "day_t_2x": 2.194
+   },
+   "P3": {
+    "trades": 11,
+    "win": 0.5455,
+    "net": 2152,
+    "pf": 1.281,
+    "max_dd": 3636,
+    "worst_month": [
+     "2026-11",
+     2152
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -3057
+    ],
+    "days": 6,
+    "day_t": 0.281,
+    "net_2x": 1790,
+    "pf_2x": 1.229,
+    "day_t_2x": 0.233
+   },
+   "all": {
+    "trades": 1218,
+    "win": 0.5115,
+    "net": 406835,
+    "pf": 1.483,
+    "max_dd": 31963,
+    "worst_month": [
+     "2025-12",
+     -22415
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -18291
+    ],
+    "days": 412,
+    "day_t": 3.482,
+    "net_2x": 368028,
+    "pf_2x": 1.428,
+    "day_t_2x": 3.159,
+    "exit_reasons": {
+     "time": 1216,
+     "stop": 2
+    },
+    "by_index": {
+     "BANKNIFTY": {
+      "trades": 460,
+      "win": 0.4935,
+      "net": 129985,
+      "pf": 1.45,
+      "max_dd": 20333,
+      "worst_month": [
+       "2025-12",
+       -11421
+      ],
+      "worst_day": [
+       "2025-12-11",
+       -8675
+      ],
+      "days": 296,
+      "day_t": 2.603,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "FINNIFTY": {
+      "trades": 348,
+      "win": 0.5489,
+      "net": 157159,
+      "pf": 1.763,
+      "max_dd": 16948,
+      "worst_month": [
+       "2025-12",
+       -15618
+      ],
+      "worst_day": [
+       "2025-02-07",
+       -8012
+      ],
+      "days": 255,
+      "day_t": 3.42,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 410,
+      "win": 0.5,
+      "net": 119691,
+      "pf": 1.345,
+      "max_dd": 23202,
+      "worst_month": [
+       "2026-10",
+       -12427
+      ],
+      "worst_day": [
+       "2026-01-09",
+       -12484
+      ],
+      "days": 271,
+      "day_t": 1.806,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:APP|HYB": {
+   "P1": {
+    "trades": 696,
+    "win": 0.5244,
+    "net": 64733,
+    "pf": 1.207,
+    "max_dd": 22727,
+    "worst_month": [
+     "2025-03",
+     -14874
+    ],
+    "worst_day": [
+     "2025-09-08",
+     -6363
+    ],
+    "days": 230,
+    "day_t": 1.672,
+    "net_2x": 40014,
+    "pf_2x": 1.124,
+    "day_t_2x": 1.044
+   },
+   "P2": {
+    "trades": 590,
+    "win": 0.4864,
+    "net": 39087,
+    "pf": 1.125,
+    "max_dd": 59178,
+    "worst_month": [
+     "2026-04",
+     -32862
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -9507
+    ],
+    "days": 176,
+    "day_t": 0.684,
+    "net_2x": 17412,
+    "pf_2x": 1.054,
+    "day_t_2x": 0.306
+   },
+   "P3": {
+    "trades": 13,
+    "win": 0.6923,
+    "net": 4195,
+    "pf": 1.589,
+    "max_dd": 1916,
+    "worst_month": [
+     "2026-11",
+     4195
+    ],
+    "worst_day": [
+     "2026-11-06",
+     -1916
+    ],
+    "days": 6,
+    "day_t": 1.054,
+    "net_2x": 3684,
+    "pf_2x": 1.507,
+    "day_t_2x": 0.928
+   },
+   "all": {
+    "trades": 1299,
+    "win": 0.5089,
+    "net": 108014,
+    "pf": 1.171,
+    "max_dd": 59178,
+    "worst_month": [
+     "2026-04",
+     -32862
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -9507
+    ],
+    "days": 412,
+    "day_t": 1.564,
+    "net_2x": 61110,
+    "pf_2x": 1.094,
+    "day_t_2x": 0.891,
+    "exit_reasons": {
+     "index_exit": 673,
+     "trail": 355,
+     "time": 227,
+     "stop": 29,
+     "lock": 13,
+     "missing_price": 1,
+     "squareoff": 1
+    },
+    "by_index": {
+     "BANKNIFTY": {
+      "trades": 489,
+      "win": 0.4847,
+      "net": 21927,
+      "pf": 1.093,
+      "max_dd": 28170,
+      "worst_month": [
+       "2026-04",
+       -10437
+      ],
+      "worst_day": [
+       "2026-04-15",
+       -6910
+      ],
+      "days": 296,
+      "day_t": 0.729,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "FINNIFTY": {
+      "trades": 374,
+      "win": 0.508,
+      "net": 44236,
+      "pf": 1.3,
+      "max_dd": 14490,
+      "worst_month": [
+       "2025-12",
+       -6232
+      ],
+      "worst_day": [
+       "2026-05-08",
+       -4362
+      ],
+      "days": 255,
+      "day_t": 1.806,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 436,
+      "win": 0.5367,
+      "net": 41851,
+      "pf": 1.168,
+      "max_dd": 39802,
+      "worst_month": [
+       "2026-04",
+       -26239
+      ],
+      "worst_day": [
+       "2026-04-23",
+       -6682
+      ],
+      "days": 271,
+      "day_t": 0.837,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:APP|X1BE": {
+   "P1": {
+    "trades": 671,
+    "win": 0.6647,
+    "net": 86505,
+    "pf": 1.186,
+    "max_dd": 40987,
+    "worst_month": [
+     "2025-12",
+     -25456
+    ],
+    "worst_day": [
+     "2025-02-07",
+     -26028
+    ],
+    "days": 230,
+    "day_t": 1.333,
+    "net_2x": 65242,
+    "pf_2x": 1.138,
+    "day_t_2x": 1.009
+   },
+   "P2": {
+    "trades": 571,
+    "win": 0.6392,
+    "net": 64580,
+    "pf": 1.158,
+    "max_dd": 58737,
+    "worst_month": [
+     "2026-06",
+     -23275
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -16379
+    ],
+    "days": 176,
+    "day_t": 0.871,
+    "net_2x": 38815,
+    "pf_2x": 1.093,
+    "day_t_2x": 0.537
+   },
+   "P3": {
+    "trades": 12,
+    "win": 0.8333,
+    "net": 6943,
+    "pf": 1.926,
+    "max_dd": 1150,
+    "worst_month": [
+     "2026-11",
+     6943
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -1150
+    ],
+    "days": 6,
+    "day_t": 2.33,
+    "net_2x": 6366,
+    "pf_2x": 1.84,
+    "day_t_2x": 2.147
+   },
+   "all": {
+    "trades": 1254,
+    "win": 0.6547,
+    "net": 158028,
+    "pf": 1.179,
+    "max_dd": 58737,
+    "worst_month": [
+     "2025-12",
+     -25456
+    ],
+    "worst_day": [
+     "2025-02-07",
+     -26028
+    ],
+    "days": 412,
+    "day_t": 1.605,
+    "net_2x": 110422,
+    "pf_2x": 1.123,
+    "day_t_2x": 1.14,
+    "exit_reasons": {
+     "trail": 770,
+     "time": 441,
+     "stop": 26,
+     "lock": 17
+    },
+    "by_index": {
+     "BANKNIFTY": {
+      "trades": 470,
+      "win": 0.6404,
+      "net": 37117,
+      "pf": 1.113,
+      "max_dd": 35778,
+      "worst_month": [
+       "2025-12",
+       -19749
+      ],
+      "worst_day": [
+       "2025-02-07",
+       -17007
+      ],
+      "days": 296,
+      "day_t": 0.781,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "FINNIFTY": {
+      "trades": 355,
+      "win": 0.6225,
+      "net": 28600,
+      "pf": 1.116,
+      "max_dd": 19725,
+      "worst_month": [
+       "2025-02",
+       -12630
+      ],
+      "worst_day": [
+       "2025-02-07",
+       -9022
+      ],
+      "days": 255,
+      "day_t": 0.744,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 429,
+      "win": 0.697,
+      "net": 92310,
+      "pf": 1.301,
+      "max_dd": 48666,
+      "worst_month": [
+       "2026-04",
+       -20435
+      ],
+      "worst_day": [
+       "2026-02-04",
+       -10652
+      ],
+      "days": 271,
+      "day_t": 1.663,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:EXBN8|APP": {
+   "P1": {
+    "trades": 801,
+    "win": 0.5318,
+    "net": 104292,
+    "pf": 1.32,
+    "max_dd": 38639,
+    "worst_month": [
+     "2025-03",
+     -11840
+    ],
+    "worst_day": [
+     "2025-03-28",
+     -8184
+    ],
+    "days": 234,
+    "day_t": 1.322,
+    "net_2x": 80690,
+    "pf_2x": 1.235,
+    "day_t_2x": 1.027
+   },
+   "P2": {
+    "trades": 654,
+    "win": 0.448,
+    "net": 62583,
+    "pf": 1.194,
+    "max_dd": 54627,
+    "worst_month": [
+     "2026-04",
+     -27881
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -9711
+    ],
+    "days": 181,
+    "day_t": 0.947,
+    "net_2x": 42849,
+    "pf_2x": 1.127,
+    "day_t_2x": 0.652
+   },
+   "P3": {
+    "trades": 17,
+    "win": 0.5294,
+    "net": -4758,
+    "pf": 0.529,
+    "max_dd": 4760,
+    "worst_month": [
+     "2026-11",
+     -4758
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -1970
+    ],
+    "days": 6,
+    "day_t": -2.673,
+    "net_2x": -5319,
+    "pf_2x": 0.494,
+    "day_t_2x": -2.879
+   },
+   "all": {
+    "trades": 1472,
+    "win": 0.4946,
+    "net": 162117,
+    "pf": 1.246,
+    "max_dd": 54627,
+    "worst_month": [
+     "2026-04",
+     -27881
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -9711
+    ],
+    "days": 421,
+    "day_t": 1.576,
+    "net_2x": 118221,
+    "pf_2x": 1.171,
+    "day_t_2x": 1.155,
+    "exit_reasons": {
+     "index_exit": 759,
+     "time": 274,
+     "lock": 214,
+     "step_lock": 125,
+     "stop": 67,
+     "squareoff": 30,
+     "missing_price": 3
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 373,
+      "win": 0.4558,
+      "net": 94517,
+      "pf": 1.644,
+      "max_dd": 10749,
+      "worst_month": [
+       "2025-12",
+       -7942
+      ],
+      "worst_day": [
+       "2026-05-08",
+       -4362
+      ],
+      "days": 255,
+      "day_t": 2.346,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 434,
+      "win": 0.5161,
+      "net": 38694,
+      "pf": 1.161,
+      "max_dd": 39341,
+      "worst_month": [
+       "2026-04",
+       -24109
+      ],
+      "worst_day": [
+       "2026-04-23",
+       -6682
+      ],
+      "days": 271,
+      "day_t": 0.7,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 344,
+      "win": 0.5087,
+      "net": 8923,
+      "pf": 1.059,
+      "max_dd": 24160,
+      "worst_month": [
+       "2025-04",
+       -9105
+      ],
+      "worst_day": [
+       "2025-01-27",
+       -4627
+      ],
+      "days": 215,
+      "day_t": 0.207,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 321,
+      "win": 0.4953,
+      "net": 19982,
+      "pf": 1.165,
+      "max_dd": 24160,
+      "worst_month": [
+       "2026-04",
+       -8151
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -3933
+      ],
+      "days": 208,
+      "day_t": 0.554,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:EXBN8|X1": {
+   "P1": {
+    "trades": 777,
+    "win": 0.6499,
+    "net": 82981,
+    "pf": 1.157,
+    "max_dd": 66752,
+    "worst_month": [
+     "2025-03",
+     -23232
+    ],
+    "worst_day": [
+     "2025-02-17",
+     -16830
+    ],
+    "days": 234,
+    "day_t": 1.21,
+    "net_2x": 56512,
+    "pf_2x": 1.105,
+    "day_t_2x": 0.827
+   },
+   "P2": {
+    "trades": 636,
+    "win": 0.5991,
+    "net": -930,
+    "pf": 0.998,
+    "max_dd": 78755,
+    "worst_month": [
+     "2026-06",
+     -22172
+    ],
+    "worst_day": [
+     "2026-01-28",
+     -16856
+    ],
+    "days": 181,
+    "day_t": -0.011,
+    "net_2x": -23160,
+    "pf_2x": 0.954,
+    "day_t_2x": -0.285
+   },
+   "P3": {
+    "trades": 16,
+    "win": 0.75,
+    "net": 2634,
+    "pf": 1.22,
+    "max_dd": 4641,
+    "worst_month": [
+     "2026-11",
+     2634
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -4641
+    ],
+    "days": 6,
+    "day_t": 0.285,
+    "net_2x": 2052,
+    "pf_2x": 1.17,
+    "day_t_2x": 0.221
+   },
+   "all": {
+    "trades": 1429,
+    "win": 0.6284,
+    "net": 84685,
+    "pf": 1.082,
+    "max_dd": 78755,
+    "worst_month": [
+     "2025-03",
+     -23232
+    ],
+    "worst_day": [
+     "2026-01-28",
+     -16856
+    ],
+    "days": 421,
+    "day_t": 0.781,
+    "net_2x": 35403,
+    "pf_2x": 1.034,
+    "day_t_2x": 0.332,
+    "exit_reasons": {
+     "trail": 838,
+     "time": 501,
+     "stop": 90
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 355,
+      "win": 0.6169,
+      "net": 21857,
+      "pf": 1.086,
+      "max_dd": 24044,
+      "worst_month": [
+       "2025-02",
+       -12630
+      ],
+      "worst_day": [
+       "2025-02-07",
+       -9022
+      ],
+      "days": 255,
+      "day_t": 0.561,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 429,
+      "win": 0.6923,
+      "net": 95531,
+      "pf": 1.309,
+      "max_dd": 48666,
+      "worst_month": [
+       "2026-04",
+       -20435
+      ],
+      "worst_day": [
+       "2026-02-04",
+       -10652
+      ],
+      "days": 271,
+      "day_t": 1.715,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 329,
+      "win": 0.614,
+      "net": -12016,
+      "pf": 0.953,
+      "max_dd": 34812,
+      "worst_month": [
+       "2026-05",
+       -12145
+      ],
+      "worst_day": [
+       "2026-01-28",
+       -9332
+      ],
+      "days": 215,
+      "day_t": -0.32,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 316,
+      "win": 0.5696,
+      "net": -20685,
+      "pf": 0.903,
+      "max_dd": 37351,
+      "worst_month": [
+       "2024-12",
+       -14542
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -7863
+      ],
+      "days": 208,
+      "day_t": -0.671,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:EXBN8|X4": {
+   "P1": {
+    "trades": 769,
+    "win": 0.498,
+    "net": 166690,
+    "pf": 1.299,
+    "max_dd": 53668,
+    "worst_month": [
+     "2025-12",
+     -15837
+    ],
+    "worst_day": [
+     "2025-02-17",
+     -14559
+    ],
+    "days": 234,
+    "day_t": 1.901,
+    "net_2x": 142573,
+    "pf_2x": 1.249,
+    "day_t_2x": 1.62
+   },
+   "P2": {
+    "trades": 612,
+    "win": 0.4804,
+    "net": 155905,
+    "pf": 1.361,
+    "max_dd": 33102,
+    "worst_month": [
+     "2026-08",
+     -15764
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -18875
+    ],
+    "days": 181,
+    "day_t": 1.741,
+    "net_2x": 138950,
+    "pf_2x": 1.315,
+    "day_t_2x": 1.556
+   },
+   "P3": {
+    "trades": 15,
+    "win": 0.4667,
+    "net": -5192,
+    "pf": 0.621,
+    "max_dd": 10380,
+    "worst_month": [
+     "2026-11",
+     -5192
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -10380
+    ],
+    "days": 6,
+    "day_t": -0.415,
+    "net_2x": -5567,
+    "pf_2x": 0.599,
+    "day_t_2x": -0.443
+   },
+   "all": {
+    "trades": 1396,
+    "win": 0.49,
+    "net": 317403,
+    "pf": 1.316,
+    "max_dd": 53668,
+    "worst_month": [
+     "2025-12",
+     -15837
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -18875
+    ],
+    "days": 421,
+    "day_t": 2.524,
+    "net_2x": 275956,
+    "pf_2x": 1.269,
+    "day_t_2x": 2.193,
+    "exit_reasons": {
+     "time": 1376,
+     "stop": 20
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 348,
+      "win": 0.5489,
+      "net": 157159,
+      "pf": 1.763,
+      "max_dd": 16948,
+      "worst_month": [
+       "2025-12",
+       -15618
+      ],
+      "worst_day": [
+       "2025-02-07",
+       -8012
+      ],
+      "days": 255,
+      "day_t": 3.42,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 410,
+      "win": 0.5,
+      "net": 119691,
+      "pf": 1.345,
+      "max_dd": 23202,
+      "worst_month": [
+       "2026-10",
+       -12427
+      ],
+      "worst_day": [
+       "2026-01-09",
+       -12484
+      ],
+      "days": 271,
+      "day_t": 1.806,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 323,
+      "win": 0.4551,
+      "net": 50095,
+      "pf": 1.201,
+      "max_dd": 28993,
+      "worst_month": [
+       "2026-08",
+       -13376
+      ],
+      "worst_day": [
+       "2025-04-29",
+       -7118
+      ],
+      "days": 215,
+      "day_t": 1.048,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 315,
+      "win": 0.4476,
+      "net": -9541,
+      "pf": 0.953,
+      "max_dd": 39583,
+      "worst_month": [
+       "2024-12",
+       -13681
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -10176
+      ],
+      "days": 208,
+      "day_t": -0.285,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:EXBN8|HYB": {
+   "P1": {
+    "trades": 802,
+    "win": 0.5387,
+    "net": 70988,
+    "pf": 1.207,
+    "max_dd": 36833,
+    "worst_month": [
+     "2025-03",
+     -15057
+    ],
+    "worst_day": [
+     "2025-03-28",
+     -8184
+    ],
+    "days": 234,
+    "day_t": 1.631,
+    "net_2x": 45975,
+    "pf_2x": 1.13,
+    "day_t_2x": 1.067
+   },
+   "P2": {
+    "trades": 656,
+    "win": 0.4817,
+    "net": 19316,
+    "pf": 1.06,
+    "max_dd": 70145,
+    "worst_month": [
+     "2026-04",
+     -37093
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -9225
+    ],
+    "days": 181,
+    "day_t": 0.305,
+    "net_2x": 740,
+    "pf_2x": 1.002,
+    "day_t_2x": 0.012
+   },
+   "P3": {
+    "trades": 17,
+    "win": 0.6471,
+    "net": 5218,
+    "pf": 1.55,
+    "max_dd": 1970,
+    "worst_month": [
+     "2026-11",
+     5218
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -1970
+    ],
+    "days": 6,
+    "day_t": 0.981,
+    "net_2x": 4676,
+    "pf_2x": 1.485,
+    "day_t_2x": 0.873
+   },
+   "all": {
+    "trades": 1475,
+    "win": 0.5146,
+    "net": 95522,
+    "pf": 1.141,
+    "max_dd": 70145,
+    "worst_month": [
+     "2026-04",
+     -37093
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -9225
+    ],
+    "days": 421,
+    "day_t": 1.241,
+    "net_2x": 51391,
+    "pf_2x": 1.074,
+    "day_t_2x": 0.674,
+    "exit_reasons": {
+     "index_exit": 672,
+     "trail": 411,
+     "time": 257,
+     "stop": 70,
+     "lock": 63,
+     "missing_price": 1,
+     "squareoff": 1
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 374,
+      "win": 0.508,
+      "net": 44236,
+      "pf": 1.3,
+      "max_dd": 14490,
+      "worst_month": [
+       "2025-12",
+       -6232
+      ],
+      "worst_day": [
+       "2026-05-08",
+       -4362
+      ],
+      "days": 255,
+      "day_t": 1.806,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 436,
+      "win": 0.5367,
+      "net": 41851,
+      "pf": 1.168,
+      "max_dd": 39802,
+      "worst_month": [
+       "2026-04",
+       -26239
+      ],
+      "worst_day": [
+       "2026-04-23",
+       -6682
+      ],
+      "days": 271,
+      "day_t": 0.837,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 344,
+      "win": 0.5116,
+      "net": 427,
+      "pf": 1.003,
+      "max_dd": 28062,
+      "worst_month": [
+       "2026-05",
+       -10318
+      ],
+      "worst_day": [
+       "2025-01-27",
+       -4627
+      ],
+      "days": 215,
+      "day_t": 0.017,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 321,
+      "win": 0.4953,
+      "net": 9008,
+      "pf": 1.074,
+      "max_dd": 17285,
+      "worst_month": [
+       "2026-04",
+       -6017
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -3933
+      ],
+      "days": 208,
+      "day_t": 0.462,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:EXBN8|X1BE": {
+   "P1": {
+    "trades": 778,
+    "win": 0.671,
+    "net": 76119,
+    "pf": 1.152,
+    "max_dd": 62338,
+    "worst_month": [
+     "2025-03",
+     -24762
+    ],
+    "worst_day": [
+     "2025-02-17",
+     -16830
+    ],
+    "days": 234,
+    "day_t": 1.161,
+    "net_2x": 52410,
+    "pf_2x": 1.103,
+    "day_t_2x": 0.807
+   },
+   "P2": {
+    "trades": 636,
+    "win": 0.6179,
+    "net": 8089,
+    "pf": 1.017,
+    "max_dd": 78909,
+    "worst_month": [
+     "2026-06",
+     -21979
+    ],
+    "worst_day": [
+     "2026-04-23",
+     -16534
+    ],
+    "days": 181,
+    "day_t": 0.099,
+    "net_2x": -14263,
+    "pf_2x": 0.97,
+    "day_t_2x": -0.179
+   },
+   "P3": {
+    "trades": 16,
+    "win": 0.75,
+    "net": 2634,
+    "pf": 1.22,
+    "max_dd": 4641,
+    "worst_month": [
+     "2026-11",
+     2634
+    ],
+    "worst_day": [
+     "2026-11-13",
+     -4641
+    ],
+    "days": 6,
+    "day_t": 0.285,
+    "net_2x": 2052,
+    "pf_2x": 1.17,
+    "day_t_2x": 0.221
+   },
+   "all": {
+    "trades": 1430,
+    "win": 0.6483,
+    "net": 86842,
+    "pf": 1.089,
+    "max_dd": 78909,
+    "worst_month": [
+     "2025-03",
+     -24762
+    ],
+    "worst_day": [
+     "2025-02-17",
+     -16830
+    ],
+    "days": 421,
+    "day_t": 0.825,
+    "net_2x": 40199,
+    "pf_2x": 1.04,
+    "day_t_2x": 0.39,
+    "exit_reasons": {
+     "trail": 805,
+     "time": 466,
+     "lock": 82,
+     "stop": 77
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 355,
+      "win": 0.6225,
+      "net": 28600,
+      "pf": 1.116,
+      "max_dd": 19725,
+      "worst_month": [
+       "2025-02",
+       -12630
+      ],
+      "worst_day": [
+       "2025-02-07",
+       -9022
+      ],
+      "days": 255,
+      "day_t": 0.744,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 429,
+      "win": 0.697,
+      "net": 92310,
+      "pf": 1.301,
+      "max_dd": 48666,
+      "worst_month": [
+       "2026-04",
+       -20435
+      ],
+      "worst_day": [
+       "2026-02-04",
+       -10652
+      ],
+      "days": 271,
+      "day_t": 1.663,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 329,
+      "win": 0.6413,
+      "net": -11972,
+      "pf": 0.949,
+      "max_dd": 34863,
+      "worst_month": [
+       "2026-05",
+       -12145
+      ],
+      "worst_day": [
+       "2026-01-28",
+       -9332
+      ],
+      "days": 215,
+      "day_t": -0.328,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 317,
+      "win": 0.6183,
+      "net": -22096,
+      "pf": 0.883,
+      "max_dd": 35258,
+      "worst_month": [
+       "2024-12",
+       -12488
+      ],
+      "worst_day": [
+       "2025-02-01",
+       -7863
+      ],
+      "days": 208,
+      "day_t": -0.781,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:UP3|APP": {
+   "P1": {
+    "trades": 175,
+    "win": 0.6286,
+    "net": 21633,
+    "pf": 1.4,
+    "max_dd": 6328,
+    "worst_month": [
+     "2024-12",
+     -4888
+    ],
+    "worst_day": [
+     "2024-12-05",
+     -3266
+    ],
+    "days": 93,
+    "day_t": 1.184,
+    "net_2x": 15962,
+    "pf_2x": 1.274,
+    "day_t_2x": 0.877
+   },
+   "P2": {
+    "trades": 174,
+    "win": 0.4943,
+    "net": 54825,
+    "pf": 1.736,
+    "max_dd": 14124,
+    "worst_month": [
+     "2026-08",
+     -10015
+    ],
+    "worst_day": [
+     "2026-01-09",
+     -4803
+    ],
+    "days": 86,
+    "day_t": 1.231,
+    "net_2x": 49599,
+    "pf_2x": 1.636,
+    "day_t_2x": 1.122
+   },
+   "P3": {
+    "trades": 1,
+    "win": 1.0,
+    "net": 876,
+    "pf": null,
+    "max_dd": 0,
+    "worst_month": [
+     "2026-11",
+     876
+    ],
+    "worst_day": [
+     "2026-11-13",
+     876
+    ],
+    "days": 1,
+    "day_t": null,
+    "net_2x": 841,
+    "pf_2x": null,
+    "day_t_2x": null
+   },
+   "all": {
+    "trades": 350,
+    "win": 0.5629,
+    "net": 77333,
+    "pf": 1.601,
+    "max_dd": 14124,
+    "worst_month": [
+     "2026-08",
+     -10015
+    ],
+    "worst_day": [
+     "2026-01-09",
+     -4803
+    ],
+    "days": 180,
+    "day_t": 1.609,
+    "net_2x": 66402,
+    "pf_2x": 1.488,
+    "day_t_2x": 1.391,
+    "exit_reasons": {
+     "index_exit": 174,
+     "lock": 71,
+     "time": 54,
+     "step_lock": 32,
+     "stop": 10,
+     "squareoff": 9
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 72,
+      "win": 0.5,
+      "net": 28212,
+      "pf": 2.244,
+      "max_dd": 5622,
+      "worst_month": [
+       "2026-08",
+       -1347
+      ],
+      "worst_day": [
+       "2026-10-07",
+       -2715
+      ],
+      "days": 61,
+      "day_t": 1.666,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 119,
+      "win": 0.605,
+      "net": 57780,
+      "pf": 2.131,
+      "max_dd": 5693,
+      "worst_month": [
+       "2026-08",
+       -2917
+      ],
+      "worst_day": [
+       "2026-01-09",
+       -4628
+      ],
+      "days": 88,
+      "day_t": 1.426,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 87,
+      "win": 0.5517,
+      "net": -5033,
+      "pf": 0.834,
+      "max_dd": 8778,
+      "worst_month": [
+       "2026-08",
+       -4824
+      ],
+      "worst_day": [
+       "2025-04-08",
+       -2714
+      ],
+      "days": 62,
+      "day_t": -0.521,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 72,
+      "win": 0.5694,
+      "net": -3626,
+      "pf": 0.852,
+      "max_dd": 7992,
+      "worst_month": [
+       "2024-12",
+       -4289
+      ],
+      "worst_day": [
+       "2024-12-05",
+       -3002
+      ],
+      "days": 54,
+      "day_t": -0.417,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:UP3|X1": {
+   "P1": {
+    "trades": 172,
+    "win": 0.7384,
+    "net": 77436,
+    "pf": 1.934,
+    "max_dd": 7646,
+    "worst_month": [
+     "2025-11",
+     -2242
+    ],
+    "worst_day": [
+     "2025-08-12",
+     -5678
+    ],
+    "days": 93,
+    "day_t": 2.847,
+    "net_2x": 72585,
+    "pf_2x": 1.863,
+    "day_t_2x": 2.672
+   },
+   "P2": {
+    "trades": 169,
+    "win": 0.6509,
+    "net": 37760,
+    "pf": 1.363,
+    "max_dd": 18266,
+    "worst_month": [
+     "2026-08",
+     -12873
+    ],
+    "worst_day": [
+     "2026-01-16",
+     -7784
+    ],
+    "days": 86,
+    "day_t": 1.164,
+    "net_2x": 34360,
+    "pf_2x": 1.326,
+    "day_t_2x": 1.064
+   },
+   "P3": {
+    "trades": 1,
+    "win": 1.0,
+    "net": 194,
+    "pf": null,
+    "max_dd": 0,
+    "worst_month": [
+     "2026-11",
+     194
+    ],
+    "worst_day": [
+     "2026-11-13",
+     194
+    ],
+    "days": 1,
+    "day_t": null,
+    "net_2x": 143,
+    "pf_2x": null,
+    "day_t_2x": null
+   },
+   "all": {
+    "trades": 342,
+    "win": 0.6959,
+    "net": 115390,
+    "pf": 1.618,
+    "max_dd": 18266,
+    "worst_month": [
+     "2026-08",
+     -12873
+    ],
+    "worst_day": [
+     "2026-01-16",
+     -7784
+    ],
+    "days": 180,
+    "day_t": 2.728,
+    "net_2x": 107088,
+    "pf_2x": 1.565,
+    "day_t_2x": 2.54,
+    "exit_reasons": {
+     "trail": 228,
+     "time": 104,
+     "stop": 10
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 70,
+      "win": 0.6286,
+      "net": 16205,
+      "pf": 1.368,
+      "max_dd": 12943,
+      "worst_month": [
+       "2026-01",
+       -3631
+      ],
+      "worst_day": [
+       "2025-02-17",
+       -5671
+      ],
+      "days": 61,
+      "day_t": 0.916,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 119,
+      "win": 0.7983,
+      "net": 61040,
+      "pf": 2.058,
+      "max_dd": 8381,
+      "worst_month": [
+       "2026-06",
+       -1234
+      ],
+      "worst_day": [
+       "2026-06-01",
+       -5287
+      ],
+      "days": 88,
+      "day_t": 3.113,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 83,
+      "win": 0.6747,
+      "net": 17773,
+      "pf": 1.355,
+      "max_dd": 10653,
+      "worst_month": [
+       "2026-08",
+       -9332
+      ],
+      "worst_day": [
+       "2025-08-12",
+       -5678
+      ],
+      "days": 62,
+      "day_t": 0.948,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 70,
+      "win": 0.6143,
+      "net": 20372,
+      "pf": 1.581,
+      "max_dd": 6303,
+      "worst_month": [
+       "2024-12",
+       -3910
+      ],
+      "worst_day": [
+       "2025-01-29",
+       -2846
+      ],
+      "days": 54,
+      "day_t": 1.596,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:UP3|X4": {
+   "P1": {
+    "trades": 168,
+    "win": 0.5595,
+    "net": 103418,
+    "pf": 2.047,
+    "max_dd": 9922,
+    "worst_month": [
+     "2024-12",
+     -4544
+    ],
+    "worst_day": [
+     "2024-12-20",
+     -6144
+    ],
+    "days": 93,
+    "day_t": 2.603,
+    "net_2x": 98623,
+    "pf_2x": 1.977,
+    "day_t_2x": 2.489
+   },
+   "P2": {
+    "trades": 166,
+    "win": 0.4699,
+    "net": 38324,
+    "pf": 1.279,
+    "max_dd": 34785,
+    "worst_month": [
+     "2026-02",
+     -19884
+    ],
+    "worst_day": [
+     "2026-02-01",
+     -21097
+    ],
+    "days": 86,
+    "day_t": 0.726,
+    "net_2x": 33762,
+    "pf_2x": 1.242,
+    "day_t_2x": 0.64
+   },
+   "P3": {
+    "trades": 1,
+    "win": 1.0,
+    "net": 478,
+    "pf": null,
+    "max_dd": 0,
+    "worst_month": [
+     "2026-11",
+     478
+    ],
+    "worst_day": [
+     "2026-11-13",
+     478
+    ],
+    "days": 1,
+    "day_t": null,
+    "net_2x": 443,
+    "pf_2x": null,
+    "day_t_2x": null
+   },
+   "all": {
+    "trades": 335,
+    "win": 0.5164,
+    "net": 142219,
+    "pf": 1.602,
+    "max_dd": 34785,
+    "worst_month": [
+     "2026-02",
+     -19884
+    ],
+    "worst_day": [
+     "2026-02-01",
+     -21097
+    ],
+    "days": 180,
+    "day_t": 2.154,
+    "net_2x": 132828,
+    "pf_2x": 1.552,
+    "day_t_2x": 2.015,
+    "exit_reasons": {
+     "time": 330,
+     "stop": 5
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 69,
+      "win": 0.4928,
+      "net": 28393,
+      "pf": 1.662,
+      "max_dd": 9347,
+      "worst_month": [
+       "2025-11",
+       -2556
+      ],
+      "worst_day": [
+       "2026-10-26",
+       -3901
+      ],
+      "days": 61,
+      "day_t": 1.63,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 113,
+      "win": 0.5929,
+      "net": 111817,
+      "pf": 2.351,
+      "max_dd": 13399,
+      "worst_month": [
+       "2025-10",
+       -3295
+      ],
+      "worst_day": [
+       "2026-01-09",
+       -12484
+      ],
+      "days": 88,
+      "day_t": 2.709,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 83,
+      "win": 0.4458,
+      "net": -3920,
+      "pf": 0.944,
+      "max_dd": 29341,
+      "worst_month": [
+       "2026-02",
+       -9641
+      ],
+      "worst_day": [
+       "2026-02-01",
+       -15724
+      ],
+      "days": 62,
+      "day_t": -0.154,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 70,
+      "win": 0.5,
+      "net": 5930,
+      "pf": 1.146,
+      "max_dd": 22118,
+      "worst_month": [
+       "2026-02",
+       -19834
+      ],
+      "worst_day": [
+       "2026-02-01",
+       -16577
+      ],
+      "days": 54,
+      "day_t": 0.278,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:UP3|HYB": {
+   "P1": {
+    "trades": 175,
+    "win": 0.64,
+    "net": 46681,
+    "pf": 1.826,
+    "max_dd": 4072,
+    "worst_month": [
+     "2025-11",
+     1036
+    ],
+    "worst_day": [
+     "2025-01-29",
+     -3010
+    ],
+    "days": 93,
+    "day_t": 3.064,
+    "net_2x": 40839,
+    "pf_2x": 1.697,
+    "day_t_2x": 2.712
+   },
+   "P2": {
+    "trades": 174,
+    "win": 0.5,
+    "net": 28293,
+    "pf": 1.376,
+    "max_dd": 10671,
+    "worst_month": [
+     "2026-08",
+     -8533
+    ],
+    "worst_day": [
+     "2026-01-09",
+     -4803
+    ],
+    "days": 86,
+    "day_t": 1.016,
+    "net_2x": 22742,
+    "pf_2x": 1.293,
+    "day_t_2x": 0.827
+   },
+   "P3": {
+    "trades": 1,
+    "win": 1.0,
+    "net": 876,
+    "pf": null,
+    "max_dd": 0,
+    "worst_month": [
+     "2026-11",
+     876
+    ],
+    "worst_day": [
+     "2026-11-13",
+     876
+    ],
+    "days": 1,
+    "day_t": null,
+    "net_2x": 841,
+    "pf_2x": null,
+    "day_t_2x": null
+   },
+   "all": {
+    "trades": 350,
+    "win": 0.5714,
+    "net": 75850,
+    "pf": 1.576,
+    "max_dd": 10671,
+    "worst_month": [
+     "2026-08",
+     -8533
+    ],
+    "worst_day": [
+     "2026-01-09",
+     -4803
+    ],
+    "days": 180,
+    "day_t": 2.395,
+    "net_2x": 64422,
+    "pf_2x": 1.473,
+    "day_t_2x": 2.059,
+    "exit_reasons": {
+     "index_exit": 152,
+     "trail": 116,
+     "time": 47,
+     "lock": 24,
+     "stop": 10,
+     "squareoff": 1
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 72,
+      "win": 0.5278,
+      "net": 16508,
+      "pf": 1.744,
+      "max_dd": 5622,
+      "worst_month": [
+       "2026-10",
+       -2711
+      ],
+      "worst_day": [
+       "2026-10-07",
+       -2715
+      ],
+      "days": 61,
+      "day_t": 1.309,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 119,
+      "win": 0.6134,
+      "net": 31360,
+      "pf": 1.589,
+      "max_dd": 5693,
+      "worst_month": [
+       "2026-04",
+       -1953
+      ],
+      "worst_day": [
+       "2026-01-09",
+       -4628
+      ],
+      "days": 88,
+      "day_t": 1.869,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 87,
+      "win": 0.5517,
+      "net": 12505,
+      "pf": 1.395,
+      "max_dd": 7273,
+      "worst_month": [
+       "2026-08",
+       -4824
+      ],
+      "worst_day": [
+       "2025-04-08",
+       -2714
+      ],
+      "days": 62,
+      "day_t": 0.978,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 72,
+      "win": 0.5694,
+      "net": 15477,
+      "pf": 1.631,
+      "max_dd": 3895,
+      "worst_month": [
+       "2025-04",
+       -1949
+      ],
+      "worst_day": [
+       "2025-04-25",
+       -1949
+      ],
+      "days": 54,
+      "day_t": 1.505,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:UP3|X1BE": {
+   "P1": {
+    "trades": 172,
+    "win": 0.7733,
+    "net": 77721,
+    "pf": 2.152,
+    "max_dd": 5863,
+    "worst_month": [
+     "2025-11",
+     -2242
+    ],
+    "worst_day": [
+     "2025-02-17",
+     -5671
+    ],
+    "days": 93,
+    "day_t": 3.283,
+    "net_2x": 72831,
+    "pf_2x": 2.058,
+    "day_t_2x": 3.076
+   },
+   "P2": {
+    "trades": 169,
+    "win": 0.6568,
+    "net": 37337,
+    "pf": 1.375,
+    "max_dd": 18266,
+    "worst_month": [
+     "2026-08",
+     -12873
+    ],
+    "worst_day": [
+     "2026-01-16",
+     -7784
+    ],
+    "days": 86,
+    "day_t": 1.211,
+    "net_2x": 33916,
+    "pf_2x": 1.335,
+    "day_t_2x": 1.104
+   },
+   "P3": {
+    "trades": 1,
+    "win": 1.0,
+    "net": 194,
+    "pf": null,
+    "max_dd": 0,
+    "worst_month": [
+     "2026-11",
+     194
+    ],
+    "worst_day": [
+     "2026-11-13",
+     194
+    ],
+    "days": 1,
+    "day_t": null,
+    "net_2x": 143,
+    "pf_2x": null,
+    "day_t_2x": null
+   },
+   "all": {
+    "trades": 342,
+    "win": 0.7164,
+    "net": 115252,
+    "pf": 1.69,
+    "max_dd": 18266,
+    "worst_month": [
+     "2026-08",
+     -12873
+    ],
+    "worst_day": [
+     "2026-01-16",
+     -7784
+    ],
+    "days": 180,
+    "day_t": 2.965,
+    "net_2x": 106889,
+    "pf_2x": 1.628,
+    "day_t_2x": 2.757,
+    "exit_reasons": {
+     "trail": 217,
+     "time": 96,
+     "lock": 24,
+     "stop": 5
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 70,
+      "win": 0.6571,
+      "net": 22797,
+      "pf": 1.61,
+      "max_dd": 12943,
+      "worst_month": [
+       "2026-01",
+       -3631
+      ],
+      "worst_day": [
+       "2025-02-17",
+       -5671
+      ],
+      "days": 61,
+      "day_t": 1.356,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 119,
+      "win": 0.7983,
+      "net": 57575,
+      "pf": 1.998,
+      "max_dd": 8381,
+      "worst_month": [
+       "2026-06",
+       -1234
+      ],
+      "worst_day": [
+       "2026-06-01",
+       -5287
+      ],
+      "days": 88,
+      "day_t": 2.95,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 83,
+      "win": 0.7229,
+      "net": 22890,
+      "pf": 1.594,
+      "max_dd": 10653,
+      "worst_month": [
+       "2026-08",
+       -9332
+      ],
+      "worst_day": [
+       "2026-08-26",
+       -5465
+      ],
+      "days": 62,
+      "day_t": 1.374,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 70,
+      "win": 0.6286,
+      "net": 11990,
+      "pf": 1.358,
+      "max_dd": 7918,
+      "worst_month": [
+       "2024-12",
+       -3910
+      ],
+      "worst_day": [
+       "2025-01-29",
+       -2846
+      ],
+      "days": 54,
+      "day_t": 0.992,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:FK|APP": {
+   "P1": {
+    "trades": 115,
+    "win": 0.6783,
+    "net": 21257,
+    "pf": 1.745,
+    "max_dd": 4973,
+    "worst_month": [
+     "2024-12",
+     -2135
+    ],
+    "worst_day": [
+     "2025-01-21",
+     -1502
+    ],
+    "days": 72,
+    "day_t": 1.464,
+    "net_2x": 17341,
+    "pf_2x": 1.55,
+    "day_t_2x": 1.202
+   },
+   "P2": {
+    "trades": 105,
+    "win": 0.5905,
+    "net": 68238,
+    "pf": 2.817,
+    "max_dd": 8028,
+    "worst_month": [
+     "2026-08",
+     -6033
+    ],
+    "worst_day": [
+     "2026-01-09",
+     -4803
+    ],
+    "days": 56,
+    "day_t": 1.562,
+    "net_2x": 64873,
+    "pf_2x": 2.629,
+    "day_t_2x": 1.494
+   },
+   "P3": {
+    "trades": 0,
+    "win": null,
+    "net": 0,
+    "net_2x": 0,
+    "pf": null,
+    "pf_2x": null,
+    "max_dd": 0,
+    "worst_month": null,
+    "worst_day": null,
+    "days": 0,
+    "day_t": null,
+    "day_t_2x": null
+   },
+   "all": {
+    "trades": 220,
+    "win": 0.6364,
+    "net": 89495,
+    "pf": 2.354,
+    "max_dd": 8028,
+    "worst_month": [
+     "2026-08",
+     -6033
+    ],
+    "worst_day": [
+     "2026-01-09",
+     -4803
+    ],
+    "days": 128,
+    "day_t": 1.941,
+    "net_2x": 82214,
+    "pf_2x": 2.152,
+    "day_t_2x": 1.795,
+    "exit_reasons": {
+     "index_exit": 96,
+     "lock": 56,
+     "time": 29,
+     "step_lock": 28,
+     "squareoff": 7,
+     "stop": 4
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 51,
+      "win": 0.5294,
+      "net": 32807,
+      "pf": 3.34,
+      "max_dd": 4656,
+      "worst_month": [
+       "2026-10",
+       -1342
+      ],
+      "worst_day": [
+       "2026-10-07",
+       -2715
+      ],
+      "days": 43,
+      "day_t": 1.997,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 80,
+      "win": 0.6125,
+      "net": 52167,
+      "pf": 2.756,
+      "max_dd": 7777,
+      "worst_month": [
+       "2026-08",
+       -2917
+      ],
+      "worst_day": [
+       "2026-01-09",
+       -4628
+      ],
+      "days": 61,
+      "day_t": 1.319,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 53,
+      "win": 0.6604,
+      "net": -4145,
+      "pf": 0.721,
+      "max_dd": 4477,
+      "worst_month": [
+       "2026-08",
+       -3116
+      ],
+      "worst_day": [
+       "2026-08-26",
+       -2087
+      ],
+      "days": 40,
+      "day_t": -0.67,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 36,
+      "win": 0.8056,
+      "net": 8665,
+      "pf": 2.157,
+      "max_dd": 2769,
+      "worst_month": [
+       "2025-04",
+       -1949
+      ],
+      "worst_day": [
+       "2025-04-25",
+       -1949
+      ],
+      "days": 30,
+      "day_t": 1.309,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:FK|X1": {
+   "P1": {
+    "trades": 113,
+    "win": 0.7611,
+    "net": 60800,
+    "pf": 2.149,
+    "max_dd": 6740,
+    "worst_month": [
+     "2025-08",
+     -3662
+    ],
+    "worst_day": [
+     "2025-08-12",
+     -5678
+    ],
+    "days": 72,
+    "day_t": 2.67,
+    "net_2x": 58084,
+    "pf_2x": 2.084,
+    "day_t_2x": 2.546
+   },
+   "P2": {
+    "trades": 103,
+    "win": 0.7573,
+    "net": 66647,
+    "pf": 2.514,
+    "max_dd": 9493,
+    "worst_month": [
+     "2026-08",
+     -5330
+    ],
+    "worst_day": [
+     "2026-01-16",
+     -7784
+    ],
+    "days": 56,
+    "day_t": 2.278,
+    "net_2x": 65534,
+    "pf_2x": 2.467,
+    "day_t_2x": 2.259
+   },
+   "P3": {
+    "trades": 0,
+    "win": null,
+    "net": 0,
+    "net_2x": 0,
+    "pf": null,
+    "pf_2x": null,
+    "max_dd": 0,
+    "worst_month": null,
+    "worst_day": null,
+    "days": 0,
+    "day_t": null,
+    "day_t_2x": null
+   },
+   "all": {
+    "trades": 216,
+    "win": 0.7593,
+    "net": 127447,
+    "pf": 2.315,
+    "max_dd": 9493,
+    "worst_month": [
+     "2026-08",
+     -5330
+    ],
+    "worst_day": [
+     "2026-01-16",
+     -7784
+    ],
+    "days": 128,
+    "day_t": 3.448,
+    "net_2x": 123618,
+    "pf_2x": 2.258,
+    "day_t_2x": 3.359,
+    "exit_reasons": {
+     "trail": 155,
+     "time": 55,
+     "stop": 6
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 49,
+      "win": 0.6531,
+      "net": 21989,
+      "pf": 1.795,
+      "max_dd": 5711,
+      "worst_month": [
+       "2026-01",
+       -3631
+      ],
+      "worst_day": [
+       "2025-02-17",
+       -5671
+      ],
+      "days": 43,
+      "day_t": 1.313,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 80,
+      "win": 0.85,
+      "net": 61287,
+      "pf": 3.199,
+      "max_dd": 6550,
+      "worst_month": [
+       "2026-06",
+       -3023
+      ],
+      "worst_day": [
+       "2026-06-01",
+       -6550
+      ],
+      "days": 61,
+      "day_t": 3.703,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 51,
+      "win": 0.7255,
+      "net": 17522,
+      "pf": 1.574,
+      "max_dd": 9043,
+      "worst_month": [
+       "2026-08",
+       -6665
+      ],
+      "worst_day": [
+       "2025-08-12",
+       -5678
+      ],
+      "days": 40,
+      "day_t": 1.099,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 36,
+      "win": 0.75,
+      "net": 26649,
+      "pf": 3.441,
+      "max_dd": 3877,
+      "worst_month": [
+       "2025-06",
+       -3068
+      ],
+      "worst_day": [
+       "2025-06-18",
+       -2868
+      ],
+      "days": 30,
+      "day_t": 2.8,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:FK|X4": {
+   "P1": {
+    "trades": 109,
+    "win": 0.5413,
+    "net": 60710,
+    "pf": 1.788,
+    "max_dd": 10951,
+    "worst_month": [
+     "2024-12",
+     -7034
+    ],
+    "worst_day": [
+     "2024-12-20",
+     -7173
+    ],
+    "days": 72,
+    "day_t": 1.618,
+    "net_2x": 57490,
+    "pf_2x": 1.732,
+    "day_t_2x": 1.536
+   },
+   "P2": {
+    "trades": 101,
+    "win": 0.5644,
+    "net": 45311,
+    "pf": 1.518,
+    "max_dd": 44327,
+    "worst_month": [
+     "2026-02",
+     -19074
+    ],
+    "worst_day": [
+     "2026-02-01",
+     -21053
+    ],
+    "days": 56,
+    "day_t": 0.882,
+    "net_2x": 42484,
+    "pf_2x": 1.48,
+    "day_t_2x": 0.828
+   },
+   "P3": {
+    "trades": 0,
+    "win": null,
+    "net": 0,
+    "net_2x": 0,
+    "pf": null,
+    "pf_2x": null,
+    "max_dd": 0,
+    "worst_month": null,
+    "worst_day": null,
+    "days": 0,
+    "day_t": null,
+    "day_t_2x": null
+   },
+   "all": {
+    "trades": 210,
+    "win": 0.5524,
+    "net": 106021,
+    "pf": 1.645,
+    "max_dd": 44327,
+    "worst_month": [
+     "2026-02",
+     -19074
+    ],
+    "worst_day": [
+     "2026-02-01",
+     -21053
+    ],
+    "days": 128,
+    "day_t": 1.674,
+    "net_2x": 99975,
+    "pf_2x": 1.598,
+    "day_t_2x": 1.58,
+    "exit_reasons": {
+     "time": 206,
+     "stop": 4
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 48,
+      "win": 0.5208,
+      "net": 30001,
+      "pf": 2.141,
+      "max_dd": 4277,
+      "worst_month": [
+       "2026-01",
+       -1876
+      ],
+      "worst_day": [
+       "2024-12-26",
+       -3778
+      ],
+      "days": 43,
+      "day_t": 1.824,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 76,
+      "win": 0.6184,
+      "net": 76307,
+      "pf": 2.361,
+      "max_dd": 13399,
+      "worst_month": [
+       "2026-01",
+       -4965
+      ],
+      "worst_day": [
+       "2026-01-09",
+       -12484
+      ],
+      "days": 61,
+      "day_t": 2.068,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 51,
+      "win": 0.4118,
+      "net": -8014,
+      "pf": 0.859,
+      "max_dd": 27660,
+      "worst_month": [
+       "2026-02",
+       -12792
+      ],
+      "worst_day": [
+       "2026-02-01",
+       -15680
+      ],
+      "days": 40,
+      "day_t": -0.328,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 35,
+      "win": 0.6571,
+      "net": 7727,
+      "pf": 1.306,
+      "max_dd": 19240,
+      "worst_month": [
+       "2026-02",
+       -17125
+      ],
+      "worst_day": [
+       "2026-02-01",
+       -16577
+      ],
+      "days": 30,
+      "day_t": 0.381,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:FK|HYB": {
+   "P1": {
+    "trades": 115,
+    "win": 0.6957,
+    "net": 43765,
+    "pf": 2.478,
+    "max_dd": 3423,
+    "worst_month": [
+     "2025-11",
+     -1284
+    ],
+    "worst_day": [
+     "2025-07-08",
+     -2029
+    ],
+    "days": 72,
+    "day_t": 3.626,
+    "net_2x": 39732,
+    "pf_2x": 2.287,
+    "day_t_2x": 3.341
+   },
+   "P2": {
+    "trades": 105,
+    "win": 0.6,
+    "net": 46458,
+    "pf": 2.217,
+    "max_dd": 6920,
+    "worst_month": [
+     "2026-08",
+     -4552
+    ],
+    "worst_day": [
+     "2026-01-09",
+     -4803
+    ],
+    "days": 56,
+    "day_t": 1.769,
+    "net_2x": 42821,
+    "pf_2x": 2.081,
+    "day_t_2x": 1.651
+   },
+   "P3": {
+    "trades": 0,
+    "win": null,
+    "net": 0,
+    "net_2x": 0,
+    "pf": null,
+    "pf_2x": null,
+    "max_dd": 0,
+    "worst_month": null,
+    "worst_day": null,
+    "days": 0,
+    "day_t": null,
+    "day_t_2x": null
+   },
+   "all": {
+    "trades": 220,
+    "win": 0.65,
+    "net": 90223,
+    "pf": 2.331,
+    "max_dd": 6920,
+    "worst_month": [
+     "2026-08",
+     -4552
+    ],
+    "worst_day": [
+     "2026-01-09",
+     -4803
+    ],
+    "days": 128,
+    "day_t": 3.134,
+    "net_2x": 82553,
+    "pf_2x": 2.171,
+    "day_t_2x": 2.905,
+    "exit_reasons": {
+     "trail": 93,
+     "index_exit": 79,
+     "time": 24,
+     "lock": 19,
+     "stop": 4,
+     "squareoff": 1
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 51,
+      "win": 0.5686,
+      "net": 20318,
+      "pf": 2.501,
+      "max_dd": 4656,
+      "worst_month": [
+       "2026-10",
+       -2843
+      ],
+      "worst_day": [
+       "2026-10-07",
+       -2715
+      ],
+      "days": 43,
+      "day_t": 1.665,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 80,
+      "win": 0.625,
+      "net": 30077,
+      "pf": 1.943,
+      "max_dd": 5693,
+      "worst_month": [
+       "2026-05",
+       -2017
+      ],
+      "worst_day": [
+       "2026-01-09",
+       -4628
+      ],
+      "days": 61,
+      "day_t": 1.973,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 53,
+      "win": 0.6604,
+      "net": 17763,
+      "pf": 2.195,
+      "max_dd": 4477,
+      "worst_month": [
+       "2026-08",
+       -3116
+      ],
+      "worst_day": [
+       "2026-08-26",
+       -2087
+      ],
+      "days": 40,
+      "day_t": 1.598,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 36,
+      "win": 0.8056,
+      "net": 22065,
+      "pf": 3.946,
+      "max_dd": 1949,
+      "worst_month": [
+       "2025-04",
+       -1949
+      ],
+      "worst_day": [
+       "2025-04-25",
+       -1949
+      ],
+      "days": 30,
+      "day_t": 2.661,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  },
+  "LIQ:FK|X1BE": {
+   "P1": {
+    "trades": 113,
+    "win": 0.8053,
+    "net": 64644,
+    "pf": 2.592,
+    "max_dd": 5671,
+    "worst_month": [
+     "2025-02",
+     -3506
+    ],
+    "worst_day": [
+     "2025-02-17",
+     -5671
+    ],
+    "days": 72,
+    "day_t": 3.281,
+    "net_2x": 61894,
+    "pf_2x": 2.494,
+    "day_t_2x": 3.128
+   },
+   "P2": {
+    "trades": 103,
+    "win": 0.767,
+    "net": 63284,
+    "pf": 2.484,
+    "max_dd": 9493,
+    "worst_month": [
+     "2026-08",
+     -5330
+    ],
+    "worst_day": [
+     "2026-01-16",
+     -7784
+    ],
+    "days": 56,
+    "day_t": 2.281,
+    "net_2x": 62145,
+    "pf_2x": 2.431,
+    "day_t_2x": 2.258
+   },
+   "P3": {
+    "trades": 0,
+    "win": null,
+    "net": 0,
+    "net_2x": 0,
+    "pf": null,
+    "pf_2x": null,
+    "max_dd": 0,
+    "worst_month": null,
+    "worst_day": null,
+    "days": 0,
+    "day_t": null,
+    "day_t_2x": null
+   },
+   "all": {
+    "trades": 216,
+    "win": 0.787,
+    "net": 127928,
+    "pf": 2.537,
+    "max_dd": 9493,
+    "worst_month": [
+     "2026-08",
+     -5330
+    ],
+    "worst_day": [
+     "2026-01-16",
+     -7784
+    ],
+    "days": 128,
+    "day_t": 3.773,
+    "net_2x": 124039,
+    "pf_2x": 2.462,
+    "day_t_2x": 3.672,
+    "exit_reasons": {
+     "trail": 147,
+     "time": 47,
+     "lock": 19,
+     "stop": 3
+    },
+    "by_index": {
+     "FINNIFTY": {
+      "trades": 49,
+      "win": 0.6735,
+      "net": 25366,
+      "pf": 2.045,
+      "max_dd": 5671,
+      "worst_month": [
+       "2026-01",
+       -3631
+      ],
+      "worst_day": [
+       "2025-02-17",
+       -5671
+      ],
+      "days": 43,
+      "day_t": 1.57,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "MIDCPNIFTY": {
+      "trades": 80,
+      "win": 0.85,
+      "net": 59565,
+      "pf": 3.137,
+      "max_dd": 6550,
+      "worst_month": [
+       "2026-06",
+       -3023
+      ],
+      "worst_day": [
+       "2026-06-01",
+       -6550
+      ],
+      "days": 61,
+      "day_t": 3.612,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "NIFTY": {
+      "trades": 51,
+      "win": 0.8039,
+      "net": 20822,
+      "pf": 1.956,
+      "max_dd": 6665,
+      "worst_month": [
+       "2026-08",
+       -6665
+      ],
+      "worst_day": [
+       "2026-08-26",
+       -5465
+      ],
+      "days": 40,
+      "day_t": 1.471,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     },
+     "SENSEX": {
+      "trades": 36,
+      "win": 0.7778,
+      "net": 22175,
+      "pf": 3.375,
+      "max_dd": 3877,
+      "worst_month": [
+       "2025-06",
+       -3068
+      ],
+      "worst_day": [
+       "2025-06-18",
+       -2868
+      ],
+      "days": 30,
+      "day_t": 2.424,
+      "net_2x": null,
+      "pf_2x": null,
+      "day_t_2x": null
+     }
+    }
+   }
+  }
+ },
+ "part2": {
+  "R72:B2x": {
+   "rows_from_20nov2024": 786,
+   "priced_all_exits": 786,
+   "R29_X1_same_trades": {
+    "P1": {
+     "trades": 419,
+     "win": 0.611,
+     "net": 49756,
+     "pf": 1.179,
+     "max_dd": 20726,
+     "worst_month": [
+      "2025-03",
+      -13387
+     ],
+     "worst_day": [
+      "2025-05-02",
+      -9369
+     ],
+     "days": 122,
+     "day_t": 1.123,
+     "net_2x": 46160,
+     "pf_2x": 1.165,
+     "day_t_2x": 1.045
+    },
+    "P2": {
+     "trades": 354,
+     "win": 0.6893,
+     "net": 125811,
+     "pf": 1.532,
+     "max_dd": 20057,
+     "worst_month": [
+      "2026-10",
+      -14138
+     ],
+     "worst_day": [
+      "2026-02-20",
+      -11086
+     ],
+     "days": 98,
+     "day_t": 2.043,
+     "net_2x": 122112,
+     "pf_2x": 1.515,
+     "day_t_2x": 1.988
+    },
+    "P3": {
+     "trades": 13,
+     "win": 0.4615,
+     "net": -10075,
+     "pf": 0.351,
+     "max_dd": 10075,
+     "worst_month": [
+      "2026-11",
+      -10075
+     ],
+     "worst_day": [
+      "2026-11-04",
+      -6617
+     ],
+     "days": 6,
+     "day_t": -1.335,
+     "net_2x": -10229,
+     "pf_2x": 0.344,
+     "day_t_2x": -1.361
+    },
+    "all": {
+     "trades": 786,
+     "win": 0.6438,
+     "net": 165491,
+     "pf": 1.312,
+     "max_dd": 24213,
+     "worst_month": [
+      "2026-10",
+      -14138
+     ],
+     "worst_day": [
+      "2026-02-20",
+      -11086
+     ],
+     "days": 226,
+     "day_t": 2.164,
+     "net_2x": 158043,
+     "pf_2x": 1.297,
+     "day_t_2x": 2.072
+    }
+   },
+   "APP": {
+    "P1": {
+     "trades": 419,
+     "win": 0.5895,
+     "net": 13827,
+     "pf": 1.066,
+     "max_dd": 29919,
+     "worst_month": [
+      "2025-05",
+      -12918
+     ],
+     "worst_day": [
+      "2025-06-24",
+      -7150
+     ],
+     "days": 122,
+     "day_t": 0.421,
+     "net_2x": 1741,
+     "pf_2x": 1.008,
+     "day_t_2x": 0.053
+    },
+    "P2": {
+     "trades": 354,
+     "win": 0.5932,
+     "net": 42078,
+     "pf": 1.204,
+     "max_dd": 22295,
+     "worst_month": [
+      "2026-10",
+      -9584
+     ],
+     "worst_day": [
+      "2026-06-03",
+      -9502
+     ],
+     "days": 98,
+     "day_t": 0.979,
+     "net_2x": 30844,
+     "pf_2x": 1.146,
+     "day_t_2x": 0.726
+    },
+    "P3": {
+     "trades": 13,
+     "win": 0.5385,
+     "net": -8464,
+     "pf": 0.38,
+     "max_dd": 8965,
+     "worst_month": [
+      "2026-11",
+      -8464
+     ],
+     "worst_day": [
+      "2026-11-04",
+      -5379
+     ],
+     "days": 6,
+     "day_t": -1.459,
+     "net_2x": -9000,
+     "pf_2x": 0.35,
+     "day_t_2x": -1.565
+    },
+    "all": {
+     "trades": 786,
+     "win": 0.5903,
+     "net": 47441,
+     "pf": 1.11,
+     "max_dd": 29919,
+     "worst_month": [
+      "2025-05",
+      -12918
+     ],
+     "worst_day": [
+      "2026-06-03",
+      -9502
+     ],
+     "days": 226,
+     "day_t": 0.872,
+     "net_2x": 23585,
+     "pf_2x": 1.054,
+     "day_t_2x": 0.438,
+     "exit_reasons": {
+      "step_lock": 380,
+      "time": 187,
+      "stop": 153,
+      "lock": 51,
+      "squareoff": 15
+     }
+    }
+   },
+   "X1": {
+    "P1": {
+     "trades": 419,
+     "win": 0.6086,
+     "net": 40812,
+     "pf": 1.142,
+     "max_dd": 25434,
+     "worst_month": [
+      "2025-03",
+      -13486
+     ],
+     "worst_day": [
+      "2025-05-02",
+      -9326
+     ],
+     "days": 122,
+     "day_t": 0.914,
+     "net_2x": 32827,
+     "pf_2x": 1.113,
+     "day_t_2x": 0.732
+    },
+    "P2": {
+     "trades": 354,
+     "win": 0.6808,
+     "net": 127848,
+     "pf": 1.551,
+     "max_dd": 20766,
+     "worst_month": [
+      "2026-10",
+      -14847
+     ],
+     "worst_day": [
+      "2026-10-19",
+      -11698
+     ],
+     "days": 98,
+     "day_t": 2.088,
+     "net_2x": 116518,
+     "pf_2x": 1.497,
+     "day_t_2x": 1.922
+    },
+    "P3": {
+     "trades": 13,
+     "win": 0.4615,
+     "net": -10614,
+     "pf": 0.317,
+     "max_dd": 10614,
+     "worst_month": [
+      "2026-11",
+      -10614
+     ],
+     "worst_day": [
+      "2026-11-04",
+      -6617
+     ],
+     "days": 6,
+     "day_t": -1.462,
+     "net_2x": -11104,
+     "pf_2x": 0.293,
+     "day_t_2x": -1.554
+    },
+    "all": {
+     "trades": 786,
+     "win": 0.6387,
+     "net": 158046,
+     "pf": 1.295,
+     "max_dd": 25461,
+     "worst_month": [
+      "2026-10",
+      -14847
+     ],
+     "worst_day": [
+      "2026-10-19",
+      -11698
+     ],
+     "days": 226,
+     "day_t": 2.067,
+     "net_2x": 138240,
+     "pf_2x": 1.256,
+     "day_t_2x": 1.818,
+     "exit_reasons": {
+      "trail": 452,
+      "time": 210,
+      "stop": 86,
+      "squareoff": 38
+     }
+    }
+   },
+   "X4": {
+    "P1": {
+     "trades": 419,
+     "win": 0.4511,
+     "net": 68895,
+     "pf": 1.221,
+     "max_dd": 28482,
+     "worst_month": [
+      "2025-03",
+      -13750
+     ],
+     "worst_day": [
+      "2025-05-27",
+      -11800
+     ],
+     "days": 122,
+     "day_t": 0.971,
+     "net_2x": 59904,
+     "pf_2x": 1.189,
+     "day_t_2x": 0.848
+    },
+    "P2": {
+     "trades": 354,
+     "win": 0.4915,
+     "net": 85526,
+     "pf": 1.324,
+     "max_dd": 38390,
+     "worst_month": [
+      "2026-10",
+      -21948
+     ],
+     "worst_day": [
+      "2026-03-02",
+      -11834
+     ],
+     "days": 98,
+     "day_t": 0.96,
+     "net_2x": 77000,
+     "pf_2x": 1.287,
+     "day_t_2x": 0.867
+    },
+    "P3": {
+     "trades": 13,
+     "win": 0.3846,
+     "net": -12476,
+     "pf": 0.175,
+     "max_dd": 13559,
+     "worst_month": [
+      "2026-11",
+      -12476
+     ],
+     "worst_day": [
+      "2026-11-04",
+      -5654
+     ],
+     "days": 6,
+     "day_t": -1.694,
+     "net_2x": -12873,
+     "pf_2x": 0.161,
+     "day_t_2x": -1.737
+    },
+    "all": {
+     "trades": 786,
+     "win": 0.4682,
+     "net": 141945,
+     "pf": 1.24,
+     "max_dd": 38390,
+     "worst_month": [
+      "2026-10",
+      -21948
+     ],
+     "worst_day": [
+      "2026-03-02",
+      -11834
+     ],
+     "days": 226,
+     "day_t": 1.245,
+     "net_2x": 124031,
+     "pf_2x": 1.207,
+     "day_t_2x": 1.092,
+     "exit_reasons": {
+      "time": 730,
+      "squareoff": 34,
+      "stop": 22
+     }
+    }
+   },
+   "HYB": {
+    "P1": {
+     "trades": 419,
+     "win": 0.58,
+     "net": 36197,
+     "pf": 1.166,
+     "max_dd": 19569,
+     "worst_month": [
+      "2025-05",
+      -11117
+     ],
+     "worst_day": [
+      "2025-06-24",
+      -6973
+     ],
+     "days": 122,
+     "day_t": 1.015,
+     "net_2x": 23772,
+     "pf_2x": 1.107,
+     "day_t_2x": 0.674
+    },
+    "P2": {
+     "trades": 354,
+     "win": 0.5932,
+     "net": 47549,
+     "pf": 1.219,
+     "max_dd": 20589,
+     "worst_month": [
+      "2026-10",
+      -15267
+     ],
+     "worst_day": [
+      "2026-06-03",
+      -9502
+     ],
+     "days": 98,
+     "day_t": 1.059,
+     "net_2x": 36319,
+     "pf_2x": 1.164,
+     "day_t_2x": 0.817
+    },
+    "P3": {
+     "trades": 13,
+     "win": 0.4615,
+     "net": -9269,
+     "pf": 0.324,
+     "max_dd": 9270,
+     "worst_month": [
+      "2026-11",
+      -9269
+     ],
+     "worst_day": [
+      "2026-11-04",
+      -5379
+     ],
+     "days": 6,
+     "day_t": -1.708,
+     "net_2x": -9783,
+     "pf_2x": 0.301,
+     "day_t_2x": -1.819
+    },
+    "all": {
+     "trades": 786,
+     "win": 0.584,
+     "net": 74477,
+     "pf": 1.166,
+     "max_dd": 25964,
+     "worst_month": [
+      "2026-10",
+      -15267
+     ],
+     "worst_day": [
+      "2026-06-03",
+      -9502
+     ],
+     "days": 226,
+     "day_t": 1.292,
+     "net_2x": 50308,
+     "pf_2x": 1.11,
+     "day_t_2x": 0.882,
+     "exit_reasons": {
+      "trail": 331,
+      "time": 198,
+      "stop": 157,
+      "lock": 85,
+      "squareoff": 15
+     }
+    }
+   },
+   "X1BE": {
+    "P1": {
+     "trades": 419,
+     "win": 0.6492,
+     "net": 33838,
+     "pf": 1.133,
+     "max_dd": 21402,
+     "worst_month": [
+      "2025-03",
+      -13779
+     ],
+     "worst_day": [
+      "2025-05-02",
+      -9326
+     ],
+     "days": 122,
+     "day_t": 0.813,
+     "net_2x": 21459,
+     "pf_2x": 1.083,
+     "day_t_2x": 0.52
+    },
+    "P2": {
+     "trades": 354,
+     "win": 0.7147,
+     "net": 113388,
+     "pf": 1.526,
+     "max_dd": 21306,
+     "worst_month": [
+      "2026-10",
+      -14890
+     ],
+     "worst_day": [
+      "2026-10-19",
+      -11698
+     ],
+     "days": 98,
+     "day_t": 1.927,
+     "net_2x": 101932,
+     "pf_2x": 1.466,
+     "day_t_2x": 1.749
+    },
+    "P3": {
+     "trades": 13,
+     "win": 0.5385,
+     "net": -9640,
+     "pf": 0.338,
+     "max_dd": 9640,
+     "worst_month": [
+      "2026-11",
+      -9640
+     ],
+     "worst_day": [
+      "2026-11-04",
+      -6617
+     ],
+     "days": 6,
+     "day_t": -1.294,
+     "net_2x": -10137,
+     "pf_2x": 0.312,
+     "day_t_2x": -1.379
+    },
+    "all": {
+     "trades": 786,
+     "win": 0.6768,
+     "net": 137586,
+     "pf": 1.284,
+     "max_dd": 24530,
+     "worst_month": [
+      "2026-10",
+      -14890
+     ],
+     "worst_day": [
+      "2026-10-19",
+      -11698
+     ],
+     "days": 226,
+     "day_t": 1.892,
+     "net_2x": 113254,
+     "pf_2x": 1.23,
+     "day_t_2x": 1.572,
+     "exit_reasons": {
+      "trail": 408,
+      "time": 169,
+      "lock": 106,
+      "stop": 68,
+      "squareoff": 35
+     }
+    }
+   },
+   "engine_parity_X1": {
+    "n": 786,
+    "r29_net": 165491,
+    "r186_net": 158046,
+    "corr": 0.9914,
+    "win_agree": 0.9924,
+    "median_abs_diff": 5.28
+   }
+  },
+  "R72:F1": {
+   "rows_from_20nov2024": 517,
+   "priced_all_exits": 517,
+   "R29_X1_same_trades": {
+    "P1": {
+     "trades": 295,
+     "win": 0.661,
+     "net": 99105,
+     "pf": 1.625,
+     "max_dd": 14439,
+     "worst_month": [
+      "2025-03",
+      -9846
+     ],
+     "worst_day": [
+      "2025-05-02",
+      -9369
+     ],
+     "days": 103,
+     "day_t": 2.736,
+     "net_2x": 96432,
+     "pf_2x": 1.605,
+     "day_t_2x": 2.672
+    },
+    "P2": {
+     "trades": 217,
+     "win": 0.7281,
+     "net": 115539,
+     "pf": 1.842,
+     "max_dd": 11491,
+     "worst_month": [
+      "2026-05",
+      -5049
+     ],
+     "worst_day": [
+      "2026-05-13",
+      -9559
+     ],
+     "days": 73,
+     "day_t": 2.102,
+     "net_2x": 112989,
+     "pf_2x": 1.819,
+     "day_t_2x": 2.061
+    },
+    "P3": {
+     "trades": 5,
+     "win": 0.4,
+     "net": -6545,
+     "pf": 0.176,
+     "max_dd": 6545,
+     "worst_month": [
+      "2026-11",
+      -6545
+     ],
+     "worst_day": [
+      "2026-11-13",
+      -3179
+     ],
+     "days": 4,
+     "day_t": -1.59,
+     "net_2x": -6611,
+     "pf_2x": 0.171,
+     "day_t_2x": -1.611
+    },
+    "all": {
+     "trades": 517,
+     "win": 0.6867,
+     "net": 208099,
+     "pf": 1.685,
+     "max_dd": 14439,
+     "worst_month": [
+      "2025-03",
+      -9846
+     ],
+     "worst_day": [
+      "2026-05-13",
+      -9559
+     ],
+     "days": 180,
+     "day_t": 3.15,
+     "net_2x": 202811,
+     "pf_2x": 1.665,
+     "day_t_2x": 3.079
+    }
+   },
+   "APP": {
+    "P1": {
+     "trades": 295,
+     "win": 0.6407,
+     "net": 55543,
+     "pf": 1.446,
+     "max_dd": 18866,
+     "worst_month": [
+      "2025-12",
+      -4028
+     ],
+     "worst_day": [
+      "2025-05-02",
+      -6025
+     ],
+     "days": 103,
+     "day_t": 2.229,
+     "net_2x": 46568,
+     "pf_2x": 1.366,
+     "day_t_2x": 1.898
+    },
+    "P2": {
+     "trades": 217,
+     "win": 0.5945,
+     "net": 49669,
+     "pf": 1.404,
+     "max_dd": 16756,
+     "worst_month": [
+      "2026-10",
+      -4046
+     ],
+     "worst_day": [
+      "2026-06-03",
+      -9502
+     ],
+     "days": 73,
+     "day_t": 1.369,
+     "net_2x": 42324,
+     "pf_2x": 1.337,
+     "day_t_2x": 1.182
+    },
+    "P3": {
+     "trades": 5,
+     "win": 0.4,
+     "net": -7417,
+     "pf": 0.103,
+     "max_dd": 7417,
+     "worst_month": [
+      "2026-11",
+      -7417
+     ],
+     "worst_day": [
+      "2026-11-11",
+      -4095
+     ],
+     "days": 4,
+     "day_t": -1.795,
+     "net_2x": -7632,
+     "pf_2x": 0.091,
+     "day_t_2x": -1.859
+    },
+    "all": {
+     "trades": 517,
+     "win": 0.619,
+     "net": 97795,
+     "pf": 1.383,
+     "max_dd": 20168,
+     "worst_month": [
+      "2026-11",
+      -7417
+     ],
+     "worst_day": [
+      "2026-06-03",
+      -9502
+     ],
+     "days": 180,
+     "day_t": 2.209,
+     "net_2x": 81260,
+     "pf_2x": 1.311,
+     "day_t_2x": 1.861,
+     "exit_reasons": {
+      "step_lock": 266,
+      "time": 127,
+      "stop": 80,
+      "lock": 30,
+      "squareoff": 14
+     }
+    }
+   },
+   "X1": {
+    "P1": {
+     "trades": 295,
+     "win": 0.661,
+     "net": 98931,
+     "pf": 1.609,
+     "max_dd": 14609,
+     "worst_month": [
+      "2025-03",
+      -9980
+     ],
+     "worst_day": [
+      "2025-05-02",
+      -9326
+     ],
+     "days": 103,
+     "day_t": 2.718,
+     "net_2x": 93847,
+     "pf_2x": 1.571,
+     "day_t_2x": 2.565
+    },
+    "P2": {
+     "trades": 217,
+     "win": 0.7143,
+     "net": 118284,
+     "pf": 1.902,
+     "max_dd": 11120,
+     "worst_month": [
+      "2026-10",
+      -4281
+     ],
+     "worst_day": [
+      "2026-05-13",
+      -9559
+     ],
+     "days": 73,
+     "day_t": 2.204,
+     "net_2x": 110757,
+     "pf_2x": 1.835,
+     "day_t_2x": 2.084
+    },
+    "P3": {
+     "trades": 5,
+     "win": 0.4,
+     "net": -7084,
+     "pf": 0.108,
+     "max_dd": 7084,
+     "worst_month": [
+      "2026-11",
+      -7084
+     ],
+     "worst_day": [
+      "2026-11-13",
+      -3179
+     ],
+     "days": 4,
+     "day_t": -1.973,
+     "net_2x": -7278,
+     "pf_2x": 0.095,
+     "day_t_2x": -2.059
+    },
+    "all": {
+     "trades": 517,
+     "win": 0.6809,
+     "net": 210132,
+     "pf": 1.697,
+     "max_dd": 14609,
+     "worst_month": [
+      "2025-03",
+      -9980
+     ],
+     "worst_day": [
+      "2026-05-13",
+      -9559
+     ],
+     "days": 180,
+     "day_t": 3.227,
+     "net_2x": 197326,
+     "pf_2x": 1.647,
+     "day_t_2x": 3.047,
+     "exit_reasons": {
+      "trail": 319,
+      "time": 140,
+      "stop": 32,
+      "squareoff": 26
+     }
+    }
+   },
+   "X4": {
+    "P1": {
+     "trades": 295,
+     "win": 0.4881,
+     "net": 108903,
+     "pf": 1.577,
+     "max_dd": 21828,
+     "worst_month": [
+      "2025-03",
+      -14144
+     ],
+     "worst_day": [
+      "2025-12-09",
+      -9659
+     ],
+     "days": 103,
+     "day_t": 1.914,
+     "net_2x": 102253,
+     "pf_2x": 1.533,
+     "day_t_2x": 1.809
+    },
+    "P2": {
+     "trades": 217,
+     "win": 0.4977,
+     "net": 112374,
+     "pf": 1.714,
+     "max_dd": 20857,
+     "worst_month": [
+      "2026-01",
+      -16085
+     ],
+     "worst_day": [
+      "2026-06-03",
+      -10040
+     ],
+     "days": 73,
+     "day_t": 1.367,
+     "net_2x": 106703,
+     "pf_2x": 1.667,
+     "day_t_2x": 1.303
+    },
+    "P3": {
+     "trades": 5,
+     "win": 0.4,
+     "net": -5269,
+     "pf": 0.126,
+     "max_dd": 5269,
+     "worst_month": [
+      "2026-11",
+      -5269
+     ],
+     "worst_day": [
+      "2026-11-13",
+      -2466
+     ],
+     "days": 4,
+     "day_t": -1.735,
+     "net_2x": -5443,
+     "pf_2x": 0.112,
+     "day_t_2x": -1.811
+    },
+    "all": {
+     "trades": 517,
+     "win": 0.4913,
+     "net": 216008,
+     "pf": 1.613,
+     "max_dd": 31143,
+     "worst_month": [
+      "2026-01",
+      -16085
+     ],
+     "worst_day": [
+      "2026-06-03",
+      -10040
+     ],
+     "days": 180,
+     "day_t": 2.163,
+     "net_2x": 203514,
+     "pf_2x": 1.568,
+     "day_t_2x": 2.048,
+     "exit_reasons": {
+      "time": 482,
+      "squareoff": 29,
+      "stop": 6
+     }
+    }
+   },
+   "HYB": {
+    "P1": {
+     "trades": 295,
+     "win": 0.6339,
+     "net": 75633,
+     "pf": 1.585,
+     "max_dd": 14418,
+     "worst_month": [
+      "2025-03",
+      -3027
+     ],
+     "worst_day": [
+      "2025-05-12",
+      -6350
+     ],
+     "days": 103,
+     "day_t": 2.798,
+     "net_2x": 66277,
+     "pf_2x": 1.501,
+     "day_t_2x": 2.485
+    },
+    "P2": {
+     "trades": 217,
+     "win": 0.6037,
+     "net": 55473,
+     "pf": 1.429,
+     "max_dd": 15761,
+     "worst_month": [
+      "2026-10",
+      -10015
+     ],
+     "worst_day": [
+      "2026-06-03",
+      -9502
+     ],
+     "days": 73,
+     "day_t": 1.443,
+     "net_2x": 48083,
+     "pf_2x": 1.364,
+     "day_t_2x": 1.266
+    },
+    "P3": {
+     "trades": 5,
+     "win": 0.4,
+     "net": -7417,
+     "pf": 0.103,
+     "max_dd": 7417,
+     "worst_month": [
+      "2026-11",
+      -7417
+     ],
+     "worst_day": [
+      "2026-11-11",
+      -4095
+     ],
+     "days": 4,
+     "day_t": -1.795,
+     "net_2x": -7632,
+     "pf_2x": 0.091,
+     "day_t_2x": -1.859
+    },
+    "all": {
+     "trades": 517,
+     "win": 0.619,
+     "net": 123689,
+     "pf": 1.464,
+     "max_dd": 18860,
+     "worst_month": [
+      "2026-10",
+      -10015
+     ],
+     "worst_day": [
+      "2026-06-03",
+      -9502
+     ],
+     "days": 180,
+     "day_t": 2.617,
+     "net_2x": 106728,
+     "pf_2x": 1.391,
+     "day_t_2x": 2.287,
+     "exit_reasons": {
+      "trail": 235,
+      "time": 134,
+      "stop": 83,
+      "lock": 51,
+      "squareoff": 14
+     }
+    }
+   },
+   "X1BE": {
+    "P1": {
+     "trades": 295,
+     "win": 0.7085,
+     "net": 86923,
+     "pf": 1.594,
+     "max_dd": 13898,
+     "worst_month": [
+      "2025-03",
+      -9268
+     ],
+     "worst_day": [
+      "2025-05-02",
+      -9326
+     ],
+     "days": 103,
+     "day_t": 2.57,
+     "net_2x": 77490,
+     "pf_2x": 1.521,
+     "day_t_2x": 2.308
+    },
+    "P2": {
+     "trades": 217,
+     "win": 0.7512,
+     "net": 106170,
+     "pf": 1.875,
+     "max_dd": 11660,
+     "worst_month": [
+      "2026-10",
+      -4820
+     ],
+     "worst_day": [
+      "2026-05-13",
+      -9559
+     ],
+     "days": 73,
+     "day_t": 2.046,
+     "net_2x": 98563,
+     "pf_2x": 1.8,
+     "day_t_2x": 1.919
+    },
+    "P3": {
+     "trades": 5,
+     "win": 0.4,
+     "net": -7084,
+     "pf": 0.108,
+     "max_dd": 7084,
+     "worst_month": [
+      "2026-11",
+      -7084
+     ],
+     "worst_day": [
+      "2026-11-13",
+      -3179
+     ],
+     "days": 4,
+     "day_t": -1.973,
+     "net_2x": -7278,
+     "pf_2x": 0.095,
+     "day_t_2x": -2.059
+    },
+    "all": {
+     "trades": 517,
+     "win": 0.7234,
+     "net": 186010,
+     "pf": 1.675,
+     "max_dd": 13898,
+     "worst_month": [
+      "2025-03",
+      -9268
+     ],
+     "worst_day": [
+      "2026-05-13",
+      -9559
+     ],
+     "days": 180,
+     "day_t": 2.991,
+     "net_2x": 168775,
+     "pf_2x": 1.603,
+     "day_t_2x": 2.739,
+     "exit_reasons": {
+      "trail": 288,
+      "time": 110,
+      "lock": 71,
+      "stop": 24,
+      "squareoff": 24
+     }
+    }
+   },
+   "engine_parity_X1": {
+    "n": 517,
+    "r29_net": 208099,
+    "r186_net": 210132,
+    "corr": 0.9903,
+    "win_agree": 0.9903,
+    "median_abs_diff": 5.65
+   }
+  },
+  "LIQ:A_UP3": {
+   "rows_from_20nov2024": 260,
+   "matched_app_candidate": 260,
+   "priced_all_exits": 260,
+   "R29_X1_same_trades": {
+    "P1": {
+     "trades": 138,
+     "win": 0.7464,
+     "net": 69926,
+     "pf": 2.144,
+     "max_dd": 7003,
+     "worst_month": [
+      "2024-12",
+      -2923
+     ],
+     "worst_day": [
+      "2025-02-17",
+      -5208
+     ],
+     "days": 93,
+     "day_t": 3.416,
+     "net_2x": 68365,
+     "pf_2x": 2.113,
+     "day_t_2x": 3.347
+    },
+    "P2": {
+     "trades": 121,
+     "win": 0.6777,
+     "net": 21240,
+     "pf": 1.284,
+     "max_dd": 14293,
+     "worst_month": [
+      "2026-08",
+      -3007
+     ],
+     "worst_day": [
+      "2026-06-01",
+      -5733
+     ],
+     "days": 86,
+     "day_t": 1.043,
+     "net_2x": 20658,
+     "pf_2x": 1.275,
+     "day_t_2x": 1.026
+    },
+    "P3": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1245,
+     "pf": null,
+     "max_dd": 0,
+     "worst_month": [
+      "2026-11",
+      1245
+     ],
+     "worst_day": [
+      "2026-11-13",
+      1245
+     ],
+     "days": 1,
+     "day_t": null,
+     "net_2x": 1233,
+     "pf_2x": null,
+     "day_t_2x": null
+    },
+    "all": {
+     "trades": 260,
+     "win": 0.7154,
+     "net": 92411,
+     "pf": 1.68,
+     "max_dd": 14293,
+     "worst_month": [
+      "2026-08",
+      -3007
+     ],
+     "worst_day": [
+      "2026-06-01",
+      -5733
+     ],
+     "days": 180,
+     "day_t": 3.187,
+     "net_2x": 90256,
+     "pf_2x": 1.661,
+     "day_t_2x": 3.134
+    }
+   },
+   "APP": {
+    "P1": {
+     "trades": 138,
+     "win": 0.6377,
+     "net": 39235,
+     "pf": 2.005,
+     "max_dd": 3422,
+     "worst_month": [
+      "2025-03",
+      -2681
+     ],
+     "worst_day": [
+      "2025-04-08",
+      -2332
+     ],
+     "days": 93,
+     "day_t": 2.246,
+     "net_2x": 35016,
+     "pf_2x": 1.839,
+     "day_t_2x": 2.008
+    },
+    "P2": {
+     "trades": 121,
+     "win": 0.4793,
+     "net": 2450,
+     "pf": 1.043,
+     "max_dd": 12243,
+     "worst_month": [
+      "2026-02",
+      -6207
+     ],
+     "worst_day": [
+      "2026-07-17",
+      -2936
+     ],
+     "days": 86,
+     "day_t": 0.14,
+     "net_2x": -1185,
+     "pf_2x": 0.98,
+     "day_t_2x": -0.068
+    },
+    "P3": {
+     "trades": 1,
+     "win": 0.0,
+     "net": -254,
+     "pf": 0.0,
+     "max_dd": 254,
+     "worst_month": [
+      "2026-11",
+      -254
+     ],
+     "worst_day": [
+      "2026-11-13",
+      -254
+     ],
+     "days": 1,
+     "day_t": null,
+     "net_2x": -287,
+     "pf_2x": 0.0,
+     "day_t_2x": null
+    },
+    "all": {
+     "trades": 260,
+     "win": 0.5615,
+     "net": 41431,
+     "pf": 1.428,
+     "max_dd": 12243,
+     "worst_month": [
+      "2026-02",
+      -6207
+     ],
+     "worst_day": [
+      "2026-07-17",
+      -2936
+     ],
+     "days": 180,
+     "day_t": 1.669,
+     "net_2x": 33544,
+     "pf_2x": 1.329,
+     "day_t_2x": 1.355,
+     "exit_reasons": {
+      "index_exit": 144,
+      "lock": 39,
+      "time": 37,
+      "step_lock": 25,
+      "stop": 9,
+      "squareoff": 6
+     }
+    }
+   },
+   "X1": {
+    "P1": {
+     "trades": 138,
+     "win": 0.7464,
+     "net": 69594,
+     "pf": 2.102,
+     "max_dd": 6985,
+     "worst_month": [
+      "2024-12",
+      -2835
+     ],
+     "worst_day": [
+      "2025-02-17",
+      -5202
+     ],
+     "days": 93,
+     "day_t": 3.261,
+     "net_2x": 64543,
+     "pf_2x": 2.008,
+     "day_t_2x": 3.045
+    },
+    "P2": {
+     "trades": 121,
+     "win": 0.6777,
+     "net": 17518,
+     "pf": 1.234,
+     "max_dd": 14055,
+     "worst_month": [
+      "2026-02",
+      -3191
+     ],
+     "worst_day": [
+      "2026-06-01",
+      -5733
+     ],
+     "days": 86,
+     "day_t": 0.944,
+     "net_2x": 14953,
+     "pf_2x": 1.198,
+     "day_t_2x": 0.816
+    },
+    "P3": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1245,
+     "pf": null,
+     "max_dd": 0,
+     "worst_month": [
+      "2026-11",
+      1245
+     ],
+     "worst_day": [
+      "2026-11-13",
+      1245
+     ],
+     "days": 1,
+     "day_t": null,
+     "net_2x": 1211,
+     "pf_2x": null,
+     "day_t_2x": null
+    },
+    "all": {
+     "trades": 260,
+     "win": 0.7154,
+     "net": 88358,
+     "pf": 1.641,
+     "max_dd": 14055,
+     "worst_month": [
+      "2026-02",
+      -3191
+     ],
+     "worst_day": [
+      "2026-06-01",
+      -5733
+     ],
+     "days": 180,
+     "day_t": 3.106,
+     "net_2x": 80708,
+     "pf_2x": 1.578,
+     "day_t_2x": 2.866,
+     "exit_reasons": {
+      "trail": 172,
+      "time": 79,
+      "stop": 9
+     }
+    }
+   },
+   "X4": {
+    "P1": {
+     "trades": 138,
+     "win": 0.5507,
+     "net": 95723,
+     "pf": 2.38,
+     "max_dd": 6802,
+     "worst_month": [
+      "2025-11",
+      -2444
+     ],
+     "worst_day": [
+      "2025-07-24",
+      -4268
+     ],
+     "days": 93,
+     "day_t": 3.194,
+     "net_2x": 92006,
+     "pf_2x": 2.298,
+     "day_t_2x": 3.081
+    },
+    "P2": {
+     "trades": 121,
+     "win": 0.4876,
+     "net": 37863,
+     "pf": 1.474,
+     "max_dd": 9593,
+     "worst_month": [
+      "2026-02",
+      -5099
+     ],
+     "worst_day": [
+      "2026-01-09",
+      -5992
+     ],
+     "days": 86,
+     "day_t": 1.421,
+     "net_2x": 34485,
+     "pf_2x": 1.423,
+     "day_t_2x": 1.299
+    },
+    "P3": {
+     "trades": 1,
+     "win": 0.0,
+     "net": -398,
+     "pf": 0.0,
+     "max_dd": 398,
+     "worst_month": [
+      "2026-11",
+      -398
+     ],
+     "worst_day": [
+      "2026-11-13",
+      -398
+     ],
+     "days": 1,
+     "day_t": null,
+     "net_2x": -437,
+     "pf_2x": 0.0,
+     "day_t_2x": null
+    },
+    "all": {
+     "trades": 260,
+     "win": 0.5192,
+     "net": 133189,
+     "pf": 1.89,
+     "max_dd": 9722,
+     "worst_month": [
+      "2026-02",
+      -5099
+     ],
+     "worst_day": [
+      "2026-01-09",
+      -5992
+     ],
+     "days": 180,
+     "day_t": 3.313,
+     "net_2x": 126054,
+     "pf_2x": 1.825,
+     "day_t_2x": 3.147,
+     "exit_reasons": {
+      "time": 258,
+      "stop": 2
+     }
+    }
+   },
+   "HYB": {
+    "P1": {
+     "trades": 138,
+     "win": 0.6304,
+     "net": 39251,
+     "pf": 1.818,
+     "max_dd": 4993,
+     "worst_month": [
+      "2025-05",
+      -2182
+     ],
+     "worst_day": [
+      "2025-05-22",
+      -3262
+     ],
+     "days": 93,
+     "day_t": 2.876,
+     "net_2x": 34903,
+     "pf_2x": 1.706,
+     "day_t_2x": 2.566
+    },
+    "P2": {
+     "trades": 121,
+     "win": 0.5041,
+     "net": 3088,
+     "pf": 1.053,
+     "max_dd": 8428,
+     "worst_month": [
+      "2026-08",
+      -4142
+     ],
+     "worst_day": [
+      "2026-07-17",
+      -2936
+     ],
+     "days": 86,
+     "day_t": 0.219,
+     "net_2x": -682,
+     "pf_2x": 0.989,
+     "day_t_2x": -0.049
+    },
+    "P3": {
+     "trades": 1,
+     "win": 0.0,
+     "net": -254,
+     "pf": 0.0,
+     "max_dd": 254,
+     "worst_month": [
+      "2026-11",
+      -254
+     ],
+     "worst_day": [
+      "2026-11-13",
+      -254
+     ],
+     "days": 1,
+     "day_t": null,
+     "net_2x": -287,
+     "pf_2x": 0.0,
+     "day_t_2x": null
+    },
+    "all": {
+     "trades": 260,
+     "win": 0.5692,
+     "net": 42084,
+     "pf": 1.397,
+     "max_dd": 8428,
+     "worst_month": [
+      "2026-08",
+      -4142
+     ],
+     "worst_day": [
+      "2025-05-22",
+      -3262
+     ],
+     "days": 180,
+     "day_t": 2.13,
+     "net_2x": 33933,
+     "pf_2x": 1.311,
+     "day_t_2x": 1.729,
+     "exit_reasons": {
+      "index_exit": 123,
+      "trail": 83,
+      "time": 33,
+      "lock": 11,
+      "stop": 10
+     }
+    }
+   },
+   "X1BE": {
+    "P1": {
+     "trades": 138,
+     "win": 0.7609,
+     "net": 71199,
+     "pf": 2.356,
+     "max_dd": 6985,
+     "worst_month": [
+      "2025-11",
+      -1747
+     ],
+     "worst_day": [
+      "2025-02-17",
+      -5202
+     ],
+     "days": 93,
+     "day_t": 3.653,
+     "net_2x": 66109,
+     "pf_2x": 2.235,
+     "day_t_2x": 3.415
+    },
+    "P2": {
+     "trades": 121,
+     "win": 0.7025,
+     "net": 17440,
+     "pf": 1.243,
+     "max_dd": 12892,
+     "worst_month": [
+      "2026-02",
+      -2029
+     ],
+     "worst_day": [
+      "2026-06-01",
+      -6875
+     ],
+     "days": 86,
+     "day_t": 0.929,
+     "net_2x": 14856,
+     "pf_2x": 1.204,
+     "day_t_2x": 0.801
+    },
+    "P3": {
+     "trades": 1,
+     "win": 1.0,
+     "net": 1245,
+     "pf": null,
+     "max_dd": 0,
+     "worst_month": [
+      "2026-11",
+      1245
+     ],
+     "worst_day": [
+      "2026-11-13",
+      1245
+     ],
+     "days": 1,
+     "day_t": null,
+     "net_2x": 1211,
+     "pf_2x": null,
+     "day_t_2x": null
+    },
+    "all": {
+     "trades": 260,
+     "win": 0.7346,
+     "net": 89883,
+     "pf": 1.724,
+     "max_dd": 12892,
+     "worst_month": [
+      "2026-02",
+      -2029
+     ],
+     "worst_day": [
+      "2026-06-01",
+      -6875
+     ],
+     "days": 180,
+     "day_t": 3.297,
+     "net_2x": 82177,
+     "pf_2x": 1.651,
+     "day_t_2x": 3.046,
+     "exit_reasons": {
+      "trail": 166,
+      "time": 72,
+      "lock": 18,
+      "stop": 4
+     }
+    }
+   },
+   "engine_parity_X1": {
+    "n": 260,
+    "r29_net": 92411,
+    "r186_net": 88358,
+    "corr": 0.9823,
+    "win_agree": 0.9923,
+    "median_abs_diff": 6.31
+   }
+  },
+  "LIQ:FK": {
+   "rows_from_20nov2024": 157,
+   "matched_app_candidate": 157,
+   "priced_all_exits": 157,
+   "R29_X1_same_trades": {
+    "P1": {
+     "trades": 91,
+     "win": 0.7473,
+     "net": 50242,
+     "pf": 2.162,
+     "max_dd": 7003,
+     "worst_month": [
+      "2024-12",
+      -2086
+     ],
+     "worst_day": [
+      "2025-02-17",
+      -5208
+     ],
+     "days": 72,
+     "day_t": 2.728,
+     "net_2x": 49135,
+     "pf_2x": 2.131,
+     "day_t_2x": 2.674
+    },
+    "P2": {
+     "trades": 66,
+     "win": 0.7727,
+     "net": 38087,
+     "pf": 2.224,
+     "max_dd": 7681,
+     "worst_month": [
+      "2026-06",
+      -1299
+     ],
+     "worst_day": [
+      "2026-06-01",
+      -6875
+     ],
+     "days": 56,
+     "day_t": 2.127,
+     "net_2x": 37213,
+     "pf_2x": 2.192,
+     "day_t_2x": 2.081
+    },
+    "P3": {
+     "trades": 0,
+     "win": null,
+     "net": 0,
+     "net_2x": 0,
+     "pf": null,
+     "pf_2x": null,
+     "max_dd": 0,
+     "worst_month": null,
+     "worst_day": null,
+     "days": 0,
+     "day_t": null,
+     "day_t_2x": null
+    },
+    "all": {
+     "trades": 157,
+     "win": 0.758,
+     "net": 88329,
+     "pf": 2.188,
+     "max_dd": 7681,
+     "worst_month": [
+      "2024-12",
+      -2086
+     ],
+     "worst_day": [
+      "2026-06-01",
+      -6875
+     ],
+     "days": 128,
+     "day_t": 3.453,
+     "net_2x": 86348,
+     "pf_2x": 2.156,
+     "day_t_2x": 3.382
+    }
+   },
+   "APP": {
+    "P1": {
+     "trades": 91,
+     "win": 0.6703,
+     "net": 24644,
+     "pf": 2.138,
+     "max_dd": 2714,
+     "worst_month": [
+      "2024-12",
+      -1998
+     ],
+     "worst_day": [
+      "2025-05-20",
+      -1404
+     ],
+     "days": 72,
+     "day_t": 1.915,
+     "net_2x": 21729,
+     "pf_2x": 1.918,
+     "day_t_2x": 1.696
+    },
+    "P2": {
+     "trades": 66,
+     "win": 0.5303,
+     "net": 12010,
+     "pf": 1.418,
+     "max_dd": 11505,
+     "worst_month": [
+      "2026-04",
+      -3425
+     ],
+     "worst_day": [
+      "2026-02-12",
+      -2546
+     ],
+     "days": 56,
+     "day_t": 0.713,
+     "net_2x": 9853,
+     "pf_2x": 1.326,
+     "day_t_2x": 0.587
+    },
+    "P3": {
+     "trades": 0,
+     "win": null,
+     "net": 0,
+     "net_2x": 0,
+     "pf": null,
+     "pf_2x": null,
+     "max_dd": 0,
+     "worst_month": null,
+     "worst_day": null,
+     "days": 0,
+     "day_t": null,
+     "day_t_2x": null
+    },
+    "all": {
+     "trades": 157,
+     "win": 0.6115,
+     "net": 36654,
+     "pf": 1.727,
+     "max_dd": 11505,
+     "worst_month": [
+      "2026-04",
+      -3425
+     ],
+     "worst_day": [
+      "2026-02-12",
+      -2546
+     ],
+     "days": 128,
+     "day_t": 1.736,
+     "net_2x": 31582,
+     "pf_2x": 1.586,
+     "day_t_2x": 1.501,
+     "exit_reasons": {
+      "index_exit": 76,
+      "lock": 30,
+      "step_lock": 22,
+      "time": 21,
+      "squareoff": 4,
+      "stop": 4
+     }
+    }
+   },
+   "X1": {
+    "P1": {
+     "trades": 91,
+     "win": 0.7473,
+     "net": 52768,
+     "pf": 2.207,
+     "max_dd": 6985,
+     "worst_month": [
+      "2024-12",
+      -2025
+     ],
+     "worst_day": [
+      "2025-02-17",
+      -5202
+     ],
+     "days": 72,
+     "day_t": 2.796,
+     "net_2x": 49382,
+     "pf_2x": 2.115,
+     "day_t_2x": 2.634
+    },
+    "P2": {
+     "trades": 66,
+     "win": 0.7727,
+     "net": 34161,
+     "pf": 2.099,
+     "max_dd": 7681,
+     "worst_month": [
+      "2026-06",
+      -1299
+     ],
+     "worst_day": [
+      "2026-06-01",
+      -6875
+     ],
+     "days": 56,
+     "day_t": 2.086,
+     "net_2x": 31621,
+     "pf_2x": 2.008,
+     "day_t_2x": 1.942
+    },
+    "P3": {
+     "trades": 0,
+     "win": null,
+     "net": 0,
+     "net_2x": 0,
+     "pf": null,
+     "pf_2x": null,
+     "max_dd": 0,
+     "worst_month": null,
+     "worst_day": null,
+     "days": 0,
+     "day_t": null,
+     "day_t_2x": null
+    },
+    "all": {
+     "trades": 157,
+     "win": 0.758,
+     "net": 86929,
+     "pf": 2.162,
+     "max_dd": 7681,
+     "worst_month": [
+      "2024-12",
+      -2025
+     ],
+     "worst_day": [
+      "2026-06-01",
+      -6875
+     ],
+     "days": 128,
+     "day_t": 3.491,
+     "net_2x": 81003,
+     "pf_2x": 2.071,
+     "day_t_2x": 3.274,
+     "exit_reasons": {
+      "trail": 111,
+      "time": 38,
+      "stop": 8
+     }
+    }
+   },
+   "X4": {
+    "P1": {
+     "trades": 91,
+     "win": 0.5275,
+     "net": 47105,
+     "pf": 1.787,
+     "max_dd": 11770,
+     "worst_month": [
+      "2024-12",
+      -9092
+     ],
+     "worst_day": [
+      "2024-12-20",
+      -6520
+     ],
+     "days": 72,
+     "day_t": 1.679,
+     "net_2x": 44605,
+     "pf_2x": 1.732,
+     "day_t_2x": 1.595
+    },
+    "P2": {
+     "trades": 66,
+     "win": 0.5606,
+     "net": 39052,
+     "pf": 1.913,
+     "max_dd": 12193,
+     "worst_month": [
+      "2026-01",
+      -3872
+     ],
+     "worst_day": [
+      "2026-01-09",
+      -5992
+     ],
+     "days": 56,
+     "day_t": 1.647,
+     "net_2x": 37131,
+     "pf_2x": 1.853,
+     "day_t_2x": 1.569
+    },
+    "P3": {
+     "trades": 0,
+     "win": null,
+     "net": 0,
+     "net_2x": 0,
+     "pf": null,
+     "pf_2x": null,
+     "max_dd": 0,
+     "worst_month": null,
+     "worst_day": null,
+     "days": 0,
+     "day_t": null,
+     "day_t_2x": null
+    },
+    "all": {
+     "trades": 157,
+     "win": 0.5414,
+     "net": 86156,
+     "pf": 1.84,
+     "max_dd": 12193,
+     "worst_month": [
+      "2024-12",
+      -9092
+     ],
+     "worst_day": [
+      "2024-12-20",
+      -6520
+     ],
+     "days": 128,
+     "day_t": 2.354,
+     "net_2x": 81736,
+     "pf_2x": 1.782,
+     "day_t_2x": 2.24,
+     "exit_reasons": {
+      "time": 155,
+      "stop": 2
+     }
+    }
+   },
+   "HYB": {
+    "P1": {
+     "trades": 91,
+     "win": 0.6484,
+     "net": 29829,
+     "pf": 2.018,
+     "max_dd": 4825,
+     "worst_month": [
+      "2025-05",
+      -2008
+     ],
+     "worst_day": [
+      "2025-05-22",
+      -3262
+     ],
+     "days": 72,
+     "day_t": 2.574,
+     "net_2x": 26896,
+     "pf_2x": 1.886,
+     "day_t_2x": 2.332
+    },
+    "P2": {
+     "trades": 66,
+     "win": 0.5758,
+     "net": 17588,
+     "pf": 1.607,
+     "max_dd": 8101,
+     "worst_month": [
+      "2026-04",
+      -3425
+     ],
+     "worst_day": [
+      "2026-02-12",
+      -2546
+     ],
+     "days": 56,
+     "day_t": 1.244,
+     "net_2x": 15254,
+     "pf_2x": 1.512,
+     "day_t_2x": 1.09
+    },
+    "P3": {
+     "trades": 0,
+     "win": null,
+     "net": 0,
+     "net_2x": 0,
+     "pf": null,
+     "pf_2x": null,
+     "max_dd": 0,
+     "worst_month": null,
+     "worst_day": null,
+     "days": 0,
+     "day_t": null,
+     "day_t_2x": null
+    },
+    "all": {
+     "trades": 157,
+     "win": 0.6178,
+     "net": 47417,
+     "pf": 1.813,
+     "max_dd": 8101,
+     "worst_month": [
+      "2026-04",
+      -3425
+     ],
+     "worst_day": [
+      "2025-05-22",
+      -3262
+     ],
+     "days": 128,
+     "day_t": 2.603,
+     "net_2x": 42149,
+     "pf_2x": 1.701,
+     "day_t_2x": 2.333,
+     "exit_reasons": {
+      "index_exit": 62,
+      "trail": 60,
+      "time": 21,
+      "lock": 9,
+      "stop": 5
+     }
+    }
+   },
+   "X1BE": {
+    "P1": {
+     "trades": 91,
+     "win": 0.7802,
+     "net": 55928,
+     "pf": 2.584,
+     "max_dd": 6985,
+     "worst_month": [
+      "2025-02",
+      -2154
+     ],
+     "worst_day": [
+      "2025-02-17",
+      -5202
+     ],
+     "days": 72,
+     "day_t": 3.188,
+     "net_2x": 52513,
+     "pf_2x": 2.459,
+     "day_t_2x": 3.013
+    },
+    "P2": {
+     "trades": 66,
+     "win": 0.803,
+     "net": 33510,
+     "pf": 2.125,
+     "max_dd": 7681,
+     "worst_month": [
+      "2026-06",
+      -1299
+     ],
+     "worst_day": [
+      "2026-06-01",
+      -6875
+     ],
+     "days": 56,
+     "day_t": 2.064,
+     "net_2x": 30961,
+     "pf_2x": 2.028,
+     "day_t_2x": 1.918
+    },
+    "P3": {
+     "trades": 0,
+     "win": null,
+     "net": 0,
+     "net_2x": 0,
+     "pf": null,
+     "pf_2x": null,
+     "max_dd": 0,
+     "worst_month": null,
+     "worst_day": null,
+     "days": 0,
+     "day_t": null,
+     "day_t_2x": null
+    },
+    "all": {
+     "trades": 157,
+     "win": 0.7898,
+     "net": 89438,
+     "pf": 2.374,
+     "max_dd": 7681,
+     "worst_month": [
+      "2025-02",
+      -2154
+     ],
+     "worst_day": [
+      "2026-06-01",
+      -6875
+     ],
+     "days": 128,
+     "day_t": 3.753,
+     "net_2x": 83474,
+     "pf_2x": 2.263,
+     "day_t_2x": 3.525,
+     "exit_reasons": {
+      "trail": 106,
+      "time": 34,
+      "lock": 12,
+      "stop": 5
+     }
+    }
+   },
+   "engine_parity_X1": {
+    "n": 157,
+    "r29_net": 88329,
+    "r186_net": 86929,
+    "corr": 0.9803,
+    "win_agree": 1.0,
+    "median_abs_diff": 6.65
+   }
+  }
+ },
+ "analysis": {
+  "win_split": {
+   "R72|P1": {
+    "exit": 0.0276,
+    "entry": 0.041,
+    "total": 0.0686
+   },
+   "R72|P2": {
+    "exit": 0.0918,
+    "entry": 0.0337,
+    "total": 0.1255
+   },
+   "R72|P3": {
+    "exit": 0.1085,
+    "entry": -0.4526,
+    "total": -0.3441
+   },
+   "R72|all": {
+    "exit": 0.0562,
+    "entry": 0.0295,
+    "total": 0.0857
+   },
+   "LIQ|P1": {
+    "exit": 0.1118,
+    "entry": 0.1284,
+    "total": 0.2402
+   },
+   "LIQ|P2": {
+    "exit": 0.175,
+    "entry": 0.1316,
+    "total": 0.3066
+   },
+   "LIQ|all": {
+    "exit": 0.1422,
+    "entry": 0.1279,
+    "total": 0.2701
+   }
+  },
+  "net_split": {
+   "R72|P1": {
+    "exit": 47313,
+    "entry": -144277,
+    "total": -96964
+   },
+   "R72|P2": {
+    "exit": 18694,
+    "entry": -104798,
+    "total": -86103
+   },
+   "R72|P3": {
+    "exit": 19073,
+    "entry": -21178,
+    "total": -2105
+   },
+   "R72|all": {
+    "exit": 85080,
+    "entry": -270252,
+    "total": -185172
+   },
+   "LIQ|P1": {
+    "exit": -609,
+    "entry": -70620,
+    "total": -71229
+   },
+   "LIQ|P2": {
+    "exit": -17062,
+    "entry": -10259,
+    "total": -27321
+   },
+   "LIQ|all": {
+    "exit": -15480,
+    "entry": -85630,
+    "total": -101111
+   }
+  },
+  "driver": "mixed",
+  "shadow": {
+   "pick": null,
+   "eligible": [],
+   "why": {
+    "X1": [
+     "R72:APP P2: 2x net 163195 <= APP 179014",
+     "R72:APP P2: max DD 70831 > 1.25 x APP 42286",
+     "LIQ:APP P1: 2x net 70038 <= APP 108225",
+     "LIQ:APP P1: max DD 44363 > 1.25 x APP 25771",
+     "LIQ:APP P2: 2x net 35687 <= APP 73222",
+     "R72:PR19FK P1: max DD 11789 > 1.25 x APP 6744",
+     "LIQ:FK P1: max DD 6740 > 1.25 x APP 4973"
+    ],
+    "X4": [
+     "R72:PR19FK P1: max DD 16766 > 1.25 x APP 6744",
+     "LIQ:FK P1: max DD 10951 > 1.25 x APP 4973",
+     "LIQ:FK P2: 2x net 42484 <= APP 64873",
+     "LIQ:FK P2: max DD 44327 > 1.25 x APP 8028"
+    ],
+    "HYB": [
+     "R72:APP P2: 2x net 177381 <= APP 179014",
+     "LIQ:APP P1: 2x net 40014 <= APP 108225",
+     "LIQ:APP P2: 2x net 17412 <= APP 73222",
+     "LIQ:FK P2: 2x net 42821 <= APP 64873"
+    ],
+    "X1BE": [
+     "R72:APP P2: 2x net 175106 <= APP 179014",
+     "R72:APP P2: max DD 67882 > 1.25 x APP 42286",
+     "LIQ:APP P1: 2x net 65242 <= APP 108225",
+     "LIQ:APP P1: max DD 40987 > 1.25 x APP 25771",
+     "LIQ:APP P2: 2x net 38815 <= APP 73222",
+     "R72:PR19FK P1: 2x net 33041 <= APP 35713",
+     "R72:PR19FK P1: max DD 10999 > 1.25 x APP 6744",
+     "LIQ:FK P2: 2x net 62145 <= APP 64873"
+    ]
+   }
+  }
+ },
+ "bh": {
+  "part1|R72:APP|APP": {
+   "p": 0.00316,
+   "q": 0.0093
+  },
+  "part1|R72:APP|X1": {
+   "p": 0.005382,
+   "q": 0.013
+  },
+  "part1|R72:APP|X4": {
+   "p": 0.000158,
+   "q": 0.0034
+  },
+  "part1|R72:APP|HYB": {
+   "p": 0.001672,
+   "q": 0.0066
+  },
+  "part1|R72:APP|X1BE": {
+   "p": 0.004789,
+   "q": 0.0125
+  },
+  "part1|R72:PR19|APP": {
+   "p": 0.018457,
+   "q": 0.0267
+  },
+  "part1|R72:PR19|X1": {
+   "p": 0.007085,
+   "q": 0.0144
+  },
+  "part1|R72:PR19|X4": {
+   "p": 0.05462,
+   "q": 0.0635
+  },
+  "part1|R72:PR19|HYB": {
+   "p": 0.006185,
+   "q": 0.0134
+  },
+  "part1|R72:PR19|X1BE": {
+   "p": 0.009584,
+   "q": 0.0168
+  },
+  "part1|R72:PR19FK|APP": {
+   "p": 0.00578,
+   "q": 0.0134
+  },
+  "part1|R72:PR19FK|X1": {
+   "p": 0.002216,
+   "q": 0.008
+  },
+  "part1|R72:PR19FK|X4": {
+   "p": 0.012418,
+   "q": 0.0202
+  },
+  "part1|R72:PR19FK|HYB": {
+   "p": 0.002495,
+   "q": 0.0085
+  },
+  "part1|R72:PR19FK|X1BE": {
+   "p": 0.00283,
+   "q": 0.0092
+  },
+  "part1|R72:PR19_NP|APP": {
+   "p": 0.052145,
+   "q": 0.0635
+  },
+  "part1|R72:PR19_NP|X1": {
+   "p": 0.002957,
+   "q": 0.0092
+  },
+  "part1|R72:PR19_NP|X4": {
+   "p": 0.099361,
+   "q": 0.1076
+  },
+  "part1|R72:PR19_NP|HYB": {
+   "p": 0.010132,
+   "q": 0.0169
+  },
+  "part1|R72:PR19_NP|X1BE": {
+   "p": 0.006805,
+   "q": 0.0143
+  },
+  "part1|R72:PR19FK_NP|APP": {
+   "p": 0.008371,
+   "q": 0.0165
+  },
+  "part1|R72:PR19FK_NP|X1": {
+   "p": 0.000256,
+   "q": 0.0036
+  },
+  "part1|R72:PR19FK_NP|X4": {
+   "p": 0.009038,
+   "q": 0.0168
+  },
+  "part1|R72:PR19FK_NP|HYB": {
+   "p": 0.001348,
+   "q": 0.0063
+  },
+  "part1|R72:PR19FK_NP|X1BE": {
+   "p": 0.000671,
+   "q": 0.0044
+  },
+  "part1|LIQ:APP|APP": {
+   "p": 0.009396,
+   "q": 0.0168
+  },
+  "part1|LIQ:APP|X1": {
+   "p": 0.053647,
+   "q": 0.0635
+  },
+  "part1|LIQ:APP|X4": {
+   "p": 0.000276,
+   "q": 0.0036
+  },
+  "part1|LIQ:APP|HYB": {
+   "p": 0.059294,
+   "q": 0.0664
+  },
+  "part1|LIQ:APP|X1BE": {
+   "p": 0.054631,
+   "q": 0.0635
+  },
+  "part1|LIQ:EXBN8|APP": {
+   "p": 0.057889,
+   "q": 0.066
+  },
+  "part1|LIQ:EXBN8|X1": {
+   "p": 0.217621,
+   "q": 0.2176
+  },
+  "part1|LIQ:EXBN8|X4": {
+   "p": 0.005985,
+   "q": 0.0134
+  },
+  "part1|LIQ:EXBN8|HYB": {
+   "p": 0.107649,
+   "q": 0.1129
+  },
+  "part1|LIQ:EXBN8|X1BE": {
+   "p": 0.20492,
+   "q": 0.2081
+  },
+  "part1|LIQ:UP3|APP": {
+   "p": 0.054689,
+   "q": 0.0635
+  },
+  "part1|LIQ:UP3|X1": {
+   "p": 0.003504,
+   "q": 0.0099
+  },
+  "part1|LIQ:UP3|X4": {
+   "p": 0.016289,
+   "q": 0.0246
+  },
+  "part1|LIQ:UP3|HYB": {
+   "p": 0.008826,
+   "q": 0.0168
+  },
+  "part1|LIQ:UP3|X1BE": {
+   "p": 0.00172,
+   "q": 0.0066
+  },
+  "part1|LIQ:FK|APP": {
+   "p": 0.027237,
+   "q": 0.0377
+  },
+  "part1|LIQ:FK|X1": {
+   "p": 0.000383,
+   "q": 0.0036
+  },
+  "part1|LIQ:FK|X4": {
+   "p": 0.048296,
+   "q": 0.0617
+  },
+  "part1|LIQ:FK|HYB": {
+   "p": 0.001071,
+   "q": 0.0055
+  },
+  "part1|LIQ:FK|X1BE": {
+   "p": 0.000123,
+   "q": 0.0034
+  },
+  "part2|R72:B2x|APP": {
+   "p": 0.192069,
+   "q": 0.1982
+  },
+  "part2|R72:B2x|X1": {
+   "p": 0.019939,
+   "q": 0.0282
+  },
+  "part2|R72:B2x|X4": {
+   "p": 0.107213,
+   "q": 0.1129
+  },
+  "part2|R72:B2x|HYB": {
+   "p": 0.098841,
+   "q": 0.1076
+  },
+  "part2|R72:B2x|X1BE": {
+   "p": 0.029888,
+   "q": 0.0405
+  },
+  "part2|R72:F1|APP": {
+   "p": 0.014222,
+   "q": 0.0225
+  },
+  "part2|R72:F1|X1": {
+   "p": 0.000744,
+   "q": 0.0044
+  },
+  "part2|R72:F1|X4": {
+   "p": 0.015934,
+   "q": 0.0246
+  },
+  "part2|R72:F1|HYB": {
+   "p": 0.004815,
+   "q": 0.0125
+  },
+  "part2|R72:F1|X1BE": {
+   "p": 0.001586,
+   "q": 0.0066
+  },
+  "part2|LIQ:A_UP3|APP": {
+   "p": 0.048433,
+   "q": 0.0617
+  },
+  "part2|LIQ:A_UP3|X1": {
+   "p": 0.001103,
+   "q": 0.0055
+  },
+  "part2|LIQ:A_UP3|X4": {
+   "p": 0.000558,
+   "q": 0.0043
+  },
+  "part2|LIQ:A_UP3|HYB": {
+   "p": 0.017269,
+   "q": 0.0255
+  },
+  "part2|LIQ:A_UP3|X1BE": {
+   "p": 0.000589,
+   "q": 0.0043
+  },
+  "part2|LIQ:FK|APP": {
+   "p": 0.042495,
+   "q": 0.0564
+  },
+  "part2|LIQ:FK|X1": {
+   "p": 0.000331,
+   "q": 0.0036
+  },
+  "part2|LIQ:FK|X4": {
+   "p": 0.010053,
+   "q": 0.0169
+  },
+  "part2|LIQ:FK|HYB": {
+   "p": 0.00517,
+   "q": 0.0129
+  },
+  "part2|LIQ:FK|X1BE": {
+   "p": 0.000132,
+   "q": 0.0034
+  }
+ }
+}

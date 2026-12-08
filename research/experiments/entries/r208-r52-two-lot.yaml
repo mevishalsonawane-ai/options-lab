@@ -1,0 +1,38 @@
+id: r208-r52-two-lot
+title: 'R208: R52 Open outside value at 2 lots, partial + trail with a "free trade" link (lot 2 locked once lot 1 sells), 20 Nov 2024 - 13 Nov 2026'
+family: trade-management
+date: '2026-12-01'
+doc: research/hunt/r208_r52_two_lot/results/r208.json
+hypothesis: Linking lot 2 to lot 1 (once lot 1 sells at its target, lot 2's stop rises to a locked +L and then trails) lifts lot 2's win rate to >= 65% in every block while both lots stay profitable at 2x, beating R52 today at 2 lots.
+data_version: R206 R52 dataset (Drive lake copied 29 Nov 2026) through r207data.load(), rows 20 Nov 2024 - 13 Nov 2026; no data after 13 Nov 2026
+period:
+  design: 'Boss''s window (R207 Amendment B): blocks T1 Apr - Dec 2025, T2 Jan - Jun 2026, T3 Jul - 13 Nov 2026; every variant is a fixed shape scored on all three blocks (in-sample, guarded by joint BH and the neighbour rule)'
+  holdout: none left (the window was searched by R206 and R207)
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (previous session''s value area and the 09:20 open); buy the option (ATM or 1-ITM), 2 lots in one order'
+- 'exit: lot 1 target T; shared stop S0 and time stop M until lot 1 fills; then lot 2 locked at +L (net per lot) from the next minute and trailing 10% / 20% under the best or in Rs 500 steps'
+model_or_rule: 'R208 grid: strike {ATM, 1-ITM} x T {1000, 1500, 2000} x S0 {none, -30%} x L {0, 250, 500} x X {10%, 20%, step500} x M {60, 90}; r208sim (R207 Amendment C fills)'
+settings: research/hunt/r208_r52_two_lot/finalists.json
+prereg: research/hunt/r208_r52_two_lot/PREREG.md
+variants_tried: 216
+results:
+  summary: 'Amendment A written before any number. 67 of 216 meet the goal (lower per-lot win >= 65% and net > 0 in T1, T2 and T3 at 2x): 34 1-ITM, 33 ATM; 47 with T 1,000, 20 with T 1,500, none with T 2,000; none with L = 0 (a breakeven lock sale closes just under zero after slippage and charges: lot 2 wins only about 47%). R207''s 2-lot rows never met it on lot 2. No finalist: lowest paired p against R52 today at 2 lots 0.033, lowest q 0.925 after BH over 2,489 rows (these 216 + R207''s 2,273); 9 goal rows pass neighbours, 1 passes drawdown, none passes both with q. R52 today at 2 lots (blocks): 859 trades, 43.8%, +Rs 2.35 lakh, DD Rs 82.9k. Best goal row by net per lot: 1-ITM, T 1,500, no S0, L 250, step500, 90 min: lot 1 / lot 2 71.6 / 70.5%, 69.1 / 66.4%, 70.8 / 69.0%; +Rs 4.86 lakh (Rs 2.43 lakh a lot), DD Rs 1.05 lakh, neighbours fail, q 0.925. Highest weakest-block lower-lot win with net > 0 everywhere (robustness row): 1-ITM, T 1,000, no S0, L 500, step500, 90 min: lot 1 / lot 2 80.4 / 78.3%, 75.3 / 72.7%, 78.0 / 76.2%; +Rs 3.28 lakh (Rs 1.64 lakh a lot), DD Rs 1.00 lakh (above the baseline''s), payoff 0.38 (breakeven win 72.7%), neighbours pass, paired p 0.30. R207''s closest 2-lot row (A4_ATM_T1500_TR10_10_Snone_M60): lot 2 62.0 / 60.6 / 68.9%, Rs 2.28 lakh a lot, DD Rs 77.3k.'
+  costs: 'R29 fills at 1x and 2x half-spread (2x primary), dated Zerodha charges, dated lot sizes; R207 Amendment C: targets fill only when traded through by a tick, at the target x 0.9995 less the sale''s ticks; the 2-lot buy''s slippage on 2 x qty; locks and stops sell at min(open, level) x 0.999 less 2 x tk ticks'
+holdout_read: false
+verdict: rejected
+validation:
+  costs: 'pass: 2x primary; the robustness row makes +Rs 3.28 lakh at 2x and +Rs 3.65 lakh at 1x over the blocks'
+  walk_forward: 'fail: blocks T1 / T2 / T3 all in sample (fixed shapes chosen across the window, which R206 and R207 already searched); 67 rows meet the goal in each block but no locked holdout is left'
+  monte_carlo: 'fail: robustness row: losing-year chance 5.4% (R52 today at 2 lots 15.8%), Rs 1.6 lakh floor on a Rs 2 lakh start hit in 32.0% of 10,000 day resamples (R52 today at 2 lots 48.4%); median DD Rs 1.02 lakh'
+  permutation: 'fail: sign-flip of the day difference against R52 today at 2 lots p 0.31 (own day P&L p 0.021); 200 random-entry twins with the same shape: p 0.005 for net and for the lower-lot win rate (twin mean lower-lot win 68.5% vs 75.9%: much of the high win rate is the shape itself)'
+  overfitting: 'fail: BH over 2,489 rows (216 + R207''s 2,273, whose p is the same paired one-sided day test against R52 today at the row''s own lots): lowest q 0.925, none <= 0.10; 9 of 67 goal rows pass the grid-neighbour rule, 1 passes drawdown'
+  lookahead: 'pass: test_r208.py: lot 2''s lock acts only from the minute after lot 1''s fill (hand cases), scramble guards past the exit minute and past lot 1''s fill, parity with R207''s A4 pricing (link off) on random paths and on R207''s rows'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: not proposed for the app; only a logged-only shadow switch, off by default, if Boss chooses one'
+notes: 'Research only; nothing in the app changes. The link does lift lot 2''s win rate above 65% (R207 could not), but the extra wins are small and the losses unchanged: it does not beat R52 today at 2 lots after multiple testing, and its drawdown is larger. step500 counts "further gain" from lot 1''s target (Amendment A). Twin pool rebuilt by R207''s rule in ~/.cache/iraalgo/r208 (R207''s pool file was not in the cache). Visual: research/hunt/r208_r52_two_lot/visual/r208.html.'

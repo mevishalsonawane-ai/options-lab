@@ -1,0 +1,37 @@
+id: r196-r72-pr19-reproduce
+title: 'R196: PR 19''s R72 Breadth Donchian claim (wick + break strength + straddle, X1 / X4, slot models) rebuilt on R29''s
+  simulator, Jul 2024 - 13 Nov 2026'
+family: patterns-indicators
+date: '2026-11-29'
+doc: research/hunt/r196_pr19_reproduce/r72/results/summary.md
+hypothesis: PR 19 claims multi-slot Ex-BN R72 breaks with straddle_vs_0920 > 0 and break strength >= 0.50 make +Rs 1,66,233,
+  and +Rs 2,11,404 (PF 1.48, day-t 2.88) with the opposing-wick < 0.35 filter, Jul 2024 - Oct 2026
+data_version: Drive lake copied 29 Nov 2026, R195's join (lake_joined, ends 13 Nov 2026); R29 option tables and straddle grids
+  in ~/.cache/iraalgo/r196 (built by R196's Liquidity part with R29's rule)
+period:
+  design: none fitted here; Jul 2024 - Oct 2026 is PR 19's own sample (its filters were chosen there); the win-rate hunt
+    selected on Jul 2024 - Dec 2025 only
+  holdout: 1 - 13 Nov 2026 only (9 sessions)
+instruments:
+- NIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the five indices'' 5-minute Donchian-20 breadth break (4 of 5; BANKNIFTY votes, not traded); filters on
+  the index bar (wick, break strength / ATR14) and the option chain (ATM straddle vs 09:20, ATM IV for the FK gate)'
+model_or_rule: ATM option at the next minute's open, R29 exits X1 / X4 and 8 hunt exits, slot models multi-slot / strict
+  1-position / B2 (1 a day, to 13:30)
+settings: research/hunt/r196_pr19_reproduce/r72/r196cfg.py
+prereg: research/hunt/r196_pr19_reproduce/r72/PREREG.md
+variants_tried: 24
+results:
+  summary: 'Jul 2024 - Oct 2026, X1 multi-slot: str+brk 949 tr, 61.1% win, +Rs 1,51,489, PF 1.24, day-t 2.07; +wick 895 tr,
+    62.0%, +Rs 1,83,508 (2x +Rs 1,75,773), PF 1.32, day-t 2.35. X4: +Rs 54,141 -> +Rs 61,813. B2 rules (D) 232 tr, 61.6%,
+    +Rs 42,097. 1 - 13 Nov 2026: every PR variant lost (B2x 13 tr -Rs 10,075). Hunt pick H6 (design 68.1%, +Rs 18,199):
+    Jan - Oct 2026 77.1% +Rs 1,01,284, Nov 61.5% -Rs 6,385.'
+  costs: R29 fills (Fills liq) and Costs app, 1 lot; 2x half-spread reported
+holdout_read: true
+verdict: rejected
+notes: Direction of the PR's wick lift reproduces under X1 (not X4), the size does not (about 87% of its rupees, PF 1.32 vs
+  1.48); SENSEX lost in design, so not 4/4 in both periods. Everything but 1 - 13 Nov is in sample. Nothing in the app changes.

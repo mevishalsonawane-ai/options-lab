@@ -1,0 +1,4052 @@
+{
+ "E2|trail 10/10 stop none time 30 tgt none|2ITM|noix": {
+  "goal": false,
+  "kept": 978,
+  "dropped": 74,
+  "net": 379645,
+  "win": 0.5184,
+  "max_dd": 30438,
+  "p": 0.0016998300169983002,
+  "net_k2": 802116,
+  "blocks": {
+   "T1": {
+    "win": 0.5195,
+    "net": 119957,
+    "vs_base": 34231
+   },
+   "T2": {
+    "win": 0.4951,
+    "net": 126833,
+    "vs_base": 129869
+   },
+   "T3": {
+    "win": 0.547,
+    "net": 132855,
+    "vs_base": 91198
+   }
+  }
+ },
+ "E2|trail 10/10 stop none time 90 tgt none|2ITM|noix": {
+  "goal": false,
+  "kept": 937,
+  "dropped": 115,
+  "net": 295242,
+  "win": 0.5251,
+  "max_dd": 62570,
+  "p": 0.0634936506349365,
+  "net_k2": 631283,
+  "blocks": {
+   "T1": {
+    "win": 0.5455,
+    "net": 166920,
+    "vs_base": 81194
+   },
+   "T2": {
+    "win": 0.4949,
+    "net": 49483,
+    "vs_base": 52519
+   },
+   "T3": {
+    "win": 0.5268,
+    "net": 78839,
+    "vs_base": 37182
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop none time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 989,
+  "dropped": 63,
+  "net": 299109,
+  "win": 0.543,
+  "max_dd": 28045,
+  "p": 0.005699430056994301,
+  "net_k2": 641428,
+  "blocks": {
+   "T1": {
+    "win": 0.5409,
+    "net": 98611,
+    "vs_base": 12885
+   },
+   "T2": {
+    "win": 0.5305,
+    "net": 100967,
+    "vs_base": 104003
+   },
+   "T3": {
+    "win": 0.563,
+    "net": 99532,
+    "vs_base": 57875
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 40% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 989,
+  "dropped": 63,
+  "net": 278555,
+  "win": 0.542,
+  "max_dd": 38038,
+  "p": 0.014198580141985802,
+  "net_k2": 600319,
+  "blocks": {
+   "T1": {
+    "win": 0.5409,
+    "net": 98611,
+    "vs_base": 12885
+   },
+   "T2": {
+    "win": 0.5273,
+    "net": 79280,
+    "vs_base": 82316
+   },
+   "T3": {
+    "win": 0.563,
+    "net": 100664,
+    "vs_base": 59007
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 30% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 989,
+  "dropped": 63,
+  "net": 275694,
+  "win": 0.542,
+  "max_dd": 38038,
+  "p": 0.015998400159984,
+  "net_k2": 594598,
+  "blocks": {
+   "T1": {
+    "win": 0.5409,
+    "net": 98624,
+    "vs_base": 12898
+   },
+   "T2": {
+    "win": 0.5273,
+    "net": 79280,
+    "vs_base": 82316
+   },
+   "T3": {
+    "win": 0.563,
+    "net": 97789,
+    "vs_base": 56132
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 40% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1007,
+  "dropped": 65,
+  "net": 281283,
+  "win": 0.5521,
+  "max_dd": 33556,
+  "p": 0.005699430056994301,
+  "net_k2": 606685,
+  "blocks": {
+   "T1": {
+    "win": 0.5626,
+    "net": 138639,
+    "vs_base": 52913
+   },
+   "T2": {
+    "win": 0.5217,
+    "net": 37213,
+    "vs_base": 40249
+   },
+   "T3": {
+    "win": 0.5732,
+    "net": 105432,
+    "vs_base": 63775
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop none time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1007,
+  "dropped": 65,
+  "net": 280327,
+  "win": 0.5521,
+  "max_dd": 33556,
+  "p": 0.0059994000599940004,
+  "net_k2": 604772,
+  "blocks": {
+   "T1": {
+    "win": 0.5626,
+    "net": 138639,
+    "vs_base": 52913
+   },
+   "T2": {
+    "win": 0.5217,
+    "net": 37213,
+    "vs_base": 40249
+   },
+   "T3": {
+    "win": 0.5732,
+    "net": 104476,
+    "vs_base": 62819
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 30% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1007,
+  "dropped": 65,
+  "net": 278737,
+  "win": 0.5521,
+  "max_dd": 33556,
+  "p": 0.0064993500649935,
+  "net_k2": 601591,
+  "blocks": {
+   "T1": {
+    "win": 0.5626,
+    "net": 139009,
+    "vs_base": 53283
+   },
+   "T2": {
+    "win": 0.5217,
+    "net": 37213,
+    "vs_base": 40249
+   },
+   "T3": {
+    "win": 0.5732,
+    "net": 102515,
+    "vs_base": 60858
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop none time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 989,
+  "dropped": 63,
+  "net": 275928,
+  "win": 0.5581,
+  "max_dd": 18751,
+  "p": 0.014598540145985401,
+  "net_k2": 594675,
+  "blocks": {
+   "T1": {
+    "win": 0.5714,
+    "net": 78790,
+    "vs_base": -6936
+   },
+   "T2": {
+    "win": 0.5385,
+    "net": 98105,
+    "vs_base": 101141
+   },
+   "T3": {
+    "win": 0.5593,
+    "net": 99033,
+    "vs_base": 57376
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt none stop none time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 997,
+  "dropped": 55,
+  "net": 271772,
+  "win": 0.5436,
+  "max_dd": 25089,
+  "p": 0.021097890210978902,
+  "net_k2": 587016,
+  "blocks": {
+   "T1": {
+    "win": 0.5404,
+    "net": 90408,
+    "vs_base": 4682
+   },
+   "T2": {
+    "win": 0.5321,
+    "net": 110201,
+    "vs_base": 113237
+   },
+   "T3": {
+    "win": 0.5649,
+    "net": 71162,
+    "vs_base": 29505
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop none time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 976,
+  "dropped": 76,
+  "net": 258042,
+  "win": 0.5635,
+  "max_dd": 45591,
+  "p": 0.037196280371962806,
+  "net_k2": 558504,
+  "blocks": {
+   "T1": {
+    "win": 0.5829,
+    "net": 135100,
+    "vs_base": 49374
+   },
+   "T2": {
+    "win": 0.5375,
+    "net": 41797,
+    "vs_base": 44833
+   },
+   "T3": {
+    "win": 0.5617,
+    "net": 81145,
+    "vs_base": 39488
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt none stop none time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1001,
+  "dropped": 51,
+  "net": 256429,
+  "win": 0.5425,
+  "max_dd": 22778,
+  "p": 0.034896510348965105,
+  "net_k2": 556392,
+  "blocks": {
+   "T1": {
+    "win": 0.5379,
+    "net": 89805,
+    "vs_base": 4079
+   },
+   "T2": {
+    "win": 0.5318,
+    "net": 94604,
+    "vs_base": 97640
+   },
+   "T3": {
+    "win": 0.5649,
+    "net": 72020,
+    "vs_base": 30363
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 20% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 989,
+  "dropped": 63,
+  "net": 250365,
+  "win": 0.5399,
+  "max_dd": 40676,
+  "p": 0.045295470452954706,
+  "net_k2": 543841,
+  "blocks": {
+   "T1": {
+    "win": 0.5386,
+    "net": 90716,
+    "vs_base": 4990
+   },
+   "T2": {
+    "win": 0.5241,
+    "net": 63262,
+    "vs_base": 66298
+   },
+   "T3": {
+    "win": 0.563,
+    "net": 96387,
+    "vs_base": 54730
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop 40% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 989,
+  "dropped": 63,
+  "net": 255374,
+  "win": 0.5571,
+  "max_dd": 34830,
+  "p": 0.039696030396960305,
+  "net_k2": 553566,
+  "blocks": {
+   "T1": {
+    "win": 0.5714,
+    "net": 78790,
+    "vs_base": -6936
+   },
+   "T2": {
+    "win": 0.5353,
+    "net": 76418,
+    "vs_base": 79454
+   },
+   "T3": {
+    "win": 0.5593,
+    "net": 100165,
+    "vs_base": 58508
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 40% time 45|1ITM|noix": {
+  "goal": false,
+  "kept": 993,
+  "dropped": 79,
+  "net": 256367,
+  "win": 0.5639,
+  "max_dd": 71476,
+  "p": 0.028397160283971604,
+  "net_k2": 555900,
+  "blocks": {
+   "T1": {
+    "win": 0.5903,
+    "net": 163527,
+    "vs_base": 77801
+   },
+   "T2": {
+    "win": 0.5237,
+    "net": -11775,
+    "vs_base": -8739
+   },
+   "T3": {
+    "win": 0.5697,
+    "net": 104615,
+    "vs_base": 62958
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop none time 45|1ITM|noix": {
+  "goal": false,
+  "kept": 992,
+  "dropped": 80,
+  "net": 253429,
+  "win": 0.5635,
+  "max_dd": 71476,
+  "p": 0.0314968503149685,
+  "net_k2": 549977,
+  "blocks": {
+   "T1": {
+    "win": 0.5903,
+    "net": 163796,
+    "vs_base": 78070
+   },
+   "T2": {
+    "win": 0.5237,
+    "net": -11775,
+    "vs_base": -8739
+   },
+   "T3": {
+    "win": 0.5679,
+    "net": 101407,
+    "vs_base": 59750
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt none stop 40% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 997,
+  "dropped": 55,
+  "net": 249878,
+  "win": 0.5426,
+  "max_dd": 35166,
+  "p": 0.05269473052694731,
+  "net_k2": 543276,
+  "blocks": {
+   "T1": {
+    "win": 0.5404,
+    "net": 90408,
+    "vs_base": 4682
+   },
+   "T2": {
+    "win": 0.5288,
+    "net": 87175,
+    "vs_base": 90211
+   },
+   "T3": {
+    "win": 0.5649,
+    "net": 72294,
+    "vs_base": 30637
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop 30% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 989,
+  "dropped": 63,
+  "net": 252513,
+  "win": 0.5571,
+  "max_dd": 34830,
+  "p": 0.0435956404359564,
+  "net_k2": 547845,
+  "blocks": {
+   "T1": {
+    "win": 0.5714,
+    "net": 78804,
+    "vs_base": -6922
+   },
+   "T2": {
+    "win": 0.5353,
+    "net": 76418,
+    "vs_base": 79454
+   },
+   "T3": {
+    "win": 0.5593,
+    "net": 97291,
+    "vs_base": 55634
+   }
+  }
+ },
+ "E4|be Rs1000 tgt none stop none time 90|1ITM|noix": {
+  "goal": true,
+  "kept": 973,
+  "dropped": 99,
+  "net": 261997,
+  "win": 0.5879,
+  "max_dd": 51547,
+  "p": 0.0352964703529647,
+  "net_k2": 566368,
+  "blocks": {
+   "T1": {
+    "win": 0.6353,
+    "net": 159717,
+    "vs_base": 73991
+   },
+   "T2": {
+    "win": 0.5513,
+    "net": 33699,
+    "vs_base": 36735
+   },
+   "T3": {
+    "win": 0.5508,
+    "net": 68582,
+    "vs_base": 26925
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 30% time 45|1ITM|noix": {
+  "goal": false,
+  "kept": 993,
+  "dropped": 79,
+  "net": 253193,
+  "win": 0.5639,
+  "max_dd": 71476,
+  "p": 0.030996900309969003,
+  "net_k2": 549564,
+  "blocks": {
+   "T1": {
+    "win": 0.5903,
+    "net": 164043,
+    "vs_base": 78317
+   },
+   "T2": {
+    "win": 0.5237,
+    "net": -14461,
+    "vs_base": -11425
+   },
+   "T3": {
+    "win": 0.5697,
+    "net": 103611,
+    "vs_base": 61954
+   }
+  }
+ },
+ "E4|be Rs1000 tgt none stop 30% time 90|1ITM|noix": {
+  "goal": true,
+  "kept": 973,
+  "dropped": 99,
+  "net": 260480,
+  "win": 0.5879,
+  "max_dd": 52221,
+  "p": 0.03519648035196481,
+  "net_k2": 563310,
+  "blocks": {
+   "T1": {
+    "win": 0.6353,
+    "net": 163670,
+    "vs_base": 77944
+   },
+   "T2": {
+    "win": 0.5513,
+    "net": 30485,
+    "vs_base": 33521
+   },
+   "T3": {
+    "win": 0.5508,
+    "net": 66325,
+    "vs_base": 24668
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt none stop 30% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 997,
+  "dropped": 55,
+  "net": 247017,
+  "win": 0.5426,
+  "max_dd": 35166,
+  "p": 0.056194380561943806,
+  "net_k2": 537555,
+  "blocks": {
+   "T1": {
+    "win": 0.5404,
+    "net": 90422,
+    "vs_base": 4696
+   },
+   "T2": {
+    "win": 0.5288,
+    "net": 87175,
+    "vs_base": 90211
+   },
+   "T3": {
+    "win": 0.5649,
+    "net": 69420,
+    "vs_base": 27763
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 40% time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 977,
+  "dropped": 75,
+  "net": 241747,
+  "win": 0.5629,
+  "max_dd": 45591,
+  "p": 0.07039296070392961,
+  "net_k2": 525959,
+  "blocks": {
+   "T1": {
+    "win": 0.5829,
+    "net": 136583,
+    "vs_base": 50857
+   },
+   "T2": {
+    "win": 0.5342,
+    "net": 20111,
+    "vs_base": 23147
+   },
+   "T3": {
+    "win": 0.5636,
+    "net": 85053,
+    "vs_base": 43396
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 30% time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 977,
+  "dropped": 75,
+  "net": 237688,
+  "win": 0.5629,
+  "max_dd": 45591,
+  "p": 0.07529247075292471,
+  "net_k2": 517891,
+  "blocks": {
+   "T1": {
+    "win": 0.5829,
+    "net": 137689,
+    "vs_base": 51963
+   },
+   "T2": {
+    "win": 0.5342,
+    "net": 16282,
+    "vs_base": 19318
+   },
+   "T3": {
+    "win": 0.5636,
+    "net": 83718,
+    "vs_base": 42061
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt none stop 40% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1001,
+  "dropped": 51,
+  "net": 234535,
+  "win": 0.5415,
+  "max_dd": 36400,
+  "p": 0.07639236076392361,
+  "net_k2": 512652,
+  "blocks": {
+   "T1": {
+    "win": 0.5379,
+    "net": 89805,
+    "vs_base": 4079
+   },
+   "T2": {
+    "win": 0.5287,
+    "net": 71578,
+    "vs_base": 74614
+   },
+   "T3": {
+    "win": 0.5649,
+    "net": 73152,
+    "vs_base": 31495
+   }
+  }
+ },
+ "E4|be 10% tgt Rs3000 stop none time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1000,
+  "dropped": 52,
+  "net": 233797,
+  "win": 0.531,
+  "max_dd": 25034,
+  "p": 0.07169283071692831,
+  "net_k2": 525326,
+  "blocks": {
+   "T1": {
+    "win": 0.5383,
+    "net": 109358,
+    "vs_base": 23632
+   },
+   "T2": {
+    "win": 0.5032,
+    "net": 62481,
+    "vs_base": 65517
+   },
+   "T3": {
+    "win": 0.5542,
+    "net": 61959,
+    "vs_base": 20302
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt none stop 30% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1001,
+  "dropped": 51,
+  "net": 231674,
+  "win": 0.5415,
+  "max_dd": 36400,
+  "p": 0.08239176082391761,
+  "net_k2": 506930,
+  "blocks": {
+   "T1": {
+    "win": 0.5379,
+    "net": 89819,
+    "vs_base": 4093
+   },
+   "T2": {
+    "win": 0.5287,
+    "net": 71578,
+    "vs_base": 74614
+   },
+   "T3": {
+    "win": 0.5649,
+    "net": 70278,
+    "vs_base": 28621
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 20% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1007,
+  "dropped": 65,
+  "net": 238838,
+  "win": 0.5492,
+  "max_dd": 35427,
+  "p": 0.036396360363963605,
+  "net_k2": 521664,
+  "blocks": {
+   "T1": {
+    "win": 0.5604,
+    "net": 124093,
+    "vs_base": 38367
+   },
+   "T2": {
+    "win": 0.5155,
+    "net": 15528,
+    "vs_base": 18564
+   },
+   "T3": {
+    "win": 0.5732,
+    "net": 99217,
+    "vs_base": 57560
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop 20% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 989,
+  "dropped": 63,
+  "net": 236694,
+  "win": 0.5561,
+  "max_dd": 37348,
+  "p": 0.07019298070192981,
+  "net_k2": 516147,
+  "blocks": {
+   "T1": {
+    "win": 0.5714,
+    "net": 81226,
+    "vs_base": -4500
+   },
+   "T2": {
+    "win": 0.5321,
+    "net": 60520,
+    "vs_base": 63556
+   },
+   "T3": {
+    "win": 0.5593,
+    "net": 94949,
+    "vs_base": 53292
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 15% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 990,
+  "dropped": 62,
+  "net": 224951,
+  "win": 0.5354,
+  "max_dd": 50502,
+  "p": 0.101989801019898,
+  "net_k2": 493073,
+  "blocks": {
+   "T1": {
+    "win": 0.5351,
+    "net": 92875,
+    "vs_base": 7149
+   },
+   "T2": {
+    "win": 0.5177,
+    "net": 50261,
+    "vs_base": 53297
+   },
+   "T3": {
+    "win": 0.5588,
+    "net": 81815,
+    "vs_base": 40158
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt none stop 20% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 997,
+  "dropped": 55,
+  "net": 223099,
+  "win": 0.5406,
+  "max_dd": 37803,
+  "p": 0.11158884111588842,
+  "net_k2": 489622,
+  "blocks": {
+   "T1": {
+    "win": 0.5381,
+    "net": 82513,
+    "vs_base": -3213
+   },
+   "T2": {
+    "win": 0.5256,
+    "net": 72568,
+    "vs_base": 75604
+   },
+   "T3": {
+    "win": 0.5649,
+    "net": 68018,
+    "vs_base": 26361
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 20% time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 977,
+  "dropped": 75,
+  "net": 219370,
+  "win": 0.5599,
+  "max_dd": 53931,
+  "p": 0.12118788121187882,
+  "net_k2": 481071,
+  "blocks": {
+   "T1": {
+    "win": 0.5783,
+    "net": 131320,
+    "vs_base": 45594
+   },
+   "T2": {
+    "win": 0.5309,
+    "net": 904,
+    "vs_base": 3940
+   },
+   "T3": {
+    "win": 0.5636,
+    "net": 87146,
+    "vs_base": 45489
+   }
+  }
+ },
+ "E4|be Rs500 tgt none stop none time 90|2ITM|noix": {
+  "goal": true,
+  "kept": 976,
+  "dropped": 76,
+  "net": 238509,
+  "win": 0.6066,
+  "max_dd": 48072,
+  "p": 0.0822917708229177,
+  "net_k2": 527135,
+  "blocks": {
+   "T1": {
+    "win": 0.6568,
+    "net": 114451,
+    "vs_base": 28725
+   },
+   "T2": {
+    "win": 0.5505,
+    "net": 44383,
+    "vs_base": 47419
+   },
+   "T3": {
+    "win": 0.5862,
+    "net": 79675,
+    "vs_base": 38018
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop 40% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1011,
+  "dropped": 61,
+  "net": 220287,
+  "win": 0.5717,
+  "max_dd": 32817,
+  "p": 0.053894610538946106,
+  "net_k2": 484900,
+  "blocks": {
+   "T1": {
+    "win": 0.5896,
+    "net": 97022,
+    "vs_base": 11296
+   },
+   "T2": {
+    "win": 0.5356,
+    "net": 20452,
+    "vs_base": 23488
+   },
+   "T3": {
+    "win": 0.587,
+    "net": 102812,
+    "vs_base": 61155
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt none stop 40% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1020,
+  "dropped": 52,
+  "net": 215695,
+  "win": 0.551,
+  "max_dd": 30391,
+  "p": 0.09529047095290472,
+  "net_k2": 476294,
+  "blocks": {
+   "T1": {
+    "win": 0.5603,
+    "net": 113290,
+    "vs_base": 27564
+   },
+   "T2": {
+    "win": 0.5201,
+    "net": 33185,
+    "vs_base": 36221
+   },
+   "T3": {
+    "win": 0.5743,
+    "net": 69220,
+    "vs_base": 27563
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop none time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1011,
+  "dropped": 61,
+  "net": 219330,
+  "win": 0.5717,
+  "max_dd": 32817,
+  "p": 0.0552944705529447,
+  "net_k2": 482987,
+  "blocks": {
+   "T1": {
+    "win": 0.5896,
+    "net": 97022,
+    "vs_base": 11296
+   },
+   "T2": {
+    "win": 0.5356,
+    "net": 20452,
+    "vs_base": 23488
+   },
+   "T3": {
+    "win": 0.587,
+    "net": 101856,
+    "vs_base": 60199
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt none stop none time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1020,
+  "dropped": 52,
+  "net": 214738,
+  "win": 0.551,
+  "max_dd": 30391,
+  "p": 0.09779022097790221,
+  "net_k2": 474382,
+  "blocks": {
+   "T1": {
+    "win": 0.5603,
+    "net": 113290,
+    "vs_base": 27564
+   },
+   "T2": {
+    "win": 0.5201,
+    "net": 33185,
+    "vs_base": 36221
+   },
+   "T3": {
+    "win": 0.5743,
+    "net": 68263,
+    "vs_base": 26606
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop none time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 978,
+  "dropped": 74,
+  "net": 223791,
+  "win": 0.5869,
+  "max_dd": 49591,
+  "p": 0.1024897510248975,
+  "net_k2": 489702,
+  "blocks": {
+   "T1": {
+    "win": 0.6201,
+    "net": 108563,
+    "vs_base": 22837
+   },
+   "T2": {
+    "win": 0.5603,
+    "net": 40428,
+    "vs_base": 43464
+   },
+   "T3": {
+    "win": 0.5598,
+    "net": 74800,
+    "vs_base": 33143
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop 30% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1011,
+  "dropped": 61,
+  "net": 217740,
+  "win": 0.5717,
+  "max_dd": 32817,
+  "p": 0.059194080591940805,
+  "net_k2": 479807,
+  "blocks": {
+   "T1": {
+    "win": 0.5896,
+    "net": 97393,
+    "vs_base": 11667
+   },
+   "T2": {
+    "win": 0.5356,
+    "net": 20452,
+    "vs_base": 23488
+   },
+   "T3": {
+    "win": 0.587,
+    "net": 99895,
+    "vs_base": 58238
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt none stop 30% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1020,
+  "dropped": 52,
+  "net": 213148,
+  "win": 0.551,
+  "max_dd": 30391,
+  "p": 0.10168983101689831,
+  "net_k2": 471201,
+  "blocks": {
+   "T1": {
+    "win": 0.5603,
+    "net": 113661,
+    "vs_base": 27935
+   },
+   "T2": {
+    "win": 0.5201,
+    "net": 33185,
+    "vs_base": 36221
+   },
+   "T3": {
+    "win": 0.5743,
+    "net": 66303,
+    "vs_base": 24646
+   }
+  }
+ },
+ "E4|be 10% tgt Rs3000 stop 30% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1000,
+  "dropped": 52,
+  "net": 212780,
+  "win": 0.53,
+  "max_dd": 39226,
+  "p": 0.1362863713628637,
+  "net_k2": 483339,
+  "blocks": {
+   "T1": {
+    "win": 0.5383,
+    "net": 109691,
+    "vs_base": 23965
+   },
+   "T2": {
+    "win": 0.5,
+    "net": 42872,
+    "vs_base": 45908
+   },
+   "T3": {
+    "win": 0.5542,
+    "net": 60217,
+    "vs_base": 18560
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt Rs3000 stop none time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1003,
+  "dropped": 49,
+  "net": 211698,
+  "win": 0.5414,
+  "max_dd": 29206,
+  "p": 0.11498850114988501,
+  "net_k2": 467604,
+  "blocks": {
+   "T1": {
+    "win": 0.5381,
+    "net": 90226,
+    "vs_base": 4500
+   },
+   "T2": {
+    "win": 0.5316,
+    "net": 63420,
+    "vs_base": 66456
+   },
+   "T3": {
+    "win": 0.5602,
+    "net": 58052,
+    "vs_base": 16395
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt Rs3000 stop none time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1005,
+  "dropped": 47,
+  "net": 205348,
+  "win": 0.5413,
+  "max_dd": 26331,
+  "p": 0.13708629137086292,
+  "net_k2": 453379,
+  "blocks": {
+   "T1": {
+    "win": 0.5379,
+    "net": 86398,
+    "vs_base": 672
+   },
+   "T2": {
+    "win": 0.5316,
+    "net": 64227,
+    "vs_base": 67263
+   },
+   "T3": {
+    "win": 0.5602,
+    "net": 54723,
+    "vs_base": 13066
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 15% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1008,
+  "dropped": 64,
+  "net": 213548,
+  "win": 0.5427,
+  "max_dd": 35696,
+  "p": 0.0842915708429157,
+  "net_k2": 471213,
+  "blocks": {
+   "T1": {
+    "win": 0.5545,
+    "net": 122597,
+    "vs_base": 36871
+   },
+   "T2": {
+    "win": 0.5062,
+    "net": 5825,
+    "vs_base": 8861
+   },
+   "T3": {
+    "win": 0.5691,
+    "net": 85126,
+    "vs_base": 43469
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop 15% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 991,
+  "dropped": 61,
+  "net": 209133,
+  "win": 0.552,
+  "max_dd": 47932,
+  "p": 0.1431856814318568,
+  "net_k2": 461059,
+  "blocks": {
+   "T1": {
+    "win": 0.5666,
+    "net": 78401,
+    "vs_base": -7325
+   },
+   "T2": {
+    "win": 0.5288,
+    "net": 51379,
+    "vs_base": 54415
+   },
+   "T3": {
+    "win": 0.5551,
+    "net": 79352,
+    "vs_base": 37695
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt none stop 20% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 1001,
+  "dropped": 51,
+  "net": 207531,
+  "win": 0.5395,
+  "max_dd": 39037,
+  "p": 0.15028497150284972,
+  "net_k2": 458545,
+  "blocks": {
+   "T1": {
+    "win": 0.5357,
+    "net": 81910,
+    "vs_base": -3816
+   },
+   "T2": {
+    "win": 0.5255,
+    "net": 56746,
+    "vs_base": 59782
+   },
+   "T3": {
+    "win": 0.5649,
+    "net": 68875,
+    "vs_base": 27218
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt Rs3000 stop none time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1005,
+  "dropped": 47,
+  "net": 203188,
+  "win": 0.5413,
+  "max_dd": 23918,
+  "p": 0.1416858314168583,
+  "net_k2": 449373,
+  "blocks": {
+   "T1": {
+    "win": 0.5379,
+    "net": 93411,
+    "vs_base": 7685
+   },
+   "T2": {
+    "win": 0.5316,
+    "net": 53131,
+    "vs_base": 56167
+   },
+   "T3": {
+    "win": 0.5602,
+    "net": 56646,
+    "vs_base": 14989
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt none stop 40% time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 988,
+  "dropped": 64,
+  "net": 207049,
+  "win": 0.5648,
+  "max_dd": 41558,
+  "p": 0.16718328167183283,
+  "net_k2": 457237,
+  "blocks": {
+   "T1": {
+    "win": 0.586,
+    "net": 115264,
+    "vs_base": 29538
+   },
+   "T2": {
+    "win": 0.534,
+    "net": 33226,
+    "vs_base": 36262
+   },
+   "T3": {
+    "win": 0.5654,
+    "net": 58560,
+    "vs_base": 16903
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt none stop 15% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 998,
+  "dropped": 54,
+  "net": 204160,
+  "win": 0.5361,
+  "max_dd": 47630,
+  "p": 0.1733826617338266,
+  "net_k2": 451802,
+  "blocks": {
+   "T1": {
+    "win": 0.5347,
+    "net": 84174,
+    "vs_base": -1552
+   },
+   "T2": {
+    "win": 0.5192,
+    "net": 59567,
+    "vs_base": 62603
+   },
+   "T3": {
+    "win": 0.5607,
+    "net": 60419,
+    "vs_base": 18762
+   }
+  }
+ },
+ "E4|be Rs500 tgt none stop 30% time 90|2ITM|noix": {
+  "goal": true,
+  "kept": 976,
+  "dropped": 76,
+  "net": 219887,
+  "win": 0.6055,
+  "max_dd": 65971,
+  "p": 0.13188681131886812,
+  "net_k2": 489914,
+  "blocks": {
+   "T1": {
+    "win": 0.6568,
+    "net": 119245,
+    "vs_base": 33519
+   },
+   "T2": {
+    "win": 0.5472,
+    "net": 22985,
+    "vs_base": 26021
+   },
+   "T3": {
+    "win": 0.5862,
+    "net": 77657,
+    "vs_base": 36000
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt none stop 30% time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 988,
+  "dropped": 64,
+  "net": 202991,
+  "win": 0.5648,
+  "max_dd": 41558,
+  "p": 0.17498250174982502,
+  "net_k2": 449168,
+  "blocks": {
+   "T1": {
+    "win": 0.586,
+    "net": 116369,
+    "vs_base": 30643
+   },
+   "T2": {
+    "win": 0.534,
+    "net": 29397,
+    "vs_base": 32433
+   },
+   "T3": {
+    "win": 0.5654,
+    "net": 57224,
+    "vs_base": 15567
+   }
+  }
+ },
+ "E4|be Rs1000 tgt none stop none time 60|1ITM|noix": {
+  "goal": true,
+  "kept": 985,
+  "dropped": 87,
+  "net": 217537,
+  "win": 0.5706,
+  "max_dd": 53093,
+  "p": 0.08899110088991101,
+  "net_k2": 477139,
+  "blocks": {
+   "T1": {
+    "win": 0.6148,
+    "net": 125674,
+    "vs_base": 39948
+   },
+   "T2": {
+    "win": 0.5365,
+    "net": 3580,
+    "vs_base": 6616
+   },
+   "T3": {
+    "win": 0.5356,
+    "net": 88283,
+    "vs_base": 46626
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop 40% time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 978,
+  "dropped": 74,
+  "net": 211745,
+  "win": 0.5869,
+  "max_dd": 68754,
+  "p": 0.13838616138386162,
+  "net_k2": 465584,
+  "blocks": {
+   "T1": {
+    "win": 0.6201,
+    "net": 110047,
+    "vs_base": 24321
+   },
+   "T2": {
+    "win": 0.557,
+    "net": 18742,
+    "vs_base": 21778
+   },
+   "T3": {
+    "win": 0.5641,
+    "net": 82956,
+    "vs_base": 41299
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt Rs3000 stop 40% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1020,
+  "dropped": 52,
+  "net": 197802,
+  "win": 0.55,
+  "max_dd": 33027,
+  "p": 0.1473852614738526,
+  "net_k2": 439831,
+  "blocks": {
+   "T1": {
+    "win": 0.5608,
+    "net": 117411,
+    "vs_base": 31685
+   },
+   "T2": {
+    "win": 0.52,
+    "net": 17877,
+    "vs_base": 20913
+   },
+   "T3": {
+    "win": 0.5697,
+    "net": 62514,
+    "vs_base": 20857
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt Rs3000 stop none time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1020,
+  "dropped": 52,
+  "net": 196845,
+  "win": 0.55,
+  "max_dd": 33027,
+  "p": 0.1506849315068493,
+  "net_k2": 437919,
+  "blocks": {
+   "T1": {
+    "win": 0.5608,
+    "net": 117411,
+    "vs_base": 31685
+   },
+   "T2": {
+    "win": 0.52,
+    "net": 17877,
+    "vs_base": 20913
+   },
+   "T3": {
+    "win": 0.5697,
+    "net": 61558,
+    "vs_base": 19901
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 15% time 45|2ITM|noix": {
+  "goal": false,
+  "kept": 978,
+  "dropped": 74,
+  "net": 195342,
+  "win": 0.5532,
+  "max_dd": 66625,
+  "p": 0.20187981201879812,
+  "net_k2": 433033,
+  "blocks": {
+   "T1": {
+    "win": 0.5724,
+    "net": 135041,
+    "vs_base": 49315
+   },
+   "T2": {
+    "win": 0.5244,
+    "net": -14088,
+    "vs_base": -11052
+   },
+   "T3": {
+    "win": 0.5551,
+    "net": 74389,
+    "vs_base": 32732
+   }
+  }
+ },
+ "E4|be Rs1000 tgt none stop 30% time 60|1ITM|noix": {
+  "goal": true,
+  "kept": 985,
+  "dropped": 87,
+  "net": 217049,
+  "win": 0.5706,
+  "max_dd": 53093,
+  "p": 0.08949105089491051,
+  "net_k2": 476163,
+  "blocks": {
+   "T1": {
+    "win": 0.6148,
+    "net": 125303,
+    "vs_base": 39577
+   },
+   "T2": {
+    "win": 0.5365,
+    "net": 5405,
+    "vs_base": 8441
+   },
+   "T3": {
+    "win": 0.5356,
+    "net": 86340,
+    "vs_base": 44683
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt Rs3000 stop 30% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1020,
+  "dropped": 52,
+  "net": 195255,
+  "win": 0.55,
+  "max_dd": 33027,
+  "p": 0.15528447155284472,
+  "net_k2": 434738,
+  "blocks": {
+   "T1": {
+    "win": 0.5608,
+    "net": 117781,
+    "vs_base": 32055
+   },
+   "T2": {
+    "win": 0.52,
+    "net": 17877,
+    "vs_base": 20913
+   },
+   "T3": {
+    "win": 0.5697,
+    "net": 59597,
+    "vs_base": 17940
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop 30% time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 978,
+  "dropped": 74,
+  "net": 207687,
+  "win": 0.5869,
+  "max_dd": 68754,
+  "p": 0.14728527147285272,
+  "net_k2": 457516,
+  "blocks": {
+   "T1": {
+    "win": 0.6201,
+    "net": 111152,
+    "vs_base": 25426
+   },
+   "T2": {
+    "win": 0.557,
+    "net": 14913,
+    "vs_base": 17949
+   },
+   "T3": {
+    "win": 0.5641,
+    "net": 81621,
+    "vs_base": 39964
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt Rs3000 stop 40% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1003,
+  "dropped": 49,
+  "net": 193221,
+  "win": 0.5404,
+  "max_dd": 40615,
+  "p": 0.18668133186681332,
+  "net_k2": 430699,
+  "blocks": {
+   "T1": {
+    "win": 0.5381,
+    "net": 90226,
+    "vs_base": 4500
+   },
+   "T2": {
+    "win": 0.5285,
+    "net": 43811,
+    "vs_base": 46847
+   },
+   "T3": {
+    "win": 0.5602,
+    "net": 59184,
+    "vs_base": 17527
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt none stop 40% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1025,
+  "dropped": 47,
+  "net": 191854,
+  "win": 0.5502,
+  "max_dd": 28698,
+  "p": 0.1685831416858314,
+  "net_k2": 428530,
+  "blocks": {
+   "T1": {
+    "win": 0.5597,
+    "net": 109304,
+    "vs_base": 23578
+   },
+   "T2": {
+    "win": 0.5185,
+    "net": 22438,
+    "vs_base": 25474
+   },
+   "T3": {
+    "win": 0.5743,
+    "net": 60112,
+    "vs_base": 18455
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt none stop none time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1025,
+  "dropped": 47,
+  "net": 190898,
+  "win": 0.5502,
+  "max_dd": 28698,
+  "p": 0.17218278172182783,
+  "net_k2": 426617,
+  "blocks": {
+   "T1": {
+    "win": 0.5597,
+    "net": 109304,
+    "vs_base": 23578
+   },
+   "T2": {
+    "win": 0.5185,
+    "net": 22438,
+    "vs_base": 25474
+   },
+   "T3": {
+    "win": 0.5743,
+    "net": 59155,
+    "vs_base": 17498
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt none stop 40% time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 992,
+  "dropped": 60,
+  "net": 193843,
+  "win": 0.5665,
+  "max_dd": 42091,
+  "p": 0.20637936206379362,
+  "net_k2": 430860,
+  "blocks": {
+   "T1": {
+    "win": 0.5856,
+    "net": 119587,
+    "vs_base": 33861
+   },
+   "T2": {
+    "win": 0.5402,
+    "net": 16202,
+    "vs_base": 19238
+   },
+   "T3": {
+    "win": 0.5654,
+    "net": 58054,
+    "vs_base": 16397
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt Rs3000 stop 30% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1003,
+  "dropped": 49,
+  "net": 190360,
+  "win": 0.5404,
+  "max_dd": 40615,
+  "p": 0.19718028197180282,
+  "net_k2": 424978,
+  "blocks": {
+   "T1": {
+    "win": 0.5381,
+    "net": 90240,
+    "vs_base": 4514
+   },
+   "T2": {
+    "win": 0.5285,
+    "net": 43811,
+    "vs_base": 46847
+   },
+   "T3": {
+    "win": 0.5602,
+    "net": 56310,
+    "vs_base": 14653
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt Rs3000 stop 40% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1005,
+  "dropped": 47,
+  "net": 186871,
+  "win": 0.5403,
+  "max_dd": 39587,
+  "p": 0.21077892210778923,
+  "net_k2": 416474,
+  "blocks": {
+   "T1": {
+    "win": 0.5379,
+    "net": 86398,
+    "vs_base": 672
+   },
+   "T2": {
+    "win": 0.5285,
+    "net": 44618,
+    "vs_base": 47654
+   },
+   "T3": {
+    "win": 0.5602,
+    "net": 55855,
+    "vs_base": 14198
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt none stop 30% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1025,
+  "dropped": 47,
+  "net": 189308,
+  "win": 0.5502,
+  "max_dd": 28698,
+  "p": 0.1790820917908209,
+  "net_k2": 423437,
+  "blocks": {
+   "T1": {
+    "win": 0.5597,
+    "net": 109674,
+    "vs_base": 23948
+   },
+   "T2": {
+    "win": 0.5185,
+    "net": 22438,
+    "vs_base": 25474
+   },
+   "T3": {
+    "win": 0.5743,
+    "net": 57195,
+    "vs_base": 15538
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop none time 90|2ITM|noix": {
+  "goal": true,
+  "kept": 953,
+  "dropped": 99,
+  "net": 208674,
+  "win": 0.5866,
+  "max_dd": 56510,
+  "p": 0.1723827617238276,
+  "net_k2": 458324,
+  "blocks": {
+   "T1": {
+    "win": 0.5991,
+    "net": 95073,
+    "vs_base": 9347
+   },
+   "T2": {
+    "win": 0.5748,
+    "net": 34201,
+    "vs_base": 37237
+   },
+   "T3": {
+    "win": 0.5789,
+    "net": 79400,
+    "vs_base": 37743
+   }
+  }
+ },
+ "E4|be Rs1000 tgt none stop none time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1005,
+  "dropped": 67,
+  "net": 204090,
+  "win": 0.5701,
+  "max_dd": 33825,
+  "p": 0.0755924407559244,
+  "net_k2": 453528,
+  "blocks": {
+   "T1": {
+    "win": 0.5909,
+    "net": 79909,
+    "vs_base": -5817
+   },
+   "T2": {
+    "win": 0.5404,
+    "net": 34764,
+    "vs_base": 37800
+   },
+   "T3": {
+    "win": 0.572,
+    "net": 89417,
+    "vs_base": 47760
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt Rs3000 stop 40% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1005,
+  "dropped": 47,
+  "net": 184712,
+  "win": 0.5403,
+  "max_dd": 40609,
+  "p": 0.2186781321867813,
+  "net_k2": 412468,
+  "blocks": {
+   "T1": {
+    "win": 0.5379,
+    "net": 93411,
+    "vs_base": 7685
+   },
+   "T2": {
+    "win": 0.5285,
+    "net": 33522,
+    "vs_base": 36558
+   },
+   "T3": {
+    "win": 0.5602,
+    "net": 57779,
+    "vs_base": 16122
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt Rs3000 stop 40% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1025,
+  "dropped": 47,
+  "net": 182928,
+  "win": 0.5493,
+  "max_dd": 30732,
+  "p": 0.20107989201079893,
+  "net_k2": 409961,
+  "blocks": {
+   "T1": {
+    "win": 0.559,
+    "net": 105312,
+    "vs_base": 19586
+   },
+   "T2": {
+    "win": 0.52,
+    "net": 22559,
+    "vs_base": 25595
+   },
+   "T3": {
+    "win": 0.5697,
+    "net": 55057,
+    "vs_base": 13400
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt none stop 15% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 1002,
+  "dropped": 50,
+  "net": 187823,
+  "win": 0.5349,
+  "max_dd": 48864,
+  "p": 0.22797720227977203,
+  "net_k2": 419189,
+  "blocks": {
+   "T1": {
+    "win": 0.5323,
+    "net": 82830,
+    "vs_base": -2896
+   },
+   "T2": {
+    "win": 0.5191,
+    "net": 43744,
+    "vs_base": 46780
+   },
+   "T3": {
+    "win": 0.5607,
+    "net": 61249,
+    "vs_base": 19592
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt Rs3000 stop 30% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1005,
+  "dropped": 47,
+  "net": 184010,
+  "win": 0.5403,
+  "max_dd": 39587,
+  "p": 0.22137786221377861,
+  "net_k2": 410752,
+  "blocks": {
+   "T1": {
+    "win": 0.5379,
+    "net": 86411,
+    "vs_base": 685
+   },
+   "T2": {
+    "win": 0.5285,
+    "net": 44618,
+    "vs_base": 47654
+   },
+   "T3": {
+    "win": 0.5602,
+    "net": 52981,
+    "vs_base": 11324
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt none stop 30% time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 992,
+  "dropped": 60,
+  "net": 189784,
+  "win": 0.5665,
+  "max_dd": 42091,
+  "p": 0.21957804219578042,
+  "net_k2": 422792,
+  "blocks": {
+   "T1": {
+    "win": 0.5856,
+    "net": 120693,
+    "vs_base": 34967
+   },
+   "T2": {
+    "win": 0.5402,
+    "net": 12373,
+    "vs_base": 15409
+   },
+   "T3": {
+    "win": 0.5654,
+    "net": 56719,
+    "vs_base": 15062
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt Rs3000 stop none time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1025,
+  "dropped": 47,
+  "net": 181972,
+  "win": 0.5493,
+  "max_dd": 30732,
+  "p": 0.2054794520547945,
+  "net_k2": 408048,
+  "blocks": {
+   "T1": {
+    "win": 0.559,
+    "net": 105312,
+    "vs_base": 19586
+   },
+   "T2": {
+    "win": 0.52,
+    "net": 22559,
+    "vs_base": 25595
+   },
+   "T3": {
+    "win": 0.5697,
+    "net": 54100,
+    "vs_base": 12443
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop 20% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1011,
+  "dropped": 61,
+  "net": 192330,
+  "win": 0.5697,
+  "max_dd": 49910,
+  "p": 0.12998700129987,
+  "net_k2": 428856,
+  "blocks": {
+   "T1": {
+    "win": 0.5896,
+    "net": 96964,
+    "vs_base": 11238
+   },
+   "T2": {
+    "win": 0.5294,
+    "net": -1232,
+    "vs_base": 1804
+   },
+   "T3": {
+    "win": 0.587,
+    "net": 96597,
+    "vs_base": 54940
+   }
+  }
+ },
+ "E4|be Rs1000 tgt none stop 30% time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1005,
+  "dropped": 67,
+  "net": 201013,
+  "win": 0.5701,
+  "max_dd": 33825,
+  "p": 0.0841915808419158,
+  "net_k2": 447374,
+  "blocks": {
+   "T1": {
+    "win": 0.5909,
+    "net": 80440,
+    "vs_base": -5286
+   },
+   "T2": {
+    "win": 0.5404,
+    "net": 34764,
+    "vs_base": 37800
+   },
+   "T3": {
+    "win": 0.572,
+    "net": 85809,
+    "vs_base": 44152
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt Rs3000 stop 30% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1025,
+  "dropped": 47,
+  "net": 180382,
+  "win": 0.5493,
+  "max_dd": 30732,
+  "p": 0.21247875212478753,
+  "net_k2": 404867,
+  "blocks": {
+   "T1": {
+    "win": 0.559,
+    "net": 105682,
+    "vs_base": 19956
+   },
+   "T2": {
+    "win": 0.52,
+    "net": 22559,
+    "vs_base": 25595
+   },
+   "T3": {
+    "win": 0.5697,
+    "net": 52140,
+    "vs_base": 10483
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt Rs3000 stop 30% time 30|2ITM|noix": {
+  "goal": true,
+  "kept": 1005,
+  "dropped": 47,
+  "net": 181851,
+  "win": 0.5403,
+  "max_dd": 40609,
+  "p": 0.22847715228477153,
+  "net_k2": 406746,
+  "blocks": {
+   "T1": {
+    "win": 0.5379,
+    "net": 93425,
+    "vs_base": 7699
+   },
+   "T2": {
+    "win": 0.5285,
+    "net": 33522,
+    "vs_base": 36558
+   },
+   "T3": {
+    "win": 0.5602,
+    "net": 54904,
+    "vs_base": 13247
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop 20% time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 978,
+  "dropped": 74,
+  "net": 199483,
+  "win": 0.5849,
+  "max_dd": 83949,
+  "p": 0.17378262173782622,
+  "net_k2": 440976,
+  "blocks": {
+   "T1": {
+    "win": 0.6178,
+    "net": 115629,
+    "vs_base": 29903
+   },
+   "T2": {
+    "win": 0.5537,
+    "net": -310,
+    "vs_base": 2726
+   },
+   "T3": {
+    "win": 0.5641,
+    "net": 84164,
+    "vs_base": 42507
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt none stop 20% time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 988,
+  "dropped": 64,
+  "net": 186167,
+  "win": 0.5617,
+  "max_dd": 43102,
+  "p": 0.24077592240775922,
+  "net_k2": 415338,
+  "blocks": {
+   "T1": {
+    "win": 0.5814,
+    "net": 110000,
+    "vs_base": 24274
+   },
+   "T2": {
+    "win": 0.5307,
+    "net": 15514,
+    "vs_base": 18550
+   },
+   "T3": {
+    "win": 0.5654,
+    "net": 60653,
+    "vs_base": 18996
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop none time 60|2ITM|noix": {
+  "goal": true,
+  "kept": 965,
+  "dropped": 87,
+  "net": 192045,
+  "win": 0.5544,
+  "max_dd": 48597,
+  "p": 0.21027897210278973,
+  "net_k2": 425744,
+  "blocks": {
+   "T1": {
+    "win": 0.58,
+    "net": 91795,
+    "vs_base": 6069
+   },
+   "T2": {
+    "win": 0.5314,
+    "net": 14804,
+    "vs_base": 17840
+   },
+   "T3": {
+    "win": 0.5368,
+    "net": 85446,
+    "vs_base": 43789
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt Rs3000 stop 40% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1028,
+  "dropped": 44,
+  "net": 175108,
+  "win": 0.5496,
+  "max_dd": 31503,
+  "p": 0.23637636236376364,
+  "net_k2": 394231,
+  "blocks": {
+   "T1": {
+    "win": 0.5597,
+    "net": 107859,
+    "vs_base": 22133
+   },
+   "T2": {
+    "win": 0.52,
+    "net": 15724,
+    "vs_base": 18760
+   },
+   "T3": {
+    "win": 0.5697,
+    "net": 51524,
+    "vs_base": 9867
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt Rs3000 stop none time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1028,
+  "dropped": 44,
+  "net": 174151,
+  "win": 0.5496,
+  "max_dd": 31503,
+  "p": 0.23997600239976002,
+  "net_k2": 392319,
+  "blocks": {
+   "T1": {
+    "win": 0.5597,
+    "net": 107859,
+    "vs_base": 22133
+   },
+   "T2": {
+    "win": 0.52,
+    "net": 15724,
+    "vs_base": 18760
+   },
+   "T3": {
+    "win": 0.5697,
+    "net": 50568,
+    "vs_base": 8911
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt Rs3000 stop 40% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1022,
+  "dropped": 50,
+  "net": 176764,
+  "win": 0.5714,
+  "max_dd": 28998,
+  "p": 0.22557744225577442,
+  "net_k2": 397832,
+  "blocks": {
+   "T1": {
+    "win": 0.591,
+    "net": 99654,
+    "vs_base": 13928
+   },
+   "T2": {
+    "win": 0.5368,
+    "net": 18910,
+    "vs_base": 21946
+   },
+   "T3": {
+    "win": 0.5817,
+    "net": 58200,
+    "vs_base": 16543
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt Rs3000 stop 30% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1028,
+  "dropped": 44,
+  "net": 172561,
+  "win": 0.5496,
+  "max_dd": 31503,
+  "p": 0.24707529247075294,
+  "net_k2": 389138,
+  "blocks": {
+   "T1": {
+    "win": 0.5597,
+    "net": 108230,
+    "vs_base": 22504
+   },
+   "T2": {
+    "win": 0.52,
+    "net": 15724,
+    "vs_base": 18760
+   },
+   "T3": {
+    "win": 0.5697,
+    "net": 48607,
+    "vs_base": 6950
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt Rs3000 stop none time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1022,
+  "dropped": 50,
+  "net": 175808,
+  "win": 0.5714,
+  "max_dd": 28998,
+  "p": 0.2298770122987701,
+  "net_k2": 395919,
+  "blocks": {
+   "T1": {
+    "win": 0.591,
+    "net": 99654,
+    "vs_base": 13928
+   },
+   "T2": {
+    "win": 0.5368,
+    "net": 18910,
+    "vs_base": 21946
+   },
+   "T3": {
+    "win": 0.5817,
+    "net": 57244,
+    "vs_base": 15587
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop 40% time 30|ATM|noix": {
+  "goal": true,
+  "kept": 990,
+  "dropped": 64,
+  "net": 192585,
+  "win": 0.5545,
+  "max_dd": 31788,
+  "p": 0.1571842815718428,
+  "net_k2": 428666,
+  "blocks": {
+   "T1": {
+    "win": 0.574,
+    "net": 90247,
+    "vs_base": 4521
+   },
+   "T2": {
+    "win": 0.5177,
+    "net": 25527,
+    "vs_base": 28563
+   },
+   "T3": {
+    "win": 0.5667,
+    "net": 76811,
+    "vs_base": 35154
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop none time 30|ATM|noix": {
+  "goal": true,
+  "kept": 990,
+  "dropped": 64,
+  "net": 192443,
+  "win": 0.5545,
+  "max_dd": 31788,
+  "p": 0.15808419158084192,
+  "net_k2": 428382,
+  "blocks": {
+   "T1": {
+    "win": 0.574,
+    "net": 90933,
+    "vs_base": 5207
+   },
+   "T2": {
+    "win": 0.5177,
+    "net": 25527,
+    "vs_base": 28563
+   },
+   "T3": {
+    "win": 0.5667,
+    "net": 75984,
+    "vs_base": 34327
+   }
+  }
+ },
+ "E4|be Rs500 tgt none stop none time 60|2ITM|noix": {
+  "goal": false,
+  "kept": 979,
+  "dropped": 73,
+  "net": 194402,
+  "win": 0.5935,
+  "max_dd": 39699,
+  "p": 0.17918208179182082,
+  "net_k2": 448262,
+  "blocks": {
+   "T1": {
+    "win": 0.6453,
+    "net": 77824,
+    "vs_base": -7902
+   },
+   "T2": {
+    "win": 0.539,
+    "net": 34180,
+    "vs_base": 37216
+   },
+   "T3": {
+    "win": 0.5684,
+    "net": 82399,
+    "vs_base": 40742
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 40% time 90|2ITM|noix": {
+  "goal": true,
+  "kept": 956,
+  "dropped": 96,
+  "net": 183520,
+  "win": 0.5847,
+  "max_dd": 72914,
+  "p": 0.2628737126287371,
+  "net_k2": 408134,
+  "blocks": {
+   "T1": {
+    "win": 0.5976,
+    "net": 96849,
+    "vs_base": 11123
+   },
+   "T2": {
+    "win": 0.5714,
+    "net": 12514,
+    "vs_base": 15550
+   },
+   "T3": {
+    "win": 0.5783,
+    "net": 74157,
+    "vs_base": 32500
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop 30% time 30|ATM|noix": {
+  "goal": true,
+  "kept": 990,
+  "dropped": 64,
+  "net": 191835,
+  "win": 0.5545,
+  "max_dd": 31788,
+  "p": 0.1606839316068393,
+  "net_k2": 427177,
+  "blocks": {
+   "T1": {
+    "win": 0.574,
+    "net": 91653,
+    "vs_base": 5927
+   },
+   "T2": {
+    "win": 0.5177,
+    "net": 25527,
+    "vs_base": 28563
+   },
+   "T3": {
+    "win": 0.5667,
+    "net": 74655,
+    "vs_base": 32998
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt Rs3000 stop 30% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1022,
+  "dropped": 50,
+  "net": 174218,
+  "win": 0.5714,
+  "max_dd": 28998,
+  "p": 0.23637636236376364,
+  "net_k2": 392738,
+  "blocks": {
+   "T1": {
+    "win": 0.591,
+    "net": 100025,
+    "vs_base": 14299
+   },
+   "T2": {
+    "win": 0.5368,
+    "net": 18910,
+    "vs_base": 21946
+   },
+   "T3": {
+    "win": 0.5817,
+    "net": 55283,
+    "vs_base": 13626
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 30% time 90|2ITM|noix": {
+  "goal": true,
+  "kept": 957,
+  "dropped": 95,
+  "net": 183583,
+  "win": 0.5852,
+  "max_dd": 74281,
+  "p": 0.25877412258774124,
+  "net_k2": 408307,
+  "blocks": {
+   "T1": {
+    "win": 0.5976,
+    "net": 106846,
+    "vs_base": 21120
+   },
+   "T2": {
+    "win": 0.5728,
+    "net": 6155,
+    "vs_base": 9191
+   },
+   "T3": {
+    "win": 0.5783,
+    "net": 70583,
+    "vs_base": 28926
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt none stop 20% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1020,
+  "dropped": 52,
+  "net": 172340,
+  "win": 0.5471,
+  "max_dd": 37243,
+  "p": 0.25577442255774424,
+  "net_k2": 389456,
+  "blocks": {
+   "T1": {
+    "win": 0.5558,
+    "net": 96460,
+    "vs_base": 10734
+   },
+   "T2": {
+    "win": 0.5139,
+    "net": 12875,
+    "vs_base": 15911
+   },
+   "T3": {
+    "win": 0.5743,
+    "net": 63005,
+    "vs_base": 21348
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 30% time 60|2ITM|noix": {
+  "goal": false,
+  "kept": 967,
+  "dropped": 85,
+  "net": 175255,
+  "win": 0.5533,
+  "max_dd": 61762,
+  "p": 0.27517248275172485,
+  "net_k2": 392246,
+  "blocks": {
+   "T1": {
+    "win": 0.58,
+    "net": 97905,
+    "vs_base": 12179
+   },
+   "T2": {
+    "win": 0.5281,
+    "net": -4625,
+    "vs_base": -1589
+   },
+   "T3": {
+    "win": 0.5365,
+    "net": 81975,
+    "vs_base": 40318
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt none stop 20% time 45|2ITM|noix": {
+  "goal": true,
+  "kept": 992,
+  "dropped": 60,
+  "net": 172735,
+  "win": 0.5635,
+  "max_dd": 55015,
+  "p": 0.2913708629137086,
+  "net_k2": 388509,
+  "blocks": {
+   "T1": {
+    "win": 0.5811,
+    "net": 114324,
+    "vs_base": 28598
+   },
+   "T2": {
+    "win": 0.537,
+    "net": -1736,
+    "vs_base": 1300
+   },
+   "T3": {
+    "win": 0.5654,
+    "net": 60147,
+    "vs_base": 18490
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 40% time 60|2ITM|noix": {
+  "goal": false,
+  "kept": 967,
+  "dropped": 85,
+  "net": 171761,
+  "win": 0.5533,
+  "max_dd": 65753,
+  "p": 0.29257074292570745,
+  "net_k2": 385270,
+  "blocks": {
+   "T1": {
+    "win": 0.58,
+    "net": 94860,
+    "vs_base": 9134
+   },
+   "T2": {
+    "win": 0.5281,
+    "net": -6883,
+    "vs_base": -3847
+   },
+   "T3": {
+    "win": 0.5365,
+    "net": 83784,
+    "vs_base": 42127
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop 15% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1012,
+  "dropped": 60,
+  "net": 169960,
+  "win": 0.5652,
+  "max_dd": 50714,
+  "p": 0.22057794220577942,
+  "net_k2": 384246,
+  "blocks": {
+   "T1": {
+    "win": 0.5837,
+    "net": 89186,
+    "vs_base": 3460
+   },
+   "T2": {
+    "win": 0.5263,
+    "net": -2230,
+    "vs_base": 806
+   },
+   "T3": {
+    "win": 0.583,
+    "net": 83004,
+    "vs_base": 41347
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt Rs3000 stop 20% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 1003,
+  "dropped": 49,
+  "net": 165776,
+  "win": 0.5384,
+  "max_dd": 43253,
+  "p": 0.30626937306269375,
+  "net_k2": 375760,
+  "blocks": {
+   "T1": {
+    "win": 0.5359,
+    "net": 82331,
+    "vs_base": -3395
+   },
+   "T2": {
+    "win": 0.5253,
+    "net": 28538,
+    "vs_base": 31574
+   },
+   "T3": {
+    "win": 0.5602,
+    "net": 54907,
+    "vs_base": 13250
+   }
+  }
+ },
+ "E4|be Rs1000 tgt none stop none time 60|2ITM|noix": {
+  "goal": false,
+  "kept": 962,
+  "dropped": 90,
+  "net": 207815,
+  "win": 0.5561,
+  "max_dd": 49839,
+  "p": 0.15658434156584342,
+  "net_k2": 500728,
+  "blocks": {
+   "T1": {
+    "win": 0.594,
+    "net": 85627,
+    "vs_base": -99
+   },
+   "T2": {
+    "win": 0.5083,
+    "net": 25811,
+    "vs_base": 28847
+   },
+   "T3": {
+    "win": 0.5482,
+    "net": 96377,
+    "vs_base": 54720
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt Rs3000 stop 20% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 1005,
+  "dropped": 47,
+  "net": 159426,
+  "win": 0.5383,
+  "max_dd": 42225,
+  "p": 0.3371662833716628,
+  "net_k2": 361534,
+  "blocks": {
+   "T1": {
+    "win": 0.5357,
+    "net": 78502,
+    "vs_base": -7224
+   },
+   "T2": {
+    "win": 0.5253,
+    "net": 29346,
+    "vs_base": 32382
+   },
+   "T3": {
+    "win": 0.5602,
+    "net": 51578,
+    "vs_base": 9921
+   }
+  }
+ },
+ "E3|lock 2000/250 tgt Rs3000 stop 20% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 1005,
+  "dropped": 47,
+  "net": 157267,
+  "win": 0.5383,
+  "max_dd": 43247,
+  "p": 0.34756524347565243,
+  "net_k2": 357528,
+  "blocks": {
+   "T1": {
+    "win": 0.5357,
+    "net": 85516,
+    "vs_base": -210
+   },
+   "T2": {
+    "win": 0.5253,
+    "net": 18249,
+    "vs_base": 21285
+   },
+   "T3": {
+    "win": 0.5602,
+    "net": 53502,
+    "vs_base": 11845
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 40% time 120|1ITM|noix": {
+  "goal": false,
+  "kept": 951,
+  "dropped": 121,
+  "net": 158559,
+  "win": 0.6036,
+  "max_dd": 82262,
+  "p": 0.35096490350964904,
+  "net_k2": 358473,
+  "blocks": {
+   "T1": {
+    "win": 0.6337,
+    "net": 123024,
+    "vs_base": 37298
+   },
+   "T2": {
+    "win": 0.5993,
+    "net": -5861,
+    "vs_base": -2825
+   },
+   "T3": {
+    "win": 0.5556,
+    "net": 41397,
+    "vs_base": -260
+   }
+  }
+ },
+ "E4|be Rs500 tgt none stop 30% time 60|2ITM|noix": {
+  "goal": false,
+  "kept": 979,
+  "dropped": 73,
+  "net": 174306,
+  "win": 0.5924,
+  "max_dd": 59763,
+  "p": 0.26587341265873415,
+  "net_k2": 408094,
+  "blocks": {
+   "T1": {
+    "win": 0.6453,
+    "net": 78930,
+    "vs_base": -6796
+   },
+   "T2": {
+    "win": 0.5357,
+    "net": 14115,
+    "vs_base": 17151
+   },
+   "T3": {
+    "win": 0.5684,
+    "net": 81260,
+    "vs_base": 39603
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt none stop 15% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1020,
+  "dropped": 52,
+  "net": 154218,
+  "win": 0.5412,
+  "max_dd": 38910,
+  "p": 0.33736626337366266,
+  "net_k2": 353292,
+  "blocks": {
+   "T1": {
+    "win": 0.5513,
+    "net": 96121,
+    "vs_base": 10395
+   },
+   "T2": {
+    "win": 0.5046,
+    "net": 2709,
+    "vs_base": 5745
+   },
+   "T3": {
+    "win": 0.5703,
+    "net": 55388,
+    "vs_base": 13731
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt Rs3000 stop 20% time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1020,
+  "dropped": 52,
+  "net": 156070,
+  "win": 0.5471,
+  "max_dd": 42048,
+  "p": 0.3324667533246675,
+  "net_k2": 356284,
+  "blocks": {
+   "T1": {
+    "win": 0.5586,
+    "net": 102865,
+    "vs_base": 17139
+   },
+   "T2": {
+    "win": 0.5138,
+    "net": -3094,
+    "vs_base": -58
+   },
+   "T3": {
+    "win": 0.5697,
+    "net": 56299,
+    "vs_base": 14642
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt Rs3000 stop 20% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1022,
+  "dropped": 50,
+  "net": 149521,
+  "win": 0.5695,
+  "max_dd": 40946,
+  "p": 0.3555644435556444,
+  "net_k2": 343260,
+  "blocks": {
+   "T1": {
+    "win": 0.591,
+    "net": 99597,
+    "vs_base": 13871
+   },
+   "T2": {
+    "win": 0.5307,
+    "net": -2060,
+    "vs_base": 976
+   },
+   "T3": {
+    "win": 0.5817,
+    "net": 51985,
+    "vs_base": 10328
+   }
+  }
+ },
+ "E4|be Rs1000 tgt none stop 30% time 60|2ITM|noix": {
+  "goal": true,
+  "kept": 963,
+  "dropped": 89,
+  "net": 193249,
+  "win": 0.5556,
+  "max_dd": 67427,
+  "p": 0.21147885211478853,
+  "net_k2": 471605,
+  "blocks": {
+   "T1": {
+    "win": 0.594,
+    "net": 87416,
+    "vs_base": 1690
+   },
+   "T2": {
+    "win": 0.505,
+    "net": 8224,
+    "vs_base": 11260
+   },
+   "T3": {
+    "win": 0.5502,
+    "net": 97609,
+    "vs_base": 55952
+   }
+  }
+ },
+ "E3|lock 2000/500 tgt Rs3000 stop 20% time 30|1ITM|noix": {
+  "goal": true,
+  "kept": 1025,
+  "dropped": 47,
+  "net": 138913,
+  "win": 0.5454,
+  "max_dd": 40828,
+  "p": 0.4176582341765823,
+  "net_k2": 321845,
+  "blocks": {
+   "T1": {
+    "win": 0.5546,
+    "net": 88482,
+    "vs_base": 2756
+   },
+   "T2": {
+    "win": 0.5138,
+    "net": 1589,
+    "vs_base": 4625
+   },
+   "T3": {
+    "win": 0.5697,
+    "net": 48842,
+    "vs_base": 7185
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt none stop 20% time 90|2ITM|noix": {
+  "goal": false,
+  "kept": 959,
+  "dropped": 93,
+  "net": 146682,
+  "win": 0.5787,
+  "max_dd": 89004,
+  "p": 0.40675932406759324,
+  "net_k2": 334427,
+  "blocks": {
+   "T1": {
+    "win": 0.5915,
+    "net": 86593,
+    "vs_base": 867
+   },
+   "T2": {
+    "win": 0.5644,
+    "net": -11940,
+    "vs_base": -8904
+   },
+   "T3": {
+    "win": 0.5739,
+    "net": 72029,
+    "vs_base": 30372
+   }
+  }
+ },
+ "E4|be Rs1000 tgt none stop 15% time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1006,
+  "dropped": 66,
+  "net": 154527,
+  "win": 0.5646,
+  "max_dd": 37972,
+  "p": 0.29887011298870114,
+  "net_k2": 354401,
+  "blocks": {
+   "T1": {
+    "win": 0.5873,
+    "net": 75060,
+    "vs_base": -10666
+   },
+   "T2": {
+    "win": 0.5311,
+    "net": 11126,
+    "vs_base": 14162
+   },
+   "T3": {
+    "win": 0.5679,
+    "net": 68342,
+    "vs_base": 26685
+   }
+  }
+ },
+ "E3|lock 2000/1000 tgt Rs3000 stop 15% time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1021,
+  "dropped": 51,
+  "net": 137343,
+  "win": 0.5406,
+  "max_dd": 47670,
+  "p": 0.42625737426257376,
+  "net_k2": 319006,
+  "blocks": {
+   "T1": {
+    "win": 0.5528,
+    "net": 100553,
+    "vs_base": 14827
+   },
+   "T2": {
+    "win": 0.5046,
+    "net": -13260,
+    "vs_base": -10224
+   },
+   "T3": {
+    "win": 0.5657,
+    "net": 50050,
+    "vs_base": 8393
+   }
+  }
+ },
+ "E3|lock 750/250 tgt none stop 40% time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1036,
+  "dropped": 36,
+  "net": 100942,
+  "win": 0.668,
+  "max_dd": 30825,
+  "p": 0.6247375262473752,
+  "net_k2": 247490,
+  "blocks": {
+   "T1": {
+    "win": 0.6828,
+    "net": 62960,
+    "vs_base": -22766
+   },
+   "T2": {
+    "win": 0.6413,
+    "net": 9356,
+    "vs_base": 12392
+   },
+   "T3": {
+    "win": 0.6759,
+    "net": 28627,
+    "vs_base": -13030
+   }
+  }
+ },
+ "E3|lock 750/250 tgt none stop none time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1036,
+  "dropped": 36,
+  "net": 100942,
+  "win": 0.668,
+  "max_dd": 30825,
+  "p": 0.6247375262473752,
+  "net_k2": 247490,
+  "blocks": {
+   "T1": {
+    "win": 0.6828,
+    "net": 62960,
+    "vs_base": -22766
+   },
+   "T2": {
+    "win": 0.6413,
+    "net": 9356,
+    "vs_base": 12392
+   },
+   "T3": {
+    "win": 0.6759,
+    "net": 28627,
+    "vs_base": -13030
+   }
+  }
+ },
+ "E3|lock 1000/250 tgt none stop none time 90|2ITM|noix": {
+  "goal": false,
+  "kept": 1000,
+  "dropped": 52,
+  "net": 121445,
+  "win": 0.71,
+  "max_dd": 43617,
+  "p": 0.5164483551644835,
+  "net_k2": 285492,
+  "blocks": {
+   "T1": {
+    "win": 0.735,
+    "net": 76514,
+    "vs_base": -9212
+   },
+   "T2": {
+    "win": 0.7029,
+    "net": 25657,
+    "vs_base": 28693
+   },
+   "T3": {
+    "win": 0.6723,
+    "net": 19274,
+    "vs_base": -22383
+   }
+  }
+ },
+ "E3|lock 750/250 tgt none stop 30% time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1036,
+  "dropped": 36,
+  "net": 97865,
+  "win": 0.668,
+  "max_dd": 30825,
+  "p": 0.6413358664133587,
+  "net_k2": 241335,
+  "blocks": {
+   "T1": {
+    "win": 0.6828,
+    "net": 63491,
+    "vs_base": -22235
+   },
+   "T2": {
+    "win": 0.6413,
+    "net": 9356,
+    "vs_base": 12392
+   },
+   "T3": {
+    "win": 0.6759,
+    "net": 25018,
+    "vs_base": -16639
+   }
+  }
+ },
+ "E3|lock 1000/250 tgt none stop 40% time 120|2ITM|noix": {
+  "goal": false,
+  "kept": 996,
+  "dropped": 56,
+  "net": 117999,
+  "win": 0.7279,
+  "max_dd": 42090,
+  "p": 0.5316468353164684,
+  "net_k2": 278735,
+  "blocks": {
+   "T1": {
+    "win": 0.75,
+    "net": 86248,
+    "vs_base": 522
+   },
+   "T2": {
+    "win": 0.7314,
+    "net": 30506,
+    "vs_base": 33542
+   },
+   "T3": {
+    "win": 0.682,
+    "net": 1245,
+    "vs_base": -40412
+   }
+  }
+ },
+ "E3|lock 750/250 tgt Rs3000 stop 40% time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1037,
+  "dropped": 35,
+  "net": 91289,
+  "win": 0.6673,
+  "max_dd": 28577,
+  "p": 0.676032396760324,
+  "net_k2": 226900,
+  "blocks": {
+   "T1": {
+    "win": 0.6828,
+    "net": 58475,
+    "vs_base": -27251
+   },
+   "T2": {
+    "win": 0.6413,
+    "net": 3229,
+    "vs_base": 6265
+   },
+   "T3": {
+    "win": 0.6732,
+    "net": 29585,
+    "vs_base": -12072
+   }
+  }
+ },
+ "E3|lock 750/250 tgt Rs3000 stop none time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1037,
+  "dropped": 35,
+  "net": 91289,
+  "win": 0.6673,
+  "max_dd": 28577,
+  "p": 0.676032396760324,
+  "net_k2": 226900,
+  "blocks": {
+   "T1": {
+    "win": 0.6828,
+    "net": 58475,
+    "vs_base": -27251
+   },
+   "T2": {
+    "win": 0.6413,
+    "net": 3229,
+    "vs_base": 6265
+   },
+   "T3": {
+    "win": 0.6732,
+    "net": 29585,
+    "vs_base": -12072
+   }
+  }
+ },
+ "E3|lock 750/250 tgt Rs3000 stop 30% time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1037,
+  "dropped": 35,
+  "net": 88212,
+  "win": 0.6673,
+  "max_dd": 28577,
+  "p": 0.6892310768923108,
+  "net_k2": 220746,
+  "blocks": {
+   "T1": {
+    "win": 0.6828,
+    "net": 59007,
+    "vs_base": -26719
+   },
+   "T2": {
+    "win": 0.6413,
+    "net": 3229,
+    "vs_base": 6265
+   },
+   "T3": {
+    "win": 0.6732,
+    "net": 25976,
+    "vs_base": -15681
+   }
+  }
+ },
+ "E3|lock 1000/250 tgt none stop 30% time 90|2ITM|noix": {
+  "goal": false,
+  "kept": 1002,
+  "dropped": 50,
+  "net": 97922,
+  "win": 0.7086,
+  "max_dd": 49976,
+  "p": 0.6233376662333766,
+  "net_k2": 238565,
+  "blocks": {
+   "T1": {
+    "win": 0.735,
+    "net": 83003,
+    "vs_base": -2723
+   },
+   "T2": {
+    "win": 0.6997,
+    "net": 2205,
+    "vs_base": 5241
+   },
+   "T3": {
+    "win": 0.6708,
+    "net": 12714,
+    "vs_base": -28943
+   }
+  }
+ },
+ "E3|lock 1000/250 tgt none stop 40% time 90|2ITM|noix": {
+  "goal": false,
+  "kept": 1002,
+  "dropped": 50,
+  "net": 96272,
+  "win": 0.7086,
+  "max_dd": 49641,
+  "p": 0.6315368463153684,
+  "net_k2": 235264,
+  "blocks": {
+   "T1": {
+    "win": 0.735,
+    "net": 78566,
+    "vs_base": -7160
+   },
+   "T2": {
+    "win": 0.6997,
+    "net": 2631,
+    "vs_base": 5667
+   },
+   "T3": {
+    "win": 0.6708,
+    "net": 15075,
+    "vs_base": -26582
+   }
+  }
+ },
+ "E3|lock 500/250 tgt none stop none time 90|2ITM|noix": {
+  "goal": false,
+  "kept": 1014,
+  "dropped": 38,
+  "net": 83470,
+  "win": 0.7022,
+  "max_dd": 31239,
+  "p": 0.696930306969303,
+  "net_k2": 210518,
+  "blocks": {
+   "T1": {
+    "win": 0.7445,
+    "net": 33388,
+    "vs_base": -52338
+   },
+   "T2": {
+    "win": 0.6593,
+    "net": 37955,
+    "vs_base": 40991
+   },
+   "T3": {
+    "win": 0.679,
+    "net": 12127,
+    "vs_base": -29530
+   }
+  }
+ },
+ "E3|lock 500/250 tgt none stop 30% time 90|2ITM|noix": {
+  "goal": false,
+  "kept": 1014,
+  "dropped": 38,
+  "net": 65909,
+  "win": 0.7012,
+  "max_dd": 47643,
+  "p": 0.7644235576442355,
+  "net_k2": 175421,
+  "blocks": {
+   "T1": {
+    "win": 0.7445,
+    "net": 38182,
+    "vs_base": -47544
+   },
+   "T2": {
+    "win": 0.6562,
+    "net": 14929,
+    "vs_base": 17965
+   },
+   "T3": {
+    "win": 0.679,
+    "net": 12799,
+    "vs_base": -28858
+   }
+  }
+ },
+ "E3|lock 500/250 tgt Rs3000 stop none time 45|1ITM|noix": {
+  "goal": false,
+  "kept": 1042,
+  "dropped": 30,
+  "net": 64860,
+  "win": 0.691,
+  "max_dd": 36713,
+  "p": 0.8013198680131987,
+  "net_k2": 174512,
+  "blocks": {
+   "T1": {
+    "win": 0.7231,
+    "net": 56286,
+    "vs_base": -29440
+   },
+   "T2": {
+    "win": 0.6647,
+    "net": 586,
+    "vs_base": 3622
+   },
+   "T3": {
+    "win": 0.668,
+    "net": 7988,
+    "vs_base": -33669
+   }
+  }
+ },
+ "E3|lock 500/250 tgt none stop 40% time 90|2ITM|noix": {
+  "goal": false,
+  "kept": 1014,
+  "dropped": 38,
+  "net": 61666,
+  "win": 0.7012,
+  "max_dd": 47643,
+  "p": 0.7807219278072193,
+  "net_k2": 166934,
+  "blocks": {
+   "T1": {
+    "win": 0.7445,
+    "net": 33484,
+    "vs_base": -52242
+   },
+   "T2": {
+    "win": 0.6562,
+    "net": 14929,
+    "vs_base": 17965
+   },
+   "T3": {
+    "win": 0.679,
+    "net": 13254,
+    "vs_base": -28403
+   }
+  }
+ },
+ "E3|lock 500/250 tgt Rs3000 stop 40% time 45|1ITM|noix": {
+  "goal": false,
+  "kept": 1042,
+  "dropped": 30,
+  "net": 63249,
+  "win": 0.691,
+  "max_dd": 36713,
+  "p": 0.8072192780721927,
+  "net_k2": 171290,
+  "blocks": {
+   "T1": {
+    "win": 0.7231,
+    "net": 54675,
+    "vs_base": -31051
+   },
+   "T2": {
+    "win": 0.6647,
+    "net": 586,
+    "vs_base": 3622
+   },
+   "T3": {
+    "win": 0.668,
+    "net": 7988,
+    "vs_base": -33669
+   }
+  }
+ },
+ "E3|lock 750/250 tgt none stop 40% time 90|2ITM|noix": {
+  "goal": false,
+  "kept": 1007,
+  "dropped": 45,
+  "net": 55741,
+  "win": 0.7269,
+  "max_dd": 56206,
+  "p": 0.7969203079692031,
+  "net_k2": 154612,
+  "blocks": {
+   "T1": {
+    "win": 0.7689,
+    "net": 55594,
+    "vs_base": -30132
+   },
+   "T2": {
+    "win": 0.6994,
+    "net": -6564,
+    "vs_base": -3528
+   },
+   "T3": {
+    "win": 0.6846,
+    "net": 6711,
+    "vs_base": -34946
+   }
+  }
+ },
+ "E3|lock 500/250 tgt Rs3000 stop 30% time 45|1ITM|noix": {
+  "goal": false,
+  "kept": 1042,
+  "dropped": 30,
+  "net": 60826,
+  "win": 0.691,
+  "max_dd": 36713,
+  "p": 0.8154184581541846,
+  "net_k2": 166443,
+  "blocks": {
+   "T1": {
+    "win": 0.7231,
+    "net": 55290,
+    "vs_base": -30436
+   },
+   "T2": {
+    "win": 0.6647,
+    "net": 586,
+    "vs_base": 3622
+   },
+   "T3": {
+    "win": 0.668,
+    "net": 4949,
+    "vs_base": -36708
+   }
+  }
+ },
+ "E3|lock 750/250 tgt none stop none time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 1015,
+  "dropped": 37,
+  "net": 139472,
+  "win": 0.664,
+  "max_dd": 19445,
+  "p": 0.4253574642535746,
+  "net_k2": 322652,
+  "blocks": {
+   "T1": {
+    "win": 0.7035,
+    "net": 57240,
+    "vs_base": -28486
+   },
+   "T2": {
+    "win": 0.6207,
+    "net": 50673,
+    "vs_base": 53709
+   },
+   "T3": {
+    "win": 0.6475,
+    "net": 31559,
+    "vs_base": -10098
+   }
+  }
+ },
+ "E3|lock 1500/250 tgt none stop none time 120|2ITM|noix": {
+  "goal": false,
+  "kept": 975,
+  "dropped": 77,
+  "net": 139929,
+  "win": 0.6687,
+  "max_dd": 58447,
+  "p": 0.4423557644235576,
+  "net_k2": 321675,
+  "blocks": {
+   "T1": {
+    "win": 0.6796,
+    "net": 57036,
+    "vs_base": -28690
+   },
+   "T2": {
+    "win": 0.684,
+    "net": 64952,
+    "vs_base": 67988
+   },
+   "T3": {
+    "win": 0.6277,
+    "net": 17941,
+    "vs_base": -23716
+   }
+  }
+ },
+ "E3|lock 1000/250 tgt none stop none time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 1014,
+  "dropped": 38,
+  "net": 155407,
+  "win": 0.6252,
+  "max_dd": 21301,
+  "p": 0.34126587341265874,
+  "net_k2": 354385,
+  "blocks": {
+   "T1": {
+    "win": 0.6372,
+    "net": 67731,
+    "vs_base": -17995
+   },
+   "T2": {
+    "win": 0.6101,
+    "net": 58602,
+    "vs_base": 61638
+   },
+   "T3": {
+    "win": 0.623,
+    "net": 29075,
+    "vs_base": -12582
+   }
+  }
+ },
+ "E3|lock 1000/250 tgt Rs3000 stop none time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 1017,
+  "dropped": 35,
+  "net": 119833,
+  "win": 0.6254,
+  "max_dd": 22447,
+  "p": 0.529047095290471,
+  "net_k2": 281910,
+  "blocks": {
+   "T1": {
+    "win": 0.6372,
+    "net": 67743,
+    "vs_base": -17983
+   },
+   "T2": {
+    "win": 0.6094,
+    "net": 28283,
+    "vs_base": 31319
+   },
+   "T3": {
+    "win": 0.6245,
+    "net": 23807,
+    "vs_base": -17850
+   }
+  }
+ },
+ "E3|lock 1500/500 tgt none stop none time 120|2ITM|noix": {
+  "goal": false,
+  "kept": 966,
+  "dropped": 86,
+  "net": 161368,
+  "win": 0.6677,
+  "max_dd": 62905,
+  "p": 0.36006399360063995,
+  "net_k2": 364777,
+  "blocks": {
+   "T1": {
+    "win": 0.679,
+    "net": 58124,
+    "vs_base": -27602
+   },
+   "T2": {
+    "win": 0.6809,
+    "net": 79538,
+    "vs_base": 82574
+   },
+   "T3": {
+    "win": 0.6288,
+    "net": 23705,
+    "vs_base": -17952
+   }
+  }
+ },
+ "E3|lock 1500/500 tgt none stop 40% time 120|2ITM|noix": {
+  "goal": false,
+  "kept": 972,
+  "dropped": 80,
+  "net": 139514,
+  "win": 0.6656,
+  "max_dd": 58695,
+  "p": 0.4423557644235576,
+  "net_k2": 321375,
+  "blocks": {
+   "T1": {
+    "win": 0.6773,
+    "net": 68040,
+    "vs_base": -17686
+   },
+   "T2": {
+    "win": 0.6776,
+    "net": 51593,
+    "vs_base": 54629
+   },
+   "T3": {
+    "win": 0.6277,
+    "net": 19881,
+    "vs_base": -21776
+   }
+  }
+ },
+ "E3|lock 1500/500 tgt none stop 30% time 120|2ITM|noix": {
+  "goal": false,
+  "kept": 972,
+  "dropped": 80,
+  "net": 140298,
+  "win": 0.6656,
+  "max_dd": 55928,
+  "p": 0.4380561943805619,
+  "net_k2": 322956,
+  "blocks": {
+   "T1": {
+    "win": 0.6773,
+    "net": 80877,
+    "vs_base": -4849
+   },
+   "T2": {
+    "win": 0.6776,
+    "net": 46210,
+    "vs_base": 49246
+   },
+   "T3": {
+    "win": 0.6277,
+    "net": 13212,
+    "vs_base": -28445
+   }
+  }
+ },
+ "E3|lock 1000/250 tgt none stop 40% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 1014,
+  "dropped": 38,
+  "net": 133513,
+  "win": 0.6243,
+  "max_dd": 37564,
+  "p": 0.45685431456854314,
+  "net_k2": 310645,
+  "blocks": {
+   "T1": {
+    "win": 0.6372,
+    "net": 67731,
+    "vs_base": -17995
+   },
+   "T2": {
+    "win": 0.6069,
+    "net": 35576,
+    "vs_base": 38612
+   },
+   "T3": {
+    "win": 0.623,
+    "net": 30207,
+    "vs_base": -11450
+   }
+  }
+ },
+ "E3|lock 1000/250 tgt none stop 30% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 1014,
+  "dropped": 38,
+  "net": 130973,
+  "win": 0.6243,
+  "max_dd": 37564,
+  "p": 0.46785321467853214,
+  "net_k2": 305563,
+  "blocks": {
+   "T1": {
+    "win": 0.6372,
+    "net": 68064,
+    "vs_base": -17662
+   },
+   "T2": {
+    "win": 0.6069,
+    "net": 35576,
+    "vs_base": 38612
+   },
+   "T3": {
+    "win": 0.623,
+    "net": 27333,
+    "vs_base": -14324
+   }
+  }
+ },
+ "E3|lock 750/500 tgt none stop 40% time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1030,
+  "dropped": 42,
+  "net": 119083,
+  "win": 0.633,
+  "max_dd": 29672,
+  "p": 0.527047295270473,
+  "net_k2": 283335,
+  "blocks": {
+   "T1": {
+    "win": 0.6467,
+    "net": 56530,
+    "vs_base": -29196
+   },
+   "T2": {
+    "win": 0.5988,
+    "net": 17671,
+    "vs_base": 20707
+   },
+   "T3": {
+    "win": 0.6534,
+    "net": 44883,
+    "vs_base": 3226
+   }
+  }
+ },
+ "E3|lock 750/500 tgt none stop none time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1030,
+  "dropped": 42,
+  "net": 119083,
+  "win": 0.633,
+  "max_dd": 29672,
+  "p": 0.527047295270473,
+  "net_k2": 283335,
+  "blocks": {
+   "T1": {
+    "win": 0.6467,
+    "net": 56530,
+    "vs_base": -29196
+   },
+   "T2": {
+    "win": 0.5988,
+    "net": 17671,
+    "vs_base": 20707
+   },
+   "T3": {
+    "win": 0.6534,
+    "net": 44883,
+    "vs_base": 3226
+   }
+  }
+ },
+ "E3|lock 750/500 tgt none stop 30% time 30|1ITM|noix": {
+  "goal": false,
+  "kept": 1030,
+  "dropped": 42,
+  "net": 116006,
+  "win": 0.633,
+  "max_dd": 29672,
+  "p": 0.5442455754424558,
+  "net_k2": 277181,
+  "blocks": {
+   "T1": {
+    "win": 0.6467,
+    "net": 57061,
+    "vs_base": -28665
+   },
+   "T2": {
+    "win": 0.5988,
+    "net": 17671,
+    "vs_base": 20707
+   },
+   "T3": {
+    "win": 0.6534,
+    "net": 41275,
+    "vs_base": -382
+   }
+  }
+ },
+ "E3|lock 1000/500 tgt none stop none time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 1008,
+  "dropped": 44,
+  "net": 160869,
+  "win": 0.6181,
+  "max_dd": 26178,
+  "p": 0.31796820317968205,
+  "net_k2": 365525,
+  "blocks": {
+   "T1": {
+    "win": 0.6325,
+    "net": 64772,
+    "vs_base": -20954
+   },
+   "T2": {
+    "win": 0.6025,
+    "net": 72211,
+    "vs_base": 75247
+   },
+   "T3": {
+    "win": 0.6116,
+    "net": 23886,
+    "vs_base": -17771
+   }
+  }
+ },
+ "E3|lock 1000/500 tgt none stop 40% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 1008,
+  "dropped": 44,
+  "net": 138975,
+  "win": 0.6171,
+  "max_dd": 36869,
+  "p": 0.4316568343165683,
+  "net_k2": 321785,
+  "blocks": {
+   "T1": {
+    "win": 0.6325,
+    "net": 64772,
+    "vs_base": -20954
+   },
+   "T2": {
+    "win": 0.5994,
+    "net": 49185,
+    "vs_base": 52221
+   },
+   "T3": {
+    "win": 0.6116,
+    "net": 25019,
+    "vs_base": -16638
+   }
+  }
+ },
+ "E3|lock 1000/500 tgt none stop 30% time 30|2ITM|noix": {
+  "goal": false,
+  "kept": 1008,
+  "dropped": 44,
+  "net": 136434,
+  "win": 0.6171,
+  "max_dd": 36869,
+  "p": 0.44275572442755723,
+  "net_k2": 316703,
+  "blocks": {
+   "T1": {
+    "win": 0.6325,
+    "net": 65105,
+    "vs_base": -20621
+   },
+   "T2": {
+    "win": 0.5994,
+    "net": 49185,
+    "vs_base": 52221
+   },
+   "T3": {
+    "win": 0.6116,
+    "net": 22144,
+    "vs_base": -19513
+   }
+  }
+ },
+ "E3|lock 1000/500 tgt none stop 30% time 45|1ITM|noix": {
+  "goal": false,
+  "kept": 1024,
+  "dropped": 48,
+  "net": 73128,
+  "win": 0.6523,
+  "max_dd": 71486,
+  "p": 0.7612238776122388,
+  "net_k2": 191371,
+  "blocks": {
+   "T1": {
+    "win": 0.6667,
+    "net": 85978,
+    "vs_base": 252
+   },
+   "T2": {
+    "win": 0.6269,
+    "net": -35457,
+    "vs_base": -32421
+   },
+   "T3": {
+    "win": 0.66,
+    "net": 22607,
+    "vs_base": -19050
+   }
+  }
+ },
+ "E3|lock 1000/500 tgt none stop 30% time 45|1ITM|ix": {
+  "goal": false,
+  "kept": 1048,
+  "dropped": 24,
+  "net": 16247,
+  "win": 0.5458,
+  "max_dd": 59840,
+  "p": 0.9788021197880212,
+  "net_k2": 79178,
+  "blocks": {
+   "T1": {
+    "win": 0.5711,
+    "net": 44979,
+    "vs_base": -40747
+   },
+   "T2": {
+    "win": 0.5196,
+    "net": -40785,
+    "vs_base": -37749
+   },
+   "T3": {
+    "win": 0.5346,
+    "net": 12053,
+    "vs_base": -29604
+   }
+  }
+ },
+ "E3|lock 1000/500 tgt none stop 30% time 90|1ITM|noix": {
+  "goal": false,
+  "kept": 1010,
+  "dropped": 62,
+  "net": 88434,
+  "win": 0.699,
+  "max_dd": 61838,
+  "p": 0.6802319768023197,
+  "net_k2": 221017,
+  "blocks": {
+   "T1": {
+    "win": 0.7127,
+    "net": 100059,
+    "vs_base": 14333
+   },
+   "T2": {
+    "win": 0.7006,
+    "net": -12283,
+    "vs_base": -9247
+   },
+   "T3": {
+    "win": 0.6721,
+    "net": 658,
+    "vs_base": -40999
+   }
+  }
+ },
+ "E3|lock 1000/500 tgt none stop 30% time 90|1ITM|ix": {
+  "goal": false,
+  "kept": 1048,
+  "dropped": 24,
+  "net": 18948,
+  "win": 0.5496,
+  "max_dd": 60429,
+  "p": 0.9759024097590241,
+  "net_k2": 84458,
+  "blocks": {
+   "T1": {
+    "win": 0.5799,
+    "net": 49879,
+    "vs_base": -35847
+   },
+   "T2": {
+    "win": 0.5317,
+    "net": -39470,
+    "vs_base": -36434
+   },
+   "T3": {
+    "win": 0.5192,
+    "net": 8539,
+    "vs_base": -33118
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop none time 90|1ITM|noix": {
+  "goal": false,
+  "kept": 978,
+  "dropped": 94,
+  "net": 146196,
+  "win": 0.6227,
+  "max_dd": 108705,
+  "p": 0.38916108389161086,
+  "net_k2": 335155,
+  "blocks": {
+   "T1": {
+    "win": 0.6573,
+    "net": 108971,
+    "vs_base": 23245
+   },
+   "T2": {
+    "win": 0.5987,
+    "net": -31904,
+    "vs_base": -28868
+   },
+   "T3": {
+    "win": 0.5924,
+    "net": 69130,
+    "vs_base": 27473
+   }
+  }
+ },
+ "E3|lock 1500/1000 tgt none stop none time 90|1ITM|ix": {
+  "goal": false,
+  "kept": 1048,
+  "dropped": 24,
+  "net": 105082,
+  "win": 0.4933,
+  "max_dd": 69049,
+  "p": 0.6676332366763323,
+  "net_k2": 256602,
+  "blocks": {
+   "T1": {
+    "win": 0.5361,
+    "net": 75764,
+    "vs_base": -9962
+   },
+   "T2": {
+    "win": 0.4562,
+    "net": -27228,
+    "vs_base": -24192
+   },
+   "T3": {
+    "win": 0.4654,
+    "net": 56546,
+    "vs_base": 14889
+   }
+  }
+ }
+}

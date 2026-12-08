@@ -1,0 +1,76 @@
+id: r226-pynecore
+title: 'R226: all 449 PyneCore strategies (theonetrade/pynecore-strategies) run on the NIFTY / SENSEX index and traded as 1-lot option buys (45,144 variants), Aug 2021 - Nov 2026'
+family: outside-strategies
+date: '2026-12-07'
+doc: research/hunt/r226_pynecore/visual/r226.html
+hypothesis: 'Boss, 7 Dec 2026: "test each and every strategies from https://github.com/theonetrade/pynecore-strategies.git, use multiple agents to test it, for data fetch it from [the Drive
+  folder]". At least one of the 449 TradingView community strategies compiled to PyneCore, run unmodified on NIFTY / SENSEX index bars (5 / 15 minutes) at its defaults and at x0.5 / x2 of its main length
+  input, with every long bought as a CE and every short as a PE (ATM or 1-ITM), premium stop -20 / -30 / -40% x target +30 / +60% / none plus its own same-day exit, 1 lot, one position at a time, at most
+  2 trades a day and a Rs 2,000 daily loss cap, makes money at 2x in every calendar year 2021 - 2026 and in every walk-forward block, with a Rs 50,000 ruin chance (touching Rs 25,000) under 10%,
+  sign-flip and twin p < 0.05, BH q < 0.10 over all 45,144 variants, profitable neighbours and a clean look-ahead scramble.'
+data_version: 'Boss''s IraAlgo data lake on Google Drive (index_1m NIFTY / SENSEX 2021 - 2026 and options_rolling_1m weekly ATM -10..+10 minutes, fetched by id into the scratchpad, never committed),
+  rebuilt into R218''s cubes (~/.cache/iraalgo/r218) and R220''s Market join: NIFTY 1,309 days (1,308 with options, 276 expiry days), SENSEX 1,306 days (869 with options, from 15 May 2023); PyneCore
+  6.12.1 data files built from the 1-minute index per session (r226data.py; 1 / 3 / 5 / 10 / 15 / 30 / 45 / 60 / 120 / 180 / 240 minutes and D / W / M / 3M / 12M for request.security); the clone
+  theonetrade/pynecore-strategies (MIT; 449 scripts) outside git'
+period:
+  design: 'none: every grid point priced on the whole span 2 Aug 2021 - 13 Nov 2026 (nothing tuned or chosen by eye); walk-forward inside the span: per strategy, each year 2022 - 2026 traded by the
+    variant best on the years before (5 trading days'' embargo, >= 30 trades)'
+  holdout: 'none left untouched: R218 - R222 read 2021 - 26 for other rules (stated in PREREG.md before any R226 number). The guard against luck: every variant reported, BH over all 45,144, profit in
+    every calendar year and walk-forward block'
+instruments:
+- NIFTY
+- SENSEX
+features:
+- 'signal source: the index (PyneCore on NIFTY / SENSEX 5- and 15-minute bars built from the 1-minute index; request.security reads the same index at its asked timeframe). No volume (the index has
+  none: 105 scripts read volume and see 0). The option is bought by the strike rule at the decision minute (ATM / 1-ITM); stops and targets on its premium plus the strategy''s own same-day exit as an
+  index exit'
+model_or_rule: 'The 449 scripts as published, unmodified (s1 / s2 change one input in the settings file only). PyneCore trades -> option buys (r226study.map_trades): a fill at a bar''s open is decided
+  on the previous minute; a fill inside the bar on the first minute touching its price; with process_orders_on_close a fill at the bar''s close on its last minute; several rows of one entry are one buy;
+  the strategy''s exit counts only on the same day. 1,254 settings x 5 / 15 min x ATM / 1-ITM x 9 exits = 45,144 variants. Account rules: 1 lot, one position at a time over both indices, max 2 trades a
+  day, no new entry after -Rs 2,000 realised, no expiry-day entry, no entry after 14:30, square-off 15:15'
+settings: research/hunt/r226_pynecore/PREREG.md (committed before any result; Amendments A - D before any option pricing, E, F and G after); 2x = R186 SLIP2 (1.001 / 0.999 / 0.998, 2 x the half-spread ticks), 1x
+  = SLIP1; dated Zerodha charges (BSE rates for SENSEX); whole lots; dated lot sizes
+prereg: research/hunt/r226_pynecore/PREREG.md
+variants_tried: 45144
+results:
+  summary: 'No winner. 449 strategies, 445 ran (4 could not: request.earnings x2, a PyneCore length assertion, one needs volume the index lacks), 373 traded, 66 never traded in PyneCore and 6 more had every trade dropped by the option mapping (late, expiry day or no option); 5,016 PyneCore runs (4,961
+    ok). 45,144 variants over 1,308 calendar days: profitable at 2x 6,002 (13.3%), at 1x 6,759; profitable in every calendar year at 2x 173 (5 years: 577; 0 years: 15,150); BH q < 0.10: 124, all
+    variants of two strategies (VoVix DEVMA 81, Hybrid: RSI + Breakout + Dashboard 43). Both passed all eight pre-registered tests on 15-minute fills: Hybrid s1 (ADX length 7) 15m 1-ITM stop -40% no
+    target: 1,574 trades, 59.7% won, +Rs 3,41,090 at 2x (1x +3,60,228), every year +15,488 / +16,414 / +24,525 / +26,975 / +1,45,718 / +1,11,970, worst month -7,434 (Jun 2022), max DD 15,976, ruin
+    0.01%, twin p 0.005, q 0.002; VoVix DEVMA s1 (deviation lookback 30) 15m 1-ITM -40% +60%: 1,090 trades, 62.4%, +Rs 2,57,120 (1x +2,70,184), every year, worst month -4,476 (Oct 2023), DD 7,365,
+    ruin 0.0%, twin p 0.005, q 0.002. Both take nearly all exits from a tight ATR trailing stop filled inside the 15-minute bar. Re-run with PyneCore''s bar magnifier on the 1-minute index (Amendment
+    E; VoVix''s 2,111 entries identical, only exits move): Hybrid -Rs 88,064 at 2x, 47.9% won, 0 of 6 years profitable, ruin 99.1%; VoVix -Rs 1,15,126, 34.4%, 0 of 6, ruin 100%. The other eight of
+    the top 10 strategies failed the gates already (BH q 1.00, walk-forward): PercentX Trend Follower +76,417 (307 trades), Ichimoku Backtester +72,745 (171), PMax on RSI T3 +59,811 (136), Bollinger
+    Bands Breakout +50,968 (322), Moving Average Scalper +49,526 (190), LUBE +45,384 (87), Kitchen +43,707 (52), Breakout Trend Follower +53,652 (507, ruin 20.9%; ran after Amendment F); all eight
+    profitable in every year at 2x, and the bar magnifier leaves them the same or nearly (PercentX +77,693, Bollinger +55,375, Breakout Trend Follower +52,297,
+    the other five identical: they do not lean on intrabar trails), a control showing the magnifier re-run is sound. The four current strategies (R218 rows, not like for like):
+    R51 V3 -Rs 2,30,396 ruin 98.5%; R72 combo +10,05,674 ruin 49.2%; Liquidity K75 +1,39,154 ruin 24.1%; R52 +1,98,801 ruin 26.8%.'
+  costs: R206 / R29 engine via R220's simulator (fill at the next minute's open x FB plus half-spread ticks from volume; stops on the low x FST less 2 x ticks; targets at their level; index exits at the
+    next minute's open less ticks), 2x SLIP2 primary, 1x SLIP1, dated charges, brokerage once per order, whole lots
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'fail: 6,002 of 45,144 variants positive at 2x (6,759 at 1x), 173 in every year; the two that pass at 2x and 1x on 15-minute fills (Hybrid +3,41,090 / +3,60,228; VoVix +2,57,120 / +2,70,184)
+    lose at both once filled minute by minute (Hybrid -88,064 / -68,307; VoVix -1,15,126 / -1,02,175)'
+  walk_forward: 'fail: only 2 of 445 strategies made money in every block 2022 - 26 (Hybrid +14,199 / +24,147 / +26,975 / +1,46,676 / +98,348; VoVix +17,308 / +10,587 / +28,476 / +99,425 / +72,963),
+    both on 15-minute fills that the bar magnifier shows are not real; no untouched holdout exists (stated in PREREG)'
+  monte_carlo: 'fail: robust.mc_days on 1,308 calendar days, Rs 50,000 start, chance of touching Rs 25,000 at 2x (10,000 resamples): Hybrid 0.01% and VoVix 0.0% on 15-minute fills, 99.1% and 100% on
+    minute fills; the other top-10 strategies 0.06% - 23.1%; over all variants 3,836 traded variants under 10%'
+  permutation: 'fail: day sign-flip p lowest 0.000005 (Hybrid / VoVix, 15-minute fills); 200 random-entry twins p 0.005 for both; on minute fills Hybrid p 0.998, VoVix p 1.00; the other top-10
+    strategies sign-flip p 0.018 - 0.139, twin p 0.005 - 0.124'
+  overfitting: 'fail: 45,144 variants counted in one BH pass, 124 q < 0.10 (all Hybrid / VoVix, 15-minute fills), 22 more Hybrid / VoVix variants q 0.11 - 0.96, every other q 1.00; neighbours profitable for Hybrid (+82,804 / +2,99,754 / +3,30,094 /
+    +3,28,950 / +2,42,664) and VoVix, fail for Ichimoku, PMax, Breakout Trend Follower, Bollinger and Moving Average Scalper'
+  lookahead: 'pass: PyneCore re-run on a 140-session window with every minute after a random cut replaced by a seeded random walk (two cuts, defaults and each tested variant''s own setting): 370 of 370
+    strategies with entries before a cut unchanged (unique entries in time order, Amendment D), 79 had none to check and are not counted clean (Amendment G); mapping checked: process_orders_on_close fills decided at the bar''s close
+    (Amendment C), with the close checked before the open (Amendment G); test_r226.py (PyneCore entries matched by numpy re-implementations of SuperTrend and Donchian on synthetic bars). The intrabar-fill optimism found by the bar magnifier is a fill
+    assumption, not look-ahead in the signal'
+  survivorship: 'n/a: two indices; every script in the clone was run, none dropped (4 could not run and are listed with the reason)'
+  paper_forward: 'n/a: nothing passed; nothing goes to the app, a paper arm or a shadow switch'
+notes: 'Research only, nothing in the app changes. Runner faults found before any option result and fixed (Amendments B - D): Pine''s D / W / M timeframe names (19 strategies errored), mincontract
+  1 -> 0.0001 (small sizes floored to 0; every earlier run redone), close fills mapped to an earlier minute, one entry counted per partial-exit row, scramble compared rows in close order. Amendment E
+  (after the results): eight tests on the top 10 strategies, and the bar-magnifier re-run that turns both passes into losses. Amendment F (after the results): the
+  data files open on weekends too (NSE / BSE special Saturday / Sunday sessions are in the data), so 5 strategies that errored now run; everything re-priced,
+  BH survivors unchanged (124), Breakout Trend Follower joins the top 10 in place of Rocket Grid. Amendment G (8 Dec deep review):
+  process_orders_on_close fills are now checked at the close before the open (an open match could decide a trade a bar early)
+  and the look-ahead gate needs entries compared; all variants re-priced (6,002 profitable at 2x, was 5,999), top 10 and verdict unchanged. Every 5 / 15-minute number carries the intrabar-fill optimism; only the
+  top 10 strategies were re-checked with minute fills. The scripts were verified on BTC/USDT (24-hour, with volume), not on an Indian index.'

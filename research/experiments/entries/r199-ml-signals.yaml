@@ -1,0 +1,54 @@
+id: r199-ml-signals
+title: 'R199: a learned score (logistic, HistGradientBoosting, R197''s 3-seed ResMLP) on every raw R72 Breadth Donchian and
+  Liquidity 15+5 candidate, label +30-minute net > 0, walk-forward 2023 - 2026 with a 5-day embargo, used to size 2 lots / 1 lot'
+family: ml
+date: '2026-11-29'
+doc: research/hunt/r199_ml_signals/models/results/summary.md
+hypothesis: A score learned from thousands of raw candidates with an exit-free label (+30-minute net > 0), not from a few
+  hundred filtered trades, ranks R72 and Liquidity 15+5 candidates well enough that cutting the bottom training-fold tercile
+  to 1 lot (2 lots otherwise) beats every candidate at the same average lots, under the app's exits and under X4, at 2x cost
+data_version: R199 datasets built 29 - 30 Nov 2026 (~/.cache/iraalgo/r199/r72_dataset.parquet, 16,523 rows; liq_dataset.parquet,
+  3,937 rows; Aug 2021 - 13 Nov 2026, R196 / R198 / R29 tables from the Drive lake copied 29 Nov 2026); no data after 13 Nov 2026
+period:
+  design: 'expanding walk-forward: train on everything before year Y less the last 5 trading days, inner validation = the
+    last 20% of the training fold''s days (grid and early stopping), refit on the whole fold'
+  holdout: 'test years 2023, 2024, 2025, 2026 (Jan - Oct), each scored only by the model trained before it; 1 - 13 Nov 2026
+    reported apart. 2024 - 2026 were read by earlier studies for rules, never for this model'
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index (R72: the five indices'' 5-minute Donchian-20 breadth break, four traded; Liquidity 15+5: R197
+  fk_liq''s 10 books); buy the ATM option'
+- 'inputs (causal at the signal bar''s close): break strength / ATR, wick, body, index returns 5 / 15 / 60 min, day range,
+  gap, previous range, distance to high / low, breadth 5 / 15, VIX and its change, ATM IV and its change since 09:20,
+  straddle_vs_0920, FK Parkinson and semi-vol / IV, ATM OI changes and PCR (context only), option volume, minute, DTE,
+  monthly expiry, weekday, index, side, era (Liquidity also book timeframe, sub-bar, HTF agreement, other book)'
+model_or_rule: 'M0 L2 logistic (C in 0.01 / 0.1 / 1), M1 HistGradientBoosting (lr 0.05, leaves 7 / 15 / 31 x min leaf 20 / 80,
+  iterations by inner-validation log-loss), M2 R197''s ResMLP 48-48 + skip, 3 seeds (l2 1e-4 / 1e-3 / 1e-2); one model per arm;
+  M0 / M2 median fill + missing flags, M1 native NaN; sized = bottom training-fold tercile 1 lot, else 2; skip secondary;
+  baseline = every candidate at the same average lots'
+settings: research/hunt/r199_ml_signals/models/r199study.py
+prereg: research/hunt/r199_ml_signals/PREREG.md
+variants_tried: 12
+results:
+  summary: 'Pooled out-of-sample AUC (2023 - Oct 2026, day-bootstrap 95%): R72 (13,160 rows, 896 days) M0 0.528 [0.513, 0.544],
+    M1 0.517 [0.503, 0.532], M2 0.536 [0.522, 0.552]; Liquidity (3,345 rows, 831 days) M0 0.511 [0.488, 0.536], M1 0.518
+    [0.494, 0.542], M2 0.496 [0.474, 0.518]. Sized minus baseline, pooled, 2x (sum over overlapping raw candidates): R72 M2 under
+    X4 +Rs 4,06,103 (sized -Rs 2,90,484 vs baseline -Rs 6,96,586), beat the baseline in 4 of 4 years, day t 3.25, BH q 0.007,
+    smaller drawdown -> the one cell that passes; R72 M2 under the app''s exits +Rs 1,46,278 (t 2.08, q 0.056) but lost 2024''s
+    six priced weeks by Rs 41 -> fails (needs all of 2024 / 2025 / 2026). R72 M0 / M1 fail the AUC bound. Liquidity: no cell near
+    the bar (day t -0.6 to 1.85, AUC lows under 0.5).'
+  costs: R29 fills at 2x half-spread, dated Zerodha charges, 1 lot per row; sized nets = 1-lot 2x net x lots (R198's convention);
+    references X1 and Liquidity's app29 reported, not judged
+holdout_read: true
+verdict: inconclusive
+notes: 'Judged by Amendment C (written before any fit): 1 of 12 cells passes, under X4 only, which the plan counts as a lead
+  that needs X4 itself first, not a pass for the app; no cell passes under the app''s exits, so nothing goes to the app, not
+  even as a shadow switch. X4''s net is nearly the label itself (equal to ret30 on 90% of R72 rows, corr 0.98), so the pass
+  mostly says the score ranks its own target; under the app''s exits (corr 0.65 with the label) the edge is weaker. Money is a
+  sum over raw candidates that overlap within a day, not an account. Models and predictions in ~/.cache/iraalgo/r199/models
+  (outside git). Research only.'

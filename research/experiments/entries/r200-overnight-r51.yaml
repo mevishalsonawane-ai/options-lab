@@ -1,0 +1,29 @@
+id: r200-overnight-r51
+title: 'R200: overnight learned-score search on R51 Donchian 20 (walk-forward 2023 - 2025, locked 2026 holdout read once)'
+family: ml
+date: '2026-11-30'
+doc: research/hunt/r200_overnight/RESULTS.md
+hypothesis: A learned score on every raw R51 Donchian 20 candidate, chosen by an adaptive search on 2021 - 2025 only, beats every candidate at the same average lots at 2x cost on the locked 1 Jan - 13 Nov 2026 holdout
+data_version: R199 / R200 datasets built 29 - 30 Nov 2026 from the Drive lake (Aug 2021 - 13 Nov 2026); no data after 13 Nov 2026
+period:
+  design: 'expanding walk-forward, test years 2023 / 2024 / 2025, 5-trading-day embargo; loader drops 2026 rows (pytest guard)'
+  holdout: '1 Jan - 13 Nov 2026, read once (holdout/HOLDOUT_READ 2026-11-29T23:19:02Z) for the pre-ruled finalists only; R199 had already read 2026 for this family'
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index; buy the ATM option'
+- 'R199 causal features plus new ones built overnight, each with a look-ahead scramble test'
+model_or_rule: 'logistic, HistGradientBoosting, R197 ResMLP and ensembles; many labels; uses size / skip / exit choice / ITM / delay; see registry.csv'
+settings: research/hunt/r200_overnight/r51/finalists.json
+prereg: research/hunt/r200_overnight/PREREG.md
+variants_tried: 493
+results:
+  summary: 'New R51 dataset (41,163 raw breaks, 2021-2026); 493 rows on 2023-2025 walk-forward; 3 finalists (HGB / ensemble on own-exit > 0 label, size or skip, exit R51''s own on R29). Locked 2026 holdout (8,397 rows, 215 days, 2x): #1 and #2 lose to the baseline (t -0.74) -> FAIL; #3 ensemble +Rs 2,03,285, t 1.98 -> FAIL by 0.02. Raw R51 breaks lose at 2x under every exit.'
+  costs: R29 fills at 2x half-spread, dated Zerodha charges, 1 lot per row; sized nets = 1-lot net x lots
+holdout_read: true
+verdict: rejected
+notes: 'Adaptive search: BH q values are optimistic. Money is a sum over overlapping raw candidates (a ranking test, not an account). A pass leads at most to a logged-only shadow switch, off by default, if Boss chooses; a pass under an exit other than the app''s needs that exit adopted through its own study first. Research only.'

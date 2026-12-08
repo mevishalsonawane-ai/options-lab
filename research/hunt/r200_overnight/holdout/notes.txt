@@ -1,0 +1,40 @@
+R200 holdout read: notes (30 Nov 2026, holdout agent)
+
+HOLDOUT_READ written 2026-11-29T23:19:02Z, before anything ran. The holdout (1 Jan - 13 Nov 2026) was read once per arm,
+in order R72 (23:21 - 23:26 UTC), Liquidity (23:26 - 23:27 UTC), R51 (23:28 - 23:30 UTC). No re-run of any arm.
+
+Fixes to the recipes: none. No recipe crashed; no path, dtype or modelling change was needed.
+
+Parity checks (run first, inside the driver, before any 2026 row was scored):
+- R72: r200verify's check re-done in the driver (it would have overwritten r72/verify.json, so it was not called as is):
+  r200final.score() pointed at 2025 reproduced the cached 2025 walk-forward scores exactly (max abs diff 0.0, lots equal)
+  for all three finalists.
+- Liquidity: r200holdout.apply() on the 2025 window with rows < 2026 reproduced the registry's 2025 diffs exactly under
+  app29 and app for all three.
+- R51: no parity script exists; the driver pointed r51search.holdout_score() at 2025 (rows < 2026) and it reproduced the
+  registry's d2025 exactly for all three (462,137.97 / 924,275.94 / 449,799.80).
+
+How each recipe was called (nothing chosen by the driver):
+- R72: rows = R199 r72_dataset rows dated 1 Jan - 13 Nov 2026 (3,502), written to work/r72_rows_2026.parquet; then
+  r200final.main(spec, score_rows, out, allow_holdout=True) for each finalist, as the recipe says (it builds the new
+  features itself). Its own whole-window diff was asserted equal to the driver's.
+- Liquidity: r200holdout.holdout_frame() then r200holdout.apply(vid, frame) (the recipe's output is stored as
+  recipe_output). apply() returns no per-row scores, so the driver repeats apply()'s own lines (same data, same fit,
+  deterministic) to get the scores and lots for the slices and the AUC; the totals were asserted equal to apply()'s.
+- R51: r51search.load_full_for_holdout() (row count asserted unchanged by the new-feature merge: 41,163) then
+  holdout_score(df, model, label, features) once per (model, label, features); the skip twin uses the same fit's
+  lots_skip. Stats on rows dated <= 13 Nov 2026 (the dataset ends there anyway).
+
+Conventions in results.json:
+- Baseline per slice = every row of that slice with a finite net under the exit, at the system's average lots over those
+  rows (so Jan - Oct and 1 - 13 Nov each have their own average lots; the total uses the whole window's, as the recipes).
+- day t = r199models.day_t of the per-day summed (system - baseline). AUC = r199models.boot_auc, 2,000 day-cluster draws,
+  seed 199, on the label named: R72 per registry auc_label (tb10 for K; y = ret30 > 0 for the two rank averages, as in the
+  search), Liquidity app29_pos, R51 tb (ref_own_2x > 0).
+- Pass bar read on total_2026 only, under the named exit at 2x. secondary_app_exit = the same lots under the app's exit
+  (R72 ref_app_2x, Liquidity app_net_2x, R51 ref_app_2x); outside the pass bar.
+- "one_lot_or_less_share" is the share of rows below the training tercile cut (1 lot when sizing, 0 when skipping).
+
+Runtimes: R72 312 s (parity 108 s), Liquidity 68 s (frame build 62 s), R51 176 s (parity 87 s). n_jobs / BLAS threads 2.
+Work files: work/ holds the R72 recipe's own json and score parquets. work/r72_rows_2026.parquet (1.7 MB of raw 2026 rows,
+the recipe's input) was deleted after the run so no raw data goes to git; the driver rebuilds it.
