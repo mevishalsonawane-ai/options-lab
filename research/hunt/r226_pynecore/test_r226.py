@@ -477,3 +477,30 @@ def test_toml_opens_every_day_for_special_weekend_sessions():
     t = DA.toml_text("NIFTY", 15)
     for d in range(7):
         assert f"[[opening_hours]]\nday = {d}\n" in t and f"[[session_starts]]\nday = {d}\n" in t
+
+
+def test_map_poc_close_fill_near_the_open_is_never_decided_a_bar_early():
+    """8 Dec review: with poc, a close fill whose price is also within tolerance of the bar's open is decided at the
+    bar's close, not on the minute before the bar (that would buy before the signal existed). Exits likewise."""
+    import r226study as ST
+    m = FakeMarket()
+    b = 60
+    close = float(m.idx[0, 3, b + 14])
+    m.idx[0, 0, b] = close + 0.05                              # the bar opens within tolerance of its close
+    tr = _tr("2025-03-04T10:15:00+0530", close)
+    assert ST.map_trades(tr, m, 15, poc=True)[0][1] == b + 14
+    xb = 90
+    xp = float(m.idx[0, 3, xb + 14])
+    m.idx[0, 0, xb] = xp - 0.05
+    tr = _tr("2025-03-04T09:45:00+0530", float(m.idx[0, 0, 30]), "2025-03-04T10:45:00+0530", xp)
+    assert ST.map_trades(tr, m, 15, poc=True)[0][3] == xb + 15
+
+
+def test_lookahead_gate_needs_entries_checked():
+    import r226study as ST
+    ok = dict(clean=True, entries_checked=5)
+    assert ST.lookahead_ok(ok, ok)
+    assert not ST.lookahead_ok(ok, dict(clean=True, entries_checked=0))     # nothing compared is not clean
+    assert not ST.lookahead_ok(ok, dict(clean=False, entries_checked=5))
+    assert not ST.lookahead_ok(ok, dict(clean=None))
+    assert not ST.lookahead_ok()

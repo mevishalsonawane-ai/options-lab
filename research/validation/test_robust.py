@@ -72,3 +72,10 @@ def test_record_needs_every_test():
         R.record(**{k: v for k, v in ok.items() if k != "monte_carlo"})
     with pytest.raises(ValueError):
         R.record(**dict(ok, costs="looks fine"))
+
+
+def test_bh_nan_counts_as_one_and_keeps_the_others():
+    # 8 Dec review: a single missing p must not wipe out every q
+    q = R.bh([0.001, 0.02, float("nan"), 0.5])
+    assert np.isfinite(q).all() and q[2] == 1.0
+    assert np.allclose(q[[0, 1, 3]], R.bh([0.001, 0.02, 1.0, 0.5])[[0, 1, 3]])

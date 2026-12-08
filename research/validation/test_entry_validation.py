@@ -31,3 +31,9 @@ def test_each_test_and_wording():
     assert any("monte_carlo missing" in m for m in V.check_validation("x", e(validation=v)))
     assert V.check_validation("x", e(validation=dict(TESTS, costs="ok"))) != []
     assert V.check_validation("x", e(validation=dict(TESTS, costs="n/a: no trades"))) == []
+
+
+def test_malformed_validation_refused_not_crash():
+    # 8 Dec review: a list or plain text under validation: is reported, never an AttributeError
+    assert "must be a mapping" in V.check_validation("x", e(validation=["pass: x"]))[0]
+    assert "must be a mapping" in V.check_validation("x", e(validation="pass"))[0]

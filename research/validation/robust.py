@@ -121,8 +121,10 @@ def twin_p(real: float, twins: Iterable[float]) -> float:
 
 # ---------------------------------------------------------------------------------------------- overfitting
 def bh(pvals: Iterable[float]) -> np.ndarray:
-    """Benjamini-Hochberg q-values, in the input order."""
+    """Benjamini-Hochberg q-values, in the input order. A missing p (NaN) counts as 1 (8 Dec review: one NaN used to turn
+    every q into NaN, so no finalist would ever show); it still counts in m, as the test was tried."""
     p = np.asarray(list(pvals), float)
+    p = np.where(np.isnan(p), 1.0, p)
     m = len(p)
     if m == 0:
         return p

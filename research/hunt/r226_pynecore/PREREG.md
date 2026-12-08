@@ -236,3 +236,21 @@ Candles Supertrend, MTF Trailing SL, TrendMaster Pro 2.3, x48 MA Type Cross) and
 study (one BH pass over all 45,144 variants, the top 10, the top 10 strategies, the bar magnifier for any new top-10 strategy)
 was run again. The other 435 strategies were not re-run: the weekend bars were in their data all along, and only the calendar
 label of six days changed. The triage now names the exception line of an error, not the trailing warning.
+
+## Amendment G (8 Dec 2026, after the results; review fixes, re-priced)
+
+A deep review before merging found two faults in this study's code. Both are fixed, tested and the study re-priced:
+
+1. **Close fills checked in the wrong order (look-ahead).** For the 40 scripts with process_orders_on_close, a fill at a bar's
+   close was first compared with the bar's open; when the close price was also within the tolerance of the open, the trade
+   was decided on the minute before the bar, a bar before its signal existed (exits likewise sold at the bar's open). The
+   close is now checked first for these scripts (`map_trades`), then the open, then the first touching minute. All 45,144
+   variants were priced again (one BH pass), and both top-10 test sets were run again. No top-10 strategy uses the flag.
+2. **The look-ahead gate could pass with nothing checked.** A scramble that compared no entries was counted as clean. The gate
+   now needs at least one entry compared in each scramble (`lookahead_ok`), and the page shows "not checked" for such
+   strategies instead of "clean".
+
+Also: the shared `robust.bh` counts a missing p as 1 (one NaN used to make every q NaN; no committed result had one), and
+`validate.py` refuses a `validation:` block that is not a mapping instead of crashing. Known limit, stated not fixed: the
+scramble compares entries only, from 2021 to its cut; a daily or weekly look-ahead leak shows only in entries on the cut day,
+so its power against such leaks is low (the bar magnifier and the walk-forward are the stronger checks here).

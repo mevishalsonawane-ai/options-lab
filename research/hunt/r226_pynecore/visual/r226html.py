@@ -87,8 +87,8 @@ def main():
                        f"every year profitable" for t in passed)
            + ". <b>Both are artifacts of how a 15-minute bar is filled.</b> Their profit comes from a tight ATR trailing stop "
            "filled inside the 15-minute bar, where PyneCore (like TradingView without its bar magnifier) must guess whether "
-           "the bar's high or low came first. Re-run with the bar magnifier on the real 1-minute index (same entries; for "
-           "VoVix all of them identical), "
+           "the bar's high or low came first. Re-run with the bar magnifier on the real 1-minute index (VoVix's entries are all "
+           "identical; Hybrid's partly change, because its entries follow its earlier exits), "
            + "; ".join(f"{html.escape(name_of(t['title'], t['stem']))} makes {rs(mag[t['id']]['magnified']['net2'])} at 2x, "
                        f"{mag[t['id']]['magnified']['years_profit']} of 6 years profitable, {pct(mag[t['id']]['magnified']['win'])} won, "
                        f"ruin {pct(mag[t['id']]['magnified']['ruin'])}" for t in passed if t["id"] in mag)
@@ -159,8 +159,11 @@ def main():
         if not r["testable"]:
             continue
         b = df.loc[df.id == r["best_id"]].iloc[0]
-        la = "clean" if r["lookahead_clean"] is True or r["lookahead_clean"] == True else (  # noqa: E712
-            "changed" if r["lookahead_clean"] is False or r["lookahead_clean"] == False else "-")  # noqa: E712
+        chk = r.get("lookahead_checked")                   # 8 Dec review: nothing compared is "not checked", never clean
+        chk = 0 if chk is None or pd.isna(chk) else int(chk)
+        la = "not checked" if chk == 0 else ("clean" if r["lookahead_clean"] is True or r["lookahead_clean"] == True  # noqa: E712
+                                            else "changed" if r["lookahead_clean"] is False or r["lookahead_clean"] == False  # noqa: E712
+                                            else "-")
         t4.append(f"<tr><td class='l'><a href='https://www.tradingview.com/script/{html.escape(str(r['tv_id']))}/' "
                   f"rel='noopener' target='_blank'>{html.escape(name_of(r['title'], r['stem']))}</a>"
                   f"{' <span class=small>(volume 0)</span>' if r['uses_volume'] else ''}<div class='small'>"

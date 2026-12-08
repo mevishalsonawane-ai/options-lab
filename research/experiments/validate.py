@@ -114,6 +114,8 @@ def check_validation(name: str, e: dict) -> list[str]:
         if d >= VALIDATION_FROM and e["verdict"] not in UNRUN:
             return [f"{name}: validation missing (every test in {list(VALIDATION_TESTS)}; see research/experiments/README.md)"]
         return []
+    if not isinstance(v, dict):                           # 8 Dec review: a list or text here is refused, not a crash
+        return [f"{name}: validation must be a mapping of the eight tests, not {type(v).__name__}"]
     errs = [f"{name}: validation.{k} missing" for k in VALIDATION_TESTS if k not in v]
     errs += [f"{name}: validation has unknown test {k}" for k in v if k not in VALIDATION_TESTS]
     errs += [f"{name}: validation.{k} must start with pass / fail / n/a" for k, x in v.items()

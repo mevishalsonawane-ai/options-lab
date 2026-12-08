@@ -107,10 +107,12 @@ def map_trades(tr: dict, m, tf: int, poc: bool = False, tol: float = TOL) -> lis
             continue
         t = None
         cb = _bar_close_row(C, i, b, tf) if poc else -1
-        if np.isfinite(O[i, b]) and abs(O[i, b] - ep) <= tol:
-            t = b - 1 if b > 0 else 0
-        elif cb >= 0 and abs(C[i, cb] - ep) <= tol:
+        # 8 Dec review: with poc the close is checked FIRST; a close fill that also sits near the open must never be
+        # decided a bar early (before its signal existed)
+        if cb >= 0 and abs(C[i, cb] - ep) <= tol:
             t = cb
+        elif np.isfinite(O[i, b]) and abs(O[i, b] - ep) <= tol:
+            t = b - 1 if b > 0 else 0
         else:
             for r in range(b, min(b + tf, N)):
                 if np.isfinite(L[i, r]) and L[i, r] - tol <= ep <= H[i, r] + tol:
@@ -126,10 +128,10 @@ def map_trades(tr: dict, m, tf: int, poc: bool = False, tol: float = TOL) -> lis
                 xb = _row(xs)
                 if 0 <= xb < N:
                     xc = _bar_close_row(C, i, xb, tf) if poc else -1
-                    if np.isfinite(O[i, xb]) and abs(O[i, xb] - xp) <= tol:
-                        xrow = xb
-                    elif xc >= 0 and abs(C[i, xc] - xp) <= tol:
+                    if xc >= 0 and abs(C[i, xc] - xp) <= tol:         # poc: the close first (8 Dec review)
                         xrow = min(xc + 1, N - 1)
+                    elif np.isfinite(O[i, xb]) and abs(O[i, xb] - xp) <= tol:
+                        xrow = xb
                     else:
                         xrow = min(xb + tf, N - 1)
                         for r in range(xb, min(xb + tf, N)):
@@ -361,6 +363,12 @@ def cmd_run(workers: int = 4):
     finish(V, rows, wf, counts)
 
 
+def lookahead_ok(*scrambles: dict) -> bool:
+    """8 Dec review: the look-ahead gate passes only when every scramble is clean AND compared at least one entry
+    (a scramble with nothing to compare proves nothing)."""
+    return bool(scrambles) and all(s.get("clean") is True and (s.get("entries_checked") or 0) > 0 for s in scrambles)
+
+
 def eight_tests(r, V, rows, wf, Vb=None, by_id=None) -> dict:
     """The eight standard tests on one variant (PREREG): MC at 2x / 1x, twins, walk-forward, neighbours, both scrambles."""
     import r226scramble as SC
@@ -389,7 +397,7 @@ def eight_tests(r, V, rows, wf, Vb=None, by_id=None) -> dict:
         twin_p_lt_005=bool(tw["p"] < 0.05),
         bh_q_lt_010=bool(r["q"] < 0.10),
         neighbours_profit=bool(RB.neighbours_ok(grid, v["cell"])),
-        lookahead_clean=bool(lk0.get("clean") is True and lk1.get("clean") is True),
+        lookahead_clean=lookahead_ok(lk0, lk1),
     )
     return dict(**r, mc=mc, mc_1x=mc1, twins=tw, walk_forward=wf[v["stem"]],
                 neighbours={x["id"]: by_id[x["id"]]["net2"] for x in nb},
