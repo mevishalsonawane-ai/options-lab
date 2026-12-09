@@ -165,3 +165,31 @@ def test_bars5_last_printed_close_and_extremes():
     G["close"][0, 8] = 101.0
     d, b, h, l, c = FL.bars5(G)
     assert h[1] == 105.0 and c[1] == 101.0 and len(c) == FL.NB
+
+
+# ------------------------------------------------------------------------------------------------ R234 order-flow proxies
+@pytest.mark.parametrize("gaps", [False, True])
+def test_flow_features_read_no_later_minute(gaps):
+    import r234flow as OF
+    rng = np.random.default_rng(5)
+    fl = dict(dC=rng.normal(0, 100, N), dP=rng.normal(0, 100, N), vol=rng.uniform(0, 1000, N))
+    g, _, _ = _day(3, gaps)
+    ix = {k: g[k] for k in ("high", "low", "close")}
+    base = OF.flow_features(fl, ix)
+    for m in (15, 44, 150, 330):
+        fl2 = {k: v.copy() for k, v in fl.items()}
+        ix2 = {k: v.copy() for k, v in ix.items()}
+        for a in list(fl2.values()) + list(ix2.values()):
+            a[m + 1:] = rng.permutation(a[m + 1:]) * 3.0
+        sc = OF.flow_features(fl2, ix2)
+        for k in OF.FLOW_COLS:
+            a, b = base[k][m], sc[k][m]
+            assert (a == b) or (a != a and b != b) or abs(a - b) < 1e-9, (k, m, a, b)
+
+
+def test_delta_proxy_sign():
+    import r234flow as OF
+    fl = dict(dC=np.full(N, 100.0), dP=np.full(N, -100.0), vol=np.full(N, 200.0))   # calls bought, puts sold
+    c = np.linspace(100, 101, N)
+    f = OF.flow_features(fl, dict(high=c + 0.01, low=c - 0.01, close=c))
+    assert f["of_delta15"][50] == pytest.approx(1.0) and f["of_cvd_day"][50] == pytest.approx(1.0)
