@@ -7,7 +7,8 @@ minute. A "hit" is a move the signal's way (long: up, short: down; an unchanged 
 
 Market drift is removed: an entry's expected hit is the share of ALL minutes of that index and year whose H-minute move went
 the signal's way (long: the up share, short: the down share), so a long-only strategy in a rising year gets no credit for the
-rise. Edge = hit rate - expected rate. Luck: the day sums of (hit - expected) are sign-flipped (robust.sign_flip_p, 10,000
+rise. The baseline is per index-year, not per time of day (9 Dec review): entries bunched at particular times may carry
+some intraday seasonality. Edge = hit rate - expected rate. Luck: the day sums of (hit - expected) are sign-flipped (robust.sign_flip_p, 10,000
 flips), and Benjamini-Hochberg runs over every (strategy, setting, chart, H) cell with at least 100 entries.
 
 Signal source: the index (NIFTY / SENSEX 1-minute closes); no option price is read.

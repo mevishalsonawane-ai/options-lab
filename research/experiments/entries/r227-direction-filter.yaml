@@ -32,8 +32,8 @@ variants_tried: 54
 results:
   summary: 'No filter passes; nothing changes in the app. Base (R224 parity exact, 2x, 1 lot): R51 3,014 trades +Rs 1,11,318, R72 2,315 +Rs 2,72,043,
     Liquidity 1,296 +Rs 1,43,311. Every primary filter either earns less than the base or fails a period, its neighbours or luck; lowest q 0.108.
-    R51: the best, Adaptive Hull NOTOPP, +Rs 1,33,015 (2,688 trades), but P1 -51,440 and twin p 0.11. R72: every filter earns less than the base
-    (best Adaptive Hull NOTOPP +2,53,483); the skipped trades were winners (e.g. Trend Surfers AGREE skipped 1,427 trades that made +1,07,277).
+    R51: the best, Adaptive Hull NOTOPP, +Rs 1,33,015 (2,688 trades), but P1 -51,440 and twin p 0.11. R72: every primary filter earns less than the base (best LUBE NOTOPP +2,66,062; one
+    neighbour, LUBE s2 NOTOPP, +2,97,260, twin p 0.007, q 0.189); the skipped trades were winners (e.g. Trend Surfers AGREE skipped 1,427 trades that made +1,07,277).
     The closest: Trend Surfers AGREE on Liquidity: 625 of 1,296 trades kept, +Rs 1,78,930 (1x +2,36,285), 50.2% won, max drawdown Rs 33,052
     (base 66,469), ruin 8.7% (base 28.8%); the 671 skipped trades lost Rs 35,620 (45.9% won); random-skip twin p 0.002, but BH q 0.108 (bar 0.10),
     day sign-flip p 0.19, P2 +55,669 below the base''s +67,097, and both neighbours below the base (s0 +1,33,144, s1 +1,38,625).'

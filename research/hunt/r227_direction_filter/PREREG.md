@@ -58,7 +58,8 @@ If parity fails, nothing is priced and the reason is reported.
     first minute touching its price.
   - Exits are mapped the same way, on whatever day they fall. A position held overnight stays open into the next session.
   - Several open positions resolve to the last one entered.
-- **The arm's decision minute T** is its trade's signal row (`er_sig`), the minute whose close decides the entry.
+- **The arm's decision minute T** is its trade's signal row (`er_sig`), the minute whose close decides the entry. (Corrected
+  by Amendment A: `er_sig - 1`.)
 
 ## The rules (fixed now)
 

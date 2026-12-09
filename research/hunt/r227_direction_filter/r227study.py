@@ -111,10 +111,21 @@ def intervals_for(stem: str, sk: str, tf: int, mins: dict) -> dict:
     return out
 
 
-def gates(d: dict, base: dict, q: float, twin: float, nb_ok: bool) -> dict:
+def scramble_clean(stem: str) -> bool:
+    """PREREG 5 (review, 9 Dec: was hard-coded True): R226's look-ahead scramble for the filter strategy, clean AND with entries
+    checked (results/per_strategy.csv)."""
+    import pandas as pd
+    d = pd.read_csv(HUNT / "r226_pynecore" / "results" / "per_strategy.csv").set_index("stem")
+    if stem not in d.index:
+        return False
+    r = d.loc[stem]
+    return bool(r.lookahead_clean is True or str(r.lookahead_clean) == "True") and float(r.lookahead_checked or 0) > 0
+
+
+def gates(d: dict, base: dict, q: float, twin: float, nb_ok: bool, la_ok: bool) -> dict:
     per = all(d[p]["net2"] >= base[p]["net2"] and d[p]["net2"] > 0 for p in ("P1", "P2", "P3"))
     c = dict(costs_and_periods=per, luck_twin=twin < 0.05 and q < 0.10, ruin_not_above_base=d["ruin"] <= base["ruin"],
-             neighbours=nb_ok, lookahead=True)
+             neighbours=nb_ok, lookahead=la_ok)
     c["passed"] = all(c.values())
     return c
 
@@ -164,7 +175,8 @@ def cmd_run():
             continue
         nbs = [res["tests"][f"{arm}:{fid}:{s}:{rule}"]["2x"]["net"] for s in SETTINGS if s != sk]
         d["neighbours_2x"] = nbs
-        d["gates"] = gates(d, res["base"][arm], d["q"], d["twin_p"], all(n >= res["base"][arm]["2x"]["net"] for n in nbs))
+        d["gates"] = gates(d, res["base"][arm], d["q"], d["twin_p"], all(n >= res["base"][arm]["2x"]["net"] for n in nbs),
+                           scramble_clean(FILTERS[fid][0]))
     res["passed"] = sorted(k for k, d in res["tests"].items() if d.get("gates", {}).get("passed"))
     RES.mkdir(parents=True, exist_ok=True)
     (RES / "results.json").write_text(json.dumps(res, indent=1, default=float))

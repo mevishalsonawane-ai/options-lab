@@ -117,3 +117,12 @@ def test_decision_minute_is_the_row_before_the_fill_row():
     # a filter entry decided at the fill row's own minute must not count (that minute closes after the decision)
     iv = {"NIFTY": np.array([[D1 * 1000 + 31, P.INF, 1.0]])}
     assert ST.filter_keep([dict(und="NIFTY", day=day, er_sig=31, side="C")], iv, "AGREE").tolist() == [False]
+
+
+def test_lookahead_gate_reads_r226_scramble():
+    import r227study as ST
+    assert ST.scramble_clean("strategy_trend_following_breakout_vOfNuQ8n") is True
+    assert ST.scramble_clean("no_such_strategy") is False
+    g = ST.gates({p: dict(net2=1) for p in ("P1", "P2", "P3")} | dict(ruin=0.1), {p: dict(net2=0) for p in ("P1", "P2", "P3")} |
+                 dict(ruin=0.2), 0.01, 0.001, True, False)
+    assert g["lookahead"] is False and g["passed"] is False

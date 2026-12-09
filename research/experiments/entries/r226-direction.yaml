@@ -23,7 +23,8 @@ prereg: null
 variants_tried: 5610
 results:
   summary: 'Direction can be called a little better than chance; it does not make money as option buys. 376 of 5,610 cells have BH q < 0.10
-    (day sign-flip p, drift-neutral). Hit rates over all tested cells: median 50.4%, edge median +0.2 points. Best with at least 300 signals,
+    (day sign-flip p; drift-neutral for each index-year, not for time of day, so entries bunched at
+    particular times may carry some intraday seasonality; 395 tested cells repeat another exactly, which only makes BH stricter). Hit rates over all tested cells: median 50.4%, edge median +0.2 points. Best with at least 300 signals,
     profitable direction every year 2021 - 26 and on both indices: LUBE (s0, 5 min, next 60 min) 325 signals, 61.2% right vs 50.1% expected (+11.1);
     Golden Trident VWAP (s2, 15 min, 30 min; longs only) 306, 60.8% vs 51.1%; Supertrend advance (s2, 15 min, 30 min) 311, 59.5% vs 50.1%;
     Trend Surfers premium breakout (s2, 15 min, 60 min) 353, 59.2% vs 50.0%. Largest samples: Maximized Scalping On Trend (s1, 5 min, 30 min; longs
