@@ -1,0 +1,38 @@
+id: r228-footprint
+title: 'R228: footprint (order-flow) charts explained, a real NIFTY futures footprint from Dhan''s 16 Nov feed, the tick rule checked against bid / ask, and whether footprints can help R51, R72 and Liquidity'
+family: flow-oi
+date: '2026-12-09'
+doc: research/hunt/r228_footprint/visual/footprint.html
+hypothesis: 'Boss, 9 Dec 2026: "study the footprint charts, and understand it deeply, check how it works and check if this is useful for our startergies".
+  Descriptive: how a footprint is built from Indian broker feeds, how good the phone''s tick-rule aggressor estimate is, and what the existing evidence and
+  sample sizes allow. No trade rule is tested here.'
+data_version: 'Drive lake dhan_live_recordings 16 Nov 2026 (Dhan full-mode feed, NIFTY FUT 23 Nov expiry, 09:21 - 10:44, 5,653 packets, 2,460 prints,
+  14,319 lots; outside git); the IraAlgo data repository''s live recordings 13 Oct - 4 Dec 2026 (37 .irlive days, sealed with Boss''s passphrase, not
+  read); R227''s rebuilt arm trades for the trade-rate estimate'
+period:
+  design: 'none: descriptive'
+  holdout: 'none: no rule fitted or tested'
+instruments:
+- NIFTY
+features:
+- 'signal source: NIFTY near futures (the index has no volume); buy / sell volume per 5-point price per 5-minute bar, aggressor by the quote rule (Lee-Ready)
+  with the tick rule inside the spread; compared with the tick rule alone (the app''s OrderFlow.kt)'
+model_or_rule: 'none (descriptive): footprint.py builds trades from cumulative-volume steps, labels them, and derives delta, POC, diagonal imbalances (3x) and
+  stacked runs (3+)'
+settings: research/hunt/r228_footprint/footprint.py, r228demo.py
+prereg: null
+variants_tried: null
+results:
+  summary: 'The tick rule agrees with the quote rule on 89.1% of prints and 93.0% of volume (2,460 prints, 83 minutes; 16.5% traded inside the spread). The
+    16 Nov morning footprint shows a buying climax (09:50: +1,020 lots net, stacked buy imbalances 25,350 - 25,360, cumulative delta peak +1,568) followed by
+    stacked selling and a POC stepping lower, NIFTY futures down about 120 points by 10:35; but a bar''s delta called the next bar''s direction 7 times in 16
+    (descriptive, too few to mean anything). Earlier evidence: 56 order-flow / footprint entries (R77, R164, R167, R181 - R185): 38 rejected, 9 inconclusive
+    (too few trades), 9 never run (sealed recordings); none passed. On the 37 recorded days the arms made about 187 (R51), 142 (R72) and 97 (Liquidity)
+    trades on the four recorded indices (R227 base rate per session, SENSEX excluded); a 5-point win-rate lift needs about 245 trades per arm at alpha 0.05
+    and about 650 after BH (R164''s power sum). Verdict: footprints are well understood and the phone records them, but there is not yet enough data to test
+    a footprint filter on the arms; keep recording, export the sealed days, pre-register one filter per arm, read it once at about 250 trades per arm.'
+  costs: 'n/a: no trade priced'
+holdout_read: null
+verdict: not-a-test
+notes: 'Research only; nothing in the app changes. Footprints built from the Drive lake''s 1-minute bars (no bid / ask) were already tested as proxies in
+  R185 (all 10 rejected) and are not worth repeating.'

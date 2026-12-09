@@ -1,0 +1,220 @@
+<title>Footprint Charts Study</title>
+<meta name="claude:search" content="A research report on footprint (order-flow) charts for an index options trading app. It explains how a footprint splits each bar's volume by price into buyer- and seller-initiated trades, shows a real NIFTY futures footprint grid with delta, POC and stacked imbalances, and summarises past tests and whether footprints can help the app's strategies. Also called an order-flow or bid-ask volume chart.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research desk report for one reader, Boss
+   IDEA the trading terminal's footprint ladder itself, printed like a newspaper market graphic
+   PICTURE the real 16 Nov NIFTY futures footprint: 17 five-minute columns, sell x buy lots per 5-point price, delta strip under it
+   COLOUR white, ink #101418, buy green #0b7a4b, sell red #c22f2f, one warm yellow #ffd84a slab on the verdict
+   TYPE Manrope 800 display + Manrope text
+   LAYOUT laptop: title and verdict across the top, key figures right, the footprint full width beneath; phone: stacked, footprint scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1215);--ink:light-dark(#101418,#e8ecef);--mute:light-dark(#56606a,#9aa5ae);--rule:light-dark(#dde2e6,#2a3036);--buy:light-dark(#0b7a4b,#3fbf86);--sell:light-dark(#c22f2f,#ff6b6b);--slab:light-dark(#ffd84a,#5a4a10);--cell:light-dark(#f6f7f8,#171b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;max-width:22ch}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.verdict{background:var(--slab);padding:14px 16px;border-radius:4px;font-weight:600;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;border-top:2px solid var(--ink);padding-top:14px}
+.kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fp{display:grid;gap:1px;font-size:12px;font-variant-numeric:tabular-nums;padding:8px 0;min-width:1040px}
+.fp .px{color:var(--mute);text-align:right;padding-right:8px;position:sticky;left:0;background:var(--bg);z-index:1}
+.fp .c{height:21px;display:flex;align-items:center;justify-content:center;gap:3px;background:var(--cell);border-radius:2px;position:relative;white-space:nowrap}
+.fp .c.e{background:transparent}
+.fp .c.poc{outline:2px solid var(--ink);outline-offset:-2px}
+.fp .c.sb::after,.fp .c.ss::after{content:"";position:absolute;top:0;bottom:0;width:4px}
+.fp .c.sb::after{right:0;background:var(--buy)}.fp .c.ss::after{left:0;background:var(--sell)}
+.fp .c.cl{box-shadow:inset 0 -3px 0 var(--ink)}
+.fp .s{color:var(--sell)}.fp .b{color:var(--buy)}
+.fp .hd{text-align:center;color:var(--mute);font-weight:600;padding-bottom:4px}
+.fp .dl{height:64px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:12px}
+.fp .dl i{display:block;width:60%;border-radius:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+dl.reads{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0}
+dl.reads dt{font-weight:800}dl.reads dd{margin:0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.tag{font-weight:700}.rej{color:var(--sell)}.inc{color:var(--mute)}
+.meter{display:grid;grid-template-columns:110px minmax(0,1fr) 120px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.track{position:relative;height:22px;background:var(--cell);border-radius:2px}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:2px}
+.track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--buy)}
+.track s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--sell)}
+.small{font-size:14px;color:var(--mute)}
+ol{padding-left:20px;margin:0}ol li{margin-bottom:8px;max-width:68ch}
+@media(max-width:820px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute)}.meter{grid-template-columns:80px minmax(0,1fr);}.meter .small{grid-column:1/-1}}
+</style>
+
+<div class="band"><div class="wrap top">
+  <div>
+    <h1>Footprints show who hit the market, but no footprint rule has improved our arms yet</h1>
+    <p class="verdict">Verdict: keep recording, don't trade on it. The phone already records a real NIFTY / BANKNIFTY / FINNIFTY / MIDCPNIFTY futures footprint. Every footprint rule tested so far was rejected or had too few trades. The 37 recorded days are still too few to judge a filter on R51, R72 or Liquidity.</p>
+    <p class="small">R228, 9 Dec 2026. Research only; nothing in the app changes. The chart below is a real footprint built from Dhan's NIFTY futures feed of 16 Nov 2026, 09:21–10:44.</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>93%</b><span>of volume labelled the same by the phone's tick rule and by true bid / ask</span></div>
+    <div class="kpi"><b>0 of 47</b><span>earlier footprint / order-flow tests passed: 38 rejected, 9 too few trades (R77, R164 – R185)</span></div>
+    <div class="kpi"><b>37 days</b><span>recorded on the phone, 13 Oct – 4 Dec, sealed with your passphrase</span></div>
+    <div class="kpi"><b>~250</b><span>trades per arm needed to see a 5-point win-rate lift; about 650 after BH</span></div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>A real footprint: NIFTY futures, 16 Nov, five-minute bars</h2>
+  <p class="small">Each cell is a 5-point price: <span class="s">sell</span> × <span class="b">buy</span> lots (65 units a lot). Shade = net buying or selling at that price. Black outline = the bar's busiest price (POC). Coloured edge = a stacked imbalance (3 prices in a row where one side traded 3× the other diagonally). Underline = the bar's close.</p>
+  <div class="scroll"><div class="fp" id="fp"></div></div>
+  <div class="legend"><span><i style="background:var(--buy)"></i>buyers lifted the ask</span><span><i style="background:var(--sell)"></i>sellers hit the bid</span><span><i style="outline:2px solid var(--ink);outline-offset:-2px"></i>POC</span><span>Bottom strip: cumulative delta (net buying since 09:21), lots</span></div>
+  <p style="margin-top:14px">What it shows. From 09:45 buyers press harder each bar. At 09:50 they take <b>+1,020 lots</b> net, stacked buy imbalances run from 25,350 to 25,360, and cumulative delta peaks at <b>+1,568</b>. Price then stalls: the next bar trades higher but sellers win it (−63). From 10:05 the selling stacks (25,315–25,325), the POC steps down bar after bar, and NIFTY gives back about 120 points by 10:35. That is the textbook "buying climax, then exhaustion" shape. But on these 16 bars a bar's delta called the next bar's direction only <b>7 times in 16</b>: a picture you can explain afterwards is not yet a signal you can trade.</p>
+</div></div>
+
+<div class="band" style="border-top:1px solid var(--rule)"><div class="wrap two">
+  <div>
+    <h2>How to read one</h2>
+    <dl class="reads">
+      <dt>Delta</dt><dd>Buy minus sell volume. Strong delta with price going nowhere means someone is absorbing it.</dd>
+      <dt>POC</dt><dd>The price with the most volume, where the market agreed on value. A POC that steps lower bar after bar shows sellers moving value down.</dd>
+      <dt>Imbalance</dt><dd>Buyers at a price against sellers one tick below (the diagonal). At 3× or more one side is in a hurry.</dd>
+      <dt>Stacked</dt><dd>Three or more imbalances in a row. They often mark where an aggressive move began, and traders treat the zone as support or resistance.</dd>
+      <dt>Absorption</dt><dd>Heavy selling at a low that does not break, or heavy buying at a high that does not lift: passive orders soaking up aggression.</dd>
+      <dt>Exhaustion</dt><dd>Volume dries up at the bar's extreme: no one left to push.</dd>
+      <dt>Unfinished auction</dt><dd>Both sides still trading at the bar's high or low. Traders expect the price to come back.</dd>
+    </dl>
+  </div>
+  <div>
+    <h2>How it is built for Indian index options</h2>
+    <p><b>The index has no volume</b>, so the footprint comes from the near-month futures, or from an option itself. Our arms decide on the index and buy the option, so the futures footprint is the right context.</p>
+    <p><b>No broker says who was the aggressor.</b> Zerodha's and Dhan's streams give last price, last quantity and the top 5 bids and asks. The side is inferred. The <b>quote rule</b> calls a trade at or above the ask a buy and one at or below the bid a sell. The <b>tick rule</b>, used by the app's OrderFlow, calls an up-tick a buy and a down-tick a sell.</p>
+    <div class="meter"><span>by volume</span><div class="track"><i style="width:93%"></i></div><span class="small">93.0% agree</span></div>
+    <div class="meter"><span>by print</span><div class="track"><i style="width:89.1%"></i></div><span class="small">89.1% agree</span></div>
+    <p class="small">2,460 prints, 14,319 lots, 83 minutes. 16.5% of prints traded inside the spread, where only the tick rule can label them. The feed is about one packet a second, so several trades are lumped into one step. Every Indian footprint is an estimate, and a good one.</p>
+  </div>
+</div></div>
+
+<div class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>What has already been tested</h2>
+  <div class="scroll" style="border:0"><table class="stack">
+    <thead><tr><th>Study</th><th>Footprint idea</th><th>Data</th><th>Result</th></tr></thead>
+    <tbody id="tests"></tbody>
+  </table></div>
+</div></div>
+
+<div class="band" style="border-top:1px solid var(--rule)"><div class="wrap two">
+  <div>
+    <h2>Does aggressive buying or selling show direction?</h2>
+    <p>Delta measures exactly that: futures volume that lifted the ask minus volume that hit the bid. The phone's 20 days (R182, about 6,300 minutes per index) answer it at the one-minute scale:</p>
+    <table class="stack"><thead><tr><th>Index futures</th><th>Same minute: delta vs price</th><th>This minute's delta vs next minute's price</th></tr></thead><tbody>
+      <tr><td data-l="Index">NIFTY</td><td data-l="Same minute" class="n">+0.24</td><td data-l="Next minute" class="n">−0.007</td></tr>
+      <tr><td data-l="Index">BANKNIFTY</td><td data-l="Same minute" class="n">+0.28</td><td data-l="Next minute" class="n">−0.028</td></tr>
+      <tr><td data-l="Index">FINNIFTY</td><td data-l="Same minute" class="n">+0.13</td><td data-l="Next minute" class="n">−0.064</td></tr>
+      <tr><td data-l="Index">MIDCPNIFTY</td><td data-l="Same minute" class="n">+0.18</td><td data-l="Next minute" class="n">−0.006</td></tr>
+    </tbody></table>
+    <p style="margin-top:12px">Aggressive buying <b>moves price while it happens</b>, but it <b>does not predict the next minute</b>. Every next-minute correlation is about zero, and none survives correction for the number of tests. On 16 Nov a 5-minute bar's delta called the next bar 7 times in 16. Two questions are still open, and they are what two years of data would answer:</p>
+    <ul style="margin:0;padding-left:20px"><li>Does net buying over 15–30 minutes, or price and cumulative delta pulling apart, lead the move?</li><li>Does net buying that disagrees with an arm's trade mark the arm's losing trades?</li></ul>
+  </div>
+  <div>
+    <h2>How absorption and exhaustion work</h2>
+    <p><b>Absorption:</b> aggressive orders keep hitting a price, but a large passive order soaks them up and price does not move. Look for heavy selling delta at a low that holds: buyers are absorbing. Price "should" have fallen and didn't, so the sellers are trapped and a turn up often follows. The mirror image happens at a high.</p>
+    <p><b>Exhaustion:</b> a move runs out of fuel. Each push to a new high comes with less buying and smaller volume, until the bar's top shows almost no trade. Nobody is left willing to pay up. It differs from absorption, where the pressure stays high but is met.</p>
+    <p><b>Both are reversal reads.</b> They work against our arms' breakouts, so for us they would be skip or exit signals, not entries. The tests so far:</p>
+    <table class="stack"><thead><tr><th>Test</th><th>Trades</th><th>Won</th><th>Net</th></tr></thead><tbody>
+      <tr><td data-l="Test">Absorption, NIFTY, phone holdout (R184)</td><td data-l="Trades" class="n">8</td><td data-l="Won" class="n">25%</td><td data-l="Net" class="n">+₹2,153</td></tr>
+      <tr><td data-l="Test">Exhaustion, NIFTY + BANKNIFTY (R184)</td><td data-l="Trades" class="n">36</td><td data-l="Won" class="n">22%</td><td data-l="Net" class="n">−₹5,800</td></tr>
+      <tr><td data-l="Test">Absorption proxy, NIFTY, 1 year (R185)</td><td data-l="Trades" class="n">451</td><td data-l="Won" class="n">26%</td><td data-l="Net" class="n">−₹50,042</td></tr>
+      <tr><td data-l="Test">Absorption proxy, FINNIFTY (R185)</td><td data-l="Trades" class="n">205</td><td data-l="Won" class="n">41%</td><td data-l="Net" class="n">+₹20,097</td></tr>
+      <tr><td data-l="Test">Exhaustion proxy, 5 indices (R185)</td><td data-l="Trades" class="n">4,412</td><td data-l="Won" class="n">30–38%</td><td data-l="Net" class="n">all lost</td></tr>
+    </tbody></table>
+    <p class="small" style="margin-top:8px">The phone tests had true footprints but only 7 holdout days. The year-long tests used option volume as a stand-in for a footprint. FINNIFTY absorption was the only positive one, and after correcting for the number of tests (q 1.00) it is not real.</p>
+  </div>
+</div></div>
+
+<div class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Where to get two years of order-flow data</h2>
+  <p>A footprint needs every trade (or a snapshot each second) with the price, quantity and the best bid and ask at that moment. Broker history APIs (Kite, Dhan) give only 1-minute candles, which can't do it. The sources:</p>
+  <div class="scroll" style="border:0"><table class="stack">
+    <thead><tr><th>Source</th><th>What it has</th><th>History</th><th>Fit for us</th></tr></thead>
+    <tbody id="sources"></tbody>
+  </table></div>
+  <p style="margin-top:12px"><b>What to ask for:</b> near-month futures of NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY and SENSEX, every trade or a 1-second snapshot, with timestamp (milliseconds), last price, last quantity, cumulative volume and best bid / ask price and quantity, 20 Nov 2024 to today (our arms' rebuilt window) or longer, as CSV or parquet. <b>Ask for one sample day first</b>, for example 16 Nov 2026, so I can check it against the Dhan recording before you pay. Put the files in the Drive data-lake folder and I'll read them from there.</p>
+</div></div>
+
+<div class="band" style="border-top:1px solid var(--rule)"><div class="wrap two">
+  <div>
+    <h2>Is it useful for R51, R72 and Liquidity?</h2>
+    <p>The natural use is a <b>skip filter</b>: skip a CE buy when the futures footprint shows sellers absorbing the breakout (strong selling delta, stacked sell imbalances, POC stepping down), and the mirror image for a PE. It is the same family as the direction filter (R227), which failed on two years of data. Only the footprint's data is new.</p>
+    <p>The obstacle is sample size, not the idea. On the 37 recorded days our arms made roughly these trades on the four indices the phone records:</p>
+    <div id="power"></div>
+    <p class="small">Black = trades on the 37 days so far. Green line = about 245 trades, enough to see a 5-point win-rate lift at all (R164's power sum). Red line = about 650, enough to pass Benjamini–Hochberg as a new idea. At today's pace R51 reaches the first line in about 50 recorded days; Liquidity needs about 93.</p>
+  </div>
+  <div>
+    <h2>What I would do next</h2>
+    <ol>
+      <li><b>Ask TrueData for a quote and one sample day</b> of five-index futures ticks with bid / ask (spec above). Two years would give about 3,000 R51 and 2,300 R72 trades, several times what a fair test needs.</li>
+      <li><b>Keep the phone recording every session.</b> It costs nothing, and the sample grows by about 5 R51 trades, 4 R72 trades and 2.6 Liquidity trades a day.</li>
+      <li><b>Export the 37 sealed days</b> (the app's order-flow export, as on 15 Nov) and place them on Drive. The recordings are sealed with your passphrase, so I cannot open them.</li>
+      <li><b>Pre-register one footprint filter per arm now</b> (R164's E1–E6 are written), so it is fixed before the data is read.</li>
+      <li><b>Read it once</b> when R51 and R72 reach about 250 recorded trades (around mid-January), and Liquidity later. A pass goes in as a shadow switch that only logs "would have skipped".</li>
+    </ol>
+    <p class="small">Not worth doing: building footprints from the Drive lake's 1-minute bars. They carry no bid or ask, so R185's year-long proxy version was a fair test, and all 10 of its rules failed.</p>
+  </div>
+</div></div>
+
+<script>
+{
+const BARS=[{"t":"09:20","l":[[25255,0,8],[25260,31,96],[25265,11,23],[25270,48,41],[25275,115,55],[25280,70,112],[25285,194,64],[25290,9,0],[25295,10,0]],"d":89,"c":89,"p":25285,"sb":[],"ss":[],"o":25279.2},{"t":"09:25","l":[[25230,0,43],[25235,15,88],[25240,48,51],[25245,44,34],[25250,129,95],[25255,14,54],[25260,3,30],[25265,17,65],[25270,11,12],[25275,27,38],[25280,30,0],[25285,1,0]],"d":-171,"c":-82,"p":25250,"sb":[],"ss":[],"o":25260.0},{"t":"09:30","l":[[25255,0,7],[25260,15,4],[25265,37,11],[25270,20,51],[25275,77,65],[25280,97,161],[25285,67,51],[25290,155,1]],"d":117,"c":35,"p":25280,"sb":[],"ss":[],"o":25291.0},{"t":"09:35","l":[[25275,0,25],[25280,3,222],[25285,4,90],[25290,91,42],[25295,340,143],[25300,87,34],[25305,24,0]],"d":-7,"c":28,"p":25295,"sb":[],"ss":[],"o":25305.0},{"t":"09:40","l":[[25295,3,29],[25300,1,50],[25305,47,129],[25310,212,66],[25315,113,46],[25320,105,0]],"d":161,"c":189,"p":25310,"sb":[],"ss":[],"o":25320.4},{"t":"09:45","l":[[25320,16,41],[25325,126,0],[25330,122,99],[25335,193,181],[25340,359,269],[25345,176,90],[25350,47,0]],"d":359,"c":548,"p":25340,"sb":[],"ss":[],"o":25340.0},{"t":"09:50","l":[[25340,9,67],[25345,50,79],[25350,247,151],[25355,589,57],[25360,495,16]],"d":1020,"c":1568,"p":25355,"sb":[[25350,25360]],"ss":[],"o":25361.9},{"t":"09:55","l":[[25345,0,34],[25350,45,61],[25355,29,104],[25360,51,144],[25365,110,7],[25370,52,0]],"d":-63,"c":1505,"p":25360,"sb":[],"ss":[],"o":25350.0},{"t":"10:00","l":[[25325,34,62],[25330,46,167],[25335,191,89],[25340,28,41],[25345,8,2],[25350,7,18],[25355,20,13],[25360,115,0]],"d":57,"c":1562,"p":25335,"sb":[],"ss":[],"o":25337.0},{"t":"10:05","l":[[25310,0,3],[25315,35,235],[25320,20,56],[25325,6,18],[25330,5,29],[25335,21,41],[25340,33,12],[25345,48,6]],"d":-232,"c":1330,"p":25315,"sb":[],"ss":[[25315,25325]],"o":25318.0},{"t":"10:10","l":[[25305,1,102],[25310,6,71],[25315,56,76],[25320,27,34],[25325,48,16],[25330,48,0]],"d":-113,"c":1217,"p":25315,"sb":[],"ss":[],"o":25334.8},{"t":"10:15","l":[[25315,11,26],[25320,2,42],[25325,35,43],[25330,79,10],[25335,22,0]],"d":28,"c":1245,"p":25330,"sb":[],"ss":[],"o":25320.7},{"t":"10:20","l":[[25290,5,76],[25295,15,1],[25300,0,64],[25305,8,59],[25310,28,188],[25315,5,4],[25320,14,20],[25325,3,1],[25335,5,0]],"d":-330,"c":915,"p":25310,"sb":[],"ss":[],"o":25294.7},{"t":"10:25","l":[[25280,0,31],[25285,203,66],[25290,11,65],[25295,49,260],[25300,20,165],[25305,72,10],[25310,25,0],[25315,5,0]],"d":-212,"c":703,"p":25295,"sb":[],"ss":[],"o":25290.0},{"t":"10:30","l":[[25230,0,12],[25235,8,30],[25240,20,36],[25245,44,98],[25250,17,126],[25255,16,38],[25260,48,75],[25265,7,69],[25270,116,37],[25275,14,83],[25280,21,77],[25285,26,0],[25290,1,0]],"d":-343,"c":360,"p":25270,"sb":[],"ss":[],"o":25245.0},{"t":"10:35","l":[[25235,9,75],[25240,26,131],[25245,77,61],[25250,79,72],[25255,64,6],[25260,88,0]],"d":-2,"c":358,"p":25240,"sb":[],"ss":[],"o":25257.0},{"t":"10:40","l":[[25240,0,30],[25245,25,79],[25250,44,92],[25255,45,41],[25260,36,0],[25265,1,0]],"d":-91,"c":267,"p":25250,"sb":[],"ss":[],"o":25263.9}];
+const TESTS=[
+ ["R77","Absorption at a level (proxy, from option 1-min bars)","Lake, Nov 2024 – Oct 2026","Rejected: 328 design trades, 27% won, −₹45,965","rej"],
+ ["R164","Footprint filters on R51 / R72 (E1–E6, X1–X3)","Phone ticks, sealed","Not run: recordings sealed; about 76 – 106 trades per arm, too few","inc"],
+ ["R167","Order-flow filter on R72","Lake + OI + VIX","Rejected: win 45.1% against today's 49.0%","rej"],
+ ["R181 C1 / C2","Absorption at VAL, exhaustion at VAH","Phone footprint, 19 days","Too few: 0 order-flow trades","inc"],
+ ["R181 C3","Stacked imbalance","Phone footprint, 19 days","Rejected: 11 trades, 18% won, −₹6,182","rej"],
+ ["R182 A","Futures delta → next minute's move, 4 indices","Phone 1-second flow, 20 days","Rejected: correlation about 0 (NIFTY −0.007)","rej"],
+ ["R182 B","Delta skip filter on R51 / R72 / Liquidity","Phone paper trades, 20 days","Rejected: 94 / 76 / 9 trades, twin p 0.52 / 0.42 / 0.22","rej"],
+ ["R184","Absorption / exhaustion setups","Phone flow, 7-day holdout","Absorption too few (6 / 8 trades); exhaustion rejected","rej"],
+ ["R185","Absorption / exhaustion proxy, 5 indices","Lake option volume, 1 year","All 10 rejected (best FINNIFTY absorption, p 0.037, q 1.00)","rej"]];
+const prices=[];for(let p=25370;p>=25230;p-=5)prices.push(p);
+const fp=document.getElementById('fp');
+fp.style.gridTemplateColumns=`64px repeat(${BARS.length},minmax(56px,1fr))`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let h='<div class="px"></div>'+BARS.map(b=>`<div class="hd">${esc(b.t)}</div>`).join('');
+const maxv=Math.max(...BARS.flatMap(b=>b.l.map(l=>l[1]+l[2])));
+for(const p of prices){
+  h+=`<div class="px">${p.toLocaleString('en-IN')}</div>`;
+  for(const b of BARS){
+    const l=b.l.find(x=>x[0]===p);
+    if(!l){h+='<div class="c e"></div>';continue;}
+    const [,bu,se]=l,v=bu+se,d=bu-se,a=Math.min(.85,.12+.73*Math.abs(d)/Math.max(1,maxv*.5));
+    const col=d>=0?'var(--buy)':'var(--sell)';
+    const inS=(r)=>r.some(([lo,hi])=>p>=lo&&p<=hi);
+    const cls=['c',p===b.p?'poc':'',inS(b.sb)?'sb':'',inS(b.ss)?'ss':'',(b.o!==null&&p===Math.floor(b.o/5)*5)?'cl':''].join(' ');
+    h+=`<div class="${cls}" style="background:color-mix(in srgb,${col} ${Math.round(a*45)}%,var(--cell))" title="${p}: sell ${se}, buy ${bu} lots"><span class="s">${se}</span><span>×</span><span class="b">${bu}</span></div>`;
+  }
+}
+const cmax=Math.max(...BARS.map(b=>Math.abs(b.c)));
+h+='<div class="px" style="align-self:center">cum Δ</div>'+BARS.map(b=>{const w=Math.max(3,56*Math.abs(b.c)/cmax);return `<div class="dl"><i style="height:${w}px;background:${b.c>=0?'var(--buy)':'var(--sell)'};opacity:.85"></i><span>${b.c>0?'+':''}${b.c.toLocaleString('en-IN')}</span></div>`}).join('');
+fp.innerHTML=h;
+document.getElementById('tests').innerHTML=TESTS.map(t=>`<tr><td data-l="Study" class="tag">${esc(t[0])}</td><td data-l="Idea">${esc(t[1])}</td><td data-l="Data">${esc(t[2])}</td><td data-l="Result" class="${t[4]}">${esc(t[3])}</td></tr>`).join('');
+const SRC=[
+ ["TrueData (authorised NSE vendor)","Tick data as CSV; NIFTY futures ticks from 10 Nov 2018 per their support desk (an old reply: confirm). Whether each tick carries the best bid / ask is not stated: ask.","~8 years","Best first call. Price is given by email only"],
+ ["NSE Data & Analytics (the exchange)","Tick-by-tick order and trade messages: the true aggressor, not an estimate","By request; beyond 6 months needs NSE's approval, and its policy mainly serves new foreign investors","The gold standard; ask whether F&O history is sold, likely costly"],
+ ["Private seller on Zerodha's forum","\"NSE F&O tick + L1 bid / ask, Jan 2021 – Dec 2025\"; vendor unnamed, no price","5 years (claimed)","Only after a sample day and proof it is licensed to resell"],
+ ["Global Datafeeds","Tick backfill of one week only (1-minute history is longer)","1 week","Not enough"],
+ ["TrueData FutPrint, GoCharting, FNOTrader","Footprint charts to look at; FutPrint states one snapshot a second and no export","Varies","For eyes, not for testing"],
+ ["The phone's own recordings","True futures footprint (tick rule), NIFTY / BANKNIFTY / FINNIFTY / MIDCPNIFTY","37 days, growing every session","Free; export the sealed files"]];
+document.getElementById('sources').innerHTML=SRC.map(r=>`<tr><td data-l="Source" class="tag">${esc(r[0])}</td><td data-l="What">${esc(r[1])}</td><td data-l="History">${esc(r[2])}</td><td data-l="Fit">${esc(r[3])}</td></tr>`).join('');
+const P=[["R51",187],["R72",142],["Liquidity",97]],MX=700;
+document.getElementById('power').innerHTML=P.map(([n,v])=>`<div class="meter"><b>${n}</b><div class="track"><i style="width:${100*v/MX}%"></i><u style="left:${100*245/MX}%"></u><s style="left:${100*650/MX}%"></s></div><span class="small">${v} of ~245 / ~650</span></div>`).join('');
+}
+</script>
