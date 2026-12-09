@@ -1,0 +1,35 @@
+id: r232-ai-iron-fly-sale
+title: 'R232 AI-timed iron fly sale: sell the ATM straddle with wings 4 strikes out when R230''s p_big60 is low; target 30 / 50% of credit, stop 0.5 / 1x credit, 15:15'
+family: ml
+date: '2026-12-09'
+doc: research/ai_trader/PREREG_SELL.md
+hypothesis: 'Boss, 9 Dec 2026: "Make it more smart". Pre-registered (PREREG_SELL.md, before any number): R230''s calm forecast (low p_big60) times a
+  hedged straddle sale well enough to net a profit at 2x, where R222''s untimed selling did not.'
+data_version: 'R230 feature store and predictions (~/.cache/iraalgo/ai), Drive lake option minutes, 2023 - 13 Nov 2026'
+period:
+  design: 'walk-forward cell choice: 2024 on 2023, 2025 on 2023-24, 2026 on 2023-25'
+  holdout: '2026: unseen to this rule''s P&L; R230 had read its model scores once (stated)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index state (R230 p_big60 LightGBM); strikes by rule (ATM, wings 4 strikes); exits on minute closes, closed at the next open'
+model_or_rule: 'p_big60 <= the training 10 / 20th pct; 09:30 - 13:30, no expiry day, one per index a day, max 3 a day; 1 lot a leg'
+settings: research/ai_trader/r232sell.py
+prereg: research/ai_trader/PREREG_SELL.md
+variants_tried: 8
+results:
+  summary: 'Few calm signals out of sample and they lost. q0.2 cells: 2024 -Rs 11.3 to -12.1k (60 trades, 18% won), 2025 -34.2 to -38.1k (130, 27%),
+    2026 -30.8 to -38.1k (96, 17%). Chosen q0.1 / k0.5 / l0.5: 2024 -Rs 837 (4 trades), 2025 -Rs 5,148 (28), 2026 +Rs 4,940 (3) at 2x. The model''s
+    calmest scores were rarer in test years than in training, and calm 60-minute windows still did not decay the straddle by 30-50% of the credit
+    before the stop or 15:15 often enough.'
+  costs: 'per leg r220sim fills (sell x FS, buy x FB, half-spread ticks), r206sim dated charges per leg, 1x and 2x'
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'fail: chosen series -Rs 1,043 at 2x over 35 trades (2024-26); every q0.2 cell loses every year'
+  walk_forward: 'fail: chosen cell negative in 2024 and 2025'
+  monte_carlo: 'pass: chance a Rs 50,000 account touches Rs 25,000: 0.02% (35 trades only; an iron fly needs ~Rs 1.5 lakh margin, R222)'
+  permutation: 'fail: day sign-flip p 0.55'
+  overfitting: 'fail: 8 cells, every BH q 1.00'
+  lookahead: 'pass: exits on closes, closed at the next open; R230 features scramble-tested; test_r230.py'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: failed, nothing proposed for the app'
