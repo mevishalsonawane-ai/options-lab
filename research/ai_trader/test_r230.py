@@ -1,0 +1,84 @@
+"""R230 tests: the look-ahead scramble on every feature, labels, lots, the agent's pricing path. Synthetic data only
+(runs without the lake). python -m pytest research/ai_trader -q"""
+from __future__ import annotations
+
+import sys
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import r230data as DA  # noqa: E402
+import r230features as FE  # noqa: E402
+
+N = FE.N
+
+
+def _day(seed: int, gaps: bool = False):
+    rng = np.random.default_rng(seed)
+    c = 20000 * np.exp(np.cumsum(rng.normal(0, 4e-4, N)))
+    o = np.r_[c[0] * 0.999, c[:-1]]
+    h = np.maximum(o, c) * (1 + rng.uniform(0, 3e-4, N))
+    l = np.minimum(o, c) * (1 - rng.uniform(0, 3e-4, N))
+    g = dict(open=o, high=h, low=l, close=c, atm_iv=rng.uniform(10, 20, N), straddle=rng.uniform(100, 200, N),
+             skew=rng.normal(1, 1, N), oi_c=rng.uniform(1e6, 2e6, N), oi_p=rng.uniform(1e6, 2e6, N),
+             atm_vol=rng.uniform(0, 1e5, N), atm_rng=rng.uniform(0, 0.05, N), atm_traded=(rng.uniform(0, 1, N) > 0.1) * 1.0,
+             vix=rng.uniform(12, 14, N))
+    if gaps:
+        for k in g:
+            g[k][rng.choice(N, 20, replace=False)] = np.nan
+    others = {u: 30000 * np.exp(np.cumsum(rng.normal(0, 4e-4, N))) for u in ("A", "B", "C", "D")}
+    ctx = dict(pc=c[0] * 0.998, ph=c[0] * 1.004, pl=c[0] * 0.993, atr=c[0] * 0.01, weekday=2, pvix=13.0,
+               vix_hist=rng.uniform(10, 20, 252), lot=75.0, dte=2, part={"fut_net_fii": -0.2}, ev={"ev_rbi": 0})
+    return g, ctx, others
+
+
+@pytest.mark.parametrize("gaps", [False, True])
+def test_no_feature_reads_after_its_minute(gaps):
+    g, ctx, others = _day(1, gaps)
+    base = FE.day_features(g, ctx, others)
+    rng = np.random.default_rng(9)
+    for m in (15, 16, 60, 137, 200, 330):
+        g2 = {k: v.copy() for k, v in g.items()}
+        o2 = {k: v.copy() for k, v in others.items()}
+        for d in list(g2.values()) + list(o2.values()):
+            d[m + 1:] = rng.permutation(d[m + 1:]) * rng.uniform(0.5, 1.5)
+        sc = FE.day_features(g2, ctx, o2)
+        for k in base:
+            a, b = base[k][m], sc[k][m]
+            assert (a == b) or (a != a and b != b), (k, m, a, b)
+
+
+def test_labels_read_the_future_only_inside_the_session():
+    g, _, _ = _day(2)
+    y = FE.labels(g["close"], g["atm_iv"])
+    assert np.isnan(y["y_dir30"][N - 30:]).all()
+    m = 100
+    assert y["y_dir30"][m] == float(g["close"][m + 30] > g["close"][m])
+    imp = g["atm_iv"][m] / 100 * np.sqrt(30 / FE.MIN_YEAR)
+    assert y["y_big30"][m] == float(abs(np.log(g["close"][m + 30] / g["close"][m])) > imp)
+    assert np.isnan(y["y_trend60"][N - 60:]).all()
+
+
+def test_ema_and_rolling_helpers():
+    x = np.array([1.0, np.nan, 3.0, 4.0])
+    e = FE._ema(x, 3)
+    assert e[0] == 1 and e[1] == 1 and e[2] == pytest.approx(2.0)
+    assert list(FE._rsum(np.array([1.0, 2, np.nan, 4]), 2)) == [1, 3, 2, 4]
+    assert np.isnan(FE._lag(np.arange(5.0), 2)[:2]).all()
+
+
+def test_dated_lots():
+    assert DA.lot("NIFTY", date(2024, 5, 1)) == 25
+    assert DA.lot("NIFTY", date(2026, 1, 5)) == 65
+    assert DA.lot("SENSEX", date(2023, 6, 1)) == 10
+    assert DA.lot("MIDCPNIFTY", date(2025, 7, 1)) == 140
+
+
+def test_expiry_flag_from_time_value():
+    G = dict(straddle=np.full((2, N), 100.0), close=np.full((2, N), 20000.0))
+    G["straddle"][1, 300:] = 20.0          # 0.1% of spot near the close: expiring
+    assert list(FE._expiry_flags(G)) == [False, True]

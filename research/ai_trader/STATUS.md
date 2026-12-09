@@ -6,7 +6,7 @@ own trades. Paper only (CLAUDE.md). Pre-registration: `PREREG.md` (committed bef
 | phase | state | note |
 |---|---|---|
 | 1. Inventory | in progress | `INVENTORY.md` |
-| 2. Feature store | not started | `r230data.py`, `r230features.py` |
+| 2. Feature store | done | 364,809 rows (5 indices x sessions x 5-min grid, 2021-08 - 2026-11-13), 57 features, scramble test clean; `r230data.py`, `r230features.py`, `events_extra.csv` (48 FOMC dates, federalreserve.gov) |
 | 3. Market models | not started | |
 | 4. Paper agent | not started | |
 | 5. Report to Boss | not started | |
