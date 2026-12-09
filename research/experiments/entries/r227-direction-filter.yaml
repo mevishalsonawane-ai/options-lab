@@ -53,4 +53,8 @@ validation:
   survivorship: 'n/a: index options'
   paper_forward: 'n/a: nothing passed; no shadow switch is proposed'
 notes: 'Research only. Liquidity with Trend Surfers AGREE is the one lead (half the drawdown, a third of the ruin, more net), but it misses the
-  luck bar after BH, one period and its neighbours, and it was chosen on overlapping years; reported as a fail, not re-tuned.'
+  luck bar after BH, one period and its neighbours, and it was chosen on overlapping years; reported as a fail, not re-tuned.
+  Win-rate view (Boss, 9 Dec: accuracy over amount; after the results, r227winrate.py -> results/winrate.json): base win at 2x R51 62.1%,
+  R72 64.0%, Liquidity 48.0%. No filter lifts it reliably: lowest BH q 0.22 over the 54 (2,000 random-skip twins). Largest lifts:
+  Liquidity LUBE s2 AGREE 56.0% on 216 of 1,296 trades (p 0.004, q 0.22; P2 43.8% vs 48.3%); R51 Trend Surfers AGREE 63.6% on 1,067
+  (+1.5 points, above the base in every period, p 0.10); R72 Trend Surfers AGREE 65.2% on 888 (P1 and P3 below the base).'
