@@ -328,3 +328,20 @@ def test_network_shapes_and_causal_blocks():
     h2 = net.tcn(net.inp(seq2))
     assert torch.allclose(h1[:, :, :60], h2[:, :, :60], atol=1e-6)
     assert sum(1 for m in net.modules() if isinstance(m, (torch.nn.Conv1d, torch.nn.Linear))) >= 16
+
+
+# ------------------------------------------------------------------------------------------------ R239 point scalp
+def test_point_scalp_target_stop_and_cap():
+    import r239pts as PT
+    C = np.vstack([np.full(N, 200.0)] * 4 + [np.full(N, 1e6)])
+    C[1, 14] = 206.0                                   # high reaches +5 points at minute 14
+    t = PT.pts_trade(C.copy(), 10, 360, 5, 5, 75.0, "1x")
+    assert t[3] == 14 and t[4] == 3 and t[1] == pytest.approx(205.0)          # target fills at its level
+    C2 = C.copy()
+    C2[2, 12] = 194.0                                  # low takes the 5-point stop first
+    t = PT.pts_trade(C2, 10, 360, 5, 5, 75.0, "1x")
+    assert t[3] == 12 and t[4] == 1 and t[1] < 195.0                          # stop sells below its level (slippage)
+    C3 = np.vstack([np.full(N, 200.0)] * 4 + [np.full(N, 1e6)])
+    t = PT.pts_trade(C3, 10, 360, 10, 10, 75.0, "1x")
+    assert t[3] == 10 + PT.HOLD and t[4] == 5                                 # nothing hit: out after 15 minutes
+    assert PT.pts_trade(C3, 352, 350, 10, 10, 75.0, "1x") is None             # no room before the square-off
