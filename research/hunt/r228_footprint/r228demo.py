@@ -63,6 +63,26 @@ def main():
                     tick_unlabelled=float((t == 0).mean())),
         bars=bars, ohlc_1m=[[str(i.strftime("%H:%M")), *map(float, r)] for i, r in ohlc.iterrows()],
         delta_next_bar=dict(n=len(nxt), hit=float(np.mean(nxt)) if nxt else None))
+    # Boss, 9 Dec: "The footprint and orderflow should be checked on 1min candle": the same on 1-minute bars, both labels
+    res["minute"] = {}
+    closes1 = f.set_index("recv").ltp.resample("1min").last()
+    for name, lab in (("quote", q), ("tick", t)):
+        s1 = F.bar_summary(F.footprint(tr, lab, "1min", STEP))
+        s1["close"] = s1.bar.map(closes1)
+        out = {}
+        for h in (1, 5, 15):
+            fwd = s1.close.shift(-h) - s1.close
+            m = fwd.notna() & (fwd != 0) & (s1.delta != 0)
+            out[f"next_{h}"] = dict(n=int(m.sum()), hit=float((np.sign(s1.delta[m]) == np.sign(fwd[m])).mean()),
+                                    rho=float(np.corrcoef(s1.delta[m], fwd[m])[0, 1]))
+        r1 = s1.close.diff()
+        m = r1.notna()
+        out["same_minute_rho"] = float(np.corrcoef(s1.delta[m], r1[m])[0, 1])
+        out["bars"] = int(len(s1))
+        if name == "quote":
+            out["series"] = [[pd.Timestamp(b).strftime("%H:%M"), round(float(c), 1), int(dl / 65), int(cd / 65)]
+                             for b, c, dl, cd in zip(s1.bar, s1.close, s1.delta, s1.cum_delta)]
+        res["minute"][name] = out
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, indent=1))
     print(json.dumps({k: v for k, v in res.items() if k not in ("bars", "ohlc_1m")}, indent=1))

@@ -1,5 +1,5 @@
 <title>Footprint Charts Study</title>
-<meta name="claude:search" content="A research report on footprint (order-flow) charts for an index options trading app. It explains how a footprint splits each bar's volume by price into buyer- and seller-initiated trades, shows a real NIFTY futures footprint grid with delta, POC and stacked imbalances, and summarises past tests and whether footprints can help the app's strategies. Also called an order-flow or bid-ask volume chart.">
+<meta name="claude:search" content="A research report on footprint (order-flow) charts for an index options trading app. It explains how a footprint splits each bar's volume by price into buyer- and seller-initiated trades, shows a real NIFTY futures footprint grid with delta, POC and stacked imbalances, a 1-minute price and delta chart, and summarises past tests and whether footprints can help the app's strategies. Also called an order-flow or bid-ask volume chart.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -53,6 +53,10 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--buy)}
 .track s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--sell)}
 .small{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:12px Manrope,system-ui,sans-serif;fill:var(--mute)}
+.mgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.mgrid{grid-template-columns:minmax(0,1fr)}}
 ol{padding-left:20px;margin:0}ol li{margin-bottom:8px;max-width:68ch}
 @media(max-width:820px){.top,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute)}.meter{grid-template-columns:80px minmax(0,1fr);}.meter .small{grid-column:1/-1}}
@@ -78,6 +82,18 @@ ol{padding-left:20px;margin:0}ol li{margin-bottom:8px;max-width:68ch}
   <div class="scroll"><div class="fp" id="fp"></div></div>
   <div class="legend"><span><i style="background:var(--buy)"></i>buyers lifted the ask</span><span><i style="background:var(--sell)"></i>sellers hit the bid</span><span><i style="outline:2px solid var(--ink);outline-offset:-2px"></i>POC</span><span>Bottom strip: cumulative delta (net buying since 09:21), lots</span></div>
   <p style="margin-top:14px">What it shows. From 09:45 buyers press harder each bar. At 09:50 they take <b>+1,020 lots</b> net, stacked buy imbalances run from 25,350 to 25,360, and cumulative delta peaks at <b>+1,568</b>. Price then stalls: the next bar trades higher but sellers win it (−63). From 10:05 the selling stacks (25,315–25,325), the POC steps down bar after bar, and NIFTY gives back about 120 points by 10:35. That is the textbook "buying climax, then exhaustion" shape. But on these 16 bars a bar's delta called the next bar's direction only <b>7 times in 16</b>: a picture you can explain afterwards is not yet a signal you can trade.</p>
+</div></div>
+
+<div class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>The same footprint on 1-minute candles: net buying moves price now, not next</h2>
+  <div class="mgrid">
+    <div><div class="fig" id="mfig"></div><p class="small">NIFTY futures, 16 Nov 09:21–10:44, 84 one-minute candles. Top: close. Bottom: each minute's net aggressive buying (<span class="b">buy</span> − <span class="s">sell</span>) in lots, sides from bid / ask.</p></div>
+    <div>
+      <table><thead><tr><th>1-minute delta vs</th><th style="text-align:right">Called it</th><th style="text-align:right">Corr.</th></tr></thead><tbody id="mstats"></tbody></table>
+      <p style="margin-top:12px">On 1-minute candles, net buying and price in the <b>same minute</b> go together strongly (0.49). The <b>next</b> minute, 5 minutes and 15 minutes are a coin toss, about 46–58%. The 15-minute figure overlaps itself and comes from one morning, so it means nothing yet. This matches the phone's 20 days (R182: next-minute correlation about 0 on all four indices). With the tick rule instead of bid / ask the picture is the same (42 / 44 / 46%).</p>
+      <p class="small">Every test from here on uses 1-minute candles, as you asked: the arms decide on 1-minute and 5-minute index bars, and the phone already stores a 1-minute footprint.</p>
+    </div>
+  </div>
 </div></div>
 
 <div class="band" style="border-top:1px solid var(--rule)"><div class="wrap two">
@@ -216,5 +232,22 @@ const SRC=[
 document.getElementById('sources').innerHTML=SRC.map(r=>`<tr><td data-l="Source" class="tag">${esc(r[0])}</td><td data-l="What">${esc(r[1])}</td><td data-l="History">${esc(r[2])}</td><td data-l="Fit">${esc(r[3])}</td></tr>`).join('');
 const P=[["R51",187],["R72",142],["Liquidity",97]],MX=700;
 document.getElementById('power').innerHTML=P.map(([n,v])=>`<div class="meter"><b>${n}</b><div class="track"><i style="width:${100*v/MX}%"></i><u style="left:${100*245/MX}%"></u><s style="left:${100*650/MX}%"></s></div><span class="small">${v} of ~245 / ~650</span></div>`).join('');
+const MIN=[["09:21",25286.3,58,58],["09:22",25270.0,-102,-44],["09:23",25278.0,116,72],["09:24",25279.2,17,89],["09:25",25280.0,6,95],["09:26",25251.3,-83,12],["09:27",25253.3,25,37],["09:28",25236.2,-110,-73],["09:29",25260.0,-9,-82],["09:30",25278.0,52,-30],["09:31",25267.0,44,14],["09:32",25279.7,35,49],["09:33",25280.0,-15,34],["09:34",25291.0,1,35],["09:35",25278.4,-79,-44],["09:36",25290.0,-78,-122],["09:37",25283.0,-99,-221],["09:38",25295.0,187,-34],["09:39",25305.0,62,28],["09:40",25310.0,162,190],["09:41",25311.0,-34,156],["09:42",25304.6,-11,145],["09:43",25299.6,-65,80],["09:44",25320.4,109,189],["09:45",25339.0,255,444],["09:46",25340.1,119,563],["09:47",25339.5,-43,520],["09:48",25345.1,-1,519],["09:49",25340.0,29,548],["09:50",25355.0,393,941],["09:51",25350.1,173,1114],["09:52",25355.0,-23,1091],["09:53",25355.0,215,1306],["09:54",25361.9,262,1568],["09:55",25360.9,-8,1560],["09:56",25355.0,-6,1554],["09:57",25360.0,-27,1527],["09:58",25361.8,30,1557],["09:59",25350.0,-52,1505],["10:00",25340.6,68,1573],["10:01",25332.8,-45,1528],["10:02",25325.0,-68,1460],["10:03",25334.1,36,1496],["10:04",25337.0,66,1562],["10:05",25338.6,41,1603],["10:06",25348.5,13,1616],["10:07",25335.0,-29,1587],["10:08",25320.0,-118,1469],["10:09",25318.0,-139,1330],["10:10",25324.3,-11,1319],["10:11",25314.9,-86,1233],["10:12",25322.3,28,1261],["10:13",25319.6,-53,1208],["10:14",25334.8,9,1217],["10:15",25330.0,-1,1216],["10:16",25327.0,-10,1206],["10:17",25328.0,2,1208],["10:18",25325.0,64,1272],["10:19",25320.7,-27,1245],["10:20",25315.0,-8,1237],["10:21",25311.7,-48,1189],["10:22",25313.2,-109,1080],["10:23",25314.8,-48,1032],["10:24",25294.7,-117,915],["10:25",25318.6,-106,809],["10:26",25300.5,-27,782],["10:27",25305.0,-105,677],["10:28",25293.0,-57,620],["10:29",25290.0,83,703],["10:30",25275.1,-106,597],["10:31",25275.0,33,630],["10:32",25275.0,-63,567],["10:33",25250.0,-124,443],["10:34",25245.0,-83,360],["10:35",25260.0,70,430],["10:36",25239.0,-102,328],["10:37",25245.0,11,339],["10:38",25257.8,24,363],["10:39",25257.0,-5,358],["10:40",25250.0,-68,290],["10:41",25250.4,-9,281],["10:42",25245.0,-23,258],["10:43",25250.5,19,277],["10:44",25263.9,-10,267]];
+const ST=[["Same minute's move","—",0.487],["Next minute",48.1,-0.070],["Next 5 minutes",46.2,-0.018],["Next 15 minutes",58.0,0.041]];
+document.getElementById('mstats').innerHTML=ST.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]==="—"?"—":r[1].toFixed(1)+'%'}</td><td class="n">${(r[2]>0?'+':'')+r[2].toFixed(2)}</td></tr>`).join('');
+const mf=document.getElementById('mfig');
+const mdraw=()=>{const W=mf.clientWidth,H=mf.clientHeight,L=52,R=12,T=10,mid=Math.round(H*0.62),B=22;
+ const px=MIN.map(m=>m[1]),lo=Math.min(...px),hi=Math.max(...px),dm=Math.max(...MIN.map(m=>Math.abs(m[2])));
+ const x=i=>L+(W-L-R)*i/(MIN.length-1),y=v=>T+(mid-T-14)*(hi-v)/(hi-lo),zb=mid+(H-B-mid)/2,yd=v=>zb-(H-B-mid)/2*v/dm;
+ const bw=Math.max(1.5,(W-L-R)/MIN.length-1.5);
+ let g='';
+ for(const v of [lo,(lo+hi)/2,hi]){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${Math.round(v).toLocaleString('en-IN')}</text>`}
+ g+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${MIN.map((m,i)=>x(i)+','+y(m[1])).join(' ')}"/>`;
+ g+=`<line x1="${L}" x2="${W-R}" y1="${zb}" y2="${zb}" stroke="var(--rule)"/><text x="${L-6}" y="${zb+4}" text-anchor="end">0</text><text x="${L-6}" y="${yd(dm)+10}" text-anchor="end">+${dm}</text>`;
+ MIN.forEach((m,i)=>{const v=m[2],y0=yd(Math.max(v,0)),h=Math.abs(yd(v)-zb);g+=`<rect x="${x(i)-bw/2}" y="${v>=0?y0:zb}" width="${bw}" height="${Math.max(1,h)}" fill="${v>=0?'var(--buy)':'var(--sell)'}"/>`});
+ const step=W<520?20:10;MIN.forEach((m,i)=>{if(i%step===0)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${m[0]}</text>`});
+ const pk=MIN.reduce((a,m,i)=>m[2]>MIN[a][2]?i:a,0);g+=`<text x="${Math.min(x(pk)+8,W-150)}" y="${yd(MIN[pk][2])+4}">${MIN[pk][0]}: +${MIN[pk][2]} lots</text>`;
+ mf.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="NIFTY futures 1-minute close and net buying">${g}</svg>`};
+const mro=new ResizeObserver(mdraw);mro.observe(mf);
 }
 </script>
