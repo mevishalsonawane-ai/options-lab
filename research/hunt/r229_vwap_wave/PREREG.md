@@ -100,3 +100,9 @@ Survivorship: not applicable (two indices). Paper / forward: a pass would go to 
 
 No holdout is untouched: 2021 - 26 were read by R218 - R228. The guards against luck are BH, every-year profit and the
 walk-forward. A fail is reported as a fail.
+
+## Amendment A (9 Dec 2026, before any signal on real data; found by the unit tests)
+
+A setup whose entry close is already at or beyond its target (for example, a fade bar that touches L but closes above V)
+is not traded: the target would be met on the next minute, with nothing to gain. This applies to setups 2, 3 and 4, which
+have targets. Setup 1 has none.
