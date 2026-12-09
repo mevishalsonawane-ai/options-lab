@@ -1,0 +1,35 @@
+id: r231-ai-straddle-scalp
+title: 'R231 AI scalp: buy the ATM straddle when R230''s p_big15 is high, small target (3 / 5 / 8%), stop 10 / 20%, 15-minute hold'
+family: ml
+date: '2026-12-09'
+doc: research/ai_trader/PREREG_SCALP.md
+hypothesis: 'Boss, 9 Dec 2026: "create a scalping using the AI ... profitable, high win rate". Pre-registered (PREREG_SCALP.md, committed before any
+  number): a direction-free straddle bought when the AI expects a move beyond implied, with a small target, wins often and nets a profit at 2x.'
+data_version: 'R230 feature store and predictions (~/.cache/iraalgo/ai), Drive lake option minutes, 2023 - 13 Nov 2026'
+period:
+  design: 'walk-forward cell choice: 2024 on 2023, 2025 on 2023-24, 2026 on 2023-25'
+  holdout: '2026 (1 Jan - 13 Nov): unseen to this rule''s P&L; R230 had read its model scores once (stated)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index state (R230 p_big15 LightGBM); the ATM straddle bought by the strike rule; exits on minute closes, sold at the next open'
+model_or_rule: 'p_big15 >= training 80 / 90th pct; target 3 / 5 / 8% of the straddle; stop 10 / 20%; out after 15 minutes; 1 lot a leg; max 5 a day'
+settings: research/ai_trader/r231scalp.py
+prereg: research/ai_trader/PREREG_SCALP.md
+variants_tried: 12
+results:
+  summary: 'Every one of the 12 cells lost in every year at 2x (2023 -Rs 1.63 to -1.91 lakh, 2024 -1.72 to -2.13, 2025 -2.96 to -3.17, 2026 -2.24 to
+    -2.37 lakh; ~1,030 - 1,230 trades a year); win rate 19 - 34%, far below the 60% bar. Chosen cell q0.9 / t5% / s10%: 2024 -Rs 1,77,854 (1,065
+    trades, 28.9% won), 2025 -Rs 3,04,323 (1,099, 29.6%), 2026 -Rs 2,37,302 (1,032, 30.9%). Two legs pay two spreads and two sets of charges; a
+    5% move of the whole straddle inside 15 minutes is rare even when the index moves more than implied.'
+  costs: 'r220sim fills per leg (next open x FB plus half-spread ticks), r206sim dated charges per leg, 1x and 2x'
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'fail: loses at 1x and 2x every year (chosen 2024-26: -Rs 5.90 lakh at 1x, -Rs 7.19 lakh at 2x)'
+  walk_forward: 'fail: chosen cell negative in 2024, 2025 and 2026'
+  monte_carlo: 'fail: chance a Rs 50,000 account touches Rs 25,000: 100%'
+  permutation: 'fail: day sign-flip p 1.00; twins not run (a loss cannot show an edge)'
+  overfitting: 'fail: 12 cells, every BH q 1.00, every neighbour loses'
+  lookahead: 'pass: exits judged on closes, sold at the next open; signal from R230''s scramble-tested features; test_r230.py'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: failed, nothing proposed for the app'
