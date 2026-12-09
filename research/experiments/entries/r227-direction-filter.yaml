@@ -1,0 +1,60 @@
+id: r227-direction-filter
+title: 'R227: a direction filter from R226''s best direction-finders (Trend Surfers, Adaptive Hull, LUBE; agree / not-opposed) on R51, R72 and Liquidity 15+5'
+family: outside-strategies
+date: '2026-12-09'
+doc: research/hunt/r227_direction_filter/PREREG.md
+hypothesis: 'Boss, 9 Dec 2026: "Can we use that in our strategies?" then "Yes". Skipping an arm''s trade when a strategy that calls index direction
+  better than chance (R226 direction check) is not on the trade''s side makes the arm earn more, in every period, more than random skips of the same
+  count.'
+data_version: 'Boss''s IraAlgo Drive lake, 2024 - 13 Nov 2026, five indices and INDIA VIX, joined by r195data.py, R186 clean day stores (gap-build:
+  NIFTY 492 option days from 21 Nov 2024), all outside git; PyneCore 6.12.1 runs of the filter strategies (R226''s for NIFTY / SENSEX, new for
+  BANKNIFTY / FINNIFTY / MIDCPNIFTY from bars built by r226data from the same lake)'
+period:
+  design: 'none fitted: the filter strategies were chosen by R226''s direction check on NIFTY / SENSEX 2021 - 2026, which includes this window
+    (stated in PREREG); each period below judges the same fixed rule'
+  holdout: 'none: P1 20 Nov 2024 - 30 Jun 2025, P2 1 Jul 2025 - 28 Feb 2026, P3 1 Mar - 13 Nov 2026 are all in the window R226 read; 2021 - 24 not run
+    (the arms'' 2021 - 24 stores are not in this container)'
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index. The arms'' own index entries; the filter is the PyneCore position (long / short / flat) of Trend Surfers - Breakout
+  (s2, 5 min), 72s Adaptive Hull (s1, 15 min) or LUBE (s0, 5 min) on the same index at the arm''s decision minute (er_sig - 1, Amendment A), from
+  decisions at or before that minute only'
+model_or_rule: 'AGREE: take a CE only when the filter is long, a PE only when short. NOTOPP: skip only when the filter holds the opposite side. Skips
+  never re-walk (the app''s skip rule). 3 strategies x 3 settings x 2 rules x 3 arms = 54 tests in one BH pass (18 primary)'
+settings: research/hunt/r227_direction_filter/PREREG.md (Amendment A before any filtered number)
+prereg: research/hunt/r227_direction_filter/PREREG.md
+variants_tried: 54
+results:
+  summary: 'No filter passes; nothing changes in the app. Base (R224 parity exact, 2x, 1 lot): R51 3,014 trades +Rs 1,11,318, R72 2,315 +Rs 2,72,043,
+    Liquidity 1,296 +Rs 1,43,311. Every primary filter either earns less than the base or fails a period, its neighbours or luck; lowest q 0.108.
+    R51: the best, Adaptive Hull NOTOPP, +Rs 1,33,015 (2,688 trades), but P1 -51,440 and twin p 0.11. R72: every primary filter earns less than the base (best LUBE NOTOPP +2,66,062; one
+    neighbour, LUBE s2 NOTOPP, +2,97,260, twin p 0.007, q 0.189); the skipped trades were winners (e.g. Trend Surfers AGREE skipped 1,427 trades that made +1,07,277).
+    The closest: Trend Surfers AGREE on Liquidity: 625 of 1,296 trades kept, +Rs 1,78,930 (1x +2,36,285), 50.2% won, max drawdown Rs 33,052
+    (base 66,469), ruin 8.7% (base 28.8%); the 671 skipped trades lost Rs 35,620 (45.9% won); random-skip twin p 0.002, but BH q 0.108 (bar 0.10),
+    day sign-flip p 0.19, P2 +55,669 below the base''s +67,097, and both neighbours below the base (s0 +1,33,144, s1 +1,38,625).'
+  costs: R186 SLIP2 (2x) primary and SLIP1 (1x), dated charges, whole lots, through R224's rebuild
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'fail: no primary filter keeps at least the base''s 2x net in P1, P2 and P3 with each above 0 (Liquidity Trend Surfers AGREE misses P2)'
+  walk_forward: 'fail: periods judged as above; the filters were chosen on years that include this window and 2021 - 24 was not run'
+  monte_carlo: 'pass: Rs 50,000 ruin not above the base for 15 of 18 primary filters (Liquidity Trend Surfers AGREE 8.7% vs 28.8%); not a pass on its own'
+  permutation: 'fail: 1,000 random-skip twins; 7 of 54 tests p < 0.05 (one primary: Liquidity Trend Surfers AGREE, p 0.002); after BH the
+    lowest q is 0.108 (that one), the next 0.189'
+  overfitting: 'fail: 54 tests in one BH pass, none q < 0.10; neighbours (other settings, same rule) below the base for every primary filter except R51''s two NOTOPP filters (Trend Surfers,
+    Adaptive Hull), which fail other tests'
+  lookahead: 'pass: the state reads decisions at or before er_sig - 1 (Amendment A, found by the code''s assertion before any number); unit tests with a
+    planted later decision (test_r227.py); R226''s scramble clean for the three strategies'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: nothing passed; no shadow switch is proposed'
+notes: 'Research only. Liquidity with Trend Surfers AGREE is the one lead (half the drawdown, a third of the ruin, more net), but it misses the
+  luck bar after BH, one period and its neighbours, and it was chosen on overlapping years; reported as a fail, not re-tuned.
+  Win-rate view (Boss, 9 Dec: accuracy over amount; after the results, r227winrate.py -> results/winrate.json): base win at 2x R51 62.1%,
+  R72 64.0%, Liquidity 48.0%. No filter lifts it reliably: lowest BH q 0.22 over the 54 (2,000 random-skip twins). Largest lifts:
+  Liquidity LUBE s2 AGREE 56.0% on 216 of 1,296 trades (p 0.004, q 0.22; P2 43.8% vs 48.3%); R51 Trend Surfers AGREE 63.6% on 1,067
+  (+1.5 points, above the base in every period, p 0.10); R72 Trend Surfers AGREE 65.2% on 888 (P1 and P3 below the base).'

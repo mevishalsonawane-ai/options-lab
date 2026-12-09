@@ -504,3 +504,20 @@ def test_lookahead_gate_needs_entries_checked():
     assert not ST.lookahead_ok(ok, dict(clean=False, entries_checked=5))
     assert not ST.lookahead_ok(ok, dict(clean=None))
     assert not ST.lookahead_ok()
+
+
+def test_direction_score_hit_expected_and_day_edge():
+    import r226direction as DR
+    C = np.array([[100.0, 101, 99, np.nan, 100]])
+    assert DR.score(C, 0, 0, 1, 1, (0.6, 0.4)) == (1.0, 0.6)     # long, went up
+    assert DR.score(C, 0, 1, -1, 1, (0.6, 0.4)) == (1.0, 0.4)    # short, went down
+    assert DR.score(C, 0, 0, -1, 4, (0.6, 0.4)) == (0.0, 0.4)    # unchanged close is a miss
+    assert DR.score(C, 0, 2, 1, 1, (0.6, 0.4)) is None           # missing close
+    assert DR.score(C, 0, 1, 1, 4, (0.6, 0.4)) is None           # leaves the day
+
+
+def test_direction_base_rates_remove_drift():
+    import r226direction as DR
+    C = np.array([[1.0, 2, 3, 4], [4.0, 3, 2, 1]])
+    r = DR.base_rates(C, np.array([2025, 2026]), 1)
+    assert r[2025] == (1.0, 0.0) and r[2026] == (0.0, 1.0)

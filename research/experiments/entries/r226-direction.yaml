@@ -1,0 +1,51 @@
+id: r226-direction
+title: 'R226 direction check: which of the 449 PyneCore strategies calls NIFTY / SENSEX direction best 15 / 30 / 60 minutes ahead, net of market drift'
+family: outside-strategies
+date: '2026-12-09'
+doc: research/hunt/r226_pynecore/r226direction.py
+hypothesis: 'Boss, 9 Dec 2026: "From 449 strategies, which strategy finds most correct direction". Exploratory, after R226''s results (not pre-registered;
+  stated): some strategies'' signals call the index''s move over the next 15 / 30 / 60 minutes better than the market''s own up / down rate.'
+data_version: 'R226''s PyneCore runs (~/.cache/iraalgo/r226, outside git) and its NIFTY / SENSEX 1-minute index from Boss''s IraAlgo Drive lake, 2 Aug 2021 -
+  13 Nov 2026 (SENSEX from 15 May 2023 for options, index throughout)'
+period:
+  design: 'none: one fixed measure over the whole span; every cell reported'
+  holdout: 'none: R226 had already read every year (stated); the guard is BH over all 5,610 cells, then year-by-year and per-index consistency'
+instruments:
+- NIFTY
+- SENSEX
+features:
+- 'signal source: the index. Each PyneCore entry mapped to its decision minute exactly as R226 (r226study.map_trades, Amendment G); hit = the index
+  close H minutes later (same day) beyond the decision minute''s close in the signal''s direction; expected = the share of all minutes of that index
+  and year that moved that way over H (removes drift); edge = hit - expected. No option price is read'
+model_or_rule: 'every strategy x setting s0 / s1 / s2 x chart 5 / 15 min x H 15 / 30 / 60 = 6,297 cells; 5,610 with at least 100 entries tested'
+settings: research/hunt/r226_pynecore/r226direction.py and r226direction_years.py
+prereg: null
+variants_tried: 5610
+results:
+  summary: 'Direction can be called a little better than chance; it does not make money as option buys. 376 of 5,610 cells have BH q < 0.10
+    (day sign-flip p; drift-neutral for each index-year, not for time of day, so entries bunched at
+    particular times may carry some intraday seasonality; 395 tested cells repeat another exactly, which only makes BH stricter). Hit rates over all tested cells: median 50.4%, edge median +0.2 points. Best with at least 300 signals,
+    profitable direction every year 2021 - 26 and on both indices: LUBE (s0, 5 min, next 60 min) 325 signals, 61.2% right vs 50.1% expected (+11.1);
+    Golden Trident VWAP (s2, 15 min, 30 min; longs only) 306, 60.8% vs 51.1%; Supertrend advance (s2, 15 min, 30 min) 311, 59.5% vs 50.1%;
+    Trend Surfers premium breakout (s2, 15 min, 60 min) 353, 59.2% vs 50.0%. Largest samples: Maximized Scalping On Trend (s1, 5 min, 30 min; longs
+    only) 3,345 signals, 58.2% vs 51.1%, +7.1, every year +4.4 to +9.9; Trend Surfers Breakout (s2, 5 min, 60 min) 1,024, 56.8% vs 50.2%, every year;
+    Turtle Donchian / ATR (s2, 15 min, 15 min; longs only) 718, 58.5% vs 51.0%, every year. As 1-lot option buys (R226, 2x, the best of each cell''s
+    18 strike / exit variants): LUBE +Rs 57,865 (168 trades, 4 of 6 years), Golden Trident +15,109, Supertrend advance +3,162, Trend Surfers
+    premium +26,292, Maximized Scalping -18,003 (1,000 trades), Turtle +6,044 (2 of 6 years), Trend Surfers Breakout +12,975 (2 of 6); every BH q
+    1.00. A 6 - 11 point direction edge over 30 - 60 minutes is smaller than an ATM / 1-ITM option''s spread, charges and time decay.'
+  costs: 'not priced here (index direction only); the option-buy results above are R226''s, 2x SLIP2 with dated charges'
+holdout_read: null
+verdict: inconclusive
+validation:
+  costs: 'n/a: index direction only; the same strategies as option buys are in r226-pynecore (all fail)'
+  walk_forward: 'fail: not run (no tuning to walk); year-by-year edge reported instead: 16 of the 30 leading strategies positive every year they traded'
+  monte_carlo: 'n/a: no money series'
+  permutation: 'pass: day sign-flip of (hit - expected), 10,000 flips; 376 cells p small enough for q < 0.10'
+  overfitting: 'fail: not pre-registered and read after R226; BH over all 5,610 cells (376 q < 0.10), but the best cell per strategy was picked
+    from 18, so the leaders'' edges are flattered'
+  lookahead: 'pass: decision minute from r226study.map_trades (no later minute; close fills at the close, Amendment G); R226''s scramble clean on
+    370 of 370 checkable strategies; tests in test_r226.py (score, drift rates)'
+  survivorship: 'n/a: two indices, every strategy scored'
+  paper_forward: 'n/a: nothing goes to the app'
+notes: 'Research only. Answers "which finds direction best", not "which makes money": none makes money reliably as an option buy (r226-pynecore).
+  A direction edge that is real but small might help as a filter or a futures signal; that would need its own pre-registered test.'
