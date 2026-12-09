@@ -1,0 +1,44 @@
+id: r235-ai-strategy-selector
+title: 'R235 the AI as a selector over 12 strategy proposers (breakouts, ORB, PDH / PDL, EMA, Supertrend, RSI, Bollinger, liquidity sweep, pivots, big bar, engulfing) with all market data as inputs; takes its best picks, at most 3 a day'
+family: ml
+date: '2026-12-09'
+doc: research/ai_trader/PREREG_META.md
+hypothesis: 'Boss, 9 Dec 2026: "he should not only follow a single strategy, it should check each and every strategy, data, charts ... and learn to
+  trade". Pre-registered (PREREG_META.md, before any number): a model trained on past proposals'' outcomes picks proposals that net a profit at 2x
+  every year, better than random picks from the same proposals.'
+data_version: 'Drive lake index and option minutes, R230 / R234 feature store (~/.cache/iraalgo/ai), Aug 2021 - 13 Nov 2026; 179,745 proposals'
+period:
+  design: 'walk-forward: each test year 2023, 2024, 2025, 2026 scored by a model trained on every earlier session (5-session embargo); cell choice
+    2024 on 2023, 2025 on 2023-24, 2026 on 2023-25'
+  holdout: 'none untouched: 2026''s DON20 / BREADTH outcomes were read by R233 and its market scores by R230 (stated)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index (12 proposers on 5-minute bars, prefix-tested: no bar after the decision is read); learner inputs: R230''s 57 market-state
+  inputs, R234''s 10 order-flow proxies, proposer id, side, 14 side-signed inputs, confluence count; option by the strike rule (1-ITM)'
+model_or_rule: 'LightGBM (R230 settings), label 2x net > 0; agent takes a proposal scoring in the top 20 / 10 / 5% of training scores, one open trade
+  per index, max 3 a day; every proposal -15% / +30% / 30 min, 1 lot'
+settings: research/ai_trader/r235meta.py
+prereg: research/ai_trader/PREREG_META.md
+variants_tried: 3
+results:
+  summary: 'The selection is real but the profit is too small to pass. Taken blindly the 12 proposers lose almost every year (e.g. DON20 -Rs 10.6
+    lakh in 2024 on 8,992 proposals; only PIVOT and PDHL positive in 2025). The learner ranks proposals a little (AUC 0.542 / 0.538 / 0.538 / 0.535
+    in 2023-26; base win 36 - 43%). Chosen cell (top 5%, chosen every year) at 2x: 2023 +Rs 2,925 (117 trades), 2024 +3,735 (248, 48.0% won), 2025
+    +24,749 (350, 51.7%), 2026 +22,139 (506, 48.8%); 2024-26 1,104 trades, +Rs 50,624 (1x +81,275), profit factor 1.07, max drawdown Rs 50,876,
+    worst day -10,300. Random picks of the same count from the same days: median -Rs 87,656, 95th pct +8,586, twin p 0.009. But day sign-flip p
+    0.25, BH q 0.68, and the other cells lose (top 10%: -11,707 / -60,879 / -67,978; top 20%: -46,132 / +58,408 / -17,896), so the result leans on
+    one threshold. Trades a day: 1.0 / 1.4 / 2.4.'
+  costs: 'r220sim fills (next open x FB plus half-spread ticks), r206sim dated charges, 1x and 2x'
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'pass: chosen series positive at 1x (+Rs 81,275) and 2x (+Rs 50,624) over 2024-26, each year positive'
+  walk_forward: 'pass: 2024, 2025, 2026 each positive at 2x with the cell chosen on earlier years only (2023 also positive); no untouched holdout'
+  monte_carlo: 'fail: Rs 50,000 start, chance of touching Rs 25,000 53% (drawdown Rs 50,876 against Rs 50,624 made)'
+  permutation: 'fail: day sign-flip p 0.25 (profit not distinguishable from zero); random-pick twins pass (p 0.009: the picking beats chance)'
+  overfitting: 'fail: 3 cells, BH q 0.68; the neighbouring thresholds lose'
+  lookahead: 'pass: every proposer prefix-tested (test_r230.py), inputs from the grid minute at or before the decision, fills at the next open'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: failed its pre-set bar; a paper-only arm would need Boss''s explicit exception (CLAUDE.md)'
+notes: 'The first R230-series agent with every year positive after 2x costs, and a clear selection effect, but not statistically separable from zero
+  and fragile to its threshold. It does not prove an edge. More proposers, longer history or better data (tick order flow) are the honest next steps.'
