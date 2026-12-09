@@ -1,0 +1,48 @@
+id: r238-deep-network-selector
+title: 'R238 a deep network (temporal convolutions over 120 one-minute steps x 14 channels + ~200 table inputs + proposer embedding) as the trade selector, alone (NN) and averaged with LightGBM (ENS)'
+family: ml
+date: '2026-12-09'
+doc: research/ai_trader/PREREG_NN.md
+hypothesis: 'Boss, 9 Dec 2026: "create a neural network with multiple max layers of the data + indicator + prices + OI ... find a best path to make
+  a best AI based trading system". Pre-registered (PREREG_NN.md, after R235-R237, before any number here): a deep sequence network picks strategy
+  proposals better than the tree model and passes the profit bar, alone or blended.'
+data_version: 'Boss''s Drive lake (the linked folder is IraAlgo-data-lake), R230-R237 features and pools (~/.cache/iraalgo/ai), Aug 2021 - 13 Nov
+  2026; 201,368 priced proposals from 15 proposers (the 216,708 quoted in R236 / R237 counted proposals before pricing)'
+period:
+  design: 'R235''s walk-forward (test years 2023 - 2026; networks trained on earlier sessions only, 5-session embargo; early stop on the last 10% of
+    training sessions; cell choice on earlier years)'
+  holdout: 'none untouched (as R235)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index state. Sequence: five indices'' 1-minute returns, range, VIX, ATM IV, straddle, option flow, option volume, call / put OI
+  changes, mask (scramble-tested: nothing after the decision minute). Table: every R237 input (198). Proposer and index embeddings'
+model_or_rule: 'TCN 6 residual blocks x 48 channels (dilations 1-32, causal) + MLP 256-128 + fusion 128-64, heads P(2x net > 0) and net; 19 weight
+  layers (PREREG said 16: the count there missed the input and head layers; the architecture is as written); AdamW 1e-3, batch 512, max 8 epochs,
+  patience 2, 2 seeds averaged. ENS = mean of the network''s and R236''s LightGBM probabilities. Agent as R235'
+settings: research/ai_trader/r238nn.py
+prereg: research/ai_trader/PREREG_NN.md
+variants_tried: 6
+results:
+  summary: 'The deep network is no better than the trees, and worse as a trader. Ranking AUC 2023 / 24 / 25 / 26: NN 0.539 / 0.520 / 0.546 / 0.530,
+    LightGBM 0.540 / 0.533 / 0.543 / 0.528, ENS 0.546 / 0.531 / 0.550 / 0.533. The network''s validation loss was best after 1 - 2 epochs every time
+    and rose after (little signal to fit). Walk-forward-chosen series at 2x: NN 2024 -Rs 9,317 (332 trades, 39.2% won), 2025 -18,774 (436), 2026
+    -4,671 (635); total -Rs 32,763 on 1,403 trades, max drawdown Rs 1,11,475, twins p 0.048. ENS 2024 +339 (521, 42.0%), 2025 +56,420 (574,
+    51.6%), 2026 -9,899 (459, 46.8%); total +Rs 46,861 on 1,554 trades (1x +85,659), profit factor 1.04, max drawdown Rs 53,149, sign-flip p
+    0.31, floor chance 65%, twins p 0.002. BH over the 15 cells of R235-R238: lowest q 0.057 (R237''s top-5% cell, not walk-forward-chosen), every
+    other q >= 0.47. R235 (trees, 12 proposers: +3,735 / +24,749 / +22,139) remains the only version positive in every year.'
+  costs: 'r220sim fills (next open x FB plus half-spread ticks), r206sim dated charges, 1x and 2x'
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'fail: NN negative at 2x in all three years (1x +Rs 2,807 total); ENS +Rs 46,861 at 2x but 2026 negative'
+  walk_forward: 'fail: NN loses 2024, 2025, 2026; ENS loses 2026'
+  monte_carlo: 'fail: Rs 50,000 start, chance of touching Rs 25,000: NN 84%, ENS 65%'
+  permutation: 'fail: day sign-flip p 0.65 (NN), 0.31 (ENS); twins p 0.048 (NN), 0.002 (ENS) - picking beats random picks, profit is not shown'
+  overfitting: 'fail: 6 cells, BH q >= 0.47 over the 15 cells of R235-R238; the architecture was fixed before results and not changed'
+  lookahead: 'pass: sequence channels and the window scramble-tested, causal convolutions tested (test_r230.py); table inputs prefix-tested earlier'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: failed; nothing proposed'
+notes: 'Five selector versions (R235 trees, R236 + zones / pivots, R237 + 54 indicators, R238 deep network, R238 blend) all rank proposals at AUC
+  0.52 - 0.55 and all beat random picks; none is statistically profitable. The limit is the information in 1-minute price / chain data, not the
+  model: a bigger model on the same data overfits sooner. New information (tick order flow with bid / ask, longer option history) or a forward paper
+  record is the way on.'
