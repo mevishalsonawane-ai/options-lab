@@ -122,3 +122,18 @@ def test_straddle_scalp_exits_on_closes_and_sells_next_open():
     C2 = C.copy()
     C2[0, 10:13] = np.nan                      # no open for 3 minutes: no fill
     assert SC.straddle_trade(C2, P, 10, 360, 0.05, 0.2, 75.0, "1x") is None
+
+
+# ------------------------------------------------------------------------------------------------ R232 iron fly sale
+def test_iron_fly_sale_target_and_sign():
+    import r232sell as SE
+    mk = lambda v: np.vstack([np.full(N, v)] * 4 + [np.full(N, 1e6)])
+    sC, sP, lC, lP = mk(100.0), mk(100.0), mk(20.0), mk(20.0)     # credit ~160 a unit
+    sC[3, 50:] = sP[3, 50:] = 60.0                                # shorts decay: cost to close 80 -> profit ~80 = 0.5 credit
+    sC[0, 51:] = sP[0, 51:] = 60.0
+    (se, sx, le, lx), xr, why = SE.fly_trade(sC, sP, lC, lP, 10, 0.3, 1.0, 75.0, "1x")
+    assert why == 3 and xr == 51
+    assert sum(se) > sum(sx)                                      # sold high, bought back low
+    sC2 = mk(100.0)
+    sC2[3, 40:] = 300.0                                          # a blow-up: loss > 1 x credit -> stopped
+    assert SE.fly_trade(sC2, sP, lC, lP, 10, 0.3, 1.0, 75.0, "1x")[2] == 1
