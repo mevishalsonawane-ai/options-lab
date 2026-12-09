@@ -1,0 +1,41 @@
+id: r236-public-indicators-selector
+title: 'R236 three public indicators (Institutional Supply & Demand Zones, Reversal Pivot Points, Abnormal Volume Scanner; razorbladekisses) fed to the R235 AI selector as 11 inputs and 3 proposers'
+family: ml
+date: '2026-12-09'
+doc: research/ai_trader/PREREG_IND.md
+hypothesis: 'Boss, 9 Dec 2026 (github.com/razorbladekisses/Tradingview-Indicators): "use all the indicator, and feed this to ai". Pre-registered
+  (PREREG_IND.md, after R235, before any number here): the three indicators make the R235 selector pass its bar, or at least beat R235.'
+data_version: 'R235 pool and features (~/.cache/iraalgo/ai), Aug 2021 - 13 Nov 2026; 36,963 new proposals (216,708 with R235''s)'
+period:
+  design: 'R235''s walk-forward (test years 2023 - 2026, earlier sessions only, 5-session embargo; cell choice on earlier years)'
+  holdout: 'none untouched (as R235)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index 5-minute bars (zones on 30-minute candles, scale 1.8; pivots on 15-minute candles, left 3 / right 2; abnormal volume on
+  the option chain''s volume as a proxy, 3 bars / 0.4). Re-implemented from the indicators'' logic, no Pine code copied (licence CC BY-NC 4.0,
+  attribution razorbladekisses / Alerio); prefix-tested (test_r230.py)'
+model_or_rule: 'R235 unchanged with 11 inputs and proposers SDZ (zone rejection), PIVBRK (close through a pivot), PIVREJ (pivot swept and rejected)'
+settings: research/ai_trader/r236ind.py
+prereg: research/ai_trader/PREREG_IND.md
+variants_tried: 3
+results:
+  summary: 'No pass and no clear gain over R235. Chosen series at 2x: 2024 -Rs 7,096 (530 trades, 42.3% won), 2025 +71,142 (329, 50.8%), 2026
+    +6,285 (480, 47.5%); 2024-26 1,339 trades, +Rs 70,331 (R235: +50,624 on 1,104), profit factor 1.08, max drawdown Rs 54,766; random-pick twins
+    p 0.001 (median -Rs 1,19,037), day sign-flip p 0.20, BH q 0.53 over the 6 cells of R235 + R236, floor chance 52%. Learner AUC 0.540 / 0.533 /
+    0.543 / 0.528 (R235 0.542 / 0.538 / 0.538 / 0.535: lower in 3 of 4 years). The new proposers on their own at 2x, 2023 / 24 / 25 / 26: SDZ
+    -2.55 / -4.43 / -5.80 / -6.74 lakh (2,552 - 3,609 a year, 37 - 40% won); PIVREJ -1.82 / -2.90 / -4.50 / -3.52 lakh; PIVBRK -0.76 / -0.55 /
+    -0.23 / +1.75 lakh (39 - 46% won). Among the agent''s own picks PIVBRK made +Rs 38,270 (258 trades), SDZ -18,316 (74), PIVREJ -22,065 (82).'
+  costs: 'r220sim fills (next open x FB plus half-spread ticks), r206sim dated charges, 1x and 2x'
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'fail: 2024 negative at 1x (-Rs 402) and 2x (-Rs 7,096); 2024-26 total +Rs 1,02,719 at 1x, +70,331 at 2x'
+  walk_forward: 'fail: 2024 negative with the cell chosen on 2023'
+  monte_carlo: 'fail: Rs 50,000 start, chance of touching Rs 25,000 52%'
+  permutation: 'fail: day sign-flip p 0.20; twins pass (p 0.001: the picking beats chance)'
+  overfitting: 'fail: BH q 0.53 over 6 cells (R235''s 3 and these 3)'
+  lookahead: 'pass: indicators prefix-tested with volume (test_r230.py); candles used only after they close; fills at the next open'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: failed; nothing proposed'
+notes: 'The repository holds three indicators, not a library. The abnormal-volume one is a proxy here (the index has no volume). Supply / demand
+  zone rejections and pivot rejections lose heavily as option buys on Indian indices; breaks through pivots are the only part the selector uses well.'
