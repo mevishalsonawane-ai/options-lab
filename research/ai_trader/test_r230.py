@@ -137,3 +137,31 @@ def test_iron_fly_sale_target_and_sign():
     sC2 = mk(100.0)
     sC2[3, 40:] = 300.0                                          # a blow-up: loss > 1 x credit -> stopped
     assert SE.fly_trade(sC2, sP, lC, lP, 10, 0.3, 1.0, 75.0, "1x")[2] == 1
+
+
+# ------------------------------------------------------------------------------------------------ R233 arms rebuilt
+def test_donchian_breaks_use_previous_bars_only():
+    import r233filter as FL
+    h = np.arange(30, dtype=float) + 1.0
+    l = h - 2.0
+    c = h - 0.5
+    c[25] = h[24] + 0.1            # above the previous 20 highs (max h[5..24] = 25) -> +1
+    f = FL.donchian_breaks(h, l, c)
+    assert (f[:20] == -2).all() and f[25] == 1
+    c2 = c.copy()
+    c2[22] = l[2:22].min() - 1     # below the previous 20 lows -> -1
+    assert FL.donchian_breaks(h, l, c2)[22] == -1
+    c3 = c.copy()
+    c3[26:] = 1e9                  # a later bar never changes an earlier flag
+    assert (FL.donchian_breaks(h, l, c3)[:26] == f[:26]).all()
+
+
+def test_bars5_last_printed_close_and_extremes():
+    import r233filter as FL
+    G = {k: np.full((1, N), 100.0) for k in ("open", "high", "low", "close")}
+    G["days"] = np.array([738000])
+    G["high"][0, 7] = 105.0
+    G["close"][0, 9] = np.nan      # bar 1's last minute missing: its close is minute 8's
+    G["close"][0, 8] = 101.0
+    d, b, h, l, c = FL.bars5(G)
+    assert h[1] == 105.0 and c[1] == 101.0 and len(c) == FL.NB
