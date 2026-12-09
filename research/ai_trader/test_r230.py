@@ -259,3 +259,30 @@ def test_supply_zone_and_pivot_rules():
     F, S = IN.indicators(x, None)
     assert S["SDZ"][n - 1] == -1
     assert (S["SDZ"][:n - 1] == 0).all()
+
+
+# ------------------------------------------------------------------------------------------------ R237 indicator library
+def test_library_inputs_read_only_bars_up_to_their_own():
+    import r237lib as LB
+    x = _bars_frame(seed=31, days=8)
+    F = LB.library(x)
+    assert len(F) == 55 and all(np.isfinite(v[-200:]).mean() > 0.9 for v in F.values())   # 54 inputs + the TDI direction
+    for cut in (260, 431, 555):
+        F2 = LB.library(x.iloc[:cut + 1].reset_index(drop=True))
+        for k in F:
+            a, b2 = F[k][:cut + 1], F2[k]
+            ok = np.isclose(a, b2, rtol=1e-9, atol=1e-9) | (np.isnan(a) & np.isnan(b2))
+            assert ok.all(), (k, cut, int((~ok).sum()))
+
+
+def test_library_known_values():
+    import pandas as pd
+    import r237lib as LB
+    n = 400
+    c = 100 + np.arange(n) * 0.5                     # a steady rise
+    x = pd.DataFrame(dict(day=738000, b=np.arange(n) % 75, o=c - 0.5, h=c + 0.1, l=c - 0.6, c=c))
+    F = LB.library(x)
+    assert F["os_cmo9"][-1] == pytest.approx(100.0) and F["os_rrsi14"][-1] == pytest.approx(100.0)
+    assert F["os_tii"][-1] == pytest.approx(100.0) and F["os_vhf28"][-1] == pytest.approx(27 / 28)
+    assert 0 < F["ma_hull14"][-1] < F["ma_wilder14"][-1] / 10       # Hull lags a straight line far less than Wilder's
+    assert F["ma_wilder14"][-1] > 0 and F["ma_psar"][-1] > 0 and F["os_z20"][-1] > 1
