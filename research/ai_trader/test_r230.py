@@ -82,3 +82,23 @@ def test_expiry_flag_from_time_value():
     G = dict(straddle=np.full((2, N), 100.0), close=np.full((2, N), 20000.0))
     G["straddle"][1, 300:] = 20.0          # 0.1% of spot near the close: expiring
     assert list(FE._expiry_flags(G)) == [False, True]
+
+
+# ------------------------------------------------------------------------------------------------ news layer
+def test_news_tone_tags_and_asof():
+    from datetime import datetime
+    import r230news as NW
+    assert NW.tone("Nifty surges to record high") == 1.0
+    assert NW.tone("Sensex falls as FII outflows rise") < 0
+    assert NW.tone("Markets did not fall") == 1.0
+    assert NW.tone("Weather today") == 0.0
+    assert "RBI" in NW.tags("RBI keeps repo rate unchanged") and "BANKNIFTY" in NW.tags("Bank Nifty slips")
+    xml = b"""<rss><channel>
+      <item><title>Nifty jumps 1%</title><pubDate>Wed, 09 Dec 2026 04:00:00 GMT</pubDate></item>
+      <item><title>Late feed item</title><pubDate>Wed, 09 Dec 2026 03:00:00 GMT</pubDate></item>
+      <item><title>No date</title></item><item><title></title></item></channel></rss>"""
+    seen = datetime(2026, 12, 9, 9, 40, tzinfo=NW.IST)
+    h = NW.parse(xml, "t", seen)
+    assert len(h) == 3
+    assert h[0]["usable_from"] == "2026-12-09T09:40:00+05:30"      # published 09:30 IST, seen 09:40: usable 09:40
+    assert h[2]["published"] is None and h[2]["usable_from"] == seen.isoformat()

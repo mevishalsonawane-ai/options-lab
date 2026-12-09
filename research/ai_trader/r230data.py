@@ -140,7 +140,8 @@ def _year_frame(und: str, year: int) -> dict:
     key = (und, year)
     if key in _YEAR_CACHE:
         return _YEAR_CACHE[key]
-    _YEAR_CACHE.clear()
+    for k in [k for k in _YEAR_CACHE if k[1] != year]:     # keep every index of one year (the agent walks day by day)
+        del _YEAR_CACHE[k]
     o = _read(f"opt_{und}_WEEK_{year}*.parquet", ["ts", "side", "open", "high", "low", "close", "volume", "strike"])
     out: dict = {}
     if len(o):
