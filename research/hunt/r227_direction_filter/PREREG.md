@@ -104,3 +104,11 @@ Trades kept and skipped; win rate; 2x and 1x net; each period's net; worst month
 q. For the skipped trades: their count, net and win rate. A filter that only skips losers would show a negative skipped net.
 
 A fail is reported as a fail, never re-tuned.
+
+## Amendment A (9 Dec 2026, before any filtered number; a mapping error found by the code's own check)
+
+The arm's decision minute is **`er_sig - 1`**, not `er_sig`. In R186's rows `er_sig` is the candidate's fill row: the entry is
+tried at that minute's open (`r106engine.entry_info`), so the signal was decided at the close of the minute before. Reading the
+filter at `er_sig` would have used one minute after the decision. `r227study.decision_T` now uses `er_sig - 1`. The
+assertion that stopped the first run (fill row not after the decision) now checks `er >= er_sig` (the real fill is never
+before the tried row). The base trades and parity were computed; no filtered trade had been priced.

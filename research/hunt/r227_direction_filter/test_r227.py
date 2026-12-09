@@ -104,7 +104,16 @@ def test_filter_keep_reads_the_trades_own_index_and_decision_minute():
     import r227study as ST
     iv = {"NIFTY": np.array([[D1 * 1000 + 30, D1 * 1000 + 60, 1.0]])}
     day = pd.Timestamp.fromordinal(D1).date().isoformat()
-    rows = [dict(und="NIFTY", day=day, er_sig=40, side="C"), dict(und="NIFTY", day=day, er_sig=40, side="P"),
-            dict(und="NIFTY", day=day, er_sig=70, side="P"), dict(und="SENSEX", day=day, er_sig=40, side="P")]
+    rows = [dict(und="NIFTY", day=day, er_sig=41, side="C"), dict(und="NIFTY", day=day, er_sig=41, side="P"),
+            dict(und="NIFTY", day=day, er_sig=71, side="P"), dict(und="SENSEX", day=day, er_sig=41, side="P")]
     assert ST.filter_keep(rows, iv, "AGREE").tolist() == [True, False, False, False]
     assert ST.filter_keep(rows, iv, "NOTOPP").tolist() == [True, False, True, True]
+
+
+def test_decision_minute_is_the_row_before_the_fill_row():
+    import r227study as ST
+    day = pd.Timestamp.fromordinal(D1).date().isoformat()
+    assert ST.decision_T(dict(day=day, er_sig=31)) == D1 * 1000 + 30
+    # a filter entry decided at the fill row's own minute must not count (that minute closes after the decision)
+    iv = {"NIFTY": np.array([[D1 * 1000 + 31, P.INF, 1.0]])}
+    assert ST.filter_keep([dict(und="NIFTY", day=day, er_sig=31, side="C")], iv, "AGREE").tolist() == [False]

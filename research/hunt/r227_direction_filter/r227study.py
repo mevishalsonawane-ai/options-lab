@@ -72,7 +72,8 @@ def side_of(r) -> int:
 
 
 def decision_T(r) -> float:
-    return float(date.fromisoformat(r["day"]).toordinal() * 1000 + int(r["er_sig"]))
+    """Amendment A: er_sig is the fill row (entry tried at its open), so the decision is the close of er_sig - 1."""
+    return float(date.fromisoformat(r["day"]).toordinal() * 1000 + int(r["er_sig"]) - 1)
 
 
 def filter_keep(rows: list, iv_by_und: dict, rule: str) -> np.ndarray:
@@ -134,7 +135,7 @@ def cmd_run():
     cells = []
     for arm in ARMS:
         rows = B["arms"][arm]
-        assert all(int(r["er"]) > int(r["er_sig"]) for r in rows), "a fill at or before its decision minute"
+        assert all(int(r["er"]) >= int(r["er_sig"]) for r in rows), "a fill before its tried row (Amendment A)"
         base = R4.describe(rows, sessions)
         res["base"][arm] = base
         net2 = np.array([r["net2"] for r in rows], float)
