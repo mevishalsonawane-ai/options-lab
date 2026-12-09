@@ -1,0 +1,42 @@
+id: r233-ai-filter-r72-r51
+title: 'R233 the AI''s big-move forecast (R230 p_big30) as a skip filter on R72 breadth Donchian and R51 Donchian 20, rebuilt from their rules'
+family: ml
+date: '2026-12-09'
+doc: research/ai_trader/PREREG_FILTER.md
+hypothesis: 'Boss, 9 Dec 2026: "Use all the study we have till now" / "at least 2-3 trades daily". Pre-registered (PREREG_FILTER.md, before any
+  number): skipping an arm''s option buy when the AI expects no move beyond implied (p_big30 under the training 30th / 50th pct) lifts the arm''s net
+  every year and makes it positive.'
+data_version: 'R230 feature store and predictions (~/.cache/iraalgo/ai), Drive lake option minutes, 2023 - 13 Nov 2026'
+period:
+  design: 'no parameter chosen on results; 2023 - 2025 walk-forward predictions'
+  holdout: '2026: R230 had read its model scores once (stated)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index (5-minute Donchian 20 breaks; R72 breadth >= 4 of 5); filter R230 p_big30 at the latest grid minute; option by strike rule'
+model_or_rule: 'arms rebuilt from their written rules (NOT the app''s walk: no Supertrend, R151 picker, caps or other filters of the app, so far more
+  trades): 1-ITM, -15% / +30% / 30 min, one open trade per arm and index; a skipped trade holds its place'
+settings: research/ai_trader/r233filter.py
+prereg: research/ai_trader/PREREG_FILTER.md
+variants_tried: 4
+results:
+  summary: 'The filter helped every year but the rebuilt arms still lose. 2x, 2024 / 2025 / 2026: R72 raw -Rs 2,08,439 / -1,37,108 / +1,24,041 (2,247
+    / 2,381 / 2,264 trades); with q0.3 -1,60,081 / -96,288 / +1,49,001 (1,891 / 2,129 / 2,049; win +0.4 to +0.8 points). R51 raw -5,18,445 / -4,85,716
+    / +28,978; with q0.5 -3,14,371 / -3,02,826 / +1,19,204 (4,079 / 3,771 / 3,481 trades; win +0.8 to +1.3 points). The filter beat the unfiltered
+    arm in each of 2024, 2025 and 2026 for R72 q0.3, R51 q0.3 and R51 q0.5 (R72 q0.5 not in 2026); difference sign-flip p 0.0001 - 0.004 (R72 q0.5
+    0.094), BH q 0.0002 - 0.006 (R72 q0.5 0.094); random-skip twins p 0.030 (R51 q0.5), 0.033 (R72 q0.3), 0.052 (R51 q0.3), 0.23 (R72 q0.5). The
+    rebuilt arms trade 29 - 33 times a day together (the app''s arms far fewer), so their absolute losses say nothing about the app''s arms.'
+  costs: 'r220sim fills (next open x FB plus half-spread ticks), r206sim dated charges, 1x and 2x'
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'fail: filtered arms still negative in 2024 and 2025 at 1x and 2x (pre-set bar: filtered net > 0 each year)'
+  walk_forward: 'pass (filter effect only): filtered beat unfiltered in 2024, 2025 and 2026 for 3 of 4 tests, with no parameter chosen on results;
+    fail for profit'
+  monte_carlo: 'n/a: the filtered arms lose; no account survives them'
+  permutation: 'pass (filter effect): difference sign-flip p <= 0.004 and twins p 0.030 / 0.033 for R51 q0.5 and R72 q0.3; R51 q0.3 twins 0.052'
+  overfitting: 'pass (filter effect): 4 tests, BH q 0.0002 - 0.006 for 3 of them; one threshold per arm, the two neighbours agree for R51'
+  lookahead: 'pass: Donchian on previous bars only (test_r230.py), p_big from the latest grid minute at or before the decision, fills at the next open'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: failed its pre-set bar; a shadow log on the APP''s own R72 / R51 trades would need its own pre-registration'
+notes: 'The one positive finding of R230 - R233: the AI''s "move likely" forecast reliably separates worse option buys from better ones (skipping
+  the calmest 30 - 50% cut losses by 23 - 46% every year). It is a risk-lowering skip, the kind CLAUDE.md allows only in shadow first on live.'
