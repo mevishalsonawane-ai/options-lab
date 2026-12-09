@@ -1,0 +1,66 @@
+id: r230-ai-trader
+title: 'R230 AI market reader + paper agent: one leak-free model of the whole market state (5 indices) for direction, move beyond implied and trending hour; a paper option-buying agent on top'
+family: ml
+date: '2026-12-09'
+doc: research/ai_trader/REPORT.md
+hypothesis: 'Boss, 9 Dec 2026 ("make it smarter ... understand the market, news, momentum, direction, data, liquidity ... take its own trades").
+  Pre-registered (research/ai_trader/PREREG.md, committed before any result): a model reading price, volatility, VIX, the option chain, liquidity
+  proxies, five-index breadth, participant OI and scheduled events forecasts direction (15 / 30 / 60 min), a move beyond the option market''s implied
+  move, and a trending hour better than simple baselines with calibrated probabilities; and a paper agent buying the 1-ITM option when direction and
+  a big move agree makes money at 2x costs.'
+data_version: 'Boss''s Drive lake (index_1m, options_rolling_1m WEEK ATM+-10, INDIAVIX, participants OI incl. NSE archive files 14 Oct - 13 Nov 2026),
+  2 Aug 2021 - 13 Nov 2026; events: research/brain/calendar_data/events.csv + 48 FOMC dates (federalreserve.gov). Cache ~/.cache/iraalgo/ai (outside git)'
+period:
+  design: 'walk-forward test years 2023, 2024, 2025 (expanding training from Aug 2021, 5-session embargo)'
+  holdout: '1 Jan - 13 Nov 2026 (215 sessions), models trained to 23 Dec 2025; read once (results/HOLDOUT_READ). 2026 was read by earlier studies for
+    other rules: unseen to these models only'
+instruments:
+- NIFTY
+- BANKNIFTY
+- FINNIFTY
+- MIDCPNIFTY
+- SENSEX
+features:
+- 'signal source: the index state. 57 features at the decision minute (every 5 min 09:30 - 14:45): returns 1-60 min, gap, day position, distance to
+  previous day levels in ATR, EMA slopes, realised vol and efficiency ratio, VIX level / changes / 1-year percentile, ATM IV and its change, straddle /
+  spot, put-call IV skew, PCR of OI, OI change by side, ATM volume, option 1-minute range and zero-volume minutes (liquidity proxies), implied vs
+  realised vol, sessions to expiry, five-index breadth, FII / client index futures and options net (previous session), Budget / RBI / FOMC-overnight
+  flags. Scramble test: changing every minute after the decision minute changes no feature (test_r230.py). The expiry flag is inferred from the
+  day''s closing time value as a proxy for the published expiry calendar (known in advance)'
+model_or_rule: 'LightGBM (300 trees, lr 0.03, 15 leaves, min 800 a leaf) and L2 logistic (C 0.1), pooled over the five indices, vs B0 (rate by index x
+  30-min bucket) and B1 (momentum sign / realised-vol decile). Agent: 1-ITM CE if p_dir30 >= 0.5 + d and p_big30 >= m (PE mirror), d in {0.04, 0.07,
+  0.10}, m the training 70 / 80 / 90th pct of p_big30; 1 lot, -30% stop, 30-minute hold, 15:15 / 15:05 square-off, max 3 a day, one per index'
+settings: research/ai_trader/r230models.py, r230agent.py, r230eval.py
+prereg: research/ai_trader/PREREG.md
+variants_tried: 23
+results:
+  summary: 'Direction NOT predictable: AUC 0.50 - 0.54 in 2023 - 25 and 0.50 - 0.51 on the 2026 holdout (dir30 0.509, 95% CI 0.490 - 0.527; 68,510
+    rows, 215 days), Brier skill below both baselines in 11 of 12 cases. Trending hour NOT predictable (holdout AUC 0.513). Move beyond the option
+    market''s implied move IS predictable: big30 AUC 0.720 / 0.728 / 0.698 (2023 / 24 / 25) and 0.687 on the holdout (CI 0.662 - 0.712; base rate
+    10.1%), Brier skill +3.0 to +5.2% over both baselines every year, ECE 0.016 (slightly over-confident in the top decile: 30.0% said, 24.7%
+    happened); big15 0.713, big60 0.660 on the holdout. Its main input is implied vs realised vol (42% of gain). Events (descriptive, few days):
+    big30 rate 22.7% on Budget days (4), 14.0% on RBI days (12), 9.4% after FOMC nights (40) vs 9.3% normal. Agent: every one of the 9 cells lost
+    in 2024 and in 2025 at 2x; walk-forward-chosen series 2024 - 25: 969 trades, 45.5% won, -Rs 1,35,530 at 2x (-Rs 1,13,879 at 1x); holdout 2026
+    (cell d0.1 / q0.7): 312 trades, 44.2% won, -Rs 41,182 at 2x (-Rs 30,839 at 1x).'
+  costs: 'r220sim.simulate fills (next minute open x FB plus half-spread ticks), r206sim dated charges, 1x and 2x (SLIP2), dated lot sizes'
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'fail: agent loses at 1x and 2x (2024 - 25 -Rs 1.14 / -1.36 lakh; holdout -Rs 30,839 / -41,182)'
+  walk_forward: 'fail: agent negative in 2024 and 2025 (every cell) and on the locked 2026 holdout; models: big-move passes every test year and the
+    holdout, direction and trend fail'
+  monte_carlo: 'fail: Rs 50,000 start, chance of touching Rs 25,000: 97.7% (2024 - 25, 2x), 82.3% (holdout, 2x)'
+  permutation: 'fail: day sign-flip p 0.95 (2024 - 25, 2x), 0.75 (holdout); random twins not run: the real result is a loss, so a twin test could not
+    show an edge'
+  overfitting: 'fail: 9 agent cells, BH q 0.99 for every one (2024 - 25, 2x); chosen cells'' neighbours all lose (-Rs 1.0 to -1.8 lakh); 23
+    variants counted (7 labels x 2 models + 9 cells)'
+  lookahead: 'pass: scramble test on every feature at 6 decision minutes with and without gaps (test_r230.py); fills at the next minute''s open; labels
+    only in y_ columns'
+  survivorship: 'n/a: index series'
+  paper_forward: 'n/a: the agent failed, nothing is proposed for the app; the news log (r230news.py) runs forward only, untested'
+notes: 'Research only. What passes (move beyond implied, calibrated) is a volatility read, not a direction read: it says WHEN the index is likely to
+  move more than option prices assume, not WHICH WAY. An option buyer still needs the way. A non-directional use (e.g. a long straddle when p_big is
+  high) was NOT tested here and would need its own pre-registration. Headline sentiment could not be backtested (no legal minute-stamped archive);
+  r230news.py logs headlines forward with seen-at times for a later test. Implementation notes: B1 for direction is the training rate of up-moves
+  given the index and the sign of its last H minutes (PREREG''s "momentum persistence"); the agent''s holdout run is r230eval.py holdout. Results
+  were computed with pandas 3.0 / Python 3.13; research/brain tests need the pinned pandas 2.2.3 (all 208 pass with it).'

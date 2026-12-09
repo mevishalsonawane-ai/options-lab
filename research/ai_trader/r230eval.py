@@ -2,6 +2,7 @@
 
     python3 -I research/ai_trader/r230eval.py wf            # 2024 / 2025 with walk-forward-chosen cells -> results/agent_wf.json
     python3 -I research/ai_trader/r230eval.py twins         # 200 random-entry twins of the chosen 2024-25 series (slow)
+    python3 -I research/ai_trader/r230eval.py holdout       # the cell chosen on 2023-25, on the 2026 holdout (after models holdout)
 
 Plain-English notes, 9 Dec 2026.
 """
@@ -105,5 +106,30 @@ def twins_run(n=200):
     print(res)
 
 
+def holdout():
+    """The walk-forward-chosen cell on 2026 (run once on 9 Dec 2026 -> results/agent_holdout.json). Its p_big30 cut is
+    the same quantile of the holdout model's own training predictions (the same fixed LightGBM settings and seed)."""
+    import r230models as MO
+    cell = choose(2026)
+    d_, q = cell[1:].split("_q")
+    rows = pd.read_parquet(DA.C / "rows.parquet", columns=["und", "day", "m", "year", "is_expiry"])
+    pred = pd.read_parquet(DA.C / "preds_holdout.parquet")
+    R = MO.load()
+    cols = MO.features(R) + ["und_id"]
+    tr = R[(R.day <= MO.HOLD_TRAIN_TO.toordinal()) & R.y_big30.notna()]
+    _, p_in, _ = MO.fit_predict(tr, tr.iloc[:5], "y_big30", cols, "lgb")
+    thr = float(np.quantile(p_in, float(q)))
+    paths, out = AG.Paths(), {"cell": cell, "threshold": thr}
+    days = np.sort(rows[rows.year == 2026].day.unique())
+    for cost in ("1x", "2x"):
+        t = AG.simulate_cands(AG.decide(pred, float(d_), thr, rows), paths, cost)
+        t.to_parquet(DA.C / f"agent_2026_{cell}_{cost}.parquet")
+        s = t.groupby("day").net.sum().reindex(days, fill_value=0.0)
+        out[cost] = dict(stats=RB.stats(t.net.to_numpy(), t.day.to_numpy()), sign_flip_p=RB.sign_flip_p(s.to_numpy()),
+                         mc=RB.mc_days(s.to_numpy(), start_capital=50_000.0, floor=25_000.0))
+    json.dump(out, open(RES / "agent_holdout.json", "w"), indent=1, default=float)
+    print(json.dumps(out, indent=1, default=float))
+
+
 if __name__ == "__main__":
-    {"wf": wf, "twins": twins_run}[sys.argv[1]]()
+    {"wf": wf, "twins": twins_run, "holdout": holdout}[sys.argv[1]]()
