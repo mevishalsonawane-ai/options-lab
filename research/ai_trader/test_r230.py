@@ -286,3 +286,45 @@ def test_library_known_values():
     assert F["os_tii"][-1] == pytest.approx(100.0) and F["os_vhf28"][-1] == pytest.approx(27 / 28)
     assert 0 < F["ma_hull14"][-1] < F["ma_wilder14"][-1] / 10       # Hull lags a straight line far less than Wilder's
     assert F["ma_wilder14"][-1] > 0 and F["ma_psar"][-1] > 0 and F["os_z20"][-1] > 1
+
+
+# ------------------------------------------------------------------------------------------------ R238 network inputs
+def test_sequence_channels_and_window_read_no_later_minute():
+    import r238nn as NN
+    rng = np.random.default_rng(8)
+    g, _, _ = _day(4, gaps=True)
+    own = {k: g[k] for k in ("close", "high", "low", "atm_iv", "straddle", "oi_c", "oi_p")}
+    closes = [g["close"]] + [30000 * np.exp(np.cumsum(rng.normal(0, 4e-4, N))) for _ in range(4)]
+    flow = dict(dC=rng.normal(0, 100, N), dP=rng.normal(0, 100, N), vol=rng.uniform(0, 1000, N))
+    base = NN.channels(own, closes, g["vix"], flow)
+    assert base.shape == (N, NN.NCH) and np.isfinite(base).all()
+    for m in (30, 119, 250):
+        o2 = {k: v.copy() for k, v in own.items()}
+        c2 = [v.copy() for v in closes]
+        f2 = {k: v.copy() for k, v in flow.items()}
+        v2 = g["vix"].copy()
+        for a in list(o2.values()) + c2 + list(f2.values()) + [v2]:
+            a[m + 1:] = rng.permutation(a[m + 1:]) * 2.0
+        c2[0] = o2["close"]
+        sc = NN.channels(o2, c2, v2, f2)
+        assert np.allclose(base[:m + 1], sc[:m + 1])
+    bank = np.concatenate([np.zeros((NN.WIN, NN.NCH), np.float32), base])[None]
+    w = NN.window(bank, np.array([0, 0]), np.array([19, 200]))
+    assert w.shape == (2, NN.NCH, NN.WIN)
+    assert np.allclose(w[1, :, -1], base[200]) and np.allclose(w[1, :, 0], base[81])
+    assert w[0, 13, :100].sum() == 0 and w[0, 13, 100:].sum() == 20          # 09:15..dm real, earlier padded
+
+
+def test_network_shapes_and_causal_blocks():
+    import torch
+    import r238nn as NN
+    net = NN.build_net(10, 15, 5).eval()
+    seq = torch.randn(3, NN.NCH, NN.WIN)
+    w, r = net(seq, torch.randn(3, 10), torch.tensor([0, 3, 14]), torch.tensor([0, 1, 4]))
+    assert w.shape == (3,) and r.shape == (3,)
+    h1 = net.tcn(net.inp(seq))
+    seq2 = seq.clone()
+    seq2[:, :, 60:] = 0.0                                        # changing later steps never changes earlier outputs
+    h2 = net.tcn(net.inp(seq2))
+    assert torch.allclose(h1[:, :, :60], h2[:, :, :60], atol=1e-6)
+    assert sum(1 for m in net.modules() if isinstance(m, (torch.nn.Conv1d, torch.nn.Linear))) >= 16

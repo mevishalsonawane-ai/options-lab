@@ -283,7 +283,8 @@ def cmd_build():
     print(f.shape, f.drop(columns=["und", "day", "b"]).notna().mean().round(3).min())
 
 
-def cmd_run():
+def build_X() -> tuple[pd.DataFrame, list, list]:
+    """R236's 15-proposer pool with every input: (X, R236's columns, R237's columns)."""
     p = pd.concat([pd.read_parquet(DA.C / "meta_pool.parquet"), pd.read_parquet(DA.C / "ind_pool.parquet")], ignore_index=True)
     p = p.sort_values(["day", "dm", "und", "strat"]).reset_index(drop=True)
     X, cols = ME.design(p, strats=IN.ALL_STRATS)
@@ -296,7 +297,13 @@ def cmd_run():
         if c not in UNSIGNED:
             signed[f"s_{c}"] = X.side * (X[c] - CENTER.get(c, 0.0))
     X = pd.concat([X, pd.DataFrame(signed)], axis=1)
-    ME.evaluate(X, cols + list(IN.IND_COLS) + lcols + list(signed), "meta_lib", "meta_lib_scored", strats=IN.ALL_STRATS)
+    c236 = cols + list(IN.IND_COLS)
+    return X, c236, c236 + lcols + list(signed)
+
+
+def cmd_run():
+    X, _, c237 = build_X()
+    ME.evaluate(X, c237, "meta_lib", "meta_lib_scored", strats=IN.ALL_STRATS)
 
 
 if __name__ == "__main__":

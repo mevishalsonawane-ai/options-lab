@@ -268,8 +268,16 @@ def cmd_run():
     evaluate(X, cols, "meta", "meta_scored")
 
 
-def evaluate(X: pd.DataFrame, cols: list, name: str, scored_name: str, strats=STRATS) -> dict:
-    """Walk-forward learner, agent, tests -> results/<name>.json (R235; R236 calls it with more proposers and inputs)."""
+def train_split(X: pd.DataFrame, Y: int, days_all: np.ndarray) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(train, test) for test year Y: every session before the year, less a 5-session embargo."""
+    te = X[X.year == Y]
+    k = np.searchsorted(days_all, te.day.min())
+    return X[X.day < days_all[max(k - 5, 0)]], te
+
+
+def evaluate(X: pd.DataFrame, cols: list, name: str, scored_name: str, strats=STRATS, scorer=None) -> dict:
+    """Walk-forward learner, agent, tests -> results/<name>.json (R235; R236 calls it with more proposers and inputs).
+    scorer(tr, te, cols, Y) -> (training scores, test scores) replaces the LightGBM fit (R238's network)."""
     import lightgbm as lgb
     import r230models as MO
     X["y"] = (X.net2 > 0).astype(float)
@@ -282,13 +290,14 @@ def evaluate(X: pd.DataFrame, cols: list, name: str, scored_name: str, strats=ST
     picks = {}
     scored = []
     for Y in YEARS:
-        te = X[X.year == Y]
-        k = np.searchsorted(days_all, te.day.min())
-        cut = days_all[max(k - 5, 0)]
-        tr = X[X.day < cut]
-        m = lgb.LGBMClassifier(**MO.LGB).fit(tr[cols].to_numpy(float), tr.y.to_numpy())
-        ptr = m.predict_proba(tr[cols].to_numpy(float))[:, 1]
-        te = te.assign(score=m.predict_proba(te[cols].to_numpy(float))[:, 1])
+        tr, te = train_split(X, Y, days_all)
+        if scorer is None:
+            m = lgb.LGBMClassifier(**MO.LGB).fit(tr[cols].to_numpy(float), tr.y.to_numpy())
+            ptr = m.predict_proba(tr[cols].to_numpy(float))[:, 1]
+            te = te.assign(score=m.predict_proba(te[cols].to_numpy(float))[:, 1])
+        else:
+            ptr, pte = scorer(tr, te, cols, Y)
+            te = te.assign(score=pte)
         scored.append(te)
         out["model"][str(Y)] = dict(train=int(len(tr)), test=int(len(te)), auc=round(MO.auc(te.y.to_numpy(), te.score.to_numpy()), 4),
                                     base_win=round(float(te.y.mean()), 4))
