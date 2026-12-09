@@ -193,3 +193,37 @@ def test_delta_proxy_sign():
     c = np.linspace(100, 101, N)
     f = OF.flow_features(fl, dict(high=c + 0.01, low=c - 0.01, close=c))
     assert f["of_delta15"][50] == pytest.approx(1.0) and f["of_cvd_day"][50] == pytest.approx(1.0)
+
+
+# ------------------------------------------------------------------------------------------------ R235 proposers
+def _bars_frame(seed=11, days=6):
+    import pandas as pd
+    rng = np.random.default_rng(seed)
+    n = days * 75
+    c = 20000 * np.exp(np.cumsum(rng.normal(0, 1.5e-3, n)))
+    o = np.r_[c[0], c[:-1]] * (1 + rng.normal(0, 2e-4, n))
+    h = np.maximum(o, c) * (1 + rng.uniform(0, 1e-3, n))
+    l = np.minimum(o, c) * (1 - rng.uniform(0, 1e-3, n))
+    return pd.DataFrame(dict(day=np.repeat(np.arange(738000, 738000 + days), 75), b=np.tile(np.arange(75), days), o=o, h=h, l=l, c=c))
+
+
+def test_every_proposer_reads_only_bars_up_to_its_own():
+    import r235meta as ME
+    x = _bars_frame()
+    full = ME.proposers(x)
+    assert set(full) == set(ME.STRATS) - {"BREADTH"}
+    assert sum(int((v != 0).sum()) for v in full.values()) > 20          # the synthetic days do fire signals
+    for cut in (160, 301, 449):
+        part = ME.proposers(x.iloc[:cut + 1].reset_index(drop=True))
+        for k in full:
+            assert (part[k] == full[k][:cut + 1]).all(), (k, cut)
+
+
+def test_agent_limits_and_order():
+    import pandas as pd
+    import r235meta as ME
+    t = pd.DataFrame(dict(day=[1] * 5, dm=[19, 19, 24, 60, 90], und=["A", "A", "A", "B", "C"], score=[0.9, 0.8, 0.9, 0.9, 0.9],
+                          xr=[50, 50, 55, 95, 120]))
+    a = ME.agent(t, 0.5)
+    assert list(a.dm) == [19, 60, 90] and list(a.und) == ["A", "B", "C"]      # A busy at 24; 3 a day
+    assert len(ME.agent(t, 0.95)) == 0
