@@ -1,0 +1,42 @@
+id: r239-network-point-scalp
+title: 'R239 the network''s picks (R238 NN and ENS) as a 5-10 premium-point option scalp: target 5 / 10 points, stop 5 / 10 points, 15-minute cap'
+family: ml
+date: '2026-12-09'
+doc: research/ai_trader/PREREG_PTS.md
+hypothesis: 'Boss, 9 Dec 2026: "check 5-10 points options buying / scalping strategy from the network". Pre-registered (PREREG_PTS.md, after R238,
+  before any number here): the network''s top-10% proposals, scalped for 5-10 premium points, net a profit at 2x every year.'
+data_version: 'R238 scores and the 15-proposer pool (~/.cache/iraalgo/ai), 2023 - 13 Nov 2026; 167,036 priced proposals in the test years'
+period:
+  design: 'R238''s walk-forward scores (no re-training); exit chosen per scorer on earlier years (2024 on 2023, 2025 on 2023-24, 2026 on 2023-25)'
+  holdout: 'none untouched (as R235)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index state (R238''s NN and NN + LightGBM scores, trained on the -15% / +30% / 30-minute outcome: here a proxy for "likeliest
+  to go the right way"); 1-ITM option by the strike rule; target and stop in premium points on the fill'
+model_or_rule: 'take a proposal scoring in the top 10% of training scores, one trade per index, max 3 a day; (T, S) in {(5,5), (5,10), (10,5),
+  (10,10)} points; out after 15 minutes; stop checked before target inside a minute; 1 lot'
+settings: research/ai_trader/r239pts.py
+prereg: research/ai_trader/PREREG_PTS.md
+variants_tried: 8
+results:
+  summary: 'Every one of the 8 cells lost in every year 2023 - 2026 at 2x. High win rates did not help: ENS target 5 / stop 10 won 54.2% / 52.4% /
+    65.8% / 55.9% of 395 / 533 / 585 / 592 trades and still lost Rs 27,192 / 41,631 / 68,687 / 1,10,393. Chosen exit (10 / 10 for both scorers): NN
+    2024 -Rs 42,250 (551 trades, 46.3% won), 2025 -48,396 (619, 53.6%), 2026 -1,06,573 (588, 47.6%); ENS -37,037 / -49,453 / -1,04,588 (48.0% /
+    54.6% / 48.0%); 2024-26 totals -Rs 1.97 lakh and -1.91 lakh (1x -1.58 / -1.51 lakh). The picks still beat random picks slightly (twins p 0.06:
+    random median -Rs 2.34 lakh). Baseline, the same exits on all proposals: -Rs 88 to -187 a trade, win 30 - 59%. By index (ENS, 10 / 10): NIFTY
+    +Rs 6,096 (303 trades, 56.8% won), FINNIFTY -23,908, SENSEX -20,655, BANKNIFTY -63,370, MIDCPNIFTY -89,241: 10 points is far inside the noise
+    and the spread of the higher-premium and wider-spread contracts.'
+  costs: 'r220sim fills (next open x FB plus half-spread ticks; target at its level, stop with slippage), r206sim dated charges, 1x and 2x'
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'fail: every cell negative at 1x and 2x in every year'
+  walk_forward: 'fail: chosen exit negative in 2024, 2025 and 2026 for both scorers'
+  monte_carlo: 'fail: Rs 50,000 start, chance of touching Rs 25,000: 100%'
+  permutation: 'fail: day sign-flip p 1.00; twins p 0.06 (a smaller loss than random picks, not a profit)'
+  overfitting: 'fail: 8 cells, every BH q 1.00'
+  lookahead: 'pass: R238''s scramble-tested inputs; fills at the next open; stop before target inside a minute (test_r230.py)'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: failed; nothing proposed'
+notes: 'A 5-10 point move on a 1-ITM option is about the size of the round trip''s spread, slippage and charges on most indices: a stop sale slips,
+  the target does not, so even 55 - 66% wins net a loss. Only NIFTY (tightest spread) was near break-even.'
