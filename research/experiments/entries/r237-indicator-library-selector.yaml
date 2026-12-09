@@ -1,0 +1,44 @@
+id: r237-indicator-library-selector
+title: 'R237 an indicator library (54 moving-average, channel and oscillator inputs; list from f13end/tradingview-custom-indicators) fed to the R235 / R236 AI selector'
+family: ml
+date: '2026-12-09'
+doc: research/ai_trader/PREREG_LIB.md
+hypothesis: 'Boss, 9 Dec 2026 (github.com/f13end/tradingview-custom-indicators). Pre-registered (PREREG_LIB.md, after R235 / R236, before any number
+  here): 54 more indicator inputs make the selector pass its bar, or at least rank proposals better.'
+data_version: 'R235 / R236 pool and features (~/.cache/iraalgo/ai), Aug 2021 - 13 Nov 2026; 216,708 proposals'
+period:
+  design: 'R235''s walk-forward (test years 2023 - 2026, earlier sessions only, 5-session embargo; cell choice on earlier years)'
+  holdout: 'none untouched (as R235)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index 5-minute bars. 19 moving averages as (close - MA) / ATR, 4 channel positions, 31 oscillators (plus the TDI direction),
+  each directional one also side-signed; written from standard definitions with the library''s default lengths (MIT-noticed folders only; not a
+  line-by-line port; the CC BY-NC-ND folder unused); prefix-tested and spot-checked (test_r230.py). Left out: volume-based, COT, BTC multi-exchange,
+  manual harmonics, plain SMA / EMA variants, long-cycle ones'
+model_or_rule: 'R236''s selector unchanged (15 proposers, LightGBM R230 settings, top 20 / 10 / 5% cells, max 3 a day) with the inputs added'
+settings: research/ai_trader/r237lib.py
+prereg: research/ai_trader/PREREG_LIB.md
+variants_tried: 3
+results:
+  summary: 'No pass, no better ranking. Learner AUC 0.536 / 0.539 / 0.544 / 0.527 in 2023-26 (R236 0.540 / 0.533 / 0.543 / 0.528; R235 0.542 /
+    0.538 / 0.538 / 0.535). Walk-forward-chosen series at 2x: 2024 -Rs 59,330 (708 trades, 38.1% won; the top-20% cell, chosen on 2023), 2025
+    +81,121 (538, 50.7%), 2026 +36,548 (422, 48.6%); 2024-26 1,668 trades, +Rs 58,340 (1x +96,428), profit factor 1.05, max drawdown Rs 80,932,
+    day sign-flip p 0.26, floor chance 60%; random-pick twins p 0.002 (median -Rs 1,64,239). Cells swing widely: the top-5% cell made -6,571 / +1,44,821
+    (253 trades, 59.7% won) / +36,548 and has sign-flip p 0.004 on 2024-25 (BH q 0.034 over the 9 cells of R235-R237), but it was not the cell the
+    walk-forward rule chose for 2024 or 2025, it lost 2024, and its gain is one year; reported, not claimed.'
+  costs: 'r220sim fills (next open x FB plus half-spread ticks), r206sim dated charges, 1x and 2x'
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'fail: 2024 negative at 1x (-Rs 50,816) and 2x (-Rs 59,330); 2024-26 total +Rs 96,428 at 1x, +58,340 at 2x'
+  walk_forward: 'fail: 2024 negative with the cell chosen on 2023; the chosen cell changed every year (20% / 10% / 5%)'
+  monte_carlo: 'fail: Rs 50,000 start, chance of touching Rs 25,000 60% (max drawdown Rs 80,932)'
+  permutation: 'fail: day sign-flip p 0.26 on the chosen series; twins pass (p 0.002)'
+  overfitting: 'fail: the chosen series is not significant; one of 9 cells has BH q 0.034 on 2024-25 but was not chosen walk-forward and lost 2024;
+    neighbouring cells disagree in sign'
+  lookahead: 'pass: all 55 library inputs prefix-tested (test_r230.py); fills at the next open'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: failed; nothing proposed'
+notes: 'Three selector runs (R235, R236, R237) agree: the picking beats random picks from the same proposals every time (twin p 0.009 / 0.001 / 0.002),
+  the ranking skill stays about AUC 0.53 - 0.54 whatever indicators are added, and the money result swings with the threshold and the year. More
+  indicators of price do not add information the model lacks; the year 2025 carries most of the profit in every run.'
