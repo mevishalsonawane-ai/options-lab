@@ -102,3 +102,23 @@ def test_news_tone_tags_and_asof():
     assert len(h) == 3
     assert h[0]["usable_from"] == "2026-12-09T09:40:00+05:30"      # published 09:30 IST, seen 09:40: usable 09:40
     assert h[2]["published"] is None and h[2]["usable_from"] == seen.isoformat()
+
+
+# ------------------------------------------------------------------------------------------------ R231 straddle scalp
+def test_straddle_scalp_exits_on_closes_and_sells_next_open():
+    import r231scalp as SC
+    n = N
+    C = np.full((5, n), 100.0)
+    P = np.full((5, n), 100.0)
+    C[4] = P[4] = 1e6                          # plenty of volume: 1 tick
+    C[3, 12] = 112.0                           # straddle close 212 at minute 12 (+6%)
+    C[0, 13] = 111.0                           # sold at minute 13's open
+    t = SC.straddle_trade(C, P, 10, 360, 0.05, 0.20, 75.0, "1x")
+    re_, rx, ef, xr, why = t
+    assert (ef, xr, why) == (10, 13, 3)
+    assert rx[0] < 111.0 and rx[0] > 110.0
+    t = SC.straddle_trade(C, P, 10, 360, 0.08, 0.20, 75.0, "1x")   # +6% never reaches 8%: out on time
+    assert t[3] == 10 + SC.HOLD and t[4] == 5
+    C2 = C.copy()
+    C2[0, 10:13] = np.nan                      # no open for 3 minutes: no fill
+    assert SC.straddle_trade(C2, P, 10, 360, 0.05, 0.2, 75.0, "1x") is None
