@@ -1,0 +1,38 @@
+id: r234-ai-orderflow-inputs
+title: 'R234 delta, absorption and exhaustion proxies (option-chain volume, tick rule) added to the R230 AI: does it read direction now?'
+family: flow-oi
+date: '2026-12-09'
+doc: research/ai_trader/PREREG_FLOW.md
+hypothesis: 'Boss, 9 Dec 2026: "Use delta study, and absorption and exhaustion to the study". Pre-registered (PREREG_FLOW.md, before any number):
+  ten order-flow proxy inputs make the R230 model forecast 15 / 30-minute direction better than both baselines and better than R230 every year.'
+data_version: 'Drive lake options_rolling_1m WEEK ATM-2..+2 volume and closes, R230 feature store (~/.cache/iraalgo/ai), Aug 2021 - 13 Nov 2026'
+period:
+  design: 'walk-forward test years 2023, 2024, 2025 (R230 splits and settings)'
+  holdout: '2026 with models trained to 23 Dec 2025 (read once by R230 already: stated, not a clean holdout)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'proxies (option volume signed by the tick rule on minute closes; R77: rank correlation with futures volume 0.18-0.38): of_delta5 / 15 / 30,
+  of_cvd_day, of_vol_z5, of_absorb5, of_absorb_lo / hi, of_exh15, of_climax; scramble-tested (test_r230.py); signal source: the index state'
+model_or_rule: 'R230 LightGBM / logistic and baselines unchanged, re-fit with the 10 inputs added'
+settings: research/ai_trader/r234flow.py
+prereg: research/ai_trader/PREREG_FLOW.md
+variants_tried: 4
+results:
+  summary: 'No. Direction AUC with order flow, 2023 / 2024 / 2025 / 2026: dir15 0.527 / 0.540 / 0.517 / 0.510 (R230 0.525 / 0.535 / 0.516 / 0.513),
+    dir30 0.522 / 0.512 / 0.509 / 0.509 (2026 CI 0.491 - 0.526), dir60 0.525 / 0.507 / 0.503 / 0.499; Brier skill against the baselines negative in
+    11 of 12 direction cells (dir15 2024 +0.004 / +0.001 the only positive). Big-move 30: 0.719 / 0.729 / 0.697 / 0.688, the same as R230 (0.719 /
+    0.728 / 0.698 / 0.687). No order-flow input is among the 10 most used for dir30. ~68,500 rows and 215 days in 2026; ~15,800 rows an index-year.'
+  costs: 'n/a: forecasts only; the agent was not re-run (its pre-set condition, direction passing, failed)'
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'n/a: no trade rule (direction did not pass, so the R230 agent was not re-run)'
+  walk_forward: 'fail: direction Brier skill below the baselines in 2023, 2025, 2026 (and dir30 / dir60 in 2024)'
+  monte_carlo: 'n/a: no money series'
+  permutation: 'n/a: no money series; the 2026 dir AUC intervals include 0.5'
+  overfitting: 'pass: fixed R230 settings, nothing tuned; 4 labels reported'
+  lookahead: 'pass: scramble test on every new input with and without gaps (test_r230.py)'
+  survivorship: 'n/a: indices'
+  paper_forward: 'n/a: nothing proposed'
+notes: 'A proxy test only: true order flow (tick-by-tick trades with bid / ask) for 2021 - 26 does not exist in the lake. R228''s 20 recorded days of
+  real tick delta agree (delta moves with price, does not lead it). TrueData-style tick history would allow the real test.'
