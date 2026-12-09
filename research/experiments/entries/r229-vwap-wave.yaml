@@ -1,0 +1,46 @@
+id: r229-vwap-wave
+title: "R229: Drysdale's VWAP Wave (4 setups: continuation, fade the band, return to value, VWAP bounce) on NIFTY / SENSEX as 1-lot option buys, 96 variants"
+family: patterns-indicators
+date: '2026-12-09'
+doc: research/hunt/r229_vwap_wave/PREREG.md
+hypothesis: 'Boss, 9 Dec 2026, shared the "VWAP WAVE Core Setup Guide" (Drysdale Trading Group). Its four setups (price-discovery continuation, fade
+  value-area extremes, return to value, VWAP bounce), read as exact rules on a time-weighted VWAP proxy and its deviation bands, make money as 1-lot
+  option buys on NIFTY / SENSEX in every year 2021 - 26 at 2x.'
+data_version: 'R220 / R226 market cubes from Boss''s IraAlgo Drive lake (NIFTY / SENSEX 1-minute index and weekly options, 2 Aug 2021 - 13 Nov 2026,
+  1,308 sessions; SENSEX options from 15 May 2023), outside git'
+period:
+  design: 'none fitted: every variant priced on the whole span; walk-forward per setup over 2022 - 2026'
+  holdout: 'none untouched (read by R218 - R228; stated in PREREG)'
+instruments:
+- NIFTY
+- SENSEX
+features:
+- 'signal source: the index. VWAP proxy = time-weighted typical price from 09:15 (the index has no volume) with bands V +- k x SD; setups read on
+  closed 5- or 1-minute bars; a long buys a CE, a short a PE (1-ITM or ATM); index stop past the signal bar, targets VWAP / the far band as the
+  guide says; premium stop -40% / -30%. Step 4 (delta and tape) not tested: no order-flow history'
+model_or_rule: 'PREREG sections "Bands" and "The four setups" (+ Amendment A: no trade already at its target). 4 setups x k {0.75, 1.0, 1.5} x bars
+  {5, 1} x strike {1-ITM, ATM} x premium stop {40%, 30%} = 96. R218 account rules (1 lot, 2 trades a day, Rs 2,000 day cap, no expiry-day entry,
+  square-off 15:15)'
+settings: research/hunt/r229_vwap_wave/PREREG.md
+prereg: research/hunt/r229_vwap_wave/PREREG.md
+variants_tried: 96
+results:
+  summary: 'Rejected: all 96 variants lose money at 2x (and at 1x); none profitable in every year; every BH q 1.00. Primaries (k 1.0, 5-min, 1-ITM,
+    -40%), 2x: S1 continuation 1,670 trades, 23.9% won, -Rs 2,32,354 (ruin 99.5%); S2 fade the band 990 trades, 38.2%, -Rs 1,05,660 (0 of 6 years,
+    ruin 100%); S3 return to value 415 trades, 46.5%, -Rs 62,122; S4 VWAP bounce 580 trades, 49.5%, -Rs 52,143. Best of all 96: S4 at k 0.75 (5-min,
+    1-ITM) 441 trades, 53.1% won, -Rs 22,655. Highest win rate 53.1%; median 36.0%. Walk-forward loses in every block for every setup.'
+  costs: R186 SLIP2 (2x) primary, SLIP1 (1x), dated charges, whole lots, through R220's simulator
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'fail: 0 of 96 positive at 2x; primaries also negative at 1x (S1 -2,12,322; S2 -94,104; S3 -57,174; S4 -45,294)'
+  walk_forward: 'fail: every setup''s walk-forward pick loses in all five blocks 2022 - 26 (e.g. S4 -3,492 / -8,107 / -6,443 / -9,047 / -1,515)'
+  monte_carlo: 'fail: Rs 50,000 ruin 96.1% - 100% for the four primaries'
+  permutation: 'fail: day sign-flip p 0.99 - 1.00; random-entry twin p 0.20 - 0.70 (200 twins)'
+  overfitting: 'fail: 96 variants in one BH pass, every q 1.00; neighbours all negative'
+  lookahead: 'pass: scramble of every minute after a random cut on 40 real sessions per index changed no decision before the cut (all four
+    primaries; 9 - 85 decisions checked); unit tests in test_r229.py'
+  survivorship: 'n/a: two indices'
+  paper_forward: 'n/a: nothing passed'
+notes: 'Research only. The VWAP is a time-weighted proxy (no index volume) and step 4 (order flow) is untested; a futures-volume VWAP or delta could
+  change details, but no setup came near break-even on price structure alone.'
