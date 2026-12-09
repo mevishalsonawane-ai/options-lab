@@ -160,13 +160,8 @@ def proposals(G_all: dict) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------------------------------------ pricing the pool
-def cmd_pool():
-    rows = pd.read_parquet(DA.C / "rows.parquet", columns=["und", "day", "is_expiry"])
-    exp = {(u, int(d)): int(e) for u, d, e in rows.groupby(["und", "day"]).is_expiry.max().reset_index().itertuples(index=False)}
-    paths = AG.Paths()
-    p = proposals(paths.G)
-    p = p[[int(d) in paths.pos[u] and bool(paths.G[u]["hasopt"][paths.pos[u][int(d)]]) for u, d in zip(p.und, p.day)]]
-    p = p[p.year >= 2021].reset_index(drop=True)
+def price_pool(p: pd.DataFrame, paths, exp: dict) -> pd.DataFrame:
+    """Price every proposal (unique entries once) at 1x and 2x: adds net1, net2, xr; drops the unpriceable."""
     uniq = p.drop_duplicates(["und", "day", "dm", "side"])[["und", "day", "dm", "side"]]
     print(len(p), "proposals,", len(uniq), "unique entries", flush=True)
     res = {}
@@ -195,17 +190,33 @@ def cmd_pool():
             res[(r.und, int(r.day), int(r.dm), int(r.side))] = rec
         if n % 20000 == 0:
             print(" priced", n, flush=True)
+    p = p.copy()
     key = list(zip(p.und, p.day.astype(int), p.dm.astype(int), p.side.astype(int)))
     p["net1"] = [res.get(k, {}).get("1x", np.nan) for k in key]
     p["net2"] = [res.get(k, {}).get("2x", np.nan) for k in key]
     p["xr"] = [res.get(k, {}).get("xr", -1) for k in key]
-    p = p[np.isfinite(p.net2)].reset_index(drop=True)
+    return p[np.isfinite(p.net2)].reset_index(drop=True)
+
+
+def expiry_map() -> dict:
+    rows = pd.read_parquet(DA.C / "rows.parquet", columns=["und", "day", "is_expiry"])
+    return {(u, int(d)): int(e) for u, d, e in rows.groupby(["und", "day"]).is_expiry.max().reset_index().itertuples(index=False)}
+
+
+def tradable(p: pd.DataFrame, paths) -> pd.DataFrame:
+    p = p[[int(d) in paths.pos[u] and bool(paths.G[u]["hasopt"][paths.pos[u][int(d)]]) for u, d in zip(p.und, p.day)]]
+    return p[p.year >= 2021].reset_index(drop=True)
+
+
+def cmd_pool():
+    paths = AG.Paths()
+    p = price_pool(tradable(proposals(paths.G), paths), paths, expiry_map())
     p.to_parquet(DA.C / "meta_pool.parquet")
     print(p.groupby(["strat", "year"]).net2.agg(["size", "sum"]).round(0).unstack(0).to_string())
 
 
 # ------------------------------------------------------------------------------------------------ learner inputs
-def design(p: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
+def design(p: pd.DataFrame, strats=STRATS) -> tuple[pd.DataFrame, list[str]]:
     F = pd.read_parquet(DA.C / "rows_flow.parquet")
     fcols = [c for c in F.columns if not c.startswith("y_") and c not in ("und", "day", "m", "year")]
     num = F[fcols].select_dtypes("number").columns
@@ -213,7 +224,7 @@ def design(p: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
     p = p.copy()
     p["m"] = (p.dm // 5) * 5
     X = p.merge(F[["und", "day", "m"] + fcols], on=["und", "day", "m"], how="left")
-    X["strat_id"] = X.strat.map({s: i for i, s in enumerate(STRATS)}).astype(float)
+    X["strat_id"] = X.strat.map({s: i for i, s in enumerate(strats)}).astype(float)
     X["und_id"] = X.und.map({u: i for i, u in enumerate(DA.UNDS)}).astype(float)
     X["side_f"] = X.side.astype(float)
     sg = []
@@ -252,14 +263,19 @@ def agent(t: pd.DataFrame, thr: float) -> pd.DataFrame:
 
 
 def cmd_run():
-    import lightgbm as lgb
-    import r230models as MO
     p = pd.read_parquet(DA.C / "meta_pool.parquet")
     X, cols = design(p)
+    evaluate(X, cols, "meta", "meta_scored")
+
+
+def evaluate(X: pd.DataFrame, cols: list, name: str, scored_name: str, strats=STRATS) -> dict:
+    """Walk-forward learner, agent, tests -> results/<name>.json (R235; R236 calls it with more proposers and inputs)."""
+    import lightgbm as lgb
+    import r230models as MO
     X["y"] = (X.net2 > 0).astype(float)
     days_all = np.sort(pd.read_parquet(DA.C / "rows.parquet", columns=["day"]).day.unique())
     out = {"pool": {}, "cells": {c: {} for c in TOPS}, "model": {}}
-    for s in STRATS:
+    for s in strats:
         g = X[X.strat == s]
         out["pool"][s] = {str(Y): dict(n=int((g.year == Y).sum()), win=round(float((g.net2[g.year == Y] > 0).mean()), 4),
                                        net2=round(float(g.net2[g.year == Y].sum()))) for Y in YEARS}
@@ -284,7 +300,7 @@ def cmd_run():
             out["cells"][q][str(Y)] = dict(trades=int(len(a)), per_day=round(len(a) / nd, 2), win2=round(float((a.net2 > 0).mean()), 4) if len(a) else None,
                                            net2=round(float(a.net2.sum())), net1=round(float(a.net1.sum())))
         print(Y, out["model"][str(Y)], {q: out["cells"][q][str(Y)] for q in TOPS}, flush=True)
-    pd.concat(scored).to_parquet(DA.C / "meta_scored.parquet")
+    pd.concat(scored).to_parquet(DA.C / f"{scored_name}.parquet")
     yn = lambda Y, q: float(picks[(Y, q)].net2.sum())
     chosen = {Y: max(TOPS, key=lambda q: sum(yn(y, q) for y in range(2023, Y))) for Y in (2024, 2025, 2026)}
     out["chosen"] = {str(k): v for k, v in chosen.items()}
@@ -313,8 +329,10 @@ def cmd_run():
     ps = [RB.sign_flip_p(pd.concat([picks[(Y, q)] for Y in (2024, 2025)]).groupby("day").net2.sum().reindex(d45, fill_value=0.0).to_numpy())
           for q in TOPS]
     out["bh_2x_2024_25"] = {q: dict(p=round(p_, 4), q=round(float(qq), 4)) for q, p_, qq in zip(TOPS, ps, RB.bh(ps))}
-    json.dump(out, open(RES / "meta.json", "w"), indent=1, default=float)
+    out["bh_p_2x_2024_25"] = dict(zip(TOPS, ps))
+    json.dump(out, open(RES / f"{name}.json", "w"), indent=1, default=float)
     print(json.dumps({k: out[k] for k in ("chosen", "2x", "twins", "bh_2x_2024_25", "by_strategy_taken")}, indent=1, default=float))
+    return out
 
 
 if __name__ == "__main__":

@@ -227,3 +227,35 @@ def test_agent_limits_and_order():
     a = ME.agent(t, 0.5)
     assert list(a.dm) == [19, 60, 90] and list(a.und) == ["A", "B", "C"]      # A busy at 24; 3 a day
     assert len(ME.agent(t, 0.95)) == 0
+
+
+# ------------------------------------------------------------------------------------------------ R236 public indicators
+def test_public_indicators_read_only_bars_up_to_their_own():
+    import r236ind as IN
+    x = _bars_frame(seed=21, days=8)
+    v = np.random.default_rng(3).uniform(100, 1000, len(x))
+    F, S = IN.indicators(x, v)
+    assert sum(int((s != 0).sum()) for s in S.values()) > 10 and np.isfinite(F["pv_res_dist"]).sum() > 50
+    for cut in (170, 333, 512):
+        F2, S2 = IN.indicators(x.iloc[:cut + 1].reset_index(drop=True), v[:cut + 1])
+        for k in S:
+            assert (S2[k] == S[k][:cut + 1]).all(), (k, cut)
+        for k in F:
+            a, b2 = F[k][:cut + 1], F2[k]
+            assert ((a == b2) | (np.isnan(a) & np.isnan(b2))).all(), (k, cut)
+
+
+def test_supply_zone_and_pivot_rules():
+    import pandas as pd
+    import r236ind as IN
+    # two 30-minute candles: small green then a red one with a 3x body -> a supply zone from the green's open up
+    px = [100, 100.2, 100.4, 100.6, 100.8, 101.0,   101.0, 100.4, 99.8, 99.2, 98.6, 98.0] + [98.0] * 12 + [99.5, 99.6]
+    n = len(px)
+    c = np.array(px, float)
+    o = np.r_[100.0, c[:-1]]
+    hi = np.maximum(o, c) + 0.05
+    hi[-1] = 100.3                            # the last bar pokes into the zone (bottom 100) and closes back under it
+    x = pd.DataFrame(dict(day=738000, b=np.arange(n), o=o, h=hi, l=np.minimum(o, c) - 0.05, c=c))
+    F, S = IN.indicators(x, None)
+    assert S["SDZ"][n - 1] == -1
+    assert (S["SDZ"][:n - 1] == 0).all()
