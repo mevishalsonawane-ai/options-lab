@@ -44,4 +44,10 @@ validation:
   paper_forward: 'n/a: failed; nothing proposed'
 notes: 'Rebuilt arms, not the app''s: the absolute numbers say nothing about the app''s R51 / R72 / R52 with their own filters and exits. The
   comparison inside each arm does hold: tight stops and near targets cut winners more than losers on these breakout entries, and adding the
-  opposite option at a directional signal doubles the cost for no gain.'
+  opposite option at a directional signal doubles the cost for no gain. Addendum (Boss, 10 Dec: "Test only last 2 yrs"; a re-cut of the same
+  trades chosen AFTER the results were seen, so descriptive only; results/arms_pairs_last2y.json): 14 Nov 2024 - 13 Nov 2026, 495 sessions, 2x.
+  R51 BASE -Rs 5.60 lakh (11,027 trades), its pairs -8.3 to -12.4 lakh, CE + PE -34 to -35 lakh. R72 BASE -Rs 84,301 (4,951 trades; 1x
+  +30,246), its pairs -2.3 to -5.2 lakh, CE + PE -14 to -15 lakh. R52 BASE +Rs 3,50,099 (997 trades, 51.0% won, profit factor 1.29, max
+  drawdown Rs 84,085, day sign-flip p 0.026, both years positive: +1.34 / +2.16 lakh); R52 with 10 / 20 +Rs 1,16,150 (47.0% won, drawdown
+  88,515, p 0.11), 10 / 15 +1,01,526, 5 / 15 +7,091, 5 / 10 -27,331; R52 CE + PE -2.7 to -3.2 lakh. BH q 1.00 for all 24 new cells. The
+  verdict is unchanged: no new variant beats the arm''s own exit.'
