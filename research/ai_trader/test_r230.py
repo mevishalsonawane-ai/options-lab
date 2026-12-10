@@ -539,3 +539,42 @@ def test_percentile_blend_and_leave_one_year_out_mask():
     first, last = np.where(yrs == 2023)[0][[0, -1]]
     assert not m[first - EN.EMB:first].any() and not m[last + 1:last + 1 + EN.EMB].any()   # embargo on both sides
     assert m[first - EN.EMB - 1] and m[last + EN.EMB + 1]
+
+
+# ------------------------------------------------------------------------------------------------ R247 stress / enhancement tools
+def test_be_sim_equals_r220sim_without_breakeven_and_moves_the_stop_with_it():
+    import r247stress as ST
+    rng = np.random.default_rng(47)
+    n_ok = 0
+    for _ in range(300):
+        C = _rand_path(rng)
+        e = int(rng.integers(5, 300))
+        sq = min(e + int(rng.choice([30, 60])), 360)
+        s, t = float(rng.choice([0.15, 0.2])), float(rng.choice([0.3, 0.4, -1.0]))
+        fb, fs, fst, tk = ST.SIM.SLIP["2x"]
+        a = ST.SIM.simulate(C, e, sq, -1, s, t, 75.0, fb, fs, fst, tk)
+        b = ST.be_sim(C, e, sq, s, t, -1.0, 75.0, fb, fs, fst, tk)
+        if a[3] < 0:
+            assert b[2] < 0
+            continue
+        assert b[0] == pytest.approx(a[1]) and b[1] == pytest.approx(a[2]) and b[3] == a[4] and b[4] == a[5]
+        n_ok += 1
+    assert n_ok > 200
+    mk = np.vstack([np.full(N, 100.0)] * 4 + [np.full(N, 1e6)]).astype(np.float64)
+    mk[1, 12] = 116.0                                  # +16% high at minute 12 arms the breakeven
+    mk[:4, 13:20] = 105.0                              # it holds above the fill for a while
+    mk[2, 20] = 99.0                                   # then dips under the fill at minute 20
+    fb, fs, fst, tk = ST.SIM.SLIP["1x"]
+    off = ST.be_sim(mk, 10, 40, 0.15, 0.30, -1.0, 75.0, fb, fs, fst, tk)
+    on = ST.be_sim(mk, 10, 40, 0.15, 0.30, 0.15, 75.0, fb, fs, fst, tk)
+    assert off[4] == 5 and off[3] == 40 and on[4] == 1 and on[3] == 20
+
+
+def test_agent_day_cap_and_day_stop():
+    import pandas as pd
+    import r247stress as ST
+    t = pd.DataFrame(dict(day=[1] * 6, dm=[19, 30, 60, 90, 120, 150], und=list("ABCDEF"), score=[0.99] * 6,
+                          xr=[25, 55, 85, 115, 145, 175], net2=[-2000.0, -1500.0, 500.0, 500.0, 500.0, 500.0]))
+    assert len(ST.agent(t, 0.5)) == 3 and len(ST.agent(t, 0.5, max_day=5)) == 5
+    a = ST.agent(t, 0.5, max_day=5, day_stop=3000.0)
+    assert list(a.dm) == [19, 30]                      # after -3,500 closed by minute 55, nothing new is taken
