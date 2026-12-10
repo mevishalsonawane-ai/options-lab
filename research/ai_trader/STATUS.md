@@ -1,15 +1,28 @@
-# AI trader (R230): running status
+# AI trader: running status (R230 - R246)
 
-Boss's ask, 9 Dec 2026: make the app's AI understand the market (news, momentum, direction, data, liquidity) and take its
-own trades. Paper only (CLAUDE.md). Pre-registration: `PREREG.md` (committed before any result). Report: `REPORT.md`.
+Boss's ask, 9 Dec 2026: make the app's AI understand the market and take its own trades. Paper only (CLAUDE.md). Every
+study below was pre-registered before its numbers (`PREREG*.md`) and logged in `research/experiments/entries/`.
+Data: Boss's Drive lake, cached outside git (`~/.cache/iraalgo/ai`). Nothing in the app has changed.
 
-| phase | state | note |
+| study | what | result (2x costs) |
 |---|---|---|
-| 1. Inventory | done | `INVENTORY.md` |
-| 2. Feature store | done | 364,809 rows (5 indices x sessions x 5-min grid, Aug 2021 - 13 Nov 2026), 57 features, scramble test clean; `r230data.py`, `r230features.py`, `events_extra.csv` (48 FOMC dates, federalreserve.gov) |
-| 3. Market models | done | direction and trending hour: NOT predictable (holdout AUC 0.50-0.51); move beyond implied: predictable and calibrated (holdout big30 AUC 0.687, CI 0.662-0.712); `r230models.py`, `results/models_*.json`; holdout read once |
-| 4. Paper agent | done: FAILED | 2x costs: 2024-25 -Rs 1,35,530 (969 trades), 2026 holdout -Rs 41,182 (312 trades); nothing proposed for the app; `r230agent.py`, `r230eval.py` |
-| 5. Report to Boss | done | `REPORT.md`; entry `research/experiments/entries/r230-ai-trader.yaml` (rejected) |
+| R230 | one model of the whole market state; paper agent | direction and trend NOT predictable (AUC 0.50-0.51); a move beyond implied IS (AUC 0.69, calibrated); agent lost |
+| R231 | AI straddle scalp | lost every cell and year |
+| R232 | AI-timed iron fly sale | failed |
+| R233 | AI big-move filter on rebuilt R72 / R51 | cut losses every year (BH q <= 0.006) but the arms still lose |
+| R234 | delta / absorption / exhaustion proxies as inputs | no gain in direction |
+| R235 | AI selector over 12 strategy proposers | every year positive, beats random picks, but not significant |
+| R236 | + supply / demand zones, reversal pivots, abnormal volume | no pass |
+| R237 | + 54 library indicators | no pass |
+| R238 | deep network (TCN + table) as the selector; blend | no better than trees |
+| R239 | 5-10 point scalp on the network's picks | lost every cell and year (wins up to 66%) |
+| R240 | CE + PE together, per-leg stop / target | lost |
+| R241 | 560-cell grid of the same | 0 of 560 positive in any year |
+| R242 | Boss's stop / target pairs and CE + PE at R51 / R52 / R72 signals | no variant beats the arms' own exits |
+| R243 | S/R + trend lines + absorption / exhaustion + flow / footprint proxies | none passes; breakouts ~ break-even, reversals lose |
+| R244 | R52 traded less / cheaper (breadth, gap, hold, debit spread, monthly expiry) | no robust gain; rebuilt R52 lost 2021-24, made money 2025-26 |
+| R245 | + gamma (GEX), OI walls, max pain, trend lines as inputs | ranking unchanged |
+| **R246** | **enhanced selector: 16 proposers, win + expected-value blend, bagging, one fixed top-5% rule** | **passes its pre-set bar: 2024-26 +Rs 2.21 lakh on 739 trades, 52% won, drawdown Rs 30k, p 0.0012; 2021-22 positive as never-tested years. Paper / forward test only** |
 
-Forward-only: `r230news.py poll` logs headlines with seen-at times for a later honest test.
-Possible next study (not started, needs its own pre-registration): a non-directional paper trade when p_big is high.
+Next (Boss's choice, nothing started): a paper-only arm for R246 in the app, off by default; or a forward research log.
+Limits: no tick order flow / footprint history; no headline archive (`r230news.py` logs headlines forward).
