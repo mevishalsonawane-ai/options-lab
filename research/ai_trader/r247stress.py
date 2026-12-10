@@ -72,22 +72,31 @@ def be_sim(C, e, sq, stop_f, tgt_f, arm, qty, fb, fs, fst, tk):
     return re_, max(_r2(px * fs) - tk * _ticks(_vol5(v, sq - 1, qty)) * TICK, 0.0), ef, sq, why
 
 
-def reprice(P: pd.DataFrame, paths, exp, stop, tgt, hold, slip, delay=0, arm=-1.0, lots=None) -> np.ndarray:
-    """2-decimal nets of the picks P under one exit / cost setting (NaN where there is no fill)."""
+def attach(picks: dict, paths, exp) -> dict:
+    """Each pick's option path, lot and square-off row, read once (year by year, so the option cache is not thrashed)."""
+    out = {}
+    for k in sorted(picks, key=lambda kk: (kk[1], kk[0])):
+        rows = []
+        for r in picks[k].itertuples():
+            d = int(r.day)
+            Cp, _ = paths.contract(r.und, d, int(r.dm), "C" if r.side > 0 else "P")
+            rows.append((None if Cp is None else np.asarray(Cp, np.float64), DA.lot(r.und, date.fromordinal(d)),
+                         AG.SQ_EXP if exp.get((r.und, d), 0) == 1 else AG.SQ))
+        out[k] = rows
+    return out
+
+
+def reprice(P: pd.DataFrame, att: list, stop, tgt, hold, slip, delay=0, arm=-1.0, lots=None) -> np.ndarray:
+    """Nets of the picks P (with their attached paths) under one exit / cost setting (NaN where there is no fill)."""
     fb, fs, fst, tk = slip
     re_, rx = np.full(len(P), np.nan), np.full(len(P), np.nan)
     qty = np.zeros(len(P))
-    for i, r in enumerate(P.itertuples()):
-        d = int(r.day)
-        Cp, _ = paths.contract(r.und, d, int(r.dm), "C" if r.side > 0 else "P")
-        if Cp is None:
-            continue
-        sq_day = AG.SQ_EXP if exp.get((r.und, d), 0) == 1 else AG.SQ
+    for i, (r, (Cp, q, sq_day)) in enumerate(zip(P.itertuples(), att)):
         e = int(r.dm) + 1 + delay
-        if e >= sq_day:
+        if Cp is None or e >= sq_day:
             continue
-        qty[i] = DA.lot(r.und, date.fromordinal(d))
-        a = be_sim(np.asarray(Cp, np.float64), e, min(e + hold, sq_day), stop, tgt, arm, qty[i], fb, fs, fst, tk)
+        qty[i] = q
+        a = be_sim(Cp, e, min(e + hold, sq_day), stop, tgt, arm, q, fb, fs, fst, tk)
         if a[2] >= 0:
             re_[i], rx[i] = a[0], a[1]
     ok = np.isfinite(re_) & np.isfinite(rx)
@@ -149,7 +158,9 @@ def cmd_run():
     S.update({("lo", Y): load("leave_one_year_out", Y) for Y in LO})
     picks = {k: agent(t, float(t.thr.iloc[0])) for k, t in S.items()}
     slip2 = SIM.SLIP["2x"]
-    par = {k: reprice(p, paths, exp, *BASE, slip2) for k, p in picks.items()}
+    att = attach(picks, paths, exp)
+    print("paths attached", flush=True)
+    par = {k: reprice(p, att[k], *BASE, slip2) for k, p in picks.items()}
     worst = max(float(np.nanmax(np.abs(par[k] - picks[k].net2.to_numpy()))) for k in picks)
     assert worst < 0.01, f"re-pricing does not reproduce R246's nets (max diff {worst})"
     print("parity with R246's nets: max difference Rs", round(worst, 4), flush=True)
@@ -169,7 +180,7 @@ def cmd_run():
     out = {"R246": {**table(base), "max_dd_2024_26": round(RB.max_drawdown(bs.to_numpy())), "net_2024_26": round(float(bs.sum()))}, "stress": {}, "enhance": {}}
     # ---- A. stress
     for nm, kw in (("S1_costs_x3", dict(slip=SLIP3)), ("S2_late_fill", dict(slip=slip2, delay=1)), ("S3_both", dict(slip=SLIP3, delay=1))):
-        nets = {k: reprice(p, paths, exp, *BASE, kw["slip"], delay=kw.get("delay", 0)) for k, p in picks.items()}
+        nets = {k: reprice(p, att[k], *BASE, kw["slip"], delay=kw.get("delay", 0)) for k, p in picks.items()}
         t = table(nets)
         s = series(nets, picks)
         t.update(net_2024_26=round(float(s.sum())), max_dd_2024_26=round(RB.max_drawdown(s.to_numpy())), sign_flip_p=round(RB.sign_flip_p(s.to_numpy()), 4),
@@ -186,9 +197,9 @@ def cmd_run():
     cand = {}
     for nm, (st, tg, hd, arm) in (("E1_20_40_60", (0.20, 0.40, 60, -1.0)), ("E2_15_none_60", (0.15, -1.0, 60, -1.0)), ("E3_15_30_60", (0.15, 0.30, 60, -1.0)),
                                  ("E4_breakeven_at_15", (0.15, 0.30, 30, 0.15))):
-        cand[nm] = ({k: reprice(p, paths, exp, st, tg, hd, slip2, arm=arm) for k, p in picks.items()}, picks)
+        cand[nm] = ({k: reprice(p, att[k], st, tg, hd, slip2, arm=arm) for k, p in picks.items()}, picks)
     lots = {k: np.where(p.score.to_numpy() >= p.q975.to_numpy(), 2.0, 1.0) for k, p in picks.items()}
-    cand["E5_two_lots_top_2.5pct"] = ({k: reprice(p, paths, exp, *BASE, slip2, lots=lots[k]) for k, p in picks.items()}, picks)
+    cand["E5_two_lots_top_2.5pct"] = ({k: reprice(p, att[k], *BASE, slip2, lots=lots[k]) for k, p in picks.items()}, picks)
     for nm, kw in (("E6_max_5_a_day", dict(max_day=5)), ("E7_day_stop_3000", dict(day_stop=3000.0))):
         pk = {k: agent(t, float(t.thr.iloc[0]), **kw) for k, t in S.items()}
         cand[nm] = ({k: p.net2.to_numpy() for k, p in pk.items()}, pk)
