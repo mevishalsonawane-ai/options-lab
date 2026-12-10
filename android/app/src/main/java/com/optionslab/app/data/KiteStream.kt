@@ -871,21 +871,18 @@ object KiteStream {
     private fun prune(nowMs: Long, pathIdleMs: Long): Pruned {
         val keep = followedNow()
         var paths = 0
-        val it = this.paths.entries.iterator()
-        while (it.hasNext()) {
-            val (t, path) = it.next()
+        for ((t, path) in this.paths.entries.toList()) {
             if (t in keep) continue
-            if (pathIdleMs > 0) { val last = path.latestMs(); if (last != null && nowMs - last < pathIdleMs) continue }
+            if (pathIdleMs > 0) { val last = path.latestMs(); if (last != null && nowMs - last in 0 until pathIdleMs) continue }   // a clock set back: idle (unfollowed only)
             // Looked at again just before it goes (review, 14 Oct): one followed this very moment keeps its path.
-            if (!followsNow(t)) { it.remove(); paths++ }
+            // Only the path looked at (review, 10 Dec 2026): one the socket thread made new meanwhile stays.
+            if (!followsNow(t) && this.paths.remove(t, path)) paths++
         }
         val candles = runCatching { candles.prune(keep, nowMs / 1000) }.getOrDefault(0)
         var ticks = 0
-        val ti = this.ticks.entries.iterator()
-        while (ti.hasNext()) {
-            val (t, seen) = ti.next()
+        for ((t, seen) in this.ticks.entries.toList()) {
             if (t in keep || nowMs - seen.arrived < TICK_IDLE_MS) continue
-            if (!followsNow(t)) { ti.remove(); ticks++ }
+            if (!followsNow(t) && this.ticks.remove(t, seen)) ticks++
         }
         return Pruned(paths, candles, ticks)
     }

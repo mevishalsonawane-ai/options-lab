@@ -42,7 +42,7 @@ object MemoryTrim {
     }
 
     /** [items] let go now, each on its own (one failing never stops the rest). Internal: the tests call it directly. */
-    internal fun release(items: List<MemoryPlan.Item>, level: Int): List<MemoryPlan.Item> {
+    internal fun release(items: List<MemoryPlan.Item>, level: Int, kind: String = "${MemoryPlan.kind(level)} (level $level)"): List<MemoryPlan.Item> {
         val done = ArrayList<MemoryPlan.Item>()
         var paths = 0; var candles = 0
         for (i in items) runCatching {
@@ -66,10 +66,16 @@ object MemoryTrim {
             }
             done += i
         }
-        lastLine = "${MemoryPlan.kind(level)} (level $level): let go " + done.joinToString(", ") { it.words } +
+        lastLine = "$kind: let go " + done.joinToString(", ") { it.words } +
             (if (paths + candles > 0) " ($paths paths, $candles instruments' candles)" else "") + "; the position watch untouched"
         return done
     }
+
+    /**
+     * 10 Dec 2026 (review): the app's own heap watch ([HeapWatchHost]) let memory go at [nowMs] - pressure, as after Android's trim, so
+     * what waits under pressure (the Candle agent's batch, the shared knowledge and the research index) does not load it straight back.
+     */
+    fun markPressure(nowMs: Long) { lastAt = nowMs }
 
     /** TEST ONLY: as a fresh process. */
     internal fun resetForTest() { lastAt = 0L; lastLine = null }

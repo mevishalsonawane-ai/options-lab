@@ -38,10 +38,14 @@ object HeapWatchHost {
         nowMs: Long = System.currentTimeMillis(),
     ): HeapWatch.Decision {
         val (ns, d) = synchronized(this) { HeapWatch.decide(state, used, max, nowMs).also { state = it.first } }
+        val items = if (d.level > 0) MemoryPlan.releases(d.level) else emptyList()
         var pruned: KiteStream.Pruned? = null
-        if (d.pruneStream) pruned = runCatching { KiteStream.pruneScheduled(nowMs) }.getOrNull()
+        // A release that lets the idle paths go prunes the stream itself (harder than the scheduled prune): one pass, not two.
+        if (d.pruneStream && MemoryPlan.Item.IDLE_PATHS !in items) pruned = runCatching { KiteStream.pruneScheduled(nowMs) }.getOrNull()
         if (d.level > 0) {
-            val done = runCatching { MemoryTrim.release(MemoryPlan.releases(d.level), d.level) }.getOrDefault(emptyList())
+            // Pressure, as after Android's trim: what waits under pressure does not load straight back what is let go here (review).
+            MemoryTrim.markPressure(nowMs)
+            val done = runCatching { MemoryTrim.release(items, d.level, kind = "heap watch (heap ${d.pct}% of its limit)") }.getOrDefault(emptyList())
             runCatching {
                 Diag.record("health", "heap ${d.pct}% of its limit: letting go " + done.joinToString(", ") { it.words } + "; the position watch untouched")
             }

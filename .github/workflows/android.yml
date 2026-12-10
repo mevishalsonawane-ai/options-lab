@@ -21,7 +21,7 @@ on:
         # 10 Dec 2026 (Boss's DefaultExecutor out-of-memory crash, release 187d48c had no mapping): rebuild an older commit's
         # release variant only to get its R8 mapping (R8 gives the same names for the same inputs and toolchain). Nothing is
         # published from such a run: no release, no notification; its mapping and APKs are an artifact only.
-        description: "Mapping only: a commit to rebuild for its R8 mapping (nothing is published). Leave empty for a normal build."
+        description: "Mapping only: the FULL 40-character commit SHA to rebuild for its R8 mapping (nothing is published). Leave empty for a normal build."
         required: false
         default: ""
 
@@ -73,6 +73,14 @@ jobs:
       run:
         working-directory: android
     steps:
+      # A mapping-only run takes a full commit SHA (checkout reads anything shorter as a branch, and an artifact name holds no "/").
+      - name: Mapping-only input check
+        if: inputs.mapping_ref != ''
+        working-directory: .
+        env:
+          REF: ${{ inputs.mapping_ref }}
+        run: |
+          echo "$REF" | grep -qE '^[0-9a-f]{40}$' || { echo "::error::mapping_ref must be a full 40-character commit SHA (got '$REF')."; exit 1; }
       - uses: actions/checkout@v4
         with:
           # Empty (every normal run): the run's own commit, as before.

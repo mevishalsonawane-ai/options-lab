@@ -52,6 +52,18 @@ class HeapWatchHostTest : RobolectricTest() {
         assertNull(KiteStream.seen(recent))
     }
 
+    /** Review (10 Dec 2026): a clock set back leaves an unfollowed path "in the future"; it still goes, a held one never. */
+    @Test fun aClockSetBackStillPrunesUnfollowedPaths() {
+        val held = 4_001L; val other = 4_002L
+        KiteStream.want("positions", listOf(held))
+        val now = System.currentTimeMillis()
+        val ahead = now + 3_600_000L
+        KiteStream.feedForTest(listOf(tick(held, 100.0, ahead), tick(other, 50.0, ahead)), ahead)
+        assertEquals(1, KiteStream.pruneScheduled(now).paths)
+        assertNotNull(KiteStream.highSince(held, ahead - 1_000))
+        assertNull(KiteStream.highSince(other, ahead - 1_000))
+    }
+
     @Test fun nothingStreamedNothingToDo() {
         assertEquals(KiteStream.Pruned(0, 0, 0), KiteStream.pruneScheduled(System.currentTimeMillis()))
     }
@@ -98,13 +110,22 @@ class HeapWatchHostTest : RobolectricTest() {
         KiteStream.want("positions", listOf(held))
         val now = System.currentTimeMillis()
         val old = now - 3 * 3_600_000L
-        KiteStream.feedForTest(listOf(tick(held, 100.0, old), tick(other, 40.0, old)), old)
+        KiteStream.feedForTest(listOf(tick(held, 100.0, old)), old)
+        // Traded a minute ago and followed by nothing: the scheduled prune keeps it, a full heap's release does not.
+        KiteStream.feedForTest(listOf(tick(other, 40.0, now - 60_000)), now - 60_000)
         HeapWatchHost.look(used = 100 * mb, max = 512 * mb, nowMs = now)   // the first look: a prune
+        assertNotNull("kept by the scheduled prune", KiteStream.highSince(other, now - 120_000))
+        assertEquals(0L, MemoryTrim.lastAt)
         val d = HeapWatchHost.look(used = 460 * mb, max = 512 * mb, nowMs = now + HeapWatch.CHECK_MS)
         assertEquals(MemoryPlan.RUNNING_CRITICAL, d.level)
-        assertTrue(MemoryTrim.lastLine.orEmpty(), MemoryTrim.lastLine.orEmpty().endsWith("the position watch untouched"))
+        val trim = MemoryTrim.lastLine.orEmpty()
+        assertTrue(trim, trim.startsWith("heap watch (heap 89% of its limit): let go the language model"))
+        assertTrue(trim, trim.endsWith("the position watch untouched"))
+        // Pressure marked (review): what waits under pressure does not load it straight back.
+        assertEquals(now + HeapWatch.CHECK_MS, MemoryTrim.lastAt)
+        assertTrue(MemoryTrim.underPressure(now + HeapWatch.CHECK_MS + 60_000))
         assertNotNull(KiteStream.highSince(held, old - 1_000))
-        assertNull(KiteStream.highSince(other, old - 1_000))
+        assertNull("let go by the release", KiteStream.highSince(other, now - 120_000))
         val line = HeapWatchHost.lastLine.orEmpty()
         assertTrue(line, line.startsWith("heap 89% of its limit now (highest 89%)"))
         // Still full half a minute later: no second release (no loop).
