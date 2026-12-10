@@ -120,6 +120,9 @@ def cmd_run():
             ts = te.assign(score=s_te).sort_values(["day", "dm", "score"], ascending=[True, True, False])
             a = ME.agent(ts, thr)
             picks[(kind, Y)] = a
+            keep = ["strat", "und", "day", "dm", "b", "side", "year", "net1", "net2", "xr", "score"]
+            ts[keep].assign(kind=kind, thr=thr, q90=float(np.quantile(s_tr, 0.90)), q925=float(np.quantile(s_tr, 0.925)),
+                            q975=float(np.quantile(s_tr, 0.975)), q99=float(np.quantile(s_tr, 0.99))).to_parquet(DA.C / f"enh_scored_{kind}_{Y}.parquet")
             out[kind][str(Y)] = {**summarise(a, yd[Y]), "train": int(len(tr)), "test": int(len(te))}
             print(kind, Y, out[kind][str(Y)], flush=True)
     t = pd.concat([picks[("walk_forward", Y)] for Y in (2024, 2025, 2026)])
