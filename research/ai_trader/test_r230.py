@@ -365,3 +365,54 @@ def test_pair_trade_cuts_the_loser_and_runs_the_winner():
     assert LG.pair_trade(mk(100.0), mk(100.0), 10, 360, 0.10, 0.20, 0, 75.0, "1x")[4] == 360    # cap 0: held to 15:15
     o = LG.outcomes(np.array([3, 1, 5]), np.array([1, 1, 5]))
     assert o["one_stop_one_target"] == pytest.approx(1 / 3, abs=1e-4) and o["both_stopped"] == pytest.approx(1 / 3, abs=1e-4)
+
+
+# ------------------------------------------------------------------------------------------------ R241 grid simulator
+def _rand_path(rng, base=100.0):
+    c = base * np.exp(np.cumsum(rng.normal(0, 0.01, N)))
+    o = np.r_[base, c[:-1]] * (1 + rng.normal(0, 0.002, N))
+    L = np.vstack([o, np.maximum(o, c) * (1 + rng.uniform(0, 0.01, N)), np.minimum(o, c) * (1 - rng.uniform(0, 0.01, N)), c,
+                   rng.uniform(0, 5000, N)])
+    L[:4, rng.choice(N, 12, replace=False)] = np.nan
+    return L
+
+
+def test_grid_pair_sim_equals_r220sim_leg_by_leg_without_breakeven():
+    import r241grid as GR
+    rng = np.random.default_rng(41)
+    out = np.empty(6)
+    checked = 0
+    for _ in range(300):
+        C, P = _rand_path(rng), _rand_path(rng, 80.0)
+        e = int(rng.integers(5, 300))
+        sq = min(e + int(rng.choice([15, 30, 60, 400])), 360)
+        s, t = float(rng.choice([0.05, 0.1, 0.3])), float(rng.choice([0.1, 0.5, -1.0]))
+        for cost in ("1x", "2x"):
+            fb, fs, fst, tk = GR.SIM.SLIP[cost]
+            a = GR.SIM.simulate(C, e, sq, -1, s, t, 75.0, fb, fs, fst, tk)
+            b = GR.SIM.simulate(P, e, sq, -1, s, t, 75.0, fb, fs, fst, tk)
+            ok = GR.pair_sim(C, P, e, sq, s, t, False, 75.0, fb, fs, fst, tk, out)
+            if a[3] < 0 or b[3] < 0:
+                assert not ok
+                continue
+            assert ok and out[0] == pytest.approx(a[1]) and out[1] == pytest.approx(a[2]) and out[4] == a[5]
+            assert out[2] == pytest.approx(b[1]) and out[3] == pytest.approx(b[2]) and out[5] == b[5]
+            checked += 1
+    assert checked > 300
+
+
+def test_breakeven_rule_moves_the_survivor_stop_only_after_a_stop():
+    import r241grid as GR
+    mk = lambda v: np.vstack([np.full(N, v)] * 4 + [np.full(N, 1e6)]).astype(np.float64)
+    C, P = mk(100.0), mk(100.0)
+    P[2, 15] = 85.0                                    # the put is stopped at minute 15
+    C[1, 16:19] = 108.0                                # the call rises, then dips back under its fill at minute 20
+    C[2, 20] = 99.0
+    C[3, 20:] = C[0, 21:] = 99.5
+    fb, fs, fst, tk = GR.SIM.SLIP["1x"]
+    off, on = np.empty(6), np.empty(6)
+    GR.pair_sim(C, P, 10, 60, 0.10, 0.50, False, 75.0, fb, fs, fst, tk, off)
+    GR.pair_sim(C, P, 10, 60, 0.10, 0.50, True, 75.0, fb, fs, fst, tk, on)
+    assert off[4] == 5 and on[4] == 1                  # without the rule the call runs to the cap; with it, out at breakeven
+    assert on[1] == pytest.approx(100.0 * fst - 2 * tk * GR.TICK, abs=0.06) and on[5] == off[5] == 1
+    assert len(GR.cells()) == 560 and len({GR.cname(c) for c in GR.cells()}) == 560
