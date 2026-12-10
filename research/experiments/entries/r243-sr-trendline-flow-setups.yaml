@@ -1,0 +1,48 @@
+id: r243-sr-trendline-flow-setups
+title: 'R243 trend lines + support / resistance + absorption / exhaustion + order-flow and footprint proxies as nine trade setups, two exits, all option years'
+family: flow-oi
+date: '2026-12-10'
+doc: research/ai_trader/PREREG_SRFLOW.md
+hypothesis: 'Boss, 10 Dec 2026: "check trend line + support and resistance + absorption and exhaustion + orderflow + footchart, for all the data we
+  have". Pre-registered (PREREG_SRFLOW.md, before any number): some combined setup is positive at 2x in each of 2023 - 2026, beats random entries
+  and passes BH over the 18 cells; flow confirmation improves its price-only control.'
+data_version: 'Drive lake index and option minutes, option-volume flow grids (~/.cache/iraalgo/ai), 2 Aug 2021 - 13 Nov 2026, five indices; pool of
+  every 5-minute bar, both sides'
+period:
+  design: 'no parameter chosen on results; 2021 - 22 reported, 2023 - 2026 judged'
+  holdout: 'none untouched'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index 5-minute bars (15-minute pivots and previous-day levels as S/R; lines through the last two 5-minute swings as trend
+  lines). Flow terms are PROXIES: option-chain 1-minute volume signed by the tick rule (delta, volume ratio, minutes imbalanced); no tick data with
+  bid / ask exists for these years, so this is not a true footprint test. Prefix-tested (test_r230.py)'
+model_or_rule: 'SR_ABSORB, SR_REJECT (control), EXHAUST, SR_BREAK_FLOW, SR_BREAK (control), TL_BREAK_FLOW, TL_BREAK (control), TL_BOUNCE, FP_STACK;
+  1-ITM, exit A -15% / +30% / 30 min or B -20% / +40% / 60 min; one open trade per setup and index'
+settings: research/ai_trader/r243srflow.py
+prereg: research/ai_trader/PREREG_SRFLOW.md
+variants_tried: 18
+results:
+  summary: 'Nothing passes. Reversal setups lose heavily; breakouts with flow are about break-even. 2023 - 26 at 2x, exit A (trades, win, net, a
+    trade): SR_BREAK_FLOW 5,749, 42.3%, +Rs 38,673 (+6.7; 2023 -65,246, 2024 -23,842, 2025 +2,916, 2026 +1,24,844; 1x +1,36,121; sign-flip p
+    0.41); SR_BREAK (its control) 8,954, 41.7%, -1,19,356 (-13.3); FP_STACK 10,945, 40.2%, -5,68,146 (-51.9); TL_BREAK_FLOW 7,778, 38.5%,
+    -6,46,683 (-83.1) vs TL_BREAK -9,09,003 (-90.5); TL_BOUNCE 6,516, 38.2%, -8,11,244 (-124.5); SR_ABSORB 2,669, 40.0%, -4,02,984 (-151.0) vs
+    SR_REJECT 9,080, 37.8%, -17,53,036 (-193.1); EXHAUST 3,449, 38.6%, -5,84,883 (-169.6). Exit B is worse for every setup. 2021 - 22 negative
+    for every cell but two tiny ones (+2,756 and +5,636 in 2021). A random entry costs -Rs 91 to -180 a trade (exit A, by year). Flow confirmation
+    helped its price-only control by about Rs 20 (S/R break), Rs 42 (absorption vs plain rejection) and Rs 7 (trend-line break) a trade - never
+    enough to make money. BH q 1.00 for all 18.'
+  costs: 'r220sim fills (next open x FB plus half-spread ticks), r206sim dated charges, 1x and 2x'
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'fail: 17 of 18 cells negative at 2x over 2023-26; the one positive (SR_BREAK_FLOW A, +Rs 38,673) is negative in 2023 and 2024'
+  walk_forward: 'fail: nothing tuned; no cell positive in each of 2023, 2024, 2025, 2026'
+  monte_carlo: 'fail: Rs 50,000 start, chance of touching Rs 25,000 81% for the best cell, 88 - 100% for the rest'
+  permutation: 'fail: day sign-flip p 0.41 at best; same-day same-side random twins: the breakouts do not beat them (p 0.83 - 1.00), the reversal
+    setups lose less than them (p 0.001) but still lose'
+  overfitting: 'fail: 18 cells, every BH q 1.00'
+  lookahead: 'pass: every setup prefix-tested; levels, swings and candles used only after they are confirmed; fills at the next open'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: failed; nothing proposed'
+notes: 'Consistent with R236 (zone / pivot rejections lose, pivot breaks are the usable part) and R234 (the flow proxy adds a little, not enough).
+  The flow here is an option-volume proxy; whether true tick order flow and a real footprint do better can only be tested with tick data (bid /
+  ask), which the lake does not have. R228''s 20 recorded days of real delta did not lead price.'
