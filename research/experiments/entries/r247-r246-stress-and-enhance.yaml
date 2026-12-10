@@ -32,7 +32,7 @@ results:
   costs: 'r220sim fill rules via be_sim (equal to r220sim.simulate, tested), r206sim dated charges; 2x unless stated; x3 = fill x 1.0015 / 0.9985,
     stop sale x 0.997, three half-spread ticks'
 holdout_read: null
-verdict: not-a-test
+verdict: rejected
 validation:
   costs: 'pass: R246 stays positive in every walk-forward year and in 2021 / 2022 at three times the standard slippage'
   walk_forward: 'n/a: no new rule adopted; R246''s own walk-forward is unchanged. A one-minute-late fill keeps 2024 - 26 positive but turns 2023
@@ -44,4 +44,5 @@ validation:
   survivorship: 'n/a: index options'
   paper_forward: 'n/a: nothing new proposed; the stress adds a requirement for any paper arm: entries must go at the signal minute''s next open'
 notes: 'What it adds to R246: robust to costs, seeds and the loss of its largest proposer; fragile to latency - about 40% of the edge is in the
-  first minute after the signal, so an implementation that fills late will see roughly half the research result. R246 stays as it is.'
+  first minute after the signal, so an implementation that fills late will see roughly half the research result. R246 stays as it is.
+  Verdict "rejected" is for the seven enhancement candidates (none qualifies); the stress tests are measurements of R246, not new rules.'
