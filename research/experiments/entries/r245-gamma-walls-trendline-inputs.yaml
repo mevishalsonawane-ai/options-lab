@@ -1,0 +1,46 @@
+id: r245-gamma-walls-trendline-inputs
+title: 'R245 gamma exposure (GEX, flip level), OI walls, max pain and trend-line distances as inputs to the R237 AI selector'
+family: flow-oi
+date: '2026-12-10'
+doc: research/ai_trader/PREREG_GEX.md
+hypothesis: 'Boss, 10 Dec 2026: "Does this all strategies checks trend lines, support resistance, OI, gamma ...". Audit: gamma, strike-by-strike OI
+  and trend lines were missing from the AI''s inputs. Pre-registered (PREREG_GEX.md, after R235 - R238, before any number here): adding them makes
+  the selector rank proposals better and pass the profit bar.'
+data_version: 'Drive lake option minutes (OI, IV, strike, spot, ATM-10..+10), R237 pool and features (~/.cache/iraalgo/ai), Aug 2021 - 13 Nov 2026;
+  201,368 priced proposals; chain inputs present on 79 - 80% of bars, trend-line inputs on about half (a line exists only after two rising lows /
+  falling highs)'
+period:
+  design: 'R235''s walk-forward (test years 2023 - 2026, earlier sessions only, 5-session embargo; cell chosen on earlier years)'
+  holdout: 'none untouched (as R235)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index; chain context at the decision bar''s last minute: gex_net, gex_size, gex_flip_dist, gex_atm_share (Black-Scholes gamma
+  x OI x spot^2 / 100, calls +, puts -), call / put wall distance and share, wall_skew, maxpain_dist; trend lines: tl_sup_dist, tl_res_dist and
+  slopes (R243''s lines); five side-signed copies. Unit-tested and prefix-tested (test_r230.py)'
+model_or_rule: 'R237''s selector unchanged (15 proposers, LightGBM R230 settings, top 20 / 10 / 5% cells, max 3 a day) with the 19 inputs added'
+settings: research/ai_trader/r245gex.py
+prereg: research/ai_trader/PREREG_GEX.md
+variants_tried: 3
+results:
+  summary: 'No pass and no better ranking. Learner AUC 0.539 / 0.538 / 0.540 / 0.528 in 2023-26 (R237 0.536 / 0.539 / 0.544 / 0.527). The model does
+    use the new inputs a little: 11.1% of its total gain, gex_size the 9th and call_wall_share the 14th most used of 217, trend-line slope 18th;
+    max pain, wall skew and the flip level rank 57th - 154th. Walk-forward-chosen series at 2x: 2024 -Rs 9,340 (705 trades, 43.6% won), 2025 -8,041
+    (706, 48.7%), 2026 +44,382 (412, 49.3%); total +27,001 on 1,823 trades (1x +67,547), profit factor 1.02, max drawdown 66,645, sign-flip p
+    0.39, floor chance 71%, twins p 0.001. The top-5% cell made +9,730 / +3,100 / +1,23,054 / +44,382 (80 / 187 / 203 / 412 trades; p 0.004 on
+    2024-25, BH q 0.034 over the 18 cells of R235 - R245) but the walk-forward rule chose the top-20% cell for 2024 and 2025, so it is not the
+    result. Observation across the five tree / blend runs (R235, R236, R237, R238 ENS, R245), stated as a lead and not a finding: the top-5% cell
+    was positive in 18 of its 20 year-cells.'
+  costs: 'r220sim fills (next open x FB plus half-spread ticks), r206sim dated charges, 1x and 2x'
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'fail: chosen series negative in 2024 and 2025 at 2x (1x -Rs 1,116 / +11,699 / +56,964)'
+  walk_forward: 'fail: the cell chosen on earlier years loses 2024 and 2025'
+  monte_carlo: 'fail: Rs 50,000 start, chance of touching Rs 25,000 71%'
+  permutation: 'fail: day sign-flip p 0.39; twins pass (p 0.001: the picking beats random picks)'
+  overfitting: 'fail: the chosen series is not significant; one cell of 18 has BH q 0.034 but was not chosen walk-forward'
+  lookahead: 'pass: chain inputs are one minute''s snapshot at the decision bar''s last minute; trend lines prefix-tested; fills at the next open'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: failed; a forward paper test of the fixed top-5% rule is the only honest way to check the lead above'
+notes: 'With gamma, OI walls, max pain and trend lines the AI now sees every data type Boss listed that the lake can supply (true tick order flow and
+  footprint remain proxies). Ranking skill stays at AUC 0.53 - 0.54: the limit is the information in the data, not a missing input.'
