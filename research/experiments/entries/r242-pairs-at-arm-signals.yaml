@@ -1,0 +1,47 @@
+id: r242-pairs-at-arm-signals
+title: 'R242 Boss''s stop / target pairs (5-10, 10-15, 5-15, 10-20 %), one-sided and as a CE + PE pair, at rebuilt R51 / R52 / R72 signals'
+family: trade-management
+date: '2026-12-10'
+doc: research/ai_trader/PREREG_ARMS.md
+hypothesis: 'Boss, 10 Dec 2026: "What about we use it in r51, r52, r72". Pre-registered (PREREG_ARMS.md, before any number): at the three arms''
+  signal moments, the small stop / target pairs - on the arm''s one-sided buy or on a CE + PE pair - are positive in each of 2024, 2025, 2026 at 2x
+  and beat the arm''s simple own exit.'
+data_version: 'Drive lake index and option minutes (~/.cache/iraalgo/ai), 2023 - 13 Nov 2026; 56,274 signals, 32,279 base trades (R51 21,338, R72
+  9,007, R52 1,934)'
+period:
+  design: 'no parameter chosen on results; 2023 reported, 2024 - 2026 judged'
+  holdout: 'none untouched: R233 had read 2026 for the rebuilt R51 / R72 (stated)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index. R51 Donchian 20 and R72 breadth Donchian as R233''s rebuild; R52 open outside the previous session''s TPO value area
+  (h37 profile_levels) confirmed by the first 5-minute close, 09:20, never on expiry day. NOT the app''s walk (no picker, Supertrend, caps, Solo
+  layer or 09:25 exit)'
+model_or_rule: 'BASE: R51 / R72 1-ITM -15% / +30% / 30 min; R52 1-ITM -30% / no target / 90 min. ONE: the 1-ITM buy with stop / target 5 / 10, 10 /
+  15, 5 / 15, 10 / 20 %, 30 min. BOTH: ATM CE + PE, each leg with the same pair, 30 min. One open trade per arm and index (BASE occupancy)'
+settings: research/ai_trader/r242arms.py
+prereg: research/ai_trader/PREREG_ARMS.md
+variants_tried: 24
+results:
+  summary: 'No variant passes; the CE + PE pair is far worse than the arms'' own one-sided buy. 2x nets 2023 / 24 / 25 / 26. R51 BASE -3.69 / -5.18 /
+    -4.86 / +0.29 lakh (4,859 - 5,971 trades a year); best ONE (10 / 20) -3.86 / -5.44 / -5.93 / -1.16; BOTH -8.3 to -18.1 lakh a year. R72 BASE
+    -1.35 / -2.08 / -1.37 / +1.24 lakh (2,115 - 2,381 trades); best ONE (10 / 20) -1.50 / -2.43 / -1.57 / +0.06; BOTH -3.2 to -8.1 lakh a year.
+    R52 BASE -Rs 24,016 / -1,57,007 / +1,11,353 / +2,14,622 (461 - 532 trades, 36 - 52% won; +Rs 1.45 lakh over four years, 2024 negative); ONE
+    10 / 20: +17,625 / -41,995 / +38,919 / +55,952 (+Rs 70,501; wins 36 - 47%); ONE 10 / 15: -146 / -38,990 / +33,005 / +51,110; ONE 5 / 10 and
+    5 / 15 negative every year; BOTH -Rs 63k to -2.2 lakh a year although the pair "wins" 46 - 62% of the time. Every one-sided pair on R51 and
+    R72 is worse than BASE in at least three of four years; on R52 the 10% stops cut the bad year (2024) by three quarters and the good years by
+    two thirds to three quarters.'
+  costs: 'r220sim fills (next open x FB plus half-spread ticks; stop sale slips, target at its level), r206sim dated charges, 1x and 2x'
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'fail: no new cell positive in each of 2024, 2025, 2026 at 2x (every cell negative in 2024)'
+  walk_forward: 'fail: nothing chosen on results; year by year no cell is positive throughout and none beats BASE in every year'
+  monte_carlo: 'n/a: no passing series'
+  permutation: 'fail: day sign-flip p 0.30 at best (R52 ONE 10 / 20), 1.00 for most'
+  overfitting: 'fail: 24 cells, every BH q 1.00'
+  lookahead: 'pass: signals from closed bars / the previous session only (test_r230.py: Donchian prefix, R52 rule), fills at the next open'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: failed; nothing proposed'
+notes: 'Rebuilt arms, not the app''s: the absolute numbers say nothing about the app''s R51 / R72 / R52 with their own filters and exits. The
+  comparison inside each arm does hold: tight stops and near targets cut winners more than losers on these breakout entries, and adding the
+  opposite option at a directional signal doubles the cost for no gain.'
