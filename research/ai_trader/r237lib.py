@@ -283,11 +283,14 @@ def cmd_build():
     print(f.shape, f.drop(columns=["und", "day", "b"]).notna().mean().round(3).min())
 
 
-def build_X() -> tuple[pd.DataFrame, list, list]:
-    """R236's 15-proposer pool with every input: (X, R236's columns, R237's columns)."""
-    p = pd.concat([pd.read_parquet(DA.C / "meta_pool.parquet"), pd.read_parquet(DA.C / "ind_pool.parquet")], ignore_index=True)
+def build_X(extra_pool: pd.DataFrame | None = None, strats=None) -> tuple[pd.DataFrame, list, list]:
+    """R236's 15-proposer pool with every input: (X, R236's columns, R237's columns). R246 adds a pool (R52) and its name."""
+    pools = [pd.read_parquet(DA.C / "meta_pool.parquet"), pd.read_parquet(DA.C / "ind_pool.parquet")]
+    if extra_pool is not None:
+        pools.append(extra_pool)
+    p = pd.concat(pools, ignore_index=True)
     p = p.sort_values(["day", "dm", "und", "strat"]).reset_index(drop=True)
-    X, cols = ME.design(p, strats=IN.ALL_STRATS)
+    X, cols = ME.design(p, strats=strats or IN.ALL_STRATS)
     X = X.merge(pd.read_parquet(DA.C / "ind_feats.parquet"), on=["und", "day", "b"], how="left")
     lib = pd.read_parquet(DA.C / "lib_feats.parquet")
     lcols = [c for c in lib.columns if c not in ("und", "day", "b")]

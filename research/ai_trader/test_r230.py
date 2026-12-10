@@ -522,3 +522,20 @@ def test_trend_line_inputs_read_only_bars_up_to_their_own():
         for k in F:
             a, b2 = F[k][:cut + 1], F2[k]
             assert ((a == b2) | (np.isnan(a) & np.isnan(b2))).all(), (k, cut)
+
+
+# ------------------------------------------------------------------------------------------------ R246 enhanced selector
+def test_percentile_blend_and_leave_one_year_out_mask():
+    import pandas as pd
+    import r246enh as EN
+    tr = np.array([0.1, 0.2, 0.3, 0.4])
+    assert list(EN.pct_of(tr, np.array([0.05, 0.2, 0.35, 0.9]))) == [0.0, 0.5, 0.75, 1.0]
+    d0 = __import__("datetime").date
+    days = np.array([d0(2022, 12, 20).toordinal() + i for i in range(0, 400)])       # Dec 2022 .. Jan 2024
+    X = pd.DataFrame(dict(day=days))
+    m = EN.loyo_mask(X, 2023, days)
+    yrs = np.array([d0.fromordinal(int(d)).year for d in days])
+    assert not m[yrs == 2023].any()                                                  # no test-year row trains
+    first, last = np.where(yrs == 2023)[0][[0, -1]]
+    assert not m[first - EN.EMB:first].any() and not m[last + 1:last + 1 + EN.EMB].any()   # embargo on both sides
+    assert m[first - EN.EMB - 1] and m[last + EN.EMB + 1]
