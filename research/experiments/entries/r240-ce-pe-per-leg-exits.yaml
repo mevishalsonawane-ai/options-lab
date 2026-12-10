@@ -1,0 +1,43 @@
+id: r240-ce-pe-per-leg-exits
+title: 'R240 buy the ATM CE and PE together, each leg with its own stop (10 / 15%) and target (20 / 30%), out after 30 minutes or at the square-off; any time and AI-timed (R230 p_big30)'
+family: option-structure
+date: '2026-12-10'
+doc: research/ai_trader/PREREG_LEGS.md
+hypothesis: 'Boss, 10 Dec 2026: "What if we buy both put and call together, and one with stop loss of like 10% and second one with stop loss of 10%
+  and go for 20%". Pre-registered (PREREG_LEGS.md, before any number): cutting the losing leg at its stop while the winning leg runs to its target
+  nets a profit at 2x, at least when the AI expects a big move.'
+data_version: 'Drive lake option minutes, R230 predictions (~/.cache/iraalgo/ai), 2023 - 13 Nov 2026; 296,063 priced decision points (75,182 in 2024)'
+period:
+  design: 'walk-forward cell choice for the AI timing: 2024 on 2023, 2025 on 2023-24, 2026 on 2023-25'
+  holdout: '2026: its model scores were read once by R230 (stated)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index state (AI timing: R230 p_big30 at or above the training 90th pct); ANY timing: every 5-minute decision point; both legs
+  ATM by the strike rule; per-leg stop and target on each leg''s own fill'
+model_or_rule: '(stop, target) in {(10, 20), (10, 30), (15, 30)} % per leg x cap {30 minutes, square-off}; 1 lot a leg; AI timing one pair per index,
+  max 3 a day'
+settings: research/ai_trader/r240legs.py
+prereg: research/ai_trader/PREREG_LEGS.md
+variants_tried: 6
+results:
+  summary: 'Every cell lost in every year, any time and AI-timed. Boss''s example (stop 10% / target 20%, held to the square-off), ANY time at 2x: -Rs
+    197 / -223 / -392 / -493 a pair in 2023 / 24 / 25 / 26, pair wins 51.3% / 53.5% / 48.5% / 50.7%; "one leg stopped, the other at target" happened
+    59.5% / 56.0% / 44.1% / 47.3% of the time and "both legs stopped" 34.6% / 32.7% / 23.2% / 23.7%. AI-timed (about 600 - 700 pairs a year): the
+    same cell won 59.0% / 62.4% / 55.8% / 54.0% and lost Rs 1.39 / 1.40 / 4.53 / 5.24 lakh. Walk-forward-chosen cells: 2024 -Rs 1,54,133 (615
+    pairs, 50.2% won), 2025 -2,31,944 (635, 37.3%), 2026 -1,77,787 (606, 35.2%); total -Rs 5.64 lakh at 2x (-4.68 lakh at 1x). The AI timing did not
+    beat random times (twins p 0.82: random median -Rs 5.18 lakh). By index every one lost (NIFTY -22,425 on 97 pairs, MIDCPNIFTY -2,42,467 on 553).'
+  costs: 'per leg r220sim fills (next open x FB plus half-spread ticks; stop sale slips, target at its level), r206sim dated charges, 1x and 2x'
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'fail: every cell negative at 1x and 2x in every year (ANY timing -Rs 175 to -531 a pair at 2x)'
+  walk_forward: 'fail: chosen cells negative in 2024, 2025 and 2026'
+  monte_carlo: 'fail: Rs 50,000 start, chance of touching Rs 25,000: 100%'
+  permutation: 'fail: day sign-flip p 1.00; random-time twins p 0.82'
+  overfitting: 'fail: 6 cells, every BH q 1.00'
+  lookahead: 'pass: fills at the next minute''s open, stop before target inside a minute, R230''s scramble-tested inputs (test_r230.py)'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: failed; nothing proposed'
+notes: 'The arithmetic: a stopped leg (-10%, plus slippage) and a target leg (+20%) leave about +10% of ONE leg; both legs stopped costs -20%. With
+  both-stopped a quarter to a third of the time (the index whipsaws through both stops) and four orders'' charges and spread each pair, the average is
+  negative. A high-p_big moment has a higher option price already, so timing it with the AI did not help.'
