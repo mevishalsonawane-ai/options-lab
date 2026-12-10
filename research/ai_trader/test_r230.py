@@ -345,3 +345,23 @@ def test_point_scalp_target_stop_and_cap():
     t = PT.pts_trade(C3, 10, 360, 10, 10, 75.0, "1x")
     assert t[3] == 10 + PT.HOLD and t[4] == 5                                 # nothing hit: out after 15 minutes
     assert PT.pts_trade(C3, 352, 350, 10, 10, 75.0, "1x") is None             # no room before the square-off
+
+
+# ------------------------------------------------------------------------------------------------ R240 CE + PE, per-leg exits
+def test_pair_trade_cuts_the_loser_and_runs_the_winner():
+    import r240legs as LG
+    mk = lambda v: np.vstack([np.full(N, v)] * 4 + [np.full(N, 1e6)]).astype(np.float64)
+    C, P = mk(100.0), mk(100.0)
+    C[1, 20:] = 125.0                                  # the call's high reaches +20% at minute 20
+    C[0, 20:] = C[3, 20:] = 122.0
+    P[2, 15:] = 85.0                                   # the put's low takes its -10% stop at minute 15
+    P[0, 15:] = P[3, 15:] = 88.0
+    t = LG.pair_trade(C, P, 10, 360, 0.10, 0.20, 30, 75.0, "1x")
+    re_c, rx_c, re_p, rx_p, xr, wc, wp = t
+    assert (wc, wp) == (3, 1) and xr == 20
+    assert rx_c == pytest.approx(120.0) and rx_p < 90.0          # target at its level; the stop sale slips under 90
+    flat = LG.pair_trade(mk(100.0), mk(100.0), 10, 360, 0.10, 0.20, 30, 75.0, "1x")
+    assert (flat[5], flat[6]) == (5, 5) and flat[4] == 40        # nothing hit: both sold 30 minutes after the fill
+    assert LG.pair_trade(mk(100.0), mk(100.0), 10, 360, 0.10, 0.20, 0, 75.0, "1x")[4] == 360    # cap 0: held to 15:15
+    o = LG.outcomes(np.array([3, 1, 5]), np.array([1, 1, 5]))
+    assert o["one_stop_one_target"] == pytest.approx(1 / 3, abs=1e-4) and o["both_stopped"] == pytest.approx(1 / 3, abs=1e-4)
