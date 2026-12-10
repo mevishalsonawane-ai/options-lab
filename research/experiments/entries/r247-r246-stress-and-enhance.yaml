@@ -1,0 +1,47 @@
+id: r247-r246-stress-and-enhance
+title: 'R247 stress tests of R246 (x3 costs, late fill, other seeds, biggest proposer removed) and seven exit / size / risk candidates on its picks'
+family: ml
+date: '2026-12-10'
+doc: research/ai_trader/PREREG_ENH2.md
+hypothesis: 'Boss, 10 Dec 2026: "Study more and make it more enhanced". Pre-registered (PREREG_ENH2.md, after R246, before any number here): (A) R246
+  survives harsher costs, a late fill and other seeds; (B) some change of exit, size or risk rule on its picks beats R246 in every walk-forward year
+  and in 5 of 6 leave-one-year-out years without a larger drawdown.'
+data_version: 'R246''s scored proposals and picks (~/.cache/iraalgo/ai/enh_scored_*.parquet), Drive lake option minutes, 2021 - 13 Nov 2026'
+period:
+  design: 'R246''s walk-forward picks 2023 - 2026 and leave-one-year-out picks 2021 - 2026; nothing in the entry model is changed'
+  holdout: 'none untouched (as R246)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index (R246''s picks, unchanged); re-pricing reproduces R246''s nets exactly (max difference Rs 0.00)'
+model_or_rule: 'A: S1 slippage x3; S2 fill one minute late; S3 both; S4 seeds 4-6; S5 Bollinger-breakout picks removed. B: E1 -20 / +40 / 60 min;
+  E2 -15 / none / 60; E3 -15 / +30 / 60; E4 breakeven after +15%; E5 2 lots at the top 2.5%; E6 max 5 a day; E7 day stop Rs 3,000'
+settings: research/ai_trader/r247stress.py
+prereg: research/ai_trader/PREREG_ENH2.md
+variants_tried: 7
+results:
+  summary: 'R246 at 2x for reference: 2024 / 25 / 26 +13,964 / +74,314 / +1,32,997 = +2,21,275, max drawdown 30,363. STRESS. S1 costs x3: +12,311 /
+    +71,162 / +1,20,537 = +2,04,009 (2021 +16,305, 2022 +4,072; p 0.0025): survives. S2 one minute late: +2,625 / +35,912 / +89,273 = +1,27,810
+    (-42%), drawdown 41,141, p 0.029; 2023 -1,862 and leave-one-year-out 2022 -448, 2024 -11,170: fails the pre-set survival rule. S3 both:
+    +910 / +32,716 / +76,691 = +1,10,317, p 0.050; 2022 -1,655: fails. S4 seeds 4-6: +417 (2023) / +17,971 / +65,558 / +1,24,219 = +2,07,748
+    over 2024-26 on 743 trades: survives, the result is not a seed''s luck. S5 without Bollinger breakouts: +15,186 / +58,293 / +43,055 on 379
+    trades: survives. ENHANCE: none qualifies. E1 +1,48,253 (2024 -2,550), E2 +1,48,959, E3 +1,43,154: longer or wider exits make less. E4
+    breakeven +2,24,714 (better in 1 of 3 years; p 0.35). E6 five a day +2,54,619 on 960 trades (better in 2025, 2026, worse in 2024; p 0.16).
+    E7 day stop +2,15,600, drawdown 29,310 (p 0.58). E5 two lots at the top 2.5%: +3,73,657, better in all three walk-forward years and 5 of 6
+    leave-one-year-out years (q 0.004) but max drawdown 48,542 = 1.6x R246''s, over the 1.25x limit, so by the pre-set bar it is more size, not
+    an enhancement.'
+  costs: 'r220sim fill rules via be_sim (equal to r220sim.simulate, tested), r206sim dated charges; 2x unless stated; x3 = fill x 1.0015 / 0.9985,
+    stop sale x 0.997, three half-spread ticks'
+holdout_read: null
+verdict: not-a-test
+validation:
+  costs: 'pass: R246 stays positive in every walk-forward year and in 2021 / 2022 at three times the standard slippage'
+  walk_forward: 'n/a: no new rule adopted; R246''s own walk-forward is unchanged. A one-minute-late fill keeps 2024 - 26 positive but turns 2023
+    and leave-one-year-out 2022 / 2024 negative'
+  monte_carlo: 'n/a: no new series adopted'
+  permutation: 'n/a: stress tests; day sign-flip p 0.0025 (x3 costs), 0.029 (late fill), 0.050 (both)'
+  overfitting: 'pass: seven candidates counted with BH; none adopted; other seeds give the same picture'
+  lookahead: 'pass: re-pricing reproduces R246 exactly; the breakeven rule acts from the next minute (test_r230.py)'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: nothing new proposed; the stress adds a requirement for any paper arm: entries must go at the signal minute''s next open'
+notes: 'What it adds to R246: robust to costs, seeds and the loss of its largest proposer; fragile to latency - about 40% of the edge is in the
+  first minute after the signal, so an implementation that fills late will see roughly half the research result. R246 stays as it is.'
