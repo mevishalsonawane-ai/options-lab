@@ -1,0 +1,48 @@
+id: r241-ce-pe-per-leg-grid
+title: 'R241 a 560-cell grid for buying CE and PE together with per-leg exits: stop 5 - 30%, target 10 - 100% or none, cap 15 / 30 / 60 minutes or square-off, ATM or one strike out, breakeven rule on / off'
+family: option-structure
+date: '2026-12-10'
+doc: research/ai_trader/PREREG_LEGS2.md
+hypothesis: 'Boss, 10 Dec 2026: "Test different parameters for the same" / "Like 5-10, 10-15, 5-15, 10-20, etc". Pre-registered (PREREG_LEGS2.md and
+  its Amendment A, before any number): some stop / target / time / strike / breakeven setting of the CE + PE pair is positive in each of 2023 - 25
+  with BH q < 0.10 over the grid and positive neighbours, and stays positive in 2026.'
+data_version: 'Drive lake option minutes (~/.cache/iraalgo/ai), 2023 - 13 Nov 2026; 62,873 / 75,182 / 77,260 / 66,358 pairs a cell in 2023 / 24 / 25
+  / 26 (every 5-minute decision point, five indices)'
+period:
+  design: '2023 - 2025 (finalist = the highest mean net per pair)'
+  holdout: '2026 for the finalist (R240 had seen 2026 for six of these cells: stated)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: none (every decision point 09:30 - 14:45, to 13:30 on expiry day); slices by time of day, expiry day, index and R230''s p_big30
+  top 10% are descriptive'
+model_or_rule: 'per-leg stop {5, 10, 15, 20, 30}% x target {10, 15, 20, 30, 50, 100%, none} x cap {15, 30, 60 min, square-off} x strikes {ATM,
+  1 strike OTM each side} x breakeven rule {off, on}; 1 lot a leg; pair_sim equals r220sim.simulate leg by leg (tested)'
+settings: research/ai_trader/r241grid.py
+prereg: research/ai_trader/PREREG_LEGS2.md
+variants_tried: 560
+results:
+  summary: 'No cell was positive in any year: 0 of 560 in 2023, 2024, 2025 and 2026, at 2x. The least bad (strangle, stop 5%, no target, 15 minutes,
+    breakeven on): -Rs 143 / -151 / -259 / -257 a pair (1x -124 / -129 / -208 / -202), pair wins 17 - 24%; the worst (ATM, stop 30%, target 15%,
+    square-off) -Rs 341 a pair over 2023-25. Boss''s pairs, ATM, 2023 / 24 / 25 / 26 a pair: stop 5 / target 10 (30 min) -169 / -192 / -330 / -361,
+    wins 35 - 43%; 10 / 15 (30 min) -183 / -207 / -325 / -349, 29 - 35%; 5 / 15 (30 min) -168 / -189 / -329 / -352, 36 - 39%; 10 / 20 (30 min)
+    -180 / -199 / -321 / -343, 32 - 38%; held to the square-off each loses more (10 / 20: -197 / -223 / -392 / -493, wins 49 - 54%: the same as
+    R240). By parameter (mean over cells, all years): shorter holds lose less (15 min -221, square-off -297), tighter stops lose less (5% -239,
+    30% -268), far or no targets lose less (none -238, 10% -272), the strangle loses less than the straddle (-242 vs -270), breakeven barely
+    matters (-254 vs -258). Slices of the least-bad cell: every time of day, every index, expiry day (-115) and the AI''s big-move moments (-193 on
+    35,808 pairs) all negative.'
+  costs: 'per leg r220sim fill rules (next open x FB plus half-spread ticks; stop sale slips, target at its level), r206sim dated charges; 2x for the
+    grid, 1x for the least-bad cell'
+holdout_read: true
+verdict: rejected
+validation:
+  costs: 'fail: every cell negative at 2x in every year (-Rs 143 to -Rs 531 a pair); the least-bad cell negative at 1x too'
+  walk_forward: 'fail: no cell positive in any design year, so there is no finalist to carry to 2026; 2026 negative for all 560'
+  monte_carlo: 'n/a: no positive series to resample'
+  permutation: 'fail: day sign-flip p 1.00 for the least-bad cell'
+  overfitting: 'fail: 560 cells counted, lowest BH q 1.00, neighbours of the least-bad cell all negative'
+  lookahead: 'pass: fills at the next minute''s open, stop before target inside a minute, breakeven applied from the next minute (test_r230.py)'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: failed; nothing proposed'
+notes: 'The pattern across the grid says the loss is the cost of holding two options (time decay, two spreads, four orders), not a wrong setting:
+  everything that shortens the exposure or buys cheaper options loses less, and nothing turns it positive. Buying both sides at random moments is a
+  negative-expectancy trade on these indices in 2023 - 26.'
