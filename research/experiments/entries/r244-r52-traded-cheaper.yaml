@@ -1,0 +1,48 @@
+id: r244-r52-traded-cheaper
+title: 'R244 R52 (open outside value) on every option year, and five ways to trade it less or cheaper: breadth >= 3, gap direction, hold to 15:15, debit spread, monthly expiry'
+family: trade-management
+date: '2026-12-10'
+doc: research/ai_trader/PREREG_OPEN.md
+hypothesis: 'Boss, 10 Dec 2026: "not thinking out of box ... a good strategy with less loss and more profit". Pre-registered (PREREG_OPEN.md, before
+  any number here; R52''s 2023-26 base and its by-index split had been seen and are stated): the one rebuilt rule that made money, traded less
+  (breadth, gap filter) or cheaper (debit spread, monthly expiry) or longer (hold), is positive in each of 2023 - 26 and better than its base.'
+data_version: 'Drive lake index minutes, weekly-file and monthly-file option minutes (~/.cache/iraalgo/ai), 2 Aug 2021 - 13 Nov 2026 (monthly files
+  to 19 Oct 2026); 2,347 R52 base trades'
+period:
+  design: 'no parameter chosen on results; 2021 - 2026 all reported, 2023 - 2026 judged'
+  holdout: 'none untouched'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index (previous session''s TPO value area, first open and first 5-minute close; R242''s rebuild, NOT the app''s walk - no Solo
+  layer, 09:25 exit or step lock); 1-ITM by the strike rule'
+model_or_rule: 'BASE 1-ITM nearest expiry, -30% stop, no target, 90 min. BREADTH3 (>= 3 indices signal the same way), GAPDIR (open beyond the
+  previous close in the trade''s direction), HOLD (to 15:15), SPREAD (long 1-ITM, short 3 strikes OTM; out when the spread closes at <= 70% of
+  the debit, else 90 min), MONTH (monthly-expiry 1-ITM on NIFTY / SENSEX, against BASE on the same signals)'
+settings: research/ai_trader/r244open.py
+prereg: research/ai_trader/PREREG_OPEN.md
+variants_tried: 5
+results:
+  summary: 'No variant is an improvement by the pre-set bar, and the base itself is a 2025 - 26 story. BASE at 2x by year 2021 - 26: -Rs 24,825 (78
+    trades) / -67,016 (335) / -24,016 (467) / -1,57,007 (532) / +1,11,353 (474) / +2,14,622 (461): negative in four of six years; 2023-26 +1,44,952
+    on 1,934 trades, 45.8% won, max drawdown 2,30,981, sign-flip p 0.23. By index the 2025-26 profit is BANKNIFTY (+67,549 / +86,160), FINNIFTY
+    (+79,294 / +31,859) and MIDCPNIFTY (+9,823 / +87,133); NIFTY -14,018 / +3,545 and SENSEX -31,295 / +5,923. GAPDIR: 2023-26 +1,81,224 on 1,755
+    trades (2024 -1,40,001 vs BASE -1,57,007; above BASE in 2022, 2024, 2025), still negative in 2023 and 2024. HOLD: +73,705 / -1,83,595 /
+    +2,08,169 / +1,24,241 = +2,22,519, drawdown 2,53,317. BREADTH3: +97,289, below BASE. SPREAD: negative every year, -3,33,624 (four orders'' costs
+    and a close-based stop). MONTH on NIFTY / SENSEX (605 trades 2023-26): +32,961 vs BASE +7,048 on the same signals, win 50.3% vs 46.8%, better
+    in 2022, 2023, 2025, 2026, worse in 2021 and 2024; p 0.32. BH q 0.39 for four variants, 1.00 for SPREAD.'
+  costs: 'r220sim fills (next open x FB plus half-spread ticks), r206sim dated charges on every order, 1x and 2x'
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'fail: no variant positive in each of 2023, 2024, 2025, 2026 at 2x (every one negative in 2024; BASE negative in 2021 - 2024)'
+  walk_forward: 'fail: nothing tuned; year by year the profit is only 2025 - 26'
+  monte_carlo: 'fail: Rs 50,000 start, chance of touching Rs 25,000: BASE 76%, GAPDIR 71%, HOLD 83%, MONTH 53%, SPREAD 100%'
+  permutation: 'fail: day sign-flip p 0.17 (GAPDIR) at best'
+  overfitting: 'fail: 5 variants, BH q 0.39 - 1.00'
+  lookahead: 'pass: the signal uses the previous session and the first 5-minute bar only (test_r230.py); breadth and gap are known at 09:20; fills
+    at the next open'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: nothing proposed'
+notes: 'An honest warning for the app''s live R52 (its step-lock exception''s own record is also Apr 2025 - Nov 2026): the rebuilt signal lost in
+  2021 - 2024 and its profit since 2025 sits in the three indices that now trade monthly options only. Two small leads, neither proven: taking the
+  trade only with the gap in its direction, and buying the monthly expiry on NIFTY / SENSEX (less time decay).'
