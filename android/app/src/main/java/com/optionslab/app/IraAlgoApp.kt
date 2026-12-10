@@ -94,6 +94,9 @@ class IraAlgoApp : Application() {
             }
         }
         runCatching { java.io.File(filesDir, OLD_CRASH_FILE).delete() }
+        // 10 Dec 2026 (Boss's out-of-memory crash): the app's own heap watch - the stream's unfollowed instruments let go every few
+        // minutes, and memory given back before the heap is full (its own thread; memory only; never the position watch).
+        runCatching { com.optionslab.app.data.HeapWatchHost.start() }
         SecurePrefs.init(this)
         // Speed, round 6: the settings decrypted first, before the pine scripts' and gold books' background reads queue
         // in the Keystore ahead of them (see SecurePrefs.warm). An unreadable vault is marked exactly as on a later read.

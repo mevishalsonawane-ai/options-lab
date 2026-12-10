@@ -210,7 +210,9 @@ object Diag {
         append(runCatching { PositionsFirst.diagLine() }.getOrElse { "Start-up: could not read" }).append('\n')
         append(runCatching { com.optionslab.app.work.ProcessExits.diagLine() }.getOrElse { "Last process end: could not read" }).append('\n')
         append("Memory: ").append(runCatching { MemoryTrim.lastLine ?: "no trim in this run" }.getOrDefault("could not read"))
-            .append(runCatching { KiteStream.keptCounts().let { (p, c) -> " · stream memory: $p paths, $c instruments' candles" } }.getOrDefault(""))
+            .append(runCatching { KiteStream.keptCounts().let { (p, c) -> " · stream memory: $p paths, $c instruments' candles, ${KiteStream.ticksKept()} last ticks" } }.getOrDefault(""))
+            // 10 Dec 2026 (Boss's out-of-memory crash): the heap's use now and its highest since the start, and the stream's last prune.
+            .append(runCatching { HeapWatchHost.lastLine?.let { " · $it" } ?: "" }.getOrDefault(""))
             .append(runCatching { " · research index ${com.optionslab.app.ira.KnowledgeLibrary.madeFrom?.let { "open ($it)" } ?: "not open"}" }.getOrDefault(""))
             .append(runCatching { OrderFlowLive.droppedTicks().takeIf { it > 0 }?.let { " · order flow dropped $it tick batches" } ?: "" }.getOrDefault(""))
             .append('\n')

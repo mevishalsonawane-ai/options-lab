@@ -845,18 +845,53 @@ object KiteStream {
      * armed arms' indices, every subscribed or recently quoted instrument - is never touched, however quiet. Memory only (a
      * background thread; the socket thread's next tick simply starts a new path). Returns (paths, candles) dropped.
      */
-    fun pruneIdle(nowMs: Long = System.currentTimeMillis()): Pair<Int, Int> {
+    fun pruneIdle(nowMs: Long = System.currentTimeMillis()): Pair<Int, Int> = prune(nowMs, pathIdleMs = 0L).let { it.paths to it.candles }
+
+    /** What a prune let go: tick paths, instruments' candles and last ticks. */
+    data class Pruned(val paths: Int, val candles: Int, val ticks: Int)
+
+    /**
+     * 10 Dec 2026 (Boss's out-of-memory crash; [com.optionslab.ira.HeapWatch]): the same prune on the app's own schedule, every few
+     * minutes, not only when Android asks for memory (it rarely asks a process its foreground service keeps, so these grew with
+     * every instrument streamed, day after day). Gentler than a trim's: a path goes only once its instrument has not traded on
+     * the stream for [SCHEDULED_PATH_IDLE_MS]. Followed instruments are never touched, as in [pruneIdle].
+     */
+    fun pruneScheduled(nowMs: Long = System.currentTimeMillis()): Pruned = prune(nowMs, SCHEDULED_PATH_IDLE_MS)
+
+    /** A path not traded on for this long goes at the scheduled prune (its 5 minutes of prices are long past). */
+    const val SCHEDULED_PATH_IDLE_MS = 15 * 60_000L
+
+    /**
+     * An instrument's last tick kept this long after it arrived when nothing follows it (10 Dec 2026). A tick of an instrument
+     * still subscribed when the socket dropped or the stream stopped was never let go (the unsubscribe that removes it is never
+     * sent for it): each day's last chain stayed. Six hours: no price read takes a packet that old as a price now.
+     */
+    const val TICK_IDLE_MS = 6 * 3_600_000L
+
+    private fun prune(nowMs: Long, pathIdleMs: Long): Pruned {
         val keep = followedNow()
         var paths = 0
-        val it = this.paths.keys.iterator()
+        val it = this.paths.entries.iterator()
         while (it.hasNext()) {
-            val t = it.next()
+            val (t, path) = it.next()
+            if (t in keep) continue
+            if (pathIdleMs > 0) { val last = path.latestMs(); if (last != null && nowMs - last < pathIdleMs) continue }
             // Looked at again just before it goes (review, 14 Oct): one followed this very moment keeps its path.
-            if (t !in keep && !followsNow(t)) { it.remove(); paths++ }
+            if (!followsNow(t)) { it.remove(); paths++ }
         }
         val candles = runCatching { candles.prune(keep, nowMs / 1000) }.getOrDefault(0)
-        return paths to candles
+        var ticks = 0
+        val ti = this.ticks.entries.iterator()
+        while (ti.hasNext()) {
+            val (t, seen) = ti.next()
+            if (t in keep || nowMs - seen.arrived < TICK_IDLE_MS) continue
+            if (!followsNow(t)) { ti.remove(); ticks++ }
+        }
+        return Pruned(paths, candles, ticks)
     }
+
+    /** The instruments with a last tick kept (10 Dec 2026: the diagnostics' memory line). */
+    fun ticksKept(): Int = ticks.size
 
     /** Everything followed now: every part's instruments, the ones just quoted, and every subscribed one (memory only). */
     fun followedNow(): Set<Long> {

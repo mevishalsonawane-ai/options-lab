@@ -133,4 +133,18 @@ class TickPathTest {
         assertEquals(296.0, p.lowSince(10_500), "the bucket holding the look itself is the look's own")
         assertNull(p.lowSince(14_000))
     }
+
+    /** 10 Dec 2026: the newest bucket's start, for the stream's scheduled prune; a stamp back in time joins the last bucket. */
+    @Test fun theLatestBucketSaysWhenItLastTraded() {
+        val p = TickPath()
+        assertNull(p.latestMs(), "nothing traded")
+        p.record(100.0, 10_400)
+        assertEquals(10_000L, p.latestMs())
+        p.record(101.0, 75_999)
+        assertEquals(75_000L, p.latestMs())
+        p.record(99.0, 20_000)          // stamped before the last bucket: counted in it
+        assertEquals(75_000L, p.latestMs())
+        p.record(Double.NaN, 900_000)   // ignored
+        assertEquals(75_000L, p.latestMs())
+    }
 }
