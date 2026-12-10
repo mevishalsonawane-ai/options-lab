@@ -31,7 +31,7 @@ BASE = {"R51": (0.15, 0.30, 30), "R72": (0.15, 0.30, 30), "R52": (0.30, -1.0, 90
 CAP = 30
 
 
-def r52_signals(G_all: dict) -> pd.DataFrame:
+def r52_signals(G_all: dict, years=YEARS) -> pd.DataFrame:
     """Open outside the previous session's TPO value area, confirmed by the first 5-minute bar's close; decision 09:19."""
     rows = []
     for u in DA.UNDS:
@@ -52,7 +52,7 @@ def r52_signals(G_all: dict) -> pd.DataFrame:
                 rows.append(dict(arm="R52", und=u, day=int(g["days"][d]), b=0, side=side, dm=4, e=5))
     s = pd.DataFrame(rows)
     s["year"] = [date.fromordinal(int(v)).year for v in s.day]
-    return s[s.year.isin(YEARS)]
+    return s[s.year.isin(years)]
 
 
 def base_walk(sig: pd.DataFrame, exp: dict, paths) -> list[dict]:

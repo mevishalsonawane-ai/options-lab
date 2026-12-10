@@ -471,3 +471,20 @@ def test_flow_setups_are_subsets_of_their_price_controls():
     none = SF.setups(x, dict(delta=np.full(len(x), np.nan), vol=np.full(len(x), np.nan), up=np.zeros(len(x), int), dn=np.zeros(len(x), int)))
     assert all((none[k] == 0).all() for k in ("SR_ABSORB", "EXHAUST", "SR_BREAK_FLOW", "TL_BREAK_FLOW", "TL_BOUNCE", "FP_STACK"))   # no flow, no flow setup
     assert (none["SR_BREAK"] != 0).sum() > 0
+
+
+# ------------------------------------------------------------------------------------------------ R244 debit spread
+def test_debit_spread_stop_on_closes_and_time_exit():
+    import r244open as OP
+    mk = lambda v: np.vstack([np.full(N, v)] * 4 + [np.full(N, 1e6)]).astype(np.float64)
+    L, S = mk(200.0), mk(80.0)                         # debit 120
+    fb, fs, fst, tk = OP.SIM.SLIP["1x"]
+    out = np.empty(6)
+    assert OP.spread_sim(L, S, 5, 95, 0.70, 75.0, fb, fs, fst, tk, out)
+    assert out[4] == 95 and out[5] == 5 and out[0] > 200.0 and out[2] < 80.0     # pays up for the long, gets less for the short
+    L2 = L.copy()
+    L2[3, 30:] = 150.0                                 # spread value 70 <= 0.7 x 120 = 84 on minute 30's close
+    L2[0, 31:] = 150.0
+    assert OP.spread_sim(L2, S, 5, 95, 0.70, 75.0, fb, fs, fst, tk, out)
+    assert out[4] == 31 and out[5] == 1 and out[1] < 150.0 and out[3] > 80.0     # out at the next open, both legs slip
+    assert not OP.spread_sim(S, L, 5, 95, 0.70, 75.0, fb, fs, fst, tk, out)      # a credit is not a debit spread

@@ -123,10 +123,11 @@ def chain_grid(und: str):
     return days[idx], {k: v[idx] for k, v in out.items()}
 
 
-def option_paths(und: str, day_ord: int) -> dict:
-    """{(side, strike): (5, N) O H L C V} for one session (the agent's pricing; read lazily, cached by year)."""
+def option_paths(und: str, day_ord: int, kind: str = "WEEK") -> dict:
+    """{(side, strike): (5, N) O H L C V} for one session (the agent's pricing; read lazily, cached by year).
+    kind: "WEEK" the nearest-expiry file (default), "MONTH" the monthly-expiry file (R244)."""
     d = date.fromordinal(int(day_ord))
-    fr = _year_frame(und, d.year)
+    fr = _year_frame(und, d.year, kind)
     sl = fr.get(day_ord)
     if sl is None:
         return {}
@@ -136,13 +137,13 @@ def option_paths(und: str, day_ord: int) -> dict:
 _YEAR_CACHE: dict = {}
 
 
-def _year_frame(und: str, year: int) -> dict:
-    key = (und, year)
+def _year_frame(und: str, year: int, kind: str = "WEEK") -> dict:
+    key = (und, year, kind)
     if key in _YEAR_CACHE:
         return _YEAR_CACHE[key]
     for k in [k for k in _YEAR_CACHE if k[1] != year]:     # keep every index of one year (the agent walks day by day)
         del _YEAR_CACHE[k]
-    o = _read(f"opt_{und}_WEEK_{year}*.parquet", ["ts", "side", "open", "high", "low", "close", "volume", "strike"])
+    o = _read(f"opt_{und}_{kind}_{year}*.parquet", ["ts", "side", "open", "high", "low", "close", "volume", "strike"])
     out: dict = {}
     if len(o):
         o["side"] = o.side.astype(str)
