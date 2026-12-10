@@ -416,3 +416,25 @@ def test_breakeven_rule_moves_the_survivor_stop_only_after_a_stop():
     assert off[4] == 5 and on[4] == 1                  # without the rule the call runs to the cap; with it, out at breakeven
     assert on[1] == pytest.approx(100.0 * fst - 2 * tk * GR.TICK, abs=0.06) and on[5] == off[5] == 1
     assert len(GR.cells()) == 560 and len({GR.cname(c) for c in GR.cells()}) == 560
+
+
+# ------------------------------------------------------------------------------------------------ R242 R52 rebuild
+def test_r52_open_outside_value_signal():
+    import r242arms as AR
+    rng = np.random.default_rng(52)
+    def day(base, first):
+        c = base + rng.normal(0, 3, N)
+        c[:5] = first
+        return dict(open=c.copy(), high=c + 1, low=c - 1, close=c)
+    d0 = day(20000.0, 20000.0)                         # value area around 20000
+    up = day(20100.0, 20100.0)                         # opens and closes its first bar far above the value area -> CE
+    ins = day(20100.0, 20100.0)                        # opens inside the previous day's value (around 20100) -> nothing
+    dn = day(19900.0, 19900.0)                         # far below the previous day's value -> PE
+    G = {u: {k: np.stack([d0[k], up[k], ins[k], dn[k]]) for k in ("open", "high", "low", "close")} for u in AR.DA.UNDS}
+    base_ord = __import__("datetime").date(2024, 3, 4).toordinal()
+    for u in G:
+        G[u]["days"] = np.array([base_ord, base_ord + 1, base_ord + 2, base_ord + 3])
+    s = AR.r52_signals(G)
+    one = s[s.und == "NIFTY"].sort_values("day")
+    assert list(one.side) == ["C", "P"] and list(one.day) == [base_ord + 1, base_ord + 3]
+    assert (one.e == 5).all() and (one.dm == 4).all()
