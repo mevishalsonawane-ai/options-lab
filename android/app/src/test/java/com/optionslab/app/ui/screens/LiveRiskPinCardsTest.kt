@@ -98,6 +98,8 @@ class LiveRiskPinCardsTest {
         show { SameDirectionCapCard(pinAsks = { true }, pin = fakePin) }
         tap("Also refuse the bots' live entries")
         compose.waitUntil(5_000) { ExposureCapHost.view.value.liveOn }
+        // 10 Dec 2026: the card's collected state is a frame behind the host's (as the risk rules' test below): settle first.
+        compose.waitForIdle()
         assertFalse("on never asks", shows("PIN asked"))
         tap("Also refuse the bots' live entries")
         assertTrue(shows("PIN asked"))
@@ -140,6 +142,9 @@ class LiveRiskPinCardsTest {
         val title = bossLiveTitle(BossRiskHost.Rule.WEEKLY)
         tap(title)
         compose.waitUntil(5_000) { BossRiskHost.view.value.live[BossRiskHost.Rule.WEEKLY] == true }
+        // 10 Dec 2026 (CI, PR 28): the card's tap reads the state it collected, a frame after the host's; tapped before that frame,
+        // it took the rule as still off (no PIN asked). The screen settles first.
+        compose.waitForIdle()
         assertFalse("on never asks", shows("PIN asked"))
         tap(title)
         assertTrue(shows("PIN asked"))
