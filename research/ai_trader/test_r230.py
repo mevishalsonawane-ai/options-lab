@@ -438,3 +438,36 @@ def test_r52_open_outside_value_signal():
     one = s[s.und == "NIFTY"].sort_values("day")
     assert list(one.side) == ["C", "P"] and list(one.day) == [base_ord + 1, base_ord + 3]
     assert (one.e == 5).all() and (one.dm == 4).all()
+
+
+# ------------------------------------------------------------------------------------------------ R243 S/R, trend lines, flow
+def _flow_for(x, seed=7):
+    rng = np.random.default_rng(seed)
+    n = len(x)
+    return dict(delta=rng.uniform(-0.6, 0.6, n), vol=rng.uniform(100, 3000, n), up=rng.integers(0, 6, n), dn=rng.integers(0, 6, n))
+
+
+def test_srflow_setups_read_only_bars_up_to_their_own():
+    import r243srflow as SF
+    x = _bars_frame(seed=43, days=10)
+    fl = _flow_for(x)
+    full = SF.setups(x, fl)
+    assert set(full) == set(SF.SETUPS)
+    fired = {k: int((v != 0).sum()) for k, v in full.items()}
+    assert all(v > 0 for v in fired.values()), fired                      # every setup fires on the synthetic days
+    for cut in (220, 401, 640):
+        part = SF.setups(x.iloc[:cut + 1].reset_index(drop=True), {k: v[:cut + 1] for k, v in fl.items()})
+        for k in full:
+            assert (part[k] == full[k][:cut + 1]).all(), (k, cut)
+
+
+def test_flow_setups_are_subsets_of_their_price_controls():
+    import r243srflow as SF
+    x = _bars_frame(seed=44, days=10)
+    S = SF.setups(x, _flow_for(x, 9))
+    for flow, ctrl in (("SR_ABSORB", "SR_REJECT"), ("SR_BREAK_FLOW", "SR_BREAK"), ("TL_BREAK_FLOW", "TL_BREAK")):
+        k = S[flow] != 0
+        assert (S[ctrl][k] == S[flow][k]).all() and k.sum() < (S[ctrl] != 0).sum()
+    none = SF.setups(x, dict(delta=np.full(len(x), np.nan), vol=np.full(len(x), np.nan), up=np.zeros(len(x), int), dn=np.zeros(len(x), int)))
+    assert all((none[k] == 0).all() for k in ("SR_ABSORB", "EXHAUST", "SR_BREAK_FLOW", "TL_BREAK_FLOW", "TL_BOUNCE", "FP_STACK"))   # no flow, no flow setup
+    assert (none["SR_BREAK"] != 0).sum() > 0
