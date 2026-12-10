@@ -10,6 +10,7 @@ context). Plain-English notes, 9 Dec 2026.
 """
 from __future__ import annotations
 
+import os
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -20,6 +21,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import r230data as DA  # noqa: E402
+import r249cal as FC  # noqa: E402
 
 N = DA.N
 GRID_M = np.arange(15, 331, 5)             # 09:30 .. 14:45
@@ -28,6 +30,8 @@ MIN_YEAR = 252 * 375
 EXPIRY_TV = 0.0025                         # straddle / spot at 15:15 under this: the contract expires today
 TREND_ER = 0.35
 REPO = HERE.parents[1]
+# R249 (10 Dec 2026): sessions after this date (unset: none, as before) take days-to-expiry from r249cal, not from the data.
+CAL_FROM = date.fromisoformat(os.environ["IRAALGO_AI_EXPIRY_CALENDAR_FROM"]) if os.environ.get("IRAALGO_AI_EXPIRY_CALENDAR_FROM") else None
 
 
 def events() -> pd.DataFrame:
@@ -223,6 +227,8 @@ def build(out: Path | None = None):
             pr = part.iloc[pk] if pk >= 0 and d - pdates[pk] <= 7 else None
             nxt = exp_days[exp_days >= d]
             dte = int(np.searchsorted(days, nxt[0]) - i) if len(nxt) else np.nan
+            if CAL_FROM and dd > CAL_FROM:                 # R249: a forward session's expiry is the exchange calendar's
+                dte = FC.dte(u, dd, FC.holidays(dd))
             todays = ev[ev.und.isin(["ALL", u])]
             prevd = date.fromordinal(int(days[prev]))
             evf = {

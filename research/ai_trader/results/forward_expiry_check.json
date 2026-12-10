@@ -1,0 +1,52 @@
+{
+ "threshold": 0.9378050349136346,
+ "rows_changed": 8293,
+ "rows_in_period": 13503,
+ "2026": {
+  "as_tested": {
+   "trades": 442,
+   "win": 0.629,
+   "net1": 123678,
+   "net2": 113970
+  },
+  "expiry_from_calendar": {
+   "trades": 438,
+   "win": 0.6187,
+   "net1": 128125,
+   "net2": 118201
+  }
+ },
+ "29 Jul - 13 Nov 2026": {
+  "as_tested": {
+   "trades": 183,
+   "win": 0.6284,
+   "net1": 47241,
+   "net2": 43909
+  },
+  "expiry_from_calendar": {
+   "trades": 179,
+   "win": 0.6034,
+   "net1": 51688,
+   "net2": 48140
+  }
+ },
+ "1 Jan - 28 Jul 2026": {
+  "as_tested": {
+   "trades": 259,
+   "win": 0.6293,
+   "net1": 76437,
+   "net2": 70061
+  },
+  "expiry_from_calendar": {
+   "trades": 259,
+   "win": 0.6293,
+   "net1": 76437,
+   "net2": 70061
+  }
+ },
+ "picks": {
+  "as_tested": 442,
+  "calendar": 438,
+  "same": 405
+ }
+}

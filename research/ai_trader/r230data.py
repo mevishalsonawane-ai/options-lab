@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import glob
 import io
+import os
 import sys
 import zipfile
 from datetime import date
@@ -20,13 +21,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-C = Path("~/.cache/iraalgo/ai").expanduser()
+# R249 (10 Dec 2026): the forward test builds in its own folder and past 13 Nov by setting these two (defaults unchanged).
+C = Path(os.environ.get("IRAALGO_AI_CACHE", "~/.cache/iraalgo/ai")).expanduser()
 LAKE = C / "lake"
 GRID = C / "grid"
 UNDS = ("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "SENSEX")
 N = 375
 OPEN_MIN = 9 * 60 + 15
-FIRST, LAST = date(2021, 8, 2), date(2026, 11, 13)
+FIRST, LAST = date(2021, 8, 2), date.fromisoformat(os.environ.get("IRAALGO_AI_LAST", "2026-11-13"))
 # dated lot sizes (r214data.LOTS)
 LOTS = {
     "NIFTY": [("2000-01-01", 75), ("2021-07-23", 50), ("2024-04-26", 25), ("2024-11-28", 75), ("2025-12-31", 65)],

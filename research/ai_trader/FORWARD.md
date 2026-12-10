@@ -36,3 +36,33 @@
 - Frozen model and training-score tables: `~/.cache/iraalgo/ai/frozen_r249/` and Drive `IraAlgo-data-lake/brain_models/r249/`
   (not in git); their sha256 in `results/frozen_manifest.json`.
 - Runner: `r249forward.py` (`freeze`, `check`, `run`); ledger: `results/forward_ledger.csv`.
+
+## Addendum, 10 Dec 2026 - written BEFORE the model was frozen and before any day after 13 Nov was fetched or seen
+Found while building the runner, and fixed for forward sessions only (nothing in R230 - R248 was re-run):
+- **Expiry days.** The studies read a session's expiry off the data (the ATM straddle near the close under 0.25% of
+  spot). That needs the expiry day to have traded already, so it cannot serve a forward session; and from 29 Jul 2026
+  it misses many expiries (straddles no longer fall under 0.25%): in 29 Jul - 13 Nov 2026 the days-to-expiry input is
+  right on only 33 - 38 of 74 sessions per index (MIDCPNIFTY: missing on all 74). To 28 Jul 2026 it agrees with the
+  exchange calendar on 96 - 99.5% of sessions (`results/forward_calendar_check.json`). So R246 / R248's 2026 year was
+  scored with a partly wrong expiry input for its last 3.5 months; `r249forward.py expcheck` re-scores that year with
+  the calendar's value and reports the difference, whatever it is (`results/forward_expiry_check.json`).
+- **Forward sessions take days-to-expiry and the expiry-day flag from the exchange calendar** (`r249cal.py`): NIFTY
+  weekly Tuesday, SENSEX weekly Thursday, BANKNIFTY / FINNIFTY / MIDCPNIFTY the month's last Tuesday, a holiday moves
+  it to the trading day before; holidays from `holidays_fwd.csv`, each counted only from the day it was published. This
+  is what a trader knows that morning, and the same quantity the model was trained on. The run stops, writing nothing,
+  if the lake shows a closed weekday the file does not list, a session on a listed holiday or a weekend, or a session
+  whose expiry falls in a year whose holiday list is not entered yet (2027's is not published: enter it, with
+  `LISTS_ENTERED`, before the sessions from 30 Dec 2026 can be scored).
+- **The frozen model is trained on the data exactly as R246 / R248 used it** (the late-2026 expiry glitch included), so
+  the tested object and the frozen object are the same.
+- **One open trade per index** is walked as R248 walked it: the index is busy until the earlier pick's -15% / +30% /
+  30-minute exit row (never shorter than the real +10% exit, so it can only take fewer trades).
+- **The ledger is append-only**: a session already judged is never rewritten; if a later run would pick differently on
+  it (a data revision), that is counted and reported, not applied.
+- The runner checks, before every forward run, that the rebuilt pipeline still gives the frozen scores on 3,426
+  reference proposals of the last 30 training sessions.
+- **Scheduled events** (after the freeze, before any forward day; no training row changes): the FOMC dates of 2027 were
+  entered in `events_extra.csv` (federalreserve.gov, read 10 Dec 2026). The run stops if a forward session is past the
+  last FOMC date entered, or on / after 1 February of a year whose Union Budget day is not entered. The RBI-policy flag
+  is left as the model saw it: the file has no RBI date after 5 Dec 2025, so that input has been 0 through 2026 and
+  stays 0.

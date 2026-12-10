@@ -1,0 +1,63 @@
+{
+ "study": "R249",
+ "frozen_on": "2026-12-10",
+ "trained_to": "2026-11-13",
+ "trained_from": "2021-08-02",
+ "proposals": 203715,
+ "sessions": 1308,
+ "inputs": 217,
+ "proposers": [
+  "BB",
+  "BIGBAR",
+  "BREADTH",
+  "DON20",
+  "EMA",
+  "ENGULF",
+  "ORB15",
+  "PDHL",
+  "PIVBRK",
+  "PIVOT",
+  "PIVREJ",
+  "R52",
+  "RSI",
+  "SDZ",
+  "ST",
+  "SWEEP"
+ ],
+ "never_traded": [
+  "DON20",
+  "BREADTH"
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "threshold": 0.9406791350661456,
+ "top": 0.95,
+ "exit": {
+  "target": 0.1,
+  "stop": 0.15,
+  "minutes": 30,
+  "max_a_day": 3,
+  "lots": 1,
+  "strike": "1-ITM"
+ },
+ "reload_max_diff": {
+  "p": 0.0,
+  "ev": 0.0
+ },
+ "in_sample_share_over_threshold": 0.05,
+ "drive": "gdrive:IraAlgo-data-lake/brain_models/r249",
+ "sha256": {
+  "clf_0.txt": "88f7a1702fcf4e5c41bf8d301b81a25b8378a04e0d1e7fb5be20788180b92053",
+  "clf_1.txt": "3914c7a511e73effc30fa2678ff520b227e4c6c13c4c11711a152afedb48eaf7",
+  "clf_2.txt": "087f5a7f2340f422268973f10506cdad9c747bb00700c909413fe8c0d183f64c",
+  "meta.json": "318cb9e6a29b85173a148cfcba4e098f5c029cdc4a63ffbcc3458eeda0abb8a0",
+  "ref_scores.parquet": "ee330444517798769c0d9a3c30c479da903a289a94fb744a220f3c9b7a1837df",
+  "reg_0.txt": "9e611a0a287dad6cace595412c4ff8755dfc2be281ba8d0115652b37a656dec2",
+  "reg_1.txt": "b4f2b2190b56d65294c3986cc95c073956e916a99432c22cb7977e5b6fcb5c77",
+  "reg_2.txt": "a80b8a73a5e47b7da8181cdb4573bdd4ce6599672ac738c867d6166ee0932fc3",
+  "train_scores.npz": "b6ab5c5231f3b03cebdea93c21f5efe360dcfdc24d02da513234b8fad0db32c4"
+ }
+}

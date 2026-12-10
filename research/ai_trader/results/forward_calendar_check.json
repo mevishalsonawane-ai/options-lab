@@ -1,0 +1,66 @@
+{
+ "2025-10-01..2026-07-28": {
+  "BANKNIFTY": {
+   "sessions": 201,
+   "same": 198,
+   "data_had_none": 0,
+   "different": 3
+  },
+  "FINNIFTY": {
+   "sessions": 201,
+   "same": 198,
+   "data_had_none": 0,
+   "different": 3
+  },
+  "MIDCPNIFTY": {
+   "sessions": 201,
+   "same": 198,
+   "data_had_none": 0,
+   "different": 3
+  },
+  "NIFTY": {
+   "sessions": 201,
+   "same": 193,
+   "data_had_none": 0,
+   "different": 8
+  },
+  "SENSEX": {
+   "sessions": 201,
+   "same": 200,
+   "data_had_none": 0,
+   "different": 1
+  }
+ },
+ "2026-07-29..2026-11-13": {
+  "BANKNIFTY": {
+   "sessions": 74,
+   "same": 38,
+   "data_had_none": 12,
+   "different": 24
+  },
+  "FINNIFTY": {
+   "sessions": 74,
+   "same": 38,
+   "data_had_none": 12,
+   "different": 24
+  },
+  "MIDCPNIFTY": {
+   "sessions": 74,
+   "same": 0,
+   "data_had_none": 74,
+   "different": 0
+  },
+  "NIFTY": {
+   "sessions": 74,
+   "same": 33,
+   "data_had_none": 7,
+   "different": 34
+  },
+  "SENSEX": {
+   "sessions": 74,
+   "same": 33,
+   "data_had_none": 1,
+   "different": 40
+  }
+ }
+}

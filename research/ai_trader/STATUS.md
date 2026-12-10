@@ -1,4 +1,4 @@
-# AI trader: running status (R230 - R246)
+# AI trader: running status (R230 - R249)
 
 Boss's ask, 9 Dec 2026: make the app's AI understand the market and take its own trades. Paper only (CLAUDE.md). Every
 study below was pre-registered before its numbers (`PREREG*.md`) and logged in `research/experiments/entries/`.
@@ -25,6 +25,10 @@ Data: Boss's Drive lake, cached outside git (`~/.cache/iraalgo/ai`). Nothing in 
 | **R246** | **enhanced selector: 16 proposers, win + expected-value blend, bagging, one fixed top-5% rule** | **passes its pre-set bar: 2024-26 +Rs 2.21 lakh on 739 trades, 52% won, drawdown Rs 30k, p 0.0012; 2021-22 positive as never-tested years. Paper / forward test only** |
 | R247 | stress tests of R246; 7 exit / size / risk candidates | survives x3 costs, other seeds, loss of its biggest proposer; a 1-minute-late fill cuts profit ~40% and fails; no candidate qualifies - R246 stays as it is |
 | R248 | R246 without Donchian proposers; 12 small-target exits | no Donchian costs nothing (+Rs 2.36 lakh, 53% won, drawdown 26.7k); target 10% / stop 15% / 30 min passes: 64% won, +Rs 1.65 lakh, drawdown 19.6k - less profit, more fragile to a late fill |
+| R249 | Boss chose small targets: the model and rule FROZEN on 10 Dec (Drive `brain_models/r249`, hashes in `results/frozen_manifest.json`); forward test registered (`FORWARD.md`) | **no forward session yet**: the lake ends 13 Nov and the Dhan token has expired. Found: the expiry reading in the inputs is wrong on ~half the sessions from 29 Jul 2026; corrected, R248's 2026 year is +Rs 1.18 lakh against +1.14 lakh as tested (not flattered). Forward sessions take expiry from the exchange calendar |
 
-Next (Boss's choice, nothing started): a paper-only arm for R246 in the app, off by default; or a forward research log.
+Next: (1) Boss refreshes the Dhan token (or fills the lake) so the sessions after 13 Nov can be fetched and the forward test can
+start: `r249forward.py sync`, `rebuild`, `run` -> `results/forward_ledger.csv`, `results/forward.json`; reviews at 20 / 60 / 120
+sessions. (2) Boss's choice, not started: a paper-only arm in the app, off by default. (3) Enter NSE's 2027 holiday list in
+`holidays_fwd.csv` when it is published (needed from 30 Dec 2026).
 Limits: no tick order flow / footprint history; no headline archive (`r230news.py` logs headlines forward).
