@@ -1,0 +1,54 @@
+id: r248-small-targets-no-donchian
+title: 'R248 the enhanced AI (R246 scores) without the Donchian proposers, traded with small targets: target 10 / 15 / 20%, stop 10 / 15%, 15 or 30 minutes'
+family: trade-management
+date: '2026-12-10'
+doc: research/ai_trader/PREREG_SMALL.md
+hypothesis: 'Boss, 10 Dec 2026: "No donchain strategies, small targets, minimum risk, max profit, good winrate". Pre-registered (PREREG_SMALL.md,
+  after R246 / R247, before any number here): on R246''s top-5% picks with DON20 and BREADTH removed, some small-target exit is positive in each of
+  2024 - 26 and in 2021 / 2022, wins at least 55%, draws down no more than R246''s exit on the same picks, and passes BH over the 12 cells.'
+data_version: 'R246''s scored proposals (~/.cache/iraalgo/ai/enh_scored_*.parquet; no re-training), Drive lake option minutes, 2021 - 13 Nov 2026;
+  711 picks in 2024 - 26'
+period:
+  design: 'R246''s walk-forward picks 2023 - 2026 and leave-one-year-out picks 2021 / 2022, Donchian proposals removed before the walk'
+  holdout: 'none untouched (as R246)'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index (R246''s score, trained on the -15% / +30% / 30-minute outcome, used as a proxy for "likeliest to move the right way
+  soon"); 14 proposers after removing DON20 and BREADTH; the 2024-26 picks are Bollinger breakouts 412, big bars 126, pivot breaks 70, ORB 33,
+  previous-day levels 29, others 41'
+model_or_rule: 'top 5% of training scores, one trade per index, max 3 a day; 1-ITM, 1 lot; target / stop {10/10, 10/15, 15/10, 15/15, 20/10,
+  20/15} % x cap {15, 30} minutes; reference = R246''s -15% / +30% / 30 minutes on the same picks'
+settings: research/ai_trader/r248small.py
+prereg: research/ai_trader/PREREG_SMALL.md
+variants_tried: 12
+results:
+  summary: 'Removing the Donchian proposers costs nothing: R246''s exit on the 14-proposer picks makes +Rs 2,35,889 over 2024-26 at 2x (711 trades,
+    53.0% won, max drawdown 26,689, p 0.0003; 2023 +6,110, 2024 +13,712, 2025 +78,046, 2026 +1,44,131; 2021 +16,854, 2022 +4,326) against R246''s
+    +2,21,275. Three small-target cells pass the pre-set bar: target 10 / stop 15 / 30 min (named: highest net of the three): 63.7% won, +Rs
+    1,65,241 (1x +1,78,430), average win 1,150 / loss -1,379, max drawdown 19,603, worst day -9,672, p 0.0007, floor chance 2.8%; by year 2023
+    +107, 2024 +9,002, 2025 +42,269, 2026 +1,13,970; 2021 +5,780, 2022 +920. Target 10 / stop 10 / 30 min: 59.1%, +1,33,337, drawdown 24,345.
+    Target 10 / stop 15 / 15 min: 59.6%, +1,12,074, drawdown 22,055. The other nine fail on the 55% win bar, a losing 2024, or drawdown; the
+    larger targets make more (20 / 15 / 30 min +2,28,313 at 54.6% won; 15 / 15 / 30 min +2,07,652 at 56.8% but 2024 -3,040). So the smaller the
+    target, the higher the win rate and the lower the drawdown - and the lower the profit: the named cell gives up 30% of the reference''s profit
+    for 11 points of win rate and a quarter less drawdown. Stress on the named cell (after the result, descriptive): costs x3 +1,52,031 (2023
+    -668); a one-minute-late fill +93,604 (-43%) with 2024 -12,068, 2023 -1,879, 2022 -4,960 - more fragile to latency than the reference (late
+    fill +1,52,191, every walk-forward year positive).'
+  costs: 'r220sim fill rules (be_sim, equal to r220sim.simulate), r206sim dated charges, 1x and 2x'
+holdout_read: null
+verdict: paper-only
+validation:
+  costs: 'pass: the named cell +Rs 1,78,430 at 1x, +1,65,241 at 2x, +1,52,031 at x3 slippage over 2024-26'
+  walk_forward: 'pass: 2023 - 2026 each positive forward (2023 only +107) and 2021 / 2022 positive as never-tested years (+5,780 / +920); no
+    untouched forward holdout'
+  monte_carlo: 'pass: Rs 50,000 start, chance of touching Rs 25,000 2.8%'
+  permutation: 'pass: day sign-flip p 0.0007; the picks are R246''s, whose random-pick twins p is 0.001'
+  overfitting: 'pass with the same caveat as R246: 12 cells, BH q 0.002 - 0.008 for all; three pass every condition and their neighbours in the
+    grid are positive over 2024-26; but the picks, years and family have been looked at many times, and the exit was scored on picks trained for
+    another exit'
+  lookahead: 'pass: R246''s tested inputs; exits priced by the tested simulator; fills at the next open'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: not started. Fit for a paper / forward test only; a one-minute-late fill removes 43% of the profit and turns 2024 negative,
+    so it needs next-minute entries even more than R246'
+notes: 'Boss asked for small targets, low risk, good win rate AND maximum profit: the data gives a trade-off, not all four. Smallest risk and best
+  win rate: target 10 / stop 15 / 30 min (64% won, drawdown Rs 19.6k, +1.65 lakh). Most profit: the -15% / +30% exit without Donchian (53% won,
+  drawdown Rs 26.7k, +2.36 lakh). Nothing is in the app.'

@@ -24,6 +24,7 @@ Data: Boss's Drive lake, cached outside git (`~/.cache/iraalgo/ai`). Nothing in 
 | R245 | + gamma (GEX), OI walls, max pain, trend lines as inputs | ranking unchanged |
 | **R246** | **enhanced selector: 16 proposers, win + expected-value blend, bagging, one fixed top-5% rule** | **passes its pre-set bar: 2024-26 +Rs 2.21 lakh on 739 trades, 52% won, drawdown Rs 30k, p 0.0012; 2021-22 positive as never-tested years. Paper / forward test only** |
 | R247 | stress tests of R246; 7 exit / size / risk candidates | survives x3 costs, other seeds, loss of its biggest proposer; a 1-minute-late fill cuts profit ~40% and fails; no candidate qualifies - R246 stays as it is |
+| R248 | R246 without Donchian proposers; 12 small-target exits | no Donchian costs nothing (+Rs 2.36 lakh, 53% won, drawdown 26.7k); target 10% / stop 15% / 30 min passes: 64% won, +Rs 1.65 lakh, drawdown 19.6k - less profit, more fragile to a late fill |
 
 Next (Boss's choice, nothing started): a paper-only arm for R246 in the app, off by default; or a forward research log.
 Limits: no tick order flow / footprint history; no headline archive (`r230news.py` logs headlines forward).
