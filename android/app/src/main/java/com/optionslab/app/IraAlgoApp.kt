@@ -31,8 +31,10 @@ class IraAlgoApp : Application() {
          * Exception class names and stack frames only - never an exception's message, which can
          * carry an API reply, a token, an amount or a symbol. Causes and suppressed ones included.
          */
-        fun crashReport(t: Thread, e: Throwable): String = buildString {
-            append("${java.time.ZonedDateTime.now()} · thread ${t.name} · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}\n")
+        fun crashReport(t: Thread, e: Throwable, rt: Runtime = Runtime.getRuntime()): String = buildString {
+            // 10 Dec 2026 (Boss's out-of-memory crash, release 187d48c): the build it came from (its R8 mapping is kept with that
+            // build) and the Java heap's use at the crash, so a report says which mapping decodes it and how full the heap was.
+            append("${java.time.ZonedDateTime.now()} · thread ${t.name} · build ${BuildConfig.COMMIT} · ${heapWords(rt.totalMemory() - rt.freeMemory(), rt.maxMemory())} · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}\n")
             val seen = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<Throwable, Boolean>())
             fun one(x: Throwable, prefix: String) {
                 if (!seen.add(x) || length > 12_000) return
@@ -43,6 +45,19 @@ class IraAlgoApp : Application() {
             }
             one(e, "")
         }.take(12_000)
+
+        /** The Java heap's use for the crash line: "heap 498 of 512 MB" (whole MB, rounded down; numbers only). */
+        fun heapWords(usedBytes: Long, maxBytes: Long): String {
+            val used = usedBytes.coerceAtLeast(0) shr 20
+            return if (maxBytes <= 0 || maxBytes == Long.MAX_VALUE) "heap $used MB" else "heap $used of ${maxBytes shr 20} MB"
+        }
+
+        /**
+         * 10 Dec 2026: a little memory held from the start and let go first thing in the crash handler, so an out-of-memory crash
+         * still has room to write its report (the report, its sealing and the diary's last lines allocate).
+         */
+        @Volatile internal var crashReserve: ByteArray? = null
+        internal const val CRASH_RESERVE_BYTES = 256 * 1024
     }
 
     override fun onCreate() {
@@ -61,7 +76,10 @@ class IraAlgoApp : Application() {
         // messages, encrypted in the vault, on this phone only, never logged or sent - so the
         // next start can show it and the owner can pass it on.
         val previous = Thread.getDefaultUncaughtExceptionHandler()
+        crashReserve = ByteArray(CRASH_RESERVE_BYTES)
         Thread.setDefaultUncaughtExceptionHandler { t, e ->
+            // Room to write the report, above all after an out-of-memory crash (10 Dec 2026).
+            crashReserve = null
             // The diary's last few seconds of lines are written together (Diag): put them on disk before the process ends.
             runCatching { com.optionslab.app.data.Diag.saveNow() }
             runCatching {
@@ -76,6 +94,9 @@ class IraAlgoApp : Application() {
             }
         }
         runCatching { java.io.File(filesDir, OLD_CRASH_FILE).delete() }
+        // 10 Dec 2026 (Boss's out-of-memory crash): the app's own heap watch - the stream's unfollowed instruments let go every few
+        // minutes, and memory given back before the heap is full (its own thread; memory only; never the position watch).
+        runCatching { com.optionslab.app.data.HeapWatchHost.start() }
         SecurePrefs.init(this)
         // Speed, round 6: the settings decrypted first, before the pine scripts' and gold books' background reads queue
         // in the Keystore ahead of them (see SecurePrefs.warm). An unreadable vault is marked exactly as on a later read.

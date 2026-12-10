@@ -16,6 +16,14 @@ on:
       - "research/data/**"
       - "tools/iraalgo-data-repo/**"
   workflow_dispatch:
+    inputs:
+      mapping_ref:
+        # 10 Dec 2026 (Boss's DefaultExecutor out-of-memory crash, release 187d48c had no mapping): rebuild an older commit's
+        # release variant only to get its R8 mapping (R8 gives the same names for the same inputs and toolchain). Nothing is
+        # published from such a run: no release, no notification; its mapping and APKs are an artifact only.
+        description: "Mapping only: the FULL 40-character commit SHA to rebuild for its R8 mapping (nothing is published). Leave empty for a normal build."
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -27,7 +35,7 @@ jobs:
   python:
     name: PC harness tests
     runs-on: ubuntu-latest
-    if: "!startsWith(github.event.head_commit.message, '[quick]')"
+    if: "!startsWith(github.event.head_commit.message, '[quick]') && !inputs.mapping_ref"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -65,7 +73,18 @@ jobs:
       run:
         working-directory: android
     steps:
+      # A mapping-only run takes a full commit SHA (checkout reads anything shorter as a branch, and an artifact name holds no "/").
+      - name: Mapping-only input check
+        if: inputs.mapping_ref != ''
+        working-directory: .
+        env:
+          REF: ${{ inputs.mapping_ref }}
+        run: |
+          echo "$REF" | grep -qE '^[0-9a-f]{40}$' || { echo "::error::mapping_ref must be a full 40-character commit SHA (got '$REF')."; exit 1; }
       - uses: actions/checkout@v4
+        with:
+          # Empty (every normal run): the run's own commit, as before.
+          ref: ${{ inputs.mapping_ref }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -133,9 +152,43 @@ jobs:
         # A push starting "[quick]" builds only the release APKs (the ones published).
         env:
           QUICK: ${{ startsWith(github.event.head_commit.message, '[quick]') }}
+          MAPPING_REF: ${{ inputs.mapping_ref }}
         run: |
-          if [ "$QUICK" = "true" ]; then ./gradlew --no-daemon --max-workers=2 :app:assembleRelease
+          if [ -n "$MAPPING_REF" ]; then
+            # The build's BuildConfig.COMMIT is the commit it was made from, as the original build's was (its push's sha),
+            # so the rebuilt code is byte for byte the original's and its mapping fits the phone's APK.
+            export GITHUB_SHA="$(git rev-parse HEAD)"
+            echo "Mapping-only rebuild of ${GITHUB_SHA::7} (nothing is published)"
+            ./gradlew --no-daemon --max-workers=2 :app:assembleRelease
+          elif [ "$QUICK" = "true" ]; then ./gradlew --no-daemon --max-workers=2 :app:assembleRelease
           else ./gradlew --no-daemon --max-workers=2 :app:assembleIraDebug :app:assembleRelease; fi
+      # The R8 mapping (10 Dec 2026): a release crash names obfuscated frames ("o.Td.C"); with this file retrace reads them back.
+      # It holds the code's class, method and field names and line ranges only (the repository is public); checked here for the
+      # token patterns the repository never holds all the same.
+      - name: R8 mapping (kept with every build)
+        run: |
+          ls -l app/build/outputs/mapping/*/mapping.txt
+          if grep -lE "eyJ0eXAi|1114010050" app/build/outputs/mapping/*/mapping.txt; then echo "::error::A token pattern is in the mapping."; exit 1; fi
+          mkdir -p "$RUNNER_TEMP/mapping"
+          cp app/build/outputs/mapping/iraRelease/mapping.txt "$RUNNER_TEMP/mapping/mapping.txt"
+          cp app/build/outputs/mapping/goldRelease/mapping.txt "$RUNNER_TEMP/mapping/IraGoldAlgo-mapping.txt"
+          echo "BuildConfig.COMMIT of this build: $(git rev-parse --short=7 HEAD) (mapping.txt is IraAlgo's, IraGoldAlgo-mapping.txt the gold app's)" | tee "$RUNNER_TEMP/mapping/commit.txt"
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true   # a full artifact quota must not turn a good build red; the release keeps the mapping too
+        with:
+          name: r8-mapping-${{ inputs.mapping_ref || github.sha }}
+          retention-days: 90
+          path: |
+            ${{ runner.temp }}/mapping/
+          if-no-files-found: error
+      # A mapping-only run keeps its APKs too, so the rebuilt dex can be compared with the phone's (same bytes, same names).
+      - uses: actions/upload-artifact@v4
+        if: inputs.mapping_ref != ''
+        with:
+          name: rebuilt-apk-${{ inputs.mapping_ref }}
+          retention-days: 7
+          path: android/app/build/outputs/apk/*/release/*.apk
+          if-no-files-found: error
       - name: Sandbox report (every permission the APK holds)
         run: cat app/build/reports/sandbox/*.txt
       - name: APK sizes
@@ -186,13 +239,15 @@ jobs:
           # build only once its APKs are up, so "Build of <sha>" never sits over an older APK.
           up=0
           for i in 1 2 3 4; do
-            if gh release upload latest-apk "$RUNNER_TEMP/IraAlgo.apk" "$RUNNER_TEMP/IraGoldAlgo.apk" --clobber; then up=1; break; fi
+            if gh release upload latest-apk "$RUNNER_TEMP/IraAlgo.apk" "$RUNNER_TEMP/IraGoldAlgo.apk" \
+                 "$RUNNER_TEMP/mapping/mapping.txt" "$RUNNER_TEMP/mapping/IraGoldAlgo-mapping.txt" --clobber; then up=1; break; fi
             echo "Upload failed (try $i); retrying"; sleep $((i * 20))
           done
           [ "$up" = 1 ] || { echo "The APK upload failed 4 times"; exit 1; }
           gh release edit latest-apk --notes "$notes"
           echo "APK: https://github.com/${{ github.repository }}/releases/download/latest-apk/IraAlgo.apk"
           echo "APK: https://github.com/${{ github.repository }}/releases/download/latest-apk/IraGoldAlgo.apk"
+          echo "R8 mapping: https://github.com/${{ github.repository }}/releases/download/latest-apk/mapping.txt"
       # A push notification to Boss's phone when the new APK is up (ntfy.sh, free; the app subscribes to the topic). The
       # topic is a repository secret (NTFY_TOPIC, an unguessable name); no topic, no notification. Only the build's short
       # hash and the release link are sent: never money, account or key details.
@@ -222,7 +277,8 @@ jobs:
           cp "$(ls app/build/outputs/apk/gold/release/*.apk | head -1)" "$RUNNER_TEMP/IraGoldAlgo.apk"
           notes="Preview build of ${SHA::7} ($(date -u '+%Y-%m-%d %H:%M UTC')). Installs over IraAlgo / IraGoldAlgo (same signing key)."
           gh release edit jarvis-apk --title "IraAlgo - branch preview" --notes "$notes"
-          gh release upload jarvis-apk "$RUNNER_TEMP/IraAlgo.apk" "$RUNNER_TEMP/IraGoldAlgo.apk" --clobber
+          gh release upload jarvis-apk "$RUNNER_TEMP/IraAlgo.apk" "$RUNNER_TEMP/IraGoldAlgo.apk" \
+            "$RUNNER_TEMP/mapping/mapping.txt" "$RUNNER_TEMP/mapping/IraGoldAlgo-mapping.txt" --clobber
           gh release delete-asset jarvis-apk JarvisAlgo.apk -y 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         continue-on-error: true   # a full artifact quota must not turn a good build red; the release above has the APK
@@ -237,9 +293,9 @@ jobs:
   app-tests:
     name: App tests (JVM, Robolectric, Compose UI) ${{ matrix.shard }}/4
     runs-on: ubuntu-latest
-    if: "!startsWith(github.event.head_commit.message, '[quick]')"
     timeout-minutes: 45
     needs: engine
+    if: "!startsWith(github.event.head_commit.message, '[quick]') && !inputs.mapping_ref"
     # Four jobs at once, each a quarter of the test classes (by class-name hash): the whole suite
     # fits the time limit, and one area's stall cannot hold up the others' results.
     strategy:

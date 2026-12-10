@@ -105,4 +105,10 @@ class TickPath(private val keepMs: Long = 5 * 60_000L, private val bucketMs: Lon
 
     /** How many buckets are kept (tests). */
     @Synchronized fun size(): Int = buckets.size
+
+    /**
+     * 10 Dec 2026: the start of the newest bucket (epoch ms; null: nothing kept) - how long ago this instrument last traded on the
+     * stream, for the stream's scheduled prune of instruments nothing follows ([com.optionslab.ira.HeapWatch]).
+     */
+    @Synchronized fun latestMs(): Long? = buckets.lastOrNull()?.at
 }

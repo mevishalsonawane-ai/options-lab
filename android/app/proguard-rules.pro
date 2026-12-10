@@ -60,3 +60,9 @@
 -keepnames class com.optionslab.app.security.SecurePrefs { public <methods>; }
 -keepnames class com.optionslab.app.security.SecureBlobs { public <methods>; }
 -keepnames class com.optionslab.app.security.MainWrites { public <methods>; }
+
+# The coroutine machinery's class NAMES (10 Dec 2026: Boss's out-of-memory crash read only "o.Td.C < o.gq.run < o.kq.L < o.Pl.run"
+# on the DefaultExecutor thread - kotlinx's own continuation, delayed-resume task, event loop and DefaultExecutor - and the
+# release kept no mapping). Names only, as the app's own above: the code is still shrunk and optimised, and these are a public
+# library's names. Every build now also keeps its mapping.txt (CI artifact and release asset) for everything else.
+-keepnames,allowoptimization class kotlinx.coroutines.** { <methods>; }
