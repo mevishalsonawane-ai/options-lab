@@ -488,3 +488,37 @@ def test_debit_spread_stop_on_closes_and_time_exit():
     assert OP.spread_sim(L2, S, 5, 95, 0.70, 75.0, fb, fs, fst, tk, out)
     assert out[4] == 31 and out[5] == 1 and out[1] < 150.0 and out[3] > 80.0     # out at the next open, both legs slip
     assert not OP.spread_sim(S, L, 5, 95, 0.70, 75.0, fb, fs, fst, tk, out)      # a credit is not a debit spread
+
+
+# ------------------------------------------------------------------------------------------------ R245 gamma, OI walls, max pain, trend lines
+def test_chain_snapshot_walls_maxpain_and_gamma_sign():
+    import r245gex as GX
+    K = (20000 + 50 * np.arange(-10, 11, dtype=float))[None, :]
+    S, T = np.array([20010.0]), np.array([3 / 252])
+    oc, op = np.full((1, 21), 100.0), np.full((1, 21), 100.0)
+    oc[0, 14] = 5000.0                                  # a call wall at 20200
+    op[0, 6] = 4000.0                                   # a put wall at 19800
+    iv = np.full((1, 21), 14.0)
+    F = GX.chain_snapshot(S, K, oc, op, iv, iv, T)
+    assert F["call_wall_dist"][0] == pytest.approx((20200 - 20010) / 20010 * 100)
+    assert F["put_wall_dist"][0] == pytest.approx((20010 - 19800) / 20010 * 100)
+    assert F["call_wall_share"][0] == pytest.approx(5000 / oc.sum()) and F["wall_skew"][0] > 0
+    assert 19800 <= 20010 - F["maxpain_dist"][0] * 20010 / 100 <= 20200          # max pain sits between the walls
+    assert -1 <= F["gex_net"][0] <= 1 and 0 < F["gex_atm_share"][0] < 1
+    oc2 = oc.copy()
+    oc2[0, :] = 0.0                                     # no call OI: all exposure is the puts'
+    assert GX.chain_snapshot(S, K, oc2, op, iv, iv, T)["gex_net"][0] == pytest.approx(-1.0)
+    nan = GX.chain_snapshot(S, K, np.full((1, 21), np.nan), np.full((1, 21), np.nan), iv, iv, T)
+    assert np.isnan(nan["gex_net"][0]) and np.isnan(nan["maxpain_dist"][0])      # an empty chain is unknown, not zero
+
+
+def test_trend_line_inputs_read_only_bars_up_to_their_own():
+    import r245gex as GX
+    x = _bars_frame(seed=45, days=8)
+    F = GX.tl_feats(x)
+    assert np.isfinite(F["tl_sup_dist"]).sum() > 30 and np.isfinite(F["tl_res_dist"]).sum() > 30
+    for cut in (210, 377, 590):
+        F2 = GX.tl_feats(x.iloc[:cut + 1].reset_index(drop=True))
+        for k in F:
+            a, b2 = F[k][:cut + 1], F2[k]
+            assert ((a == b2) | (np.isnan(a) & np.isnan(b2))).all(), (k, cut)
