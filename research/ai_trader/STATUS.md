@@ -27,8 +27,15 @@ Data: Boss's Drive lake, cached outside git (`~/.cache/iraalgo/ai`). Nothing in 
 | R248 | R246 without Donchian proposers; 12 small-target exits | no Donchian costs nothing (+Rs 2.36 lakh, 53% won, drawdown 26.7k); target 10% / stop 15% / 30 min passes: 64% won, +Rs 1.65 lakh, drawdown 19.6k - less profit, more fragile to a late fill |
 | R249 | Boss chose small targets: the model and rule FROZEN on 10 Dec (Drive `brain_models/r249`, hashes in `results/frozen_manifest.json`); forward test registered (`FORWARD.md`) | **no forward session yet**: the lake ends 13 Nov and the Dhan token has expired. Found: the expiry reading in the inputs is wrong on ~half the sessions from 29 Jul 2026; corrected, R248's 2026 year is +Rs 1.18 lakh against +1.14 lakh as tested (not flattered). Forward sessions take expiry from the exchange calendar |
 
-Next: (1) Boss refreshes the Dhan token (or fills the lake) so the sessions after 13 Nov can be fetched and the forward test can
-start: `r249forward.py sync`, `rebuild`, `run` -> `results/forward_ledger.csv`, `results/forward.json`; reviews at 20 / 60 / 120
-sessions. (2) Boss's choice, not started: a paper-only arm in the app, off by default. (3) Enter NSE's 2027 holiday list in
-`holidays_fwd.csv` when it is published (needed from 30 Dec 2026).
+Next:
+1. Boss refreshes the Dhan access token (`DHAN_ACCESS_TOKEN` in the cloud environment; it answers 401 DH-901 since 10 Dec), or
+   fills the lake with the usual data job (`research/data/lake_fetch.py ... --since 2026-11-14` -> `lake_build.py` ->
+   `publish_gdrive.py`). Then, in order: `r249forward.py restore` (new machine only), `sync`, `rebuild`, `run` ->
+   `results/forward_ledger.csv` and `results/forward.json`. Reviews at 20 (reported only), 60 and 120 sessions.
+   Dry run, 10 Dec: the whole pipeline rebuilt from the lake gives the frozen scores exactly on 3,426 reference proposals;
+   0 forward sessions. NSE's participant OI files to 10 Dec are already fetched.
+2. Boss's choice, not started: a paper-only arm in the app, off by default.
+3. Before the sessions they touch: NSE's 2027 holiday list (`holidays_fwd.csv` + `r249cal.LISTS_ENTERED`, needed from
+   30 Dec 2026) and the 2027 Union Budget day (`research/brain/calendar_data/events.csv`, needed from 1 Feb 2027). The
+   runner stops, writing nothing, until they are entered.
 Limits: no tick order flow / footprint history; no headline archive (`r230news.py` logs headlines forward).
