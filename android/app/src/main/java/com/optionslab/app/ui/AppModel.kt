@@ -3450,7 +3450,11 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             com.optionslab.app.data.Paper.reset(capital)
             // 11 Dec 2026 (the safety review): the R250 AI arm's open trades are in its own paper book, not on the account just emptied:
             // the reset ends them too, and sells each one's live copy with it (never detached), as the words above say.
-            runCatching { com.optionslab.app.data.PassedArmsHost.paperReset() }
+            // (Second review: one that could not be closed just now is said - never left unsaid after "sold" - and its next exits look,
+            // seconds on, closes it and sells its copy: [com.optionslab.app.data.PassedArmsHost.paperReset].)
+            val ended = runCatching { com.optionslab.app.data.PassedArmsHost.paperReset() }.getOrDefault(-1)
+            if (ended < 0) say("${com.optionslab.engine.orb.AiSelArm.LABEL}: its own-book trade could not be closed with the reset just now. " +
+                "It is closed, and its live copy sold, on its next look in a few seconds.")
             true to words
         } catch (e: kotlinx.coroutines.CancellationException) { throw e
         } catch (e: Exception) {

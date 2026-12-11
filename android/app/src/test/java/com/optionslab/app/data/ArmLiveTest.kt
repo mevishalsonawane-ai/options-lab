@@ -952,6 +952,10 @@ class ArmLiveTest : RobolectricTest() {
         // At the deadline itself it is late too (the window's end is exclusive).
         ArmLive.entered(ask(donchian, "edge").copy(deadline = now))
         assertTrue(kite.placed.isEmpty())
+        // 11 Dec 2026 (second review): nor in the window's last 5 seconds - an order sent then could rest, or be cancelled, past it.
+        ArmLive.entered(ask(donchian, "tight").copy(deadline = now.plusSeconds(4)))
+        assertTrue("under 5 seconds left: nothing sent", kite.placed.isEmpty())
+        assertTrue("${view().refused[donchian]}", view().refused[donchian].orEmpty().endsWith(ArmLive.LATE_COPY))
         // Inside it: sent with its stop, as always.
         ArmLive.entered(ask(donchian, "intime").copy(deadline = now.plusSeconds(30)))
         assertEquals("the entry and its stop", 2, kite.placed.size)

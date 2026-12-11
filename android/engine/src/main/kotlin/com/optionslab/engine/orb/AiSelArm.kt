@@ -52,6 +52,11 @@ object AiSelArm {
     const val MAX_DAY = 3
     /** A pick is bought only this long after its bar's close; later it is let go ("late, not taken"). */
     const val FILL_SECONDS = 60L
+    /**
+     * 11 Dec 2026 (second review): the live order is not SENT with fewer than this many seconds of the 60 left - a resting order's wait
+     * and its cancel's confirmation then end inside the window in the normal case (a fill that still arrives late is kept, with its stop).
+     */
+    const val LIVE_SEND_MARGIN_SECONDS = 5L
     /** The first and the last deciding minute after 09:15 (the 09:15 bar's and the 14:40 bar's last minutes). */
     const val FIRST_DM = 4
     const val LAST_DM = 329
@@ -74,20 +79,21 @@ object AiSelArm {
     const val RULES = "At each 5-minute index bar close, 09:20-14:45, 14 simple setups (opening-range break, yesterday's high / low, EMA cross, " +
         "Supertrend flip, RSI, Bollinger, sweep, pivot, big bar, engulfing, supply / demand zone, pivot break and reject, open outside value) " +
         "propose a call or a put on NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY and SENSEX; a frozen tree model scores each and the arm buys the " +
-        "best it takes: the 1-ITM option of the nearest expiry, 1 lot, within 60 seconds of the bar's close (later: let go); stop −15%, " +
+        "best it takes: the 1-ITM option of the nearest expiry, 1 lot, ordered within 60 seconds of the bar's close (later: let go); stop −15%, " +
         "target +10% on the premium, out after 30 minutes, square-off 15:15; one open trade per index, at most 3 entries a day; no entry on " +
         "an index's own expiry day (never researched on the app's contract: kept as a would-be trade); the Donchian setups are counted " +
         "but never bought. Its paper trades are kept in " + OWN_BOOK
     /** Its research record (R250's phone row P, research/ai_trader/results/phone_rows.json; 11 Dec 2026). */
     const val RECORD = "R250, trained without option-chain inputs and scored on the phone's own inputs, 2024-26 at 2x costs: 732 trades, 64.2% won, " +
         "+Rs 1,75,611, max drawdown Rs 25,471; almost all of it in 2025-26 (2021-24 together about +Rs 12,800); a fill one minute late makes " +
-        "+Rs 74,598 with 2024 a losing year"
+        "+Rs 74,598 with 2024 a losing year; with the participant file missing every day 2021 turns negative; no forward test has run yet"
     /** What every row, notice and Jarvis answer of this arm says first (as [PassedArms.PASSED] for the four). */
     const val PASSED = "Passed its pre-registered research bar on paper data (R250) — a paper / forward test; live it trades only with " +
         "its own Trade live switch on"
     /** Its live copy, in words. */
-    const val LIVE_WORDS = "Live: only with its own Trade live switch on (it starts off; on takes your PIN), 1 lot, through every live " +
-        "gate; its −15% stop rests at Zerodha, its target and 30-minute exit are the app's"
+    const val LIVE_WORDS = "Live: only with its own Trade live switch on (it starts off; on takes your PIN), 1 lot, ordered within 60 " +
+        "seconds of the bar's close (never sent in the last $LIVE_SEND_MARGIN_SECONDS of them), through every live gate; its −15% stop rests " +
+        "at Zerodha, its target and 30-minute exit are the app's"
     const val SIGNAL = "the five indices' 5-minute bars (an AI model picks among 14 simple setups; VIX, the calendar and NSE's participant " +
         "file as context)"
 
@@ -148,6 +154,18 @@ object AiSelArm {
      * the option expiring that day, the app's choice would be the next one - and the arm takes no entry there at all ([EXPIRY_DAY]).
      */
     fun expiry(today: LocalDate, listed: Collection<LocalDate>): LocalDate? = OrbRules.expiryAfter(today, listed)
+
+    /**
+     * 11 Dec 2026 (second review): the minutes the exit walk may judge for a trade filled at [fill]. The arm fills some seconds into its
+     * entry minute, so that minute's candle holds prices from BEFORE the fill: a high at +10% or a low at -15% printed then would book a
+     * target or a stop that never happened (and sell the live copy). So the entry minute's candle is left out, unless the fill is in its
+     * first second; inside that minute only the price seen after the fill judges (the walk's price now, [PassedArms.exitOnBars]); from
+     * the next minute on, the candles as ever. The 30 minutes still count from the fill's minute.
+     */
+    fun walkBars(bars: List<Bar>, fill: LocalDateTime): List<Bar> {
+        val minute = fill.withSecond(0).withNano(0)
+        return if (fill.second == 0) bars else bars.filter { it.start != minute }
+    }
 
     /** Whether [today] is the index's own expiry day by its [listed] expiries (the nearest on or after today is today): no entry ([EXPIRY_DAY]). */
     fun expiryDay(today: LocalDate, listed: Collection<LocalDate>): Boolean = HeroRules.isExpiryDay(today, listed)

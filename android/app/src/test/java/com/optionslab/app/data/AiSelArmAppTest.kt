@@ -439,34 +439,19 @@ class AiSelArmAppTest : RobolectricTest() {
         assertTrue(mine().isEmpty())
     }
 
-    @Test fun aPickWithNoPriceInItsSixtySecondsIsLateNotTaken() {
-        // No price for the option at 09:20:20: not bought, looked at again inside its 60 seconds.
+    @Test fun aPickWithNoPriceIsLetGoAtOnceAndNeverBoughtLater() {
+        // No price for the option at 09:20:20: the pick is let go at once (the research lets a pick with no fill go), said and logged;
+        // it holds nothing and does not count; the bar's other picks on that very option go with it, with no second read.
         market(t920, call = null)
         tick(t920)
         assertTrue(mine().isEmpty())
-        assertTrue(status("bar"), "09:20 NIFTY call pick (BB, score 1.000)" in status("bar") && "taken only on a look within 60 seconds of its bar's close" in status("bar"))
-        // Its OWN second look is planned inside the window (never a whole pass of the other arms: theirs is not touched).
-        val retry = PassedArmsHost.aiPlannedRetry
-        assertNotNull("a look planned inside the window", retry)
-        assertTrue("$retry", retry!!.isBefore(day.atTime(9, 21)))
-        // The price lands at 09:21:10: past the 60 seconds - let go, logged with why; never bought late.
-        market(LocalTime.of(9, 21))
-        tick(LocalTime.of(9, 21), seconds = 10)
-        assertTrue(mine().isEmpty())
-        assertTrue(status("bar"), status("bar").startsWith("09:20: late, not taken (09:20 NIFTY call pick (BB, score 1.000): "))
-        assertTrue(log(), "bar: 09:20: late, not taken" in log())
-        tick(LocalTime.of(9, 22))
-        assertTrue(mine().isEmpty())
-    }
-
-    @Test fun aPickWhosePriceLandsInsideItsSixtySecondsIsBought() {
-        market(t920, call = null)
-        tick(t920, seconds = 5)
-        assertTrue(mine().isEmpty())
+        assertEquals("09:20 NIFTY call pick (BB, score 1.000): no price, not taken", status("bar"))
+        assertEquals("one line, not one a proposer", 1, PassedArmsHost.view.value.log.count { "no price, not taken" in it })
+        assertNull("nothing waits: no second look is planned for a price", PassedArmsHost.aiPlannedRetry)
+        // The price lands seconds later, still inside the 60 seconds: the bar is decided - never bought late.
         market(t920)
         tick(t920, seconds = 45)
-        assertEquals(1, real().size)
-        assertEquals("the entry minute is the bar's close minute", day.atTime(9, 20), real().single().entryMinute)
+        assertTrue(mine().isEmpty())
     }
 
     // ---- inputs that are not whole: no entry, and why ------------------------------------------------------------------------
@@ -1054,16 +1039,16 @@ class AiSelArmAppTest : RobolectricTest() {
         } finally { ArmLive.testNow = null; Broker.testAtDoor = null }
     }
 
-    @Test fun whileTheBestPickWaitsForItsPriceNoLowerRankedPickIsTakenInItsPlace() {
-        // The bar's best pick is a NIFTY call whose option has no price yet; its second is a NIFTY put that is priced.
+    @Test fun aPickWithNoPriceIsLetGoAndTheNextBestPickIsTakenOnTheSameLook() {
+        // The bar's best pick is a NIFTY call whose option has no price; its second is a NIFTY put that is priced: the call is let go
+        // (no price, not taken) and the put is taken on this same look - best score first among the picks that can be bought.
         PassedArmsHost.testAiScore = { listOf(AiSelArm.Pick("BB", "NIFTY", 0, 4, 1, 0.91), AiSelArm.Pick("RSI", "NIFTY", 0, 4, -1, 0.82)) }
         market(t920, call = null)
         tick(t920)
-        assertTrue("the put is not taken in the call's place", mine().isEmpty())
-        assertTrue(status("bar"), "09:20 NIFTY call pick (BB, score 0.910)" in status("bar") && "no fresh price" in status("bar"))
-        // The call's price lands inside the 60 seconds: the best pick is taken - and the put (the same index, the same bar) is not.
+        assertEquals("PE", real().single().right)
+        assertTrue(log(), PassedArmsHost.view.value.log.any { "09:20 NIFTY call pick (BB, score 0.910): no price, not taken" in it })
+        // The call's price landing later changes nothing: that pick was let go.
         market(t920); tick(t920, seconds = 40)
-        assertEquals("CE", real().single().right)
         assertEquals(1, mine().size)
     }
 
@@ -1160,5 +1145,101 @@ class AiSelArmAppTest : RobolectricTest() {
             ArmLive.view.value.open.none { it.key == src })
         // Nothing open: a second reset closes nothing. Another arm's trades are never touched by it.
         assertEquals(0, runBlocking { PassedArmsHost.paperReset() })
+    }
+
+    // ---- the second review's fixes (11 Dec 2026) -----------------------------------------------------------------------------------
+
+    @Test fun switchedOffWhileAPickIsBeingDecidedItIsAWouldBeTradeOnlyAndNothingIsSentLive() {
+        zerodha()
+        assertTrue(ArmLive.done(runBlocking { ArmLive.setLive(src, true, pinConfirmed = true, log = false) }))
+        kite.requests.clear()
+        val heard = java.util.Collections.synchronizedList(ArrayList<String>())
+        ArmLive.testHeard = heard
+        // The turn began with the arm on; while its pick is scored and priced Boss (or its forward bar) switches it off: the switch is
+        // read again in the book itself right before the entry is written - a would-be trade only, and the live side is never asked.
+        PassedArmsHost.testBeforeAiEntry = { runBlocking { PassedArmsHost.setArmed(src, false, log = false) } }
+        market(t920); tick(t920)
+        val wb = mine().single()
+        assertEquals(PassedArmsHost.SHADOW_OFF, wb.shadow)
+        assertFalse(wb.own || wb.real || wb.copied)
+        assertTrue("nothing at Zerodha", kite.placed.isEmpty())
+        assertTrue("$heard", heard.none { src in it })
+        assertTrue(log(), PassedArmsHost.view.value.log.any { "${AiSelArm.LABEL} would-be ${wb.symbol} 65 @" in it && "switched off meanwhile" in it })
+        assertFalse(log(), PassedArmsHost.view.value.log.any { "${AiSelArm.LABEL} bought " in it })
+    }
+
+    @Test fun theEntryMinutesCandleNeverStopsOrTargetsItTheNextMinutesDoes() {
+        fun candles(until: LocalTime, spike: LocalTime, high: Double, low: Double) {
+            val out = ArrayList<FakeUpstox.Candle>()
+            var t = LocalTime.of(9, 15)
+            while (t.isBefore(until)) { out += if (t == spike) FakeUpstox.Candle(t, 100.0, high, low, 100.0) else FakeUpstox.Candle(t, 100.0, 101.0, 99.0, 100.0); t = t.plusMinutes(1) }
+            upstox.minutes[ce] = out
+        }
+        market(t920); tick(t920)
+        val p = real().single()
+        assertEquals("filled 20 seconds into its entry minute", 20, p.entryTime.second)
+        // The 09:20 candle printed +12% and -16% - before the fill, for all anyone knows: neither is this trade's. The price now is 100.
+        market(LocalTime.of(9, 23)); candles(LocalTime.of(9, 23), LocalTime.of(9, 20), 112.0, 84.0)
+        manage(LocalTime.of(9, 23))
+        assertEquals("the entry minute's candle sells nothing", 1, real().size)
+        assertTrue(closed().isEmpty())
+        // The next minute's candle counts as ever: a high at +12% in 09:21 sells it at its target.
+        market(LocalTime.of(9, 24)); candles(LocalTime.of(9, 24), LocalTime.of(9, 21), p.entry * 1.12, 99.0)
+        manage(LocalTime.of(9, 24))
+        assertEquals("target", closed().single().why)
+    }
+
+    @Test fun rightAfterAStartWithTheLiveBookNotReadItsTradeHasNoLiveCopyAndSaysSo() {
+        zerodha()
+        assertTrue(ArmLive.done(runBlocking { ArmLive.setLive(src, true, pinConfirmed = true, log = false) }))
+        // A start: the live book is not read yet (its switch is unknown).
+        ArmLive.wipe()
+        kite.requests.clear()
+        market(t920); tick(t920)
+        val p = real().single()
+        assertFalse("no live copy for this trade", p.copied)
+        assertTrue(log(), PassedArmsHost.view.value.log.any { "${AiSelArm.LABEL} ${p.symbol}: live copy not asked: live book not read yet" in it })
+        assertTrue(kite.placed.isEmpty())
+        // The live book read afterwards: nothing is asked later for that trade.
+        runBlocking { ArmLive.refresh(); ArmLive.watch() }
+        manage(LocalTime.of(9, 21))
+        assertTrue(kite.placed.isEmpty())
+        assertTrue(ArmLive.view.value.open.none { it.key == src })
+    }
+
+    @Test fun aPaperResetThatCannotCloseItsTradeSaysSoAndTheNextExitsLookClosesItAndSellsTheCopy() {
+        zerodha()
+        assertTrue(ArmLive.done(runBlocking { ArmLive.setLive(src, true, pinConfirmed = true, log = false) }))
+        kite.requests.clear()
+        market(t920); tick(t920)
+        assertTrue(real().single().copied)
+        PassedArmsHost.testResetFail = true
+        try {
+            assertEquals("could not be done just now: said to the caller", -1, runBlocking { PassedArmsHost.paperReset() })
+        } finally { PassedArmsHost.testResetFail = false }
+        assertEquals("still open", 1, real().size)
+        // The next exits look (the minute lane) finishes it: closed "paper_reset", said, and its live copy sold with it.
+        kite.requests.clear()
+        market(LocalTime.of(9, 21)); manage(LocalTime.of(9, 21))
+        assertEquals(PassedArmsHost.PAPER_RESET, closed().single().why)
+        assertTrue(log(), PassedArmsHost.view.value.log.any { "closed after the paper reset, on this look" in it })
+        runBlocking { ArmLive.watch() }
+        assertTrue("the live copy is sold with it", kite.placed.any { it.form["transaction_type"] == "SELL" && it.form["order_type"] != "SL" } ||
+            ArmLive.view.value.open.none { it.key == src })
+        // Paid once: a later look closes nothing more.
+        manage(LocalTime.of(9, 22))
+        assertEquals(1, closed().count { it.why == PassedArmsHost.PAPER_RESET })
+    }
+
+    @Test fun itsTurnNeverWritesBackAnotherArmsStatusLine() {
+        // R51 has a status line when the AI arm's turn begins; another pass ends that line while the turn is in flight.
+        val key = "${DonchianArm.SOURCE}|a-line"
+        runBlocking { PassedArmsHost.statusForTest(key, "a line of R51's") }
+        assertEquals("a line of R51's", view().status[key])
+        PassedArmsHost.testBeforeAiEntry = { runBlocking { PassedArmsHost.statusForTest(key, null) } }
+        market(t920); tick(t920)
+        assertEquals("its own turn went on", 1, real().size)
+        assertTrue("its own lines are written", status("NIFTY").startsWith("bought ") && status("inputs").startsWith("ready: "))
+        assertNull("the line another pass ended is not written back from the turn's copy", view().status[key])
     }
 }

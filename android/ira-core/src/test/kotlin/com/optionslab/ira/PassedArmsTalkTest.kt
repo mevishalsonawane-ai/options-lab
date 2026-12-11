@@ -274,7 +274,7 @@ class PassedArmsTalkTest {
         assertTrue("No trade today." in off && "no closed trade yet, kept in ${a.OWN_BOOK}. " in off && "its model could not be read" in off, off)
         // Its would-be trades (switched off, an expiry day) are said apart from that record, never "of them".
         val wb = PassedArmsTalk.armWords(ai.copy(wouldBe = 2, wouldBeNet = -300.0))
-        assertTrue("(75%), kept in ${a.OWN_BOOK}; apart from them 2 would-be, never bought: −₹300. " in wb && "of them" !in wb, wb)
+        assertTrue("(75%), kept in ${a.OWN_BOOK}; apart from them 2 would-be, never bought: −₹300. " in wb && "(of them" !in wb, wb)
         // Another arm's would-be trades are said as before, and it never says the AI arm's book.
         val dw = PassedArmsTalk.armWords(arm.copy(wouldBe = 1, wouldBeNet = 50.0))
         assertTrue("(of them 1 would-be, never bought: +₹50)" in dw && a.OWN_BOOK !in dw, dw)

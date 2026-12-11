@@ -80,6 +80,10 @@ class AiSelArmTest {
         // Its words say what it is, its record, that it is a paper / forward test, and how it goes live.
         assertTrue("14 simple setups" in AiSelArm.WHAT && "+10%" in AiSelArm.WHAT && "at most 3 a day" in AiSelArm.WHAT)
         assertTrue("732 trades" in AiSelArm.RECORD && "64.2% won" in AiSelArm.RECORD && "one minute late" in AiSelArm.RECORD && "2025-26" in AiSelArm.RECORD)
+        // 11 Dec 2026 (second review): the record says its two open points too.
+        assertTrue(AiSelArm.RECORD.endsWith("; with the participant file missing every day 2021 turns negative; no forward test has run yet"))
+        assertTrue("ordered within 60 seconds of the bar's close" in AiSelArm.RULES && "ordered within 60 seconds of the bar's close (never sent in the last 5 of them)" in AiSelArm.LIVE_WORDS)
+        assertEquals(5L, AiSelArm.LIVE_SEND_MARGIN_SECONDS)
         assertTrue("paper / forward test" in AiSelArm.PASSED && "its own Trade live switch" in AiSelArm.PASSED)
         assertTrue("starts off" in AiSelArm.LIVE_WORDS && "PIN" in AiSelArm.LIVE_WORDS)
         assertTrue("never bought" in AiSelArm.RULES && "60 seconds" in AiSelArm.RULES)
@@ -272,6 +276,35 @@ class AiSelArmTest {
         val late = day.atTime(14, 50)
         assertEquals(PassedArms.ExitKind.SQUARE_OFF, PassedArms.exitOnBars(100.0, late, emptyList(), 104.0, day.atTime(15, 15), x).exit!!.kind)
         assertNull(PassedArms.exitOnBars(100.0, late, emptyList(), 104.0, day.atTime(15, 6), x).exit)
+    }
+
+    @Test fun theEntryMinutesCandleNeverJudgesAStopOrATargetOnlyPricesAfterTheFillDo() {
+        val x = AiSelArm.EXITS
+        val fill = day.atTime(10, 0, 20)
+        val entry = day.atTime(10, 0)
+        // The entry minute's candle printed +11% (or -16%) - before the fill, for all the walk knows: neither is this trade's.
+        val spike = bar(LocalTime.of(10, 0), 100.0, 111.0, 99.0, 100.0)
+        val dip = bar(LocalTime.of(10, 0), 100.0, 101.0, 84.0, 100.0)
+        val calm = bar(LocalTime.of(10, 1), 100.0, 101.0, 99.0, 100.0)
+        assertEquals(PassedArms.ExitKind.TARGET, PassedArms.exitOnBars(100.0, entry, listOf(spike, calm), 100.0, day.atTime(10, 2, 5), x).exit!!.kind,
+            "the walk on the raw candles would have booked it: that is the false exit")
+        assertEquals(PassedArms.ExitKind.STOP, PassedArms.exitOnBars(100.0, entry, listOf(dip, calm), 100.0, day.atTime(10, 2, 5), x).exit!!.kind)
+        assertEquals(listOf(calm), AiSelArm.walkBars(listOf(spike, calm), fill))
+        assertNull(PassedArms.exitOnBars(100.0, entry, AiSelArm.walkBars(listOf(spike, calm), fill), 100.0, day.atTime(10, 2, 5), x).exit)
+        assertNull(PassedArms.exitOnBars(100.0, entry, AiSelArm.walkBars(listOf(dip, calm), fill), 100.0, day.atTime(10, 2, 5), x).exit)
+        // Inside the entry minute a price seen after the fill does judge: +10% sells at the target, -15% at the stop.
+        assertEquals(PassedArms.ExitKind.TARGET, PassedArms.exitOnBars(100.0, entry, AiSelArm.walkBars(emptyList(), fill), 110.0, day.atTime(10, 0, 40), x).exit!!.kind)
+        assertEquals(PassedArms.ExitKind.STOP, PassedArms.exitOnBars(100.0, entry, AiSelArm.walkBars(emptyList(), fill), 85.0, day.atTime(10, 0, 40), x).exit!!.kind)
+        assertNull(PassedArms.exitOnBars(100.0, entry, AiSelArm.walkBars(emptyList(), fill), 104.0, day.atTime(10, 0, 40), x).exit)
+        // From the next minute on, the candles as ever: a high at +10% there sells at the target.
+        val next = bar(LocalTime.of(10, 1), 100.0, 111.0, 99.0, 105.0)
+        val won = PassedArms.exitOnBars(100.0, entry, AiSelArm.walkBars(listOf(spike, next), fill), 105.0, day.atTime(10, 2, 5), x).exit!!
+        assertEquals(PassedArms.ExitKind.TARGET, won.kind); assertEquals(day.atTime(10, 1), won.at)
+        // A fill in the minute's first second: that minute's candle is all after the fill, so it judges.
+        assertEquals(listOf(spike, calm), AiSelArm.walkBars(listOf(spike, calm), entry))
+        // The 30 minutes still count from the fill's minute, whatever was left out.
+        val timed = PassedArms.exitOnBars(100.0, entry, AiSelArm.walkBars(listOf(spike) + flat(LocalTime.of(10, 1), 40, 104.0), fill), null, day.atTime(10, 45), x).exit!!
+        assertEquals(PassedArms.ExitKind.TIME, timed.kind); assertEquals(day.atTime(10, 30), timed.at)
     }
 
     // ---- the 20 earlier sessions --------------------------------------------------------------------------------------------------

@@ -3879,7 +3879,8 @@ object PassedArmsHost {
                 b.positions += added
                 added.forEach { p -> if (p.symbol !in b.marks) work.marks[p.symbol]?.let { b.marks[p.symbol] = it } }
                 b.decided += work.decided
-                work.status.forEach { (k, x) -> if (st0[k] != x || work.status.days[k] != b.status.days[k]) b.status[k] = x }
+                // (11 Dec 2026, second review: only this arm's own lines - never another arm's line as the turn's copy still had it.)
+                work.status.forEach { (k, x) -> if (k.startsWith("${AiSelArm.SOURCE}|") && (st0[k] != x || work.status.days[k] != b.status.days[k])) b.status[k] = x }
                 b.log += work.log.drop(log0)
                 save(b)
             }
@@ -4035,9 +4036,10 @@ object PassedArmsHost {
             got
         }
         if (picks.isEmpty()) { b.decided += barKey; say(b, "$src|bar", "$at: no pick"); return true }
-        var pending = false
         var late = false
         val lateWords = "late, not taken (the ${AiSelArm.FILL_SECONDS} seconds after its bar's close had passed)"
+        // The options with no price on this look ("index|side"): the bar's other picks on the same option are let go with it, unread.
+        val unpriced = HashSet<String>()
         for (p in picks) {
             val pk = "$today|$src|${p.und}|${p.b}|${p.strat}|${p.side}"
             if (pk in b.decided) continue
@@ -4056,6 +4058,7 @@ object PassedArmsHost {
             }
             val close = turn.closes[p.und]
             if (close == null || !close.isFinite()) { b.decided += pk; continue }
+            if ("${p.und}|${p.side}" in unpriced) { b.decided += pk; continue }
             // The clock now, not the turn's: the scoring took its time.
             if (!AiSelArm.mayFill(today, dm, now0())) { late = true; b.decided += pk; note(b, "${label(src)} $what: $lateWords"); continue }
             val (pos, said) = aiEnter(b, p.und, p.side, AiSelArm.strike(p.und, p.side, close), today, dm, listOf(pk, idxKey), gen)
@@ -4066,23 +4069,19 @@ object PassedArmsHost {
                 // A stop of the day, another arm's holding, the cap, a rule: final - the pick is simply not taken (it holds nothing
                 // and does not count).
                 said.startsWith("refused") -> { b.decided += pk; note(b, "${label(src)} $what not taken: $said") }
-                // No price yet: tried again inside its 60 seconds, then let go. Best score first, strictly (11 Dec 2026, review): while a
-                // better pick waits for its price no lower-ranked one is taken in its place - they wait with it, in their order.
+                // 11 Dec 2026 (second review): no price on this look - let go at once, as the research lets a pick with no fill go and
+                // takes the next (r250phone.walk_own): it holds nothing and does not count, and the lower picks proceed on this same
+                // look, best score first among those that can be bought.
                 else -> {
-                    pending = true
-                    aiWhy[barKey] = "$what: $said"
-                    say(b, "$src|bar", "$what: $said; taken only on a look within ${AiSelArm.FILL_SECONDS} seconds of its bar's close")
+                    b.decided += pk
+                    unpriced += "${p.und}|${p.side}"
+                    note(b, "${label(src)} $what: no price, not taken ($said)")
+                    say(b, "$src|bar", "$what: no price, not taken")
                 }
             }
-            if (pending) break
         }
-        if (pending && !late) aiWaitEnd = AiSelArm.windowEnd(today, dm)
-        else {
-            // Decided: nothing waits (or the 60 seconds ended while a pick still had no price: let go, said with why).
-            b.decided += barKey
-            val why = aiWhy.remove(barKey)
-            if (late && pending && why != null) say(b, "$src|bar", "$at: late, not taken ($why)", final = true)
-        }
+        // Decided: every pick of the bar was taken, let go or refused on this look.
+        b.decided += barKey
         return true
     }
 
@@ -4096,7 +4095,7 @@ object PassedArmsHost {
     /**
      * One pick's entry: [strike] on [u], the nearest expiry after today. The trade (an own-book one, or a would-be one), or why not:
      * "refused ..." is final (a stop of the day, a yield, a strike or expiry that is not listed, an erase meanwhile: [gen] is the
-     * book's erase count when the turn began), [AI_LATE] ends the bar, anything else (no fresh price) is tried again inside the 60 seconds.
+     * book's erase count when the turn began), [AI_LATE] ends the bar, anything else (no fresh price) lets this pick go and the next proceeds.
      *  - the kill switch, the day's stop (Boss's, or the daily loss limit) and the paper day lock refuse it, as every arm's entry;
      *  - its price: the ask of a quote at most [AI_QUOTE_MS] old (a buyer pays it; the last price when the quote has no ask), as the
      *    would-be trades of this book are priced;
@@ -4143,8 +4142,17 @@ object PassedArmsHost {
         aiYield(b, c, ask, now)?.let { return null to "refused: $it" }
         // Its own Trade live switch, from memory ([ArmLive]'s view): off (or its book not read yet), nothing of [ArmLive] is touched.
         // (An entry priced on the option's book alone - no last price - is never sent live, as a paper fill on the book alone never is.)
-        val live = q?.noLast != true && runCatching { ArmLive.view.value.let { it.loaded && it.on(arm) } }.getOrDefault(false)
+        val liveRead = runCatching { ArmLive.view.value.loaded }.getOrDefault(false)
+        val live = q?.noLast != true && liveRead && runCatching { ArmLive.view.value.on(arm) }.getOrDefault(false)
         val p = aiBook(b, u, c, right, ask, ref, now, keys, SHADOW_OWN, copied = live, gen = gen) ?: return null to erased
+        // 11 Dec 2026 (second review): switched off while this pick was scored and priced (Boss, or its forward bar) - [aiBook] read
+        // the switch again in the book itself: a would-be trade, as an off arm's, and the live side is never asked.
+        if (!p.own) {
+            note(b, "${label(arm)} would-be ${c.symbol} ${p.qty} @ ${px(ask)} (not bought: switched off meanwhile, it runs in shadow) · labelled apart")
+            return p to "would-be"
+        }
+        // (Right after a start, before the live book is read: no live copy for this trade, now or later - said, never silent.)
+        if (!liveRead) note(b, "${label(arm)} ${c.symbol}: live copy not asked: live book not read yet")
         // Its live copy: the same option, 1 lot, its -15% stop resting at Zerodha - only in Live with "AI trades go live" on, its own
         // Trade live on and every guard clear, and only inside the same 60 seconds (memory only here; the order goes on a worker).
         if (live) runCatching { ArmLive.entered(ArmLive.Ask(arm, mirrorRef(p), c, 1, p.qty, p.entry, stop = premiumStop(p), deadline = AiSelArm.windowEnd(today, dm))) }
@@ -4160,19 +4168,23 @@ object PassedArmsHost {
      * trade, in its own paper book), [SHADOW_OFF] or [SHADOW_EXPIRY] (a would-be one). Nothing is placed on the paper account: only
      * the contract is remembered there ([Paper.rememberContract], as every would-be trade's, for its exits' price reads). Never a
      * ladder, a filter's label or Boss's exit rule: its own exits alone ([exitsOfOwn]). The symbol's last price is set only when
-     * none is kept (another arm's trade on the same option keeps its own). Null (11 Dec 2026, review): the book was erased since the
+     * none is kept (another arm's trade on the same option keeps its own). An own-book trade asked while the book's own switch is off
+     * by now is booked as the off arm's would-be trade instead (the caller looks at what came back). Null (11 Dec 2026, review): the book was erased since the
      * turn began ([gen] is not [wipes] any more, read under the book's lock) - nothing is written into the new book, nothing asked live.
      */
     private suspend fun aiBook(b: Book, u: String, c: Paper.Contract, right: Right, entry: Double, ref: Double, now: LocalDateTime, keys: List<String>,
                                kind: String, copied: Boolean, gen: Int): Pos? {
         if (gen != wipes) return null
         runCatching { Paper.rememberContract(c) }
-        val pos = Pos(AiSelArm.SOURCE, u, c.symbol, right.name, c.lotSize * AiSelArm.LOTS, entry, now, null, null, ref, null, null, shadow = kind,
+        var pos = Pos(AiSelArm.SOURCE, u, c.symbol, right.name, c.lotSize * AiSelArm.LOTS, entry, now, null, null, ref, null, null, shadow = kind,
             lot = c.lotSize.takeIf { it > 0 }, copied = copied, wb = java.util.UUID.randomUUID().toString())
         val written = kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
             lock.withLock {
                 if (gen != wipes) return@withLock false
                 val r = book()
+                // 11 Dec 2026 (second review): the arm's switch as the BOOK has it now, under its lock - the turn's copy may be up to
+                // the scoring's 20 s old. Off meanwhile: a would-be trade only ([SHADOW_OFF]), with no live copy.
+                if (kind == SHADOW_OWN && r.armed[AiSelArm.SOURCE] != true) pos = pos.copy(shadow = SHADOW_OFF, copied = false)
                 if (r.positions.none { same(it, pos) }) r.positions += pos
                 if (pos.symbol !in r.marks) r.marks[pos.symbol] = entry
                 r.decided += keys
@@ -4239,6 +4251,11 @@ object PassedArmsHost {
         // 22 Oct (arms audit): an unreadable stop flag is never a reason to sell what is held (entries keep "unknown is stopped").
         val stopped = runCatching { Strategies.stoppedToday() }.getOrDefault(false) || runCatching { LossBreaker.trippedToday() }.getOrDefault(false)
         if (sharedSoldElsewhere(b, now)) changed = true
+        // 11 Dec 2026 (second review): a paper reset that could not close the AI arm's own-book trades at once is finished here, said.
+        if (resetDue) runCatching {
+            if (resetOwn(b, now) > 0) { note(b, "${label(AiSelArm.SOURCE)}: closed after the paper reset, on this look (it could not be done at once)"); changed = true }
+            resetDue = false
+        }
         // 10 Nov (R51's 30 Oct "exit_retry" line stood for a week): a failed-exit line about a contract its arm no longer holds open ends.
         runCatching {
             val open = b.positions.filter { it.open }.map { it.arm to it.symbol }.toSet()
@@ -4405,7 +4422,9 @@ object PassedArmsHost {
                         walked = lw.exit
                     }.exit?.kind?.why else null
             }
-            else -> PassedArms.exitOnBars(p.entry, p.entryMinute, bars, ltp, now, exitsOf(p), known, if (p.lock) breakeven(p) else null, knownOwn, high = bestNow).also { w ->
+            // (11 Dec 2026, second review: the AI arm fills seconds into its entry minute, so that minute's candle - prices from before
+            // the fill - never judges its stop or target; the price now does, and the candles from the next minute: [AiSelArm.walkBars].)
+            else -> PassedArms.exitOnBars(p.entry, p.entryMinute, if (p.arm == AiSelArm.SOURCE) AiSelArm.walkBars(bars, p.entryTime) else bars, ltp, now, exitsOf(p), known, if (p.lock) breakeven(p) else null, knownOwn, high = bestNow).also { w ->
                 w.lock?.let { lv -> if (known == null || lv > known.second) { b.locks[lockKey(p)] = "$now|$lv"; lockRose = true } }
                 if (ownRule && p.lock) w.ownLock?.let { lv -> ownWalked = lv; if (knownOwn == null || lv > knownOwn.second) { b.locks[ownLockKey(p)] = "$now|$lv"; lockRose = true } }
                 walked = w.exit
@@ -4639,29 +4658,52 @@ object PassedArmsHost {
      * arm's open own-book trades are not on that account, so nothing there ends them: each is closed here, at the last price seen
      * (else its entry) with the sandbox's charges, "[PAPER_RESET]" - and its live copy, when it has one, is sold with it
      * ([ArmLive.closed]; such a copy is never detached, [ArmLive.neverDetached]), as the reset's confirm words say. Its would-be
-     * trades run on, as every arm's do. How many were closed. A worker (it writes the book), never the order or tick path.
+     * trades run on, as every arm's do. How many were closed; -1 (second review): it could not be done just now - logged, and the
+     * next exits look closes them and sells their copies ([resetDue]). A worker (it writes the book), never the order or tick path.
      */
     suspend fun paperReset(): Int {
         if (!ready() || com.optionslab.app.BuildConfig.GOLD) return 0
-        return lock.withLock {
-            val b = book()
-            val now = now0()
-            var n = 0
-            for ((i, p) in b.positions.withIndex().toList()) {
-                if (!p.open || !p.own) continue
-                val px = b.marks[p.symbol]?.takeIf { it.isFinite() && it > 0 } ?: p.entry
-                val charges = runCatching {
-                    com.optionslab.engine.sandbox.SandboxCosts.charge("BUY", java.math.BigDecimal(p.entry), p.qty).toDouble() +
-                        com.optionslab.engine.sandbox.SandboxCosts.charge("SELL", java.math.BigDecimal(px), p.qty).toDouble()
-                }.getOrDefault(0.0)
-                val done = p.copy(exit = px, exitTime = now, why = PAPER_RESET, charges = charges)
-                b.positions[i] = done
-                closed(b, done)
-                n++
+        // (Second review: asked for until done - a reset that fails here is finished by the next exits look, [exits].)
+        resetDue = true
+        return try {
+            lock.withLock {
+                check(!testResetFail) { "a test's failing reset" }
+                val b = book()
+                val n = resetOwn(b, now0())
+                if (n > 0) save(b)
+                resetDue = false
+                n
             }
-            if (n > 0) save(b)
-            n
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Throwable) {
+            runCatching { Diag.record("passed-arms", "${AiSelArm.LABEL}: the paper reset could not close its own-book trades just now " +
+                "(${e.javaClass.simpleName}); the next exits look closes them and sells their live copies") }
+            -1
         }
+    }
+
+    /** A paper reset still owed to the AI arm's own-book trades ([paperReset] failed, or is under way): the next exits look pays it. Memory only. */
+    @Volatile private var resetDue = false
+
+    /** TEST SEAM: [paperReset] fails once it holds the book (the next exits look must finish it). Debug builds only. */
+    @Volatile internal var testResetFail: Boolean = false
+        set(v) { check(com.optionslab.app.BuildConfig.DEBUG) { "the test seam exists only in debug builds" }; field = v }
+
+    /** [paperReset]'s work on [b] (the book's lock held): every open own-book trade closed "[PAPER_RESET]"; how many. */
+    private fun resetOwn(b: Book, now: LocalDateTime): Int {
+        var n = 0
+        for ((i, p) in b.positions.withIndex().toList()) {
+            if (!p.open || !p.own) continue
+            val px = b.marks[p.symbol]?.takeIf { it.isFinite() && it > 0 } ?: p.entry
+            val charges = runCatching {
+                com.optionslab.engine.sandbox.SandboxCosts.charge("BUY", java.math.BigDecimal(p.entry), p.qty).toDouble() +
+                    com.optionslab.engine.sandbox.SandboxCosts.charge("SELL", java.math.BigDecimal(px), p.qty).toDouble()
+            }.getOrDefault(0.0)
+            val done = p.copy(exit = px, exitTime = now, why = PAPER_RESET, charges = charges)
+            b.positions[i] = done
+            closed(b, done)
+            n++
+        }
+        return n
     }
 
     // ---- the safety net (16 Oct) ----------------------------------------------------------------------------------------
@@ -4770,7 +4812,7 @@ object PassedArmsHost {
         exitReads.clear(); exitBars.clear(); retryJob?.cancel(); retryJob = null; plannedRetry = null; retriesOf = null to 0
         // 11 Dec 2026: the AI arm's day memory (its sessions, the participant file, its last bar's picks and waits).
         aiHist.clear(); aiTried = null; aiPart = null; aiPartTries = null; aiVix = null; aiPicked = null; aiWhy.clear(); aiWaitEnd = null
-        aiRetryJob?.cancel(); aiRetryJob = null; aiPlannedRetry = null
+        aiRetryJob?.cancel(); aiRetryJob = null; aiPlannedRetry = null; resetDue = false
     }
 
     /**
@@ -4811,6 +4853,12 @@ object PassedArmsHost {
     internal suspend fun addOpenForTest(p: Pos) {
         check(com.optionslab.app.BuildConfig.DEBUG) { "a test seam" }
         lock.withLock { val b = book(); b.positions += p; b.marks[p.symbol] = p.entry; save(b) }
+    }
+
+    /** TEST ONLY: a status line set in the book ([value] null: removed), as another pass writes or ends one. Debug builds only. */
+    internal suspend fun statusForTest(key: String, value: String?) {
+        check(com.optionslab.app.BuildConfig.DEBUG) { "a test seam" }
+        lock.withLock { val b = book(); if (value == null) b.status.remove(key) else b.status[key] = value; save(b) }
     }
 
     /** For tests: the model forgotten (read again on the next pass). */

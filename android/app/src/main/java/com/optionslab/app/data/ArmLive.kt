@@ -445,8 +445,15 @@ object ArmLive {
     /** The clock to the instant (the deadlines' own: [now] drops the part of a second, which would let an order go up to 1 s late). */
     private fun nowExact(): LocalDateTime = (testNow ?: Market.now()).toLocalDateTime()
 
-    /** 11 Dec 2026: [a]'s own deadline for the live order has passed ([Ask.deadline]; false when it has none). Memory only. */
-    private fun pastDeadline(a: Ask): Boolean = a.deadline?.let { !nowExact().isBefore(it) } == true
+    /**
+     * 11 Dec 2026: [a]'s live order may no longer be SENT ([Ask.deadline]; false when it has none). Second review: that is
+     * [com.optionslab.engine.orb.AiSelArm.LIVE_SEND_MARGIN_SECONDS] before the deadline itself ([sendBy]) - an order sent in the window's
+     * last seconds could rest, or have its cancel confirmed, past it. Memory only.
+     */
+    private fun pastDeadline(a: Ask): Boolean = a.deadline?.let { !nowExact().isBefore(sendBy(it)) } == true
+
+    /** The last moment an order with the deadline [d] may be sent: the margin before it (the wait and the cancel's confirmation fit inside). */
+    private fun sendBy(d: LocalDateTime): LocalDateTime = d.minusSeconds(com.optionslab.engine.orb.AiSelArm.LIVE_SEND_MARGIN_SECONDS)
 
     /**
      * 11 Dec 2026 (the safety review): the deadline of the entry each arm is sending right now (its key -> [Ask.deadline]), set right
@@ -460,14 +467,15 @@ object ArmLive {
 
     /**
      * 11 Dec 2026 (the safety review): how long [a]'s order is waited for before what is unfilled is cancelled - [wait], but for an
-     * entry with its own deadline no longer than the time left to it (at least [DEADLINE_MIN_WAIT_MS]), so a resting LIMIT never fills
-     * seconds after the window. Every other entry: [wait], as before.
+     * entry with its own deadline no longer than the time left to it less the cancel's own confirmation ([CANCEL_CONFIRM_MS]; at least
+     * [DEADLINE_MIN_WAIT_MS]), so with the send margin ([sendBy]) the wait and the cancel end inside the window in the normal case. A
+     * fill that still arrives later is kept, with its stop, as every fill is. Every other entry: [wait], as before.
      */
     private fun deadlineWait(a: Ask, wait: Long): Long =
-        a.deadline?.let { d -> minOf(wait, java.time.Duration.between(nowExact(), d).toMillis().coerceAtLeast(DEADLINE_MIN_WAIT_MS)) } ?: wait
+        a.deadline?.let { d -> minOf(wait, (java.time.Duration.between(nowExact(), d).toMillis() - CANCEL_CONFIRM_MS).coerceAtLeast(DEADLINE_MIN_WAIT_MS)) } ?: wait
 
     /** 11 Dec 2026: why a live copy past its deadline is not sent ([pastDeadline]). */
-    internal const val LATE_COPY = "its fill window had passed (its entry is bought only inside it): not sent live late; the paper trade stays"
+    internal const val LATE_COPY = "late, not taken live: its fill window had passed, or under 5 seconds of it were left (its order is sent only inside it); the paper trade stays"
 
     /** The paper trade [ref]'s stop or lock is at [paperLevel] now: the live stop follows on the next look (memory only). */
     fun level(ref: String, paperLevel: Double?) {
@@ -1084,7 +1092,8 @@ object ArmLive {
         if (v.shadowOn(key)) return "refused: $label is in shadow"
         // 11 Dec 2026 (the safety review; the R250 AI arm's 60 seconds): the entry's own deadline read again HERE, inside the door, after
         // any wait for its turn - past it the order is refused, never sent late (as Liquidity K75 reads its fill window at its door).
-        doorDeadline[key]?.let { if (!nowExact().isBefore(it)) return "refused: $LATE_COPY" }
+        // (Second review: not in the window's last seconds either, [sendBy].)
+        doorDeadline[key]?.let { if (!nowExact().isBefore(sendBy(it))) return "refused: $LATE_COPY" }
         return null
     }
 
