@@ -38,7 +38,7 @@ results:
     lake in a separate folder gives the frozen scores exactly on 3,426 reference proposals of the last 30 training sessions; 0 forward sessions.'
   costs: 'r220sim fill rules, r206sim dated charges, 1x and 2x, as R248'
 holdout_read: null
-verdict: proposed
+verdict: paper-only
 validation:
   costs: 'n/a: forward not started; R248''s named cell made +Rs 1,78,430 at 1x, +1,65,241 at 2x, +1,52,031 at x3 on 2024-26'
   walk_forward: 'n/a: this IS the unseen-data test of R248 and has no session yet; R248: every walk-forward year 2023-26 positive, 2021 / 2022 positive'
@@ -50,6 +50,7 @@ validation:
     checks that it still reproduces the frozen scores on 3,426 reference proposals'
   survivorship: 'n/a: index options'
   paper_forward: 'n/a: registered, not started - no data after 13 Nov 2026 can be fetched until the Dhan token is refreshed or the lake is filled'
-notes: 'Next-minute entries only: R248''s stress showed a one-minute-late fill removes 43% of the profit. The first 20-session review is reported
+notes: 'Verdict paper-only is R248''s (the rule frozen here); the forward test itself has no session yet and its own verdict comes at the
+  60-session review. Next-minute entries only: R248''s stress showed a one-minute-late fill removes 43% of the profit. The first 20-session review is reported
   only; the verdict comes at 60 sessions (holding: net > 0 at 2x and win >= 55%; failed: net <= 0 at 1x). 2027''s exchange holiday list must be
   entered (holidays_fwd.csv, LISTS_ENTERED) before sessions from 30 Dec 2026 can be scored. Nothing is in the app.'

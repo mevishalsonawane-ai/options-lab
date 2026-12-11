@@ -1,25 +1,24 @@
 {
-  "app_lessons": 147,
-  "built_from": "2026-12-11",
-  "bytes": 2568544,
+  "app_lessons": 0,
+  "built_from": "2026-11-18",
+  "bytes": 2540704,
   "counts": {
     "answer": 1296,
-    "app_lesson": 147,
     "book_fact": 521,
     "doc": 19232,
-    "experiment": 4879,
+    "experiment": 4769,
     "finding": 816,
     "index_fact": 27,
     "model": 6,
     "open": 11,
-    "proposed": 40,
+    "proposed": 39,
     "strategy": 65,
     "study": 60
   },
-  "experiments": 4879,
-  "facts": 27100,
+  "experiments": 4769,
+  "facts": 26842,
   "model_cards": 1,
   "schema": 1,
   "shared_items": 1800,
-  "version": "affde5024608"
+  "version": "8cae3465e512"
 }
