@@ -39,7 +39,9 @@ results:
     (50 trades), 2022 +1,907 (95) - PASSES, chosen and frozen. C (trained on the phone''s inputs): 737 trades, 63.2% won, +Rs 1,75,997 -
     FAILS the bar on drawdown alone (27,016 against 26,689). So the phone loses nothing material from the missing chain inputs or the short
     history: P is within 3% of B. What does not change: the money is almost all 2025 - 26 (2021 - 2024 together about +12,800 on 386 trades);
-    a one-minute-late fill makes +74,598 with 2024 at -17,699; 363 of the 732 picks are Bollinger breakouts.'
+    a one-minute-late fill makes +74,598 with 2024 at -17,699; 363 of the 732 picks are Bollinger breakouts. Descriptive, after the choice
+    (phone_sens.json): with the participant file missing on EVERY day (its six inputs blank) the row makes 727 trades, 64.9% won, +Rs 1,77,826,
+    drawdown 21,338 over 2024-26, but the left-out 2021 turns to -3,825 (2022 +7,057) - it would not pass the bar without that file.'
   costs: 'r220sim fill rules (be_sim, equal to r220sim.simulate), r206sim dated charges, 1x, 2x and x3 slippage'
 holdout_read: null
 verdict: paper-only
