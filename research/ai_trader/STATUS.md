@@ -1,4 +1,4 @@
-# AI trader: running status (R230 - R249)
+# AI trader: running status (R230 - R250)
 
 Boss's ask, 9 Dec 2026: make the app's AI understand the market and take its own trades. Paper only (CLAUDE.md). Every
 study below was pre-registered before its numbers (`PREREG*.md`) and logged in `research/experiments/entries/`.
@@ -26,6 +26,11 @@ Data: Boss's Drive lake, cached outside git (`~/.cache/iraalgo/ai`). Nothing in 
 | R247 | stress tests of R246; 7 exit / size / risk candidates | survives x3 costs, other seeds, loss of its biggest proposer; a 1-minute-late fill cuts profit ~40% and fails; no candidate qualifies - R246 stays as it is |
 | R248 | R246 without Donchian proposers; 12 small-target exits | no Donchian costs nothing (+Rs 2.36 lakh, 53% won, drawdown 26.7k); target 10% / stop 15% / 30 min passes: 64% won, +Rs 1.65 lakh, drawdown 19.6k - less profit, more fragile to a late fill |
 | R249 | Boss chose small targets: the model and rule FROZEN on 10 Dec (Drive `brain_models/r249`, hashes in `results/frozen_manifest.json`); forward test registered (`FORWARD.md`) | **no forward session yet**: the lake ends 13 Nov and the Dhan token has expired. Found: the expiry reading in the inputs is wrong on ~half the sessions from 29 Jul 2026; corrected, R248's 2026 year is +Rs 1.18 lakh against +1.14 lakh as tested (not flattered). Forward sessions take expiry from the exchange calendar |
+| **R250** | **Boss, 11 Dec: "Add it to paper, and whenever i click live, it should go live". The AI as the phone can run it: no option-chain inputs (45 of 217 left out), 20 sessions of history** | **passes R248's bar and is the app arm's model (frozen, Drive `brain_models/r250`): 2024-26 at 2x 732 trades, 64.2% won, +Rs 1.76 lakh, drawdown Rs 25.5k, p 0.0003; every year positive but 2021-24 small; a 1-minute-late fill makes +Rs 0.75 lakh with 2024 negative** |
+
+App (11 Dec, in progress): the Kotlin evaluator, indicator library and inputs are in the engine, each held to the research
+numbers; the arm "AI picks, small target (R250)" is being wired as a paper arm (on once, logged, undoable) whose live copy
+goes only through the existing live gates with its own Trade live switch OFF by default.
 
 Next:
 1. Boss refreshes the Dhan access token (`DHAN_ACCESS_TOKEN` in the cloud environment; it answers 401 DH-901 since 10 Dec), or
