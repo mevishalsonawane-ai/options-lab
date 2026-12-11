@@ -92,6 +92,39 @@ notes; match the surrounding code.
     rule and its self-review's park to paper and pause (a park or pause already in place is lifted in Live only with the PIN; his
     switch lifts the pause only in Paper). Off stays one
     tap. Every other arm is unchanged (armed in Live with its own PIN).
+  - AI picks, small target (R250) (Boss, 11 Dec 2026: "Add it to paper, and whenever i click live, it should go live"): a fifth passed arm
+    (source `r250_ai_small`, told apart by source, never by name). It is an ARM, not Jarvis's own trades: it never uses Jarvis's trade path.
+    - What it is: at each 5-minute index bar close, 09:20 - 14:45, 14 simple setups propose a call or a put on the five indices and a frozen
+      tree model (R250's phone row: 172 inputs from the indices' bars, VIX, the calendar and NSE's participant-wise OI of the session before;
+      no option-chain input) scores them; the arm buys the best it takes: the 1-ITM option of the nearest expiry, exactly 1 lot, only within
+      60 seconds of the bar's close (later: let go, on paper and at the live order door); stop -15%, target +10%, out after 30 minutes, the
+      usual square-offs; one open trade of this arm per index, at most 3 entries a day; the Donchian setups are counted, never bought; no
+      entry on an index's own expiry day (the app's contract there was never researched: the pick is kept as a would-be trade that holds
+      its index and counts in the 3).
+    - It PASSED its pre-registered research bar on paper data (R250, research/ai_trader/PREREG_PHONE.md, results/phone_rows.json), so by the
+      PAPER rule it runs as a paper arm: switched on once by this update on Boss's ask, logged in the change timeline, one tap undoes it. Its
+      paper trades are kept in ITS OWN paper book (priced at the ask / bid with the sandbox's charges), never on the shared paper account,
+      so they are not in the paper account's positions or P&L: they show in its row, dialog, notices and Jarvis, labelled so. Its
+      record, said wherever it is shown: 2024-26 at 2x costs 732 trades, 64.2% won, +Rs 1,75,611, max drawdown Rs 25,471 - almost all of it
+      in 2025-26 (2021-24 together about +Rs 12,800); a fill one minute late makes +Rs 74,598 with 2024 a losing year; with the participant
+      file missing every day 2021 turns negative. No forward test has run yet: the paper arm is its forward test.
+    - Live: only through every gate of every arm (PIN, Live, "AI trades go live", its own Trade live switch, the guard, the daily loss limit,
+      the kill switch, the day lock, Stop for today, the exposure cap, the funds rules, the lost-sale and who-cancelled-a-stop rules). Its
+      own Trade live switch starts OFF: on takes the PIN, off is one tap; no migration, restore, Jarvis, voice or Autopilot route may switch
+      it on. Its -15% stop rests at Zerodha on the live fill; its target and 30-minute exit are the app's; its live copy is never detached
+      (Boss's paper reset or hand close sells it with the paper trade).
+    - It never changes another arm (the LIVE rule): with it on and its Trade live off, every other arm's paper and live entries and exits
+      are what they would be with it off - its own book keeps its results out of the paper daily limit, the day lock, the paper account
+      stops, the same-direction cap and the held-option check, and it decides after the other four, on its own turn. It yields instead: an
+      option held on the paper account, a full same-direction cap, the kill switch, the day stop, the day lock or Boss's paper rules mean
+      its pick is not taken (logged). With its Trade live ON (Boss's PIN), its live copy shares the free cash and the live caps with the
+      other arms, as every live arm does. Of the automatic stops, the forward-test switch-off sees its results; the paper account stop,
+      the weekly stop, the paper daily limit and the day lock do not count its results but it obeys them.
+    - None of the rules that name R51, R72 or Liquidity apply to it (the five automatic stops' exemption, the cheaper strike, Boss's exit
+      rule V4 / V5, the R151 picker, R51 V3, the R72 combo): it keeps every automatic stop, as every other arm.
+    - Where the phone cannot match the research: its bars are Upstox's / Zerodha's, not the lake's; it buys some seconds after the bar's
+      close, never at the next minute's exact open; the three event inputs are 0; an unknown participant file leaves six inputs blank (it
+      still trades, and says so); fewer than 20 whole earlier sessions, a missing bar or VIX, or an unreadable model: no entry, said.
   - Jarvis's own trades still stay on paper (the rule above).
 - R51, R72 AND LIQUIDITY RUN UNTIL BOSS STOPS THEM (Boss, 19 Nov: "remove the stop trades after the max loss for all r51,r72 and
   liquidity strategy, i want it to run until i stop them"; he chose all four, each a switch turned off by PIN; and "Yes, Jarvis cutoff
