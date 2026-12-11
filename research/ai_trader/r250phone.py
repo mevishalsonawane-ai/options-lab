@@ -197,7 +197,8 @@ def cmd_phone():
                 else:
                     tr = ME.train_split(X, Y, days_all)[0] if kind == "wf" else X[EN.loyo_mask(X, Y, days_all)]
                     cc = cols if nm.startswith("P_A") else keep
-                s_tr, s_te = EN.blend(tr, te, cc)
+                # (the reference leaves three chain inputs at 0 / 0 / 15, not blank: a 217-input model must see them blank)
+                s_tr, s_te = EN.blend(tr, blank(te, miss) if nm.startswith("P_A") else te, cc)
                 rows[nm][(kind, Y)] = walk_own(te.assign(score=s_te), float(np.quantile(s_tr, EN.TOP)), paths, exp)
                 print(kind, Y, nm, len(rows[nm][(kind, Y)]), flush=True)
     out = {"history_sessions": int(__import__("r250ref").K_PHONE), "reference_proposals": int(len(R)), "research_proposals": int(len(X)),
