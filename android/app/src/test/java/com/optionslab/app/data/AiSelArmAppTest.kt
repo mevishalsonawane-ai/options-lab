@@ -41,13 +41,18 @@ import java.time.LocalTime
  * 11 Dec 2026 (Boss: "Add it to paper, and whenever i click live, it should go live"): "AI picks, small target (R250)" in the app - the
  * fifth arm of the passed arms' book ([PassedArmsHost], [AiSelArm]):
  *  - switched ON once by the update, on paper, logged in the change timeline as Boss's choice; its Undo switches it off; never again;
- *  - a pick the model takes is bought on paper: the 1-ITM option, 1 lot, its own exits (-15%, +10%, 30 minutes) and none of R51's
- *    extras; at most 3 a day; one open trade per index; a Donchian proposal is never bought; a late pick is not taken;
+ *  - a pick the model takes is entered in the arm's OWN paper book (11 Dec 2026, the safety review: never on the shared paper account):
+ *    the 1-ITM option, 1 lot, its own exits (-15%, +10%, 30 minutes) and none of R51's extras; at most 3 a day; one open trade per
+ *    index; a Donchian proposal is never bought; a late pick is not taken; no entry on its index's own expiry day;
+ *  - THE INVARIANT: with it on, another arm's paper and live entries and exits are exactly what they are with it off - an option it
+ *    holds never blocks R51, its trades take no place under the same-direction cap, a losing day of its own never trips the paper
+ *    daily loss limit; and it yields the other way (an option another arm holds, a full cap, a stopped day);
  *  - short or stale history, a missing bar, India VIX not in, an unreadable model: no entry and a clear status; the participant file
  *    missing: it still trades, and says so;
  *  - a restart in the middle of an entry never buys the pick twice; switched off it runs in shadow (would-be trades);
  *  - its Trade live starts OFF, is never switched on without the PIN nor by a backup, and with it off no live order is asked; with it
- *    on its copy goes through ArmLive like R51's: one lot whatever the lots setting, its -15% stop resting at Zerodha.
+ *    on its copy goes through ArmLive like R51's: one lot whatever the lots setting, its -15% stop resting at Zerodha; never sent
+ *    past its 60 seconds, at the entry door either; an open own-book trade is watched first after a restart, with or without a copy.
  *
  * The market here: the five indices flat at their bases for the 20 sessions before today and today until 09:18; NIFTY at 25,100 from
  * 09:19, so at the 09:20 bar close seven proposers propose a NIFTY call (BB, BIGBAR, DON20, EMA, PDHL, PIVOT, RSI). The small models
@@ -62,6 +67,7 @@ class AiSelArmAppTest : RobolectricTest() {
     private val src = AiSelArm.SOURCE
     private val ce = "NSE_FO|AI25050CE"
     private val pe = "NSE_FO|AI25150PE"
+    private val ce2 = "NSE_FO|AI25150CE"
     private val sym = "NIFTY26OCT25050CE"
     private val vixKey = Upstox.INDEX_KEYS.getValue("INDIAVIX")
     private val bookFile get() = File(context.filesDir, "passed_arms.vault")
@@ -100,6 +106,7 @@ class AiSelArmAppTest : RobolectricTest() {
         if (noVix) upstox.minutes.remove(vixKey) else minutes(vixKey, until) { 14.0 }
         if (call != null) minutes(ce, until, call) else upstox.minutes.remove(ce)
         minutes(pe, until) { 90.0 }
+        minutes(ce2, until) { 60.0 }
     }
 
     /** The [n] trading sessions before today by the market calendar, oldest first. */
@@ -182,14 +189,17 @@ class AiSelArmAppTest : RobolectricTest() {
         AutomationSupport.contracts(context, listOf(
             Upstox.Contract("NIFTY", exp, 25_050.0, Right.CE, 65, ce, "NIFTY-AI-25050CE"),
             Upstox.Contract("NIFTY", exp, 25_150.0, Right.PE, 65, pe, "NIFTY-AI-25150PE"),
+            Upstox.Contract("NIFTY", exp, 25_150.0, Right.CE, 65, ce2, "NIFTY-AI-25150CE"),
             Upstox.Contract("BANKNIFTY", exp, 55_900.0, Right.CE, 30, "NSE_FO|AIBN", "BANKNIFTY-AI-55900CE"),
             Upstox.Contract("FINNIFTY", exp, 26_450.0, Right.CE, 60, "NSE_FO|AIFN", "FINNIFTY-AI-26450CE"),
             Upstox.Contract("MIDCPNIFTY", exp, 12_975.0, Right.CE, 120, "NSE_FO|AIMC", "MIDCPNIFTY-AI-12975CE")))
         bfoFile.writeText(JSONObject().put("day", Market.today().toString()).put("c", JSONArray().put(JSONArray().put("SENSEX").put(exp.toString())
             .put(81_900.0).put("CE").put(20).put("BSE_FO|AISX").put("SENSEX-AI-81900CE"))).toString())
         PassedArmsHost.testDaily = { emptyList() }
-        // The AI arm on in these tests (TestApp keeps it out of every other test's passes).
+        // The AI arm on in these tests (TestApp keeps it out of every other test's passes); its turn runs inside the pass here (in the
+        // app it is a job of its own that the pass never waits for).
         PassedArmsHost.testNoAiSel = false
+        PassedArmsHost.testAiInline = true
         PassedArmsHost.testParticipants = { d -> participants(d) }
         read(history(sessionsBefore(20)))
         useModel { niftyCalls() }
@@ -203,9 +213,14 @@ class AiSelArmAppTest : RobolectricTest() {
         Market.testClock = null
         PassedArmsHost.testNoAutoOn = true
         PassedArmsHost.testNoAiSel = true
+        PassedArmsHost.testAiInline = false
+        PassedArmsHost.testAiScore = null; PassedArmsHost.testAiScoreMs = null; PassedArmsHost.testBeforeAiEntry = null
         PassedArmsHost.testAiModel = null
         PassedArmsHost.testParticipants = null
         PassedArmsHost.forgetModel()
+        Broker.testAtDoor = null
+        ArmLive.testNow = null; ArmLive.testHeard = null
+        LossBreaker.testPaperDay = null
         bfoFile.delete()
         ArmLive.testSync = false
         if (Autopilot.enabled()) Autopilot.resetForTest()
@@ -214,7 +229,9 @@ class AiSelArmAppTest : RobolectricTest() {
     }
 
     private fun mine() = PassedArmsHost.view.value.open.filter { it.arm == src }
-    private fun real() = mine().filter { it.shadow == null }
+    /** Its real trades: in its own paper book ([PassedArmsHost.Pos.own]) - never on the shared paper account. */
+    private fun real() = mine().filter { it.own }
+    private fun onAccount(symbol: String) = Paper.state.positions.filter { it.symbol == symbol }.sumOf { it.quantity }
     private fun closed() = PassedArmsHost.view.value.closed.filter { it.arm == src }
     private fun status(key: String) = PassedArmsHost.view.value.status["$src|$key"].orEmpty()
     private fun log() = PassedArmsHost.view.value.log.joinToString("\n")
@@ -233,7 +250,7 @@ class AiSelArmAppTest : RobolectricTest() {
         val line = v.log.single { "switched ON by the 11 Dec update" in it }
         for (w in listOf(AiSelArm.LABEL, AiSelArm.PASSED, AiSelArm.RESEARCH_ID, "Add it to paper, and whenever i click live, it should go live",
             AiSelArm.WHAT, AiSelArm.LIVE_WORDS)) assertTrue(w, w in line)
-        assertTrue(PassedArmsHost.diagLine().contains("${AiSelArm.LABEL}: on (paper; live through the live gates)"))
+        assertTrue(PassedArmsHost.diagLine().contains("${AiSelArm.LABEL}: on (paper, ${AiSelArm.OWN_BOOK}; live through the live gates)"))
         // Its own Trade live switch is not touched: off.
         assertFalse("Trade live stays off", runBlocking { ArmLive.refresh() }.on(src))
         // Once only: a restart does not log it again; the key is in the book.
@@ -276,7 +293,7 @@ class AiSelArmAppTest : RobolectricTest() {
 
     // ---- a taken pick ---------------------------------------------------------------------------------------------------------
 
-    @Test fun aTakenPickBuysTheOneInTheMoneyOptionOneLotWithItsOwnExits() {
+    @Test fun aTakenPickIsEnteredInItsOwnPaperBookTheOneInTheMoneyOptionOneLotWithItsOwnExits() {
         // The book's ladders and Boss's exit rule on (as Boss has them): this arm's trades never take them.
         runBlocking { PassedArmsHost.setLock(true); PassedArmsHost.setL25(true) }
         StepTrailExits.resetForTest(on = true, lock = true)
@@ -290,9 +307,17 @@ class AiSelArmAppTest : RobolectricTest() {
             assertEquals(Right.CE, Paper.contractOf(p.symbol)!!.right)
             assertEquals("the nearest expiry", day.plusDays(7), Paper.contractOf(p.symbol)!!.expiry)
             assertEquals("one lot", 65, p.qty)
-            assertNotNull("a real paper order", p.orderId)
-            assertEquals(65, Paper.state.positions.filter { it.symbol == p.symbol }.sumOf { it.quantity })
-            assertFalse("none of the other arms' rules", p.lock || p.l25 || p.fx || p.sl || p.st || p.s51 || p.s52 || p.c72 || p.np5 || p.e05)
+            // 11 Dec 2026 (the safety review): a real trade of the arm, in its own paper book - nothing is placed on the paper account.
+            assertTrue("its real trade", p.own && p.real)
+            assertEquals(PassedArmsHost.SHADOW_OWN, p.shadow)
+            assertNull("no order on the paper account", p.orderId)
+            assertNotNull("its own id (its live copy's reference)", p.wb)
+            assertEquals("nothing on the paper account", 0, Paper.state.positions.size)
+            assertTrue("no paper order at all", Paper.state.orders.isEmpty() && Paper.state.trades.isEmpty())
+            assertTrue("never the safety net's: not on the account", p.symbol !in PassedArmsHost.claims())
+            assertEquals("priced at the price a buyer pays", 100.0, p.entry, 1.0)
+            assertFalse("none of the other arms' rules", p.lock || p.l25 || p.fx || p.sl || p.st || p.s51 || p.s52 || p.c72 || p.np5)
+            assertFalse("Trade live is off: no live copy asked", p.copied)
             assertNull(p.pick); assertNull(p.breadth); assertNull(p.setup)
             val x = PassedArmsHost.exitsOf(p, null)
             assertEquals("stop −15% of the fill", p.entry * 0.85, x.stop!!, 1e-9)
@@ -300,8 +325,9 @@ class AiSelArmAppTest : RobolectricTest() {
             assertEquals("out 30 minutes after the fill", LocalTime.of(9, 50), x.at)
             assertNull("no ladder, no rule words", x.note)
             // Said: the pick with its proposer and score, the buy; the status; the inputs.
-            assertTrue(log(), "${AiSelArm.LABEL} bought ${p.symbol} 65 @" in log())
-            assertTrue(status("NIFTY"), status("NIFTY").startsWith("bought ${p.symbol} @") && "09:20 NIFTY call pick (BB, score 1.000)" in status("NIFTY"))
+            assertTrue(log(), PassedArmsHost.view.value.log.any { "${AiSelArm.LABEL} bought ${p.symbol} 65 @" in it && it.endsWith("· paper, ${AiSelArm.OWN_BOOK}") })
+            assertTrue(status("NIFTY"), status("NIFTY").startsWith("bought ${p.symbol} @") && "in ${AiSelArm.OWN_BOOK}" in status("NIFTY") &&
+                "09:20 NIFTY call pick (BB, score 1.000)" in status("NIFTY"))
             assertEquals("ready: model read (3 inputs), the 20 earlier sessions in; NSE's participant file of ${sessionsBefore(1).single()} read", status("inputs"))
             assertEquals(listOf("model read (3 inputs)", "the 20 earlier sessions of all five indices are in",
                 "NSE's participant file of ${sessionsBefore(1).single()} read"), PassedArmsHost.view.value.aiInputs)
@@ -312,7 +338,9 @@ class AiSelArmAppTest : RobolectricTest() {
             // Nothing at Zerodha: its Trade live is off.
             assertTrue("nothing at Zerodha", kite.placed.isEmpty())
             assertFalse(ArmLive.view.value.on(src))
-            assertTrue(PassedArmsHost.tradeLine(p, emptyMap()).endsWith(" · paper"))
+            assertTrue(PassedArmsHost.tradeLine(p, emptyMap()).endsWith(" · ${AiSelArm.OWN_BOOK}"))
+            // It is a real open position: the minute lane and the watch's first step look at it (open positions come first).
+            assertTrue(PassedArmsHost.holding()); assertTrue(PassedArmsHost.realDue())
         } finally { StepTrailExits.resetForTest(on = false) }
     }
 
@@ -325,7 +353,16 @@ class AiSelArmAppTest : RobolectricTest() {
         assertEquals("target", won.why)
         assertTrue("booked at the target at most", won.exit!! <= p.entry * 1.10 + 1e-9)
         assertTrue(real().isEmpty())
-        assertEquals(0, Paper.state.positions.filter { it.symbol == p.symbol }.sumOf { it.quantity })
+        // Its record: a real trade's - its net after the sandbox's charges, counted by its forward bar, said as a sale in its own book.
+        assertTrue(won.own && won.real)
+        assertTrue("the sandbox's charges of a round trip are booked", won.charges > 0)
+        assertEquals((won.exit!! - won.entry) * 65 - won.charges, won.net!!, 1e-9)
+        assertTrue(view().forwardLine(src), view().forwardLine(src).startsWith("Forward test: 1 of 40"))
+        assertTrue(log(), PassedArmsHost.view.value.log.any { "${AiSelArm.LABEL}: ${p.symbol} sold (target) @" in it && it.endsWith("· paper, ${AiSelArm.OWN_BOOK}") })
+        val numbers = com.optionslab.app.ui.screens.passedNumbersLine(src, view())
+        assertTrue(numbers, numbers.startsWith("1 closed, ") && numbers.endsWith(" after charges, 100% won · ${AiSelArm.OWN_BOOK} · forward test 1/40"))
+        assertEquals("nothing was ever on the paper account", 0, Paper.state.positions.size)
+        assertTrue(Paper.state.trades.isEmpty())
     }
 
     @Test fun aFallToMinusFifteenPercentStopsIt() {
@@ -387,7 +424,6 @@ class AiSelArmAppTest : RobolectricTest() {
         market(t920); tick(t920)
         assertTrue(mine().isEmpty())
         assertEquals("09:20: no pick", status("bar"))
-        assertEquals(0, Paper.state.positions.size)
         assertFalse(log(), PassedArmsHost.view.value.log.any { AiSelArm.LABEL in it && (" bought " in it || " would-be " in it) })
     }
 
@@ -401,7 +437,6 @@ class AiSelArmAppTest : RobolectricTest() {
         // Never bought on a later look either: the bar is decided.
         tick(LocalTime.of(9, 22))
         assertTrue(mine().isEmpty())
-        assertEquals(0, Paper.state.positions.size)
     }
 
     @Test fun aPickWithNoPriceInItsSixtySecondsIsLateNotTaken() {
@@ -409,8 +444,9 @@ class AiSelArmAppTest : RobolectricTest() {
         market(t920, call = null)
         tick(t920)
         assertTrue(mine().isEmpty())
-        assertTrue(status("bar"), "09:20 NIFTY call pick (BB, score 1.000)" in status("bar") && "bought only on a look within 60 seconds of its bar's close" in status("bar"))
-        val retry = PassedArmsHost.plannedRetry
+        assertTrue(status("bar"), "09:20 NIFTY call pick (BB, score 1.000)" in status("bar") && "taken only on a look within 60 seconds of its bar's close" in status("bar"))
+        // Its OWN second look is planned inside the window (never a whole pass of the other arms: theirs is not touched).
+        val retry = PassedArmsHost.aiPlannedRetry
         assertNotNull("a look planned inside the window", retry)
         assertTrue("$retry", retry!!.isBefore(day.atTime(9, 21)))
         // The price lands at 09:21:10: past the 60 seconds - let go, logged with why; never bought late.
@@ -419,7 +455,6 @@ class AiSelArmAppTest : RobolectricTest() {
         assertTrue(mine().isEmpty())
         assertTrue(status("bar"), status("bar").startsWith("09:20: late, not taken (09:20 NIFTY call pick (BB, score 1.000): "))
         assertTrue(log(), "bar: 09:20: late, not taken" in log())
-        assertEquals(0, Paper.state.positions.size)
         tick(LocalTime.of(9, 22))
         assertTrue(mine().isEmpty())
     }
@@ -444,7 +479,6 @@ class AiSelArmAppTest : RobolectricTest() {
         assertEquals("NIFTY: only 19 of the 20 earlier sessions are in", view().aiBlocked)
         assertTrue(com.optionslab.app.ui.screens.passedStatusLine(src, view()).endsWith(" · no entry: NIFTY: only 19 of the 20 earlier sessions are in"))
         assertEquals("", status("bar"))
-        assertEquals(0, Paper.state.positions.size)
     }
 
     @Test fun aStaleHistoryOrASessionReadInPartTakesNoEntry() {
@@ -474,7 +508,7 @@ class AiSelArmAppTest : RobolectricTest() {
         tick(t920)
         assertTrue(mine().isEmpty())
         assertTrue(status("bar"), status("bar").startsWith("09:20: waiting - SENSEX's"))
-        assertNotNull("looked at again inside the window", PassedArmsHost.plannedRetry)
+        assertNotNull("looked at again inside the window", PassedArmsHost.aiPlannedRetry)
         // Still missing when the 60 seconds end: let go, said.
         market(LocalTime.of(9, 21), off = setOf("SENSEX"))
         tick(LocalTime.of(9, 21), seconds = 5)
@@ -485,7 +519,6 @@ class AiSelArmAppTest : RobolectricTest() {
         tick(t925)
         assertTrue(mine().isEmpty())
         assertTrue(status("bar"), status("bar").startsWith("09:25: waiting - India VIX"))
-        assertEquals(0, Paper.state.positions.size)
     }
 
     @Test fun aLateMinuteThatLandsInsideTheWindowIsDecidedThen() {
@@ -494,8 +527,10 @@ class AiSelArmAppTest : RobolectricTest() {
         tick(t920, seconds = 5)
         assertTrue(mine().isEmpty())
         assertEquals("09:20: waiting - NIFTY's 09:19 minute has not reached the phone (decided if it is in on a look within 60 seconds of the bar's close)", status("bar"))
+        // Its own look ([PassedArmsHost.aiLook], what its planned retry runs): only this arm's turn, with its own reads.
         market(t920)
-        tick(t920, seconds = 25)
+        at(t920, 25)
+        runBlocking { PassedArmsHost.aiLook() }
         assertEquals(1, real().size)
     }
 
@@ -507,14 +542,13 @@ class AiSelArmAppTest : RobolectricTest() {
         assertEquals("its model could not be read (aisel.bin does not match its checksum): no entry", status("inputs"))
         assertEquals("its model could not be read (aisel.bin does not match its checksum)", view().aiBlocked)
         val row = com.optionslab.app.ui.screens.passedStatusLine(src, view())
-        assertTrue(row, row.startsWith("On · paper + its live switch · no trade today") && row.endsWith(" · no entry: its model could not be read (aisel.bin does not match its checksum)"))
+        assertTrue(row, row.startsWith("On · paper (its own book) · Trade live ") && row.endsWith(" · no entry: its model could not be read (aisel.bin does not match its checksum)"))
         assertTrue(PassedArmsHost.diagLine().contains("its model could not be read (aisel.bin does not match its checksum): no entry"))
         // A model that asks for an option-chain input (the 217-input R249 model): it cannot run on the phone - no entry, said.
         useModel { model("und_id", 0.5, 3.0, 1.0, features = listOf("und_id", "side_f", "atm_iv", "pcr_oi")) }
         tick(t920, seconds = 40)
         assertTrue(mine().isEmpty())
         assertEquals("its model could not be read (it asks for 2 inputs the phone cannot compute (atm_iv, pcr_oi)): no entry", status("inputs"))
-        assertEquals(0, Paper.state.positions.size)
         // The model read: the next bar's pick is bought.
         useModel { niftyCalls() }
         market(t925); tick(t925)
@@ -571,17 +605,25 @@ class AiSelArmAppTest : RobolectricTest() {
 
     // ---- a restart in the middle of an entry; switched off -------------------------------------------------------------------
 
-    @Test fun aRestartRightAfterTheFillNeverBuysThePickTwice() {
+    @Test fun aRestartRightAfterTheEntryNeverTakesThePickTwiceAndItsOpenTradeIsWatchedFirst() {
         market(t920); tick(t920)
         val p = real().single()
         assertTrue(PassedArmsHost.awaitWrites(20_000L))
         // The app is killed and starts again inside the same 60 seconds: the book has the trade and its decision; the day's memory is gone.
         PassedArmsHost.wipe()
+        // Before anything else is read: the open own-book trade is restored from the book and counts as held - the watch runs this
+        // arm's exits in front (CLAUDE.md: open positions first), whether or not it has a live copy, and even with the arm off.
+        val back = view().open.single { it.arm == src }
+        assertEquals(p.symbol, back.symbol); assertEquals(p.wb, back.wb); assertTrue(back.own); assertFalse("no live copy", back.copied)
+        assertEquals(p.entry, back.entry, 1e-9); assertEquals(p.entryTime, back.entryTime)
+        assertTrue(PassedArmsHost.holding()); assertTrue(PassedArmsHost.realDue())
+        for (s in PassedArmsHost.SOURCES) runBlocking { PassedArmsHost.setArmed(s, false, log = false) }
+        assertTrue("every arm off, it still holds a real open trade: first", PassedArmsHost.holding() && PassedArmsHost.realDue())
         read(history(sessionsBefore(20)))
+        runBlocking { PassedArmsHost.setArmed(src, true, log = false) }
         assertEquals(p.symbol, view().open.single { it.arm == src }.symbol)
         tick(t920, seconds = 45)
         assertEquals("still one", 1, mine().size)
-        assertEquals(65, Paper.state.positions.filter { it.symbol == p.symbol }.sumOf { it.quantity })
         // Its exits run from the book alone after the restart.
         market(LocalTime.of(9, 27), call = { t -> if (t.isBefore(LocalTime.of(9, 25))) 100.0 else p.entry * 1.12 })
         manage(LocalTime.of(9, 27))
@@ -595,6 +637,11 @@ class AiSelArmAppTest : RobolectricTest() {
         val wb = mine().single()
         assertEquals(PassedArmsHost.SHADOW_OFF, wb.shadow)
         assertNull(wb.orderId)
+        // Off stays apart from on: a would-be trade - not its record ([PassedArmsHost.Pos.real]), never asked live.
+        assertFalse(wb.own || wb.real || wb.copied)
+        assertTrue(real().isEmpty())
+        assertTrue(log(), PassedArmsHost.view.value.log.any { "${AiSelArm.LABEL} would-be ${wb.symbol} 65 @" in it && "switched off, it runs in shadow" in it })
+        assertTrue(status("NIFTY"), status("NIFTY").startsWith("would-be ${wb.symbol} @"))
         assertEquals("nothing on the paper account", 0, Paper.state.positions.size)
         assertEquals("its own exits on the would-be trade too", wb.entry * 0.85, PassedArmsHost.exitsOf(wb, null).stop!!, 1e-9)
         assertFalse(wb.lock || wb.l25 || wb.fx)
@@ -602,6 +649,13 @@ class AiSelArmAppTest : RobolectricTest() {
         market(t925); tick(t925)
         assertEquals(1, mine().size)
         assertTrue(kite.placed.isEmpty())
+        // Closed, it is counted apart from the arm's own record - the forward bar judges real trades only.
+        market(LocalTime.of(9, 27), call = { t -> if (t.isBefore(LocalTime.of(9, 25))) 100.0 else wb.entry * 1.12 })
+        manage(LocalTime.of(9, 27))
+        assertEquals(PassedArmsHost.SHADOW_OFF, closed().single().shadow)
+        assertEquals(1, view().wouldBeOf(src).size)
+        assertTrue(view().forwardLine(src), view().forwardLine(src).startsWith("Forward test: 0 of 40"))
+        assertTrue(com.optionslab.app.ui.screens.passedNumbersLine(src, view()).startsWith("0 closed, +₹0 after charges · ${AiSelArm.OWN_BOOK} · 1 would-be apart, "))
     }
 
     // ---- live -------------------------------------------------------------------------------------------------------------------
@@ -626,10 +680,19 @@ class AiSelArmAppTest : RobolectricTest() {
         assertFalse("off on a fresh book", ArmLive.view.value.on(src))
         assertFalse(LiveMirror.spec(src)!!.defaultOn)
         assertFalse("not in shadow either: with its switch on it would trade", ArmLive.view.value.shadowOn(src))
+        val heard = java.util.Collections.synchronizedList(ArrayList<String>())
+        ArmLive.testHeard = heard
         market(t920); tick(t920)
-        assertEquals("the paper trade is taken as always", 1, real().size)
+        val p = real().single()
+        assertFalse(p.copied)
         assertTrue("nothing at Zerodha", kite.placed.isEmpty())
         assertTrue(ArmLive.view.value.open.none { it.key == src })
+        // With its Trade live off the arm has NO effect on the live side: ArmLive is not even told of its entry, its levels or its exit.
+        market(LocalTime.of(9, 27), call = { t -> if (t.isBefore(LocalTime.of(9, 25))) 100.0 else p.entry * 1.12 })
+        manage(LocalTime.of(9, 27))
+        assertEquals("target", closed().single().why)
+        assertTrue("$heard", heard.none { src in it })
+        assertTrue(kite.placed.isEmpty())
         // The same market with R51 Donchian 20 (Trade live on by default) does go live: the difference is this arm's own switch.
         assertTrue(ArmLive.view.value.on(DonchianArm.SOURCE))
     }
@@ -663,6 +726,8 @@ class AiSelArmAppTest : RobolectricTest() {
         kite.requests.clear()
         market(t920); tick(t920)
         val p = real().single()
+        assertTrue("its live copy was asked", p.copied && p.own)
+        assertEquals("still nothing on the paper account", 0, Paper.state.positions.size)
         val (buy, stop) = kite.placed
         assertEquals("BUY", buy.form["transaction_type"]); assertEquals(sym, buy.form["tradingsymbol"]); assertEquals("iraarm", buy.form["tag"])
         assertEquals("one lot, whatever the lots setting (3)", "65", buy.form["quantity"])
@@ -670,6 +735,8 @@ class AiSelArmAppTest : RobolectricTest() {
         assertEquals("SL", stop.form["order_type"]); assertEquals("SELL", stop.form["transaction_type"]); assertEquals("65", stop.form["quantity"])
         val live = ArmLive.view.value.open.single()
         assertEquals(src, live.key)
+        assertEquals("it follows its own-book trade", PassedArmsHost.mirrorRef(p), live.ref)
+        assertTrue("never detached: sold with its paper trade", ArmLive.neverDetached(live))
         assertFalse("none of the other arms' rules on its copy", live.fixed || live.lock || live.r51V3 || live.r72Combo || live.r52Lock)
         assertEquals("−15% of its own live fill (on the tick)", com.optionslab.engine.Kite.onTick(live.entry * 0.85, 0.05, com.optionslab.engine.Kite.Side.SELL),
             stop.form["trigger_price"]!!.toDouble(), 0.05 + 1e-9)
@@ -686,7 +753,7 @@ class AiSelArmAppTest : RobolectricTest() {
         zerodha()
         assertTrue(ArmLive.done(runBlocking { ArmLive.setLive(src, true, pinConfirmed = true, log = false) }))
         kite.requests.clear()
-        // The paper pick is bought at 09:20:20, inside its window; by the time the live order would go the 60 seconds are over (the live
+        // The pick is entered at 09:20:20, inside its window; by the time the live order would go the 60 seconds are over (the live
         // path's own clock): refused, said, never sent late. The paper trade stays.
         ArmLive.testNow = day.atTime(9, 21, 5).atZone(IST)
         try {
@@ -708,13 +775,16 @@ class AiSelArmAppTest : RobolectricTest() {
         assertEquals(AiSelArm.PASSED, PassedArmsHost.passed(src)); assertEquals(PassedArms.PASSED, PassedArmsHost.passed(DonchianArm.SOURCE))
         assertEquals(AiSelArm.SOURCE, PassedArmsHost.armOf(AiSelArm.LABEL))
         // The row: one status line and its numbers (no index apart).
-        assertEquals("On · paper + its live switch · holding 1", com.optionslab.app.ui.screens.passedStatusLine(src, v))
-        assertEquals("0 closed, +₹0 · forward test 0/40", com.optionslab.app.ui.screens.passedNumbersLine(src, v))
+        runBlocking { ArmLive.refresh() }
+        assertEquals("On · paper (its own book) · Trade live off · holding 1", com.optionslab.app.ui.screens.passedStatusLine(src, v))
+        assertEquals("0 closed, +₹0 after charges · ${AiSelArm.OWN_BOOK} · forward test 0/40", com.optionslab.app.ui.screens.passedNumbersLine(src, v))
         // The dialog: what it is, its record, a paper / forward test, live only with its own switch; its own exits; never Solo 2.0's words.
         val d = com.optionslab.app.ui.screens.passedExplanation(src, v).joinToString("\n")
         for (w in listOf(AiSelArm.PASSED, AiSelArm.WHAT, AiSelArm.RULES, AiSelArm.RECORD, AiSelArm.RESEARCH_ID, AiSelArm.LIVE_WORDS, "paper / forward test",
-            "Its exits are its own alone: stop −15%, target +10%", "Its inputs today: model read (3 inputs)", "its own Trade live switch, which is off until you switch it on",
+            "Its exits are its own alone: stop −15%, target +10%", "Its inputs today: model read (3 inputs)", "its own Trade live switch, which is off now (it starts off; on takes your PIN).",
+            "On: it trades on paper, in ${AiSelArm.OWN_BOOK}.", "it takes no entry on that index (${AiSelArm.EXPIRY_DAY})", "it yields to the other arms, never the other way round",
             PassedArms.ForwardBar.BAR)) assertTrue("$w\n$d", w in d)
+        assertFalse("never '15:05' nor 'off until you switch it on' any more", "15:05" in d || "off until you switch it on" in d)
         assertFalse(d, PassedArms.PASSED in d || com.optionslab.engine.orb.Solo2.RULES in d || "breakeven locked once +30%" in d)
         assertEquals(AiSelArm.WHAT + ". " + AiSelArm.RULES, com.optionslab.app.ui.screens.passedRules(src))
         assertEquals(AiSelArm.RECORD, com.optionslab.app.ui.screens.passedRecord(src))
@@ -722,10 +792,11 @@ class AiSelArmAppTest : RobolectricTest() {
         val said = runBlocking { PassedArmsHost.talk(com.optionslab.ira.PassedArmsTalk.Topic.AISEL) }
         assertTrue(said, said.startsWith("${AiSelArm.LABEL}: on (paper book; live through your live gates). ${AiSelArm.PASSED}. ${AiSelArm.WHAT}. "))
         assertTrue(said, AiSelArm.RECORD in said && AiSelArm.LIVE_WORDS in said && "Its inputs today: model read (3 inputs)" in said && "Today: " in said)
+        assertTrue(said, "Its own record: no closed trade yet, kept in ${AiSelArm.OWN_BOOK}. " in said)
         // The diagnostics: its own line, its own label, its exits and inputs; the four's label still closes the last line.
         val diag = PassedArmsHost.diagLine().lines()
         val mineLine = diag.single { it.startsWith("${AiSelArm.LABEL}: ") }
-        assertTrue(mineLine, mineLine.startsWith("${AiSelArm.LABEL}: on (paper; live through the live gates) · open 1 · 0 closed"))
+        assertTrue(mineLine, mineLine.startsWith("${AiSelArm.LABEL}: on (paper, ${AiSelArm.OWN_BOOK}; live through the live gates) · open 1 · 0 closed"))
         assertTrue(mineLine, "its own exits only" in mineLine && "model read (3 inputs)" in mineLine && AiSelArm.PASSED in mineLine && "30-60-100 lock" !in mineLine)
         assertTrue(diag.first().startsWith(com.optionslab.engine.orb.BreadthDonchianArm.LABEL + ": "))
         assertTrue(diag.last().endsWith(PassedArms.PASSED))
@@ -737,26 +808,357 @@ class AiSelArmAppTest : RobolectricTest() {
         assertEquals(8100, PassedArmsHost.notice(0, DonchianArm.SOURCE, "NIFTY")); assertEquals(8123, PassedArmsHost.notice(20, com.optionslab.engine.orb.BreadthDonchianArm.SOURCE))
     }
 
-    @Test fun onItsIndexsExpiryDayItBuysTheNextExpiryAndSquaresOffAt1505() {
-        // Today is NIFTY's expiry day. The arm still trades it (the research does), but with R51's expiry choice: the next expiry, never
-        // the contract expiring today (the lower-risk side, as its R250 entry says); its square-off is the research's 15:05.
+    @Test fun itsDialogAndRowSayItsTradeLiveSwitchAsItIs() {
+        zerodha()
+        market(t920); tick(t920)
+        fun dialog() = com.optionslab.app.ui.screens.passedExplanation(src, view()).joinToString("\n")
+        assertTrue(dialog(), "its own Trade live switch, which is off now (it starts off; on takes your PIN)." in dialog())
+        assertTrue(com.optionslab.app.ui.screens.passedStatusLine(src, view()).startsWith("On · paper (its own book) · Trade live off · "))
+        // Boss switches it on with his PIN: said as on, never "off until you switch it on".
+        assertTrue(ArmLive.done(runBlocking { ArmLive.setLive(src, true, pinConfirmed = true, log = false) }))
+        assertTrue(dialog(), "its own Trade live switch, which is ON now (you switched it on with your PIN; off is one tap)." in dialog())
+        assertFalse(dialog(), "which is off" in dialog())
+        assertTrue(com.optionslab.app.ui.screens.passedStatusLine(src, view()).startsWith("On · paper (its own book) · Trade live on · "))
+        assertEquals("on", com.optionslab.app.ui.screens.aiLiveState().short)
+        // Its book not read yet (the first moments after a start): said so, never guessed.
+        ArmLive.wipe()
+        assertEquals("not read yet", com.optionslab.app.ui.screens.aiLiveState().short)
+    }
+
+    // ---- its index's own expiry day: no entry (11 Dec 2026, the safety review) ---------------------------------------------------
+
+    @Test fun onItsIndexsOwnExpiryDayItTakesNoEntryAndThePickIsKeptAsAWouldBeTradeThatCounts() {
+        // Today is NIFTY's expiry day. The research bought the option expiring today; the app's contract would be the next expiry while
+        // the model is fed 0 days to expiry - never researched. So: no entry on NIFTY today, paper or live; the pick is kept as a
+        // would-be trade on the app's contract, which holds its index and counts in the day's 3 as the trade would have.
         AutomationSupport.contracts(context, listOf(
             Upstox.Contract("NIFTY", day, 25_050.0, Right.CE, 65, "NSE_FO|AITODAY", "NIFTY-AI-TODAY"),
             Upstox.Contract("NIFTY", day.plusDays(7), 25_050.0, Right.CE, 65, ce, "NIFTY-AI-25050CE"),
+            Upstox.Contract("NIFTY", day.plusDays(7), 25_150.0, Right.CE, 65, ce2, "NIFTY-AI-25150CE"),
             Upstox.Contract("BANKNIFTY", day.plusDays(7), 55_900.0, Right.CE, 30, "NSE_FO|AIBN", "BANKNIFTY-AI-55900CE"),
             Upstox.Contract("FINNIFTY", day.plusDays(7), 26_450.0, Right.CE, 60, "NSE_FO|AIFN", "FINNIFTY-AI-26450CE"),
             Upstox.Contract("MIDCPNIFTY", day.plusDays(7), 12_975.0, Right.CE, 120, "NSE_FO|AIMC", "MIDCPNIFTY-AI-12975CE")))
+        // Its Trade live on, with the PIN: even so nothing is sent.
+        zerodha()
+        assertTrue(ArmLive.done(runBlocking { ArmLive.setLive(src, true, pinConfirmed = true, log = false) }))
+        kite.requests.clear()
         market(t920); tick(t920)
-        val p = real().single()
-        assertEquals("never the expiring contract", day.plusDays(7), Paper.contractOf(p.symbol)!!.expiry)
-        assertTrue("entered on its index's expiry day", p.e05)
-        assertEquals(p.entry * 0.85, PassedArmsHost.exitsOf(p, null).stop!!, 1e-9)
-        // Its square-off is 15:05: a trade entered late that day is out by then, not at 15:15 (as one entered on another day is).
-        assertEquals(LocalTime.of(15, 5), PassedArmsHost.exitsOf(p.copy(entryTime = day.atTime(14, 46)), null).at)
-        assertEquals(LocalTime.of(15, 15), PassedArmsHost.exitsOf(p.copy(entryTime = day.atTime(14, 46), e05 = false), null).at)
-        // A restart keeps it.
+        val wb = mine().single()
+        assertEquals(PassedArmsHost.SHADOW_EXPIRY, wb.shadow)
+        assertFalse("not its record, never asked live", wb.own || wb.real || wb.copied)
+        assertTrue(real().isEmpty())
+        assertEquals("priced on the app's contract, the next expiry", day.plusDays(7), Paper.contractOf(wb.symbol)!!.expiry)
+        assertTrue("nothing at Zerodha", kite.placed.isEmpty())
+        assertTrue(ArmLive.view.value.open.none { it.key == src })
+        assertEquals(0, Paper.state.positions.size)
+        assertTrue(log(), PassedArmsHost.view.value.log.any { "${AiSelArm.LABEL} would-be ${wb.symbol} 65 @" in it &&
+            "not bought: NIFTY's ${AiSelArm.EXPIRY_DAY}; it holds its index and counts in the day's 3" in it })
+        assertTrue(status("NIFTY"), status("NIFTY").startsWith("would-be ${wb.symbol} @") && AiSelArm.EXPIRY_DAY in status("NIFTY"))
+        assertEquals("would-be: its index's ${AiSelArm.EXPIRY_DAY}", PassedArmsHost.shadowWords(wb))
+        // Its own exits run on it (labelled apart): -15% / +10% / 30 minutes, the 15:15 square-off.
+        assertEquals(wb.entry * 0.85, PassedArmsHost.exitsOf(wb, null).stop!!, 1e-9)
+        assertEquals(LocalTime.of(15, 15), PassedArmsHost.exitsOf(wb.copy(entryTime = day.atTime(14, 50)), null).at)
+        // It holds its index: the 09:25 NIFTY pick is not tried while it is open.
+        market(t925); tick(t925)
+        assertEquals(1, mine().size)
+        // And it counts in the day's 3: with two real entries beside it the day is full.
+        fun done(i: Int, u: String) = PassedArmsHost.Pos(src, u, "$u-AI-DONE$i", "CE", 65, 100.0, day.atTime(9, 21 + i), null,
+            exit = 101.0, exitTime = day.atTime(9, 23 + i), why = "time", shadow = PassedArmsHost.SHADOW_OWN, wb = "done$i")
+        runBlocking { PassedArmsHost.addClosedForTest(listOf(done(0, "BANKNIFTY"), done(1, "SENSEX"))) }
+        market(LocalTime.of(9, 30)); tick(LocalTime.of(9, 30))
+        assertEquals(1, mine().size)
+        assertTrue(kite.placed.isEmpty())
+        // A restart keeps it a would-be trade.
         assertTrue(PassedArmsHost.awaitWrites(20_000L))
         AutomationSupport.reloadFromDisk(PassedArmsHost)
-        assertTrue(view().open.single { it.arm == src }.e05)
+        assertEquals(PassedArmsHost.SHADOW_EXPIRY, view().open.single { it.arm == src }.shadow)
+    }
+
+    // ---- THE INVARIANT (11 Dec 2026, the safety review): another arm's paper and live trades are the same with this arm on or off ----
+
+    private val r51 = DonchianArm.SOURCE
+    private fun r51Open() = PassedArmsHost.view.value.open.filter { it.arm == r51 }
+
+    /** R51 Donchian 20 on, on its plain rules (its picker and Supertrend filter off, as a fresh book has them). */
+    private fun r51On() = runBlocking {
+        PassedArmsHost.setPicker(false); PassedArmsHost.setSupertrend(false)
+        PassedArmsHost.setArmed(r51, true, log = false)
+    }
+
+    /** An open own-book trade of the AI arm on [u]'s [strike] CE, entered at [entry] (planted: as if it took that pick a few minutes ago). */
+    private fun aiHolds(u: String = "NIFTY", strike: Double = 25_050.0, entry: Double = 100.0, id: String = "ai-own-1"): PassedArmsHost.Pos {
+        val c = Paper.ticketContract(u, day.plusDays(7), strike, Right.CE)!!
+        Paper.rememberContract(c)
+        val p = PassedArmsHost.Pos(src, u, c.symbol, "CE", c.lotSize, entry, day.atTime(9, 16), null, entryRef = entry,
+            shadow = PassedArmsHost.SHADOW_OWN, lot = c.lotSize, wb = id)
+        runBlocking { PassedArmsHost.addOpenForTest(p) }
+        return p
+    }
+
+    /**
+     * R51's 09:20 break as it always goes in Live with its Trade live on: a REAL paper trade (one lot on the paper account) and its
+     * live copy (one lot bought at Zerodha, its stop resting there). The same assertions with the AI arm inert, on and holding the
+     * very option, and on with a losing day of its own - so "exactly as without it" is one check, made three times.
+     */
+    private fun assertR51TookItsBreakOnPaperAndLive(): PassedArmsHost.Pos {
+        val p = r51Open().single()
+        assertNull("a real paper trade - never a would-be one (held, twin, cap, rule)", p.shadow)
+        assertNotNull("its own paper order", p.orderId)
+        assertTrue(p.symbol, p.symbol.contains("25050")); assertEquals("CE", p.right); assertEquals(65, p.qty)
+        assertEquals("its own lot, and only it, on the paper account", 65, onAccount(p.symbol))
+        assertEquals("one paper buy", 1, Paper.state.trades.count { it.symbol == p.symbol && it.action == "BUY" })
+        assertEquals("no paper-only refusal was logged for it", 0, PassedArmsHost.view.value.refusalShadowToday)
+        assertEquals("its live buy and its stop, nothing else", 2, kite.placed.size)
+        val (buy, stop) = kite.placed
+        assertEquals("BUY", buy.form["transaction_type"]); assertEquals(sym, buy.form["tradingsymbol"]); assertEquals("65", buy.form["quantity"])
+        assertEquals("iraarm", buy.form["tag"]); assertEquals("MIS", buy.form["product"])
+        assertEquals("SL", stop.form["order_type"]); assertEquals("SELL", stop.form["transaction_type"]); assertEquals("65", stop.form["quantity"])
+        val live = ArmLive.view.value.open.single()
+        assertEquals(r51, live.key); assertEquals(PassedArmsHost.mirrorRef(p), live.ref); assertEquals(65, live.qty)
+        return p
+    }
+
+    @Test fun theBaselineWithTheAiArmInertR51sBreakGoesOnPaperAndLive() {
+        zerodha(lots = 1)
+        PassedArmsHost.testNoAiSel = true
+        runBlocking { PassedArmsHost.setArmed(src, false, log = false) }
+        r51On()
+        market(t920); tick(t920)
+        assertR51TookItsBreakOnPaperAndLive()
+        assertTrue(mine().isEmpty())
+    }
+
+    @Test fun anOptionTheAiArmHoldsNeverBlocksR51ItsPaperTradeAndLiveCopyGoExactlyAsWithoutIt() {
+        zerodha(lots = 1)
+        r51On()
+        // The AI arm is ON (its Trade live off) and already holds, in its own book, the very option R51's 09:20 break buys.
+        val ai = aiHolds()
+        assertTrue(view().on(src))
+        val heard = java.util.Collections.synchronizedList(ArrayList<String>())
+        ArmLive.testHeard = heard
+        market(t920); tick(t920)
+        val p = assertR51TookItsBreakOnPaperAndLive()
+        assertEquals("the very option the AI arm holds", ai.symbol, p.symbol)
+        // Each keeps its own position: the AI arm's in its own book, R51's lot alone on the paper account.
+        assertEquals(listOf("ai-own-1"), real().map { it.wb })
+        assertTrue("R51 has no would-be trade today", PassedArmsHost.view.value.open.none { it.arm == r51 && it.shadow != null })
+        assertTrue("the AI arm told the live side nothing (its Trade live is off)", heard.none { src in it })
+        // Its own 09:20 pick (the same NIFTY call) was not taken: it already holds NIFTY.
+        assertEquals(1, mine().size)
+        // Each keeps its own exits: the option falls 16% - R51's stop sells ITS lot on the paper account and its live copy; the AI
+        // arm's stop closes its own-book trade. Neither takes the other's sale.
+        kite.requests.clear()
+        market(LocalTime.of(9, 25), call = { t -> if (t.isBefore(LocalTime.of(9, 23))) 100.0 else 84.0 })
+        manage(LocalTime.of(9, 25))
+        val r = PassedArmsHost.view.value.closed.single { it.arm == r51 }
+        assertEquals("stop", r.why); assertNull(r.shadow); assertNotNull(r.soldBy)
+        assertEquals("R51's lot is sold, nothing is left or short on the account", 0, onAccount(p.symbol))
+        assertEquals("one paper sale: R51's", 1, Paper.state.trades.count { it.symbol == p.symbol && it.action == "SELL" })
+        val a = closed().single()
+        assertEquals("stop", a.why); assertTrue(a.own); assertNull(a.soldBy)
+        runBlocking { ArmLive.watch() }
+        assertTrue("R51's live copy is sold with its paper trade, as always",
+            kite.placed.any { it.form["transaction_type"] == "SELL" && it.form["order_type"] != "SL" } || ArmLive.view.value.open.none { it.key == r51 })
+        assertTrue("$heard", heard.none { src in it })
+    }
+
+    @Test fun itsOwnBookTradesTakeNoPlaceUnderTheSameDirectionCapAndItYieldsToAnotherArmsHoldingAndToAFullCap() {
+        // Paper only (no arm's Trade live here), so the same-direction cap applies in full: at most 1 call.
+        ExposureCapHost.resetForTest(paperOn = true); ExposureCapHost.setMax(1)
+        try {
+            r51On()
+            // The AI arm already holds a call in its own book (BANKNIFTY's).
+            aiHolds("BANKNIFTY", 55_900.0, id = "ai-own-bn")
+            market(t920); tick(t920)
+            // R51's NIFTY call is still bought: the AI arm's call took no place under the cap (it is not on the paper account).
+            val p = r51Open().single()
+            assertNull("bought, not a cap's would-be trade", p.shadow)
+            assertEquals(65, onAccount(p.symbol))
+            assertEquals("the cap counts R51's entry alone", 1, Paper.capOpenNow().size)
+            // The AI arm's own 09:20 pick is the option R51 now holds: it yields (not taken, logged; nothing held, nothing counted).
+            assertEquals(listOf("ai-own-bn"), mine().map { it.wb })
+            assertTrue(log(), PassedArmsHost.view.value.log.any { "${AiSelArm.LABEL} 09:20 NIFTY call pick (BB, score 1.000) not taken: refused: " +
+                "${DonchianArm.LABEL} holds ${p.symbol} on the paper account (this arm yields)" in it })
+            // 09:25: its next pick is another option (the 25,150 CE), but the cap is full - R51's call on the account and its own: it yields.
+            market(t925); tick(t925)
+            assertEquals(listOf("ai-own-bn"), mine().map { it.wb })
+            assertTrue(log(), PassedArmsHost.view.value.log.any { "${AiSelArm.LABEL} 09:25 NIFTY call pick (BIGBAR, score 1.000) not taken: refused: " +
+                "same-direction cap: 2 calls already open" in it && it.endsWith("(this arm yields)") })
+            assertEquals("still R51's lot alone on the account", 65, Paper.state.positions.sumOf { it.quantity })
+        } finally { ExposureCapHost.resetForTest(paperOn = false) }
+    }
+
+    @Test fun aLosingDayOfItsOwnNeverTripsThePaperDailyLossLimitNorStopsAnotherArmsPaperOrLiveEntries() {
+        zerodha(lots = 1)
+        AppSettings.save(AppSettings.load().copy(guardPaperDailyLoss = 1_000.0))
+        r51On()
+        // The AI arm's day in its own book: two closed losses of Rs 3,250 each - far past the paper bots' Rs 1,000 daily loss limit.
+        fun lost(i: Int, u: String) = PassedArmsHost.Pos(src, u, "$u-AI-LOST$i", "CE", 65, 100.0, day.atTime(9, 16 + i), null,
+            exit = 50.0, exitTime = day.atTime(9, 18 + i), why = "stop", shadow = PassedArmsHost.SHADOW_OWN, wb = "lost$i")
+        runBlocking { PassedArmsHost.addClosedForTest(listOf(lost(0, "BANKNIFTY"), lost(1, "SENSEX"))) }
+        assertEquals(-6_500.0, view().todayPnl(src), 1e-6)
+        try {
+            // The limit's own look reads the paper account - and nothing of this arm is in it: no stop, no lock, the live door open.
+            assertEquals(0.0, runBlocking { Paper.snapshot() }.dayPnl, 1e-9)
+            runBlocking { LossBreaker.check(context) }
+            assertFalse(LossBreaker.trippedToday()); assertFalse(LossBreaker.liveDoorTripped())
+            assertFalse(runBlocking { Strategies.stoppedToday() })
+            assertNull(DayLockGuard.refusal(false)); assertNull(DayLockGuard.refusal(true))
+            // R51's break goes on paper and live exactly as without the AI arm.
+            market(t920); tick(t920)
+            assertR51TookItsBreakOnPaperAndLive()
+            // The premise, shown: the same loss ON the paper account does stop the day - the limit works; it never sees this arm's book.
+            LossBreaker.testPaperDay = { LossBreaker.PaperDay(-6_500.0, listOf("NFO" to -6_500.0), emptyList(), emptyList()) }
+            runBlocking { LossBreaker.check(context) }
+            assertTrue(LossBreaker.trippedToday())
+        } finally { LossBreaker.testPaperDay = null }
+    }
+
+    @Test fun itYieldsToTheDaysStopsWithTheKillSwitchOnNoPickIsTaken() {
+        AppSettings.save(AppSettings.load().copy(guardKill = true))
+        market(t920); tick(t920)
+        assertTrue(mine().isEmpty())
+        assertTrue(log(), PassedArmsHost.view.value.log.any { "${AiSelArm.LABEL} 09:20 NIFTY call pick (BB, score 1.000) not taken: refused: the kill switch is on" in it })
+    }
+
+    // ---- the 60 seconds, to the last step; the scoring's own time (11 Dec 2026, the safety review) ------------------------------
+
+    @Test fun aPickWhosePriceReadEndsAfterItsSixtySecondsIsNotEntered() {
+        market(t920)
+        // The look starts at 09:20:55, inside the window; its price read ends at 09:21:00: the clock is read again right before the
+        // entry is written - late, not taken.
+        PassedArmsHost.testBeforeAiEntry = { at(LocalTime.of(9, 21), 0) }
+        tick(t920, seconds = 55)
+        assertTrue(mine().isEmpty())
+        assertTrue(log(), PassedArmsHost.view.value.log.any { "${AiSelArm.LABEL} 09:20 NIFTY call pick (BB, score 1.000): late, not taken " +
+            "(the 60 seconds after its bar's close had passed)" in it })
+        PassedArmsHost.testBeforeAiEntry = null
+        tick(LocalTime.of(9, 21))
+        assertTrue("never entered late", mine().isEmpty())
+    }
+
+    @Test fun itsLiveCopyIsRefusedInsideTheEntryDoorWhenItsSixtySecondsEndWhileItWaitsThere() {
+        zerodha()
+        assertTrue(ArmLive.done(runBlocking { ArmLive.setLive(src, true, pinConfirmed = true, log = false) }))
+        kite.requests.clear()
+        // The live order is written down inside the window (09:20:30 on the live path's clock); while it waits its turn at the entry
+        // door the 60 seconds end. The door's own look, at the last moment, refuses it: nothing is sent late. The paper trade stays.
+        ArmLive.testNow = day.atTime(9, 20, 30).atZone(IST)
+        Broker.testAtDoor = { ArmLive.testNow = day.atTime(9, 21, 0).atZone(IST) }
+        try {
+            market(t920); tick(t920)
+            assertEquals(1, real().size)
+            assertTrue("nothing at Zerodha", kite.placed.isEmpty())
+            assertTrue(ArmLive.view.value.open.none { it.key == src })
+            assertTrue("${ArmLive.view.value.refused[src]}", ArmLive.view.value.refused[src].orEmpty().endsWith(ArmLive.LATE_COPY))
+        } finally { ArmLive.testNow = null; Broker.testAtDoor = null }
+    }
+
+    @Test fun whileTheBestPickWaitsForItsPriceNoLowerRankedPickIsTakenInItsPlace() {
+        // The bar's best pick is a NIFTY call whose option has no price yet; its second is a NIFTY put that is priced.
+        PassedArmsHost.testAiScore = { listOf(AiSelArm.Pick("BB", "NIFTY", 0, 4, 1, 0.91), AiSelArm.Pick("RSI", "NIFTY", 0, 4, -1, 0.82)) }
+        market(t920, call = null)
+        tick(t920)
+        assertTrue("the put is not taken in the call's place", mine().isEmpty())
+        assertTrue(status("bar"), "09:20 NIFTY call pick (BB, score 0.910)" in status("bar") && "no fresh price" in status("bar"))
+        // The call's price lands inside the 60 seconds: the best pick is taken - and the put (the same index, the same bar) is not.
+        market(t920); tick(t920, seconds = 40)
+        assertEquals("CE", real().single().right)
+        assertEquals(1, mine().size)
+    }
+
+    @Test fun aPickWhoseStrikeIsNotListedIsNotTakenAndTheNextPickGoes() {
+        // BANKNIFTY's 1-ITM put is not on the list (a permanent miss, not a late price): said, final - it never holds the next pick back.
+        PassedArmsHost.testAiScore = { listOf(AiSelArm.Pick("BB", "BANKNIFTY", 0, 4, -1, 0.95), AiSelArm.Pick("BB", "NIFTY", 0, 4, 1, 0.90)) }
+        market(t920); tick(t920)
+        assertEquals("NIFTY", real().single().index)
+        assertTrue(log(), PassedArmsHost.view.value.log.any { "09:20 BANKNIFTY put pick (BB, score 0.950) not taken: refused: BANKNIFTY " in it && it.endsWith(" PE is not listed") })
+    }
+
+    @Test fun aScoringThatIsTooSlowOrFailsLetsTheBarGoAndNeverGuesses() {
+        market(t920)
+        // The scoring takes far longer than it is waited for: the bar is let go, said and logged; nothing is entered, then or later.
+        PassedArmsHost.testAiScoreMs = 1_000L
+        PassedArmsHost.testAiScore = { kotlinx.coroutines.delay(60_000L); emptyList() }
+        tick(t920)
+        assertTrue(mine().isEmpty())
+        assertEquals("09:20: let go - its scoring took over 1 seconds: no entry", status("bar"))
+        assertTrue(log(), PassedArmsHost.view.value.log.any { "bar: 09:20: let go - its scoring took over 1 seconds: no entry" in it })
+        PassedArmsHost.testAiScore = null; PassedArmsHost.testAiScoreMs = null
+        tick(t920, seconds = 40)
+        assertTrue("the bar is decided", mine().isEmpty())
+        // A scoring that fails outright: no entry on that bar, said - never a guess.
+        PassedArmsHost.testAiScore = { throw IllegalStateException("boom") }
+        market(t925); tick(t925)
+        assertTrue(mine().isEmpty())
+        assertEquals("09:25: could not be decided (IllegalStateException): no entry", status("bar"))
+        // The next bar is scored as always.
+        PassedArmsHost.testAiScore = null
+        market(LocalTime.of(9, 30)); tick(LocalTime.of(9, 30))
+        assertTrue(status("bar"), status("bar") == "09:30: no pick" || mine().isNotEmpty())
+    }
+
+    // ---- restart recovery with a live copy -----------------------------------------------------------------------------------------
+
+    @Test fun afterARestartAnOpenOwnBookTradeWithALiveCopyIsRestoredAndItsExitStillSellsTheCopy() {
+        zerodha()
+        assertTrue(ArmLive.done(runBlocking { ArmLive.setLive(src, true, pinConfirmed = true, log = false) }))
+        kite.requests.clear()
+        market(t920); tick(t920)
+        val p = real().single()
+        assertTrue(p.copied)
+        val ref = PassedArmsHost.mirrorRef(p)
+        val live = ArmLive.view.value.open.single()
+        assertEquals(ref, live.ref)
+        // Never detached: Boss's paper reset or hand close sells it with its paper trade, and the confirm words say so.
+        assertTrue(ArmLive.neverDetached(live))
+        assertTrue(ArmLive.liveCopyWords(listOf(live)).orEmpty(), "sold at Zerodha with the paper trade" in ArmLive.liveCopyWords(listOf(live)).orEmpty())
+        assertTrue(PassedArmsHost.awaitWrites(20_000L))
+        // The app is killed and starts again: the own-book trade is read back from the arms' book with its live copy's reference, and
+        // it is a held position at once (the watch runs this arm's exits first).
+        AutomationSupport.reloadFromDisk(PassedArmsHost)
+        val back = view().open.single { it.arm == src }
+        assertTrue(back.own && back.copied)
+        assertEquals("the same reference: its live copy still follows it", ref, PassedArmsHost.mirrorRef(back))
+        assertTrue(PassedArmsHost.holding() && PassedArmsHost.realDue())
+        // The live side's next look finds its paper trade open: the copy is kept (not sold, not detached).
+        runBlocking { ArmLive.watch() }
+        assertEquals(1, ArmLive.view.value.open.count { it.key == src && it.ref == ref })
+        // Its paper target then sells the copy too.
+        market(LocalTime.of(9, 27), call = { t -> if (t.isBefore(LocalTime.of(9, 25))) 100.0 else p.entry * 1.12 })
+        manage(LocalTime.of(9, 27))
+        assertEquals("target", closed().single().why)
+        runBlocking { ArmLive.watch() }
+        assertTrue("the live copy is sold with its own-book trade", kite.placed.any { it.form["transaction_type"] == "SELL" && it.form["order_type"] != "SL" } ||
+            ArmLive.view.value.open.none { it.key == src })
+    }
+
+    @Test fun aPaperResetEndsItsOwnBookTradeAndSellsItsLiveCopyWithItAndAHandClosedRowNeverTouchesIt() {
+        zerodha()
+        assertTrue(ArmLive.done(runBlocking { ArmLive.setLive(src, true, pinConfirmed = true, log = false) }))
+        kite.requests.clear()
+        market(t920); tick(t920)
+        val p = real().single()
+        val live = ArmLive.view.value.open.single()
+        // A paper row of that very option closed by hand (another arm's, or Boss's own) is not this arm's trade: its copy is not
+        // among the copies that hand close speaks of, and nothing detaches it.
+        assertEquals("its copy follows the own-book trade's contract", p.symbol, live.paperSymbol)
+        assertTrue(ArmLive.liveCopiesOpen(p.symbol, live.product).none { it.key == src })
+        assertTrue(ArmLive.detachPaperSymbol(p.symbol, "paper row closed by hand", live.product).none { it.key == src })
+        // A paper reset speaks of it (its exit is its paper trade's: sold with it) ...
+        assertTrue(ArmLive.liveCopiesOpen().any { it.key == src })
+        assertTrue(ArmLive.detachAll("paper reset").none { it.key == src })
+        // ... and ends it: the own-book trade is closed "paper_reset" at the last price seen, with the sandbox's charges, and its live
+        // copy is sold with it - never left on its stop alone.
+        kite.requests.clear()
+        assertEquals(1, runBlocking { PassedArmsHost.paperReset() })
+        val done = closed().single()
+        assertEquals(PassedArmsHost.PAPER_RESET, done.why); assertTrue(done.own); assertTrue(done.charges > 0)
+        assertTrue(real().isEmpty())
+        runBlocking { ArmLive.watch() }
+        assertTrue("the live copy is sold with its own-book trade", kite.placed.any { it.form["transaction_type"] == "SELL" && it.form["order_type"] != "SL" } ||
+            ArmLive.view.value.open.none { it.key == src })
+        // Nothing open: a second reset closes nothing. Another arm's trades are never touched by it.
+        assertEquals(0, runBlocking { PassedArmsHost.paperReset() })
     }
 }

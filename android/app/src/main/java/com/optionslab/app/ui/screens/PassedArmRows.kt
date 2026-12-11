@@ -96,7 +96,8 @@ internal fun passedStatusLine(source: String, v: PassedArmsHost.View): String {
     val state = when {
         v.paused[source] != null && !v.on(source) && t.none { it.open } -> "switched itself off (forward test)"
         // 19 Oct: what it "holds" in record only is a would-be trade, said so.
-        t.any { it.open } -> "holding ${t.count { it.open }}" + t.count { it.open && it.shadow != null }.let { n -> if (n > 0) " ($n would-be)" else "" }
+        // (11 Dec 2026: the AI arm's own-book trade is a real one, [PassedArmsHost.Pos.real] - never said "would-be".)
+        t.any { it.open } -> "holding ${t.count { it.open }}" + t.count { it.open && !it.real }.let { n -> if (n > 0) " ($n would-be)" else "" }
         t.isNotEmpty() -> "${t.size} trade${if (t.size == 1) "" else "s"} today, ${rs(v.todayPnl(source))}"
         else -> "no trade today"
     }
@@ -111,7 +112,25 @@ internal fun passedStatusLine(source: String, v: PassedArmsHost.View): String {
         " · ${com.optionslab.engine.orb.R72Combo.LABEL} on" else ""
     // 11 Dec 2026 (the AI arm): why it takes no entry now - its model could not be read, or its 20 earlier sessions are short or stale.
     val ai = if (source == AiSelArm.SOURCE) v.aiBlocked?.let { " · no entry: $it" }.orEmpty() else ""
-    return (if (v.on(source)) "On · paper + its live switch" else RECORD_ONLY_ROW) + " · " + state + unjudged + r52 + r51 + r72 + ai
+    // (11 Dec 2026, the safety review: the AI arm's paper trades are in its own book, and its Trade live switch is said as it is.)
+    val on = if (source == AiSelArm.SOURCE) "On · paper (its own book) · Trade live ${aiLiveState().short}" else "On · paper + its live switch"
+    return (if (v.on(source)) on else RECORD_ONLY_ROW) + " · " + state + unjudged + r52 + r51 + r72 + ai
+}
+
+/** 11 Dec 2026 (the safety review): the AI arm's own Trade live switch as it is now, in words for its row ([short]) and its dialog ([long]). */
+internal class AiLiveState(val short: String, val long: String)
+
+/**
+ * The AI arm's Trade live switch now, from memory ([com.optionslab.app.data.ArmLive.view]): on, off, or not read yet - never "off until
+ * you switch it on" after Boss has switched it on.
+ */
+internal fun aiLiveState(): AiLiveState {
+    val v = runCatching { com.optionslab.app.data.ArmLive.view.value }.getOrNull()
+    return when {
+        v == null || !v.loaded -> AiLiveState("not read yet", "whose state is not read yet")
+        v.on(AiSelArm.SOURCE) -> AiLiveState("on", "which is ON now (you switched it on with your PIN; off is one tap)")
+        else -> AiLiveState("off", "which is off now (it starts off; on takes your PIN)")
+    }
 }
 
 /** The key numbers: its own record, the index reported apart, the forward test's progress. */
@@ -124,6 +143,15 @@ internal fun passedNumbersLine(source: String, v: PassedArmsHost.View): String {
     val apartWb = if (wb.isEmpty()) "" else " (${wb.size} would-be, ${rs(wb.sumOf { it.net ?: 0.0 })})"
     // (11 Dec 2026: the AI arm has no index reported apart.)
     val apart = if (PassedArmsHost.apart(source).isEmpty()) "" else " · ${PassedArmsHost.apart(source)} ${rs(ap.sumOf { it.net ?: 0.0 })}"
+    // 11 Dec 2026 (the safety review): the AI arm's record is its own-book trades - their count, their net after the sandbox's charges
+    // and how many won - said with where they are kept; its would-be trades (switched off, an expiry day) apart, never mixed in.
+    if (source == AiSelArm.SOURCE) {
+        val real = c.filter { it.real }
+        val won = if (real.isEmpty()) "" else ", %.0f%% won".format(Locale.ENGLISH, 100.0 * real.count { (it.net ?: 0.0) > 0 } / real.size)
+        val wbApart = if (wb.isEmpty()) "" else " · ${wb.size} would-be apart, ${rs(wb.sumOf { it.net ?: 0.0 })}"
+        return "${real.size} closed, ${rs(real.sumOf { it.net ?: 0.0 })} after charges$won · ${AiSelArm.OWN_BOOK}$wbApart · forward test " +
+            "${minOf(real.size, PassedArms.ForwardBar.TRADES)}/${PassedArms.ForwardBar.TRADES}"
+    }
     return "${c.size} closed$apartWb, ${rs(c.sumOf { it.net ?: 0.0 })}$apart · forward test $n"
 }
 
@@ -185,8 +213,11 @@ internal fun passedExplanation(source: String, v: PassedArmsHost.View): List<Str
     if (source == BreadthDonchianArm.SOURCE) v.comparison() + "." else null,
     // 16 Oct: the premium exits NEW trades enter with (the 30-60-100 lock and R66's +5% once +25%, Boss's choices; paper only).
     // 11 Dec 2026: never said of the AI arm - its exits are R250's own alone - which says its inputs today and how it goes live instead.
-    if (source == AiSelArm.SOURCE) "Its exits are its own alone: stop −15%, target +10% on the premium, out after 30 minutes, square-off 15:15 " +
-        "(15:05 on expiry day); no ladder, filter or picker."
+    if (source == AiSelArm.SOURCE) "Its exits are its own alone: stop −15%, target +10% on the premium, out after 30 minutes, square-off 15:15; " +
+        "no ladder, filter or picker. On an index's own expiry day it takes no entry on that index (${AiSelArm.EXPIRY_DAY}): the pick is " +
+        "kept as a would-be trade, counted apart. Its paper trades are kept in ${AiSelArm.OWN_BOOK}: priced at the ask it would pay and the " +
+        "bid it would get, with the sandbox's charges, so they never take an option, a place under the same-direction cap or a daily limit " +
+        "from another arm; it yields to the other arms, never the other way round."
     else com.optionslab.ira.PassedArmsTalk.exitsWords(v.lockOn, v.l25On) + ".",
     if (source == AiSelArm.SOURCE) "Its inputs today: " + (v.aiInputs.takeIf { it.isNotEmpty() }?.joinToString("; ") ?: "not read yet") + "." else null,
     if (source == AiSelArm.SOURCE) AiSelArm.LIVE_WORDS + "." else null,
@@ -200,8 +231,8 @@ internal fun passedExplanation(source: String, v: PassedArmsHost.View): List<Str
     if (v.recording(source)) "$RECORD_ONLY_ROW: its signals are still decided on the index; each is kept as a would-be trade, closed by its own " +
         "exits and counted apart. Nothing is bought, on paper or live." else
         // (11 Dec 2026: the AI arm's own Trade live switch starts off.)
-        if (source == AiSelArm.SOURCE) "On: it buys on paper. Live only through your live gates - Live with your PIN, AI trades go live, and its " +
-            "own Trade live switch, which is off until you switch it on with your PIN."
+        if (source == AiSelArm.SOURCE) "On: it trades on paper, in ${AiSelArm.OWN_BOOK}. Live only through your live gates - Live with your " +
+            "PIN, AI trades go live, and its own Trade live switch, ${aiLiveState().long}."
         else "On: it buys on paper, and live only through your live gates (Live with your PIN, AI trades go live, its own Trade live switch).",
 ) + (if (source == Solo2.SOURCE) soloDecisions(v) else emptyList())
 

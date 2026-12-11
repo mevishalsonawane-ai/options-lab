@@ -21,7 +21,7 @@ import kotlin.test.assertTrue
  *  - the picks: the proposals of the deciding bar the model takes, never a Donchian one, best score first; on the research's own
  *    fixture sessions the whole decision ([AiSelArm.decide]) is the frame's picks;
  *  - at most 3 entries a day and one open trade per index;
- *  - its exits: -15%, +10%, 30 minutes, 15:15 (15:05 on the index's own expiry day), walked by the research engine's own walk;
+ *  - its exits: -15%, +10%, 30 minutes, 15:15, walked by the research engine's own walk;
  *  - the checks that keep a feed gap from being read as a known value: the 20 earlier sessions (short, a day missing, a session not
  *    whole, a special session, a holiday), today's minutes (unread, a gap, a late minute) and India VIX;
  *  - NSE's participant file, on a real file (10 Dec 2026) against the research's own numbers, and every way it can be odd;
@@ -83,6 +83,10 @@ class AiSelArmTest {
         assertTrue("paper / forward test" in AiSelArm.PASSED && "its own Trade live switch" in AiSelArm.PASSED)
         assertTrue("starts off" in AiSelArm.LIVE_WORDS && "PIN" in AiSelArm.LIVE_WORDS)
         assertTrue("never bought" in AiSelArm.RULES && "60 seconds" in AiSelArm.RULES)
+        // 11 Dec 2026 (the safety review): its paper trades are in its own book, and an index's own expiry day has no entry - both said.
+        assertEquals("its own paper book - not in the paper account's P&L", AiSelArm.OWN_BOOK)
+        assertTrue(AiSelArm.RULES.endsWith(AiSelArm.OWN_BOOK) && "no entry on an index's own expiry day" in AiSelArm.RULES && "15:05" !in AiSelArm.RULES)
+        assertEquals("expiry day, never researched on the app's contract", AiSelArm.EXPIRY_DAY)
         assertTrue("5-minute bars" in AiSelArm.SIGNAL)
         assertEquals(mapOf("ev_budget" to 0.0, "ev_rbi" to 0.0, "ev_fomc_overnight" to 0.0), AiSelArm.EVENTS)
     }
@@ -159,8 +163,8 @@ class AiSelArmTest {
         assertEquals(25_250, AiSelArm.strike("NIFTY", -1, 25_180.0))
         assertEquals(PassedArms.itmStrike("SENSEX", 1, 82_040.0, 1), AiSelArm.strike("SENSEX", 1, 82_040.0))
         assertEquals(12_975, AiSelArm.strike("MIDCPNIFTY", 1, 13_004.0))
-        // The nearest expiry after today, R51 Donchian 20's own choice: never the contract expiring today (on the index's own expiry day
-        // the next one - the lower-risk side), though that day's square-off is still the research's 15:05.
+        // The nearest expiry after today, R51 Donchian 20's own choice: never the contract expiring today. (On the index's own expiry
+        // day the arm takes no entry at all - the host keeps the pick as a would-be trade: [AiSelArm.EXPIRY_DAY].)
         val listed = listOf(day.plusDays(7), day, day.minusDays(7), day.plusDays(14))
         assertEquals(day.plusDays(7), AiSelArm.expiry(day, listed))
         assertEquals(OrbRules.expiryAfter(day, listed), AiSelArm.expiry(day, listed))
@@ -250,8 +254,6 @@ class AiSelArmTest {
         assertEquals(0.15, x.stop); assertEquals(0.10, x.target); assertEquals(30, x.tmaxMinutes); assertEquals(LocalTime.of(15, 15), x.squareOff)
         assertTrue(x.steps.isEmpty()); assertNull(x.noProgress); assertNull(x.stepTrail); assertNull(x.rsLock)
         assertEquals(85.0, PassedArms.stopLevel(100.0, x)!!, 1e-9); assertEquals(110.0, PassedArms.targetLevel(100.0, x)!!, 1e-9)
-        assertEquals(x, AiSelArm.exits(false))
-        assertEquals(x.copy(squareOff = LocalTime.of(15, 5)), AiSelArm.exits(true))
         val entry = day.atTime(10, 0)
         // The stop: a minute's low at -15% sells at the stop's level.
         val stopped = PassedArms.exitOnBars(100.0, entry, flat(LocalTime.of(10, 0), 3, 100.0) + bar(LocalTime.of(10, 3), 99.0, 99.0, 84.0, 86.0), null, day.atTime(10, 5), x)
@@ -266,11 +268,10 @@ class AiSelArmTest {
         assertNull(PassedArms.exitOnBars(100.0, entry, emptyList(), 104.0, day.atTime(10, 10), x).exit)
         assertEquals(PassedArms.ExitKind.TARGET, PassedArms.exitOnBars(100.0, entry, emptyList(), 110.0, day.atTime(10, 10), x).exit!!.kind)
         assertEquals(PassedArms.ExitKind.STOP, PassedArms.exitOnBars(100.0, entry, emptyList(), 85.0, day.atTime(10, 10), x).exit!!.kind)
-        // The last entry (14:46 at the latest) is out by the square-off: 15:15, and 15:05 on the index's own expiry day.
+        // The last entry (14:46 at the latest) is out by the square-off, 15:15.
         val late = day.atTime(14, 50)
         assertEquals(PassedArms.ExitKind.SQUARE_OFF, PassedArms.exitOnBars(100.0, late, emptyList(), 104.0, day.atTime(15, 15), x).exit!!.kind)
         assertNull(PassedArms.exitOnBars(100.0, late, emptyList(), 104.0, day.atTime(15, 6), x).exit)
-        assertEquals(PassedArms.ExitKind.SQUARE_OFF, PassedArms.exitOnBars(100.0, late, emptyList(), 104.0, day.atTime(15, 5), AiSelArm.exits(true)).exit!!.kind)
     }
 
     // ---- the 20 earlier sessions --------------------------------------------------------------------------------------------------

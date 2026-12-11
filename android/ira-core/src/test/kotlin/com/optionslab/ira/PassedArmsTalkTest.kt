@@ -256,7 +256,9 @@ class PassedArmsTalkTest {
             exits = PassedArmsTalk.exitsWords(true, true)))
         assertTrue(w.startsWith("${a.LABEL}: on (paper book; live through your live gates). ${a.PASSED}. ${a.WHAT}. "), w)
         for (x in listOf(a.RULES, a.RECORD, a.LIVE_WORDS, PassedArms.SIGNAL_INDEX, PassedArms.ForwardBar.BAR, "paper / forward test",
-            "Today: NIFTY26DEC25050CE", "4 trades, 3 won, +₹1,250 after charges", "Forward test: 4 of 40",
+            "Today: NIFTY26DEC25050CE", "Forward test: 4 of 40",
+            // 11 Dec 2026 (the safety review): its record is its own-book trades - count, net after charges, how many won - and where they are kept.
+            "Its own record: 4 trades, 3 won, +₹1,250 after charges (75%), kept in its own paper book - not in the paper account's P&L. ",
             "Its inputs today: model read; 20 earlier sessions in; NSE's participant file of 2026-12-10 read."))
             assertTrue(x in w, "$x\n$w")
         // Its own exits, never the 30-60-100 ladder's words; its own label, never the four's; no index reported apart; never Solo 2.0's words.
@@ -269,7 +271,13 @@ class PassedArmsTalkTest {
         // Off: it runs in shadow, said so; its switch unread: said so; its book unread: said so.
         val off = PassedArmsTalk.armWords(ai.copy(on = false, todayLines = emptyList(), closed = 0, inputs = listOf("its model could not be read (the phone cannot compute atm_iv)")))
         assertTrue(off.startsWith("${a.LABEL}: ${PassedArmsTalk.RECORD_ONLY_WORDS}. ${a.PASSED}. "), off)
-        assertTrue("No trade today." in off && "no closed trade yet. " in off && "its model could not be read" in off, off)
+        assertTrue("No trade today." in off && "no closed trade yet, kept in ${a.OWN_BOOK}. " in off && "its model could not be read" in off, off)
+        // Its would-be trades (switched off, an expiry day) are said apart from that record, never "of them".
+        val wb = PassedArmsTalk.armWords(ai.copy(wouldBe = 2, wouldBeNet = -300.0))
+        assertTrue("(75%), kept in ${a.OWN_BOOK}; apart from them 2 would-be, never bought: −₹300. " in wb && "of them" !in wb, wb)
+        // Another arm's would-be trades are said as before, and it never says the AI arm's book.
+        val dw = PassedArmsTalk.armWords(arm.copy(wouldBe = 1, wouldBeNet = 50.0))
+        assertTrue("(of them 1 would-be, never bought: +₹50)" in dw && a.OWN_BOOK !in dw, dw)
         assertTrue(PassedArmsTalk.answer(PassedArmsTalk.Topic.AISEL, PassedArmsTalk.Facts(listOf(arm), emptyList(), true)).startsWith("I could not read ${a.LABEL}"))
         // In "how are the passed arms doing" it is one of them, short: no rules, no record, still labelled and with today's inputs.
         val all = PassedArmsTalk.answer(PassedArmsTalk.Topic.ALL, PassedArmsTalk.Facts(listOf(arm, ai), emptyList(), true))

@@ -81,7 +81,10 @@ object PassedArmsTalk {
         val live: String? = null,
         /** 19 Oct (Boss: "Yes, keep only breadth donchain"): set to record only - would-be trades, nothing bought ([on] is false). */
         val recordOnly: Boolean = false,
-        /** 19 Oct: of [closed], the would-be trades (never bought: record only, the twin rule or the same-direction cap), and their net. */
+        /**
+         * 19 Oct: of [closed], the would-be trades (never bought: record only, the twin rule or the same-direction cap), and their net.
+         * 11 Dec 2026: for the AI arm [closed], [net] and [wins] are its own-book trades alone, and these are apart from them.
+         */
         val wouldBe: Int = 0, val wouldBeNet: Double = 0.0,
         /** 1 Dec 2026 (Boss's exception): R52's step-lock exit is on for its new trades (false for the other arms). */
         val r52StepLock: Boolean = false,
@@ -203,8 +206,15 @@ object PassedArmsTalk {
         if (a.scores.isNotEmpty()) append(" Today's candidates: ").append(a.scores.joinToString("; ")).append(".")
         append(" Its own record: ")
         append(if (a.closed == 0) "no closed trade yet" else "${a.closed} trade${if (a.closed == 1) "" else "s"}, ${a.wins} won, ${rs(a.net)} after charges")
+        // 11 Dec 2026 (the safety review): the AI arm's record is its own-book trades alone ([closed], [net] and [wins] are theirs) - said
+        // with how many won in a hundred and where they are kept; its would-be trades (switched off, an expiry day) apart from them.
+        if (a.source == AiSelArm.SOURCE) {
+            if (a.closed > 0) append(" (%.0f%%)".format(Locale.ENGLISH, 100.0 * a.wins / a.closed))
+            append(", kept in ").append(AiSelArm.OWN_BOOK)
+            if (a.wouldBe > 0) append("; apart from them ${a.wouldBe} would-be, never bought: ${rs(a.wouldBeNet)}")
+        }
         // 19 Oct: the would-be trades (nothing bought) said apart within that record.
-        if (a.wouldBe > 0) append(" (of them ${a.wouldBe} would-be, never bought: ${rs(a.wouldBeNet)})")
+        else if (a.wouldBe > 0) append(" (of them ${a.wouldBe} would-be, never bought: ${rs(a.wouldBeNet)})")
         // (11 Dec 2026: the AI arm has no index reported apart.)
         if (apart(a.source).isEmpty()) append(". ")
         else append("; ${apart(a.source)} apart: ${a.apartTrades} trade${if (a.apartTrades == 1) "" else "s"}, ${rs(a.apartNet)}. ")

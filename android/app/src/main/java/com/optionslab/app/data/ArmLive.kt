@@ -434,14 +434,37 @@ object ArmLive {
                    /**
                     * 11 Dec 2026 ([com.optionslab.engine.orb.AiSelArm]: a pick is bought only within 60 seconds of its bar's close; a fill a
                     * minute late roughly halves the research's edge): the first moment the live order may no longer be sent - the end of the
-                    * paper entry's own fill window. The clock is read again when the entry starts and right before its order is written
-                    * down and sent; past it the live copy is refused and said, never sent late ([pastDeadline]). Null: no such limit (every
-                    * other arm, as before).
+                    * paper entry's own fill window. The clock is read again when the entry starts, right before its order is written
+                    * down, and once more INSIDE the entry door at the last moment ([doorRefusal]: an entry can wait up to 15 s there);
+                    * past it the live copy is refused and said, never sent late ([pastDeadline]). An order that went in time rests no
+                    * longer than the deadline before what is unfilled is cancelled ([deadlineWait]). Null: no such limit (every other
+                    * arm, as before).
                     */
                    val deadline: LocalDateTime? = null)
 
+    /** The clock to the instant (the deadlines' own: [now] drops the part of a second, which would let an order go up to 1 s late). */
+    private fun nowExact(): LocalDateTime = (testNow ?: Market.now()).toLocalDateTime()
+
     /** 11 Dec 2026: [a]'s own deadline for the live order has passed ([Ask.deadline]; false when it has none). Memory only. */
-    private fun pastDeadline(a: Ask): Boolean = a.deadline?.let { !now().isBefore(it) } == true
+    private fun pastDeadline(a: Ask): Boolean = a.deadline?.let { !nowExact().isBefore(it) } == true
+
+    /**
+     * 11 Dec 2026 (the safety review): the deadline of the entry each arm is sending right now (its key -> [Ask.deadline]), set right
+     * before its order goes to the door and read there at the last moment ([doorRefusal]). One entry at a time goes through
+     * [enterNow], and each sets or clears its own arm's, so a deadline never outlives its entry. Memory only.
+     */
+    private val doorDeadline = java.util.concurrent.ConcurrentHashMap<String, LocalDateTime>()
+
+    /** The least an entry with a deadline is waited for once its order went (its confirmation needs a moment). */
+    private const val DEADLINE_MIN_WAIT_MS = 1_000L
+
+    /**
+     * 11 Dec 2026 (the safety review): how long [a]'s order is waited for before what is unfilled is cancelled - [wait], but for an
+     * entry with its own deadline no longer than the time left to it (at least [DEADLINE_MIN_WAIT_MS]), so a resting LIMIT never fills
+     * seconds after the window. Every other entry: [wait], as before.
+     */
+    private fun deadlineWait(a: Ask, wait: Long): Long =
+        a.deadline?.let { d -> minOf(wait, java.time.Duration.between(nowExact(), d).toMillis().coerceAtLeast(DEADLINE_MIN_WAIT_MS)) } ?: wait
 
     /** 11 Dec 2026: why a live copy past its deadline is not sent ([pastDeadline]). */
     internal const val LATE_COPY = "its fill window had passed (its entry is bought only inside it): not sent live late; the paper trade stays"
@@ -562,8 +585,11 @@ object ArmLive {
     }
 
     /** 19 Nov 2026 (audit batch 2): the open live trades that still follow a paper trade ([paperSymbol]'s only, when given). Memory only. */
+    // (11 Dec 2026: for one paper row closed by hand, never the R250 AI arm's copy - its paper trade is in the arm's own book, not that
+    // row, so the hand close neither ends it nor sells its copy; a paper reset - no symbol - does end it, [PassedArmsHost.paperReset].)
     fun liveCopiesOpen(paperSymbol: String? = null, product: String? = null): List<Pos> =
-        _view.value.openReal.filter { !it.detached && (paperSymbol == null || it.paperSymbol == paperSymbol) && (product == null || it.product == product) }
+        _view.value.openReal.filter { !it.detached && (paperSymbol == null || (it.paperSymbol == paperSymbol && it.key != com.optionslab.engine.orb.AiSelArm.SOURCE)) &&
+            (product == null || it.product == product) }
 
     /**
      * 19 Nov 2026 (audit batch 2): what a paper reset or a paper row closed by hand does to the live [copies] (none: null) - in the confirm
@@ -1056,6 +1082,9 @@ object ArmLive {
         if (!v.loaded || v.unreadable) return "refused: the arms' live book is not read"
         if (!v.on(key)) return "refused: $label's \"Trade live\" switch is off"
         if (v.shadowOn(key)) return "refused: $label is in shadow"
+        // 11 Dec 2026 (the safety review; the R250 AI arm's 60 seconds): the entry's own deadline read again HERE, inside the door, after
+        // any wait for its turn - past it the order is refused, never sent late (as Liquidity K75 reads its fill window at its door).
+        doorDeadline[key]?.let { if (!nowExact().isBefore(it)) return "refused: $LATE_COPY" }
         return null
     }
 
@@ -1284,6 +1313,9 @@ object ArmLive {
      */
     private suspend fun enterLocked(a: Ask, step: CheaperStrike.Pick? = null, t0: Long = System.nanoTime(), late: Boolean = false): Unit = run withLock@{
         val spec = LiveMirror.spec(a.key) ?: return@withLock
+        // 11 Dec 2026 (the safety review): this entry's own deadline for the door's last look ([doorRefusal]) - set, or cleared, by EVERY
+        // entry of the arm before any order of it can reach the door, so one entry's deadline never refuses another's. Memory only.
+        a.deadline.let { dl -> if (dl != null) doorDeadline[a.key] = dl else doorDeadline.remove(a.key) }
         // (20 Nov 2026: whether the cheaper strike was already tried for this entry - never twice.)
         var stepTried = step != null
         runCatching { OrderTiming.decided() }
@@ -1556,7 +1588,8 @@ object ArmLive {
         // (19 Nov 2026, decided with Boss's LIMIT entries to keep full cadence: a buy's marketable LIMIT is waited for at most 5 s, so the
         // entry lock - other arms' entries, the lost-entry search and the start's sweep wait on it - is never held long; a sale's MARKET
         // as before.)
-        val wait = testEntryWaitMs ?: if (o.orderType == "LIMIT" && entryPx != null) ENTRY_LIMIT_WAIT_MS else ENTRY_WAIT_MS
+        // (11 Dec 2026: an entry with its own deadline is waited for no longer than that, [deadlineWait]; then cancelled as below.)
+        val wait = deadlineWait(a, testEntryWaitMs ?: if (o.orderType == "LIMIT" && entryPx != null) ENTRY_LIMIT_WAIT_MS else ENTRY_WAIT_MS)
         var f = id?.let { runCatching { Broker.awaitOrder(it, wait) }.getOrNull() }
         if (id != null && f?.status !in DONE) {
             // Not finished in the wait: the rest is cancelled so it can never fill later untracked, the cancel confirmed (up to
@@ -3254,8 +3287,12 @@ object ArmLive {
      * R51 V3 copy ([Pos.r51V3]), and an R72 combo copy ([Pos.r72Combo]): their time exits (90 / 45 / 90 minutes) are their paper trades',
      * so Boss's paper reset or hand close sells them
      * with the paper trade (the lower-risk side), as every automatic paper end does. Pure.
+     * 11 Dec 2026 (the safety review): and every copy of the R250 AI arm ([com.optionslab.engine.orb.AiSelArm]) - its +10% target and its
+     * 30-minute exit are its paper trade's (which lives in the arm's own paper book), so it is sold with it and never left on its stop
+     * alone. (A copy rebuilt as "recovered:" with no paper trade to follow has only its stop at Zerodha and the 15:15 square-off, as
+     * every arm's.)
      */
-    internal fun neverDetached(p: Pos): Boolean = p.r52Lock || p.r51V3 || p.r72Combo
+    internal fun neverDetached(p: Pos): Boolean = p.r52Lock || p.r51V3 || p.r72Combo || p.key == com.optionslab.engine.orb.AiSelArm.SOURCE
 
     /** TEST ONLY: whether a detach note is kept for [ref] ([detach]). Memory only. */
     internal fun detachNotedForTest(ref: String): Boolean = detachNotes.containsKey(ref)
@@ -4897,7 +4934,7 @@ object ArmLive {
         // (22 Nov 2026, B6 review: erased - no lost exit is kept in a book any more: the square-offs know them all, [unsettledSales].)
         lostUnknownUntil = 0L; lostAsideUntil = 0L
         _view.value = View(); holdingHint = false; shadowHint = false; liveKeysHint = emptyList(); paperMirroredHint = emptySet(); handsOffUntil.clear(); levels.clear(); closedRefs.clear()
-        com.optionslab.engine.orb.StepTrail.clearLadders(); RuleHighs.clear(); listedAsks.clear()
+        com.optionslab.engine.orb.StepTrail.clearLadders(); RuleHighs.clear(); listedAsks.clear(); doorDeadline.clear()
     }
 
     /** 26 Oct (Erase everything): [wipe], and the book's files deleted (a set-aside copy too). */

@@ -16,14 +16,21 @@ import java.time.LocalTime
  *            Donchian family (DON20, BREADTH) is computed - the confluence input counts it - but never bought ([NEVER]).
  *   take     a pick only while this arm holds no open trade on that index, and it has taken fewer than [MAX_DAY] entries today on all
  *            five together ([mayTake]). A pick a guard or cap refuses is simply not taken: it holds nothing and does not count.
+ *   own book its paper trades are kept in the arm's OWN paper book ([OWN_BOOK]), never placed on the shared paper account (11 Dec 2026,
+ *            the safety review: on that account its lots, its losses and its profits would count in the other arms' same-direction cap,
+ *            held-option check, paper daily loss limit and day lock, and so could skip their paper and LIVE entries). It is priced at the
+ *            ask it would pay and the bid it would get, with the sandbox's charges; it always yields to the other arms and never the
+ *            other way round.
  *   entry    the 1-ITM option ([strike]: [PassedArms.itmStrike] on the index close of the bar's last minute) of the nearest expiry
  *            after today ([expiry]: R51 Donchian 20's own choice), 1 lot, at market, only within [FILL_SECONDS] of the bar's close
  *            ([mayFill]): the research fills at the next minute's open and a fill one minute late roughly halves the edge, so a later
- *            pick is let go. On the index's own expiry day the research buys the option expiring that day; the app, as its R250 entry
- *            says, keeps R51's choice - the next expiry, never the expiring contract (the lower-risk side: no expiry-day option).
- *   exits    stop -15% of the fill, target +10% of the fill, out 30 minutes after the fill, square-off 15:15 (15:05 on the index's own
- *            expiry day, as the research's) ([exits]) - walked by [PassedArms.exitOnBars] as R51's own. Nothing else: no ladder, no
- *            filter, no picker.
+ *            pick is let go. On the index's own expiry day ([expiryDay]) the research buys the option expiring that day; the app's
+ *            contract is the next expiry (R51's choice) while the model is fed 0 days to expiry - a combination the research never
+ *            priced. So on that day the arm takes NO entry on that index (11 Dec 2026, the safety review; the lower-risk side): the
+ *            pick is kept as a would-be trade, nothing bought, never sent live, which holds its index and counts in the day's 3 as
+ *            the trade would have ([EXPIRY_DAY]).
+ *   exits    stop -15% of the fill, target +10% of the fill, out 30 minutes after the fill, square-off 15:15 ([EXITS]) - walked by
+ *            [PassedArms.exitOnBars] as R51's own. Nothing else: no ladder, no filter, no picker.
  *   inputs   the five indices' minutes of today and the [AiSelInputs.K] sessions before - which must be the 20 trading sessions
  *            immediately before today, whole ([historyWhy]) - India VIX of today and its last 30 minutes of the session before
  *            ([vixPrev]), the days to expiry, NSE's participant file of the latest session before today ([Participants]) and the
@@ -52,21 +59,25 @@ object AiSelArm {
     val NEVER: Set<String> = setOf("DON20", "BREADTH")
 
     val SQUARE_OFF: LocalTime = LocalTime.of(15, 15)
-    /** The research's (and CLAUDE.md's) expiry square-off, on the index's own expiry day. */
-    val EXPIRY_SQUARE_OFF: LocalTime = LocalTime.of(15, 5)
+    /** Every trade's exits (it never trades on its index's own expiry day, [EXPIRY_DAY], and never holds an expiring contract). */
     val EXITS = PassedArms.PremiumExits(stop = 0.15, target = 0.10, tmaxMinutes = 30, squareOff = SQUARE_OFF)
 
-    /** The exits of a trade: [EXITS], with the 15:05 square-off when it was entered on its index's own expiry day ([expiryDay]). */
-    fun exits(expiryDay: Boolean): PassedArms.PremiumExits = if (expiryDay) EXITS.copy(squareOff = EXPIRY_SQUARE_OFF) else EXITS
-
+    /**
+     * 11 Dec 2026 (the safety review): where its paper trades are kept, said wherever its record is shown - the arm's own paper book,
+     * priced at the ask it would pay and the bid it would get with the sandbox's charges, never on the shared paper account.
+     */
+    const val OWN_BOOK = "its own paper book - not in the paper account's P&L"
+    /** Why a pick on an index's own expiry day is not bought (11 Dec 2026, the safety review). */
+    const val EXPIRY_DAY = "expiry day, never researched on the app's contract"
     /** What it is, in one plain sentence (its row and dialog, Jarvis). */
     const val WHAT = "An AI model picks among 14 simple setups on the five indices; target +10%, stop −15%, 30 minutes, 1 lot, at most 3 a day"
     const val RULES = "At each 5-minute index bar close, 09:20-14:45, 14 simple setups (opening-range break, yesterday's high / low, EMA cross, " +
         "Supertrend flip, RSI, Bollinger, sweep, pivot, big bar, engulfing, supply / demand zone, pivot break and reject, open outside value) " +
         "propose a call or a put on NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY and SENSEX; a frozen tree model scores each and the arm buys the " +
         "best it takes: the 1-ITM option of the nearest expiry, 1 lot, within 60 seconds of the bar's close (later: let go); stop −15%, " +
-        "target +10% on the premium, out after 30 minutes, square-off 15:15 (15:05 on the index's expiry day); one open trade per index, at most 3 " +
-        "entries a day; the Donchian setups are counted but never bought"
+        "target +10% on the premium, out after 30 minutes, square-off 15:15; one open trade per index, at most 3 entries a day; no entry on " +
+        "an index's own expiry day (never researched on the app's contract: kept as a would-be trade); the Donchian setups are counted " +
+        "but never bought. Its paper trades are kept in " + OWN_BOOK
     /** Its research record (R250's phone row P, research/ai_trader/results/phone_rows.json; 11 Dec 2026). */
     const val RECORD = "R250, trained without option-chain inputs and scored on the phone's own inputs, 2024-26 at 2x costs: 732 trades, 64.2% won, " +
         "+Rs 1,75,611, max drawdown Rs 25,471; almost all of it in 2025-26 (2021-24 together about +Rs 12,800); a fill one minute late makes " +
@@ -134,11 +145,11 @@ object AiSelArm {
     /**
      * The expiry a pick buys: the nearest listed strictly after [today] - R51 Donchian 20's own choice ([OrbRules.expiryAfter]); null:
      * none listed. On every day but the index's own expiry day that is the research's nearest expiry; on that day the research buys
-     * the option expiring that day and the app the next one (never an expiring contract: the lower-risk side, said in R250's entry).
+     * the option expiring that day, the app's choice would be the next one - and the arm takes no entry there at all ([EXPIRY_DAY]).
      */
     fun expiry(today: LocalDate, listed: Collection<LocalDate>): LocalDate? = OrbRules.expiryAfter(today, listed)
 
-    /** Whether [today] is the index's own expiry day by its [listed] expiries (the nearest on or after today is today): 15:05 square-off. */
+    /** Whether [today] is the index's own expiry day by its [listed] expiries (the nearest on or after today is today): no entry ([EXPIRY_DAY]). */
     fun expiryDay(today: LocalDate, listed: Collection<LocalDate>): Boolean = HeroRules.isExpiryDay(today, listed)
 
     /** The strike a pick on [und] buys: 1-ITM of the index [close] at the bar's last minute ([PassedArms.itmStrike], as R51's). */

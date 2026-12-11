@@ -128,6 +128,11 @@ class TestApp : Application() {
         com.optionslab.app.data.PassedArmsHost.testNoAiSel = true
         com.optionslab.app.data.PassedArmsHost.testAiModel = null
         com.optionslab.app.data.PassedArmsHost.testParticipants = null
+        // (Its own tests run its turn inside the pass and may slow its scoring or move its clock: every seam back to the app's.)
+        com.optionslab.app.data.PassedArmsHost.testAiInline = false
+        com.optionslab.app.data.PassedArmsHost.testAiScore = null
+        com.optionslab.app.data.PassedArmsHost.testAiScoreMs = null
+        com.optionslab.app.data.PassedArmsHost.testBeforeAiEntry = null
         com.optionslab.app.data.WatchlistHost.init(this)
         com.optionslab.app.data.NtfyArm.init(this)
         // 28 Oct: IraThinker's flow's one-time switch-on stays out of every other test (its own tests turn it back on).

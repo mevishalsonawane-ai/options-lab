@@ -180,8 +180,10 @@ object SettingsShare {
                 " · today ${t.size} paper trade(s), ${t.count { it.exit == null }} held" +
                 (t.filter { it.exit == null }.map { it.symbol }.takeIf { it.isNotEmpty() }?.let { " (${it.joinToString()})" } ?: "") +
                 " · today's P&L ${LiveMirror.rs(v.todayPnl(s))} · ${v.status[s] ?: "no status"}" +
-                (if (s == com.optionslab.engine.orb.AiSelArm.SOURCE) " · ${com.optionslab.engine.orb.AiSelArm.PASSED}" +
-                    (v.aiBlocked?.let { " · no entry: $it" } ?: "") else "")
+                // (11 Dec 2026, the safety review: its paper trades are in its own book, and its Trade live switch is said as it is.)
+                (if (s == com.optionslab.engine.orb.AiSelArm.SOURCE) " · ${com.optionslab.engine.orb.AiSelArm.OWN_BOOK}" +
+                    " · Trade live ${if (runCatching { ArmLive.view.value.let { it.loaded && it.on(s) } }.getOrDefault(false)) "on" else "off"}" +
+                    " · ${com.optionslab.engine.orb.AiSelArm.PASSED}" + (v.aiBlocked?.let { " · no entry: $it" } ?: "") else "")
         } + line("Passed arms") { PassedArmsHost.diagLine() } + "Today: $today"
     }
 

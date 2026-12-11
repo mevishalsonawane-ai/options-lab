@@ -3446,7 +3446,13 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             say("The paper account could not be read just now, so it was not reset. Try again in a moment."); return false to null
         }
         val (hit, words) = liveCopiesKept()
-        return try { com.optionslab.app.data.Paper.reset(capital); true to words } catch (e: kotlinx.coroutines.CancellationException) { throw e
+        return try {
+            com.optionslab.app.data.Paper.reset(capital)
+            // 11 Dec 2026 (the safety review): the R250 AI arm's open trades are in its own paper book, not on the account just emptied:
+            // the reset ends them too, and sells each one's live copy with it (never detached), as the words above say.
+            runCatching { com.optionslab.app.data.PassedArmsHost.paperReset() }
+            true to words
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e
         } catch (e: Exception) {
             hit.forEach { runCatching { com.optionslab.app.data.ArmLive.undetach(it.ref) } }
             say("Paper reset failed (${e.message ?: e.javaClass.simpleName}); nothing changed."); false to null
