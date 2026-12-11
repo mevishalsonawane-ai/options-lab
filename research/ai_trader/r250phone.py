@@ -1,7 +1,9 @@
 """R250 (PREREG_PHONE.md): the small-target AI as the PHONE can run it - without the inputs the phone cannot compute.
 
     python3 -I research/ai_trader/r250phone.py run       # walk-forward + leave-one-year-out, both variants -> results/phone.json
-    python3 -I research/ai_trader/r250phone.py freeze    # the passing variant trained once to 13 Nov 2026 -> frozen_r250/
+    python3 -I research/ai_trader/r250ref.py build       # every session's proposals and inputs as the phone computes them
+    python3 -I research/ai_trader/r250phone.py phone     # the two phone rows on those -> results/phone_rows.json
+    python3 -I research/ai_trader/r250phone.py freeze    # the chosen phone row trained once to 13 Nov 2026 -> frozen_r250/
 
 Variant A: R246's models as trained (all 217 inputs), the test rows' phone-missing inputs blank (NaN) - what the frozen
 R249 model would see on the phone. Variant B: the same design trained WITHOUT those inputs. The rule is R248's named
@@ -137,29 +139,116 @@ def cmd_run():
     print("chosen:", out["chosen"])
 
 
+def walk_own(t: pd.DataFrame, thr: float, paths, exp) -> pd.DataFrame:
+    """The phone's walk: non-Donchian proposals in time order (best score first inside a minute), score >= thr, at most
+    3 a day, and the index free - busy until the earlier trade's OWN +10% / -15% / 30-minute exit row."""
+    t = t[~t.strat.isin(FW.DONCHIAN)].sort_values(["day", "dm", "score"], ascending=[True, True, False])
+    fb, fs, fst, tk = SIM.SLIP["2x"]
+    take = []
+    for day, g in t.groupby("day", sort=True):
+        busy, n = {}, 0
+        for r in g.itertuples():
+            if n >= FW.MAX_DAY:
+                break
+            if r.score < thr or busy.get(r.und, -1) >= r.dm:
+                continue
+            Cp, _ = paths.contract(r.und, int(day), int(r.dm), "C" if r.side > 0 else "P")
+            sq_day = AG.SQ_EXP if exp.get((r.und, int(day)), 0) == 1 else AG.SQ
+            e = int(r.dm) + 1
+            if Cp is None or e >= sq_day:
+                continue
+            a = ST.be_sim(np.asarray(Cp, np.float64), e, min(e + FW.HOLD_MIN, sq_day), FW.STOP, FW.TGT, -1.0, DA.lot(r.und, date.fromordinal(int(day))), fb, fs, fst, tk)
+            if a[2] < 0:
+                continue
+            busy[r.und] = int(a[3])
+            n += 1
+            take.append(r.Index)
+    return t.loc[take]
+
+
+def _ref() -> pd.DataFrame:
+    import r250ref as RF
+    R = pd.read_parquet(DA.C / f"ref_k{RF.K_PHONE}.parquet")
+    return R.sort_values(["day", "dm", "und", "strat"]).reset_index(drop=True)
+
+
+def cmd_phone():
+    """The two phone rows (PREREG_PHONE.md's addendum): P = the chosen of A / B scored on the phone's inputs; C = trained
+    and scored on the phone's inputs and proposals. -> results/phone_rows.json"""
+    ab = json.load(open(RES / "phone.json"))
+    X, cols = EN.build()
+    miss = missing_cols(cols)
+    keep = [c for c in cols if c not in miss]
+    R = _ref()
+    days_all = np.sort(pd.read_parquet(DA.C / "rows.parquet", columns=["day"]).day.unique())
+    dy = np.array([date.fromordinal(int(d)).year for d in days_all])
+    yd = {Y: days_all[dy == Y] for Y in LO}
+    paths, exp = AG.Paths(), ME.expiry_map()
+    rows = {"C_trained_on_phone_inputs": {}}
+    if ab["chosen"]:
+        rows["P_" + ab["chosen"][0] + "_on_phone_inputs"] = {}
+    for kind, years in (("wf", WF), ("lo", LO)):
+        for Y in years:
+            te = R[R.year == Y]
+            for nm in rows:
+                if nm.startswith("C_"):
+                    tr = ME.train_split(R, Y, days_all)[0] if kind == "wf" else R[EN.loyo_mask(R, Y, days_all)]
+                    cc = keep
+                else:
+                    tr = ME.train_split(X, Y, days_all)[0] if kind == "wf" else X[EN.loyo_mask(X, Y, days_all)]
+                    cc = cols if nm.startswith("P_A") else keep
+                s_tr, s_te = EN.blend(tr, te, cc)
+                rows[nm][(kind, Y)] = walk_own(te.assign(score=s_te), float(np.quantile(s_tr, EN.TOP)), paths, exp)
+                print(kind, Y, nm, len(rows[nm][(kind, Y)]), flush=True)
+    out = {"history_sessions": int(__import__("r250ref").K_PHONE), "reference_proposals": int(len(R)), "research_proposals": int(len(X)),
+           "A_B": {k: dict(passes=v["passes"], p=v["y2024_26"]["sign_flip_p"]) for k, v in ab["variants"].items()}, "rows": {}}
+    cells = {nm: cell(picks, ST.attach(picks, paths, exp), yd) for nm, picks in rows.items()}
+    ps = [v["p"] for v in out["A_B"].values()] + [c["y2024_26"]["sign_flip_p"] for c in cells.values()]
+    qs = RB.bh(ps)[len(out["A_B"]):]
+    for (nm, c), q in zip(cells.items(), qs):
+        c.pop("_day_series")
+        c["bh_q_4_rows"] = round(float(q), 4)
+        t = pd.concat([rows[nm][("wf", Y)] for Y in (2024, 2025, 2026)])
+        pool = FW._trade(R[R.day.isin(set(t.day)) & ~R.strat.isin(FW.DONCHIAN)].drop_duplicates(["und", "day", "dm", "side"]), paths, exp)
+        c["twins"] = FW._twins(FW._ledger_rows(FW._trade(t, paths, exp)), pool, 250)
+        c["by_proposer"] = t.strat.value_counts().to_dict()
+        c["passes"] = passes(c, q) and c["twins"]["p"] < 0.05
+        out["rows"][nm] = c
+        print(nm, c["y2024_26"], {y: v["net"] for y, v in c["walk_forward"].items()}, "LO21/22", c["leave_one_year_out"]["2021"]["net"],
+              c["leave_one_year_out"]["2022"]["net"], "twins", c["twins"], "PASS" if c["passes"] else "FAIL", flush=True)
+    ok = [nm for nm in sorted(out["rows"]) if out["rows"][nm]["passes"]]                 # sorted: C first, so a tie goes to C
+    out["chosen"] = max(ok, key=lambda nm: out["rows"][nm]["y2024_26"]["net2"]) if ok else None
+    json.dump(out, open(RES / "phone_rows.json", "w"), indent=1, default=float)
+    print("chosen phone row:", out["chosen"])
+
+
 def cmd_freeze():
-    """Variant B trained once on everything to 13 Nov 2026 (only if results/phone.json chose it)."""
-    res = json.load(open(RES / "phone.json"))
-    if res["chosen"] != "B_trained_without_them":
-        sys.exit(f"not freezing: the pre-registered choice is {res['chosen']}")
+    """The chosen phone row trained once on everything to 13 Nov 2026 -> frozen_r250/ (a P_A row is R249's frozen model
+    itself: nothing to freeze)."""
+    res = json.load(open(RES / "phone_rows.json"))
+    ch = res["chosen"]
+    if not ch or ch.startswith("P_A"):
+        sys.exit(f"not freezing: the pre-registered choice is {ch}")
     if (FROZEN_B / "meta.json").exists():
         sys.exit("already frozen: " + str(FROZEN_B))
     X, cols = EN.build()
     keep = [c for c in cols if c not in missing_cols(cols)]
-    assert int(X.day.max()) <= FW.FREEZE_DAY
-    clfs, regs = FW.fit(X, keep)
-    A = X[keep].to_numpy(float)
+    T = _ref() if ch.startswith("C_") else X
+    assert int(T.day.max()) <= FW.FREEZE_DAY
+    clfs, regs = FW.fit(T, keep)
+    A = T[keep].to_numpy(float)
     s = FW.save(FROZEN_B, clfs, regs, keep, A)
     fz = FW.load(FROZEN_B)
-    days = np.sort(X.day.unique())
-    k = ((X.day >= days[-FW.REF_SESSIONS]) & X.dte.notna()).to_numpy()
-    X[k][FW.KEYS].assign(score=FW.score(fz, A[k])).to_parquet(FROZEN_B / "ref_scores.parquet")
-    man = dict(study="R250", frozen_on=date.today().isoformat(), trained_to=date.fromordinal(int(X.day.max())).isoformat(), proposals=int(len(X)),
-               inputs=len(keep), threshold=s["thr"], top=EN.TOP, in_sample_share_over_threshold=round(float((s["s_tr"] >= s["thr"]).mean()), 4),
-               drive=DRIVE_B, sha256=FW.sha(FROZEN_B))
+    days = np.sort(T.day.unique())
+    k = (T.day >= days[-FW.REF_SESSIONS]).to_numpy()
+    T[k][FW.KEYS].assign(score=FW.score(fz, A[k])).to_parquet(FROZEN_B / "ref_scores.parquet")
+    man = dict(study="R250", row=ch, frozen_on=date.today().isoformat(), trained_to=date.fromordinal(int(T.day.max())).isoformat(),
+               trained_from=date.fromordinal(int(T.day.min())).isoformat(), proposals=int(len(T)), sessions=int(len(days)), inputs=len(keep),
+               history_sessions=res["history_sessions"], threshold=s["thr"], top=EN.TOP,
+               in_sample_share_over_threshold=round(float((s["s_tr"] >= s["thr"]).mean()), 4), drive=DRIVE_B, sha256=FW.sha(FROZEN_B))
     json.dump(man, open(RES / "frozen_manifest_r250.json", "w"), indent=1)
     print(json.dumps({kk: v for kk, v in man.items() if kk != "sha256"}, indent=1))
 
 
 if __name__ == "__main__":
-    {"run": cmd_run, "freeze": cmd_freeze}[sys.argv[1]]()
+    {"run": cmd_run, "phone": cmd_phone, "freeze": cmd_freeze}[sys.argv[1]]()
