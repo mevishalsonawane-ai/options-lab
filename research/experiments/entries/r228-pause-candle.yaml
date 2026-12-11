@@ -1,0 +1,68 @@
+id: r228-pause-candle
+title: 'R228: the "Pause Candle" reel (Trade Perfect): reversal, a 2-4 candle run, one opposite candle, buy on the next close beyond it; NIFTY + SENSEX options, 1 lot, 270 variants, Aug 2021 - Nov 2026'
+family: patterns-indicators
+date: '2026-12-11'
+doc: research/hunt/r228_pause_candle/visual/r228.html
+hypothesis: 'Boss shared a Hindi reel (Trade Perfect, claims unverified): after a market reversal, 2-4 same-colour candles in the new direction, then exactly one opposite (pause) candle; buy CE (PE) when the
+  next candle closes above (below) the pause candle''s high (low); skip a close back inside and an unusually large breakout candle. On 3 / 5 / 15-minute index candles, with three reversal definitions,
+  traded at 1 lot on NIFTY / SENSEX options under R218''s account rules, some variant makes money at 2x in every calendar year 2021 - 2026, in every walk-forward block, with a Rs 50,000 ruin chance
+  (touching Rs 25,000) under 10%, sign-flip and twin p < 0.05, BH q < 0.10, profitable neighbours and a clean look-ahead scramble.'
+data_version: 'R218 cubes (~/.cache/iraalgo/r218: index and option minutes; R211 U unseen stores 2 Aug 2021 - 19 Nov 2024, R186 main stores 21 Nov 2024 - 13 Nov 2026; SENSEX options only from 15 May
+  2023), joined per index by r220data.Market (outside git)'
+period:
+  design: 'none: every grid point priced on the whole span 2 Aug 2021 - 13 Nov 2026 (nothing chosen by eye); walk-forward inside the span: per timeframe, each year 2022 - 2026 traded by the variant
+    best on the years before (5 trading days'' embargo, >= 30 trades)'
+  holdout: 'none left untouched: R218 read 2021-24 and its 2026 holdout on 4 Dec 2026, and R219 - R227 read the whole span for other rules; stated in PREREG.md (commit 1ba41dcba) before any R228 number'
+instruments:
+- NIFTY
+- SENSEX
+features:
+- 'signal source: the index (NIFTY / SENSEX 1-minute bars built into 3 / 5 / 15-minute candles from 09:15; candle colours, EMA20 of closes, 5-bar fractal swings and the 20-candle average range on the
+  continuous series). The option is bought ATM or 1-ITM at the decision minute; stops and targets on its premium, plus the natural stop (an index level: the pause candle''s far side) and a 60-minute
+  time exit'
+model_or_rule: 'research/hunt/r228_pause_candle/r228sig.py (pattern) and r228study.py (grid, pricing via r220study.price_cands / r220sim, R218 account walk). Pattern: a maximal run of n same-colour
+  candles today (n in {2,3,4}; neighbours {2,3}, {3}), one opposite candle p, then candle p+1 not of p''s colour closing beyond p''s high / low; skip if its range > k x the mean range of the 20 candles
+  before it (k 1.5 / 2 / 3 / none); reversal first = ema (a close crossing EMA20 after 5 closes on the other side, within the run or 2 candles before it), swing (a close through the last swing high /
+  low that was lower / higher than the one before), or flip (the day''s first 2+ run after a 2+ run the other way). Decision at the breakout candle''s close, fill at the next minute''s open, no entry
+  after 14:30, none on expiry day. Account: 1 lot, one position over both indices, max 2 trades a day, Rs 2,000 daily loss cap, square-off 15:15, Rs 50,000 start'
+settings: 'research/hunt/r228_pause_candle/PREREG.md (commit 1ba41dcba, before any code run): 9 cells (timeframe x reversal) x (6 entry settings at the base exit ATM / natural stop / no target / to
+  15:15, + 23 more exits at the published entry run 2-4 k 2: stop natural / -20 / -30 / -40% x target +30 / +60% / none x time 60 min / 15:15, + 1-ITM) = 270; 45 extra neighbours of the finalists
+  priced and counted in a second BH pass (m 315). 2x = R186 SLIP2 (primary), 1x = SLIP1, dated Zerodha charges (BSE rates for SENSEX)'
+prereg: research/hunt/r228_pause_candle/PREREG.md
+variants_tried: 315
+results:
+  summary: 'Nothing passed. 270 grid variants (+45 neighbours), 1,308 calendar days. Profitable over the span at 2x 57 (21%), at 1x 64; profitable in every calendar year at 2x 0 (5 of 6 years: 6; 4:
+    30; 3: 51; 2: 100; 1: 76; 0: 7); variants profitable per year at 2x: 2021 141, 2022 84, 2023 90, 2024 96, 2025 20, 2026 148 (of 270); BH q < 0.10: 0 (lowest sign-flip p 0.117, every q 1.00);
+    ruin under 10%: 11 (all profitable, none every year). Best per timeframe by the rank (years profitable at 2x, q, net) - trades, win, 2x net (1x), worst month, max DD, ruin (10,000 resamples):
+    3-min (rank 2) ema, run 2-4, k 2, ATM, -40%, +60%, to 15:15: 557, 43.8%, +Rs 49,430 (+55,139), -21,260 (Jan 2025), 46,221, 37.1%; years 2021-26 +13,962 / +19,316 / -6,357 / +9,052 / +9,542 /
+    +3,915. 5-min (rank 1) flip, run 2-4, k 2, ATM, -40%, +60%, to 15:15: 339, 44.2%, +Rs 51,847 (+55,446), -12,940 (Nov 2025), 28,821, 30.2%; years +6,116 / +21,484 / -18,443 / +6,468 / +1,116 /
+    +35,106. 15-min (rank 20) swing, run 2-4, k 2, ATM, -40%, +30%, 60-min exit: 130, 47.7%, +Rs 11,465 (+12,807), -7,450 (Nov 2025), 18,696, 3.4%; years +320 / -6,272 / +3,193 / +841 / -11,582 /
+    +24,964. The reel''s own exit (natural stop, held to 15:15) at the published entry lost in 8 of 9 cells (111 - 748 trades, win 17 - 28%, -Rs 66,691 to +8,314, ruin 57 - 97%). Index points as the reel counts them (published entry, every signal on a tradable day, no
+    costs, natural stop or 15:15): NIFTY -5.7 to +7.1 points a trade over the nine cells (92 - 589 signals each), win 16 - 35%, median -11.9 to -25.6 points; SENSEX (NIFTY-equivalent) -7.8 to +5.4;
+    the reel''s +88 / +55 / +46 are hand-picked days. Comparison (R218 rows, not like for like): R220 best S022 +Rs 1,07,645 (914 trades, ruin 44%); R51 V3 -2,30,396; R72 combo +10,05,674; Liquidity
+    K75 +1,39,154; R52 +1,98,801.'
+  costs: R206 / R29 engine via r220sim (fill at the next minute's open x FB plus half-spread ticks from volume; premium stops on the low x FST less 2 x ticks; targets at their level; natural-stop and time
+    exits at the next minute's open less ticks), 2x SLIP2 primary, 1x SLIP1, dated charges, brokerage once per order, whole lots, dated lot sizes
+holdout_read: null
+verdict: rejected
+validation:
+  costs: 'fail: at 2x only 57 of 270 variants are positive over Aug 2021 - Nov 2026 (64 at 1x), none in every calendar year; the best per timeframe nets +Rs 49,430 / +51,847 / +11,465 at 2x (557 / 339
+    / 130 trades) but each lost in at least one year (2023 for 3-min and 5-min; 2022 and 2025 for 15-min)'
+  walk_forward: 'fail: per timeframe, each year traded by the variant best on the years before: 3-min -7,855 / +363 / +3,690 / -15,206 / -9,216 (2022-26); 5-min no pick in 2022 (< 30 training trades) /
+    -18,443 / +6,228 / -8,393 / +21,076; 15-min none / +2,732 / -5,565 / -24,383 / +13,793; over all 270 the same as 3-min; no untouched holdout exists (stated in PREREG)'
+  monte_carlo: 'fail: robust.mc_days on 1,308 calendar days, Rs 50,000 start, 10,000 resamples, chance of touching Rs 25,000 at 2x: 3-min best 37.1%, 5-min best 30.2%, 15-min best 3.4% (the only
+    finalist under 10%, 130 trades, 4 of 6 years); 11 of 270 under 10% over all (1,000 resamples), none profitable every year'
+  permutation: 'fail: day sign-flip p lowest 0.117 over all 270 (best per timeframe 0.186 / 0.164 / 0.250); 200 random-entry twins (same day and index, random minute in the window, random side, same
+    exits, the natural stop at the real distance): p 0.005 (3-min), 0.060 (5-min), 0.055 (15-min); no variant under 0.05 on both'
+  overfitting: 'fail: 270 grid variants + 45 finalist neighbours in one BH pass, every q 1.00 (bar 0.10); neighbours fail for every finalist: one timeframe step away loses (3-min best''s 5-min neighbour
+    -96,469; 5-min best''s 3-min / 15-min -91,601 / -88,944; 15-min best''s 5-min -61,931 and its 15:15 twin -4,410), and the 60-minute exit loses for the 3- and 5-min bests'
+  lookahead: 'pass: the study''s scramble on real data (30-session slices, every index minute after a random cut replaced by noise): 0 of 432 entry sets changed across all 9 cells x 6 entry settings;
+    test_r228.py 28 pass (hand-made 2 / 3 / 4 / 5 runs, two opposite candles, close back inside, only the next candle, the size filter, the mirror, each reversal definition, a scramble on every cell
+    and a leaky control caught); fills at the next minute''s open, never the signal close'
+  survivorship: 'n/a: index options only'
+  paper_forward: 'n/a: nothing passed; nothing goes to the app, a paper arm or a shadow switch'
+notes: 'Research only, nothing in the app changes. Differs from book-atb-12 (bullish flag: needs a flag and pole, buys the next green candle after one red pullback, stop under the pullback, pole target;
+  rejected, 20 design trades) and r127-cpr-v3 (a CPR level strategy with 1-minute pullbacks; rejected, 2,602 trades, -Rs 9.18 lakh): the pause candle uses no levels and no flag, only the candle
+  sequence after a reversal, with the very next candle closing beyond the pause candle. The reel is vague; each vague word was fixed in PREREG.md before any number (reversal definitions, the
+  20-candle average, the natural stop as an index touch sold at the next minute''s open); another reading could trade differently. Every year 2021-26 was read by R218 - R227 before this study.
+  SENSEX options only from 15 May 2023.'

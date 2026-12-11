@@ -1,0 +1,152 @@
+{
+ "tf": {
+  "tf15": {
+   "2022": {
+    "pick": null,
+    "net": null,
+    "trades": 0
+   },
+   "2023": {
+    "pick": "tf15|swing|run234|k2|ATM|stop20|tgt30|time60",
+    "train_net": -4554.81,
+    "net": 2732,
+    "net_1x": 2879,
+    "trades": 22
+   },
+   "2024": {
+    "pick": "tf15|swing|run234|k2|ATM|stop30|tgtnone|timesq",
+    "train_net": 3885.96,
+    "net": -5565,
+    "net_1x": -5391,
+    "trades": 18
+   },
+   "2025": {
+    "pick": "tf15|swing|run234|k2|ATM|stopnat|tgt60|timesq",
+    "train_net": 3292.47,
+    "net": -24383,
+    "net_1x": -24006,
+    "trades": 28
+   },
+   "2026": {
+    "pick": "tf15|swing|run234|k2|ATM|stopnat|tgt60|time60",
+    "train_net": -6477.03,
+    "net": 13793,
+    "net_1x": 14229,
+    "trades": 28
+   },
+   "all_blocks_profit": false
+  },
+  "tf3": {
+   "2022": {
+    "pick": "tf3|ema|run234|k2|ATM|stop40|tgtnone|time60",
+    "train_net": 14178.07,
+    "net": -7855,
+    "net_1x": -7011,
+    "trades": 75
+   },
+   "2023": {
+    "pick": "tf3|ema|run234|k2|ATM|stop40|tgt30|timesq",
+    "train_net": 47613.29,
+    "net": 363,
+    "net_1x": 1003,
+    "trades": 106
+   },
+   "2024": {
+    "pick": "tf3|ema|run234|k2|ATM|stop40|tgt30|timesq",
+    "train_net": 51062.42,
+    "net": 3690,
+    "net_1x": 4373,
+    "trades": 121
+   },
+   "2025": {
+    "pick": "tf3|ema|run234|k2|ATM|stop40|tgt30|timesq",
+    "train_net": 51184.1,
+    "net": -15206,
+    "net_1x": -13623,
+    "trades": 139
+   },
+   "2026": {
+    "pick": "tf3|ema|run234|k2|ATM|stop30|tgt60|timesq",
+    "train_net": 53116.93,
+    "net": -9216,
+    "net_1x": -7482,
+    "trades": 115
+   },
+   "all_blocks_profit": false
+  },
+  "tf5": {
+   "2022": {
+    "pick": null,
+    "net": null,
+    "trades": 0
+   },
+   "2023": {
+    "pick": "tf5|flip|run234|k2|ATM|stop40|tgt60|timesq",
+    "train_net": 23470.5,
+    "net": -18443,
+    "net_1x": -17961,
+    "trades": 62
+   },
+   "2024": {
+    "pick": "tf5|flip|run234|k2|ATM|stop40|tgtnone|timesq",
+    "train_net": 11427.12,
+    "net": 6228,
+    "net_1x": 6687,
+    "trades": 61
+   },
+   "2025": {
+    "pick": "tf5|flip|run234|k2|ATM|stop40|tgtnone|timesq",
+    "train_net": 16888.22,
+    "net": -8393,
+    "net_1x": -7147,
+    "trades": 79
+   },
+   "2026": {
+    "pick": "tf5|flip|run234|k2|ATM|stop40|tgt30|timesq",
+    "train_net": 28844.01,
+    "net": 21076,
+    "net_1x": 21876,
+    "trades": 69
+   },
+   "all_blocks_profit": false
+  }
+ },
+ "all": {
+  "2022": {
+   "pick": "tf3|ema|run234|k2|ATM|stop40|tgtnone|time60",
+   "train_net": 14178.07,
+   "net": -7855,
+   "net_1x": -7011,
+   "trades": 75
+  },
+  "2023": {
+   "pick": "tf3|ema|run234|k2|ATM|stop40|tgt30|timesq",
+   "train_net": 47613.29,
+   "net": 363,
+   "net_1x": 1003,
+   "trades": 106
+  },
+  "2024": {
+   "pick": "tf3|ema|run234|k2|ATM|stop40|tgt30|timesq",
+   "train_net": 51062.42,
+   "net": 3690,
+   "net_1x": 4373,
+   "trades": 121
+  },
+  "2025": {
+   "pick": "tf3|ema|run234|k2|ATM|stop40|tgt30|timesq",
+   "train_net": 51184.1,
+   "net": -15206,
+   "net_1x": -13623,
+   "trades": 139
+  },
+  "2026": {
+   "pick": "tf3|ema|run234|k2|ATM|stop30|tgt60|timesq",
+   "train_net": 53116.93,
+   "net": -9216,
+   "net_1x": -7482,
+   "trades": 115
+  },
+  "all_blocks_profit": false
+ }
+}
