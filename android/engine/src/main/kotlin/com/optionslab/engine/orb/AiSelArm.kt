@@ -67,9 +67,10 @@ object AiSelArm {
         "best it takes: the 1-ITM option of the nearest expiry, 1 lot, within 60 seconds of the bar's close (later: let go); stop −15%, " +
         "target +10% on the premium, out after 30 minutes, square-off 15:15 (15:05 on the index's expiry day); one open trade per index, at most 3 " +
         "entries a day; the Donchian setups are counted but never bought"
-    /** Its research record (provisional text: replaced with the final numbers). */
-    const val RECORD = "R250, trained without option-chain inputs, 2024-26 at 2x costs: 721 trades, 64.2% won, +Rs 1,80,500, max drawdown " +
-        "Rs 23,410; a fill one minute late roughly halves it"
+    /** Its research record (R250's phone row P, research/ai_trader/results/phone_rows.json; 11 Dec 2026). */
+    const val RECORD = "R250, trained without option-chain inputs and scored on the phone's own inputs, 2024-26 at 2x costs: 732 trades, 64.2% won, " +
+        "+Rs 1,75,611, max drawdown Rs 25,471; almost all of it in 2025-26 (2021-24 together about +Rs 12,800); a fill one minute late makes " +
+        "+Rs 74,598 with 2024 a losing year"
     /** What every row, notice and Jarvis answer of this arm says first (as [PassedArms.PASSED] for the four). */
     const val PASSED = "Passed its pre-registered research bar on paper data (R250) — a paper / forward test; live it trades only with " +
         "its own Trade live switch on"

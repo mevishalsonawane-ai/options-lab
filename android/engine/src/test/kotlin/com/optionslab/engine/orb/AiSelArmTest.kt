@@ -79,7 +79,7 @@ class AiSelArmTest {
         for (other in listOf(DonchianArm.SOURCE, BreadthDonchianArm.SOURCE, OovArm.SOURCE, Solo2.SOURCE)) assertTrue(other != AiSelArm.SOURCE)
         // Its words say what it is, its record, that it is a paper / forward test, and how it goes live.
         assertTrue("14 simple setups" in AiSelArm.WHAT && "+10%" in AiSelArm.WHAT && "at most 3 a day" in AiSelArm.WHAT)
-        assertTrue("721 trades" in AiSelArm.RECORD && "one minute late" in AiSelArm.RECORD)
+        assertTrue("732 trades" in AiSelArm.RECORD && "64.2% won" in AiSelArm.RECORD && "one minute late" in AiSelArm.RECORD && "2025-26" in AiSelArm.RECORD)
         assertTrue("paper / forward test" in AiSelArm.PASSED && "its own Trade live switch" in AiSelArm.PASSED)
         assertTrue("starts off" in AiSelArm.LIVE_WORDS && "PIN" in AiSelArm.LIVE_WORDS)
         assertTrue("never bought" in AiSelArm.RULES && "60 seconds" in AiSelArm.RULES)
@@ -232,12 +232,12 @@ class AiSelArmTest {
         val m = niftyAndCalls(listOf("und_id", "side_f", "atm_iv"))
         assertEquals(listOf("atm_iv"), AiSelArm.cannotCompute(m.features))
         assertFailsWith<IllegalArgumentException> { AiSelArm.decide(fx.dayIn(19), m) }
-        // The model the app ships today (R249's 217 inputs, to be replaced by R250's 172): its chain inputs are named, whatever their count.
+        // The model the app ships (11 Dec 2026: R250's frozen phone row, 172 inputs): the phone computes every one of them, in the
+        // research's own order - so the shipped arm can decide. (A model asking for a chain input would name it here.)
         val shipped = java.io.File(System.getProperty("olx.assets"), AiSelModel.ASSET_META).readText()
         @Suppress("UNCHECKED_CAST") val features = (MiniJson.parse(shipped) as Map<String, Any?>)["features"] as List<String>
-        val missing = AiSelArm.cannotCompute(features)
-        assertEquals(features.size - features.count { AiSelInputs.computes(it) }, missing.size)
-        assertTrue(missing.all { it !in fx.cols })
+        assertEquals(emptyList(), AiSelArm.cannotCompute(features), "the shipped model asks only for inputs the phone computes")
+        assertEquals(fx.cols, features, "the shipped model's inputs are the research's 172, in its order")
     }
 
     // ---- the exits (the research engine's own walk) -----------------------------------------------------------------------------

@@ -114,7 +114,9 @@ def parse_text(text: str) -> dict:
             assert all(len(t[k]) == n - 1 for k in ("feature", "split", "dtype", "left", "right"))
             assert all(d & 1 == 0 for d in t["dtype"]), "categorical splits are not supported"
             assert all((d >> 2) & 3 in (0, 1, 2) and d < 16 for d in t["dtype"]), "unknown decision type"
-            assert all(math.isfinite(v) for v in t["split"])
+            # (11 Dec 2026: +inf is a real split - "is this input known?": every number goes left, a missing one by the node's
+            # default. R250's model has one, on sd_sup_dist. Only NaN and -inf are refused; the engine's check is the same.)
+            assert all(not math.isnan(v) and v != -math.inf for v in t["split"])
             for i in range(n - 1):
                 for c in (t["left"][i], t["right"][i]):
                     assert i < c < n - 1 or 0 <= ~c < n, "a child must be a later node or a leaf"
@@ -288,6 +290,10 @@ def make_rows(fz: dict, n: int) -> np.ndarray:
                 v = rng.normal() * rng.choice([1.0, 100.0])
             else:
                 v = rng.choice([1e300, -1e300])
+            # (11 Dec 2026: a +inf split - "is this input known?" - gives inf or NaN here; the fixture's JSON carries neither as a
+            # number, and no input of the phone is infinite: the largest double stands in, on the same side of every split.)
+            if math.isinf(v) or (k in (1, 2, 3) and math.isnan(v)):
+                v = 1e300
             X[r, f] = v
     X[n], X[n + 1], X[n + 2], X[n + 3], X[n + 4] = math.nan, 0.0, -0.0, 1e300, -1e300
     X[n + 5] = np.where(np.arange(F) % 2 == 0, math.nan, 0.0)
