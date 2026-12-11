@@ -3,6 +3,7 @@ package com.optionslab.ira
 import com.optionslab.engine.orb.BreadthDonchianArm
 import com.optionslab.engine.orb.DonchianArm
 import com.optionslab.engine.orb.OovArm
+import com.optionslab.engine.orb.PassedArms
 import com.optionslab.engine.orb.Solo2
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -228,5 +229,74 @@ class PassedArmsTalkTest {
         assertTrue(com.optionslab.engine.orb.R72Combo.LABEL in short && com.optionslab.engine.orb.R72Combo.RECORD !in short, short)
         assertFalse("R72 combo" in PassedArmsTalk.armWords(r72))
         assertFalse("R72 combo" in PassedArmsTalk.armWords(arm.copy(r72Combo = true)), "never on another arm")
+    }
+
+    // ---- 11 Dec 2026: "AI picks, small target (R250)" ([com.optionslab.engine.orb.AiSelArm]) ---------------------------------
+
+    private val ai = PassedArmsTalk.Arm(com.optionslab.engine.orb.AiSelArm.SOURCE, true, listOf("NIFTY26DEC25050CE 65 @ 100.00 → 110.00 (target) · +₹610"),
+        4, 1_250.0, 3, 0, 0.0, "Forward test: 4 of 40 paper trades, net ₹1,250 after charges, at twice the spread ₹900",
+        inputs = listOf("model read", "20 earlier sessions in", "NSE's participant file of 2026-12-10 read"))
+
+    @Test fun theAiArmIsAskedAboutByItsOwnNamesAndNeverByAnAction() {
+        for (q in listOf("how is the ai arm doing", "what did the AI picks arm do today", "how is r250 doing", "ai selector kaisa chal raha hai",
+            "how is the small target arm doing"))
+            assertEquals(PassedArmsTalk.Topic.AISEL, PassedArmsTalk.asked(q), q)
+        // A sentence with something to do is never read here (nothing is switched by a question), and his other topics stay theirs.
+        for (q in listOf("switch on the ai arm", "turn off r250", "start the ai picks arm", "buy what the ai arm picks", "enable ai selector"))
+            assertNull(PassedArmsTalk.asked(q), q)
+        assertNull(PassedArmsTalk.asked("are ai trades live"), "the AI-trades-go-live setting is not this arm")
+        assertEquals(PassedArmsTalk.Topic.DONCHIAN, PassedArmsTalk.asked("how is the donchian arm doing"))
+        assertEquals(PassedArmsTalk.Topic.SOLO2, PassedArmsTalk.asked("how is Solo 2.0 doing"))
+        assertEquals(PassedArmsTalk.Topic.ALL, PassedArmsTalk.asked("how are the passed arms doing"))
+    }
+
+    @Test fun theAiArmSaysWhatItIsItsRecordThatItIsAForwardTestAndHowItGoesLive() {
+        val a = com.optionslab.engine.orb.AiSelArm
+        val w = PassedArmsTalk.answer(PassedArmsTalk.Topic.AISEL, PassedArmsTalk.Facts(listOf(arm, ai), emptyList(), true,
+            exits = PassedArmsTalk.exitsWords(true, true)))
+        assertTrue(w.startsWith("${a.LABEL}: on (paper book; live through your live gates). ${a.PASSED}. ${a.WHAT}. "), w)
+        for (x in listOf(a.RULES, a.RECORD, a.LIVE_WORDS, PassedArms.SIGNAL_INDEX, PassedArms.ForwardBar.BAR, "paper / forward test",
+            "Today: NIFTY26DEC25050CE", "4 trades, 3 won, +₹1,250 after charges", "Forward test: 4 of 40",
+            "Its inputs today: model read; 20 earlier sessions in; NSE's participant file of 2026-12-10 read."))
+            assertTrue(x in w, "$x\n$w")
+        // Its own exits, never the 30-60-100 ladder's words; its own label, never the four's; no index reported apart; never Solo 2.0's words.
+        assertFalse("breakeven locked once" in w || "+5% locked once +25%" in w, w)
+        assertFalse(PassedArms.PASSED in w, w)
+        assertFalse(" apart: " in w, w)
+        assertFalse(Solo2.LABEL in w || Solo2.RECORD in w || Solo2.RETRAIN_TODO in w, w)
+        assertEquals(a.PASSED, PassedArmsTalk.passed(a.SOURCE))
+        for (s in listOf(DonchianArm.SOURCE, BreadthDonchianArm.SOURCE, OovArm.SOURCE, Solo2.SOURCE)) assertEquals(PassedArms.PASSED, PassedArmsTalk.passed(s))
+        // Off: it runs in shadow, said so; its switch unread: said so; its book unread: said so.
+        val off = PassedArmsTalk.armWords(ai.copy(on = false, todayLines = emptyList(), closed = 0, inputs = listOf("its model could not be read (the phone cannot compute atm_iv)")))
+        assertTrue(off.startsWith("${a.LABEL}: ${PassedArmsTalk.RECORD_ONLY_WORDS}. ${a.PASSED}. "), off)
+        assertTrue("No trade today." in off && "no closed trade yet. " in off && "its model could not be read" in off, off)
+        assertTrue(PassedArmsTalk.answer(PassedArmsTalk.Topic.AISEL, PassedArmsTalk.Facts(listOf(arm), emptyList(), true)).startsWith("I could not read ${a.LABEL}"))
+        // In "how are the passed arms doing" it is one of them, short: no rules, no record, still labelled and with today's inputs.
+        val all = PassedArmsTalk.answer(PassedArmsTalk.Topic.ALL, PassedArmsTalk.Facts(listOf(arm, ai), emptyList(), true))
+        assertTrue("${a.LABEL}: on" in all && a.PASSED in all && "Its inputs today: model read" in all, all)
+        assertFalse(a.RULES in all || a.RECORD in all || a.LIVE_WORDS in all, all)
+        // The other arms' words are as they were.
+        val d = PassedArmsTalk.armWords(arm)
+        assertTrue(PassedArms.PASSED in d && "; FINNIFTY apart: 1 trade, +₹1,200. " in d && "Its inputs today" !in d && a.LIVE_WORDS !in d, d)
+        assertFalse("Its inputs today" in PassedArmsTalk.armWords(arm.copy(inputs = listOf("x"))), "another arm never says the AI arm's inputs")
+    }
+
+    @Test fun theAiArmsSwitchOnInTheChangeLogSaysBossesAskAndThatLiveHasItsOwnSwitch() {
+        val a = com.optionslab.engine.orb.AiSelArm
+        assertEquals(AutoChange.CHOICE_AISEL, AutoChange.passedArmChoice(a.SOURCE))
+        val on = AutoChange.passedArmOn(a.SOURCE, a.LABEL, a.RESEARCH_ID)
+        assertEquals("paperarm:r250_ai_small", on.target)
+        assertEquals(AutoChange.Kind.PAPER_ARM_ON, on.kind); assertEquals(AutoChange.SWITCHED_OFF, on.from); assertEquals(AutoChange.ON, on.to)
+        assertTrue(on.reason.startsWith("your \"Add it to paper, and whenever i click live, it should go live\" (11 Dec): ${a.LABEL} passed its " +
+            "pre-registered research bar (${a.RESEARCH_ID})"), on.reason)
+        for (x in listOf("PAPER rule", "1 lot", "paper / forward test", "never carries over to live by itself", "its own Trade live switch", "starts off", "PIN"))
+            assertTrue(x in on.reason, x)
+        assertFalse("every research gate" in on.reason || "never live;" in on.reason, on.reason)
+        // Paper scope, Boss's own, undone in one tap with no PIN (its Undo switches the paper arm off: that only lowers risk).
+        assertEquals(AutoChange.Scope.PAPER, on.scope); assertTrue(AutoChange.bossOwn(on.kind)); assertFalse(AutoChange.undoNeedsPin(on))
+        val undo = AutoChange.inverse(on, "undone by you")
+        assertEquals(on.target, undo.target); assertEquals(AutoChange.SWITCHED_OFF, undo.to)
+        // The four's words are as they were.
+        assertTrue(AutoChange.passedArmOn(DonchianArm.SOURCE, "x", "R").reason.endsWith("1 lot, its own record, never live; it never carries over to live by itself"))
     }
 }

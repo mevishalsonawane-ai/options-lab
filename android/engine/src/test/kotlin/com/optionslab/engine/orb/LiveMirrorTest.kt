@@ -98,7 +98,9 @@ class LiveMirrorTest {
                 SweepRules.ARM.source, RangeFadeRules.ARM.source, HeroRules.ARM.source, HeroTicketRules.SOURCE, Ft3Rules.SOURCE, VixDivRules.SOURCE,
                 NightRules.SOURCE, LiveMirror.NTFY_ALERTS, com.optionslab.engine.signals.FlowRules.SOURCE, LiveMirror.SHADOW_PROMOTED, "mcx_ng_eve", "mcx_silverm_am", "mcx_trend12", "mcx_us_silver",
                 // 30 Oct (Boss: "Make them live s5 and csid startergies live too").
-                S5Trail.SOURCE, CisdNet.SOURCE))
+                S5Trail.SOURCE, CisdNet.SOURCE,
+                // 11 Dec 2026 (Boss: "Add it to paper, and whenever i click live, it should go live"): the R250 AI selector's arm.
+                AiSelArm.SOURCE))
             assertTrue(k in keys, k)
         assertEquals(keys.size, keys.toSet().size, "no key twice")
         // Jarvis's own free-form ideas stay on paper (CLAUDE.md): the news trades and the forge ideas are never mirrored.
@@ -127,8 +129,43 @@ class LiveMirrorTest {
         assertTrue(LiveMirror.on(LiveMirror.NTFY_ALERTS, mapOf(LiveMirror.NTFY_ALERTS to true)))
         assertTrue(LiveMirror.on(com.optionslab.engine.signals.FlowRules.SOURCE, emptyMap()))
         assertEquals(LiveMirror.FLOW, LiveMirror.spec(com.optionslab.engine.signals.FlowRules.SOURCE)!!.family)
-        assertEquals(listOf(LiveMirror.NTFY_ALERTS), LiveMirror.ARMS.filter { !it.defaultOn }.map { it.key }, "only ntfy alerts starts with Trade live off")
-        for (a in LiveMirror.ARMS.filter { it.key != LiveMirror.NTFY_ALERTS }) assertTrue(LiveMirror.on(a.key, emptyMap()), a.key)
+        // 11 Dec 2026 (research R250's arm, [AiSelArm]): a new arm's Trade live starts OFF too - only Boss's PIN switches it on.
+        assertEquals(setOf(LiveMirror.NTFY_ALERTS, AiSelArm.SOURCE), LiveMirror.ARMS.filter { !it.defaultOn }.map { it.key }.toSet(),
+            "only ntfy alerts and the R250 AI arm start with Trade live off")
+        for (a in LiveMirror.ARMS.filter { it.key != LiveMirror.NTFY_ALERTS && it.key != AiSelArm.SOURCE }) assertTrue(LiveMirror.on(a.key, emptyMap()), a.key)
+    }
+
+    /**
+     * 11 Dec 2026 (Boss: "Add it to paper, and whenever i click live, it should go live"): the R250 AI selector's arm has a live path
+     * like every passed arm - the same family (its paper book is the passed arms'), an SL at the same share of the price paid, intraday
+     * on NFO - but its own Trade live starts OFF and only Boss's saved "on" (his PIN, in the app) switches it on; it is never in shadow
+     * by default, never a safety or close-judged stop (its own -15% rests), and it buys exactly one lot whatever the lots setting.
+     */
+    @Test fun theAiSelectorsArmStartsWithTradeLiveOffAndBuysOneLot() {
+        val a = LiveMirror.spec(AiSelArm.SOURCE)!!
+        assertEquals(AiSelArm.LABEL, a.label)
+        assertEquals(LiveMirror.PASSED, a.family)
+        assertEquals(Scale.PCT, a.scale); assertEquals(LiveMirror.Rest.SL, a.rest); assertEquals("NFO", a.exchange); assertEquals("MIS", a.product)
+        assertFalse(a.defaultOn); assertFalse(a.safety); assertFalse(a.closeStop); assertFalse(a.bossLots); assertTrue(a.oneLot)
+        assertFalse(LiveMirror.on(AiSelArm.SOURCE, emptyMap()), "off until Boss switches it on")
+        assertFalse(LiveMirror.on(AiSelArm.SOURCE, mapOf(AiSelArm.SOURCE to false)))
+        assertFalse(LiveMirror.on(AiSelArm.SOURCE, mapOf(DonchianArm.SOURCE to true)), "another arm's switch never switches it on")
+        assertTrue(LiveMirror.on(AiSelArm.SOURCE, mapOf(AiSelArm.SOURCE to true)))
+        assertFalse(LiveMirror.shadowOn(AiSelArm.SOURCE, emptyMap()))
+        // Every live gate refuses it like any arm: with its own switch off nothing goes, whatever else is on.
+        assertEquals("its \"Trade live\" switch is off", LiveMirror.refusal(LiveMirror.Gate(appLive = true, aiLive = true, armOn = LiveMirror.on(AiSelArm.SOURCE, emptyMap()))))
+        assertNull(LiveMirror.refusal(LiveMirror.Gate(appLive = true, aiLive = true, armOn = LiveMirror.on(AiSelArm.SOURCE, mapOf(AiSelArm.SOURCE to true)))))
+        // Its -15% stop on a paper fill of 200 rests at the same share of a live fill of 210 (178.5), on the tick.
+        assertEquals(178.5, LiveMirror.level(200.0, 200.0 * (1 - AiSelArm.EXITS.stop!!), 210.0, a.scale, 1, 0.05)!!, 1e-9)
+        // One lot whatever Boss's lots setting: 3 lots of 65 asked -> 65; one lot stays; under a lot or an unknown lot is left as it came.
+        assertEquals(195, LiveMirror.armLiveQty(1, 65, a, 3))
+        assertEquals(65, LiveMirror.oneLotQty(195, 65, a))
+        assertEquals(65, LiveMirror.oneLotQty(65, 65, a))
+        assertEquals(30, LiveMirror.oneLotQty(30, 65, a))
+        assertEquals(195, LiveMirror.oneLotQty(195, 0, a))
+        // Every other arm keeps Boss's lots.
+        assertEquals(195, LiveMirror.oneLotQty(195, 65, LiveMirror.spec(DonchianArm.SOURCE)!!))
+        assertEquals(listOf(AiSelArm.SOURCE), LiveMirror.ARMS.filter { it.oneLot }.map { it.key })
     }
 
     // ---- the gate -----------------------------------------------------------------------------------------------------------------

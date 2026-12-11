@@ -99,6 +99,8 @@ class ArmLiveTest : RobolectricTest() {
     @Test fun everyIntradayArmsLiveEntryBuysItsPaperLotsThenRestsItsStopAtZerodha() {
         runBlocking { ArmLive.setLive(LiveMirror.NTFY_ALERTS, true, pinConfirmed = true) }   // its switch starts off (Boss's own)
         runBlocking { ArmLive.setLive(com.optionslab.engine.signals.FlowRules.SOURCE, true, pinConfirmed = true) }   // 28 Oct: IraThinker's flow's too
+        // 11 Dec 2026: the R250 AI selector's arm starts with Trade live off too (a new arm: only Boss's PIN switches it on).
+        runBlocking { ArmLive.setLive(com.optionslab.engine.orb.AiSelArm.SOURCE, true, pinConfirmed = true) }
         SecurePrefs.putAll(mapOf("g.trades" to 0, "k.maxOrders" to 500))          // every arm once in one day: no day caps in this test
         // Solo (midday) stays in shadow (Jarvis's Solo, not proven): its own test below.
         val intraday = LiveMirror.ARMS.filter { it.exchange == "NFO" && it.product == "MIS" && it.key != LiveMirror.SOLO_MIDDAY }
@@ -924,10 +926,36 @@ class ArmLiveTest : RobolectricTest() {
         SecurePrefs.put(ArmLive.K_SHADOW, null); SecurePrefs.put(ArmLive.K_SWITCHES, null)
         runBlocking { ArmLive.refresh() }
         // 19 Nov 2026 (audit batch 2: ntfy's live gate): ntfy alerts alone starts with Trade live off (only its topic protects it).
-        for (a in LiveMirror.ARMS) { assertEquals(a.key, a.key == LiveMirror.SOLO_MIDDAY, view().shadowOn(a.key)); assertEquals(a.key, a.key != LiveMirror.NTFY_ALERTS, view().on(a.key)) }
+        // 11 Dec 2026: and the R250 AI selector's arm (a new arm: its Trade live is switched on only by Boss, with his PIN).
+        val startOff = setOf(LiveMirror.NTFY_ALERTS, com.optionslab.engine.orb.AiSelArm.SOURCE)
+        for (a in LiveMirror.ARMS) { assertEquals(a.key, a.key == LiveMirror.SOLO_MIDDAY, view().shadowOn(a.key)); assertEquals(a.key, a.key !in startOff, view().on(a.key)) }
+        // With its switch off its paper fill sends nothing; R51's (below) goes.
+        ArmLive.entered(ask(com.optionslab.engine.orb.AiSelArm.SOURCE, "fresh-ai"))
+        assertTrue("the AI arm's Trade live is off: nothing sent", kite.placed.isEmpty())
+        assertTrue(view().openReal.isEmpty())
         ArmLive.entered(ask(donchian, "fresh"))
         assertEquals("the entry and its stop", 2, kite.placed.size)
         assertEquals(1, view().openReal.size); assertEquals(0, view().openShadow.size)
+    }
+
+    /**
+     * 11 Dec 2026 (the R250 AI arm buys a pick only within 60 seconds of its bar's close): an entry that carries its own deadline
+     * ([ArmLive.Ask.deadline]) is never sent at or after it - refused and said, the paper trade stays - and goes as any entry inside
+     * it. An entry with no deadline (every other arm, every test above) is not touched.
+     */
+    @Test fun anEntryPastItsOwnDeadlineIsNeverSentAndOneInsideItGoes() {
+        val now = ArmLive.testNow!!.toLocalDateTime().withNano(0)
+        ArmLive.entered(ask(donchian, "late").copy(deadline = now.minusSeconds(1)))
+        assertTrue("past its deadline: nothing sent", kite.placed.isEmpty())
+        assertTrue(view().openReal.isEmpty())
+        assertTrue("${view().refused[donchian]}", view().refused[donchian].orEmpty().endsWith(ArmLive.LATE_COPY))
+        // At the deadline itself it is late too (the window's end is exclusive).
+        ArmLive.entered(ask(donchian, "edge").copy(deadline = now))
+        assertTrue(kite.placed.isEmpty())
+        // Inside it: sent with its stop, as always.
+        ArmLive.entered(ask(donchian, "intime").copy(deadline = now.plusSeconds(30)))
+        assertEquals("the entry and its stop", 2, kite.placed.size)
+        assertEquals(1, view().openReal.size)
     }
 
     /** 30 Oct (migration): an arm Boss put in live shadow himself keeps it after the default changed; a restart keeps it too. */
@@ -952,6 +980,8 @@ class ArmLiveTest : RobolectricTest() {
         val heard = java.util.Collections.synchronizedList(ArrayList<String>())
         ArmLive.testHeard = heard
         val arms = LiveMirror.ARMS.filter { it.key != LiveMirror.SOLO_MIDDAY }
+        // 11 Dec 2026: the R250 AI selector's arm starts with Trade live off: Boss's PIN turns it on here, so each of its gates is shown too.
+        runBlocking { ArmLive.setLive(com.optionslab.engine.orb.AiSelArm.SOURCE, true, pinConfirmed = true, log = false) }
         val gates = listOf<Pair<String, (Boolean) -> Unit>>(
             "Paper" to { off -> AutomationSupport.liveSettings(live = !off) },
             "AI trades go live" to { off -> IraNewsTrades.paperFirst = off },

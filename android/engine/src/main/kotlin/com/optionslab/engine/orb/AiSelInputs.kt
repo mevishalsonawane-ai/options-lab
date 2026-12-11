@@ -701,6 +701,12 @@ object AiSelInputs {
     private fun signed(mid: Double, of: (Row) -> Double): (Row) -> Double = { r -> r.side * (of(r) - mid) }
 
     /**
+     * 11 Dec 2026 ([AiSelArm]): whether [col] is an input the phone computes, so [frame] takes it; false for the option chain's inputs
+     * and any unknown name (a model asking for one cannot run on the phone).
+     */
+    fun computes(col: String): Boolean = runCatching { reader(col) }.isSuccess
+
+    /**
      * r250ref `day_frame(W, d, cols, k = 20, upto = d.upto)`: every proposal of the session decided by [DayIn.upto], sorted by its
      * minute, index name and proposer name, each with its inputs in the order of [cols] (the model's phone columns; a name that is
      * not one of them is an error - the 45 blank ones included: they are not passed). [library] is r237lib's `library` on an index's

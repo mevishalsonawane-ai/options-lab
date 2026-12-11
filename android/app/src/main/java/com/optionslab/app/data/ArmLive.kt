@@ -430,7 +430,21 @@ object ArmLive {
                    /** 1 Dec 2026 (Boss's exception): the paper trade entered with the R72 combo ([Pos.r72Combo]; only R72 ever sets it). */
                    val r72Combo: Boolean = false,
                    /** 1 Dec 2026: with [r72Combo], the lots its sizing chose (2 or 1; [com.optionslab.engine.orb.R72Combo.Size]). */
-                   val comboLots: Int = 1)
+                   val comboLots: Int = 1,
+                   /**
+                    * 11 Dec 2026 ([com.optionslab.engine.orb.AiSelArm]: a pick is bought only within 60 seconds of its bar's close; a fill a
+                    * minute late roughly halves the research's edge): the first moment the live order may no longer be sent - the end of the
+                    * paper entry's own fill window. The clock is read again when the entry starts and right before its order is written
+                    * down and sent; past it the live copy is refused and said, never sent late ([pastDeadline]). Null: no such limit (every
+                    * other arm, as before).
+                    */
+                   val deadline: LocalDateTime? = null)
+
+    /** 11 Dec 2026: [a]'s own deadline for the live order has passed ([Ask.deadline]; false when it has none). Memory only. */
+    private fun pastDeadline(a: Ask): Boolean = a.deadline?.let { !now().isBefore(it) } == true
+
+    /** 11 Dec 2026: why a live copy past its deadline is not sent ([pastDeadline]). */
+    internal const val LATE_COPY = "its fill window had passed (its entry is bought only inside it): not sent live late; the paper trade stays"
 
     /** The paper trade [ref]'s stop or lock is at [paperLevel] now: the live stop follows on the next look (memory only). */
     fun level(ref: String, paperLevel: Double?) {
@@ -1284,6 +1298,9 @@ object ArmLive {
             if (g.appLive) notMirrored(a, why)
             return@withLock
         }
+        // 11 Dec 2026 (the R250 AI arm's 60 seconds): an entry already past its own deadline is refused here, before Zerodha is read
+        // (after the gates, so a switch that is off is still the reason said); it is checked again right before the order goes.
+        if (pastDeadline(a)) { notMirrored(a, LATE_COPY); return@withLock }
         closedWhy(a.ref)?.let { notMirrored(a, "its paper trade is already closed ($it)"); return@withLock }
         // (19 Nov 2026, audit batch 2: one closed elsewhere before its live entry went is still closed - not mirrored, as before.)
         detachNotes[a.ref]?.let { notMirrored(a, "its paper trade is already closed (${it.second})"); return@withLock }
@@ -1308,6 +1325,11 @@ object ArmLive {
         if (qty <= 0) { notMirrored(a, "the paper trade is under one lot"); return@withLock }
         // (20 Nov 2026, Boss: "lots first, then strikes": on the cheaper strike, one lot - never more than their setting.)
         if (step != null) qty = minOf(qty, ins.lot)
+        // 11 Dec 2026 (research R250's arm, "AI picks, small target": 1 lot; [LiveMirror.Spec.oneLot]): exactly one lot, whatever the lots
+        // setting says - it only ever buys less than the setting. The free-cash fit below then has nothing to cut, and the funds check
+        // decides whether that one lot is affordable, as for every entry.
+        val oneLotCut = LiveMirror.oneLotQty(qty, ins.lot, spec) < qty
+        qty = LiveMirror.oneLotQty(qty, ins.lot, spec)
         // 1 Dec 2026 (Boss's exception, [com.optionslab.engine.orb.R52StepLock]: "make it only 1 lot"): an R52 copy of a paper trade that entered
         // with the step-lock exit buys exactly one lot, whatever the lots setting (never more than it); the free-cash fit below then has
         // nothing to cut, and the funds check decides whether that one lot is affordable, as for every entry.
@@ -1326,6 +1348,7 @@ object ArmLive {
         val r72Lots = a.comboLots.coerceIn(1, com.optionslab.engine.orb.R72Combo.MAX_LOTS)
         if (r72) qty = minOf(qty, ins.lot * r72Lots)
         var cut = LiveMirror.cutWords(lots, qty, ins.lot, s.armLiveLots) +
+            (if (oneLotCut) " · ${spec.label}: 1 lot (your lots setting ${s.armLiveLots})" else "") +
             (if (r52) " · ${com.optionslab.engine.orb.R52StepLock.LABEL}" + (if (r52Cut) ": 1 lot (your lots setting ${s.armLiveLots})" else "") else "") +
             (if (r51) " · ${com.optionslab.engine.orb.R51V3.LABEL}" + (if (r51Cut) ": 1 lot (your lots setting ${s.armLiveLots})" else "") else "") +
             // (1 Dec 2026: the R72 combo's lots, and why fewer were sent - the lots setting or the cheaper strike's one lot.)
@@ -1460,6 +1483,9 @@ object ArmLive {
         // told). (The entry path, never the tick path.) 19 Nov 2026 (second review): written on the book's own writer ([saveAsync]), so the
         // write never delays the order nor holds the other trades' looks; one that fails is said ([writeSeq]) and the entry goes as before
         // - never a new skip of a live entry.
+        // 11 Dec 2026 (the R250 AI arm's 60 seconds): the clock read once more right before the order is written down and sent - the
+        // reads and gates above took their time; past the entry's own deadline it is refused, never sent late. It only ever refuses.
+        if (pastDeadline(a)) { notMirrored(a, LATE_COPY); return@withLock }
         // (With the stop it would rest on the price now, so a restart that finds only the intent still has its level.)
         val intent = firstStop(spec, base).let { (lv, kind) -> base.copy(unconfirmed = true, stopTrigger = lv, stopKind = kind) }
         runCatching { lock.withLock { val b = book(); b.positions += intent; saveAsync(b) } }

@@ -28,6 +28,9 @@ class ArmAutoStopsTest {
             assertTrue(ArmAutoStops.covers(who), who)
         for (who in listOf("orb", "R52 Open outside value", "oov", "solo2", "Hero", "hero", "", "liquidity ", "s5trail", "FT3"))
             assertFalse(ArmAutoStops.covers(who), who)
+        // 11 Dec 2026: the R250 AI selector's arm is not one of the three - every automatic stop still acts on it.
+        for (who in listOf(com.optionslab.engine.orb.AiSelArm.SOURCE, com.optionslab.engine.orb.AiSelArm.LABEL)) assertFalse(ArmAutoStops.covers(who), who)
+        assertFalse(com.optionslab.engine.orb.AiSelArm.SOURCE in ArmAutoStops.SOURCES)
         // Review (19 Nov): by source only - a strategy of Boss's named like one of the arms is never taken for it.
         for (name in listOf(DonchianArm.LABEL, BreadthDonchianArm.LABEL, LiquidityRules.ARM.label) + LiquidityRules.BOOKS.map { it.label })
             assertFalse(ArmAutoStops.covers(name), name)

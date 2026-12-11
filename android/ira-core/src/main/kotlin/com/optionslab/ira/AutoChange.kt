@@ -730,7 +730,12 @@ object AutoChange {
      * words that asked for it (16 Oct: R72 Breadth Donchian's "Okay add it").
      */
     fun passedArmOn(source: String, label: String, research: String, choice: String = passedArmChoice(source)): Change = Change(Kind.PAPER_ARM_ON, PAPER_ARM + source, SWITCHED_OFF, ON,
-        "$choice: $label passed every research gate ($research), so under the PAPER rule it trades on paper at once - " +
+        // 11 Dec 2026 (the R250 AI selector's arm): its own words - it passed R250's pre-registered bar, and its live copy has its own
+        // switch, which starts off.
+        if (source == com.optionslab.engine.orb.AiSelArm.SOURCE) "$choice: $label passed its pre-registered research bar ($research), so under " +
+            "the PAPER rule it trades on paper at once - 1 lot, its own record, a paper / forward test; it never carries over to live by " +
+            "itself: its live copy trades only with its own Trade live switch on, which starts off (on takes your PIN)"
+        else "$choice: $label passed every research gate ($research), so under the PAPER rule it trades on paper at once - " +
             "1 lot, its own record, never live; it never carries over to live by itself",
         Evidence(0, 0.0, AgentLessons.Confidence.STRONG), Risk.RAISE, Scope.PAPER, what = "$label's switch (paper)")
 
@@ -756,7 +761,14 @@ object AutoChange {
      * 16 Oct (R72 review): whose choice switched the paper arm [source] on, in the change log's words - the update's switch-on and
      * Boss's own switch-on from its row alike, so R72's never reads as the 15 Oct "Both".
      */
-    fun passedArmChoice(source: String): String = if (source == com.optionslab.engine.orb.BreadthDonchianArm.SOURCE) CHOICE_BREADTH else CHOICE_BOTH
+    fun passedArmChoice(source: String): String = when (source) {
+        com.optionslab.engine.orb.BreadthDonchianArm.SOURCE -> CHOICE_BREADTH
+        com.optionslab.engine.orb.AiSelArm.SOURCE -> CHOICE_AISEL
+        else -> CHOICE_BOTH
+    }
+
+    /** 11 Dec 2026: the R250 AI selector's arm: Boss's ask (quoted as Boss wrote it). */
+    const val CHOICE_AISEL = "your \"Add it to paper, and whenever i click live, it should go live\" (11 Dec)"
 
     /**
      * The paper arm [source] ([label]) switched itself off on its forward-test bar, set in advance ([why]): "on → off" on paper,

@@ -5,6 +5,9 @@ import com.optionslab.app.security.Vault
 import com.optionslab.app.work.Notifier
 import com.optionslab.engine.Right
 import com.optionslab.engine.Upstox
+import com.optionslab.engine.orb.AiSelArm
+import com.optionslab.engine.orb.AiSelInputs
+import com.optionslab.engine.orb.AiSelModel
 import com.optionslab.engine.orb.Bar
 import com.optionslab.engine.orb.BreadthDonchianArm
 import com.optionslab.engine.orb.DonchianArm
@@ -52,7 +55,13 @@ import java.util.Locale
  *  - "R72 Breadth Donchian" ([BreadthDonchianArm], 16 Oct, Boss: "Okay add it"): Donchian's break taken only when at least 4 of
  *    the five indices break together, BESIDE R51 Donchian 20 (both run, compared on the same days: [comparison]); it reads the
  *    same five 5-minute series Donchian builds (no extra read), its trades in its own rows with Donchian's exits.
- * Every row, notice and answer says [PassedArms.PASSED].
+ *  - "AI picks, small target (R250)" ([AiSelArm], 11 Dec 2026, Boss: "Add it to paper, and whenever i click live, it should go live"):
+ *    research R250's small-target AI selector - at each 5-minute bar close a frozen tree model scores the proposals of 16 simple
+ *    proposers on the five indices and the arm buys the best it takes (never a Donchian one): 1-ITM, 1 lot, only within 60 seconds of
+ *    the bar's close; -15% / +10% / 30 minutes; one open trade per index, at most 3 entries a day. An ARM like the others (its own
+ *    rows in this book, its own exits and nothing of R51's: no ladder, filter, picker or exception), never one of Jarvis's own
+ *    trades. Its inputs are read off the order and tick paths ([prefetchAi], the pass's own reads); see the section near [aiStart].
+ * Every row, notice and answer says [PassedArms.PASSED] (the AI arm its own line, [AiSelArm.PASSED]).
  *
  * 19 Oct (Boss: "Yes, keep only breadth donchain"): each arm is ON, RECORD ONLY or OFF ([Mode]). Record only: its signals are
  * decided exactly as when on, but nothing is bought - each becomes a would-be trade ([SHADOW_OFF]) closed by its own exits, never
@@ -114,18 +123,30 @@ object PassedArmsHost {
     /** [p]'s own stop on the premium at its entry (-15% and the like); null for S1 (its stop is on the index). */
     private fun premiumStop(p: Pos): Double? = if (p.setup == Solo2.Setup.S1.key) null else exitsOf(p).stop?.let { p.entry * (1 - it) }
 
-    /** 16 Oct: R72 Breadth Donchian last (each arm's notice numbers go by its place here, so the first three keep theirs). */
-    val SOURCES = listOf(DonchianArm.SOURCE, OovArm.SOURCE, Solo2.SOURCE, BreadthDonchianArm.SOURCE)
+    /**
+     * 16 Oct: R72 Breadth Donchian after the first three (each arm's notice numbers go by its place here, so the first three keep theirs).
+     * 11 Dec 2026: the R250 AI selector's arm last ([AiSelArm]; its notices have their own numbers, [notice]).
+     */
+    val SOURCES = listOf(DonchianArm.SOURCE, OovArm.SOURCE, Solo2.SOURCE, BreadthDonchianArm.SOURCE, AiSelArm.SOURCE)
     /** The arms the 15 Oct update switched on (R72's has its own switch-on, [BREADTH_ON]). */
     private val FIRST_THREE = listOf(DonchianArm.SOURCE, OovArm.SOURCE, Solo2.SOURCE)
+    // (11 Dec 2026: the AI arm named in each - it never falls through to Solo 2.0's words, indices or record.)
     fun label(source: String): String = when (source) { DonchianArm.SOURCE -> DonchianArm.LABEL; OovArm.SOURCE -> OovArm.LABEL
-        BreadthDonchianArm.SOURCE -> BreadthDonchianArm.LABEL; else -> Solo2.LABEL }
+        BreadthDonchianArm.SOURCE -> BreadthDonchianArm.LABEL; AiSelArm.SOURCE -> AiSelArm.LABEL; else -> Solo2.LABEL }
     fun research(source: String): String = when (source) { DonchianArm.SOURCE -> DonchianArm.RESEARCH_ID; OovArm.SOURCE -> OovArm.RESEARCH_ID
-        BreadthDonchianArm.SOURCE -> BreadthDonchianArm.RESEARCH_ID; else -> Solo2.RESEARCH_ID }
+        BreadthDonchianArm.SOURCE -> BreadthDonchianArm.RESEARCH_ID; AiSelArm.SOURCE -> AiSelArm.RESEARCH_ID; else -> Solo2.RESEARCH_ID }
     fun underlyings(source: String): List<String> = when (source) { DonchianArm.SOURCE -> DonchianArm.UNDERLYINGS; OovArm.SOURCE -> OovArm.UNDERLYINGS
-        BreadthDonchianArm.SOURCE -> BreadthDonchianArm.UNDERLYINGS; else -> Solo2.UNDERLYINGS }
+        BreadthDonchianArm.SOURCE -> BreadthDonchianArm.UNDERLYINGS; AiSelArm.SOURCE -> AiSelArm.UNDERLYINGS; else -> Solo2.UNDERLYINGS }
+    /** The index the research said to report apart; "" for the AI arm (R250 singled out none: nothing is shown apart). */
     fun apart(source: String): String = when (source) { DonchianArm.SOURCE -> DonchianArm.REPORT_APART; OovArm.SOURCE -> OovArm.REPORT_APART
-        BreadthDonchianArm.SOURCE -> BreadthDonchianArm.REPORT_APART; else -> Solo2.REPORT_APART }
+        BreadthDonchianArm.SOURCE -> BreadthDonchianArm.REPORT_APART; AiSelArm.SOURCE -> ""; else -> Solo2.REPORT_APART }
+    /** What every notice and answer of [source] says first: [PassedArms.PASSED], or the AI arm's own line ([AiSelArm.PASSED]). */
+    fun passed(source: String): String = com.optionslab.ira.PassedArmsTalk.passed(source)
+    /**
+     * 11 Dec 2026: whether a new trade of [arm] may enter with the book's premium ladders (R64's 30-60-100 lock, R66's L25): every arm
+     * but the AI arm, whose exits are R250's own alone (-15% / +10% / 30 minutes).
+     */
+    private fun ladders(arm: String): Boolean = arm != AiSelArm.SOURCE
     private val ALL_INDICES = listOf("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "SENSEX")
 
     /** The one-time switch-on of 15 Oct (the PAPER rule, Boss's "Both"); in [Book.migrated] once done, never again. */
@@ -165,6 +186,16 @@ object PassedArmsHost {
      * or off (shadow: would-be trades, nothing bought).
      */
     internal const val RECORD_ON_1030 = "record_only_on_2026-10-30"
+
+    /**
+     * 11 Dec 2026 (Boss: "Add it to paper, and whenever i click live, it should go live"; research R250 passed its pre-registered bar, so
+     * CLAUDE.md's PAPER rule lets it act on a paper arm): "AI picks, small target (R250)" switched ON once, on paper ([AiSelArm]); logged
+     * in the change timeline as Boss's choice (one tap undoes it: off). After that only Boss switches it. Its own Trade live switch is
+     * NOT touched: it starts off, and only Boss's PIN switches it on.
+     */
+    internal const val AISEL_ON = "aisel_r250_on_2026-12-11"
+    private val AISEL_CHOICE = com.optionslab.ira.AutoChange.passedArmChoice(AiSelArm.SOURCE)
+    private val AISEL_NOTE = "the 11 Dec update (your ask). ${AiSelArm.WHAT}. ${AiSelArm.LIVE_WORDS}"
 
     /** An arm's switch: on (paper trades), record only (would-be trades, nothing bought), or off (19 Oct). */
     enum class Mode { ON, RECORD, OFF }
@@ -317,6 +348,11 @@ object PassedArmsHost {
          * and risk rules count 1-lot trades), labelled with these lots. Null: not a combo trade (persisted).
          */
         val cl: Int? = null,
+        /**
+         * 11 Dec 2026 ([AiSelArm] only): the trade was entered on its index's own expiry day, so its square-off is the research's 15:05
+         * ([AiSelArm.exits]; the option itself is the next expiry's, R51's choice). Persisted: a trade keeps the exits it entered with.
+         */
+        val e05: Boolean = false,
     ) {
         val open: Boolean get() = exit == null
         val day: LocalDate get() = entryTime.toLocalDate()
@@ -410,6 +446,12 @@ object PassedArmsHost {
         var comboLots: Int? = null
 
         /**
+         * 11 Dec 2026 (the AI arm): the end of the fill window of the pick being bought right now ([aisel] sets it around its [buy]; null
+         * otherwise) - its live copy is refused past it ([ArmLive.Ask.deadline]), as the paper buy is. Memory only, the entries' worker.
+         */
+        var aiDeadline: LocalDateTime? = null
+
+        /**
          * [source]'s entries run this pass. 30 Oct (Boss: "If i switch any arm off, it should be always run in shadow and record
          * only"): every arm runs - an arm that is on buys, one that is off keeps each signal as a would-be trade (nothing bought).
          */
@@ -454,6 +496,13 @@ object PassedArmsHost {
         val staleShadowToday: Int = 0,
         /** 19 Nov 2026 (audit batch 2, B2-B): the book has been read (its switches are known; the card says "reading" before). */
         val loaded: Boolean = false,
+        /**
+         * 11 Dec 2026 ([AiSelArm]): the AI arm's inputs today in words - its model, its 20 earlier sessions, NSE's participant file
+         * (its dialog, Jarvis, the diagnostics); empty before its first look.
+         */
+        val aiInputs: List<String> = emptyList(),
+        /** 11 Dec 2026: why the AI arm takes no entry now (its model unreadable, its history short or stale); null: nothing stops it. */
+        val aiBlocked: String? = null,
     ) {
         fun on(source: String): Boolean = armed[source] == true
         /**
@@ -500,6 +549,22 @@ object PassedArmsHost {
     private const val CLOSED_KEPT = 1500
     /** Its own notices: 8100.. (buys 8100-8119, switch-offs 8120-8123, sells 8140-8159, taken back 8160-8179); no other part of the app uses 81xx. */
     private const val NOTICE = 8100
+    private const val N_BUY = 0
+    private const val N_OFF = 20
+    private const val N_SELL = 40
+    private const val N_BACK = 60
+
+    /**
+     * The notice number of [arm]'s notice of [kind] ([N_BUY], [N_OFF], [N_SELL], [N_BACK]) on the index [u]: the first four arms' as
+     * before, by their place in [SOURCES]. 11 Dec 2026: the fifth arm (the AI arm) has numbers of its own - buys 8180-8184, sells
+     * 8185-8189, taken back 8190-8194, its switch-off 8199 - since a fifth place would run into the next kind's (a buy's notice would
+     * replace a switch-off's).
+     */
+    internal fun notice(kind: Int, arm: String, u: String? = null): Int {
+        val i = if (u == null) 0 else ALL_INDICES.indexOf(u).coerceAtLeast(0)
+        if (arm == AiSelArm.SOURCE) return NOTICE + 80 + when (kind) { N_BUY -> i; N_SELL -> 5 + i; N_BACK -> 10 + i; else -> 19 }
+        return NOTICE + kind + if (kind == N_OFF) SOURCES.indexOf(arm) else SOURCES.indexOf(arm) * 5 + i
+    }
 
     private fun ready() = ::file.isInitialized
 
@@ -711,6 +776,22 @@ object PassedArmsHost {
             }
             save(b)
         }
+        // 11 Dec 2026 (Boss: "Add it to paper, and whenever i click live, it should go live"): research R250's small-target AI selector
+        // passed its pre-registered bar on paper data, so under the PAPER rule it trades on paper at once: on once, logged in the change
+        // timeline as Boss's choice (one tap undoes it: off), shown with what it is and how it goes live. Same care as above: never on an
+        // unreadable book (Boss's choices unknown), never in Gold; after this only Boss switches it (and its forward bar, which only
+        // switches it off). Its own Trade live switch is never touched here: it starts off ([com.optionslab.engine.orb.LiveMirror]).
+        if (AISEL_ON !in b.migrated) {
+            b.migrated += AISEL_ON
+            val s = AiSelArm.SOURCE
+            if (!unreadable && !testNoAutoOn && !com.optionslab.app.BuildConfig.GOLD && b.armed[s] != true) {
+                b.armed[s] = true
+                note(b, "${label(s)} switched ON by the 11 Dec update, your ask (\"Add it to paper, and whenever i click live, it should go live\"): " +
+                    "${AiSelArm.PASSED} (${research(s)}). ${AiSelArm.WHAT}. ${AiSelArm.LIVE_WORDS}")
+                runCatching { com.optionslab.app.ira.Autopilot.logPassedArmOn(s, label(s), research(s), AISEL_CHOICE, AISEL_NOTE) }
+            }
+            save(b)
+        }
         return b
     }
 
@@ -725,7 +806,7 @@ object PassedArmsHost {
             if (p.has("w20")) p.getBoolean("w20") else null, p.optBoolean("step500", false),
                 p.optInt("lot500", 0).takeIf { it > 0 }, p.optBoolean("stepLock", false), p.optBoolean("copied", false),
             wb = p.optString("wb").ifEmpty { null }, s52 = p.optBoolean("r52StepLock", false), s51 = p.optBoolean("r51V3", false),
-            c72 = p.optBoolean("r72Combo", false), cl = p.optInt("comboLots", 0).takeIf { it > 0 })
+            c72 = p.optBoolean("r72Combo", false), cl = p.optInt("comboLots", 0).takeIf { it > 0 }, e05 = p.optBoolean("aiExpiryDay", false))
     }
 
     private fun writePos(p: Pos): JSONObject = JSONObject().put("arm", p.arm).put("index", p.index).put("symbol", p.symbol).put("right", p.right)
@@ -752,6 +833,7 @@ object PassedArmsHost {
             if (p.s51) put("r51V3", true)
             if (p.c72) put("r72Combo", true)
             p.cl?.let { put("comboLots", it) }
+            if (p.e05) put("aiExpiryDay", true)
         }
 
     private val written = Vault.LastWrite()
@@ -846,7 +928,8 @@ object PassedArmsHost {
             model != null, b.base.toMap(), soloBase(b), b.lockOn, b.l25On, b.stOn, b.breadthSince, stUnjudgedOn(b.status, today), b.recordOnly.toSet(),
             wideOn = b.wideOn, np5On = b.np5On, pickOn = b.pickOn, w20On = b.w20On, refusalLiveOn = b.refusalLiveOn,
             refusalShadowToday = b.log.count { it.startsWith(today.toString()) && REFUSAL_MARK in it }, staleOn = b.staleOn,
-            staleShadowToday = b.log.count { it.startsWith(today.toString()) && STALE_MARK in it }, loaded = true)
+            staleShadowToday = b.log.count { it.startsWith(today.toString()) && STALE_MARK in it }, loaded = true,
+            aiInputs = runCatching { aiInputsWords(today) }.getOrDefault(emptyList()), aiBlocked = runCatching { aiBlockedWhy(today) }.getOrNull())
         // 16 Oct: each open trade's own exits for the position popup's "Exits" line (memory only).
         runCatching { com.optionslab.ira.ArmExits.set("passed", b.positions.filter { it.open && it.shadow == null }.map { exitsOf(it, b.locks[lockKey(it)]) }) }
     }
@@ -983,7 +1066,7 @@ object PassedArmsHost {
                 else com.optionslab.app.ira.Autopilot.passedArmSwitchedByBoss(source, label(source), research(source), mode == Mode.ON, modeChange(was))
             }
             when (mode) {
-                Mode.ON -> "${label(source)} on: paper, and live through your live gates. ${PassedArms.PASSED}."
+                Mode.ON -> "${label(source)} on: paper, and live through your live gates. ${passed(source)}."
                 Mode.RECORD, Mode.OFF -> "${label(source)} off: it runs in shadow (would-be trades, nothing bought)."
             }
         }
@@ -1229,7 +1312,8 @@ object PassedArmsHost {
         // 22 Oct (the uploaded file cut each line at 300 characters: R72, R52 and Solo 2.0 never reached it): R72, the primary
         // arm, first; each arm's line, then each index's status and R72's comparison on lines of their own (the upload splits
         // this text at its line breaks).
-        return (listOf(BreadthDonchianArm.SOURCE) + SOURCES.filter { it != BreadthDonchianArm.SOURCE }).joinToString("\n") { s ->
+        // (11 Dec 2026: the AI arm's line second, with its own label in it - the closing label below is the four's, on the last line.)
+        return (listOf(BreadthDonchianArm.SOURCE, AiSelArm.SOURCE) + SOURCES.filter { it != BreadthDonchianArm.SOURCE && it != AiSelArm.SOURCE }).joinToString("\n") { s ->
             val c = v.closedOf(s)
             val ap = c.filter { it.index == apart(s) }
             val wb = v.wouldBeOf(s)
@@ -1238,11 +1322,14 @@ object PassedArmsHost {
                 "${c.size} closed ${m(c.sumOf { it.net ?: 0.0 })} after charges · " +
                 // 19 Oct: the would-be trades (nothing bought) counted apart within that record.
                 (if (wb.isNotEmpty()) "of them ${wb.size} would-be ${m(wb.sumOf { it.net ?: 0.0 })} · " else "") +
-                "${apart(s)} ${ap.size} ${m(ap.sumOf { it.net ?: 0.0 })} · " +
-                rupees(v.forwardLine(s)) + " · 30-60-100 lock ${if (v.lockOn) "on" else "off"} for new trades, ${c.count { it.lock }} closed on it " +
+                // (11 Dec 2026: the AI arm has no index reported apart, and never the ladders - its own exits alone - but its inputs today.)
+                (if (apart(s).isEmpty()) "" else "${apart(s)} ${ap.size} ${m(ap.sumOf { it.net ?: 0.0 })} · ") +
+                rupees(v.forwardLine(s)) + (if (!ladders(s)) " · its own exits only (stop −15%, target +10%, 30 minutes; no ladder) · " +
+                    (v.aiInputs.takeIf { it.isNotEmpty() }?.joinToString("; ") ?: "its inputs are not read yet") + " · ${AiSelArm.PASSED}"
+                    else " · 30-60-100 lock ${if (v.lockOn) "on" else "off"} for new trades, ${c.count { it.lock }} closed on it " +
                     "${m(c.filter { it.lock }.sumOf { it.net ?: 0.0 })}, ${c.count { !it.lock }} on the research exits ${m(c.filter { !it.lock }.sumOf { it.net ?: 0.0 })}" +
                     " · L25 +5% once +25% ${if (v.l25On && v.lockOn) "on" else if (v.l25On) "on (acts only with the lock, which is off)" else "off"} for new trades, " +
-                    "${c.count { it.l25 }} closed on it ${m(c.filter { it.l25 }.sumOf { it.net ?: 0.0 })}" + (if (s == DonchianArm.SOURCE) " · Supertrend filter (R73 T7) ${if (v.stOn) "on" else "off"} for new breaks, " +
+                    "${c.count { it.l25 }} closed on it ${m(c.filter { it.l25 }.sumOf { it.net ?: 0.0 })}") + (if (s == DonchianArm.SOURCE) " · Supertrend filter (R73 T7) ${if (v.stOn) "on" else "off"} for new breaks, " +
                         "${v.stUnjudged} not judged today, " +
                         "${c.count { it.st }} closed on it ${m(c.filter { it.st }.sumOf { it.net ?: 0.0 })}, ${c.count { !it.st }} on the plain rules ${m(c.filter { !it.st }.sumOf { it.net ?: 0.0 })}" else "") +
                     (if (s == Solo2.SOURCE) " · model ${if (v.modelLoaded) "loaded" else modelFailed ?: "not loaded yet"}" else "") +
@@ -2050,6 +2137,10 @@ object PassedArmsHost {
         runCatching { prefetch(now) }
         // 6 Nov: R151's R72 picker reads its own history only while it is on (a shadow log; background, never waited for).
         if (_view.value.pickOn || _view.value.w20On) runCatching { prefetchPicker(now) }
+        // 11 Dec 2026 (the AI arm): its model and its own 20 sessions are read in the background, never waited for (the exits below
+        // run first, as always); until they are in it takes no entry and says why.
+        runCatching { loadAiModel() }
+        runCatching { prefetchAi(now) }
         lock.withLock {
             val b = book()
             var changed = runCatching { exits(b, now) }.getOrElse { note(b, "exit check failed: ${it.javaClass.simpleName}"); true }
@@ -2082,6 +2173,10 @@ object PassedArmsHost {
             runCatching { prewarm(work, now, reads) }
             val st0 = HashMap<String, String>(work.status)
             var changed = false
+            // 11 Dec 2026 (the AI arm, [AiSelArm]): its bar's inputs are checked and its model's scoring started now, on a worker of its
+            // own, so it runs while the other arms take their entries - none of them waits for it - and its picks are bought last
+            // ([aisel]). (After [st0]: its status lines are merged back as every arm's.)
+            val ai = runCatching { aiStart(work, now, reads) }.getOrElse { work.status["${AiSelArm.SOURCE}|error"] = it.javaClass.simpleName; changed = true; null }
             // 22 Oct (Boss: "No breadth donchain ran today, which is our primary arm right now"): R72 Breadth Donchian decides FIRST.
             // It decided last, so at 09:21:24 R52 had already bought its puts in the same pass, the same-direction cap (2 a side)
             // was full, and R72's three puts were kept as would-be trades - its FINNIFTY put held by R52. Now the primary arm takes
@@ -2098,6 +2193,8 @@ object PassedArmsHost {
             if (!r72First && work.active(BreadthDonchianArm.SOURCE)) changed = runCatching { breadth(work, now, reads) }.getOrElse { work.status["${BreadthDonchianArm.SOURCE}|error"] = it.javaClass.simpleName; true } || changed
             // R72 has decided its breaks (bought, refused or let go): the place is no longer kept for them.
             runCatching { noteR72Due(work, now, reads) }
+            // 11 Dec 2026: the AI arm's picks of the bar that just closed, after every other arm's entries (60 seconds from the close).
+            if (ai != null) changed = runCatching { aisel(work, ai) }.getOrElse { work.status["${AiSelArm.SOURCE}|error"] = it.javaClass.simpleName; true } || changed
             // 6 Nov: R151's R72 picker logs R72's breaks AFTER every arm's entries (one line per bar; its skips were already made in
             // [breaks], from the same kept scores); each trade gets its score when the pass is merged ([patchPicks]).
             if (work.active(BreadthDonchianArm.SOURCE)) changed = runCatching {
@@ -2107,7 +2204,8 @@ object PassedArmsHost {
             if (work.active(DonchianArm.SOURCE)) changed = runCatching { labelW20(work, now.toLocalDate(), reads) }.getOrDefault(false) || changed
             // 26 Oct (R105 lead 3): a bar this check could not settle (a break due and not decided, or an index's bar not whole
             // yet) is looked at again 10 s on, inside its fill window, not on the next full pass up to a minute later.
-            runCatching { planRetry(now, retryEnds(work, now, reads)) }
+            // (11 Dec 2026: and the AI arm's bar, while it waits for a late minute or a price inside its 60 seconds.)
+            runCatching { planRetry(now, retryEnds(work, now, reads) + aiRetryEnds(now)) }
             if (!changed) return
             lock.withLock {
                 // 26 Oct: an erase since the copy was taken ([wipe]): what this pass worked on is not merged into the new book.
@@ -2330,7 +2428,7 @@ object PassedArmsHost {
             b.paused[s] = why
             note(b, "${label(s)} switched itself off on its forward-test bar: $why (paper; switching it back on is Boss's choice)")
             runCatching { com.optionslab.app.ira.Autopilot.logPassedArmOff(s, label(s), why) }
-            runCatching { Notifier.post(app, NOTICE + 20 + SOURCES.indexOf(s), Notifier.SELL, "${label(s)} switched itself off · Paper",
+            runCatching { Notifier.post(app, notice(N_OFF, s), Notifier.SELL, "${label(s)} switched itself off · Paper",
                 "Its forward-test bar, set in advance: $why. What it holds closes by its own exits. Switching it back on is your choice.", "almanac") }
             changed = true
         }
@@ -2385,6 +2483,8 @@ object PassedArmsHost {
                             skipKind: String = SHADOW_PICK): Pair<Pos?, String> {
         val today = now.toLocalDate()
         val right = if (side > 0) Right.CE else Right.PE
+        // (11 Dec 2026: the AI arm's too - R51's own choice ([AiSelArm.expiry]). It alone of these arms trades on its index's expiry day:
+        // there it buys the next expiry, never the contract expiring that day, as its R250 entry says - the lower-risk side.)
         val expiry = OrbRules.expiryAfter(today, listed(u).map { it.expiry }.distinct()) ?: return null to "no $u expiry after today is listed"
         if (runCatching { AppSettings.load().guardKill }.getOrDefault(true)) return null to "refused: the kill switch is on"
         if (stoppedToday()) return null to "refused: the bot is stopped for today"
@@ -2440,7 +2540,7 @@ object PassedArmsHost {
         if (!b.refusalLiveOn) { refusalShadow(b, arm, c.symbol, "no fresh paper price"); return null }
         val px = runCatching { ArmLive.liveLast(c) }.getOrNull() ?: return null
         val p = wouldBe(b, arm, u, c, right, px, now, setup, idx, atr, keys, breadth, SHADOW_NOPRICE, because, copied = true)
-        askLive(arm, c, p, keys)
+        askLive(arm, c, p, keys, aiDeadlineOf(b, arm))
         return p
     }
 
@@ -2487,7 +2587,7 @@ object PassedArmsHost {
         if (held != null) {
             val p = wouldBe(b, arm, u, c, right, q?.ask?.takeIf { it > 0 } ?: ref, now, setup, idx, atr, keys, breadth, SHADOW_HELD,
                 "${c.symbol} is held by ${label(held.arm)}", copied = liveCopy)
-            if (liveCopy) askLive(arm, c, p, keys) else if (canLive) refusalShadow(b, arm, c.symbol, "held on paper by ${label(held.arm)}")
+            if (liveCopy) askLive(arm, c, p, keys, aiDeadlineOf(b, arm)) else if (canLive) refusalShadow(b, arm, c.symbol, "held on paper by ${label(held.arm)}")
             return BuyStep(p, "would-be", true)
         }
         if (twin != null) {
@@ -2518,7 +2618,7 @@ object PassedArmsHost {
             if (liveCopy) {
                 val p = wouldBe(b, arm, u, c, right, q?.ask?.takeIf { it > 0 } ?: ref, now, setup, idx, atr, keys, breadth, SHADOW_GUARD,
                     "refused by the paper account guard: " + refusals.joinToString(" "), copied = true)
-                askLive(arm, c, p, keys)
+                askLive(arm, c, p, keys, aiDeadlineOf(b, arm))
                 return BuyStep(p, "would-be", true)
             }
             if (canLive) refusalShadow(b, arm, c.symbol, "refused by the paper account guard")
@@ -2546,8 +2646,9 @@ object PassedArmsHost {
                 null
             } else {
                 val charges = Paper.state.trades.filter { it.orderId == r.orderId }.sumOf { it.charges.toDouble() }
-                val pos = Pos(arm, u, c.symbol, right.name, fill.quantity, fill.price, now, r.orderId, setup, ref, idx, atr, charges = charges, lock = b.lockOn && !s52 && !s51 && !c72,
-                    l25 = b.lockOn && b.l25On && !s52 && !s51 && !c72, breadth = breadth, st = arm == DonchianArm.SOURCE && b.stOn,
+                val pos = Pos(arm, u, c.symbol, right.name, fill.quantity, fill.price, now, r.orderId, setup, ref, idx, atr, charges = charges, lock = b.lockOn && !s52 && !s51 && !c72 && ladders(arm),
+                    l25 = b.lockOn && b.l25On && !s52 && !s51 && !c72 && ladders(arm), breadth = breadth, st = arm == DonchianArm.SOURCE && b.stOn,
+                    e05 = aiExpiryDay(arm, u, now.toLocalDate()),
                     np5 = arm == OovArm.SOURCE && b.np5On && !np5LiveCopy && !s52, fx = StepTrailExits.forEntry(arm) && !s51 && !c72, lot = c.lotSize.takeIf { it > 0 }, s52 = s52,
                     s51 = s51, c72 = c72, cl = if (c72) b.comboLots else null)
                     // 16 Nov: a new trade with the rule takes its fourth version (the step lock) too while that is on (Bot settings).
@@ -2567,7 +2668,9 @@ object PassedArmsHost {
                 // trades on, its own "Trade live" on and every guard clear (memory only here; the order goes on a worker).
                 // 15 Nov: [Pos.fx] goes with it - the live trade takes its own breakeven rule on ITS fill, lots and best price.
                 runCatching { ArmLive.entered(ArmLive.Ask(arm, mirrorRef(pos), c, 1, pos.qty, pos.entry, stop = premiumStop(pos), fixed = pos.fx, lock = pos.fx && pos.sl,
-                    wick = WickAbsorptionGate.absorbed(keys), stepLock = pos.s52, r51V3 = pos.s51, r72Combo = pos.c72, comboLots = pos.cl ?: 1)) }
+                    wick = WickAbsorptionGate.absorbed(keys), stepLock = pos.s52, r51V3 = pos.s51, r72Combo = pos.c72, comboLots = pos.cl ?: 1,
+                    // (11 Dec 2026: the AI arm's copy only inside its pick's 60 seconds.)
+                    deadline = aiDeadlineOf(b, arm))) }
                 // 22 Oct: the time machine's reality check (shadow only; background): the arm's premium stop and target, out by its square-off.
                 runCatching {
                     val x = exitsOf(pos)
@@ -2579,9 +2682,9 @@ object PassedArmsHost {
                 pos
             }
         } finally { inFlight -= c.symbol }) ?: return BuyStep(null, why, false, noPrice = true)   // (19 Nov 2026, audit batch 2: not filled on paper: [liveNoPrice])
-        runCatching { Notifier.post(app, NOTICE + SOURCES.indexOf(arm) * 5 + ALL_INDICES.indexOf(u).coerceAtLeast(0), Notifier.BUY,
+        runCatching { Notifier.post(app, notice(N_BUY, arm, u), Notifier.BUY,
             "${label(arm)} bought ${c.symbol} · Paper",
-            "Bought %d @ %s. %s. %s.".format(Locale.ENGLISH, p.qty, px(p.entry), exitWords(p), PassedArms.PASSED), "almanac") }
+            "Bought %d @ %s. %s. %s.".format(Locale.ENGLISH, p.qty, px(p.entry), exitWords(p), passed(arm)), "almanac") }
         note(b, "${label(arm)} bought ${c.symbol} ${p.qty} @ ${px(p.entry)} · paper" + (setup?.let { " ($it)" } ?: ""))
         if (np5LiveCopy) note(b, "${label(arm)}: ${c.symbol} keeps its plain exits - it may be copied live, so the 09:25 no-progress exit " +
             "is only logged for it (live in shadow)")
@@ -2658,8 +2761,8 @@ object PassedArmsHost {
         // (1 Dec 2026: the same for the R72 combo - only a would-be with a real live copy, of a break [breaks] sized ([Book.comboLots]): its
         // gate's refusals and the picker's skips keep R72's OWN exits, as R202's walk that R211 priced held them.)
         val c72 = R72Combo.covers(arm) && b.comboOn && copied && b.comboLots != null
-        val pos = Pos(arm, u, c.symbol, right.name, c.lotSize, ref, now, null, setup, ref, idx, atr, lock = b.lockOn && !s52 && !s51 && !c72,
-            l25 = b.lockOn && b.l25On && !s52 && !s51 && !c72,
+        val pos = Pos(arm, u, c.symbol, right.name, c.lotSize, ref, now, null, setup, ref, idx, atr, lock = b.lockOn && !s52 && !s51 && !c72 && ladders(arm),
+            l25 = b.lockOn && b.l25On && !s52 && !s51 && !c72 && ladders(arm), e05 = aiExpiryDay(arm, u, now.toLocalDate()),
             breadth = breadth, st = arm == DonchianArm.SOURCE && b.stOn, shadow = kind, np5 = arm == OovArm.SOURCE && b.np5On && !copied && !s52, s52 = s52,
             s51 = s51, c72 = c72, cl = if (c72) b.comboLots else null, fx = StepTrailExits.forEntry(arm) && !s51 && !c72, lot = c.lotSize.takeIf { it > 0 }, copied = copied,
             // (22 Nov 2026, B6 review, item 6: its own id - its live copy's reference, never shared with another would-be trade of the pass.)
@@ -2678,9 +2781,11 @@ object PassedArmsHost {
      * same signal and strike, through every live gate ([ArmLive.entered]: Live, AI trades go live, the arm's own switch and shadow, the entry
      * door, the guards, the funds check). Not a new skip: it removes one. Memory only here (the order goes on a worker).
      */
-    private fun askLive(arm: String, c: Paper.Contract, pos: Pos, keys: List<String>) {
+    private fun askLive(arm: String, c: Paper.Contract, pos: Pos, keys: List<String>,
+                        /** 11 Dec 2026 (the AI arm): the end of its pick's fill window ([Book.aiDeadline]); null: none. */
+                        deadline: LocalDateTime? = null) {
         runCatching { ArmLive.entered(ArmLive.Ask(arm, mirrorRef(pos), c, 1, pos.qty, pos.entry, stop = premiumStop(pos), fixed = pos.fx, lock = pos.fx && pos.sl,
-            wick = WickAbsorptionGate.absorbed(keys), stepLock = pos.s52, r51V3 = pos.s51, r72Combo = pos.c72, comboLots = pos.cl ?: 1)) }
+            wick = WickAbsorptionGate.absorbed(keys), stepLock = pos.s52, r51V3 = pos.s51, r72Combo = pos.c72, comboLots = pos.cl ?: 1, deadline = deadline)) }
     }
 
     /**
@@ -2779,7 +2884,13 @@ object PassedArmsHost {
         // same premium levels at 1 and 2 lots), the -80% disaster stop only, out after 90 minutes, the square-off 15:15; none of R72's own.
         else if (p.c72 && R72Combo.covers(p.arm)) R72Combo.exits(lotOf(p)) else exitsOfOwn(p)
 
-    private fun exitsOfOwn(p: Pos): PassedArms.PremiumExits = when (p.arm) {
+    private fun exitsOfOwn(p: Pos): PassedArms.PremiumExits =
+        // 11 Dec 2026 (the AI arm): R250's own exits alone - stop -15%, target +10%, out after 30 minutes, square-off 15:15 (15:05 when
+        // it was entered on its index's own expiry day) - and none of the layers below, whatever the book's switches say (never a ladder, the 09:25 exit
+        // or Boss's exit rule: those are other arms', told apart by source).
+        if (p.arm == AiSelArm.SOURCE) AiSelArm.exits(p.e05) else exitsOfRule(p)
+
+    private fun exitsOfRule(p: Pos): PassedArms.PremiumExits = when (p.arm) {
         DonchianArm.SOURCE -> DonchianArm.EXITS
         BreadthDonchianArm.SOURCE -> BreadthDonchianArm.EXITS
         OovArm.SOURCE -> OovArm.EXITS
@@ -3393,6 +3504,452 @@ object PassedArmsHost {
         return changed
     }
 
+    // ---- 11 Dec 2026: "AI picks, small target (R250)" ([AiSelArm]) -----------------------------------------------------------
+    //
+    // Boss, 11 Dec 2026: "Add it to paper, and whenever i click live, it should go live." Research R250's small-target AI selector as
+    // the fifth arm of this book. What is read, and where (CLAUDE.md: nothing on the order or tick path touches disk or the network):
+    //  - its model: the two assets, parsed once on this host's background scope ([loadAiModel]); a model that cannot be read, or that
+    //    asks for an input the phone cannot compute (the option chain's), switches nothing on: no entry, and its row says why;
+    //  - its own history: the 20 sessions before today of the five indices' 1-minute bars, read once a day in the background and kept
+    //    in a file for the day ([prefetchAi]); they must be the 20 trading sessions immediately before today, whole
+    //    ([AiSelArm.historyWhy]) - fewer or stale: no entry, said in its status;
+    //  - NSE's participant file of the latest session before today (public; background, once a day, kept in a file, tried a few
+    //    times; [fetchParticipants]); unknown: its six inputs blank, said in its status - the arm still trades (the research measured it);
+    //  - today's minutes of the five indices and India VIX: the pass's own reads ([reads]); India VIX's last session from the history
+    //    this host already keeps (its own background read when that one stops a session short, [aiVixPrev]); the days to expiry from
+    //    the instrument lists saved on the phone and the market calendar.
+    // Where the phone cannot match the research it takes the lower-risk side: a bar whose inputs are not whole is let go (a feed gap is
+    // never a known value), a pick is bought only inside the 60 seconds after its bar's close, and one decision an index a bar.
+
+    /** TEST SEAM: true in the JVM tests' app - the AI arm reads nothing and decides nothing (its own tests switch it on). Debug builds only. */
+    @Volatile internal var testNoAiSel: Boolean = false
+        set(v) { check(com.optionslab.app.BuildConfig.DEBUG) { "the test seam exists only in debug builds" }; field = v }
+
+    /** TEST SEAM: the AI arm's model in place of the assets' (a small one a test builds; a throw: unreadable). Null in the app. */
+    @Volatile internal var testAiModel: (() -> AiSelModel.Model)? = null
+        set(v) { check(com.optionslab.app.BuildConfig.DEBUG) { "the test seam exists only in debug builds" }; field = v }
+
+    /** TEST SEAM: NSE's participant file's text for a trade date (null: not published; a throw: the read failed). Null in the app. */
+    @Volatile internal var testParticipants: ((LocalDate) -> String?)? = null
+        set(v) { check(com.optionslab.app.BuildConfig.DEBUG) { "the test seam exists only in debug builds" }; field = v }
+
+    @Volatile private var aiModel: AiSelModel.Model? = null
+    @Volatile private var aiModelFailed: String? = null
+    private val aiModelBusy = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    /** Starts the model's read on the background scope, once (never waited for: no pass and no exit stands behind it). */
+    private fun loadAiModel() {
+        if (testNoAiSel || aiModel != null || aiModelFailed != null || !ready()) return
+        if (!aiModelBusy.compareAndSet(false, true)) return
+        background.launch { try { ensureAiModelNow() } finally { aiModelBusy.set(false) } }
+    }
+
+    /**
+     * The model read from the two assets and checked ([loadAiModel]'s work; tests call it directly). Its inputs are whatever the
+     * model lists - nothing here assumes how many - but each must be one the phone computes ([AiSelArm.cannotCompute]); else, or when
+     * the assets do not parse, the arm has no model: it takes no entry and says why.
+     */
+    internal fun ensureAiModelNow() {
+        if (aiModel != null || aiModelFailed != null || !ready()) return
+        runCatching {
+            val m = testAiModel?.invoke() ?: AiSelModel.parseModel(
+                app.assets.open(AiSelModel.ASSET_META).use { String(it.readBytes(), Charsets.UTF_8) },
+                app.assets.open(AiSelModel.ASSET_BIN).use { it.readBytes() })
+            val missing = AiSelArm.cannotCompute(m.features)
+            check(missing.isEmpty()) {
+                "it asks for ${missing.size} input${if (missing.size == 1) "" else "s"} the phone cannot compute (${missing.take(3).joinToString(", ")}" +
+                    "${if (missing.size > 3) ", ..." else ""})"
+            }
+            m
+        }.onSuccess { aiModel = it }.onFailure {
+            aiModelFailed = (it.message ?: it.javaClass.simpleName).take(160)
+            runCatching { Diag.record("passed-arms", "${AiSelArm.LABEL}: its model could not be read (${aiModelFailed}): it takes no entry") }
+        }
+    }
+
+    /** One index's own history for the AI arm: the day it was read for, its last 20 sessions, and why they cannot stand (null: whole). */
+    internal class AiHist(val day: LocalDate, val sessions: List<PassedArms.DayBars>, val why: String?)
+
+    private val aiHist = java.util.concurrent.ConcurrentHashMap<String, AiHist>()
+    @Volatile private var aiTried: Tried? = null
+    private val aiBusy = java.util.concurrent.atomic.AtomicBoolean(false)
+    /** Calendar days of 1-minute bars read for the 20 sessions (as R151's picker reads: 40 hold at least 20 sessions with every holiday). */
+    private const val AI_HIST_DAYS = 40L
+
+    internal fun aiHistory(u: String, day: LocalDate): AiHist? = aiHist[u]?.takeIf { it.day == day }
+
+    /** India VIX's last close as the AI arm read it itself: the day it was read for, the session it is of, the value ([aiVixPrev]). */
+    @Volatile private var aiVix: Triple<LocalDate, LocalDate, Double>? = null
+    /** Calendar days of India VIX's minutes the arm's own read asks for (only the last session is used). */
+    private const val AI_VIX_DAYS = 10L
+
+    /**
+     * India VIX's last close for [today], as the research takes it ([AiSelArm.vixPrev] of the trading session before today): from the
+     * history this host already keeps when its last session IS that session; else - that history is kept as first read for the day,
+     * even when it stops a session short - from the arm's own read of it ([prefetchAiNow]). NaN: not known (no entry: [aiVixWhy]).
+     */
+    private fun aiVixPrev(today: LocalDate): Double {
+        val prevDay = previousSession(today) ?: return Double.NaN
+        history(VIX, today)?.sessions?.lastOrNull()?.takeIf { it.date == prevDay }?.let { AiSelArm.vixPrev(it) }?.takeIf { it.isFinite() }?.let { return it }
+        return aiVix?.takeIf { it.first == today && it.second == prevDay }?.third ?: Double.NaN
+    }
+
+    /** Why India VIX's last close is not known for [today]; null: it is. Memory only. */
+    private fun aiVixWhy(today: LocalDate): String? =
+        if (aiVixPrev(today).isFinite()) null else "India VIX's last session" + (previousSession(today)?.let { " ($it)" } ?: "") + " is not in"
+
+    /** A trading day by the market calendar; when it cannot be asked, a weekday counts as one (the stricter reading for the history). */
+    private fun tradingDay(d: LocalDate): Boolean = runCatching { Market.isTradingDay(d) }.getOrDefault(d.dayOfWeek.value <= 5)
+
+    /** The AI arm's participant inputs for [day]: the file's trade [date] (null: none), the six [values], and whether it is [final]. */
+    internal class AiPart(val day: LocalDate, val date: LocalDate?, val values: Map<String, Double>, val words: String, val final: Boolean)
+
+    @Volatile private var aiPart: AiPart? = null
+    /** The day's tries of the participant file (day, how many). */
+    @Volatile private var aiPartTries: Pair<LocalDate, Int>? = null
+    /** The participant file is tried at most this many times a day; then it stays unknown for the day. */
+    internal const val AI_PART_TRIES = 6
+    /** The research takes the latest file dated before today, at most this many calendar days old. */
+    private const val AI_PART_MAX_AGE = 7L
+
+    internal fun aiParticipants(day: LocalDate): AiPart? = aiPart?.takeIf { it.day == day }
+
+    private fun aiPartDone(day: LocalDate): Boolean =
+        aiParticipants(day)?.final == true || aiPartTries.let { it != null && it.first == day && it.second >= AI_PART_TRIES }
+
+    /**
+     * Starts the AI arm's background reads for the day (from 08:45; again after 1, 2, then every 5 minutes while one is missing, as
+     * [prefetch]): its 20 sessions of the five indices, and NSE's participant file. Never waited for.
+     */
+    internal fun prefetchAi(now: LocalDateTime) {
+        // (A test that gives its own feed reads it directly, [prefetchAiNow]: no read of its own starts behind its back.)
+        if (testNoAiSel || testHistory != null) return
+        val day = now.toLocalDate()
+        if (now.toLocalTime().isBefore(LocalTime.of(8, 45))) return
+        // (India VIX's own read only once the host's read of it has finished and stops short: [aiVixPrev].)
+        if (AiSelArm.UNDERLYINGS.all { u -> aiHistory(u, day).let { it != null && it.why == null } } && aiPartDone(day) &&
+            (aiVixPrev(day).isFinite() || histRead[VIX] != day)) return
+        val t = aiTried
+        val ms = System.currentTimeMillis()
+        if (!readDue(t, day, ms, HIST_BACKOFF_MS)) return
+        if (!aiBusy.compareAndSet(false, true)) return
+        aiTried = Tried(day, ms, if (t != null && t.day == day) t.tries + 1 else 1)
+        background.launch { try { runCatching { prefetchAiNow(day) } } finally { aiBusy.set(false) } }
+    }
+
+    /**
+     * [prefetchAi]'s reads for [day] (tests call it directly): each index's sessions from the day's file when it has them, else from
+     * Upstox (the same history read as every arm's, [Net.history]); only a whole history is kept on the phone for the day. Then the
+     * participant file. A read that fails leaves what was known; it is tried again later.
+     */
+    internal suspend fun prefetchAiNow(day: LocalDate) {
+        val cached = testHistory == null
+        for (u in AiSelArm.UNDERLYINGS) {
+            if (aiHistory(u, day).let { it != null && it.why == null }) continue
+            runCatching {
+                fun keep(bars: List<Bar>): Pair<AiHist, List<Bar>> {
+                    val sessions = AiSelArm.earlier(bars.filter { it.start.toLocalDate().isBefore(day) }.groupBy { it.start.toLocalDate() }.toSortedMap()
+                        .map { (d, l) -> PassedArms.DayBars.of(d, l) }, day)
+                    val dates = sessions.map { it.date }.toSet()
+                    return AiHist(day, sessions, AiSelArm.historyWhy(u, sessions, day) { d -> tradingDay(d) }) to bars.filter { it.start.toLocalDate() in dates }
+                }
+                // The day's file first (a restart has the sessions back in a moment); only a whole history was written there.
+                if (cached && aiHistory(u, day) == null) runCatching { readHistCache(aiCacheName(u), day)?.first?.let { keep(it).first } }.getOrNull()
+                    ?.takeIf { it.why == null }?.let { aiHist[u] = it; return@runCatching }
+                val bars = testHistory?.invoke(u) ?: toBars(Net.history(upKey(u), day.minusDays(AI_HIST_DAYS), day.minusDays(1)))
+                val (h, kept) = keep(bars)
+                // A worse read never replaces a better one: a whole history stays (it is read once a day), whatever comes after it.
+                if (aiHistory(u, day).let { it == null || it.why != null } || h.why == null) aiHist[u] = h
+                if (h.why == null && cached) runCatching { writeHistCache(aiCacheName(u), day, kept, emptyList()) }
+            }
+        }
+        // India VIX's last session, only when the host's own history of it was read and is not that session's ([aiVixPrev]).
+        if (!aiVixPrev(day).isFinite() && histRead[VIX] == day) runCatching {
+            val prevDay = previousSession(day) ?: return@runCatching
+            val bars = testHistory?.invoke(VIX) ?: toBars(Net.history(Upstox.INDEX_KEYS.getValue("INDIAVIX"), day.minusDays(AI_VIX_DAYS), day.minusDays(1)))
+            val last = bars.filter { it.start.toLocalDate() == prevDay }.takeIf { it.isNotEmpty() }?.let { PassedArms.DayBars.of(prevDay, it) }
+            AiSelArm.vixPrev(last).takeIf { it.isFinite() }?.let { aiVix = Triple(day, prevDay, it) }
+        }
+        if (!aiPartDone(day)) runCatching { fetchParticipants(day) }
+    }
+
+    /** The AI arm's files in the history cache (market prices and NSE's public file only; deleted with it by an erase). */
+    private fun aiCacheName(u: String): String = "ai_$u"
+    private fun aiPartFile(): File? = histFile("ai_participants")
+
+    /** NSE's participant file for the trade date [d]: its text; null: not published (404 / 403, as the market recorder reads it). */
+    private suspend fun participantText(d: LocalDate): String? {
+        val seam = testParticipants
+        if (seam != null) return seam(d)
+        return try { Net.getText(com.optionslab.ira.RecorderFeeds.oiUrl(d), 2) } catch (e: Net.HttpFailure) { if (e.code == 404 || e.code == 403) null else throw e }
+    }
+
+    /**
+     * The six participant inputs for [day], as the research takes them (r230features: the latest file dated before today, at most 7
+     * calendar days old): the day's kept file when there is one, else NSE's file of the last trading session before [day] - and, when
+     * NSE has not published that one, the session before it, back to 7 days. Only the last session's own file settles the day: an older
+     * one, none at all, a read that fails or an answer that is not that date's file is asked again ([AI_PART_TRIES] a day at most; an
+     * older file's values are used meanwhile, as the research would). Background only.
+     */
+    private suspend fun fetchParticipants(day: LocalDate) {
+        val file = if (testParticipants == null) aiPartFile() else null
+        if (file != null && aiParticipants(day) == null) runCatching {
+            val lines = file.takeIf { it.isFile }?.readLines() ?: return@runCatching null
+            if (lines.firstOrNull() != day.toString()) return@runCatching null
+            val d = LocalDate.parse(lines[1])
+            AiSelArm.Participants.parse(lines.drop(2).joinToString("\n"))?.let { AiPart(day, d, it, "NSE's participant file of $d read", final = true) }
+        }.getOrNull()?.let { aiPart = it; return }
+        aiPartTries = day to ((aiPartTries?.takeIf { it.first == day }?.second ?: 0) + 1)
+        // (Unknown never replaces an older session's file already read today: its values stay in use while the latest is asked again.)
+        fun unknown(why: String) {
+            if (aiParticipants(day)?.date == null)
+                aiPart = AiPart(day, null, AiSelArm.Participants.UNKNOWN, "NSE's participant file is unknown ($why): its six inputs are blank", final = false)
+        }
+        var d = day.minusDays(1)
+        // The last trading session before today: only ITS file settles the day. An older session's (NSE answers "not published" for the
+        // newer ones - which may also be a block, not a fact) is used as the research would, but asked again while tries remain.
+        var newest: LocalDate? = null
+        while (!d.isBefore(day.minusDays(AI_PART_MAX_AGE))) {
+            if (tradingDay(d)) {
+                if (newest == null) newest = d
+                val text = try { participantText(d) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Throwable) {
+                    unknown("the file of $d could not be read just now, ${e.javaClass.simpleName}; asked again")
+                    return
+                }
+                if (text != null) {
+                    val values = AiSelArm.Participants.parse(text)
+                    val dated = AiSelArm.Participants.dateOf(text)
+                    if (values == null || dated != d) {
+                        unknown("the answer for $d is not that day's participant file; asked again")
+                        return
+                    }
+                    val latest = d == newest
+                    aiPart = AiPart(day, d, values, "NSE's participant file of $d read" +
+                        (if (latest) "" else " (the latest it gives; $newest's is not out, asked again)"), final = latest)
+                    if (latest && file != null) runCatching {
+                        file.parentFile?.mkdirs()
+                        val tmp = File(file.parentFile, "${file.name}.${System.nanoTime()}.tmp")
+                        tmp.writeText("$day\n$d\n$text")
+                        if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }
+                    }
+                    return
+                }
+            }
+            d = d.minusDays(1)
+        }
+        unknown("NSE gives none for the 7 days before today; asked again")
+    }
+
+    /** The AI arm's inputs today in words: its model, its 20 earlier sessions, the participant file (memory only). */
+    private fun aiInputsWords(today: LocalDate): List<String> {
+        if (testNoAiSel) return emptyList()
+        val m = aiModel
+        val model = if (m != null) "model read (${m.features.size} inputs)" else aiModelFailed?.let { "its model could not be read ($it): no entry" } ?: "its model is not read yet"
+        val hist = (aiHistoryWhy(today) ?: aiVixWhy(today))?.let { "no entry: $it" } ?: "the ${AiSelInputs.K} earlier sessions of all five indices are in"
+        val part = aiParticipants(today)?.words ?: "NSE's participant file is not read yet (its six inputs are blank until it is)"
+        return listOf(model, hist, part)
+    }
+
+    /** Why the AI arm's history cannot stand today (the first index's reason); null: all five are whole. Memory only. */
+    private fun aiHistoryWhy(today: LocalDate): String? {
+        for (u in AiSelArm.UNDERLYINGS) {
+            val h = aiHistory(u, today) ?: return "$u: its ${AiSelInputs.K} earlier sessions are not read yet"
+            h.why?.let { return it }
+        }
+        return null
+    }
+
+    /** Why the AI arm takes no entry now, whatever the bar: its model, its history, India VIX's last session; null: none stops it. Memory only. */
+    private fun aiBlockedWhy(today: LocalDate): String? {
+        if (testNoAiSel) return null
+        if (aiModel == null) return aiModelFailed?.let { "its model could not be read ($it)" } ?: "its model is not read yet"
+        return aiHistoryWhy(today) ?: aiVixWhy(today)
+    }
+
+    /** The picks of the last bar decided (its key, the picks), so a second look inside the same 60 seconds does not score it again. */
+    @Volatile private var aiPicked: Pair<String, List<AiSelArm.Pick>>? = null
+    /** Why a bar is still waiting, or its pick could not be bought yet (its key -> words), for the "late, not taken" line. Memory only. */
+    private val aiWhy = java.util.concurrent.ConcurrentHashMap<String, String>()
+    /** The end of the fill window of the bar the AI arm is waiting on (a late minute, a price); null: none ([aiRetryEnds]). */
+    @Volatile private var aiWaitEnd: LocalDateTime? = null
+
+    /** The AI arm's fill window still open and waited on at [now] ([planRetry] looks again inside it); none otherwise. */
+    private fun aiRetryEnds(now: LocalDateTime): List<LocalDateTime> = listOfNotNull(aiWaitEnd?.takeIf { !testNoAiSel && it.isAfter(now) })
+
+    /** One pass's turn of the AI arm: the bar it decides, what it already changed, and its picks being scored (null: nothing to buy). */
+    private class AiTurn(val day: LocalDate, val dm: Int, val changed: Boolean, val picks: kotlinx.coroutines.Deferred<List<AiSelArm.Pick>>? = null,
+                         val closes: Map<String, Double> = emptyMap())
+
+    private fun aiBarKey(day: LocalDate, dm: Int): String = "$day|${AiSelArm.SOURCE}|bar|${dm / 5}"
+
+    /** 11 Dec 2026: the deadline of [arm]'s live copy on this buy - the AI arm's pick's fill window ([Book.aiDeadline]); every other arm: none. */
+    private fun aiDeadlineOf(b: Book, arm: String): LocalDateTime? = if (arm == AiSelArm.SOURCE) b.aiDeadline else null
+
+    /**
+     * Whether [arm]'s new trade on [u] takes the 15:05 square-off: the AI arm's, entered on the index's own expiry day ([day]; by the
+     * options list saved on the phone, memory - the entry has just read it). Every other arm: never.
+     */
+    private fun aiExpiryDay(arm: String, u: String, day: LocalDate): Boolean =
+        arm == AiSelArm.SOURCE && runCatching { AiSelArm.expiryDay(day, listed(u).map { it.expiry }.distinct()) }.getOrDefault(false)
+
+    /** An AI-arm trade that holds its index and counts in the day's 3: a real one, the switched-off shadow's would-be, or one with a live copy. */
+    private fun aiCounts(p: Pos): Boolean = p.shadow == null || p.shadow == SHADOW_OFF || p.copied
+
+    /**
+     * The start of the AI arm's turn in an entries pass: which bar is due, its inputs' checks, and its model's scoring started on a
+     * worker of its own (CPU only; the reads were made before). Null: nothing due. In order:
+     *  - no deciding bar has closed, or this bar is decided: nothing;
+     *  - no model, the 20 earlier sessions not whole, or India VIX's last session not in: no entry - said once on its inputs line, the
+     *    bar not even looked at;
+     *  - past the 60 seconds after the bar's close: let go ("late, not taken");
+     *  - a minute of the bar, India VIX's, or an index's options list not in yet: it waits - decided if it is in on a look inside the 60
+     *    seconds (a quick second look is planned only while no arm here can be mirrored live, [planRetry]: in Live the next pass is
+     *    usually past the window, and the bar is let go - the lower-risk side); a feed gap earlier today: no entry on this bar.
+     */
+    private fun aiStart(b: Book, now: LocalDateTime, reads: Reads): AiTurn? {
+        val src = AiSelArm.SOURCE
+        if (testNoAiSel || !b.active(src)) return null
+        val today = now.toLocalDate()
+        val dm = AiSelArm.dmAt(now.toLocalTime()) ?: return null
+        val barKey = aiBarKey(today, dm)
+        if (barKey in b.decided) return null
+        val at = AiSelArm.closeOf(today, dm).toLocalTime()
+        aiWaitEnd = null
+        // Its model and its history: without either it takes no entry at all - said once, not bar by bar.
+        val m = aiModel ?: return AiTurn(today, dm, say(b, "$src|inputs", (aiModelFailed?.let { "its model could not be read ($it)" } ?: "its model is not read yet") + ": no entry"))
+        // (Each index's sessions read once here: the same ones are checked and handed to the frame.)
+        val earlier = AiSelArm.UNDERLYINGS.associateWith { u -> aiHistory(u, today)?.takeIf { it.why == null }?.sessions }
+        if (earlier.values.any { it == null })
+            return AiTurn(today, dm, say(b, "$src|inputs", "no entry: " + (aiHistoryWhy(today) ?: "its earlier sessions are being read again")))
+        val vixPrev = aiVixPrev(today)
+        if (!vixPrev.isFinite()) return AiTurn(today, dm, say(b, "$src|inputs", "no entry: " + (aiVixWhy(today) ?: "India VIX's last session is being read again")))
+        val part = aiParticipants(today)
+        var changed = say(b, "$src|inputs", "ready: model read (${m.features.size} inputs), the ${AiSelInputs.K} earlier sessions in; " +
+            (part?.words ?: "NSE's participant file is not read yet (its six inputs are blank until it is)"))
+        if (!AiSelArm.mayFill(today, dm, now)) {
+            b.decided += barKey
+            val why = aiWhy.remove(barKey)
+            // Logged: a pick that could not be bought in time, always; a bar that waited for a late minute or an unread index, the
+            // day's first only (a feed down all day is one line, then the status line alone - never a line a bar).
+            if (why != null) say(b, "$src|bar", "$at: late, not taken ($why)", final = " pick (" in why || b.decided.add("$today|$src|inputlate"))
+            else say(b, "$src|bar", "$at: late, not taken (no look within ${AiSelArm.FILL_SECONDS} seconds of the bar's close)")
+            return AiTurn(today, dm, true)
+        }
+        val bars = AiSelArm.UNDERLYINGS.associateWith { todayBars(it, today, reads) }
+        val vix = reads.vix?.let { PassedArms.DayBars.of(today, it) }
+        val expiries = AiSelArm.UNDERLYINGS.associateWith { u -> listed(u).map { it.expiry }.distinct() }
+        val wait = AiSelArm.todayWhy(bars, dm) ?: AiSelArm.vixWhy(vix, dm)
+            ?: expiries.entries.firstOrNull { it.value.isEmpty() }?.let { AiSelArm.Wait("${it.key}'s options list is not on the phone yet", late = true) }
+        if (wait != null) {
+            if (wait.late) {
+                // It may still land: decided on any look inside the 60 seconds ([planRetry] plans one on paper); the window's end lets
+                // the bar go, said.
+                aiWhy[barKey] = wait.why
+                aiWaitEnd = AiSelArm.windowEnd(today, dm)
+                changed = say(b, "$src|bar", "$at: waiting - ${wait.why} (decided if it is in on a look within ${AiSelArm.FILL_SECONDS} seconds of the bar's close)") || changed
+                return AiTurn(today, dm, changed)
+            }
+            // A feed gap is never a known value: no entry on this bar.
+            b.decided += barKey
+            say(b, "$src|bar", "$at: no entry - ${wait.why}")
+            return AiTurn(today, dm, true)
+        }
+        val closes = AiSelArm.UNDERLYINGS.associateWith { bars.getValue(it)!!.c[dm] }
+        aiPicked?.takeIf { it.first == barKey }?.let { return AiTurn(today, dm, changed, kotlinx.coroutines.CompletableDeferred(it.second), closes) }
+        val d = AiSelInputs.DayIn(today, AiSelArm.UNDERLYINGS.associateWith { u -> earlier.getValue(u)!! + bars.getValue(u)!! }, vix!!.c, vixPrev,
+            part?.values ?: AiSelArm.Participants.UNKNOWN,
+            expiries.mapValues { (_, l) -> AiSelArm.dte(today, l) { x -> tradingDay(x) } }, AiSelArm.EVENTS, dm)
+        return AiTurn(today, dm, changed, background.async(Dispatchers.Default) { AiSelArm.decide(d, m) }, closes)
+    }
+
+    /**
+     * The AI arm's picks of the bar ([turn]), best score first, each decided once: taken only while this arm holds no open trade on
+     * that index and has taken fewer than 3 entries today; bought 1 lot at market on the paper account, the 1-ITM option of the nearest
+     * expiry, only inside the 60 seconds after the bar's close (the clock is read again before each buy; later: "late, not taken").
+     * One decision an index a bar: once a pick on an index was bought or kept as a would-be trade, the bar's other picks on that index
+     * are not tried. A pick the kill switch, the day's stop, the day lock or the account guard refuses is not taken (it holds nothing
+     * and does not count); one the paper book keeps as a would-be trade for a cap, a risk rule or another arm's holding is labelled
+     * apart and neither holds its index nor counts in the 3 ([aiCounts]). With the arm switched off every pick it would have taken is
+     * a would-be trade (the shadow), which holds and counts as the trade would have.
+     */
+    private suspend fun aisel(b: Book, turn: AiTurn): Boolean {
+        val job = turn.picks ?: return turn.changed
+        val src = AiSelArm.SOURCE
+        val today = turn.day
+        val dm = turn.dm
+        val barKey = aiBarKey(today, dm)
+        val at = AiSelArm.closeOf(today, dm).toLocalTime()
+        val scored: List<AiSelArm.Pick>? = try { job.await() } catch (e: kotlinx.coroutines.CancellationException) {
+            // The pass's own cancellation goes up; a scoring that was cancelled alone is looked at again on the next look.
+            if (!kotlinx.coroutines.currentCoroutineContext().isActive) throw e
+            null
+        } catch (e: Throwable) {
+            // The scoring failed outright: never a guess - no entry on this bar, said.
+            b.decided += barKey
+            say(b, "$src|bar", "$at: could not be decided (${e.javaClass.simpleName}): no entry", final = true)
+            return true
+        }
+        val picks = scored ?: return turn.changed
+        aiPicked = barKey to picks
+        if (picks.isEmpty()) { b.decided += barKey; say(b, "$src|bar", "$at: no pick"); return true }
+        var pending = false
+        var late = false
+        // The options a buy could not price or fill on this look ("index|side"): the bar's other picks on the same option wait with it.
+        val unbought = HashSet<String>()
+        for (p in picks) {
+            val pk = "$today|$src|${p.und}|${p.b}|${p.strat}|${p.side}"
+            if (pk in b.decided) continue
+            val idxKey = "$today|$src|${p.und}|${p.b}|index"
+            val what = "$at ${p.und} ${if (p.side > 0) "call" else "put"} pick (${p.strat}, score ${"%.3f".format(Locale.ENGLISH, p.score)})"
+            if (late) { b.decided += pk; note(b, "${label(src)} $what: late, not taken (the ${AiSelArm.FILL_SECONDS} seconds after its bar's close had passed)"); continue }
+            // One decision an index a bar (its best pick there was bought, or kept as a would-be trade).
+            if (idxKey in b.decided) { b.decided += pk; continue }
+            val taken = b.positions.count { it.arm == src && it.day == today && aiCounts(it) }
+            val why = AiSelArm.mayTake(p.und, b.positions.filter { it.arm == src && it.open && aiCounts(it) }.map { it.index }.toSet(), taken)
+            if (why != null) {
+                b.decided += pk
+                // (Past the day's 3 every later pick is refused: said on the status line only, never one log line a pick.)
+                if (taken >= AiSelArm.MAX_DAY) say(b, "$src|bar", "$what not taken: $why") else note(b, "${label(src)} $what not taken: $why")
+                continue
+            }
+            val close = turn.closes[p.und]
+            if (close == null || !close.isFinite()) { b.decided += pk; continue }
+            if ("${p.und}|${p.side}" in unbought) continue
+            // The clock now, not the pass's: the scoring and the other arms' entries took their time.
+            val fresh = now0()
+            if (!AiSelArm.mayFill(today, dm, fresh)) {
+                late = true
+                b.decided += pk
+                note(b, "${label(src)} $what: late, not taken (the ${AiSelArm.FILL_SECONDS} seconds after its bar's close had passed)")
+                continue
+            }
+            // (Its live copy, when its Trade live is on, is refused past the same 60 seconds: [Book.aiDeadline].)
+            b.aiDeadline = AiSelArm.windowEnd(today, dm)
+            val (pos, said) = try { buy(b, src, p.und, p.side, listOf(AiSelArm.strike(p.und, p.side, close)), fresh, keys = listOf(pk, idxKey)) }
+                finally { b.aiDeadline = null }
+            when {
+                pos != null -> { b.decided += pk; b.decided += idxKey; say(b, "$src|${p.und}", takenWords(pos, what)) }
+                // A guard's refusal is final: the pick is simply not taken (it holds nothing and does not count).
+                said.startsWith("refused") -> { b.decided += pk; note(b, "${label(src)} $what not taken: $said") }
+                // No price, not filled, not listed: tried again inside its 60 seconds, then let go.
+                else -> {
+                    pending = true
+                    unbought += "${p.und}|${p.side}"
+                    aiWhy[barKey] = "$what: $said"
+                    say(b, "$src|bar", "$what: $said; bought only on a look within ${AiSelArm.FILL_SECONDS} seconds of its bar's close")
+                }
+            }
+        }
+        if (pending && !late) aiWaitEnd = AiSelArm.windowEnd(today, dm)
+        else {
+            // Decided: nothing waits (or the 60 seconds ended while a pick still had no price: let go, said with why).
+            b.decided += barKey
+            val why = aiWhy.remove(barKey)
+            if (late && pending && why != null) say(b, "$src|bar", "$at: late, not taken ($why)", final = true)
+        }
+        return true
+    }
+
     // ---- exits ---------------------------------------------------------------------------------------------------------
 
     private fun chargesOf(orderId: String?): Double =
@@ -3775,9 +4332,9 @@ object PassedArmsHost {
         runCatching { ArmLive.closed(mirrorRef(p), p.why ?: "exit", ArmLive.pct(p.entry, p.exit)) }
         b.status["${p.arm}|${p.index}"] = "closed ${p.symbol}: ${p.why}"
         note(b, "%s: %s sold (%s) @ %s, %s after charges · paper".format(Locale.ENGLISH, label(p.arm), p.symbol, p.why, px(p.exit ?: 0.0), rs(p.net ?: 0.0)))
-        runCatching { Notifier.post(app, NOTICE + 40 + SOURCES.indexOf(p.arm) * 5 + ALL_INDICES.indexOf(p.index).coerceAtLeast(0), Notifier.SELL,
+        runCatching { Notifier.post(app, notice(N_SELL, p.arm, p.index), Notifier.SELL,
             "${label(p.arm)} sold ${p.symbol} · Paper",
-            "Sold (%s) @ %s: %s after charges. %s.".format(Locale.ENGLISH, p.why, px(p.exit ?: 0.0), rs(p.net ?: 0.0), PassedArms.PASSED), "almanac") }
+            "Sold (%s) @ %s: %s after charges. %s.".format(Locale.ENGLISH, p.why, px(p.exit ?: 0.0), rs(p.net ?: 0.0), passed(p.arm)), "almanac") }
     }
 
     // ---- the safety net (16 Oct) ----------------------------------------------------------------------------------------
@@ -3806,7 +4363,9 @@ object PassedArmsHost {
             if (b.positions.any { it.open && it.shadow == null && it.symbol == o.symbol }) return@withLock null
             val now = now0()
             val p = Pos(arm, c.underlying, o.symbol, c.right.name, o.qty, o.fill, o.at ?: now, o.orderId, charges = chargesOf(o.orderId),
-                adopted = ADOPT_FILL, lock = b.lockOn, l25 = b.lockOn && b.l25On, st = arm == DonchianArm.SOURCE && b.stOn,
+                adopted = ADOPT_FILL, lock = b.lockOn && ladders(arm), l25 = b.lockOn && b.l25On && ladders(arm), st = arm == DonchianArm.SOURCE && b.stOn,
+                // (11 Dec 2026: an AI-arm trade taken back keeps its own exits, with the 15:05 square-off on its index's own expiry day.)
+                e05 = aiExpiryDay(arm, c.underlying, (o.at ?: now).toLocalDate()),
                 // 15 Nov (review): a position taken back was bought before this record - not a new trade, so no breakeven rule (a
                 // breakeven judged from an old fill could sell it at once).
                 lot = c.lotSize.takeIf { it > 0 })
@@ -3818,8 +4377,8 @@ object PassedArmsHost {
             b.status["$arm|${p.index}"] = "taken back ${p.symbol} (safety net)"
             note(b, words)
             save(b)
-            runCatching { Notifier.post(app, NOTICE + 60 + SOURCES.indexOf(arm) * 5 + ALL_INDICES.indexOf(p.index).coerceAtLeast(0), Notifier.SELL,
-                "${label(arm)}: ${p.symbol} taken back · Paper", "$words. ${PassedArms.PASSED}.", "almanac") }
+            runCatching { Notifier.post(app, notice(N_BACK, arm, p.index), Notifier.SELL,
+                "${label(arm)}: ${p.symbol} taken back · Paper", "$words. ${passed(arm)}.", "almanac") }
             words
         }
     }
@@ -3842,7 +4401,8 @@ object PassedArmsHost {
                 wouldBe = wb.size, wouldBeNet = wb.sumOf { it.net ?: 0.0 },
                 r52StepLock = s == OovArm.SOURCE && R52StepLockExit.isOn(),
                 r51V3 = s == DonchianArm.SOURCE && R51V3Exit.isOn(),
-                r72Combo = s == BreadthDonchianArm.SOURCE && R72ComboExit.isOn())
+                r72Combo = s == BreadthDonchianArm.SOURCE && R72ComboExit.isOn(),
+                inputs = if (s == AiSelArm.SOURCE) v.aiInputs else emptyList())
         }
         val w = runCatching { WatchlistHost.cards() }.getOrDefault(emptyList()).map { com.optionslab.engine.orb.Watchlist.line(it) }
         return com.optionslab.ira.PassedArmsTalk.Facts(arms, w, runCatching { WatchlistHost.on() }.getOrNull(), v.modelLoaded,
@@ -3881,6 +4441,8 @@ object PassedArmsHost {
         runCatching { com.optionslab.ira.ArmExits.set("passed", emptyList()) }
         // 26 Oct: the exit looks' kept minutes and the entry retry are memory too.
         exitReads.clear(); exitBars.clear(); retryJob?.cancel(); retryJob = null; plannedRetry = null; retriesOf = null to 0
+        // 11 Dec 2026: the AI arm's day memory (its sessions, the participant file, its last bar's picks and waits).
+        aiHist.clear(); aiTried = null; aiPart = null; aiPartTries = null; aiVix = null; aiPicked = null; aiWhy.clear(); aiWaitEnd = null
     }
 
     /**
@@ -3924,5 +4486,5 @@ object PassedArmsHost {
     }
 
     /** For tests: the model forgotten (read again on the next pass). */
-    internal fun forgetModel() { model = null; modelFailed = null }
+    internal fun forgetModel() { model = null; modelFailed = null; aiModel = null; aiModelFailed = null }
 }

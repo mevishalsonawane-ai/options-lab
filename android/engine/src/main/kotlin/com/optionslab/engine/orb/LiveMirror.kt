@@ -84,6 +84,11 @@ object LiveMirror {
          * lot cap) and every other arm sent its paper lots.
          */
         val bossLots: Boolean = false,
+        /**
+         * 11 Dec 2026 ([AiSelArm], research R250: 1 lot): the arm's live entry is exactly one lot, whatever Boss's "live lots per arm
+         * trade" setting says ([oneLotQty]); it only ever buys less than the setting.
+         */
+        val oneLot: Boolean = false,
     )
 
     const val PASSED = "passed"
@@ -124,6 +129,11 @@ object LiveMirror {
         Spec(BreadthDonchianArm.SOURCE, BreadthDonchianArm.LABEL, PASSED, signal = "4 of the five indices' Donchian breaks together"),
         Spec(OovArm.SOURCE, OovArm.LABEL, PASSED, signal = "the index opening outside yesterday's value area"),
         Spec(Solo2.SOURCE, Solo2.LABEL, PASSED, signal = "the index (Solo 2.0's setups)", safety = true),
+        // 11 Dec 2026 (Boss: "Add it to paper, and whenever i click live, it should go live"; research R250, [AiSelArm]): the small-target
+        // AI selector's paper trades get a live copy through the same gates as every arm. Its own Trade live starts OFF (a new arm: only
+        // Boss, with his PIN, switches it on - never a migration, Jarvis, voice, Autopilot or a restore), 1 lot, its -15% stop resting
+        // at Zerodha as an SL on the live fill (the same share of the price paid, as R51's); its target and 30-minute exit are the app's.
+        Spec(AiSelArm.SOURCE, AiSelArm.LABEL, PASSED, signal = AiSelArm.SIGNAL, defaultOn = false, oneLot = true),
         Spec(SOLO_MIDDAY, "Solo (midday)", SOLO, signal = "the index's 12:00 move against its ATR", safety = true),
         Spec(SweepRules.ARM.source, SweepRules.ARM.label, ORB, Scale.POINTS, signal = "BANKNIFTY's opening-range failed break"),
         Spec(RangeFadeRules.ARM.source, RangeFadeRules.ARM.label, ORB, Scale.POINTS, signal = "BANKNIFTY's opening-range edge fade"),
@@ -468,6 +478,12 @@ object LiveMirror {
         if (paperLots <= 0 || lot <= 0) return 0
         return (if (spec.bossLots) paperLots else armLots(setLots)) * lot
     }
+
+    /**
+     * 11 Dec 2026 ([Spec.oneLot]): the live quantity [qty] of [spec]'s entry at Zerodha's [lot] - cut to one lot for an arm whose rule
+     * is one lot (never raised: under one lot it stays as it is); every other arm's as it came.
+     */
+    fun oneLotQty(qty: Int, lot: Int, spec: Spec): Int = if (spec.oneLot && lot > 0 && qty > lot) lot else qty
 
     /**
      * The words for a live / shadow entry cut to [LIVE_LOTS] - " · 1 of the paper's 9 lots (1 lot per arm entry live)" - or "" when

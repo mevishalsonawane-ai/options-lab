@@ -1,5 +1,6 @@
 package com.optionslab.ira
 
+import com.optionslab.engine.orb.AiSelArm
 import com.optionslab.engine.orb.BreadthDonchianArm
 import com.optionslab.engine.orb.DonchianArm
 import com.optionslab.engine.orb.OovArm
@@ -22,7 +23,9 @@ import java.util.Locale
 object PassedArmsTalk {
     const val LOCKED = "Unlock the phone for that, Boss."
 
-    enum class Topic { DONCHIAN, OOV, SOLO2, WATCHLIST, ALL, BREADTH }
+    enum class Topic { DONCHIAN, OOV, SOLO2, WATCHLIST, ALL, BREADTH,
+        /** 11 Dec 2026: "AI picks, small target (R250)" ([AiSelArm]): "how is the ai arm doing", "what did r250 pick today". */
+        AISEL }
 
     /** Words of doing: such a sentence is an action (or a setting), never this reader's question. */
     private val ACT = Regex(" (switch|switched|turn|band|chalu|enable|disable|set|change|buy|sell|close|cancel|square|start|stop|pause|resume|arm on|disarm|add|remove|delete|promote|undo) ")
@@ -36,6 +39,8 @@ object PassedArmsTalk {
     private val WATCH = Regex(" (watchlist|watch list|near miss|near misses|shadow rules|shadow watchlist) ")
     /** Boss's own market watchlist ("what is in my watchlist") is the market's, not this shadow list. */
     private val MINE = Regex(" (my|mera|meri) (watchlist|watch list) ")
+    /** 11 Dec 2026: the R250 AI selector's arm ("ai picks", "ai arm", "ai selector", "r250", "small target arm"). */
+    private val AISEL = Regex(" (ai picks|ai pick|ai arm|ai selector|ai paper arm|r250|small target arm|small target ai) ")
     private val ALL = Regex(" (passed arms|research arms|arms that passed|passed research arms|passed the research|new paper arms) ")
 
     /** The topic asked about, or null. */
@@ -48,6 +53,7 @@ object PassedArmsTalk {
             BREADTH.containsMatchIn(t) -> Topic.BREADTH
             DONCHIAN.containsMatchIn(t) && DON_CONTEXT.containsMatchIn(t) && !CHANNEL.containsMatchIn(t) -> Topic.DONCHIAN
             WATCH.containsMatchIn(t) && !MINE.containsMatchIn(t) -> Topic.WATCHLIST
+            AISEL.containsMatchIn(t) -> Topic.AISEL
             ALL.containsMatchIn(t) -> Topic.ALL
             else -> null
         }
@@ -83,6 +89,11 @@ object PassedArmsTalk {
         val r51V3: Boolean = false,
         /** 1 Dec 2026 (Boss's exception): the R72 combo (lock 1500/1000 90 + 5-min move gate + 2/1 lots) is on for its new breaks (R72 only). */
         val r72Combo: Boolean = false,
+        /**
+         * 11 Dec 2026 ([AiSelArm] only): what the AI arm says of its own inputs today, in words - its model (read, or why it cannot run),
+         * its 20 earlier sessions, NSE's participant file; empty for the other arms.
+         */
+        val inputs: List<String> = emptyList(),
     )
 
     /** 19 Oct: a passed arm set to record only, in words (its row, the diagnostics, Jarvis). */
@@ -96,10 +107,12 @@ object PassedArmsTalk {
 
     private fun rs(x: Double) = (if (x < 0) "−₹" else "+₹") + "%,.0f".format(Locale.ENGLISH, kotlin.math.abs(x))
 
+    // (11 Dec 2026: each arm named - the AI arm never falls through to Solo 2.0's words.)
     private fun label(source: String) = when (source) {
         DonchianArm.SOURCE -> DonchianArm.LABEL
         BreadthDonchianArm.SOURCE -> BreadthDonchianArm.LABEL
         OovArm.SOURCE -> OovArm.LABEL
+        AiSelArm.SOURCE -> AiSelArm.LABEL
         else -> Solo2.LABEL
     }
 
@@ -107,6 +120,7 @@ object PassedArmsTalk {
         DonchianArm.SOURCE -> DonchianArm.rules(stOn)
         BreadthDonchianArm.SOURCE -> BreadthDonchianArm.RULES + ". " + BreadthDonchianArm.RISK
         OovArm.SOURCE -> OovArm.RULES + ". " + OovArm.STOP_ADDED
+        AiSelArm.SOURCE -> AiSelArm.WHAT + ". " + AiSelArm.RULES
         else -> Solo2.RULES
     }
 
@@ -114,15 +128,24 @@ object PassedArmsTalk {
         DonchianArm.SOURCE -> DonchianArm.RECORD
         BreadthDonchianArm.SOURCE -> BreadthDonchianArm.RECORD
         OovArm.SOURCE -> OovArm.RECORD
+        AiSelArm.SOURCE -> AiSelArm.RECORD
         else -> Solo2.RECORD
     }
 
+    /** The index the research said to report apart; "" for the AI arm (R250 singled out none). */
     private fun apart(source: String) = when (source) {
         DonchianArm.SOURCE -> DonchianArm.REPORT_APART
         BreadthDonchianArm.SOURCE -> BreadthDonchianArm.REPORT_APART
         OovArm.SOURCE -> OovArm.REPORT_APART
+        AiSelArm.SOURCE -> ""
         else -> Solo2.REPORT_APART
     }
+
+    /**
+     * 11 Dec 2026: what every row, notice and answer of the arm [source] says first - [PassedArms.PASSED] for the four of 15 / 16 Oct,
+     * the AI arm's own line ([AiSelArm.PASSED]: R250's bar, a paper / forward test, live only with its own Trade live switch).
+     */
+    fun passed(source: String): String = if (source == AiSelArm.SOURCE) AiSelArm.PASSED else PassedArms.PASSED
 
     private fun bar(source: String) = if (source == Solo2.SOURCE) Solo2.bar() else PassedArms.ForwardBar.BAR
 
@@ -154,7 +177,7 @@ object PassedArmsTalk {
         append("${label(a.source)}: ")
         append(when (a.on) { true -> "on (paper book; live through your live gates)"; false -> RECORD_ONLY_WORDS; null -> "its switch could not be read just now" })
         a.pausedWhy?.let { append(" (it switched itself off: $it)") }
-        append(". ${PassedArms.PASSED}. ")
+        append(". ${passed(a.source)}. ")
         // 16 Oct (R73 review): R51's rules with its Supertrend filter when on; the short answer still says the filter is on, and
         // both say the breaks it could not judge today.
         if (full) append(rules(a.source, a.stOn)).append(". ").append(PassedArms.SIGNAL_INDEX).append(". ")
@@ -182,11 +205,18 @@ object PassedArmsTalk {
         append(if (a.closed == 0) "no closed trade yet" else "${a.closed} trade${if (a.closed == 1) "" else "s"}, ${a.wins} won, ${rs(a.net)} after charges")
         // 19 Oct: the would-be trades (nothing bought) said apart within that record.
         if (a.wouldBe > 0) append(" (of them ${a.wouldBe} would-be, never bought: ${rs(a.wouldBeNet)})")
-        append("; ${apart(a.source)} apart: ${a.apartTrades} trade${if (a.apartTrades == 1) "" else "s"}, ${rs(a.apartNet)}. ")
+        // (11 Dec 2026: the AI arm has no index reported apart.)
+        if (apart(a.source).isEmpty()) append(". ")
+        else append("; ${apart(a.source)} apart: ${a.apartTrades} trade${if (a.apartTrades == 1) "" else "s"}, ${rs(a.apartNet)}. ")
         append(a.forward).append(". ")
         if (full) append(bar(a.source)).append(". ").append(record(a.source)).append(".")
         if (full && a.stOn && a.source == DonchianArm.SOURCE) append(" ").append(DonchianArm.ST_RECORD).append(".")
         if (full && a.source == Solo2.SOURCE) append(" ").append(Solo2.RETRAIN_TODO).append(".")
+        // 11 Dec 2026 (the AI arm): its own inputs today (its model, its history, the participant file), and how it goes live.
+        if (a.source == AiSelArm.SOURCE) {
+            if (a.inputs.isNotEmpty()) append(" Its inputs today: ").append(a.inputs.joinToString("; ")).append(".")
+            if (full) append(" ").append(AiSelArm.LIVE_WORDS).append(".")
+        }
         a.live?.let { append(" Its live copy, apart from this paper record: ").append(it) }
     }
 
@@ -213,6 +243,8 @@ object PassedArmsTalk {
                 ?: "I could not read ${BreadthDonchianArm.LABEL}'s book just now, Boss."
             Topic.SOLO2 -> arm(Solo2.SOURCE)?.let { armWords(it) + exits + if (f.modelLoaded == false) " Its model is not loaded yet, so it scores nothing until it is." else "" }
                 ?: "I could not read ${Solo2.LABEL}'s book just now, Boss."
+            // 11 Dec 2026: the AI arm's exits are its own (no ladder), so the ladder's words are not said after it.
+            Topic.AISEL -> arm(AiSelArm.SOURCE)?.let { armWords(it) } ?: "I could not read ${AiSelArm.LABEL}'s book just now, Boss."
             Topic.WATCHLIST -> watchWords(f.watch, f.watchOn)
             Topic.ALL -> (f.arms.map { armWords(it, full = false) } + listOfNotNull(f.exits?.let { "$it." }, f.comparison?.let { "$it." }) +
                 watchWords(f.watch, f.watchOn)).joinToString(" ")

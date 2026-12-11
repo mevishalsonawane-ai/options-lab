@@ -33,6 +33,7 @@ import com.optionslab.app.data.WatchlistHost
 import com.optionslab.app.ui.components.Rule
 import com.optionslab.app.ui.theme.LocalPalette
 import com.optionslab.app.ui.theme.Type
+import com.optionslab.engine.orb.AiSelArm
 import com.optionslab.engine.orb.BreadthDonchianArm
 import com.optionslab.engine.orb.DonchianArm
 import com.optionslab.engine.orb.OovArm
@@ -46,7 +47,9 @@ import java.util.Locale
 /**
  * The paper arms that passed research on Home's Strategies card (15 Oct, Boss: "Both"; [PassedArmsHost]): R51 Donchian 20,
  * R52 Open outside value, Solo 2.0 and (16 Oct) R72 Breadth Donchian - whose dialog also carries its risk line and Boss's
- * comparison with R51 Donchian 20 on the same days. COMPACT (Boss, 15 Oct): each row shows only its name, one short status line (on / off,
+ * comparison with R51 Donchian 20 on the same days - and (11 Dec 2026, Boss: "Add it to paper, and whenever i click live, it should go
+ * live") "AI picks, small target (R250)" ([AiSelArm]): its row and dialog say what it is, its research record, that it is a paper /
+ * forward test, and that live it trades only with its own Trade live switch on. COMPACT (Boss, 15 Oct): each row shows only its name, one short status line (on / off,
  * paper, today's state) and its key numbers (record, P&L, forward-test progress), with its Off switch. A tap on the NAME opens
  * a small dialog with the explanation - its settings, research id and result, its forward-test bar and the "paper only"
  * label - and one OK button. Reads [PassedArmsHost.view] (memory only); every change goes through the host off the main thread.
@@ -67,10 +70,12 @@ internal fun PassedArmRows() {
 
 private fun rs(x: Double) = (if (x < 0) "−₹" else "+₹") + "%,.0f".format(Locale.ENGLISH, kotlin.math.abs(x))
 
+// (11 Dec 2026: the AI arm named in each - it never falls through to Solo 2.0's words.)
 internal fun passedRules(source: String): String = when (source) {
     DonchianArm.SOURCE -> DonchianArm.RULES
     BreadthDonchianArm.SOURCE -> BreadthDonchianArm.RULES
     OovArm.SOURCE -> OovArm.RULES + ". " + OovArm.STOP_ADDED
+    AiSelArm.SOURCE -> AiSelArm.WHAT + ". " + AiSelArm.RULES
     else -> Solo2.RULES + ". " + Solo2.RETRAIN_TODO
 }
 
@@ -78,6 +83,7 @@ internal fun passedRecord(source: String): String = when (source) {
     DonchianArm.SOURCE -> DonchianArm.RECORD
     BreadthDonchianArm.SOURCE -> BreadthDonchianArm.RECORD
     OovArm.SOURCE -> OovArm.RECORD
+    AiSelArm.SOURCE -> AiSelArm.RECORD
     else -> Solo2.RECORD
 }
 
@@ -103,7 +109,9 @@ internal fun passedStatusLine(source: String, v: PassedArmsHost.View): String {
     // 1 Dec 2026 (Boss's exception): the R72 combo on R72's row while it is on (memory only).
     val r72 = if (source == com.optionslab.engine.orb.BreadthDonchianArm.SOURCE && com.optionslab.app.data.R72ComboExit.isOn())
         " · ${com.optionslab.engine.orb.R72Combo.LABEL} on" else ""
-    return (if (v.on(source)) "On · paper + its live switch" else RECORD_ONLY_ROW) + " · " + state + unjudged + r52 + r51 + r72
+    // 11 Dec 2026 (the AI arm): why it takes no entry now - its model could not be read, or its 20 earlier sessions are short or stale.
+    val ai = if (source == AiSelArm.SOURCE) v.aiBlocked?.let { " · no entry: $it" }.orEmpty() else ""
+    return (if (v.on(source)) "On · paper + its live switch" else RECORD_ONLY_ROW) + " · " + state + unjudged + r52 + r51 + r72 + ai
 }
 
 /** The key numbers: its own record, the index reported apart, the forward test's progress. */
@@ -114,7 +122,9 @@ internal fun passedNumbersLine(source: String, v: PassedArmsHost.View): String {
     // 19 Oct: the would-be trades (record only, the twin rule, the cap: never bought) counted apart within that record.
     val wb = v.wouldBeOf(source)
     val apartWb = if (wb.isEmpty()) "" else " (${wb.size} would-be, ${rs(wb.sumOf { it.net ?: 0.0 })})"
-    return "${c.size} closed$apartWb, ${rs(c.sumOf { it.net ?: 0.0 })} · ${PassedArmsHost.apart(source)} ${rs(ap.sumOf { it.net ?: 0.0 })} · forward test $n"
+    // (11 Dec 2026: the AI arm has no index reported apart.)
+    val apart = if (PassedArmsHost.apart(source).isEmpty()) "" else " · ${PassedArmsHost.apart(source)} ${rs(ap.sumOf { it.net ?: 0.0 })}"
+    return "${c.size} closed$apartWb, ${rs(c.sumOf { it.net ?: 0.0 })}$apart · forward test $n"
 }
 
 /** 6 Nov (R151 Amendment E, a shadow log): R51's picker in R51's dialog - its rule, record and what it has scored ([closed]: R51's). */
@@ -139,7 +149,8 @@ internal fun stepTrailLine(source: String, on: Boolean, lock: Boolean = true): S
 
 /** What the name's dialog says: the label, settings, research id and result, new trades' exits, the forward-test bar, the signal source. */
 internal fun passedExplanation(source: String, v: PassedArmsHost.View): List<String> = listOfNotNull(
-    PassedArms.PASSED,
+    // (11 Dec 2026: the AI arm's own line - R250's bar, a paper / forward test, live only with its own Trade live switch.)
+    PassedArmsHost.passed(source),
     "Research: ${PassedArmsHost.research(source)}. ${passedRecord(source)}.",
     // 16 Oct (R73 review): R51's rules say its Supertrend filter when it is on, with the filter's own research record.
     (if (source == DonchianArm.SOURCE) DonchianArm.rules(v.stOn) else passedRules(source)) + ".",
@@ -173,7 +184,12 @@ internal fun passedExplanation(source: String, v: PassedArmsHost.View): List<Str
         "Paper only: a trade that may be copied live keeps the plain exits and the early exit is only logged." else null,
     if (source == BreadthDonchianArm.SOURCE) v.comparison() + "." else null,
     // 16 Oct: the premium exits NEW trades enter with (the 30-60-100 lock and R66's +5% once +25%, Boss's choices; paper only).
-    com.optionslab.ira.PassedArmsTalk.exitsWords(v.lockOn, v.l25On) + ".",
+    // 11 Dec 2026: never said of the AI arm - its exits are R250's own alone - which says its inputs today and how it goes live instead.
+    if (source == AiSelArm.SOURCE) "Its exits are its own alone: stop −15%, target +10% on the premium, out after 30 minutes, square-off 15:15 " +
+        "(15:05 on expiry day); no ladder, filter or picker."
+    else com.optionslab.ira.PassedArmsTalk.exitsWords(v.lockOn, v.l25On) + ".",
+    if (source == AiSelArm.SOURCE) "Its inputs today: " + (v.aiInputs.takeIf { it.isNotEmpty() }?.joinToString("; ") ?: "not read yet") + "." else null,
+    if (source == AiSelArm.SOURCE) AiSelArm.LIVE_WORDS + "." else null,
     // 15 Nov (Boss's exception, CLAUDE.md): R51 / R72's breakeven rule, when on (Bot settings), with R152's record.
     stepTrailLine(source, com.optionslab.app.data.StepTrailExits.isOn(), com.optionslab.app.data.StepTrailExits.lockOn()),
     PassedArms.SIGNAL_INDEX + ".",
@@ -183,7 +199,10 @@ internal fun passedExplanation(source: String, v: PassedArmsHost.View): List<Str
     // 30 Oct: what off means now (shadow).
     if (v.recording(source)) "$RECORD_ONLY_ROW: its signals are still decided on the index; each is kept as a would-be trade, closed by its own " +
         "exits and counted apart. Nothing is bought, on paper or live." else
-        "On: it buys on paper, and live only through your live gates (Live with your PIN, AI trades go live, its own Trade live switch).",
+        // (11 Dec 2026: the AI arm's own Trade live switch starts off.)
+        if (source == AiSelArm.SOURCE) "On: it buys on paper. Live only through your live gates - Live with your PIN, AI trades go live, and its " +
+            "own Trade live switch, which is off until you switch it on with your PIN."
+        else "On: it buys on paper, and live only through your live gates (Live with your PIN, AI trades go live, its own Trade live switch).",
 ) + (if (source == Solo2.SOURCE) soloDecisions(v) else emptyList())
 
 /**

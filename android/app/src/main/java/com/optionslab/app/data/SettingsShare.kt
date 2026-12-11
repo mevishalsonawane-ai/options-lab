@@ -172,13 +172,16 @@ object SettingsShare {
 
     private fun passedArms(today: LocalDate): List<String> {
         val v = PassedArmsHost.view.value
-        if (!v.loaded) return listOf("Passed-research arms (R51, R72, R52, Solo 2.0): not read yet.")
-        return listOf("Passed-research arms' paper today (R51, R72, R52, Solo 2.0):") + PassedArmsHost.SOURCES.map { s ->
+        // (11 Dec 2026: with the R250 AI selector's arm, which says why it takes no entry when its model or history is not in.)
+        if (!v.loaded) return listOf("Passed-research arms (R51, R72, R52, Solo 2.0, the R250 AI arm): not read yet.")
+        return listOf("Passed-research arms' paper today (R51, R72, R52, Solo 2.0, the R250 AI arm):") + PassedArmsHost.SOURCES.map { s ->
             val t = v.todayOf(s)
             "- ${PassedArmsHost.label(s)}: ${if (v.on(s)) "on" else "off (records would-be trades)"}" + (v.paused[s]?.let { " (switched itself off: $it)" } ?: "") +
                 " · today ${t.size} paper trade(s), ${t.count { it.exit == null }} held" +
                 (t.filter { it.exit == null }.map { it.symbol }.takeIf { it.isNotEmpty() }?.let { " (${it.joinToString()})" } ?: "") +
-                " · today's P&L ${LiveMirror.rs(v.todayPnl(s))} · ${v.status[s] ?: "no status"}"
+                " · today's P&L ${LiveMirror.rs(v.todayPnl(s))} · ${v.status[s] ?: "no status"}" +
+                (if (s == com.optionslab.engine.orb.AiSelArm.SOURCE) " · ${com.optionslab.engine.orb.AiSelArm.PASSED}" +
+                    (v.aiBlocked?.let { " · no entry: $it" } ?: "") else "")
         } + line("Passed arms") { PassedArmsHost.diagLine() } + "Today: $today"
     }
 

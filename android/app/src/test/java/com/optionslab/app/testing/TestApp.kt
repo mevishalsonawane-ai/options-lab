@@ -123,6 +123,11 @@ class TestApp : Application() {
         com.optionslab.app.data.PassedArmsHost.testNoAutoOn = true
         // 26 Oct: an entry retry is planned ([PassedArmsHost.plannedRetry]) but never launched by itself in a test.
         com.optionslab.app.data.PassedArmsHost.testNoRetry = true
+        // 11 Dec 2026: the R250 AI selector's arm reads nothing and decides nothing unless a test switches it on (its own tests do):
+        // the other tests' passes, books and status lines stay as they were, and none reaches NSE's or Upstox's hosts for it.
+        com.optionslab.app.data.PassedArmsHost.testNoAiSel = true
+        com.optionslab.app.data.PassedArmsHost.testAiModel = null
+        com.optionslab.app.data.PassedArmsHost.testParticipants = null
         com.optionslab.app.data.WatchlistHost.init(this)
         com.optionslab.app.data.NtfyArm.init(this)
         // 28 Oct: IraThinker's flow's one-time switch-on stays out of every other test (its own tests turn it back on).
