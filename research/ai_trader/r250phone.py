@@ -34,12 +34,13 @@ DRIVE_B = "gdrive:IraAlgo-data-lake/brain_models/r250"
 WF, LO = (2023, 2024, 2025, 2026), (2021, 2022, 2023, 2024, 2025, 2026)
 WIN_BAR, DD_BAR = 0.55, 26_689          # R248's bars: 55% wins; no more drawdown than R246's exit on the same picks
 
-# What the phone cannot compute (PREREG_PHONE.md): everything that needs the whole option chain minute by minute
-# (ATM +-10 strikes with OI and volume). The ATM-only chain inputs, the index, VIX, the calendar and NSE's daily
-# participant file stay.
-_CHAIN_WIDE = ("pcr_oi", "oi_c_chg", "oi_p_chg")
+# What the phone leaves blank (PREREG_PHONE.md): every input read from the option chain (the app's arms can read only
+# ATM +-6 strikes, without IV, and a chain read at each of 66 five-minute bars for five indices is too heavy for the
+# order path), and VIX's one-year percentile (the app keeps 45 daily VIX candles). The index, VIX, the calendar and
+# NSE's daily participant file stay.
+_CHAIN_ROWS = ("atm_iv", "iv_chg", "straddle_pct", "skew", "pcr_oi", "oi_c_chg", "oi_p_chg", "atm_vol5_lots", "liq_rng5", "liq_zero15", "implied_vs_real")
 _AV = ("av_ratio", "av_spike", "av_loss", "av_inc_run", "av_dec_run")
-PHONE_MISSING_BASE = _CHAIN_WIDE + tuple(FL.FLOW_COLS) + _AV + tuple(GX.CHAIN_COLS)
+PHONE_MISSING_BASE = _CHAIN_ROWS + tuple(FL.FLOW_COLS) + _AV + tuple(GX.CHAIN_COLS) + ("vix_pct1y",)
 
 
 def missing_cols(cols: list, base=PHONE_MISSING_BASE) -> list:
@@ -130,7 +131,8 @@ def cmd_run():
         print(nm, c["y2024_26"], {y: v["net"] for y, v in c["walk_forward"].items()}, "LO21/22", c["leave_one_year_out"]["2021"]["net"],
               c["leave_one_year_out"]["2022"]["net"], "twins", c["twins"], "PASS" if c["passes"] else "FAIL", flush=True)
     a, b = out["variants"]["A_frozen_design_blank_inputs"], out["variants"]["B_trained_without_them"]
-    out["chosen"] = "A_frozen_design_blank_inputs" if a["passes"] else ("B_trained_without_them" if b["passes"] else None)
+    ok = [nm for nm in ("B_trained_without_them", "A_frozen_design_blank_inputs") if out["variants"][nm]["passes"]]      # a tie goes to B
+    out["chosen"] = max(ok, key=lambda nm: out["variants"][nm]["y2024_26"]["net2"]) if ok else None
     json.dump(out, open(RES / "phone.json", "w"), indent=1, default=float)
     print("chosen:", out["chosen"])
 
