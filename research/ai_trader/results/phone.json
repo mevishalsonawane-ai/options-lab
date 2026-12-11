@@ -1,0 +1,234 @@
+{
+ "inputs": {
+  "all": 217,
+  "phone": 172,
+  "blank_on_the_phone": [
+   "vix_pct1y",
+   "atm_iv",
+   "iv_chg",
+   "straddle_pct",
+   "skew",
+   "pcr_oi",
+   "oi_c_chg",
+   "oi_p_chg",
+   "atm_vol5_lots",
+   "liq_rng5",
+   "liq_zero15",
+   "implied_vs_real",
+   "of_delta5",
+   "of_delta15",
+   "of_delta30",
+   "of_cvd_day",
+   "of_vol_z5",
+   "of_absorb5",
+   "of_absorb_lo",
+   "of_absorb_hi",
+   "of_exh15",
+   "of_climax",
+   "s_of_delta15",
+   "s_of_cvd_day",
+   "s_skew",
+   "s_pcr_oi",
+   "av_ratio",
+   "av_spike",
+   "av_loss",
+   "av_inc_run",
+   "av_dec_run",
+   "gex_net",
+   "gex_size",
+   "gex_flip_dist",
+   "gex_atm_share",
+   "call_wall_dist",
+   "put_wall_dist",
+   "call_wall_share",
+   "put_wall_share",
+   "wall_skew",
+   "maxpain_dist",
+   "s_gex_net",
+   "s_gex_flip_dist",
+   "s_wall_skew",
+   "s_maxpain_dist"
+  ]
+ },
+ "variants": {
+  "A_frozen_design_blank_inputs": {
+   "walk_forward": {
+    "2023": {
+     "trades": 4,
+     "win": 1.0,
+     "net": 1464,
+     "net1": 1489
+    },
+    "2024": {
+     "trades": 90,
+     "win": 0.6222,
+     "net": 4120,
+     "net1": 4886
+    },
+    "2025": {
+     "trades": 79,
+     "win": 0.7342,
+     "net": 50485,
+     "net1": 51762
+    },
+    "2026": {
+     "trades": 379,
+     "win": 0.6121,
+     "net": 94514,
+     "net1": 102123
+    }
+   },
+   "leave_one_year_out": {
+    "2021": {
+     "trades": 38,
+     "win": 0.6579,
+     "net": 4019
+    },
+    "2022": {
+     "trades": 63,
+     "win": 0.5873,
+     "net": 2556
+    },
+    "2023": {
+     "trades": 41,
+     "win": 0.8049,
+     "net": 8500
+    },
+    "2024": {
+     "trades": 43,
+     "win": 0.6744,
+     "net": 1731
+    },
+    "2025": {
+     "trades": 101,
+     "win": 0.7426,
+     "net": 52038
+    },
+    "2026": {
+     "trades": 379,
+     "win": 0.6121,
+     "net": 94514
+    }
+   },
+   "y2024_26": {
+    "trades": 548,
+    "per_day": 0.77,
+    "win": 0.6314,
+    "net2": 149119,
+    "net1": 158770,
+    "net3": 139448,
+    "late_fill_net2": 66646,
+    "late_fill_by_year": {
+     "2023": 1563,
+     "2024": -24361,
+     "2025": 37945,
+     "2026": 53062
+    },
+    "avg_win": 1244.0,
+    "avg_loss": -1392.6,
+    "max_dd": 22732,
+    "worst_day": -8113,
+    "sign_flip_p": 0.0008,
+    "mc_floor": 0.0279
+   },
+   "bh_q": 0.0008,
+   "twins": {
+    "real": 149120,
+    "median": -71546,
+    "p95": -17103,
+    "p": 0.001
+   },
+   "passes": true
+  },
+  "B_trained_without_them": {
+   "walk_forward": {
+    "2023": {
+     "trades": 124,
+     "win": 0.6613,
+     "net": 7648,
+     "net1": 8524
+    },
+    "2024": {
+     "trades": 139,
+     "win": 0.6187,
+     "net": 4466,
+     "net1": 5526
+    },
+    "2025": {
+     "trades": 149,
+     "win": 0.7181,
+     "net": 60630,
+     "net1": 63327
+    },
+    "2026": {
+     "trades": 433,
+     "win": 0.6236,
+     "net": 115404,
+     "net1": 124402
+    }
+   },
+   "leave_one_year_out": {
+    "2021": {
+     "trades": 47,
+     "win": 0.6596,
+     "net": 5218
+    },
+    "2022": {
+     "trades": 91,
+     "win": 0.6044,
+     "net": 3913
+    },
+    "2023": {
+     "trades": 117,
+     "win": 0.6752,
+     "net": 7226
+    },
+    "2024": {
+     "trades": 115,
+     "win": 0.6696,
+     "net": 13253
+    },
+    "2025": {
+     "trades": 191,
+     "win": 0.6911,
+     "net": 69846
+    },
+    "2026": {
+     "trades": 433,
+     "win": 0.6236,
+     "net": 115404
+    }
+   },
+   "y2024_26": {
+    "trades": 721,
+    "per_day": 1.01,
+    "win": 0.6422,
+    "net2": 180500,
+    "net1": 193254,
+    "net3": 167721,
+    "late_fill_net2": 86542,
+    "late_fill_by_year": {
+     "2023": 6337,
+     "2024": -14018,
+     "2025": 30495,
+     "2026": 70066
+    },
+    "avg_win": 1159.5,
+    "avg_loss": -1381.2,
+    "max_dd": 23410,
+    "worst_day": -9672,
+    "sign_flip_p": 0.0003,
+    "mc_floor": 0.0181
+   },
+   "bh_q": 0.0006,
+   "twins": {
+    "real": 180500,
+    "median": -95103,
+    "p95": -37280,
+    "p": 0.001
+   },
+   "passes": true
+  }
+ },
+ "chosen": "B_trained_without_them"
+}
