@@ -28,9 +28,10 @@ Data: Boss's Drive lake, cached outside git (`~/.cache/iraalgo/ai`). Nothing in 
 | R249 | Boss chose small targets: the model and rule FROZEN on 10 Dec (Drive `brain_models/r249`, hashes in `results/frozen_manifest.json`); forward test registered (`FORWARD.md`) | **no forward session yet**: the lake ends 13 Nov and the Dhan token has expired. Found: the expiry reading in the inputs is wrong on ~half the sessions from 29 Jul 2026; corrected, R248's 2026 year is +Rs 1.18 lakh against +1.14 lakh as tested (not flattered). Forward sessions take expiry from the exchange calendar |
 | **R250** | **Boss, 11 Dec: "Add it to paper, and whenever i click live, it should go live". The AI as the phone can run it: no option-chain inputs (45 of 217 left out), 20 sessions of history** | **passes R248's bar and is the app arm's model (frozen, Drive `brain_models/r250`): 2024-26 at 2x 732 trades, 64.2% won, +Rs 1.76 lakh, drawdown Rs 25.5k, p 0.0003; every year positive but 2021-24 small; a 1-minute-late fill makes +Rs 0.75 lakh with 2024 negative** |
 
-App (11 Dec, in progress): the Kotlin evaluator, indicator library and inputs are in the engine, each held to the research
-numbers; the arm "AI picks, small target (R250)" is being wired as a paper arm (on once, logged, undoable) whose live copy
-goes only through the existing live gates with its own Trade live switch OFF by default.
+App (11 Dec): the arm "AI picks, small target (R250)" is in the app (CLAUDE.md has its rules): the Kotlin evaluator, indicator
+library and inputs are held to the research numbers; its paper trades are kept in its own paper book (never the shared paper
+account), on once by this update, logged and undoable; its live copy goes only through the existing live gates, 1 lot, with its
+own Trade live switch OFF by default (on takes the PIN). Two independent reviews; watch its CI before installing.
 
 Next:
 1. Boss refreshes the Dhan access token (`DHAN_ACCESS_TOKEN` in the cloud environment; it answers 401 DH-901 since 10 Dec), or
