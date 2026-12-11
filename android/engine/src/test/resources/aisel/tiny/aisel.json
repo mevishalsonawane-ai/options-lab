@@ -1,0 +1,101 @@
+{
+ "format": "aisel-1",
+ "source": "tiny_frozen",
+ "features": [
+  "alpha",
+  "beta",
+  "gamma",
+  "delta",
+  "eps"
+ ],
+ "threshold": 0.6331699346405228,
+ "top": 0.7,
+ "rows": 306,
+ "boosters": [
+  {
+   "name": "clf_0",
+   "kind": "clf",
+   "sigmoid": true,
+   "trees": 8
+  },
+  {
+   "name": "clf_1",
+   "kind": "clf",
+   "sigmoid": true,
+   "trees": 6
+  },
+  {
+   "name": "reg_0",
+   "kind": "reg",
+   "sigmoid": false,
+   "trees": 7
+  },
+  {
+   "name": "reg_1",
+   "kind": "reg",
+   "sigmoid": false,
+   "trees": 9
+  }
+ ],
+ "trees": 30,
+ "nodes": 83,
+ "leaves": 113,
+ "layout": [
+  {
+   "name": "root",
+   "type": "i4",
+   "n": 30,
+   "offset": 0
+  },
+  {
+   "name": "feature",
+   "type": "i4",
+   "n": 83,
+   "offset": 120
+  },
+  {
+   "name": "left",
+   "type": "i4",
+   "n": 83,
+   "offset": 452
+  },
+  {
+   "name": "right",
+   "type": "i4",
+   "n": 83,
+   "offset": 784
+  },
+  {
+   "name": "flags",
+   "type": "u1",
+   "n": 83,
+   "offset": 1116
+  },
+  {
+   "name": "split",
+   "type": "f8",
+   "n": 83,
+   "offset": 1200
+  },
+  {
+   "name": "leaf",
+   "type": "f8",
+   "n": 113,
+   "offset": 1864
+  },
+  {
+   "name": "pa",
+   "type": "f8",
+   "n": 306,
+   "offset": 2768
+  },
+  {
+   "name": "ea",
+   "type": "f8",
+   "n": 306,
+   "offset": 5216
+  }
+ ],
+ "bytes": 7664,
+ "sha256": "478b387a51a53b381838f4b89ba56ad32488dc0aba4ad142db2f24004a2c0f23"
+}
