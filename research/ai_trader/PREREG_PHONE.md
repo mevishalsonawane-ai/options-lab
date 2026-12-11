@@ -40,3 +40,14 @@ download fails).
   sessions of minutes, so slow indicators start from a shorter warm-up than in research. Neither is measurable here;
   the paper arm is where it shows.
 - 2024-26 and the left-out years have been looked at many times in R235 - R249; this adds two more looks.
+
+## Addendum, 11 Dec 2026 - written before any R250 result was read (only pick counts had printed)
+The phone also has a short history (about 20 sessions of minute bars for this arm), so recursive indicators and some
+proposers start from a shorter warm-up than in research. `r250ref.py` builds every session's proposals and inputs
+exactly as the phone can (the research's own functions on the 20 sessions before; with the whole history it reproduces
+the research inputs to 1e-9 on four test sessions). Two **phone rows** are added, same rule, same bar:
+- **P - the chosen of A / B, scored on the phone's inputs** (trained on the research inputs).
+- **C - the design trained AND scored on the phone's own inputs and proposals** (172 inputs).
+The app runs a phone row, never A or B as such: of P and C that pass the bar (Benjamini-Hochberg now over all four
+rows), the higher 2024-26 net at 2x; a tie goes to C. That one is frozen once to 13 Nov 2026 (`frozen_r250/`). If
+neither phone row passes, it is reported as failed as the phone runs it, and may run only as Boss's named exception.
