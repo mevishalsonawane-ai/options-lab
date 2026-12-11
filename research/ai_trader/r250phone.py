@@ -223,6 +223,33 @@ def cmd_phone():
     print("chosen phone row:", out["chosen"])
 
 
+def cmd_sens():
+    """Descriptive (PREREG_PHONE.md): the chosen row on days the participant file cannot be had - its six inputs and the
+    signed twin blank on EVERY test day (the worst case). -> results/phone_sens.json"""
+    res = json.load(open(RES / "phone_rows.json"))
+    assert res["chosen"] == "P_B_on_phone_inputs", "written for the chosen row"
+    X, cols = EN.build()
+    keep = [c for c in cols if c not in missing_cols(cols)]
+    part = [c for c in keep if "fii" in c or "client" in c]
+    R = _ref()
+    days_all = np.sort(pd.read_parquet(DA.C / "rows.parquet", columns=["day"]).day.unique())
+    dy = np.array([date.fromordinal(int(d)).year for d in days_all])
+    yd = {Y: days_all[dy == Y] for Y in LO}
+    paths, exp = AG.Paths(), ME.expiry_map()
+    picks = {}
+    for kind, years in (("wf", WF), ("lo", LO)):
+        for Y in years:
+            tr = ME.train_split(X, Y, days_all)[0] if kind == "wf" else X[EN.loyo_mask(X, Y, days_all)]
+            te = R[R.year == Y]
+            s_tr, s_te = EN.blend(tr, blank(te, part), keep)
+            picks[(kind, Y)] = walk_own(te.assign(score=s_te), float(np.quantile(s_tr, EN.TOP)), paths, exp)
+            print(kind, Y, len(picks[(kind, Y)]), flush=True)
+    c = cell(picks, ST.attach(picks, paths, exp), yd)
+    c.pop("_day_series")
+    json.dump(dict(blank=part, row=c), open(RES / "phone_sens.json", "w"), indent=1, default=float)
+    print(c["y2024_26"], {y: v["net"] for y, v in c["walk_forward"].items()}, "LO21/22", c["leave_one_year_out"]["2021"]["net"], c["leave_one_year_out"]["2022"]["net"])
+
+
 def cmd_freeze():
     """The chosen phone row trained once on everything to 13 Nov 2026 -> frozen_r250/ (a P_A row is R249's frozen model
     itself: nothing to freeze)."""
@@ -252,4 +279,4 @@ def cmd_freeze():
 
 
 if __name__ == "__main__":
-    {"run": cmd_run, "phone": cmd_phone, "freeze": cmd_freeze}[sys.argv[1]]()
+    {"run": cmd_run, "phone": cmd_phone, "sens": cmd_sens, "freeze": cmd_freeze}[sys.argv[1]]()

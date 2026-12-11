@@ -1,0 +1,64 @@
+id: r250-ai-as-the-phone-runs-it
+title: 'R250 the small-target AI as the phone can run it: without the option-chain inputs, on 20 sessions of history; the model the app arm uses'
+family: ml
+date: '2026-12-11'
+doc: research/ai_trader/PREREG_PHONE.md
+hypothesis: 'Boss, 11 Dec 2026: "Add it to paper, and whenever i click live, it should go live". Pre-registered (PREREG_PHONE.md and its addendum,
+  before any number): the phone cannot compute 45 of the model''s 217 inputs (everything read from the option chain, and VIX''s one-year
+  percentile) and keeps about 20 sessions of minute history. R248''s rule (top 5%, no Donchian picks, 1-ITM, 1 lot, +10% / -15% / 30 minutes,
+  3 a day, one per index) still passes R248''s bar when the model is (A) the frozen design with those inputs blank, (B) trained without them,
+  and - the rows the app may run - (P) the chosen of A / B scored on the phone''s own inputs, (C) trained and scored on the phone''s inputs.
+  Signal source: the index; the option is bought by the strike rule.'
+data_version: 'Drive lake to 13 Nov 2026 as R246 used it (203,715 research proposals); the phone reference r250ref.py: 203,060 proposals built
+  from the 20 sessions before each day with the research''s own functions (with the whole history it reproduces the research inputs to 1e-9
+  on four sessions)'
+period:
+  design: 'walk-forward 2023 - 2026 (trained on everything before, 5-session embargo) and leave-one-year-out 2021 - 2026; judged on 2024 - 26
+    walk-forward plus 2021 / 2022 left out, as R246 / R248'
+  holdout: 'none untouched (as R246 / R248); the forward tests are R249''s (research log) and the app''s paper arm'
+instruments: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX]
+features:
+- 'signal source: the index. 172 inputs: the five indices'' bars (market state, breadth, the 55-indicator library, zones, pivots, trend lines),
+  India VIX, days to expiry, weekday / minute, three event flags, NSE''s participant-wise OI of the session before (20.6% of the frozen model''s
+  gain), proposer / index / side / confluence'
+- 'left out (45): ATM IV and its change, straddle, skew, PCR, OI changes, ATM volume and liquidity, implied against realised, the option-volume
+  flow proxies, abnormal volume, gamma, OI walls, max pain, and VIX''s one-year percentile'
+model_or_rule: 'R246''s blend (3 LightGBM win classifiers + 3 Huber expected-value regressors, seeds 1-3), top 5% of the training scores; rows A
+  and B walk one-trade-per-index as R248 did, the phone rows P and C on the trade''s own exit; frozen: row P_B (trained on the research inputs
+  without the 45, to 13 Nov 2026; threshold 0.941708268905087; ~/.cache/iraalgo/ai/frozen_r250, Drive brain_models/r250)'
+settings: research/ai_trader/r250phone.py
+prereg: research/ai_trader/PREREG_PHONE.md
+variants_tried: 4
+results:
+  summary: 'All at 2x costs, 2024-26 walk-forward. A (frozen design, 45 inputs blank): 548 trades, 63.1% won, +Rs 1,49,119, max drawdown 22,732,
+    p 0.0008 - passes. B (trained without them): 721 trades, 64.2% won, +Rs 1,80,500 (1x +1,93,254, x3 +1,67,721), drawdown 23,410, p 0.0003;
+    2023 +7,648, 2024 +4,466, 2025 +60,630, 2026 +1,15,404; left-out 2021 +5,218, 2022 +3,913 - passes, chosen of A / B. Phone rows (the
+    phone''s own inputs from 20 sessions): P (B scored on them): 732 trades, 1.03 a day, 64.2% won, +Rs 1,75,611 (1x +1,88,542, x3 +1,62,657),
+    average win 1,165 / loss -1,419, max drawdown 25,471, worst day -9,672, p 0.0003, BH q 0.0005 over the four rows, floor chance 2.0%,
+    random picks of the same days p 0.001 (median -95,616); 2023 +3,700, 2024 +5,635, 2025 +64,980, 2026 +1,04,996; left-out 2021 +2,523
+    (50 trades), 2022 +1,907 (95) - PASSES, chosen and frozen. C (trained on the phone''s inputs): 737 trades, 63.2% won, +Rs 1,75,997 -
+    FAILS the bar on drawdown alone (27,016 against 26,689). So the phone loses nothing material from the missing chain inputs or the short
+    history: P is within 3% of B. What does not change: the money is almost all 2025 - 26 (2021 - 2024 together about +12,800 on 386 trades);
+    a one-minute-late fill makes +74,598 with 2024 at -17,699; 363 of the 732 picks are Bollinger breakouts.'
+  costs: 'r220sim fill rules (be_sim, equal to r220sim.simulate), r206sim dated charges, 1x, 2x and x3 slippage'
+holdout_read: null
+verdict: paper-only
+validation:
+  costs: 'pass: row P +Rs 1,88,542 at 1x, +1,75,611 at 2x, +1,62,657 at x3 slippage over 2024-26'
+  walk_forward: 'pass: 2023 - 2026 each positive walk-forward and 2021 / 2022 positive as left-out years (small: +2,523 and +1,907); no untouched
+    holdout - the forward tests are R249''s log and the app''s paper arm'
+  monte_carlo: 'pass: Rs 50,000 start, chance of touching Rs 25,000 about 2.0%'
+  permutation: 'pass: day sign-flip p 0.0003; random non-Donchian picks of the same days p 0.001 (their median loses Rs 95,616)'
+  overfitting: 'pass with the standing caveat: 4 rows, BH q 0.0005; the choice rule and the bar were fixed before any number; C, the nearest
+    neighbour of the chosen row, makes the same money and fails only the drawdown bar by Rs 327; but these years have now been read in R235 -
+    R250'
+  lookahead: 'pass: the reference builds each proposal from bars up to its own bar (the research''s scramble- and prefix-tested functions on a
+    20-session window); the Kotlin port is held to it on four real sessions at six decision minutes each, with a scramble test of later minutes'
+  survivorship: 'n/a: index options'
+  paper_forward: 'n/a: starting - the app''s paper arm (switched on by Boss''s ask of 11 Dec 2026) is its forward test; R249''s research forward
+    log has no session yet'
+notes: 'Where the phone still differs from this row, not measurable here: its bars come from Upstox / Zerodha, not the lake''s vendor; it buys
+  some seconds after the bar close, never at the exact next open (and lets the pick go after 60 seconds); the three event flags are 0 on the
+  phone (the model has 19 splits on the budget and RBI flags); the participant file may fail to download (measured apart, phone_sens.json);
+  on an expiry day the app''s expiry choice is R51''s, not the expiring contract. Live only through every existing gate, with its own Trade
+  live switch off by default.'

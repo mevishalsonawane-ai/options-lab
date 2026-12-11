@@ -1,0 +1,26 @@
+{
+ "study": "R250",
+ "row": "P_B_on_phone_inputs",
+ "frozen_on": "2026-12-11",
+ "trained_to": "2026-11-13",
+ "trained_from": "2021-08-02",
+ "proposals": 203715,
+ "sessions": 1308,
+ "inputs": 172,
+ "history_sessions": 20,
+ "threshold": 0.941708268905087,
+ "top": 0.95,
+ "in_sample_share_over_threshold": 0.05,
+ "drive": "gdrive:IraAlgo-data-lake/brain_models/r250",
+ "sha256": {
+  "clf_0.txt": "dee45066cf2cfd7599f4d8cb04ce18257d5a31d335e7b1fbff98a03a8637359e",
+  "clf_1.txt": "d5c78a083fe453da3d52d6f0f1f9498514ef3e829f10d8bc2dcd3a52b597a090",
+  "clf_2.txt": "b0c3bb7ba7b8664de49a61a5f554b70f243b5c4cc22fc186cee95f6921c2a154",
+  "meta.json": "38854244aaaa077fb2904b3db857a1863e071f5007631d0be085f4c968fa4aa7",
+  "ref_scores.parquet": "1d28e5a577bea99cf170214f6164d695abd1c1f2ccb30bffb81b6f738670ca0e",
+  "reg_0.txt": "54d07475ba0a9e7089a0e63f3b50e93ec73455ce3bdf5e014220b7583e0285a8",
+  "reg_1.txt": "b0e99dc4f8c869f98a37ddca28a0036bfc5346b64813315d35ce9fbadb1e4229",
+  "reg_2.txt": "966dd5e8adefd98c45315101f39c0c8f0f9b25d0477277ec751db34273935c1d",
+  "train_scores.npz": "dc848cbd1fdd5dc2aaec6ec890d77b7dbe34a528234313f9e110b1c825592aa0"
+ }
+}
