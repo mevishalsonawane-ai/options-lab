@@ -215,5 +215,37 @@ def cmd_selftest(days=(738, 900, 1100, 1290)):
     return worst
 
 
+_W = None
+
+
+def _one(d: int):
+    import warnings
+    warnings.simplefilter("ignore")
+    return day_frame(_W, d, _COLS)
+
+
+def cmd_build(procs: int = 3):
+    """Every session's phone frame (K_PHONE sessions of history), priced as the research pool was (-15% / +30% / 30
+    minutes at 1x and 2x, for the walk's busy rule) -> ref_k20.parquet. Sessions from the 16th with options, 2021 on."""
+    import json
+    from multiprocessing import Pool
+    global _W, _COLS
+    _COLS = json.load(open(Path("~/.cache/iraalgo/ai/frozen_r249/meta.json").expanduser()))["cols"]
+    _W = World()
+    days = sorted({int(d) for u in DA.UNDS for d, h in zip(_W.G[u]["days"], _W.G[u]["hasopt"]) if h and date.fromordinal(int(d)).year >= 2021})
+    with Pool(procs) as pool:
+        parts = []
+        for n, f in enumerate(pool.imap(_one, days, chunksize=8)):
+            parts.append(f)
+            if n % 100 == 0:
+                print("built", n, "of", len(days), flush=True)
+    X = pd.concat([f for f in parts if len(f)], ignore_index=True)
+    X["e"] = X.dm + 1
+    paths = ME.AG.Paths()
+    X = ME.price_pool(ME.tradable(X, paths), paths, ME.expiry_map())
+    X.to_parquet(DA.C / f"ref_k{K_PHONE}.parquet")
+    print(X.shape, X.groupby("year").size().to_dict())
+
+
 if __name__ == "__main__":
-    {"selftest": cmd_selftest}[sys.argv[1]]()
+    {"selftest": cmd_selftest, "build": cmd_build}[sys.argv[1]]()

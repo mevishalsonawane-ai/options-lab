@@ -51,3 +51,6 @@ the research inputs to 1e-9 on four test sessions). Two **phone rows** are added
 The app runs a phone row, never A or B as such: of P and C that pass the bar (Benjamini-Hochberg now over all four
 rows), the higher 2024-26 net at 2x; a tie goes to C. That one is frozen once to 13 Nov 2026 (`frozen_r250/`). If
 neither phone row passes, it is reported as failed as the phone runs it, and may run only as Boss's named exception.
+- The phone rows walk "one open trade per index" on the trade's OWN exit (the +10% / -15% / 30-minute exit row), which is
+  what the app can know; A and B keep R248's walk (busy to the -15% / +30% / 30-minute exit row). Written before any
+  result.
