@@ -119,12 +119,22 @@ def day_frame(W: World, d: int, cols: list, k: int | None = K_PHONE, upto: int |
     p["dm"] = 5 * p.b + 4
     p = p[(p.dm + 1 >= ME.FIRST_E) & (p.dm + 1 <= ME.LAST_E)]
     # R52: the open outside yesterday's value area, confirmed by the first bar's close; never on its index's expiry day
-    r52 = AR.r52_signals({u: M[u] for u in unds}, years=(date.fromordinal(d).year,)) if all(len(M[u]["days"]) > 1 for u in unds) else pd.DataFrame()
-    if len(r52):
-        r52 = r52[(r52.day == d).to_numpy() & np.array([W.dte.get((u, d), np.nan) != 0 for u in r52.und], dtype=bool)]
-        if upto is not None and upto < 4:
-            r52 = r52.iloc[0:0]
-        p = pd.concat([p, pd.DataFrame(dict(strat="R52", und=r52.und, day=d, b=0, side=np.where(r52.side == "C", 1, -1), dm=4))], ignore_index=True)
+    r52 = []
+    for u in unds:                                         # r242arms.r52_signals' rule, one index at a time
+        g = M[u]
+        if len(g["days"]) < 2 or W.dte.get((u, d), np.nan) == 0 or (upto is not None and upto < 4):
+            continue
+        poc, vah, val = AR.H37.profile_levels(g["high"][-2:-1], g["low"][-2:-1], g["close"][-2:-1])[0]
+        o, c = g["open"][-1], g["close"][-1]
+        c5 = c[:5][np.isfinite(c[:5])]
+        if not (poc == poc) or not np.isfinite(o).any() or not len(c5):
+            continue
+        op, cl = o[np.isfinite(o)][0], c5[-1]
+        side = 1 if (op > vah and cl > vah) else (-1 if (op < val and cl < val) else 0)
+        if side:
+            r52.append(dict(strat="R52", und=u, day=d, b=0, side=side, dm=4))
+    if r52:
+        p = pd.concat([p, pd.DataFrame(r52)], ignore_index=True)
     if upto is not None:
         p = p[p.dm <= upto]
     p = p.sort_values(["day", "dm", "und", "strat"]).reset_index(drop=True)
