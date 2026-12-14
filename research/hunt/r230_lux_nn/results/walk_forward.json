@@ -1,0 +1,64 @@
+{
+ "R230-NN": {
+  "2023": {
+   "pick": "R230-NN|model=\"mlp64\",h=15,q=0.98|stop30|tgtnone",
+   "train_net": 3646.59,
+   "net": -11471,
+   "net_1x": -10936,
+   "trades": 64
+  },
+  "2024": {
+   "pick": "R230-NN|model=\"mlp64\",h=15,q=0.98|stop40|tgtnone",
+   "train_net": -4563.26,
+   "net": 1931,
+   "net_1x": 2906,
+   "trades": 126
+  },
+  "2025": {
+   "pick": "R230-NN|model=\"mlp64\",h=15,q=0.98|stop40|tgt60",
+   "train_net": -2352.09,
+   "net": -3429,
+   "net_1x": -466,
+   "trades": 212
+  },
+  "2026": {
+   "pick": "R230-NN|model=\"mlp128x64\",h=30,q=0.95|stop40|tgtnone",
+   "train_net": 10721.9,
+   "net": 19255,
+   "net_1x": 21743,
+   "trades": 176
+  },
+  "all_blocks_profit": false
+ },
+ "R230-VOTE": {
+  "2023": {
+   "pick": "R230-VOTE|model=\"vote\",h=30,q=0.98|stop20|tgt30",
+   "train_net": 3510.18,
+   "net": -1494,
+   "net_1x": 44,
+   "trades": 212
+  },
+  "2024": {
+   "pick": "R230-VOTE|model=\"vote\",h=15,q=0.98|stop20|tgt60",
+   "train_net": 3090.79,
+   "net": -28945,
+   "net_1x": -26991,
+   "trades": 246
+  },
+  "2025": {
+   "pick": "R230-VOTE|model=\"vote\",h=30,q=0.98|stop20|tgt60",
+   "train_net": -20163.63,
+   "net": -5875,
+   "net_1x": -2520,
+   "trades": 227
+  },
+  "2026": {
+   "pick": "R230-VOTE|model=\"vote\",h=30,q=0.98|stop20|tgt60",
+   "train_net": -23995.88,
+   "net": -1336,
+   "net_1x": 816,
+   "trades": 145
+  },
+  "all_blocks_profit": false
+ }
+}

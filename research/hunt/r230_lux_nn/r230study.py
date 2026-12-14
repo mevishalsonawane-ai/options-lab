@@ -293,7 +293,7 @@ def cmd_run():
             tr = ST.run_variant(c, v["stop"], v["tgt"])
             trades[v["id"]] = tr
             r = ST.summarise(v, tr, cal)
-            r.update(v["p"])
+            r.update(model=v["p"]["model"], h=v["p"]["h"], qthr=v["p"]["q"])     # qthr: the call threshold (q is BH's)
             r["years_profit_oos"] = int(sum(r[f"y_{y}"] > 0 for y in OOS))
             rows.append(r)
         print(sid, SETS[(sid, si)], len(c["e"]), rows[-1]["trades"], rows[-1]["net2"], flush=True)
@@ -303,6 +303,18 @@ def cmd_run():
     pd.to_pickle(trades, CACHE / "trades.pkl")
     pd.to_pickle(rows, CACHE / "rows.pkl")
     finish(V, rows, trades, cal)
+
+
+def cmd_finish():
+    """Re-score from the saved pricing (no new option price): rows get qthr from their variant."""
+    D, dec_rows, _ = load()
+    _install(D, dec_rows)
+    V = variants()
+    Vb = {v["id"]: v for v in V}
+    rows = pd.read_pickle(CACHE / "rows.pkl")
+    for r in rows:
+        r["qthr"] = Vb[r["id"]]["p"]["q"]
+    finish(V, rows, pd.read_pickle(CACHE / "trades.pkl"), ST.calendar())
 
 
 def rank_key(r):
@@ -343,7 +355,7 @@ def finish(V, rows, trades, cal):
         df.drop(columns=["si"]).to_csv(f, index=False)
     meta = {f"{m}_h{h}": json.loads((CACHE / f"pred_{m}_h{h}.json").read_text()) for m in MODELS for h in HS}
     best_model = (df.sort_values(["years_profit_oos", "q", "net2"], ascending=[False, True, False])
-                  .groupby(["model", "h"]).head(1)[["model", "h", "q", "id", "trades", "win", "net2", "years_profit_oos", "ruin"]])
+                  .groupby(["model", "h"]).head(1)[["model", "h", "qthr", "q", "id", "trades", "win", "net2", "years_profit_oos", "ruin"]])
     summ = dict(written=datetime.now(timezone.utc).isoformat(timespec="seconds"), variants=len(rows), items=len(F.items()),
                 calendar_days=len(cal), profitable_2x=int((df.net2 > 0).sum()), profitable_1x=int((df.net1 > 0).sum()),
                 every_oos_year_2x=int((df.years_profit_oos == len(OOS)).sum()), q_lt_010=int((df.q < 0.10).sum()),
@@ -370,4 +382,4 @@ def _one_step(a, b):
 
 if __name__ == "__main__":
     a = (sys.argv[1:] or [""])[0]
-    {"fit": cmd_fit, "run": cmd_run}.get(a, lambda: sys.exit(__doc__))()
+    {"fit": cmd_fit, "run": cmd_run, "finish": cmd_finish}.get(a, lambda: sys.exit(__doc__))()

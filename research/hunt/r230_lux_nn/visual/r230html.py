@@ -37,7 +37,7 @@ def esc(x):
 
 
 def label(r):
-    return f"{NAMES[r['model']]}, {int(r['h'])}-min target, top {int(round((1 - float(r['q'])) * 100))}% calls"
+    return f"{NAMES[r['model']]}, {int(r['h'])}-min target, top {int(round((1 - float(r['qthr'])) * 100))}% calls"
 
 
 def main():
@@ -84,6 +84,14 @@ def main():
                          f"<td class='{'pos' if bb.ruin < 0.10 else 'neg'}'>{pct(bb.ruin)}</td></tr>")
     mtab = ("<div class='wrap'><table class='t'><tr><th class='l'>Model</th><th>Variants profitable</th><th>Median 2x net</th>"
             "<th>Best 2x net</th><th>Its years +</th><th>Trades</th><th>Win</th><th>Ruin</th></tr>" + "".join(mrows) + "</table></div>")
+    hit = json.loads((RES / "direction_hit_posthoc.json").read_text())
+    hrow = "".join(f"<tr><td class='l'>{esc(NAMES[k.split('_h')[0]])}, {k.split('_h')[1].split('_')[0]}-min, top "
+                   f"{int(round((1 - float(k.split('_q')[1])) * 100))}% calls</td><td>{v[0]:,}</td><td>{pct(v[1])}</td></tr>"
+                   for k, v in hit.items())
+    mtab += ("<p class='sub'>Post-hoc description (not a test, computed after the run): how often each model's calls on the "
+             "unseen years got the index's direction right over its horizon. A coin is 50%.</p><div class='wrap'><table class='t' "
+             "style='max-width:560px'><tr><th class='l'>Model, calls</th><th>Calls</th><th>Direction right</th></tr>" + hrow +
+             "</table></div>")
     # ---------------------------------------------------------------- top 30
     t30 = df.head(30)
     mx = max(abs(t30[[f"y_{y}" for y in YEARS]].values).max(), 1)
