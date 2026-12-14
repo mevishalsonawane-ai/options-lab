@@ -48,8 +48,9 @@ def _ent(e):
 
 
 def _run(lid, idx, p, **kw):
+    f = SG.STRATS[lid] if lid in SG.STRATS else getattr(M, lid.lower())      # L0767: merged into L0306, kept as code
     with np.errstate(all="ignore"):
-        return SG.STRATS[lid](_ctx(idx, **kw), p)
+        return f(_ctx(idx, **kw), p)
 
 
 # ------------------------------------------------------------------------------------------------ opening ranges

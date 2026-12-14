@@ -3373,8 +3373,8 @@
   "title": "DR/IDR Candles",
   "url": "https://www.luxalgo.com/library/indicator/dr-idr-candles/",
   "family": "Time, Sessions & Seasonality",
-  "class": "rule",
-  "merged_into": null,
+  "class": "duplicate",
+  "merged_into": "L0306",
   "rules": {
    "entry_long": "5-min close above the DR high",
    "entry_short": "5-min close below the DR low",
@@ -3404,7 +3404,7 @@
   ],
   "testable": "yes",
   "testable_why": "index OHLC; the 09:30-10:30 regular window mapped to the NSE first hour",
-  "priced": true,
+  "priced": false,
   "r219": {
    "id": "S004",
    "match": "near",
@@ -3415,7 +3415,7 @@
    "NIFTY": 1173,
    "SENSEX": 1142
   },
-  "notes": "DR coded (wicks); the IDR (bodies) earlier read not coded."
+  "notes": "DR coded (wicks); the IDR (bodies) earlier read not coded. | Lead, 14 Dec 2026: merged into L0306 (slice c): on real NIFTY and SENSEX index data its entries and exits are identical to L0306's (same first-hour break), so it is not priced twice."
  },
  {
   "id": "L0768",

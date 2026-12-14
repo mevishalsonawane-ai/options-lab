@@ -692,7 +692,7 @@ def l0760(ctx, p):
     return I.exits(ctx, e, stop=e["mid"])
 
 
-@lux("L0767")
+# L0767 is not registered: its entries equal L0306 (slice c) on real data; merged into L0306 by the lead, 14 Dec 2026
 def l0767(ctx, p):
     """DR/IDR Candles (LuxAlgo), NSE clock: the defining range is the first `dr_min` (60) minutes (the page's regular
     09:30-10:30 window = the first hour). The day's first tf-minute close above the DR high -> CE (the DR low is expected
