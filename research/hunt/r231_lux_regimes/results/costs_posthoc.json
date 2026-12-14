@@ -1,0 +1,42 @@
+{
+ "trades": 365757,
+ "avg_premium_paid": 6267,
+ "net2_per_trade": -110.3,
+ "net1_per_trade": -98.9,
+ "no_slippage_per_trade": -87.5,
+ "win2": 0.3085,
+ "win_no_slippage": 0.3144,
+ "by_year": {
+  "2021": {
+   "net2": -98.1,
+   "no_slip": -76.8,
+   "premium": 4861
+  },
+  "2022": {
+   "net2": -104.7,
+   "no_slip": -81.2,
+   "premium": 6075
+  },
+  "2023": {
+   "net2": -88.1,
+   "no_slip": -71.6,
+   "premium": 3649
+  },
+  "2024": {
+   "net2": -88.3,
+   "no_slip": -72.3,
+   "premium": 4638
+  },
+  "2025": {
+   "net2": -200.3,
+   "no_slip": -170.4,
+   "premium": 8588
+  },
+  "2026": {
+   "net2": -66.4,
+   "no_slip": -36.7,
+   "premium": 9229
+  }
+ },
+ "note": "Zerodha charges on one NIFTY / SENSEX ATM lot round trip at this premium are roughly Rs 55 - 60 (Rs 40 brokerage, STT, exchange fees, GST, stamp); so before all costs the average signal is about -Rs 30 a trade, close to break-even"
+}

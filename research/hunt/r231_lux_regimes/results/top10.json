@@ -1,0 +1,714 @@
+{
+ "top": [
+  {
+   "rank": 1,
+   "id": "L0756@S1",
+   "item": "L0756",
+   "split": "S1",
+   "trades": 63,
+   "win": 0.4127,
+   "net2": 44537,
+   "net1": 45711,
+   "avg_win": 5632,
+   "avg_loss": -2754,
+   "worst_trade": -5388,
+   "worst_month": [
+    "2025-04",
+    -7580
+   ],
+   "max_dd": 15037,
+   "periods": [
+    20578,
+    23959
+   ],
+   "periods_profit": 2,
+   "ruin": 0.165,
+   "p": 0.1556844315568443,
+   "q": 1.0,
+   "mc": {
+    "n": 10000,
+    "final_p5": -22166,
+    "final_p50": 42393,
+    "final_p95": 114894,
+    "p_loss": 0.1459,
+    "dd_p50": 25103,
+    "dd_p95": 50855,
+    "dd_p99": 66015,
+    "dd_actual": 15037,
+    "p_hit_floor": 0.159
+   },
+   "twins": {
+    "n": 200,
+    "real": 44537,
+    "p": 0.0199,
+    "median": -1189,
+    "p95": 32249,
+    "trades": 63
+   },
+   "neighbours": {
+    "stop20|tgtnone": 51239,
+    "stop40|tgtnone": 38021,
+    "stop30|tgt60": 37135
+   },
+   "conds": {
+    "every_test_period_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "ruin_under_10pct": false,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": false,
+    "neighbours_profit": true,
+    "lookahead_clean": true,
+    "walk_forward_filter_frozen": true
+   },
+   "passed": false,
+   "rules": [
+    [
+     "trend_al",
+     ">=",
+     0.0059457299465215385
+    ]
+   ],
+   "title": "8am Road Map Zone"
+  },
+  {
+   "rank": 2,
+   "id": "L0277@S2",
+   "item": "L0277",
+   "split": "S2",
+   "trades": 56,
+   "win": 0.4107,
+   "net2": 43328,
+   "net1": 44088,
+   "avg_win": 4221,
+   "avg_loss": -1629,
+   "worst_trade": -4498,
+   "worst_month": [
+    "2026-08",
+    -5131
+   ],
+   "max_dd": 12736,
+   "periods": [
+    41445,
+    1883
+   ],
+   "periods_profit": 2,
+   "ruin": 0.022,
+   "p": 0.0685931406859314,
+   "q": 1.0,
+   "mc": {
+    "n": 10000,
+    "final_p5": -1596,
+    "final_p50": 42355,
+    "final_p95": 91905,
+    "p_loss": 0.0578,
+    "dd_p50": 13494,
+    "dd_p95": 26848,
+    "dd_p99": 36264,
+    "dd_actual": 12736,
+    "p_hit_floor": 0.0182
+   },
+   "twins": {
+    "n": 200,
+    "real": 43328,
+    "p": 0.0547,
+    "median": 2293,
+    "p95": 42549,
+    "trades": 56
+   },
+   "neighbours": {
+    "stop20|tgtnone": 35071,
+    "stop40|tgtnone": 41006,
+    "stop30|tgt60": 26837
+   },
+   "conds": {
+    "every_test_period_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": false,
+    "bh_q_lt_010": false,
+    "neighbours_profit": true,
+    "lookahead_clean": true,
+    "walk_forward_filter_frozen": true
+   },
+   "passed": false,
+   "rules": [
+    [
+     "prev_rng",
+     "<=",
+     0.007226499415401289
+    ]
+   ],
+   "title": "Volatility Breakout"
+  },
+  {
+   "rank": 3,
+   "id": "L0014@S2",
+   "item": "L0014",
+   "split": "S2",
+   "trades": 31,
+   "win": 0.5806,
+   "net2": 37823,
+   "net1": 38239,
+   "avg_win": 3009,
+   "avg_loss": -1257,
+   "worst_trade": -3685,
+   "worst_month": [
+    "2026-11",
+    -3685
+   ],
+   "max_dd": 4889,
+   "periods": [
+    31283,
+    6540
+   ],
+   "periods_profit": 2,
+   "ruin": 0.0,
+   "p": 0.0415958404159584,
+   "q": 1.0,
+   "mc": {
+    "n": 10000,
+    "final_p5": 4348,
+    "final_p50": 35768,
+    "final_p95": 81577,
+    "p_loss": 0.0263,
+    "dd_p50": 5692,
+    "dd_p95": 12260,
+    "dd_p99": 16527,
+    "dd_actual": 4889,
+    "p_hit_floor": 0.0
+   },
+   "twins": {
+    "n": 200,
+    "real": 37823,
+    "p": 0.0945,
+    "median": 11795,
+    "p95": 43692,
+    "trades": 31
+   },
+   "neighbours": {
+    "stop20|tgtnone": 3083,
+    "stop40|tgtnone": 41528,
+    "stop30|tgt60": 31255
+   },
+   "conds": {
+    "every_test_period_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": false,
+    "bh_q_lt_010": false,
+    "neighbours_profit": true,
+    "lookahead_clean": true,
+    "walk_forward_filter_frozen": true
+   },
+   "passed": false,
+   "rules": [
+    [
+     "prev_rng",
+     "<=",
+     0.007226499415401289
+    ]
+   ],
+   "title": "Evasive SuperTrend"
+  },
+  {
+   "rank": 4,
+   "id": "L0436@S2",
+   "item": "L0436",
+   "split": "S2",
+   "trades": 46,
+   "win": 0.5,
+   "net2": 36434,
+   "net1": 37036,
+   "avg_win": 2950,
+   "avg_loss": -1366,
+   "worst_trade": -3043,
+   "worst_month": [
+    "2026-08",
+    -14188
+   ],
+   "max_dd": 16405,
+   "periods": [
+    35408,
+    1027
+   ],
+   "periods_profit": 2,
+   "ruin": 0.002,
+   "p": 0.04329567043295671,
+   "q": 1.0,
+   "mc": {
+    "n": 10000,
+    "final_p5": 2369,
+    "final_p50": 35627,
+    "final_p95": 72531,
+    "p_loss": 0.0369,
+    "dd_p50": 8915,
+    "dd_p95": 17944,
+    "dd_p99": 24163,
+    "dd_actual": 16405,
+    "p_hit_floor": 0.0023
+   },
+   "twins": {
+    "n": 200,
+    "real": 36434,
+    "p": 0.0348,
+    "median": -1133,
+    "p95": 29096,
+    "trades": 46
+   },
+   "neighbours": {
+    "stop20|tgtnone": 31640,
+    "stop40|tgtnone": 34160,
+    "stop30|tgt60": 31742
+   },
+   "conds": {
+    "every_test_period_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": false,
+    "neighbours_profit": true,
+    "lookahead_clean": true,
+    "walk_forward_filter_frozen": true
+   },
+   "passed": false,
+   "rules": [
+    [
+     "prev_rng",
+     "<=",
+     0.007226499415401289
+    ]
+   ],
+   "title": "Re-distribution"
+  },
+  {
+   "rank": 5,
+   "id": "L0412@S2",
+   "item": "L0412",
+   "split": "S2",
+   "trades": 65,
+   "win": 0.4923,
+   "net2": 36243,
+   "net1": 37125,
+   "avg_win": 2945,
+   "avg_loss": -1758,
+   "worst_trade": -4367,
+   "worst_month": [
+    "2026-11",
+    -3685
+   ],
+   "max_dd": 9616,
+   "periods": [
+    28730,
+    7513
+   ],
+   "periods_profit": 2,
+   "ruin": 0.024,
+   "p": 0.07549245075492451,
+   "q": 1.0,
+   "mc": {
+    "n": 10000,
+    "final_p5": -4258,
+    "final_p50": 35946,
+    "final_p95": 79334,
+    "p_loss": 0.0725,
+    "dd_p50": 13699,
+    "dd_p95": 27711,
+    "dd_p99": 36612,
+    "dd_actual": 9616,
+    "p_hit_floor": 0.0227
+   },
+   "twins": {
+    "n": 200,
+    "real": 36243,
+    "p": 0.0945,
+    "median": 2081,
+    "p95": 42697,
+    "trades": 65
+   },
+   "neighbours": {
+    "stop20|tgtnone": 29154,
+    "stop40|tgtnone": 36935,
+    "stop30|tgt60": 18501
+   },
+   "conds": {
+    "every_test_period_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": false,
+    "bh_q_lt_010": false,
+    "neighbours_profit": true,
+    "lookahead_clean": true,
+    "walk_forward_filter_frozen": true
+   },
+   "passed": false,
+   "rules": [
+    [
+     "prev_rng",
+     "<=",
+     0.007226499415401289
+    ]
+   ],
+   "title": "Master Pattern"
+  },
+  {
+   "rank": 6,
+   "id": "L0233@S2",
+   "item": "L0233",
+   "split": "S2",
+   "trades": 40,
+   "win": 0.425,
+   "net2": 35913,
+   "net1": 36472,
+   "avg_win": 4254,
+   "avg_loss": -1582,
+   "worst_trade": -3964,
+   "worst_month": [
+    "2026-06",
+    -7771
+   ],
+   "max_dd": 7980,
+   "periods": [
+    28025,
+    7888
+   ],
+   "periods_profit": 2,
+   "ruin": 0.011,
+   "p": 0.0795920407959204,
+   "q": 1.0,
+   "mc": {
+    "n": 10000,
+    "final_p5": -3212,
+    "final_p50": 35137,
+    "final_p95": 79826,
+    "p_loss": 0.0652,
+    "dd_p50": 10845,
+    "dd_p95": 22528,
+    "dd_p99": 29735,
+    "dd_actual": 7980,
+    "p_hit_floor": 0.0108
+   },
+   "twins": {
+    "n": 200,
+    "real": 35913,
+    "p": 0.0796,
+    "median": 3009,
+    "p95": 42706,
+    "trades": 40
+   },
+   "neighbours": {
+    "stop20|tgtnone": 6252,
+    "stop40|tgtnone": 34765,
+    "stop30|tgt60": 20191
+   },
+   "conds": {
+    "every_test_period_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": false,
+    "bh_q_lt_010": false,
+    "neighbours_profit": true,
+    "lookahead_clean": true,
+    "walk_forward_filter_frozen": true
+   },
+   "passed": false,
+   "rules": [
+    [
+     "prev_rng",
+     "<=",
+     0.007226499415401289
+    ]
+   ],
+   "title": "Proximal Range Filter"
+  },
+  {
+   "rank": 7,
+   "id": "L0677@S1",
+   "item": "L0677",
+   "split": "S1",
+   "trades": 177,
+   "win": 0.3842,
+   "net2": 30873,
+   "net1": 33862,
+   "avg_win": 4358,
+   "avg_loss": -2436,
+   "worst_trade": -7380,
+   "worst_month": [
+    "2026-06",
+    -15357
+   ],
+   "max_dd": 49021,
+   "periods": [
+    26993,
+    3880
+   ],
+   "periods_profit": 2,
+   "ruin": 0.475,
+   "p": 0.30726927307269275,
+   "q": 1.0,
+   "mc": {
+    "n": 10000,
+    "final_p5": -65555,
+    "final_p50": 27449,
+    "final_p95": 129302,
+    "p_loss": 0.3264,
+    "dd_p50": 50701,
+    "dd_p95": 102503,
+    "dd_p99": 126366,
+    "dd_actual": 49021,
+    "p_hit_floor": 0.4899
+   },
+   "twins": {
+    "n": 200,
+    "real": 30873,
+    "p": 0.2488,
+    "median": -6508,
+    "p95": 66383,
+    "trades": 177
+   },
+   "neighbours": {
+    "stop20|tgtnone": 91316,
+    "stop40|tgtnone": 16748,
+    "stop30|tgt60": -1776
+   },
+   "conds": {
+    "every_test_period_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "ruin_under_10pct": false,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": false,
+    "bh_q_lt_010": false,
+    "neighbours_profit": false,
+    "lookahead_clean": true,
+    "walk_forward_filter_frozen": true
+   },
+   "passed": false,
+   "rules": [
+    [
+     "trend_al",
+     ">=",
+     0.0059457299465215385
+    ]
+   ],
+   "title": "Pivot Points Standard"
+  },
+  {
+   "rank": 8,
+   "id": "L0222@S1",
+   "item": "L0222",
+   "split": "S1",
+   "trades": 178,
+   "win": 0.3989,
+   "net2": 30281,
+   "net1": 33116,
+   "avg_win": 3477,
+   "avg_loss": -2024,
+   "worst_trade": -6061,
+   "worst_month": [
+    "2026-07",
+    -14709
+   ],
+   "max_dd": 30454,
+   "periods": [
+    13982,
+    16299
+   ],
+   "periods_profit": 2,
+   "ruin": 0.365,
+   "p": 0.28047195280471954,
+   "q": 1.0,
+   "mc": {
+    "n": 10000,
+    "final_p5": -50251,
+    "final_p50": 27454,
+    "final_p95": 114667,
+    "p_loss": 0.2873,
+    "dd_p50": 40688,
+    "dd_p95": 80797,
+    "dd_p99": 104522,
+    "dd_actual": 30454,
+    "p_hit_floor": 0.3827
+   },
+   "twins": {
+    "n": 200,
+    "real": 30281,
+    "p": 0.3035,
+    "median": 5626,
+    "p95": 83043,
+    "trades": 178
+   },
+   "neighbours": {
+    "stop20|tgtnone": 3736,
+    "stop40|tgtnone": 25826,
+    "stop30|tgt60": 33035
+   },
+   "conds": {
+    "every_test_period_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "ruin_under_10pct": false,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": false,
+    "bh_q_lt_010": false,
+    "neighbours_profit": true,
+    "lookahead_clean": true,
+    "walk_forward_filter_frozen": true
+   },
+   "passed": false,
+   "rules": [
+    [
+     "trend_al",
+     ">=",
+     0.0059457299465215385
+    ]
+   ],
+   "title": "Predictive Ranges"
+  },
+  {
+   "rank": 9,
+   "id": "L0298@S2",
+   "item": "L0298",
+   "split": "S2",
+   "trades": 77,
+   "win": 0.4286,
+   "net2": 26354,
+   "net1": 27470,
+   "avg_win": 3311,
+   "avg_loss": -1885,
+   "worst_trade": -4305,
+   "worst_month": [
+    "2026-05",
+    -9178
+   ],
+   "max_dd": 19395,
+   "periods": [
+    25661,
+    694
+   ],
+   "periods_profit": 2,
+   "ruin": 0.131,
+   "p": 0.20387961203879612,
+   "q": 1.0,
+   "mc": {
+    "n": 10000,
+    "final_p5": -24008,
+    "final_p50": 24985,
+    "final_p95": 80435,
+    "p_loss": 0.2081,
+    "dd_p50": 21090,
+    "dd_p95": 43109,
+    "dd_p99": 54430,
+    "dd_actual": 19395,
+    "p_hit_floor": 0.1261
+   },
+   "twins": {
+    "n": 200,
+    "real": 26354,
+    "p": 0.1095,
+    "median": -908,
+    "p95": 41242,
+    "trades": 77
+   },
+   "neighbours": {
+    "stop20|tgtnone": 3103,
+    "stop40|tgtnone": 21409,
+    "stop30|tgt60": -4531
+   },
+   "conds": {
+    "every_test_period_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "ruin_under_10pct": false,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": false,
+    "bh_q_lt_010": false,
+    "neighbours_profit": false,
+    "lookahead_clean": true,
+    "walk_forward_filter_frozen": true
+   },
+   "passed": false,
+   "rules": [
+    [
+     "prev_rng",
+     "<=",
+     0.007226499415401289
+    ]
+   ],
+   "title": "POC Sweep Reclaim"
+  },
+  {
+   "rank": 10,
+   "id": "C0538@S2",
+   "item": "C0538",
+   "split": "S2",
+   "trades": 55,
+   "win": 0.3818,
+   "net2": 24147,
+   "net1": 24864,
+   "avg_win": 3612,
+   "avg_loss": -1521,
+   "worst_trade": -2757,
+   "worst_month": [
+    "2026-04",
+    -3774
+   ],
+   "max_dd": 13784,
+   "periods": [
+    11360,
+    12786
+   ],
+   "periods_profit": 2,
+   "ruin": 0.047,
+   "p": 0.1790820917908209,
+   "q": 1.0,
+   "mc": {
+    "n": 10000,
+    "final_p5": -14842,
+    "final_p50": 23227,
+    "final_p95": 68037,
+    "p_loss": 0.1663,
+    "dd_p50": 14214,
+    "dd_p95": 29472,
+    "dd_p99": 38063,
+    "dd_actual": 13784,
+    "p_hit_floor": 0.0404
+   },
+   "twins": {
+    "n": 200,
+    "real": 24147,
+    "p": 0.2438,
+    "median": 6058,
+    "p95": 47771,
+    "trades": 55
+   },
+   "neighbours": {
+    "stop20|tgtnone": 23229,
+    "stop40|tgtnone": 15330,
+    "stop30|tgt60": 9769
+   },
+   "conds": {
+    "every_test_period_profit_2x": true,
+    "costs_1x_2x_positive": true,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": false,
+    "bh_q_lt_010": false,
+    "neighbours_profit": true,
+    "lookahead_clean": true,
+    "walk_forward_filter_frozen": true
+   },
+   "passed": false,
+   "rules": [
+    [
+     "prev_rng",
+     "<=",
+     0.007226499415401289
+    ]
+   ],
+   "title": "Range Filter"
+  }
+ ]
+}

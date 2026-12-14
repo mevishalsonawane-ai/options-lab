@@ -388,6 +388,26 @@ def cmd_all():
     print(json.dumps(summ, indent=1, default=str))
 
 
+def cmd_costs():
+    """Descriptive, after the run: how much of the average loss is slippage. 1x - 2x net = one unit of R186's extra
+    slippage, so net2 + 2 x (net1 - net2) is the trade with no slippage (charges only). Also each item's 2026 result
+    with and without the S2 filter (post hoc, R229's walked trades) to see whether the filter made the 2026 profit."""
+    a = table()
+    slip = a.net1 - a.net2
+    z = a.net2 + 2 * slip
+    out = dict(trades=int(len(a)), avg_premium_paid=round(float((a.real_e * a.qty).mean())),
+               net2_per_trade=round(float(a.net2.mean()), 1), net1_per_trade=round(float(a.net1.mean()), 1),
+               no_slippage_per_trade=round(float(z.mean()), 1), win2=round(float((a.net2 > 0).mean()), 4),
+               win_no_slippage=round(float((z > 0).mean()), 4),
+               by_year={str(y): dict(net2=round(float(g.net2.mean()), 1), no_slip=round(float((g.net2 + 2 * (g.net1 - g.net2)).mean()), 1),
+                                     premium=round(float((g.real_e * g.qty).mean()))) for y, g in a.groupby("year")},
+               note="Zerodha charges on one NIFTY / SENSEX ATM lot round trip at this premium are roughly Rs 55 - 60 "
+                    "(Rs 40 brokerage, STT, exchange fees, GST, stamp); so before all costs the average signal is about "
+                    "-Rs 30 a trade, close to break-even")
+    (RES / "costs_posthoc.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
     a = (sys.argv[1:] or [""])[0]
-    {"table": cmd_table, "all": cmd_all}.get(a, lambda: sys.exit(__doc__))()
+    {"table": cmd_table, "all": cmd_all, "costs": cmd_costs}.get(a, lambda: sys.exit(__doc__))()

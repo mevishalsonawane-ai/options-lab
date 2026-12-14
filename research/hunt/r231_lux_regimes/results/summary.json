@@ -1,0 +1,81 @@
+{
+ "written": "2026-12-14T16:59:07+00:00",
+ "trades": 365757,
+ "items": 306,
+ "filters": {
+  "S1": [
+   {
+    "rule": "trend_al >= 0.00594573 (q60)",
+    "design_ret": -0.0095,
+    "before": -0.0192,
+    "keep": 0.392,
+    "period_uplift": [
+     0.0231,
+     0.0066,
+     0.0192,
+     0.0003
+    ]
+   }
+  ],
+  "S2": [
+   {
+    "rule": "prev_rng <= 0.0072265 (q40)",
+    "design_ret": -0.001,
+    "before": -0.0193,
+    "keep": 0.404,
+    "period_uplift": [
+     0.0216,
+     0.0121
+    ]
+   }
+  ]
+ },
+ "baseline": {
+  "S1": {
+   "pooled": {
+    "n": 136170,
+    "win": 0.3166,
+    "ret": -0.0122,
+    "net": -18886914,
+    "net_per_trade": -138.7
+   },
+   "items_profitable": 43,
+   "of": 306
+  },
+  "S2": {
+   "pooled": {
+    "n": 62651,
+    "win": 0.319,
+    "ret": -0.0043,
+    "net": -4161433,
+    "net_per_trade": -66.4
+   },
+   "items_profitable": 106,
+   "of": 306
+  }
+ },
+ "rewalk": {
+  "S1": {
+   "items_profitable": 41,
+   "every_period": 9,
+   "win_ge_55": 4,
+   "ruin_lt_010_profitable": 22
+  },
+  "S2": {
+   "items_profitable": 117,
+   "every_period": 20,
+   "win_ge_55": 6,
+   "ruin_lt_010_profitable": 86
+  }
+ },
+ "bh_m": 612,
+ "q_lt_010": 0,
+ "min_q": 1.0,
+ "min_p": 0.0018249908750456248,
+ "any_passed": false,
+ "passed": [],
+ "lookahead": {
+  "checked": 108,
+  "changed": 0
+ }
+}
