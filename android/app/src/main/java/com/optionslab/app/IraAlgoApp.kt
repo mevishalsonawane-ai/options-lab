@@ -196,6 +196,8 @@ class IraAlgoApp : Application() {
         com.optionslab.app.data.S5Arm.init(this)
         // 29 Oct: CISD + network (R133 S3-V2-E3) on paper, Boss's second exception.
         com.optionslab.app.data.CisdArm.init(this)
+        // 14 Dec 2026 (Boss: "Best one, prove on paper"): Quiet-day Breakout (R231) on paper, failed gates, Boss's exception (its file only).
+        com.optionslab.app.data.QuietBreakoutArm.init(this)
         // 30 Oct (Boss: "If i switch any arm off, it should be always run in shadow"): the switched-off shadow's book (its file only).
         com.optionslab.app.data.OffShadow.init(this)
         com.optionslab.app.data.StockOptions.init(this)

@@ -437,7 +437,8 @@ object Diag {
     private fun lateArmLines(): String =
         runCatching { FlowArm.diagLine() }.getOrElse { "IraThinker's flow: could not read" } + "\n" +
             runCatching { S5Arm.diagLine(hideNet = true) }.getOrElse { "S5 Trail: could not read" } + "\n" +
-            runCatching { CisdArm.diagLine(hideNet = true) }.getOrElse { "CISD + network: could not read" } + "\n"
+            runCatching { CisdArm.diagLine(hideNet = true) }.getOrElse { "CISD + network: could not read" } + "\n" +
+            runCatching { QuietBreakoutArm.diagLine(hideNet = true) }.getOrElse { "Quiet-day Breakout: could not read" } + "\n"
 
     private fun mcxArmLines(): String =
         (runCatching { McxPaperArms.diagLine() }.getOrElse { "MCX paper arms: could not read" }) + "\n" +

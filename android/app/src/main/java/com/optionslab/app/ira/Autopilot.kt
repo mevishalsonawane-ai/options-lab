@@ -588,6 +588,13 @@ internal object Autopilot {
                 if (c.to != AutoChange.ON && c.to != AutoChange.SWITCHED_OFF) return null
                 val said = kotlinx.coroutines.runBlocking { com.optionslab.app.data.CisdArm.setArmed(c.to == AutoChange.ON, log = false) }
                 said.takeIf { !it.contains("not ready") }
+            } else if (c.target == AutoChange.QBO_TARGET) {
+                // 14 Dec 2026: Quiet-day Breakout (on by the update on Boss's choice, [logQboOn]; Boss's own flips, [qboSwitchedByBoss]): its
+                // Undo switches the arm off (or back on) - PAPER only, no PIN; its live copy keeps its own Trade live switch (off until Boss).
+                // Only Boss's Undo reaches here: no automatic change of Autopilot targets this arm.
+                if (c.to != AutoChange.ON && c.to != AutoChange.SWITCHED_OFF) return null
+                val said = kotlinx.coroutines.runBlocking { com.optionslab.app.data.QuietBreakoutArm.setArmed(c.to == AutoChange.ON, log = false) }
+                said.takeIf { !it.contains("not ready") }
             } else if (c.target == AutoChange.FT3_TARGET) {
                 // 21 Oct: FT3 near-ATM morning ([logFt3On]): its Undo switches the arm off (or, undone twice, back on) - on paper,
                 // never Zerodha itself (its live path is the standard one, behind the PIN and Shadow), so no PIN either way.
@@ -1427,6 +1434,35 @@ internal object Autopilot {
                 synchronized(lock) {
                     bossPaperFlip(AutoChange.CISD_TARGET, on, today, if (on) AutoChange.cisdOn() else AutoChange.paperArmOffByBoss(AutoChange.CISD_TARGET, "CISD + network"),
                         if (on) "switched on from its row; on paper - failed gates, Boss's exception" else "switched off from its row; paper only")
+                }
+            } }
+        }
+    }
+
+    /**
+     * 14 Dec 2026 (Boss, after R229 - R231: "Best one, prove on paper"): Quiet-day Breakout switched on on PAPER once by the update, Boss's
+     * choice - logged as Boss's (kept), once per phone ([com.optionslab.app.data.TimelineOnce.QUIET_BREAKOUT]), undone in one tap (the arm
+     * off; paper, no PIN). Failed gates, Boss's exception; its Trade live starts off.
+     */
+    fun logQboOn() {
+        if (!enabled()) return
+        logBossOwnOnce(AutoChange.qboOn(), "Quiet-day Breakout switched on on paper (Boss's choice, 14 Dec: \"Best one, prove on paper\"); failed " +
+            "gates, Boss's exception - paper; its Trade live starts off (live only if you turn it on, with your PIN, through every live gate)",
+            once = com.optionslab.app.data.TimelineOnce.QUIET_BREAKOUT)
+    }
+
+    /** 14 Dec 2026: Boss switched Quiet-day Breakout from its row: both ways logged as a new kept entry ([bossPaperFlip]). Paper only. */
+    fun qboSwitchedByBoss(on: Boolean) {
+        if (!enabled()) return
+        scope.launch(trailLane) {
+            logOrder.withLock { runCatching {
+                val waited = kotlinx.coroutines.withTimeoutOrNull(INIT_WAIT_MS) { while (appContext == null) kotlinx.coroutines.delay(100) }
+                if (waited == null) { runCatching { Diag.record("autopilot", "not logged (Autopilot not started): Quiet-day Breakout ${if (on) "on" else "off"}") }; return@runCatching }
+                awaitLoaded()
+                val today = runCatching { Market.today() }.getOrElse { LocalDate.now() }
+                synchronized(lock) {
+                    bossPaperFlip(AutoChange.QBO_TARGET, on, today, if (on) AutoChange.qboOn() else AutoChange.paperArmOffByBoss(AutoChange.QBO_TARGET, "Quiet-day Breakout"),
+                        if (on) "switched on from its row; on paper - failed gates, Boss's exception" else "switched off from its row; paper only (it runs in shadow)")
                 }
             } }
         }

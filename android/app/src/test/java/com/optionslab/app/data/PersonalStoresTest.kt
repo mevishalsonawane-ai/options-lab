@@ -496,6 +496,10 @@ class PersonalStoresTest {
         s("CisdArm") {
             kotlinx.coroutines.runBlocking { com.optionslab.app.data.CisdArm.setArmed(true, log = false) }   // book in memory + cisd_arm.vault
         },
+        // 14 Dec 2026: Quiet-day Breakout's paper book.
+        s("QuietBreakoutArm") {
+            kotlinx.coroutines.runBlocking { com.optionslab.app.data.QuietBreakoutArm.setArmed(true, log = false) }   // book in memory + quiet_breakout_arm.vault
+        },
         // 30 Oct: the switched-off shadow - one would-be trade (memory + off_shadow.vault).
         s("OffShadow") {
             com.optionslab.app.data.OffShadow.testSession = true

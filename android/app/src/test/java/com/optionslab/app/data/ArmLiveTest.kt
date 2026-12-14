@@ -99,6 +99,8 @@ class ArmLiveTest : RobolectricTest() {
     @Test fun everyIntradayArmsLiveEntryBuysItsPaperLotsThenRestsItsStopAtZerodha() {
         runBlocking { ArmLive.setLive(LiveMirror.NTFY_ALERTS, true, pinConfirmed = true) }   // its switch starts off (Boss's own)
         runBlocking { ArmLive.setLive(com.optionslab.engine.signals.FlowRules.SOURCE, true, pinConfirmed = true) }   // 28 Oct: IraThinker's flow's too
+        // 14 Dec 2026: Quiet-day Breakout's Trade live starts off too (Boss's own, with the PIN).
+        runBlocking { ArmLive.setLive(com.optionslab.engine.orb.QuietBreakout.SOURCE, true, pinConfirmed = true) }
         SecurePrefs.putAll(mapOf("g.trades" to 0, "k.maxOrders" to 500))          // every arm once in one day: no day caps in this test
         // Solo (midday) stays in shadow (Jarvis's Solo, not proven): its own test below.
         val intraday = LiveMirror.ARMS.filter { it.exchange == "NFO" && it.product == "MIS" && it.key != LiveMirror.SOLO_MIDDAY }
@@ -923,8 +925,10 @@ class ArmLiveTest : RobolectricTest() {
         ArmLive.wipe(); java.io.File(context.noBackupFilesDir, "arm_live.vault").delete()
         SecurePrefs.put(ArmLive.K_SHADOW, null); SecurePrefs.put(ArmLive.K_SWITCHES, null)
         runBlocking { ArmLive.refresh() }
-        // 19 Nov 2026 (audit batch 2: ntfy's live gate): ntfy alerts alone starts with Trade live off (only its topic protects it).
-        for (a in LiveMirror.ARMS) { assertEquals(a.key, a.key == LiveMirror.SOLO_MIDDAY, view().shadowOn(a.key)); assertEquals(a.key, a.key != LiveMirror.NTFY_ALERTS, view().on(a.key)) }
+        // 19 Nov 2026 (audit batch 2: ntfy's live gate): ntfy alerts starts with Trade live off (only its topic protects it); 14 Dec 2026:
+        // Quiet-day Breakout too (Boss's exception, on paper until he turns its live on himself).
+        val startOff = setOf(LiveMirror.NTFY_ALERTS, com.optionslab.engine.orb.QuietBreakout.SOURCE)
+        for (a in LiveMirror.ARMS) { assertEquals(a.key, a.key == LiveMirror.SOLO_MIDDAY, view().shadowOn(a.key)); assertEquals(a.key, a.key !in startOff, view().on(a.key)) }
         ArmLive.entered(ask(donchian, "fresh"))
         assertEquals("the entry and its stop", 2, kite.placed.size)
         assertEquals(1, view().openReal.size); assertEquals(0, view().openShadow.size)
@@ -3365,7 +3369,7 @@ class ArmLiveTest : RobolectricTest() {
         // Every paper host with an exit sale that can lose that race tells its own exit.
         fun src(f: String) = listOf(java.io.File("src/main/java/com/optionslab/app/data/$f"), java.io.File("app/src/main/java/com/optionslab/app/data/$f")).first { it.isFile }.readText()
         for (f in listOf("S5Arm.kt", "CisdArm.kt", "NtfyArm.kt", "FlowArm.kt", "Ft3Arm.kt", "VixDivArm.kt", "HeroTicketArm.kt", "McxPaperArms.kt",
-                "PassedArmsHost.kt", "ShadowArms.kt"))
+                "PassedArmsHost.kt", "ShadowArms.kt", "QuietBreakoutArm.kt"))
             assertTrue("$f tells its own exit", src(f).contains("ArmLive.ruleExit("))
     }
 

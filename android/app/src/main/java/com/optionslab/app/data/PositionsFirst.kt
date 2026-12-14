@@ -252,6 +252,8 @@ object PositionsFirst {
         one("S5 Trail") { S5Arm.refresh().open.isNotEmpty() }
         // 29 Oct: CISD + network on paper (its own book) - restored here, with its index stop and lock, first.
         one("CISD + network") { CisdArm.refresh().open.isNotEmpty() }
+        // 14 Dec 2026: Quiet-day Breakout on paper (its own book) - restored here, with its resting premium stop and index exit, first.
+        one("Quiet-day Breakout") { QuietBreakoutArm.refresh().open.isNotEmpty() }
         // Jarvis's own paper trades (review, 14 Oct; the fast exits' minute lane counts them).
         if (com.optionslab.app.BuildConfig.JARVIS) one("Jarvis") { com.optionslab.app.ira.IraSolo.holdingOrThrow() }
         return readAll(books)

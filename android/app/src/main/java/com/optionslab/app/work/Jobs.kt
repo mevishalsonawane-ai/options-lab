@@ -848,6 +848,8 @@ object Tasks {
             split(com.optionslab.app.data.FlowArm.realDue(), late, if (com.optionslab.app.data.FlowArm.wantsPass()) com.optionslab.ira.Supervisor.Step(com.optionslab.app.data.FastPath.FLOW) { com.optionslab.app.data.FlowArm.tick() } else null),
             split(com.optionslab.app.data.S5Arm.realDue(), late, if (com.optionslab.app.data.S5Arm.wantsPass()) com.optionslab.ira.Supervisor.Step(com.optionslab.app.data.FastPath.S5) { com.optionslab.app.data.S5Arm.tick() } else null),
             split(com.optionslab.app.data.CisdArm.realDue(), late, if (com.optionslab.app.data.CisdArm.wantsPass()) com.optionslab.ira.Supervisor.Step(com.optionslab.app.data.FastPath.CISD) { com.optionslab.app.data.CisdArm.tick() } else null),
+            // 14 Dec 2026: Quiet-day Breakout (paper, Boss's exception): its exits, and its 1-minute looks 09:20-14:33 (only when it needs a pass).
+            split(com.optionslab.app.data.QuietBreakoutArm.realDue(), late, if (com.optionslab.app.data.QuietBreakoutArm.wantsPass()) com.optionslab.ira.Supervisor.Step(com.optionslab.app.data.FastPath.QBO) { com.optionslab.app.data.QuietBreakoutArm.tick() } else null),
             // 30 Oct: the switched-off shadow's would-be trades (only when one is open): priced, never an order.
             split(false, late, if (com.optionslab.app.data.OffShadow.wantsPass()) com.optionslab.ira.Supervisor.Step(com.optionslab.app.data.FastPath.OFF_SHADOW) { com.optionslab.app.data.OffShadow.watch() } else null),
             com.optionslab.ira.Supervisor.Step("Pine scripts") { com.optionslab.app.data.PineAuto.tick() },
@@ -872,6 +874,7 @@ object Tasks {
             { com.optionslab.app.data.HeroTicketArm.ensureRead() }, { com.optionslab.app.data.Ft3Arm.ensureRead() },
             { com.optionslab.app.data.PassedArmsHost.ensureRead() }, { com.optionslab.app.data.FlowArm.ensureRead() },
             { com.optionslab.app.data.S5Arm.ensureRead() }, { com.optionslab.app.data.CisdArm.ensureRead() },
+            { com.optionslab.app.data.QuietBreakoutArm.ensureRead() },
         )) try { read() } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Throwable) { stepFailed("arm books", e) }
     }
 
@@ -1232,6 +1235,8 @@ object Tasks {
             split(com.optionslab.app.data.FlowArm.realDue(), late, if (com.optionslab.app.data.FlowArm.wantsPass()) com.optionslab.ira.Supervisor.Step(com.optionslab.app.data.FastPath.FLOW) { com.optionslab.app.data.FlowArm.tick() } else null),
             split(com.optionslab.app.data.S5Arm.realDue(), late, if (com.optionslab.app.data.S5Arm.wantsPass()) com.optionslab.ira.Supervisor.Step(com.optionslab.app.data.FastPath.S5) { com.optionslab.app.data.S5Arm.tick() } else null),
             split(com.optionslab.app.data.CisdArm.realDue(), late, if (com.optionslab.app.data.CisdArm.wantsPass()) com.optionslab.ira.Supervisor.Step(com.optionslab.app.data.FastPath.CISD) { com.optionslab.app.data.CisdArm.tick() } else null),
+            // 14 Dec 2026: Quiet-day Breakout (paper, Boss's exception): its exits, and its 1-minute looks 09:20-14:33 (only when it needs a pass).
+            split(com.optionslab.app.data.QuietBreakoutArm.realDue(), late, if (com.optionslab.app.data.QuietBreakoutArm.wantsPass()) com.optionslab.ira.Supervisor.Step(com.optionslab.app.data.FastPath.QBO) { com.optionslab.app.data.QuietBreakoutArm.tick() } else null),
             // 30 Oct: the switched-off shadow's would-be trades (only when one is open): priced, never an order.
             split(false, late, if (com.optionslab.app.data.OffShadow.wantsPass()) com.optionslab.ira.Supervisor.Step(com.optionslab.app.data.FastPath.OFF_SHADOW) { com.optionslab.app.data.OffShadow.watch() } else null),
             // Pine scripts set to auto-trade: decide on each completed candle, sell at 15:15.
@@ -2291,6 +2296,7 @@ class WatchService : Service() {
                             Tasks.split(com.optionslab.app.data.FlowArm.realDue(), late, if (com.optionslab.app.data.FlowArm.wantsPass()) com.optionslab.ira.Supervisor.Step("bar-close entry check: ${com.optionslab.app.data.FastPath.FLOW}") { com.optionslab.app.data.FlowArm.tick() } else null),
                             Tasks.split(com.optionslab.app.data.S5Arm.realDue(), late, if (com.optionslab.app.data.S5Arm.decisionDue()) com.optionslab.ira.Supervisor.Step("bar-close entry check: ${com.optionslab.app.data.FastPath.S5}") { com.optionslab.app.data.S5Arm.tick() } else null),
                             Tasks.split(com.optionslab.app.data.CisdArm.realDue(), late, if (com.optionslab.app.data.CisdArm.decisionDue()) com.optionslab.ira.Supervisor.Step("bar-close entry check: ${com.optionslab.app.data.FastPath.CISD}") { com.optionslab.app.data.CisdArm.tick() } else null),
+                            Tasks.split(com.optionslab.app.data.QuietBreakoutArm.realDue(), late, if (com.optionslab.app.data.QuietBreakoutArm.decisionDue() && com.optionslab.app.data.QuietBreakoutArm.wantsPass()) com.optionslab.ira.Supervisor.Step("bar-close entry check: ${com.optionslab.app.data.FastPath.QBO}") { com.optionslab.app.data.QuietBreakoutArm.tick() } else null),
                         ), WatchWorkers.ARMS_WAIT_MS, inOrder = false)
                         com.optionslab.app.data.OffShadow.runLate(late)
                         // Smart scheduling: the minute arms just looked at this minute; the next pass need not look again for it.

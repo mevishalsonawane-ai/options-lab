@@ -673,6 +673,28 @@ class AutoChangeTest {
         assertEquals(A.FT3_TARGET, A.paperArmOffByBoss(A.FT3_TARGET, "FT3").target)
     }
 
+    /**
+     * 14 Dec 2026 (Boss: "Best one, prove on paper"): Quiet-day Breakout's switch-on is Boss's own change, on PAPER (no PIN either way),
+     * labelled "failed gates, Boss's exception", its Trade live said to start off; its Undo switches it off; never one Autopilot makes.
+     */
+    @Test fun quietDayBreakoutsSwitchOnIsBossOwnOnPaperAndSaysItFailedTheGates() {
+        val c = A.qboOn()
+        assertEquals(AutoChange.Kind.PAPER_ARM_ON, c.kind)
+        assertEquals(A.QBO_TARGET, c.target); assertEquals("paperarm:r231_qbo", c.target)
+        assertEquals(A.SWITCHED_OFF, c.from); assertEquals(A.ON, c.to)
+        assertEquals(AutoChange.Scope.PAPER, c.scope)
+        assertTrue(A.bossOwn(c.kind))
+        assertEquals("Quiet-day Breakout's switch (paper)", c.what)
+        assertTrue(c.reason.contains("Best one, prove on paper") && c.reason.contains("failed gates, Boss's exception") &&
+            c.reason.contains("FAILED the research gates") && c.reason.contains("Trade live starts off"), c.reason)
+        assertFalse(A.undoNeedsPin(c), "paper only: no PIN")
+        assertEquals(A.SWITCHED_OFF, A.inverse(c, "undone by you").to)
+        assertFalse(A.never(c))
+        val off = A.paperArmOffByBoss(A.QBO_TARGET, "Quiet-day Breakout")
+        assertEquals(AutoChange.Risk.LOWER, A.riskOf(off))
+        assertFalse(A.undoNeedsPin(off), "back on: paper only, no PIN")
+    }
+
     /** 19 Nov 2026: a loss-limit stop lifted on Boss's choice is Boss's own, raises live risk, and is a record only (no Undo). */
     @Test fun aLossLiftIsBossOwnAndARecordOnly() {
         val c = AutoChange.lossLift(SegmentLock.Trip.LIVE, "switched Zerodha's daily loss limit off", "14:02")

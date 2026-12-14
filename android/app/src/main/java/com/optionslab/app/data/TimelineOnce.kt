@@ -23,6 +23,8 @@ internal object TimelineOnce {
     const val SAME_DIR_CAP = Upkeep.TIMELINE_ONCE + "sameDirCap"
     /** Liquidity's no-twin rule on paper by the 20 Oct update ([LiquidityTest]). */
     const val LIQ_NO_TWIN = Upkeep.TIMELINE_ONCE + "liqNoTwin"
+    /** 14 Dec 2026: Quiet-day Breakout on paper by the update, Boss's choice ([QuietBreakoutArm]). */
+    const val QUIET_BREAKOUT = Upkeep.TIMELINE_ONCE + "quietBreakout"
 
     /** Whether [key]'s entry is (or was) in the change timeline on this phone; null while the settings vault cannot be read (not now). */
     fun done(key: String): Boolean? {

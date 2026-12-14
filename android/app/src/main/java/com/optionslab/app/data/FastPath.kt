@@ -229,6 +229,7 @@ object FastPath {
             FlowArm.holding() ||
             S5Arm.holding() ||
             CisdArm.holding() ||
+            QuietBreakoutArm.holding() ||
             McxPaperArms.view.value.let { v -> v.armed.values.any { it } || v.open.isNotEmpty() } ||
             // 22 Nov 2026 (B6 review): Solo's hint from memory (it read and parsed its whole book from the vault here, on this thread).
             (jarvis && runCatching { com.optionslab.app.ira.IraSolo.holdingQuick() }.getOrDefault(false)) ||
@@ -340,8 +341,9 @@ object FastPath {
         return true
     }
 
-    /** B5 merge review: whether ntfy, Flow, S5 or CISD holds a paper position now (memory only). */
-    internal fun paperOnlyHolding(): Boolean = runCatching { NtfyArm.holding() || FlowArm.holding() || S5Arm.holding() || CisdArm.holding() }.getOrDefault(true)
+    /** B5 merge review: whether ntfy, Flow, S5, CISD or (14 Dec 2026) Quiet-day Breakout holds a paper position now (memory only). */
+    internal fun paperOnlyHolding(): Boolean = runCatching { NtfyArm.holding() || FlowArm.holding() || S5Arm.holding() || CisdArm.holding() ||
+        QuietBreakoutArm.holding() }.getOrDefault(true)
 
     /** B5 merge review: the minute lane's follow-up live look is due when the paper-only arms held something before their exits, or still do. Pure. */
     internal fun followUpLook(heldBefore: Boolean, heldAfter: Boolean): Boolean = heldBefore || heldAfter
@@ -409,6 +411,8 @@ object FastPath {
                     step(S5) { S5Arm.manageOnly() }
                     // 29 Oct: CISD + network on paper: its index stop, profit lock and square-off every minute (exits only).
                     step(CISD) { CisdArm.manageOnly() }
+                    // 14 Dec 2026: Quiet-day Breakout on paper: its premium stop, index exit and square-off every minute (exits only).
+                    step(QBO) { QuietBreakoutArm.manageOnly() }
                     // 18 Oct: the live trades of the paper-only arms just above follow their exits at once. B5 merge review: when one of them
                     // held something before its exits ran (one just closed its last: its live copy follows now) or holds something now; with
                     // none of them in, the look after PASSED_ARMS above was this pass's.
@@ -455,6 +459,8 @@ object FastPath {
     const val S5 = "S5 Trail (paper)"
     /** CISD + network's step name (as [HERO_TICKET]: in the rounds only when it needs a pass, [CisdArm.wantsPass]). */
     const val CISD = "CISD + network (paper)"
+    /** 14 Dec 2026: Quiet-day Breakout's step name (as [HERO_TICKET]: in the rounds only when it needs a pass, [QuietBreakoutArm.wantsPass]). */
+    const val QBO = "Quiet-day Breakout (paper)"
     /** 30 Oct: the switched-off shadow's step name (in the arms' rounds only while a would-be trade is open, [OffShadow.wantsPass]). */
     const val OFF_SHADOW = "Switched-off shadow"
 

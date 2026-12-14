@@ -715,6 +715,27 @@ object AutoChange {
             "paper only, never live",
         Evidence(0, 0.0, AgentLessons.Confidence.STRONG), Risk.RAISE, Scope.PAPER, what = "CISD + network's switch (paper)")
 
+    /** The target of Quiet-day Breakout's paper switch ([Kind.PAPER_ARM_ON], 14 Dec 2026). */
+    const val QBO_TARGET = "paperarm:r231_qbo"
+
+    /** Boss's words that asked for Quiet-day Breakout (14 Dec 2026), quoted as he wrote them. */
+    const val CHOICE_QBO = "your choice (14 Dec: \"Best one, prove on paper\")"
+
+    /**
+     * 14 Dec 2026 (Boss, after R229 - R231: "Best one, prove on paper"): Quiet-day Breakout - R229's L0277 Volatility Breakout (R220's
+     * S066, k 0.5) with R231's quiet-day filter - switched on once by the update, and again by Boss from its row: "off → on" on PAPER,
+     * logged as Boss's (kept), undone in one tap (the arm off; paper, no PIN either way). It FAILED the research gates (Benjamini-
+     * Hochberg q 1.00; 2023 and 2024 lost money): Boss's exception. Its live copy is the standard one, with its own Trade live switch,
+     * which starts off: nothing here touches Live, "AI trades go live", its Trade live or its Shadow.
+     */
+    fun qboOn(): Change = Change(Kind.PAPER_ARM_ON, QBO_TARGET, SWITCHED_OFF, ON,
+        "$CHOICE_QBO: Quiet-day Breakout switched on on paper - on NIFTY and SENSEX after a quiet previous session (its range at most " +
+            "0.72% of its close), the first 1-minute close half that range beyond today's open buys the ATM option, 1 lot; out at −30%, " +
+            "on a close back through the open, or at 15:15; it FAILED the research gates (R229 - R231: Benjamini-Hochberg q 1.00; 2023 " +
+            "and 2024 lost money), so it runs as your exception (failed gates, Boss's exception) so new days decide; its Trade live " +
+            "starts off - live only if you turn it on, then through every live gate",
+        Evidence(0, 0.0, AgentLessons.Confidence.STRONG), Risk.RAISE, Scope.PAPER, what = "Quiet-day Breakout's switch (paper)")
+
     /** The target of a passed-research paper arm's switch ([Kind.PAPER_ARM_ON]): "paperarm:" + its source. */
     const val PAPER_ARM = "paperarm:"
     /**

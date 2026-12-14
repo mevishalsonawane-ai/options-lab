@@ -218,7 +218,8 @@ object SettingsShare {
             held.entries.joinToString("") { (id, h) -> "; #$id ${h.symbol} ${h.qty} ${if (h.live) "LIVE" else "paper"}" }
         for (f in listOf(
             "Night" to { NightArm.diagLine() }, "VIX divergence" to { VixDivArm.diagLine() }, "S5 Trail" to { S5Arm.diagLine(hideNet = false) },
-            "CISD + network" to { CisdArm.diagLine(hideNet = false) }, "FT3" to { Ft3Arm.diagLine() }, "Flow" to { FlowArm.diagLine() },
+            "CISD + network" to { CisdArm.diagLine(hideNet = false) }, "Quiet-day Breakout" to { QuietBreakoutArm.diagLine(hideNet = false) },
+            "FT3" to { Ft3Arm.diagLine() }, "Flow" to { FlowArm.diagLine() },
             "ntfy alerts" to { NtfyArm.diagLine() }, "Hero ticket" to { HeroTicketArm.diagLine() }, "MCX paper arms" to { McxPaperArms.diagLine() },
             "Arms live" to { ArmLive.diagLine() },
         )) out += line(f.first) { f.second() }

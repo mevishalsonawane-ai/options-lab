@@ -216,6 +216,8 @@ class OneSwitchTest {
         assertTrue(exists("ntfy alerts"))
         // 19 Nov 2026 (audit batch 2: ntfy's live gate): ntfy alerts' Trade live alone starts off (only the topic protects it).
         assertFalse("ntfy alerts starts off", com.optionslab.app.data.ArmLive.view.value.on(com.optionslab.engine.orb.LiveMirror.NTFY_ALERTS))
+        // 14 Dec 2026: Quiet-day Breakout's Trade live starts off too (Boss's exception, paper until he turns it on with the PIN).
+        assertFalse("Quiet-day Breakout starts off", com.optionslab.app.data.ArmLive.view.value.on(com.optionslab.engine.orb.QuietBreakout.SOURCE))
         // Every arm's row renders with both switches (Solo (midday) only in Jarvis builds).
         for (spec in com.optionslab.engine.orb.LiveMirror.ARMS) {
             if (spec.key == com.optionslab.engine.orb.LiveMirror.SOLO_MIDDAY && !com.optionslab.app.BuildConfig.JARVIS) {

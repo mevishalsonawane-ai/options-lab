@@ -60,7 +60,8 @@ object LiveMirror {
      * the [scale] of its levels, its [exchange] and [product] (as its paper orders), how its stop [rest]s at Zerodha, and its
      * [signal] source in words (CLAUDE.md: signal on the underlying, trade the option); [defaultOn] its "Trade live" before Boss
      * sets it ([DEFAULT_ON], Boss's 18 Oct choice) - except a rule whose signal is read from an option's own price (CLAUDE.md: such a
-     * rule is switched on only by Boss), which starts off.
+     * rule is switched on only by Boss), which starts off; ntfy alerts (19 Nov 2026) and Quiet-day Breakout (14 Dec 2026: Boss's
+     * exception, proved on paper first) start off too.
      */
     data class Spec(
         val key: String, val label: String, val family: String, val scale: Scale = Scale.PCT, val exchange: String = "NFO",
@@ -104,6 +105,8 @@ object LiveMirror {
     const val S5 = "s5"
     /** 30 Oct: CISD + network's paper book. */
     const val CISD = "cisd"
+    /** 14 Dec 2026: Quiet-day Breakout's paper book (Boss's exception; its Trade live starts off). */
+    const val QBO = "qbo"
 
     /** Solo (midday)'s key (its paper book is Jarvis's Solo; it is a strategy, not one of Jarvis's own ideas). */
     const val SOLO_MIDDAY = "solo_midday"
@@ -153,6 +156,12 @@ object LiveMirror {
         // CISD's stop is on the index (no premium stop until its lock rests): a labelled safety stop rests at Zerodha (protection).
         Spec(CisdNet.SOURCE, CisdNet.SHOWN, CISD, signal = "the index's 5-minute CISD (ICT's reading), R123's network as the filter",
             safety = true),
+        // 14 Dec 2026 (Boss: "Best one, prove on paper"): Quiet-day Breakout, failed gates, Boss's exception - on PAPER. Its Trade live
+        // starts OFF: it trades live only when Boss turns it on himself (with the PIN), then through every live gate. Its paper trade
+        // gives its premium stop (-30% of the fill), which rests at Zerodha on the live fill by the same share; its index exit and
+        // the square-off are paper exits the live copy follows.
+        Spec(QuietBreakout.SOURCE, QuietBreakout.SHOWN, QBO, signal = "the index's 1-minute close half the previous session's range " +
+            "beyond today's open, after a quiet previous session (NIFTY, SENSEX)", defaultOn = false),
         Spec(McxEveRules.SOURCE, McxEveRules.LABEL, MCX, exchange = "MCX", product = "NRML", rest = Rest.GTT, signal = "the NATURALGAS future's evening break"),
         Spec(McxMorningRules.SOURCE, McxMorningRules.LABEL, MCX, exchange = "MCX", product = "NRML", rest = Rest.GTT, signal = "the SILVERM future's morning"),
         Spec(McxTrendRules.SOURCE, McxTrendRules.LABEL, MCX, exchange = "MCX", product = "NRML", rest = Rest.GTT, signal = "the MCX future's 12-month trend",

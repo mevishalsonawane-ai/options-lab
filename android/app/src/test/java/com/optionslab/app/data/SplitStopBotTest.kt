@@ -337,7 +337,7 @@ class SplitStopBotTest : RobolectricTest() {
 
     @Test fun everyNseArmReadsTheIndexSideAndTheMcxArmsTheCommoditySide() {
         val nse = listOf("GrammarArm.kt", "FlowArm.kt", "PassedArmsHost.kt", "HeroTicketArm.kt", "CisdArm.kt", "NtfyArm.kt", "Ft3Arm.kt",
-            "S5Arm.kt", "VixDivArm.kt", "NightArm.kt", "OrbArms.kt", "ShadowArms.kt", "PineAuto.kt")
+            "S5Arm.kt", "VixDivArm.kt", "NightArm.kt", "OrbArms.kt", "ShadowArms.kt", "PineAuto.kt", "QuietBreakoutArm.kt")
         for (f in nse) {
             val s = src(f)
             assertTrue("$f reads the index side's stop", s.contains("Strategies.stoppedToday()") || s.contains("Strategies.stoppedWhy()"))

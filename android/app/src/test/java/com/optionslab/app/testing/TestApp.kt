@@ -133,6 +133,9 @@ class TestApp : Application() {
         com.optionslab.app.data.S5Arm.testNoAutoOn = true
         // 29 Oct: CISD + network (built switched off).
         com.optionslab.app.data.CisdArm.init(this)
+        // 14 Dec 2026: Quiet-day Breakout's one-time switch-on stays out of every other test (its own tests turn it back on).
+        com.optionslab.app.data.QuietBreakoutArm.init(this)
+        com.optionslab.app.data.QuietBreakoutArm.testNoAutoOn = true
         // 30 Oct: the switched-off shadow's book (as the app starts it).
         com.optionslab.app.data.OffShadow.init(this)
         com.optionslab.app.data.StockOptions.init(this)
@@ -246,6 +249,7 @@ class TestApp : Application() {
         com.optionslab.app.data.FlowArm.wipe()
         com.optionslab.app.data.S5Arm.wipe()
         com.optionslab.app.data.CisdArm.wipe()
+        com.optionslab.app.data.QuietBreakoutArm.wipe()
         // 1 Nov: no price read of an earlier test's switched-off shadow still running (it would reach the internet in this one).
         com.optionslab.app.data.OffShadow.settleForTest(2_000L)
         com.optionslab.app.data.OffShadow.wipe()

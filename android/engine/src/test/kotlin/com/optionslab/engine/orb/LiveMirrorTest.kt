@@ -98,7 +98,9 @@ class LiveMirrorTest {
                 SweepRules.ARM.source, RangeFadeRules.ARM.source, HeroRules.ARM.source, HeroTicketRules.SOURCE, Ft3Rules.SOURCE, VixDivRules.SOURCE,
                 NightRules.SOURCE, LiveMirror.NTFY_ALERTS, com.optionslab.engine.signals.FlowRules.SOURCE, LiveMirror.SHADOW_PROMOTED, "mcx_ng_eve", "mcx_silverm_am", "mcx_trend12", "mcx_us_silver",
                 // 30 Oct (Boss: "Make them live s5 and csid startergies live too").
-                S5Trail.SOURCE, CisdNet.SOURCE))
+                S5Trail.SOURCE, CisdNet.SOURCE,
+                // 14 Dec 2026 (Boss: "Best one, prove on paper"): Quiet-day Breakout, its Trade live off until Boss turns it on.
+                QuietBreakout.SOURCE))
             assertTrue(k in keys, k)
         assertEquals(keys.size, keys.toSet().size, "no key twice")
         // Jarvis's own free-form ideas stay on paper (CLAUDE.md): the news trades and the forge ideas are never mirrored.
@@ -127,8 +129,15 @@ class LiveMirrorTest {
         assertTrue(LiveMirror.on(LiveMirror.NTFY_ALERTS, mapOf(LiveMirror.NTFY_ALERTS to true)))
         assertTrue(LiveMirror.on(com.optionslab.engine.signals.FlowRules.SOURCE, emptyMap()))
         assertEquals(LiveMirror.FLOW, LiveMirror.spec(com.optionslab.engine.signals.FlowRules.SOURCE)!!.family)
-        assertEquals(listOf(LiveMirror.NTFY_ALERTS), LiveMirror.ARMS.filter { !it.defaultOn }.map { it.key }, "only ntfy alerts starts with Trade live off")
-        for (a in LiveMirror.ARMS.filter { it.key != LiveMirror.NTFY_ALERTS }) assertTrue(LiveMirror.on(a.key, emptyMap()), a.key)
+        // 14 Dec 2026 (Boss: "Best one, prove on paper"): Quiet-day Breakout (failed gates, Boss's exception) starts OFF too - paper
+        // until Boss turns its Trade live on himself (with the PIN); his saved "on" then holds, his "off" too.
+        assertFalse(LiveMirror.on(QuietBreakout.SOURCE, emptyMap()))
+        assertFalse(LiveMirror.on(QuietBreakout.SOURCE, mapOf(QuietBreakout.SOURCE to false)))
+        assertTrue(LiveMirror.on(QuietBreakout.SOURCE, mapOf(QuietBreakout.SOURCE to true)))
+        assertEquals(LiveMirror.QBO, LiveMirror.spec(QuietBreakout.SOURCE)!!.family)
+        assertEquals(setOf(LiveMirror.NTFY_ALERTS, QuietBreakout.SOURCE), LiveMirror.ARMS.filter { !it.defaultOn }.map { it.key }.toSet(),
+            "only ntfy alerts and Quiet-day Breakout start with Trade live off")
+        for (a in LiveMirror.ARMS.filter { it.key != LiveMirror.NTFY_ALERTS && it.key != QuietBreakout.SOURCE }) assertTrue(LiveMirror.on(a.key, emptyMap()), a.key)
     }
 
     // ---- the gate -----------------------------------------------------------------------------------------------------------------

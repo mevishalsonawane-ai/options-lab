@@ -107,6 +107,8 @@ fun StrategyArmCard(model: AppModel, onManage: () -> Unit) {
             // 28 Oct (Boss: "Add s5 trail to arms directly"): S5 Trail, paper, failed the research gates (Boss's exception). Not in IraGoldAlgo.
             if (!com.optionslab.app.BuildConfig.GOLD) S5Row()
             if (!com.optionslab.app.BuildConfig.GOLD) CisdRow()
+            // 14 Dec 2026 (Boss: "Best one, prove on paper"): Quiet-day Breakout, paper, failed gates (Boss's exception). Not in IraGoldAlgo.
+            if (!com.optionslab.app.BuildConfig.GOLD) QuietBreakoutRow()
             PassedArmRows(); WatchlistCard()
             // The Trend watch (16 Oct, research R63): every open position judged on its underlying's trend. Not in IraGoldAlgo.
             if (!com.optionslab.app.BuildConfig.GOLD) TrendWatchRow() },

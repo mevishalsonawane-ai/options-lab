@@ -430,6 +430,27 @@ notes; match the surrounding code.
         open-position popup, the trade lines, the shared settings, Jarvis's Liquidity words), its trades are kept out of the plain-rules
         record, and it is the one exception to "anything new that could skip or add live risk starts in shadow" for Liquidity, by Boss's
         choice on 1 Dec.
+    - A tenth exception, chosen by Boss on 14 Dec 2026 ("Best one, prove on paper", after R229 - R231 found no LuxAlgo item
+      passing): the Quiet-day Breakout arm (R229's L0277 Volatility Breakout = R220's S066, Larry Williams, k 0.5, with R231's
+      quiet-previous-session filter) runs as a PAPER arm on NIFTY and SENSEX although it failed the gates.
+      - The rule: only after a quiet previous session (its high - low at most 0.72265% of its last close) and not on the
+        index's expiry day; the day's first finished 1-minute index close (09:19 - 14:29 bars) at least half the previous
+        session's range above today's open buys the ATM CE, below it the ATM PE; 1 lot; one open at a time across both
+        indices, at most 2 entries a day, none after -Rs 2,000 realised on the day; exits: -30% premium stop, a 1-minute
+        index close back through today's open, square-off 15:15; no target.
+      - Its record (research/hunt/r231_lux_regimes/results/candidate_vb_quiet.json, 2x costs, 1 lot): Aug 2021 - Nov 2026
+        389 trades, 36.0% won, +Rs 50,638 (2021 +952, 2022 +16,675, 2023 -26,246, 2024 -16,614, 2025 +32,542, 2026 +43,328),
+        average win Rs 2,751 / loss -Rs 1,343, max drawdown Rs 64,252, ruin (Rs 50,000 to 25,000) 29.9%; since 21 Nov 2024
+        161 trades, 39.1% won, +Rs 60,751, drawdown Rs 30,967, ruin 15.1%, sign-flip p 0.088; NIFTY +Rs 64,280, SENSEX
+        -Rs 13,642.
+      - Its failure, told whole: the quiet-day threshold was learned on 21 Nov 2024 - 31 Dec 2025 (R231 S2), so 2025 is in
+        sample; it lost in 2023 and 2024; R231's 612 item-and-filter candidates all had BH q 1.00; ruin above 10% in every
+        window; win rate under 40%. R229 / R231 found the average LuxAlgo signal about break-even before costs.
+      - Paper by default: its paper switch is on (Boss's choice, logged once in the Autopilot change timeline), one tap off,
+        every flip logged with an Undo; Jarvis, voice and Autopilot never switch it on. Its Trade live starts OFF and stays
+        off unless Boss turns it on himself; live, every live gate applies (PIN, Live, "AI trades go live", the guard, the
+        daily loss limit, the kill switch, the day lock, Stop for today, the funds rules).
+      - It is labelled "failed gates, Boss's exception" wherever it is shown.
     - No other failed idea may use these exceptions.
   - Paper changes never carry over to live by themselves.
 - No bypass of: PIN, lock, Live, AI-live, guard, kill switch, day lock, Google speech.
