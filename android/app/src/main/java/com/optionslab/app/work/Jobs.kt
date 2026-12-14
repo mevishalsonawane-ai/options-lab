@@ -2260,7 +2260,8 @@ class WatchService : Service() {
                     com.optionslab.app.data.VixDivArm.view.value.armed || com.optionslab.app.data.HeroTicketArm.wantsPass() ||
                     com.optionslab.app.data.PassedArmsHost.wantsPass() || com.optionslab.app.data.NtfyArm.wantsPass() ||
                     com.optionslab.app.data.FlowArm.wantsPass() || com.optionslab.app.data.S5Arm.wantsPass() ||
-                    com.optionslab.app.data.CisdArm.wantsPass()) com.optionslab.engine.orb.BarClose.nextWake(System.currentTimeMillis()) else Long.MAX_VALUE
+                    com.optionslab.app.data.CisdArm.wantsPass() || com.optionslab.app.data.QuietBreakoutArm.wantsPass())
+                    com.optionslab.engine.orb.BarClose.nextWake(System.currentTimeMillis()) else Long.MAX_VALUE
                 // While holding, this loop's own wait (the cards' refresh) follows the stop lane's looks ([WatchClock.windowEnd]:
                 // 15 s after the last look started). 22 Oct: the stops themselves are the lane's; nothing here holds them up.
                 // 18 Nov 2026 (audit): never more than a stop window past the minute's end (a wall clock set back moved the lane's

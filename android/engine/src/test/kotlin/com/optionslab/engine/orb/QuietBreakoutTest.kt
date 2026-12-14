@@ -125,7 +125,9 @@ class QuietBreakoutTest {
 
     @Test fun theOpenIsThe0915MinutesOpen() {
         assertEquals(25_000.0, QuietBreakout.openOf(session()))
-        assertNull(QuietBreakout.openOf(session(rows = 1 until 375)), "no 09:15 minute: not known")
+        // 14 Dec 2026 review: no 09:15 minute - the first open by the 09:19 bar (the research's first valid open); none by then: unknown.
+        assertEquals(session(rows = 1 until 375).o[1], QuietBreakout.openOf(session(rows = 1 until 375)), "no 09:15 minute: the 09:16 open")
+        assertNull(QuietBreakout.openOf(session(rows = 5 until 375)), "no open by the 09:19 bar: not known")
         val bad = DoubleArray(375) { -1.0 }
         assertNull(QuietBreakout.openOf(PassedArms.DayBars(day, bad, bad, bad, bad)), "a non-positive open is not a price")
     }

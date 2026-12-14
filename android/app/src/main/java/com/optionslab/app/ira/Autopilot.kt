@@ -1461,7 +1461,7 @@ internal object Autopilot {
                 awaitLoaded()
                 val today = runCatching { Market.today() }.getOrElse { LocalDate.now() }
                 synchronized(lock) {
-                    bossPaperFlip(AutoChange.QBO_TARGET, on, today, if (on) AutoChange.qboOn() else AutoChange.paperArmOffByBoss(AutoChange.QBO_TARGET, "Quiet-day Breakout"),
+                    bossPaperFlip(AutoChange.QBO_TARGET, on, today, if (on) AutoChange.qboOn() else AutoChange.paperArmOffByBoss(AutoChange.QBO_TARGET, com.optionslab.engine.orb.QuietBreakout.SHOWN),
                         if (on) "switched on from its row; on paper - failed gates, Boss's exception" else "switched off from its row; paper only (it runs in shadow)")
                 }
             } }

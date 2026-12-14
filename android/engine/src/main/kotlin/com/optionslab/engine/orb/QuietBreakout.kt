@@ -15,7 +15,7 @@ import java.time.LocalTime
  *   day      per index (NIFTY, SENSEX), each trading day: the previous session's range (its high - low) over its last close at most
  *            [MAX_PREV_RANGE_PCT] (R231 S2: `prev_rng <= 0.0072265`) - else no trade today ([dayOk]). A previous session that is not
  *            known whole is "unknown": no trade ([prevOf]). Never on the index's own weekly-expiry day ([expiry]).
- *   signal   today's 09:15 open; the FIRST finished 1-minute index bar from the 09:19 bar (its close at 09:20, research row 4) to the
+ *   signal   today's open (the first printed by the 09:19 bar: the research's first valid open); the FIRST finished 1-minute index bar from the 09:19 bar (its close at 09:20, research row 4) to the
  *            14:29 bar (14:30, R218's LAST) whose close is at least [K] x the previous range above the open buys the ATM call, at
  *            least that far below it the ATM put ([signal]). One signal a day per index (either side): after it that index is done
  *            for the day, even when the trade is skipped by a rule below.
@@ -44,7 +44,7 @@ object QuietBreakout {
         "of 14 Dec (\"Best one, prove on paper\") - paper; its Trade live stays off until you turn it on"
     const val SIGNAL = "Signal: the index's own 1-minute bars (the default); the ATM option is only what is bought"
     const val RULES = "On NIFTY and SENSEX, only after a quiet previous session (its high - low at most 0.72% of its last close): the " +
-        "first 1-minute close from 09:20 to 14:30 at least half the previous session's range above today's 09:15 open buys the ATM " +
+        "first 1-minute close from 09:20 to 14:30 at least half the previous session's range above today's open buys the ATM " +
         "call, at least that far below it the ATM put (nearest weekly expiry, 1 lot); one signal a day per index; one trade open at a " +
         "time, at most 2 a day, none after −₹2,000 on the day; out at −30% of the premium, on a 1-minute close back through today's " +
         "open, or at 15:15; never on the index's own expiry day; paper"
@@ -107,8 +107,13 @@ object QuietBreakout {
 
     fun dayOk(p: Prev?): Boolean = p != null && dayOk(p.high, p.low, p.close)
 
-    /** Today's 09:15 open (the 09:15 minute's open), or null while it has not printed. */
-    fun openOf(today: PassedArms.DayBars): Double? = today.o[0].takeIf { it.isFinite() && it > 0 }
+    /**
+     * Today's open: the first minute's open that printed by the first decision bar (09:15, else 09:16 ... the 09:19 bar), as the
+     * research's first valid open; null while none has (14 Dec 2026 review: a feed missing only the 09:15 minute still trades, as the
+     * research did; an open first seen after 09:19 is never used, so a decision never rests on an open that came later).
+     */
+    fun openOf(today: PassedArms.DayBars): Double? =
+        (0..FIRST_ROW).firstNotNullOfOrNull { r -> today.o[r].takeIf { it.isFinite() && it > 0 } }
 
     /** One signal: [side] +1 the call, -1 the put, at bar [row] (its close [close]), the level it crossed ([level]). */
     data class Signal(val side: Int, val row: Int, val close: Double, val level: Double) {

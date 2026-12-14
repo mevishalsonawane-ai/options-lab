@@ -43,7 +43,7 @@ class HeldTest {
         assertEquals("IraThinker's flow", Held.line(Held.Sources(flow = true)))
         assertEquals("S5 Trail", Held.line(Held.Sources(s5 = true)))
         assertEquals("CISD + network", Held.line(Held.Sources(cisd = true)))
-        assertEquals("Quiet-day Breakout", Held.line(Held.Sources(qbo = true)))
+        assertEquals("Quiet-day Breakout (failed gates, Boss's exception)", Held.line(Held.Sources(qbo = true)))
         assertEquals("Zerodha (reconciler)", Held.line(Held.Sources(broker = true)))
     }
 }

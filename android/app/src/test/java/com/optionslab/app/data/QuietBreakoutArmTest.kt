@@ -261,7 +261,7 @@ class QuietBreakoutArmTest : RobolectricTest() {
         // 10:35's close back under the open: out (the index exit).
         market(through = 81, nifty = mapOf(80 to 24_995.0))
         option(ceToken, 118.0)
-        manage(LocalTime.of(10, 36), 1)
+        manage(LocalTime.of(10, 36), 3)
         assertTrue(view().open.isEmpty())
         // A second NIFTY break later (a put at 11:00's bar): the index is done for the day.
         market(through = 106, nifty = mapOf(80 to 24_995.0, 105 to 24_900.0))
@@ -270,6 +270,24 @@ class QuietBreakoutArmTest : RobolectricTest() {
         assertEquals(1, buys())
         assertEquals(1, view().looks.count { it.index == "NIFTY" })
         assertTrue(view().open.isEmpty())
+    }
+
+    @Test fun anEarlierSignalWaitingForItsPriceKeepsItsPlace() {
+        // 14 Dec 2026 review: the research's order (r218sim.walk: the decision bar, then NIFTY before SENSEX). NIFTY breaks on the 10:29
+        // bar (row 74) with no option price yet; SENSEX on the 10:30 bar (row 75): SENSEX waits behind NIFTY, never jumps ahead of it.
+        market(through = 76, nifty = mapOf(74 to 25_080.0), sensex = mapOf(75 to 82_300.0))
+        tick(LocalTime.of(10, 31), 3)
+        assertEquals(0, buys())
+        assertTrue(view().looks.none { it.index == "NIFTY" || it.index == "SENSEX" })
+        val w = view().waiting["SENSEX"].orEmpty()
+        assertTrue(w, w.contains("NIFTY's earlier signal is still being bought"))
+        // NIFTY's price arrives inside its fill window: NIFTY is bought; SENSEX then meets the one-at-a-time rule.
+        option(ceToken, 120.4)
+        tick(LocalTime.of(10, 32), 3)
+        assertEquals(1, buys())
+        assertTrue(view().looks.single { it.index == "NIFTY" }.taken)
+        assertFalse(view().looks.single { it.index == "SENSEX" }.taken)
+        assertTrue(kite.placed.isEmpty())
     }
 
     @Test fun oneTradeOpenAtATimeAcrossBothIndices() {
@@ -324,9 +342,13 @@ class QuietBreakoutArmTest : RobolectricTest() {
         // 10:35's minute is still running at 10:35:30: never read before it ends.
         manage(LocalTime.of(10, 35), 30)
         assertEquals(1, view().open.size)
+        // 14 Dec 2026 review: nor in the 3 s after it ends (its last ticks may still be coming; BarClose.AFTER_MS).
         manage(LocalTime.of(10, 36), 1)
+        assertEquals(1, view().open.size)
+        manage(LocalTime.of(10, 36), 3)
         val done = view().closed.single()
-        assertTrue(done.why, done.why!!.startsWith("index exit: 10:35's close 24995 back through today's open 25000"))
+        // Named by its close time (10:36), as the signal is ("10:31's close" for the 10:30 bar).
+        assertTrue(done.why, done.why!!.startsWith("index exit: 10:36's close 24995 back through today's open 25000"))
         assertTrue("its resting stop is taken out", Paper.state.orders.none { it.priceType == "SL-M" && it.status == "trigger pending" })
         assertNothingAtZerodha()
     }

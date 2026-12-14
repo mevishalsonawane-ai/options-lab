@@ -65,7 +65,7 @@ object Held {
         "IraThinker's flow" to s.flow,
         "S5 Trail" to s.s5,
         "CISD + network" to s.cisd,
-        "Quiet-day Breakout" to s.qbo,
+        "Quiet-day Breakout (failed gates, Boss's exception)" to s.qbo,
         "Night (R3)" to s.night,
         "VIX divergence" to s.vixDiv,
         "MCX arms" to s.mcxArms,

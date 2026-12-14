@@ -338,7 +338,7 @@ object QuietBreakoutArm {
 
     /** One trade of the forward record (no rupees: its points and % of the premium). */
     internal fun recordLine(p: Pos): String = "${QuietBreakout.SOURCE} ${p.day} ${p.index} ${p.right} in ${p.entryTime.toLocalTime()} @ ${NtfyParser.num(p.entry)}" +
-        " · signal bar ${PassedArms.Session.time(p.r0)} · open ${NtfyParser.num(p.dayOpen)} · stop ${NtfyParser.num(p.stop)}" +
+        " · signal bar closed ${PassedArms.Session.time(p.r0 + 1)} · open ${NtfyParser.num(p.dayOpen)} · stop ${NtfyParser.num(p.stop)}" +
         (if (p.open) " · open" else " · out ${p.exitTime?.toLocalTime()} (${p.why}) @ ${NtfyParser.num(p.exit ?: 0.0)} · " +
             "${"%+.2f".format(Locale.ENGLISH, p.points ?: 0.0)} pts (${"%+.1f".format(Locale.ENGLISH, p.pct ?: 0.0)}% of premium)")
 
@@ -391,13 +391,19 @@ object QuietBreakoutArm {
             // 4. The book: each decided index recorded, each signal taken through every gate (or kept in the shadow), under the lock.
             lock.withLock {
                 val b = book()
-                for (v in verdicts) {
+                // 14 Dec 2026 review: the research's order (r218sim.walk: the decision bar, then NIFTY before SENSEX), not the list's. A
+                // signal still waiting for its price (inside its fill window) keeps its place: a later signal waits behind it this pass,
+                // so a late-priced index never loses its turn to one that broke after it.
+                val ordered = verdicts.sortedWith(compareBy({ it.signal?.row ?: Int.MAX_VALUE }, { QuietBreakout.UNDERLYINGS.indexOf(it.index) }))
+                var held: String? = null
+                for (v in ordered) {
                     val key = "$day|${v.index}"
                     if (key in b.looks) continue
+                    if (v.signal != null && held != null) { waiting[v.index] = "${v.why}; waiting: $held's earlier signal is still being bought"; continue }
                     val (look, wait) = if (v.signal != null) runCatching { take(b, v, now) }
                         .getOrElse { Look(day, v.index, now, v.signal.side, v.signal.row, "${v.why}; not taken: ${it.javaClass.simpleName}", false) to null }
                         else (if (v.final) Look(day, v.index, now, 0, -1, v.why, false) to null else null to v.why)
-                    if (look == null) { waiting[v.index] = wait ?: v.why; continue }
+                    if (look == null) { waiting[v.index] = wait ?: v.why; if (v.signal != null) held = v.index; continue }
                     waiting.remove(v.index)
                     b.looks[key] = look
                     if (!look.taken) note(b, "${v.index}: not taken - ${look.why}")
@@ -462,14 +468,29 @@ object QuietBreakoutArm {
         val mins = held ?: bars(u, now)
         if (mins.isNullOrEmpty()) return wait("no $u minutes yet today")
         val today = PassedArms.DayBars.of(day, mins)
-        val open = QuietBreakout.openOf(today) ?: return wait("$u's 09:15 minute has not printed")
+        val open = QuietBreakout.openOf(today) ?: return wait("$u's open has not printed by 09:19")
         val up = open + QuietBreakout.K * prev.range
         val dn = open - QuietBreakout.K * prev.range
         val s = QuietBreakout.signal(open, prev.range, today)
-            ?: return wait("a quiet day (${pct(prev.rangePct)}); no break yet - a close at or over ${NtfyParser.num(up)} buys the call, at or under ${NtfyParser.num(dn)} the put")
+        if (s == null) {
+            warm(u, day, list, today)
+            return wait("a quiet day (${pct(prev.rangePct)}); no break yet - a close at or over ${NtfyParser.num(up)} buys the call, at or under ${NtfyParser.num(dn)} the put")
+        }
         return Verdict(u, "${if (s.side > 0) "bullish" else "bearish"} break: ${s.closesAt}'s close ${NtfyParser.num(s.close)} " +
             "${if (s.side > 0) "at or over" else "at or under"} ${NtfyParser.num(s.level)} (today's open ${NtfyParser.num(open)} " +
             "${if (s.side > 0) "+" else "-"} half the previous range ${NtfyParser.num(prev.range)})", final = true, signal = s, dayOpen = open, listed = list)
+    }
+
+    /**
+     * 14 Dec 2026 review: on a quiet day before its break, the ATM call and put at the latest close are asked for once a minute, so
+     * the stream follows them (three minutes a touch) and a signal finds a fresh price at once - SENSEX's options are not in the tick
+     * zone's set, and without this its first look found none and bought a minute late. Memory and the stream only (the pass's worker).
+     */
+    private fun warm(u: String, day: LocalDate, list: List<Upstox.Contract>, today: PassedArms.DayBars) {
+        val last = (PassedArms.Session.N - 1 downTo 0).firstOrNull { today.c[it].isFinite() && today.c[it] > 0 } ?: return
+        val exp = QuietBreakout.expiry(day, list.map { it.expiry }) ?: return
+        val k = QuietBreakout.strike(u, today.c[last]).toDouble()
+        for (r in listOf(Right.CE, Right.PE)) runCatching { Paper.ticketContract(u, exp, k, r)?.let { optionQuote(it) } }
     }
 
     // ---- prices from the stream (memory only) ------------------------------------------------------------------------------
@@ -632,16 +653,19 @@ object QuietBreakoutArm {
      */
     private fun closesAfter(p: Pos, now: LocalDateTime, pass: List<Bar>?): Map<Int, Double> {
         val out = java.util.TreeMap<Int, Double>()
-        val nowRow = rowOf(now)
+        // 14 Dec 2026 review: only minutes that ended at least [BarClose.AFTER_MS] ago (as the bar-close checks wait), so a look in a
+        // minute's first seconds never judges the minute before on a close its last ticks have not settled yet.
+        val settled = now.minusNanos(com.optionslab.engine.orb.BarClose.AFTER_MS * 1_000_000)
+        val lastWhole = if (p.day.isBefore(settled.toLocalDate())) PassedArms.Session.N - 1 else minOf(rowOf(settled) - 1, PassedArms.Session.N - 1)
         val seen = pass ?: testBars?.invoke(p.index)
         for (m in seen.orEmpty()) {
             if (m.start.toLocalDate() != p.day) continue
             val r = PassedArms.Session.row(m.start.toLocalTime())
-            if (r > p.r0 && (p.day.isBefore(now.toLocalDate()) || r < nowRow) && m.close.isFinite() && m.close > 0) out.putIfAbsent(r, m.close)
+            if (r > p.r0 && r <= lastWhole && m.close.isFinite() && m.close > 0) out.putIfAbsent(r, m.close)
         }
         if (testBars != null) return out
         val tok = indexToken(p.index) ?: return out
-        val last = if (p.day.isBefore(now.toLocalDate())) PassedArms.Session.N - 1 else minOf(nowRow - 1, PassedArms.Session.N - 1)
+        val last = lastWhole
         for (r in (p.r0 + 1)..last) {
             if (r in out) continue
             val start = p.day.atTime(PassedArms.Session.time(r)).atZone(com.optionslab.engine.IST).toEpochSecond()
@@ -654,7 +678,7 @@ object QuietBreakoutArm {
     /** [p]'s index exit now (its words), or null: the first finished close after the signal bar back through today's open. */
     private fun indexExitWhy(p: Pos, now: LocalDateTime, pass: List<Bar>?): String? {
         val hit = closesAfter(p, now, pass).entries.firstOrNull { QuietBreakout.indexExit(p.side, p.dayOpen, it.value) } ?: return null
-        return "index exit: ${PassedArms.Session.time(hit.key)}'s close ${NtfyParser.num(hit.value)} back through today's open ${NtfyParser.num(p.dayOpen)}"
+        return "index exit: ${PassedArms.Session.time(hit.key + 1)}'s close ${NtfyParser.num(hit.value)} back through today's open ${NtfyParser.num(p.dayOpen)}"
     }
 
     private suspend fun exitOne(start: Pos, now: LocalDateTime, idxMinutes: List<Bar>?): Pos {
