@@ -1,0 +1,1373 @@
+{
+ "rank_rule": "years profitable at 2x (desc), BH q (asc), 2x net (desc)",
+ "top": [
+  {
+   "rank": 1,
+   "id": "C0509|tf=5|stop20|tgt60",
+   "sid": "C0509",
+   "si": 0,
+   "stop": 0.2,
+   "tgt": 0.6,
+   "trades": 59,
+   "win": 0.4576,
+   "net2": 61413,
+   "net1": 62182,
+   "worst_trade": -4353,
+   "worst_month": [
+    "2026-03",
+    -5387
+   ],
+   "max_dd": 12486,
+   "n_2021": 0,
+   "y_2021": 0,
+   "n_2022": 10,
+   "y_2022": 19544,
+   "n_2023": 11,
+   "y_2023": 9958,
+   "n_2024": 12,
+   "y_2024": 421,
+   "n_2025": 12,
+   "y_2025": 5333,
+   "n_2026": 14,
+   "y_2026": 26156,
+   "years_profit": 5,
+   "net2_NIFTY": 54385,
+   "n_NIFTY": 45,
+   "net2_SENSEX": 7028,
+   "n_SENSEX": 14,
+   "ruin": 0.005,
+   "p": 0.007399260073992601,
+   "kind": "base",
+   "q": 1.0,
+   "q2": 1.0,
+   "title": "Pre-holiday Drift",
+   "url": "https://www.luxalgo.com/library/concept/pre-holiday-drift/",
+   "mc": {
+    "n": 10000,
+    "final_p5": 20528,
+    "final_p50": 60991,
+    "final_p95": 104463,
+    "p_loss": 0.0052,
+    "dd_p50": 9450,
+    "dd_p95": 17905,
+    "dd_p99": 23180,
+    "dd_actual": 12486,
+    "p_hit_floor": 0.001
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": 21231,
+    "final_p50": 61762,
+    "final_p95": 105261,
+    "p_loss": 0.0046,
+    "dd_p50": 9316,
+    "dd_p95": 17596,
+    "dd_p99": 22762,
+    "dd_actual": 12329,
+    "p_hit_floor": 0.001
+   },
+   "twins": {
+    "n": 200,
+    "real": 61413,
+    "p": 0.005,
+    "median": 5800,
+    "p95": 34363,
+    "trades": 59
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2023": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2024": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2025": {
+     "pick": "C0509|tf=5|stop20|tgtnone",
+     "train_net": 49163.6,
+     "net": 16517,
+     "net_1x": 16758,
+     "trades": 12
+    },
+    "2026": {
+     "pick": "C0509|tf=5|stop20|tgtnone",
+     "train_net": 66161.44,
+     "net": 23985,
+     "net_1x": 24297,
+     "trades": 14
+    },
+    "all_blocks_profit": false
+   },
+   "neighbours": {
+    "C0509|tf=5|stop20|tgt30": 33482,
+    "C0509|tf=5|stop20|tgtnone": 88125,
+    "C0509|tf=5|stop30|tgt60": 54163,
+    "C0509|tf=3|stop20|tgt60": 61413,
+    "C0509|tf=15|stop20|tgt60": 61413
+   },
+   "lookahead": {
+    "checked": 24,
+    "changed": 0
+   },
+   "conds": {
+    "every_year_profit_2x": false,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": false,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": false,
+    "neighbours_profit": true,
+    "lookahead_clean": true
+   },
+   "passed": false,
+   "exits": {
+    "1": 30,
+    "3": 18,
+    "5": 11
+   }
+  },
+  {
+   "rank": 2,
+   "id": "C0509|tf=5|stop30|tgt60",
+   "sid": "C0509",
+   "si": 0,
+   "stop": 0.3,
+   "tgt": 0.6,
+   "trades": 59,
+   "win": 0.5085,
+   "net2": 54163,
+   "net1": 54881,
+   "worst_trade": -6452,
+   "worst_month": [
+    "2026-03",
+    -8861
+   ],
+   "max_dd": 19301,
+   "n_2021": 0,
+   "y_2021": 0,
+   "n_2022": 10,
+   "y_2022": 18160,
+   "n_2023": 11,
+   "y_2023": 10586,
+   "n_2024": 12,
+   "y_2024": 5678,
+   "n_2025": 12,
+   "y_2025": 1115,
+   "n_2026": 14,
+   "y_2026": 18626,
+   "years_profit": 5,
+   "net2_NIFTY": 52062,
+   "n_NIFTY": 45,
+   "net2_SENSEX": 2101,
+   "n_SENSEX": 14,
+   "ruin": 0.022,
+   "p": 0.0263973602639736,
+   "kind": "base",
+   "q": 1.0,
+   "q2": 1.0,
+   "title": "Pre-holiday Drift",
+   "url": "https://www.luxalgo.com/library/concept/pre-holiday-drift/",
+   "mc": {
+    "n": 10000,
+    "final_p5": 9797,
+    "final_p50": 53955,
+    "final_p95": 100914,
+    "p_loss": 0.0212,
+    "dd_p50": 13053,
+    "dd_p95": 25601,
+    "dd_p99": 34162,
+    "dd_actual": 19301,
+    "p_hit_floor": 0.0097
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": 10514,
+    "final_p50": 54701,
+    "final_p95": 101598,
+    "p_loss": 0.0195,
+    "dd_p50": 12916,
+    "dd_p95": 25308,
+    "dd_p99": 33763,
+    "dd_actual": 19151,
+    "p_hit_floor": 0.0089
+   },
+   "twins": {
+    "n": 200,
+    "real": 54163,
+    "p": 0.005,
+    "median": 5333,
+    "p95": 37145,
+    "trades": 59
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2023": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2024": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2025": {
+     "pick": "C0509|tf=5|stop20|tgtnone",
+     "train_net": 49163.6,
+     "net": 16517,
+     "net_1x": 16758,
+     "trades": 12
+    },
+    "2026": {
+     "pick": "C0509|tf=5|stop20|tgtnone",
+     "train_net": 66161.44,
+     "net": 23985,
+     "net_1x": 24297,
+     "trades": 14
+    },
+    "all_blocks_profit": false
+   },
+   "neighbours": {
+    "C0509|tf=5|stop20|tgt60": 61413,
+    "C0509|tf=5|stop30|tgt30": 34259,
+    "C0509|tf=5|stop30|tgtnone": 72707,
+    "C0509|tf=5|stop40|tgt60": 39360,
+    "C0509|tf=3|stop30|tgt60": 54163,
+    "C0509|tf=15|stop30|tgt60": 54163
+   },
+   "lookahead": {
+    "checked": 24,
+    "changed": 0
+   },
+   "conds": {
+    "every_year_profit_2x": false,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": false,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": false,
+    "neighbours_profit": true,
+    "lookahead_clean": true
+   },
+   "passed": false,
+   "exits": {
+    "1": 23,
+    "3": 19,
+    "5": 17
+   }
+  },
+  {
+   "rank": 3,
+   "id": "L0607|tf=5,zone_pct=20,bb_len=20,bb_mult=2.0,adx_len=14,adx_thr=20|stop40|tgtnone",
+   "sid": "L0607",
+   "si": 0,
+   "stop": 0.4,
+   "tgt": null,
+   "trades": 937,
+   "win": 0.27,
+   "net2": 34376,
+   "net1": 44233,
+   "worst_trade": -5142,
+   "worst_month": [
+    "2025-01",
+    -13795
+   ],
+   "max_dd": 49544,
+   "n_2021": 55,
+   "y_2021": 599,
+   "n_2022": 154,
+   "y_2022": 2126,
+   "n_2023": 187,
+   "y_2023": -18690,
+   "n_2024": 209,
+   "y_2024": 7364,
+   "n_2025": 183,
+   "y_2025": 16570,
+   "n_2026": 149,
+   "y_2026": 26407,
+   "years_profit": 5,
+   "net2_NIFTY": -2105,
+   "n_NIFTY": 666,
+   "net2_SENSEX": 36481,
+   "n_SENSEX": 271,
+   "ruin": 0.517,
+   "p": 0.3047695230476952,
+   "kind": "base",
+   "q": 1.0,
+   "q2": 1.0,
+   "title": "Classic Bar Setups",
+   "url": "https://www.luxalgo.com/library/indicator/classic-bar-setups/",
+   "mc": {
+    "n": 10000,
+    "final_p5": -70006,
+    "final_p50": 32558,
+    "final_p95": 141881,
+    "p_loss": 0.2981,
+    "dd_p50": 56833,
+    "dd_p95": 110255,
+    "dd_p99": 137219,
+    "dd_actual": 49544,
+    "p_hit_floor": 0.5202
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": -60204,
+    "final_p50": 42359,
+    "final_p95": 151672,
+    "p_loss": 0.2464,
+    "dd_p50": 53836,
+    "dd_p95": 104204,
+    "dd_p99": 130090,
+    "dd_actual": 43989,
+    "p_hit_floor": 0.4715
+   },
+   "twins": {
+    "n": 200,
+    "real": 34376,
+    "p": 0.0348,
+    "median": -139064,
+    "p95": 5159,
+    "trades": 937
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": "L0607|tf=5,zone_pct=20,bb_len=20,bb_mult=2.0,adx_len=14,adx_thr=20|stop40|tgt60",
+     "train_net": 3186.59,
+     "net": -8131,
+     "net_1x": -6519,
+     "trades": 158
+    },
+    "2023": {
+     "pick": "L0607|tf=5,zone_pct=20,bb_len=20,bb_mult=2.0,adx_len=14,adx_thr=20|stop40|tgtnone",
+     "train_net": -1718.83,
+     "net": -18690,
+     "net_1x": -17300,
+     "trades": 187
+    },
+    "2024": {
+     "pick": "L0607|tf=5,zone_pct=20,bb_len=20,bb_mult=2.0,adx_len=14,adx_thr=20|stop40|tgtnone",
+     "train_net": -12599.19,
+     "net": 7364,
+     "net_1x": 8937,
+     "trades": 209
+    },
+    "2025": {
+     "pick": "L0607|tf=5,zone_pct=20,bb_len=20,bb_mult=2.0,adx_len=14,adx_thr=20|stop40|tgtnone",
+     "train_net": -10804.58,
+     "net": 16570,
+     "net_1x": 19069,
+     "trades": 183
+    },
+    "2026": {
+     "pick": "L0607|tf=5,zone_pct=20,bb_len=20,bb_mult=2.0,adx_len=14,adx_thr=20|stop40|tgtnone",
+     "train_net": 8557.48,
+     "net": 26407,
+     "net_1x": 28539,
+     "trades": 149
+    },
+    "all_blocks_profit": false
+   },
+   "neighbours": {
+    "L0607|tf=5,zone_pct=20,bb_len=20,bb_mult=2.0,adx_len=14,adx_thr=20|stop30|tgtnone": 14692,
+    "L0607|tf=5,zone_pct=20,bb_len=20,bb_mult=2.0,adx_len=14,adx_thr=20|stop40|tgt60": 28079,
+    "L0607|tf=3,zone_pct=20,bb_len=20,bb_mult=2.0,adx_len=14,adx_thr=20|stop40|tgtnone": -98670,
+    "L0607|tf=15,zone_pct=20,bb_len=20,bb_mult=2.0,adx_len=14,adx_thr=20|stop40|tgtnone": -44501,
+    "L0607|tf=5,zone_pct=20,bb_len=10,bb_mult=2.0,adx_len=14,adx_thr=20|stop40|tgtnone": 1576,
+    "L0607|tf=5,zone_pct=20,bb_len=40,bb_mult=2.0,adx_len=14,adx_thr=20|stop40|tgtnone": -6012
+   },
+   "lookahead": {
+    "checked": 40,
+    "changed": 0
+   },
+   "conds": {
+    "every_year_profit_2x": false,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": false,
+    "ruin_under_10pct": false,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": false,
+    "neighbours_profit": false,
+    "lookahead_clean": true
+   },
+   "passed": false,
+   "exits": {
+    "1": 34,
+    "5": 326,
+    "7": 4,
+    "8": 573
+   }
+  },
+  {
+   "rank": 4,
+   "id": "C0509|tf=5|stop30|tgt30",
+   "sid": "C0509",
+   "si": 0,
+   "stop": 0.3,
+   "tgt": 0.3,
+   "trades": 59,
+   "win": 0.6102,
+   "net2": 34259,
+   "net1": 34870,
+   "worst_trade": -6452,
+   "worst_month": [
+    "2026-01",
+    -5423
+   ],
+   "max_dd": 15307,
+   "n_2021": 0,
+   "y_2021": 0,
+   "n_2022": 10,
+   "y_2022": 9462,
+   "n_2023": 11,
+   "y_2023": 5052,
+   "n_2024": 12,
+   "y_2024": 2901,
+   "n_2025": 12,
+   "y_2025": 14668,
+   "n_2026": 14,
+   "y_2026": 2176,
+   "years_profit": 5,
+   "net2_NIFTY": 37893,
+   "n_NIFTY": 45,
+   "net2_SENSEX": -3634,
+   "n_SENSEX": 14,
+   "ruin": 0.012,
+   "p": 0.044495550444955505,
+   "kind": "base",
+   "q": 1.0,
+   "q2": 1.0,
+   "title": "Pre-holiday Drift",
+   "url": "https://www.luxalgo.com/library/concept/pre-holiday-drift/",
+   "mc": {
+    "n": 10000,
+    "final_p5": 2540,
+    "final_p50": 34185,
+    "final_p95": 67665,
+    "p_loss": 0.0369,
+    "dd_p50": 10966,
+    "dd_p95": 22087,
+    "dd_p99": 29687,
+    "dd_actual": 15307,
+    "p_hit_floor": 0.0052
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": 3164,
+    "final_p50": 34731,
+    "final_p95": 68222,
+    "p_loss": 0.0346,
+    "dd_p50": 10849,
+    "dd_p95": 21877,
+    "dd_p99": 29375,
+    "dd_actual": 15171,
+    "p_hit_floor": 0.005
+   },
+   "twins": {
+    "n": 200,
+    "real": 34259,
+    "p": 0.01,
+    "median": -1788,
+    "p95": 24418,
+    "trades": 59
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2023": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2024": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2025": {
+     "pick": "C0509|tf=5|stop20|tgtnone",
+     "train_net": 49163.6,
+     "net": 16517,
+     "net_1x": 16758,
+     "trades": 12
+    },
+    "2026": {
+     "pick": "C0509|tf=5|stop20|tgtnone",
+     "train_net": 66161.44,
+     "net": 23985,
+     "net_1x": 24297,
+     "trades": 14
+    },
+    "all_blocks_profit": false
+   },
+   "neighbours": {
+    "C0509|tf=5|stop20|tgt30": 33482,
+    "C0509|tf=5|stop30|tgt60": 54163,
+    "C0509|tf=5|stop40|tgt30": 21461,
+    "C0509|tf=3|stop30|tgt30": 34259,
+    "C0509|tf=15|stop30|tgt30": 34259
+   },
+   "lookahead": {
+    "checked": 24,
+    "changed": 0
+   },
+   "conds": {
+    "every_year_profit_2x": false,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": false,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": true,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": false,
+    "neighbours_profit": true,
+    "lookahead_clean": true
+   },
+   "passed": false,
+   "exits": {
+    "1": 18,
+    "3": 31,
+    "5": 10
+   }
+  },
+  {
+   "rank": 5,
+   "id": "L0277|tf=5,k=0.5|stop40|tgtnone",
+   "sid": "L0277",
+   "si": 0,
+   "stop": 0.4,
+   "tgt": null,
+   "trades": 867,
+   "win": 0.3795,
+   "net2": 20735,
+   "net1": 30674,
+   "worst_trade": -8085,
+   "worst_month": [
+    "2024-12",
+    -33436
+   ],
+   "max_dd": 70526,
+   "n_2021": 54,
+   "y_2021": 3368,
+   "n_2022": 128,
+   "y_2022": 35867,
+   "n_2023": 173,
+   "y_2023": -41668,
+   "n_2024": 172,
+   "y_2024": 4174,
+   "n_2025": 184,
+   "y_2025": 3974,
+   "n_2026": 156,
+   "y_2026": 15020,
+   "years_profit": 5,
+   "net2_NIFTY": 36618,
+   "n_NIFTY": 562,
+   "net2_SENSEX": -15883,
+   "n_SENSEX": 305,
+   "ruin": 0.712,
+   "p": 0.41955804419558046,
+   "kind": "base",
+   "q": 1.0,
+   "q2": 1.0,
+   "title": "Volatility Breakout",
+   "url": "https://www.luxalgo.com/library/indicator/volatility-breakout/",
+   "mc": {
+    "n": 10000,
+    "final_p5": -134396,
+    "final_p50": 19446,
+    "final_p95": 180889,
+    "p_loss": 0.421,
+    "dd_p50": 97336,
+    "dd_p95": 192127,
+    "dd_p99": 242403,
+    "dd_actual": 70526,
+    "p_hit_floor": 0.7304
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": -124642,
+    "final_p50": 29367,
+    "final_p95": 190956,
+    "p_loss": 0.3829,
+    "dd_p50": 93768,
+    "dd_p95": 184875,
+    "dd_p99": 233222,
+    "dd_actual": 64866,
+    "p_hit_floor": 0.7048
+   },
+   "twins": {
+    "n": 200,
+    "real": 20735,
+    "p": 0.2438,
+    "median": -31511,
+    "p95": 120076,
+    "trades": 867
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": "L0277|tf=5,k=0.5|stop30|tgt60",
+     "train_net": 17328.09,
+     "net": 13353,
+     "net_1x": 14814,
+     "trades": 128
+    },
+    "2023": {
+     "pick": "L0277|tf=5,k=0.5|stop40|tgtnone",
+     "train_net": 39257.86,
+     "net": -41668,
+     "net_1x": -40314,
+     "trades": 173
+    },
+    "2024": {
+     "pick": "L0277|tf=5,k=0.5|stop20|tgt30",
+     "train_net": 3298.67,
+     "net": 4627,
+     "net_1x": 5888,
+     "trades": 181
+    },
+    "2025": {
+     "pick": "L0277|tf=5,k=0.5|stop20|tgtnone",
+     "train_net": 27361.76,
+     "net": -21373,
+     "net_1x": -18035,
+     "trades": 192
+    },
+    "2026": {
+     "pick": "L0277|tf=5,k=0.5|stop20|tgt60",
+     "train_net": 4621.91,
+     "net": -6319,
+     "net_1x": -3840,
+     "trades": 161
+    },
+    "all_blocks_profit": false
+   },
+   "neighbours": {
+    "L0277|tf=5,k=0.5|stop30|tgtnone": -41743,
+    "L0277|tf=5,k=0.5|stop40|tgt60": -13663,
+    "L0277|tf=5,k=0.3|stop40|tgtnone": -117960,
+    "L0277|tf=5,k=1.0|stop40|tgtnone": 12365
+   },
+   "lookahead": {
+    "checked": 24,
+    "changed": 0
+   },
+   "conds": {
+    "every_year_profit_2x": false,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": false,
+    "ruin_under_10pct": false,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": false,
+    "bh_q_lt_010": false,
+    "neighbours_profit": false,
+    "lookahead_clean": true
+   },
+   "passed": false,
+   "exits": {
+    "1": 228,
+    "5": 511,
+    "7": 4,
+    "8": 124
+   }
+  },
+  {
+   "rank": 6,
+   "id": "L0039|tf=5,pct=2.0|stop40|tgtnone",
+   "sid": "L0039",
+   "si": 0,
+   "stop": 0.4,
+   "tgt": null,
+   "trades": 100,
+   "win": 0.48,
+   "net2": 19470,
+   "net1": 20818,
+   "worst_trade": -7165,
+   "worst_month": [
+    "2026-05",
+    -23697
+   ],
+   "max_dd": 37427,
+   "n_2021": 5,
+   "y_2021": 9297,
+   "n_2022": 19,
+   "y_2022": 21420,
+   "n_2023": 12,
+   "y_2023": 1804,
+   "n_2024": 23,
+   "y_2024": 124,
+   "n_2025": 15,
+   "y_2025": 2457,
+   "n_2026": 26,
+   "y_2026": -15632,
+   "years_profit": 5,
+   "net2_NIFTY": 11679,
+   "n_NIFTY": 73,
+   "net2_SENSEX": 7791,
+   "n_SENSEX": 27,
+   "ruin": 0.258,
+   "p": 0.28947105289471053,
+   "kind": "base",
+   "q": 1.0,
+   "q2": 1.0,
+   "title": "NRTR",
+   "url": "https://www.luxalgo.com/library/indicator/nrtr/",
+   "mc": {
+    "n": 10000,
+    "final_p5": -35973,
+    "final_p50": 19253,
+    "final_p95": 77422,
+    "p_loss": 0.2839,
+    "dd_p50": 29064,
+    "dd_p95": 58823,
+    "dd_p99": 75104,
+    "dd_actual": 37427,
+    "p_hit_floor": 0.2586
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": -34582,
+    "final_p50": 20577,
+    "final_p95": 78773,
+    "p_loss": 0.2718,
+    "dd_p50": 28655,
+    "dd_p95": 57929,
+    "dd_p99": 74114,
+    "dd_actual": 37011,
+    "p_hit_floor": 0.2454
+   },
+   "twins": {
+    "n": 200,
+    "real": 19470,
+    "p": 0.6816,
+    "median": 40713,
+    "p95": 105983,
+    "trades": 100
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2023": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2024": {
+     "pick": "L0039|tf=5,pct=2.0|stop30|tgtnone",
+     "train_net": 38823.16,
+     "net": -6127,
+     "net_1x": -5875,
+     "trades": 24
+    },
+    "2025": {
+     "pick": "L0039|tf=5,pct=2.0|stop40|tgtnone",
+     "train_net": 32645.3,
+     "net": 2457,
+     "net_1x": 2682,
+     "trades": 15
+    },
+    "2026": {
+     "pick": "L0039|tf=5,pct=2.0|stop40|tgtnone",
+     "train_net": 38225.04,
+     "net": -15632,
+     "net_1x": -15172,
+     "trades": 26
+    },
+    "all_blocks_profit": false
+   },
+   "neighbours": {
+    "L0039|tf=5,pct=2.0|stop30|tgtnone": 23018,
+    "L0039|tf=5,pct=2.0|stop40|tgt60": -751,
+    "L0039|tf=3,pct=2.0|stop40|tgtnone": -6073,
+    "L0039|tf=15,pct=2.0|stop40|tgtnone": -24863,
+    "L0039|tf=5,pct=1.0|stop40|tgtnone": -88600
+   },
+   "lookahead": {
+    "checked": 32,
+    "changed": 0
+   },
+   "conds": {
+    "every_year_profit_2x": false,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": false,
+    "ruin_under_10pct": false,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": false,
+    "bh_q_lt_010": false,
+    "neighbours_profit": false,
+    "lookahead_clean": true
+   },
+   "passed": false,
+   "exits": {
+    "1": 29,
+    "5": 70,
+    "8": 1
+   }
+  },
+  {
+   "rank": 7,
+   "id": "L0384|tf=30|stop30|tgtnone",
+   "sid": "L0384",
+   "si": 0,
+   "stop": 0.3,
+   "tgt": null,
+   "trades": 119,
+   "win": 0.3361,
+   "net2": 18016,
+   "net1": 19553,
+   "worst_trade": -5440,
+   "worst_month": [
+    "2026-02",
+    -8930
+   ],
+   "max_dd": 20151,
+   "n_2021": 7,
+   "y_2021": -5055,
+   "n_2022": 30,
+   "y_2022": 7894,
+   "n_2023": 32,
+   "y_2023": 3009,
+   "n_2024": 11,
+   "y_2024": 1440,
+   "n_2025": 13,
+   "y_2025": 8407,
+   "n_2026": 26,
+   "y_2026": 2320,
+   "years_profit": 5,
+   "net2_NIFTY": 11166,
+   "n_NIFTY": 97,
+   "net2_SENSEX": 6850,
+   "n_SENSEX": 22,
+   "ruin": 0.231,
+   "p": 0.31486851314868514,
+   "kind": "base",
+   "q": 1.0,
+   "q2": 1.0,
+   "title": "Spike Rules",
+   "url": "https://www.luxalgo.com/library/indicator/spike-rules/",
+   "mc": {
+    "n": 10000,
+    "final_p5": -35760,
+    "final_p50": 17159,
+    "final_p95": 78013,
+    "p_loss": 0.3087,
+    "dd_p50": 27503,
+    "dd_p95": 55396,
+    "dd_p99": 70967,
+    "dd_actual": 20151,
+    "p_hit_floor": 0.2536
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": -34220,
+    "final_p50": 18693,
+    "final_p95": 79428,
+    "p_loss": 0.2941,
+    "dd_p50": 26975,
+    "dd_p95": 54345,
+    "dd_p99": 69666,
+    "dd_actual": 19917,
+    "p_hit_floor": 0.2397
+   },
+   "twins": {
+    "n": 200,
+    "real": 18016,
+    "p": 0.1592,
+    "median": -9034,
+    "p95": 34488,
+    "trades": 119
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2023": {
+     "pick": "L0384|tf=30|stop20|tgt30",
+     "train_net": 10333.14,
+     "net": -7771,
+     "net_1x": -7512,
+     "trades": 32
+    },
+    "2024": {
+     "pick": "L0384|tf=30|stop30|tgtnone",
+     "train_net": 6987.25,
+     "net": 1440,
+     "net_1x": 1529,
+     "trades": 11
+    },
+    "2025": {
+     "pick": "L0384|tf=30|stop30|tgtnone",
+     "train_net": 7289.33,
+     "net": 8407,
+     "net_1x": 8644,
+     "trades": 13
+    },
+    "2026": {
+     "pick": "L0384|tf=30|stop30|tgtnone",
+     "train_net": 15695.98,
+     "net": 2320,
+     "net_1x": 2776,
+     "trades": 26
+    },
+    "all_blocks_profit": false
+   },
+   "neighbours": {
+    "L0384|tf=30|stop20|tgtnone": 9405,
+    "L0384|tf=30|stop30|tgt60": 2798,
+    "L0384|tf=30|stop40|tgtnone": 16164,
+    "L0384|tf=15|stop30|tgtnone": -12121,
+    "L0384|tf=60|stop30|tgtnone": 31031
+   },
+   "lookahead": {
+    "checked": 24,
+    "changed": 0
+   },
+   "conds": {
+    "every_year_profit_2x": false,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": false,
+    "ruin_under_10pct": false,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": false,
+    "bh_q_lt_010": false,
+    "neighbours_profit": false,
+    "lookahead_clean": true
+   },
+   "passed": false,
+   "exits": {
+    "1": 49,
+    "5": 50,
+    "8": 20
+   }
+  },
+  {
+   "rank": 8,
+   "id": "L0644|tf=5,lr=15,vol_thr=20|stop20|tgtnone",
+   "sid": "L0644",
+   "si": 0,
+   "stop": 0.2,
+   "tgt": null,
+   "trades": 227,
+   "win": 0.3128,
+   "net2": 16815,
+   "net1": 19683,
+   "worst_trade": -4313,
+   "worst_month": [
+    "2025-02",
+    -11321
+   ],
+   "max_dd": 30449,
+   "n_2021": 16,
+   "y_2021": 1492,
+   "n_2022": 24,
+   "y_2022": 10299,
+   "n_2023": 49,
+   "y_2023": 165,
+   "n_2024": 52,
+   "y_2024": 3254,
+   "n_2025": 48,
+   "y_2025": 14923,
+   "n_2026": 38,
+   "y_2026": -13318,
+   "years_profit": 5,
+   "net2_NIFTY": 9026,
+   "n_NIFTY": 152,
+   "net2_SENSEX": 7789,
+   "n_SENSEX": 75,
+   "ruin": 0.396,
+   "p": 0.3558644135586441,
+   "kind": "base",
+   "q": 1.0,
+   "q2": 1.0,
+   "title": "Support and Resistance Levels with Breaks",
+   "url": "https://www.luxalgo.com/library/indicator/support-and-resistance-levels-with-breaks/",
+   "mc": {
+    "n": 10000,
+    "final_p5": -50458,
+    "final_p50": 15369,
+    "final_p95": 91486,
+    "p_loss": 0.3601,
+    "dd_p50": 36373,
+    "dd_p95": 71509,
+    "dd_p99": 91782,
+    "dd_actual": 30449,
+    "p_hit_floor": 0.3876
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": -47586,
+    "final_p50": 18253,
+    "final_p95": 94414,
+    "p_loss": 0.335,
+    "dd_p50": 35239,
+    "dd_p95": 69458,
+    "dd_p99": 89086,
+    "dd_actual": 29512,
+    "p_hit_floor": 0.3595
+   },
+   "twins": {
+    "n": 200,
+    "real": 16815,
+    "p": 0.1443,
+    "median": -13281,
+    "p95": 38801,
+    "trades": 227
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2023": {
+     "pick": "L0644|tf=5,lr=15,vol_thr=20|stop20|tgt60",
+     "train_net": 13011.62,
+     "net": -205,
+     "net_1x": 193,
+     "trades": 49
+    },
+    "2024": {
+     "pick": "L0644|tf=5,lr=15,vol_thr=20|stop20|tgt60",
+     "train_net": 13428.34,
+     "net": 5078,
+     "net_1x": 5518,
+     "trades": 52
+    },
+    "2025": {
+     "pick": "L0644|tf=5,lr=15,vol_thr=20|stop20|tgt60",
+     "train_net": 17116.96,
+     "net": 68,
+     "net_1x": 778,
+     "trades": 49
+    },
+    "2026": {
+     "pick": "L0644|tf=5,lr=15,vol_thr=20|stop20|tgtnone",
+     "train_net": 30132.74,
+     "net": -13318,
+     "net_1x": -12697,
+     "trades": 38
+    },
+    "all_blocks_profit": false
+   },
+   "neighbours": {
+    "L0644|tf=5,lr=15,vol_thr=20|stop20|tgt60": 4945,
+    "L0644|tf=5,lr=15,vol_thr=20|stop30|tgtnone": -10978,
+    "L0644|tf=3,lr=15,vol_thr=20|stop20|tgtnone": 23074,
+    "L0644|tf=15,lr=15,vol_thr=20|stop20|tgtnone": 25931,
+    "L0644|tf=5,lr=8,vol_thr=20|stop20|tgtnone": -29583,
+    "L0644|tf=5,lr=30,vol_thr=20|stop20|tgtnone": -786
+   },
+   "lookahead": {
+    "checked": 40,
+    "changed": 0
+   },
+   "conds": {
+    "every_year_profit_2x": false,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": false,
+    "ruin_under_10pct": false,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": false,
+    "bh_q_lt_010": false,
+    "neighbours_profit": false,
+    "lookahead_clean": true
+   },
+   "passed": false,
+   "exits": {
+    "1": 129,
+    "5": 98
+   }
+  },
+  {
+   "rank": 9,
+   "id": "L0490|tf=5,swing=10|stop20|tgt30",
+   "sid": "L0490",
+   "si": 0,
+   "stop": 0.2,
+   "tgt": 0.3,
+   "trades": 49,
+   "win": 0.4898,
+   "net2": 16240,
+   "net1": 16670,
+   "worst_trade": -1896,
+   "worst_month": [
+    "2025-02",
+    -2942
+   ],
+   "max_dd": 6085,
+   "n_2021": 4,
+   "y_2021": 3207,
+   "n_2022": 3,
+   "y_2022": 4571,
+   "n_2023": 6,
+   "y_2023": -2289,
+   "n_2024": 13,
+   "y_2024": 9575,
+   "n_2025": 14,
+   "y_2025": 9,
+   "n_2026": 9,
+   "y_2026": 1167,
+   "years_profit": 5,
+   "net2_NIFTY": 9387,
+   "n_NIFTY": 30,
+   "net2_SENSEX": 6852,
+   "n_SENSEX": 19,
+   "ruin": 0.0,
+   "p": 0.0613938606139386,
+   "kind": "base",
+   "q": 1.0,
+   "q2": 1.0,
+   "title": "ICT Unicorn Model",
+   "url": "https://www.luxalgo.com/library/indicator/ict-unicorn-model/",
+   "mc": {
+    "n": 10000,
+    "final_p5": -527,
+    "final_p50": 15726,
+    "final_p95": 33909,
+    "p_loss": 0.0572,
+    "dd_p50": 5440,
+    "dd_p95": 10899,
+    "dd_p99": 14319,
+    "dd_actual": 6085,
+    "p_hit_floor": 0.0
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": -133,
+    "final_p50": 16150,
+    "final_p95": 34350,
+    "p_loss": 0.0516,
+    "dd_p50": 5345,
+    "dd_p95": 10687,
+    "dd_p99": 14041,
+    "dd_actual": 5993,
+    "p_hit_floor": 0.0
+   },
+   "twins": {
+    "n": 200,
+    "real": 16240,
+    "p": 0.0299,
+    "median": -5893,
+    "p95": 12665,
+    "trades": 49
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2023": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2024": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2025": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2026": {
+     "pick": "L0490|tf=5,swing=10|stop20|tgt30",
+     "train_net": 15072.38,
+     "net": 1167,
+     "net_1x": 1278,
+     "trades": 9
+    },
+    "all_blocks_profit": false
+   },
+   "neighbours": {
+    "L0490|tf=5,swing=10|stop20|tgt60": 9528,
+    "L0490|tf=5,swing=10|stop30|tgt30": 15545,
+    "L0490|tf=3,swing=10|stop20|tgt30": -15843,
+    "L0490|tf=15,swing=10|stop20|tgt30": -3581,
+    "L0490|tf=5,swing=5|stop20|tgt30": -14310,
+    "L0490|tf=5,swing=20|stop20|tgt30": -2924
+   },
+   "lookahead": {
+    "checked": 40,
+    "changed": 0
+   },
+   "conds": {
+    "every_year_profit_2x": false,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": false,
+    "ruin_under_10pct": true,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": true,
+    "bh_q_lt_010": false,
+    "neighbours_profit": false,
+    "lookahead_clean": true
+   },
+   "passed": false,
+   "exits": {
+    "1": 3,
+    "3": 19,
+    "5": 7,
+    "8": 20
+   }
+  },
+  {
+   "rank": 10,
+   "id": "L0384|tf=30|stop40|tgtnone",
+   "sid": "L0384",
+   "si": 0,
+   "stop": 0.4,
+   "tgt": null,
+   "trades": 118,
+   "win": 0.3559,
+   "net2": 16164,
+   "net1": 17597,
+   "worst_trade": -7203,
+   "worst_month": [
+    "2022-05",
+    -9784
+   ],
+   "max_dd": 16694,
+   "n_2021": 7,
+   "y_2021": -5662,
+   "n_2022": 30,
+   "y_2022": 7988,
+   "n_2023": 31,
+   "y_2023": 634,
+   "n_2024": 11,
+   "y_2024": 533,
+   "n_2025": 13,
+   "y_2025": 8060,
+   "n_2026": 26,
+   "y_2026": 4611,
+   "years_profit": 5,
+   "net2_NIFTY": 9972,
+   "n_NIFTY": 97,
+   "net2_SENSEX": 6192,
+   "n_SENSEX": 21,
+   "ruin": 0.263,
+   "p": 0.33906609339066096,
+   "kind": "base",
+   "q": 1.0,
+   "q2": 1.0,
+   "title": "Spike Rules",
+   "url": "https://www.luxalgo.com/library/indicator/spike-rules/",
+   "mc": {
+    "n": 10000,
+    "final_p5": -38818,
+    "final_p50": 15003,
+    "final_p95": 77222,
+    "p_loss": 0.3334,
+    "dd_p50": 28923,
+    "dd_p95": 58354,
+    "dd_p99": 73855,
+    "dd_actual": 16694,
+    "p_hit_floor": 0.2797
+   },
+   "mc_1x": {
+    "n": 10000,
+    "final_p5": -37347,
+    "final_p50": 16474,
+    "final_p95": 78705,
+    "p_loss": 0.3175,
+    "dd_p50": 28436,
+    "dd_p95": 57371,
+    "dd_p99": 72827,
+    "dd_actual": 16486,
+    "p_hit_floor": 0.2668
+   },
+   "twins": {
+    "n": 200,
+    "real": 16164,
+    "p": 0.1741,
+    "median": -10110,
+    "p95": 35374,
+    "trades": 118
+   },
+   "walk_forward": {
+    "2022": {
+     "pick": null,
+     "net": null,
+     "trades": 0
+    },
+    "2023": {
+     "pick": "L0384|tf=30|stop20|tgt30",
+     "train_net": 10333.14,
+     "net": -7771,
+     "net_1x": -7512,
+     "trades": 32
+    },
+    "2024": {
+     "pick": "L0384|tf=30|stop30|tgtnone",
+     "train_net": 6987.25,
+     "net": 1440,
+     "net_1x": 1529,
+     "trades": 11
+    },
+    "2025": {
+     "pick": "L0384|tf=30|stop30|tgtnone",
+     "train_net": 7289.33,
+     "net": 8407,
+     "net_1x": 8644,
+     "trades": 13
+    },
+    "2026": {
+     "pick": "L0384|tf=30|stop30|tgtnone",
+     "train_net": 15695.98,
+     "net": 2320,
+     "net_1x": 2776,
+     "trades": 26
+    },
+    "all_blocks_profit": false
+   },
+   "neighbours": {
+    "L0384|tf=30|stop30|tgtnone": 18016,
+    "L0384|tf=30|stop40|tgt60": -1192,
+    "L0384|tf=15|stop40|tgtnone": -2559,
+    "L0384|tf=60|stop40|tgtnone": 30794
+   },
+   "lookahead": {
+    "checked": 24,
+    "changed": 0
+   },
+   "conds": {
+    "every_year_profit_2x": false,
+    "costs_1x_2x_positive": true,
+    "walk_forward_every_block": false,
+    "ruin_under_10pct": false,
+    "signflip_p_lt_005": false,
+    "twin_p_lt_005": false,
+    "bh_q_lt_010": false,
+    "neighbours_profit": false,
+    "lookahead_clean": true
+   },
+   "passed": false,
+   "exits": {
+    "1": 29,
+    "5": 60,
+    "8": 29
+   }
+  }
+ ]
+}

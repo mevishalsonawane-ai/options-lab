@@ -1,0 +1,49 @@
+{
+ "written": "2026-12-14T15:31:33+00:00",
+ "variants": 2754,
+ "extra_neighbours": 27,
+ "bh_m_second_pass": 2781,
+ "items": 306,
+ "calendar_days": 1308,
+ "profitable_2x": 159,
+ "profitable_1x": 186,
+ "every_year_2x": 0,
+ "q_lt_010": 0,
+ "min_q": 1.0,
+ "min_p": 0.007399260073992601,
+ "ruin_lt_010": 89,
+ "by_year_profitable": {
+  "2021": 702,
+  "2022": 522,
+  "2023": 365,
+  "2024": 435,
+  "2025": 344,
+  "2026": 675
+ },
+ "by_year_traded": {
+  "2021": 2718,
+  "2022": 2745,
+  "2023": 2754,
+  "2024": 2754,
+  "2025": 2754,
+  "2026": 2754
+ },
+ "years_profit_hist": {
+  "0": 1087,
+  "1": 799,
+  "2": 486,
+  "3": 270,
+  "4": 98,
+  "5": 14
+ },
+ "items_profitable_any_exit": 41,
+ "wf_all_blocks": [],
+ "any_passed": false,
+ "passed": [],
+ "lookahead_all": {
+  "checked": 822,
+  "changed": 0,
+  "by_item_changed": {}
+ },
+ "zero_trade_items": []
+}

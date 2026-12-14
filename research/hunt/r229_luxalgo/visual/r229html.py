@@ -70,6 +70,15 @@ def main():
         + (" In plain words: the LuxAlgo indicators, used as their pages say on these two indices with a 1-lot option-buying "
            "account, do not show an edge that survives real costs, every year and the luck checks." if not any_pass else "")
         + "</p>")
+    if best["sid"] == "C0509":
+        verdict += (
+            f"<p><b>One lead, not a pass.</b> Pre-holiday Drift (the encyclopedia's article; buy a CE at 09:30 on the session "
+            f"before an exchange holiday, hold to 15:15) is the only item whose luck tests are strong: sign-flip p "
+            f"{best['p']:.4f}, twin p {best['twins']['p']:.3f}, ruin {pct(best['mc']['p_hit_floor'])}, every neighbouring exit "
+            f"profitable. But it has only {best['trades']} trades in five years, no trade at all in 2021 (each pre-holiday session "
+            f"that year was a weekly expiry day, which the account rules skip), no walk-forward pick before 2025 (under 30 "
+            f"earlier trades), and after counting all {n:,} variants its q is {best['q']:.2f}. It is a small calendar effect worth "
+            f"a forward look, not a strategy that passed.</p>")
     tiles = [("Pages found", f"{cnt['pages']:,}", f"{cnt['indicators']} indicators + {cnt['concepts']} articles"),
              ("Distinct items", f"{cnt['units']:,}", f"{cnt['merged']} pages merged (article into its indicator)"),
              ("With a trading rule", f"{cnt['with_rule']:,}", "the rest are definitions or displays"),
@@ -278,6 +287,11 @@ the reading was fixed in PREREG.md (and repainting tools were made causal: a piv
 Another reading could trade differently.</li>
 <li>One setting per item (the page defaults, 5-minute bars), because the library holds more testable items than a 3,000-variant
 study allows at two settings each; items over the cap are listed with the reason.</li>
+<li>Pre-holiday Drift finds holidays from gaps in the session dates (a missing data day would read as a holiday), and
+the account's no-expiry-day rule removes the pre-holiday sessions that were moved expiries (29 of NIFTY's 74).</li>
+<li>Found along the way, in R220 (not R229): R220's Parabolic SAR (S042) never starts on SENSEX (its first 5-minute bars hold no
+data), so on SENSEX it gave only CE entries and no SAR exit; R220's S042 SENSEX half is invalid. R229's SAR items start at the first
+bar with data.</li>
 <li>Minute data has no bid / ask: the spread is modelled from traded volume (R29); a fast market can fill worse.</li>
 <li>Look-ahead scramble on real data: {la_c} checks over all priced items, {la_x} changed.</li>
 </ul>
