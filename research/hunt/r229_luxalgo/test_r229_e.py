@@ -146,3 +146,14 @@ def test_l0533_spring_needs_established_support():
     ed2[(1, 29)] = (98.8, 100.3, 98.7, 100.1)
     _, got2 = _run("L0533", _sessions(3, ed2))
     assert not [g for g in got2 if g[0] == 1]
+
+
+def test_l0455_equal_lows_breakdown():
+    ed = {(1, 20): (100.0, 100.5, 98.0, 100.0), (1, 32): (100.0, 100.5, 98.05, 100.0),   # equal lows (within 0.1%)
+          (1, 44): (100.0, 100.1, 98.6, 98.7),
+          (1, 45): (98.7, 99.0, 97.0, 97.2)}            # close below the zone on a big body, bearish FVG (99.0 < 99.5)
+    _, got = _run("L0455", _sessions(2, ed))
+    assert (1, _row(45), -1) in got
+    ed[(1, 45)] = (98.7, 99.0, 97.0, 98.3)              # only a sweep (closes back above 98.0): no breakout
+    _, got2 = _run("L0455", _sessions(2, ed))
+    assert not [g for g in got2 if g[0] == 1]

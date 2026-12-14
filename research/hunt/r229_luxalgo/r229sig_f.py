@@ -309,10 +309,6 @@ def _sides(two_sided=True, natural=1):
     return ((1, False), (-1, True)) if two_sided else ((natural, False),)
 
 
-def _sma_trend(c, n):
-    return I.sma(c, n)
-
-
 # ================================================================================================ Wyckoff
 @njit(cache=True)
 def _upthrust(fh, fl, fc, atr, sh1, sh1b, sh2, sh2b, tol, mature, look, acc_w, out, lvl):
@@ -1252,7 +1248,7 @@ def l0579(ctx, p):
     pat &= (ush <= p["max_upper"] / 100.0 * rng) & (_sh(c) > _sh(sma))
     q = np.nonzero(pat)[0]
     out = np.full(len(q), -1, np.int64)
-    # bullish frame (mirrored): trigger = a close above -bot, void = a high (mirrored low) ... use the natural frame:
+    # mirrored frame: trigger = a close below the body bottom, void = a high above the pattern high (checked first)
     _scan_bars(-l, -h, -c, q.astype(np.int64), int(p["confirm"]), -bot[q], -h[q], 1, 2, out)
     m = out >= 0
     acc = _Acc(ctx, B)
@@ -1509,7 +1505,7 @@ def l0607(ctx, p):
             di, rr = np.nonzero(first)
             acc.minutes(sd, flip, di, rr, stop=runL[di, rr])
         # gimmee bar on tf bars
-        _, adxv = None, I.adx(B.fh, B.fl, B.fc, p["adx_len"])[2]
+        adxv = I.adx(B.fh, B.fl, B.fc, p["adx_len"])[2]
         lb, mid, ub = I.boll(c, p["bb_len"], p["bb_mult"])
         pat = (adxv < p["adx_thr"]) & (l <= lb) & (c > o)
         q = np.nonzero(pat)[0]

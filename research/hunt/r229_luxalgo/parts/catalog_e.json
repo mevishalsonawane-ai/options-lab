@@ -1,0 +1,6382 @@
+[
+ {
+  "id": "C0001",
+  "kind": "concept",
+  "title": "0DTE Flow Effects",
+  "url": "https://www.luxalgo.com/library/concept/0dte-flow-effects/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "dealer / 0DTE option flow data",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0008",
+  "kind": "concept",
+  "title": "Absorption",
+  "url": "https://www.luxalgo.com/library/concept/absorption/",
+  "family": "Wyckoff",
+  "class": "needs_external",
+  "merged_into": "L0529",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0529",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0529."
+ },
+ {
+  "id": "C0009",
+  "kind": "concept",
+  "title": "Absorption & Exhaustion",
+  "url": "https://www.luxalgo.com/library/concept/absorption-and-exhaustion/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": "L0475",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0475",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0475."
+ },
+ {
+  "id": "C0013",
+  "kind": "concept",
+  "title": "Accumulation-manipulation-distribution",
+  "url": "https://www.luxalgo.com/library/concept/accumulation-manipulation-distribution/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0453",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0453",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0453, L0471, L0450, L0448."
+ },
+ {
+  "id": "C0026",
+  "kind": "concept",
+  "title": "ALMA",
+  "url": "https://www.luxalgo.com/library/concept/alma/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "definition of the ALMA average; no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0048",
+  "kind": "concept",
+  "title": "Autocorrelation Periodogram",
+  "url": "https://www.luxalgo.com/library/concept/autocorrelation-periodogram/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "cycle-measurement method; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0054",
+  "kind": "concept",
+  "title": "Balanced Price Range",
+  "url": "https://www.luxalgo.com/library/concept/balanced-price-range/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0506",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0506",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0506."
+ },
+ {
+  "id": "C0058",
+  "kind": "concept",
+  "title": "Bar Counting H1/H2",
+  "url": "https://www.luxalgo.com/library/concept/bar-counting-h1-h2/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0444",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0444",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0444."
+ },
+ {
+  "id": "C0064",
+  "kind": "concept",
+  "title": "Beta",
+  "url": "https://www.luxalgo.com/library/concept/beta/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "beta needs a benchmark / second asset",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0076",
+  "kind": "concept",
+  "title": "Breakaway Gap",
+  "url": "https://www.luxalgo.com/library/concept/breakaway-gap/",
+  "family": "Chart & Candlestick Patterns",
+  "class": "no_rule",
+  "merged_into": "L0497",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0497",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0497."
+ },
+ {
+  "id": "C0077",
+  "kind": "concept",
+  "title": "Breaker Block",
+  "url": "https://www.luxalgo.com/library/concept/breaker-block/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0484",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0484",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0484, L0467, L0493, L0400, L0490."
+ },
+ {
+  "id": "C0078",
+  "kind": "concept",
+  "title": "Breakeven Move Rules",
+  "url": "https://www.luxalgo.com/library/concept/breakeven-move-rules/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "trade-management rules for moving a stop to breakeven; no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0085",
+  "kind": "concept",
+  "title": "Bullish/bearish Order Block",
+  "url": "https://www.luxalgo.com/library/concept/bullish-bearish-order-block/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": "L0461",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0461",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0461, L0467, L0491, L0463, L0391, L0514, L0386, L0484, L0493, L0394, L0447."
+ },
+ {
+  "id": "C0086",
+  "kind": "concept",
+  "title": "Bullish Percent Index",
+  "url": "https://www.luxalgo.com/library/concept/bullish-percent-index/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "market breadth (point-and-figure buy signals across stocks)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0090",
+  "kind": "concept",
+  "title": "Buy-side Liquidity",
+  "url": "https://www.luxalgo.com/library/concept/buy-side-liquidity/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": "L0465",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0465",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0465, L0476, L0468."
+ },
+ {
+  "id": "C0093",
+  "kind": "concept",
+  "title": "Candle Range Theory",
+  "url": "https://www.luxalgo.com/library/concept/candle-range-theory/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0456",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0456",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0456, L0572, L0458."
+ },
+ {
+  "id": "C0096",
+  "kind": "concept",
+  "title": "Cause & Effect",
+  "url": "https://www.luxalgo.com/library/concept/cause-and-effect/",
+  "family": "Wyckoff",
+  "class": "duplicate",
+  "merged_into": "L0530",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0530",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0530."
+ },
+ {
+  "id": "C0108",
+  "kind": "concept",
+  "title": "Change in State of Delivery",
+  "url": "https://www.luxalgo.com/library/concept/change-in-state-of-delivery/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0478",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0478",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0478, L0460, L0454."
+ },
+ {
+  "id": "C0124",
+  "kind": "concept",
+  "title": "Composite Man",
+  "url": "https://www.luxalgo.com/library/concept/composite-man/",
+  "family": "Wyckoff",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "Wyckoff's narrative device; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0126",
+  "kind": "concept",
+  "title": "Compression Into Level",
+  "url": "https://www.luxalgo.com/library/concept/compression-into-level/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0432",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0432",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0432."
+ },
+ {
+  "id": "C0129",
+  "kind": "concept",
+  "title": "Consequent Encroachment",
+  "url": "https://www.luxalgo.com/library/concept/consequent-encroachment/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0518",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0518",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0518."
+ },
+ {
+  "id": "C0134",
+  "kind": "concept",
+  "title": "Corrective Leg",
+  "url": "https://www.luxalgo.com/library/concept/corrective-leg/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0443",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0443",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0443."
+ },
+ {
+  "id": "C0157",
+  "kind": "concept",
+  "title": "Dark Pool Prints",
+  "url": "https://www.luxalgo.com/library/concept/dark-pool-prints/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "off-exchange print data",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0168",
+  "kind": "concept",
+  "title": "DEMA",
+  "url": "https://www.luxalgo.com/library/concept/dema/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "definition of the DEMA average; no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0177",
+  "kind": "concept",
+  "title": "Displacement",
+  "url": "https://www.luxalgo.com/library/concept/displacement/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0517",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0517",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0517."
+ },
+ {
+  "id": "C0195",
+  "kind": "concept",
+  "title": "Draw on Liquidity",
+  "url": "https://www.luxalgo.com/library/concept/draw-on-liquidity/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": "L0503",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0503",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0503, L0526."
+ },
+ {
+  "id": "C0197",
+  "kind": "concept",
+  "title": "DXY Correlation Regimes",
+  "url": "https://www.luxalgo.com/library/concept/dxy-correlation-regimes/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "dollar index (a second asset)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0221",
+  "kind": "concept",
+  "title": "Equal Highs/lows As Liquidity",
+  "url": "https://www.luxalgo.com/library/concept/equal-highs-lows-as-liquidity/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0469",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0469",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0469."
+ },
+ {
+  "id": "C0225",
+  "kind": "concept",
+  "title": "ES Fair-value Basis",
+  "url": "https://www.luxalgo.com/library/concept/es-fair-value-basis/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "ES futures vs cash fair value (US data)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0240",
+  "kind": "concept",
+  "title": "Fair Value Gap",
+  "url": "https://www.luxalgo.com/library/concept/fair-value-gap/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0480",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0480",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0475, L0516, L0497, L0510, L0466, L0498, L0508, L0488, L0502, L0494, L0520, L0513, L0454, L0495, L0512, L0504, L0452, L0453, L0301, L0449, L0455, L0458, L0451, L0285, L0410, L0483, L0519, L0521, L0490, L0480, L0486, L0463, L0386, L0391."
+ },
+ {
+  "id": "C0266",
+  "kind": "concept",
+  "title": "Fractal Nesting",
+  "url": "https://www.luxalgo.com/library/concept/fractal-nesting/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0441",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0441",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0441."
+ },
+ {
+  "id": "C0269",
+  "kind": "concept",
+  "title": "Futures Basis",
+  "url": "https://www.luxalgo.com/library/concept/futures-basis/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "futures basis (futures and spot series side by side)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0271",
+  "kind": "concept",
+  "title": "FVG Behavior Rules",
+  "url": "https://www.luxalgo.com/library/concept/fvg-behavior-rules/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0521",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0521",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0521, L0497, L0495, L0512, L0519, L0475, L0516."
+ },
+ {
+  "id": "C0306",
+  "kind": "concept",
+  "title": "Heikin Ashi",
+  "url": "https://www.luxalgo.com/library/concept/heikin-ashi/",
+  "family": "",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "colour flips of Heikin-Ashi candles on index OHLC; no LuxAlgo implementation listed in this slice",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap (Heikin-Ashi flips were already tested as R220 S040)",
+  "r219": {
+   "id": "S040",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 0 of 6 years profitable, 2x net Rs -232,594 over 2309 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0326",
+  "kind": "concept",
+  "title": "ICT Macros",
+  "url": "https://www.luxalgo.com/library/concept/ict-macros/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": "L0481",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0481",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0481."
+ },
+ {
+  "id": "C0327",
+  "kind": "concept",
+  "title": "ICT Session Ranges",
+  "url": "https://www.luxalgo.com/library/concept/ict-session-ranges/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "Asian / London / New York session ranges of a 24-hour market; reference levels",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0328",
+  "kind": "concept",
+  "title": "ICT Time Anchors",
+  "url": "https://www.luxalgo.com/library/concept/ict-time-anchors/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": "L0501",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0501",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0501."
+ },
+ {
+  "id": "C0329",
+  "kind": "concept",
+  "title": "Immediate Rebalance",
+  "url": "https://www.luxalgo.com/library/concept/immediate-rebalance/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0521",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0521",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0521, L0519."
+ },
+ {
+  "id": "C0330",
+  "kind": "concept",
+  "title": "Implied FVG",
+  "url": "https://www.luxalgo.com/library/concept/implied-fvg/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0498",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0498",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0498."
+ },
+ {
+  "id": "C0339",
+  "kind": "concept",
+  "title": "Institutional Order Flow",
+  "url": "https://www.luxalgo.com/library/concept/institutional-order-flow/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": "L0482",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0482",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0482."
+ },
+ {
+  "id": "C0341",
+  "kind": "concept",
+  "title": "Internal vs External Range Liquidity",
+  "url": "https://www.luxalgo.com/library/concept/internal-vs-external-range-liquidity/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0524",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0524",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0524."
+ },
+ {
+  "id": "C0348",
+  "kind": "concept",
+  "title": "Inversion FVG",
+  "url": "https://www.luxalgo.com/library/concept/inversion-fvg/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0451",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0451",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0451, L0457, L0466."
+ },
+ {
+  "id": "C0350",
+  "kind": "concept",
+  "title": "IPDA & Price Delivery Theory",
+  "url": "https://www.luxalgo.com/library/concept/ipda-and-price-delivery-theory/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0478",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0478",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0478, L0460."
+ },
+ {
+  "id": "C0355",
+  "kind": "concept",
+  "title": "Judas Swing",
+  "url": "https://www.luxalgo.com/library/concept/judas-swing/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0450",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0450",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0450."
+ },
+ {
+  "id": "C0368",
+  "kind": "concept",
+  "title": "Killzones",
+  "url": "https://www.luxalgo.com/library/concept/killzones/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": "L0489",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0489",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0489, L0472."
+ },
+ {
+  "id": "C0383",
+  "kind": "concept",
+  "title": "Liquidity Pool",
+  "url": "https://www.luxalgo.com/library/concept/liquidity-pool/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": "L0465",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0465",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0465, L0476, L0793, L0459, L0320, L0468, L0284, L0464, L0331, L0469, L0313, L0669, L0455."
+ },
+ {
+  "id": "C0384",
+  "kind": "concept",
+  "title": "Liquidity Sweep",
+  "url": "https://www.luxalgo.com/library/concept/liquidity-sweep/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0459",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0459",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0459, L0454, L0473, L0474, L0451, L0463, L0462, L0515, L0391, L0298, L0477, L0456, L0470, L0457, L0390, L0401, L0397, L0483, L0522, L0449, L0455."
+ },
+ {
+  "id": "C0390",
+  "kind": "concept",
+  "title": "Low-resistance vs High-resistance Liquidity Runs",
+  "url": "https://www.luxalgo.com/library/concept/low-resistance-vs-high-resistance-liquidity-runs/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": "L0511",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0511",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0511."
+ },
+ {
+  "id": "C0391",
+  "kind": "concept",
+  "title": "LSMA",
+  "url": "https://www.luxalgo.com/library/concept/lsma/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "definition of the least-squares moving average; no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0403",
+  "kind": "concept",
+  "title": "Market Efficiency & Regime Persistence Measures",
+  "url": "https://www.luxalgo.com/library/concept/market-efficiency-and-regime-persistence-measures/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "statistical measures (efficiency ratio, Hurst); no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0404",
+  "kind": "concept",
+  "title": "Market Maker Models",
+  "url": "https://www.luxalgo.com/library/concept/market-maker-models/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0487",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0487",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0487."
+ },
+ {
+  "id": "C0415",
+  "kind": "concept",
+  "title": "McGinley Dynamic",
+  "url": "https://www.luxalgo.com/library/concept/mcginley-dynamic/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "definition of the McGinley Dynamic; no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0421",
+  "kind": "concept",
+  "title": "Mitigation Block",
+  "url": "https://www.luxalgo.com/library/concept/mitigation-block/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0525",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0525",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0525."
+ },
+ {
+  "id": "C0423",
+  "kind": "concept",
+  "title": "Model 2022",
+  "url": "https://www.luxalgo.com/library/concept/model-2022/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0523",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0523",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0523."
+ },
+ {
+  "id": "C0444",
+  "kind": "concept",
+  "title": "New Day Opening Gap",
+  "url": "https://www.luxalgo.com/library/concept/new-day-opening-gap/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": "L0499",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0499",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0499."
+ },
+ {
+  "id": "C0446",
+  "kind": "concept",
+  "title": "New Week Opening Gap",
+  "url": "https://www.luxalgo.com/library/concept/new-week-opening-gap/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": "L0499",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0499",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0499."
+ },
+ {
+  "id": "C0456",
+  "kind": "concept",
+  "title": "One-shot-one-kill",
+  "url": "https://www.luxalgo.com/library/concept/one-shot-one-kill/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "long_term",
+  "merged_into": "L0507",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0507",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0507."
+ },
+ {
+  "id": "C0462",
+  "kind": "concept",
+  "title": "Opening Gap",
+  "url": "https://www.luxalgo.com/library/concept/opening-gap/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": "L0494",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0494",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0494."
+ },
+ {
+  "id": "C0466",
+  "kind": "concept",
+  "title": "Order Block Anatomy & Refinement",
+  "url": "https://www.luxalgo.com/library/concept/order-block-anatomy-and-refinement/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": "L0461",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0461",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0461, L0491."
+ },
+ {
+  "id": "C0480",
+  "kind": "concept",
+  "title": "Parallel Channel",
+  "url": "https://www.luxalgo.com/library/concept/parallel-channel/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0488",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0488",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0488, L0083, L0421."
+ },
+ {
+  "id": "C0485",
+  "kind": "concept",
+  "title": "PCA",
+  "url": "https://www.luxalgo.com/library/concept/pca/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "principal components across many series",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0486",
+  "kind": "concept",
+  "title": "PD Arrays",
+  "url": "https://www.luxalgo.com/library/concept/pd-arrays/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0463",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0463",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0463, L0499, L0483."
+ },
+ {
+  "id": "C0511",
+  "kind": "concept",
+  "title": "Premium & Discount",
+  "url": "https://www.luxalgo.com/library/concept/premium-and-discount/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0527",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0527",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0527."
+ },
+ {
+  "id": "C0520",
+  "kind": "concept",
+  "title": "Propulsion Block",
+  "url": "https://www.luxalgo.com/library/concept/propulsion-block/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0514",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0514",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0514."
+ },
+ {
+  "id": "C0529",
+  "kind": "concept",
+  "title": "Quarterly Theory",
+  "url": "https://www.luxalgo.com/library/concept/quarterly-theory/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": "L0505",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0505",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0505."
+ },
+ {
+  "id": "C0543",
+  "kind": "concept",
+  "title": "Re-accumulation",
+  "url": "https://www.luxalgo.com/library/concept/re-accumulation/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0439",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0439",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0439."
+ },
+ {
+  "id": "C0545",
+  "kind": "concept",
+  "title": "Re-distribution",
+  "url": "https://www.luxalgo.com/library/concept/re-distribution/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0436",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0436",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0436."
+ },
+ {
+  "id": "C0548",
+  "kind": "concept",
+  "title": "Reclaimed Order Block",
+  "url": "https://www.luxalgo.com/library/concept/reclaimed-order-block/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0485",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0485",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0485."
+ },
+ {
+  "id": "C0553",
+  "kind": "concept",
+  "title": "Rejection Block",
+  "url": "https://www.luxalgo.com/library/concept/rejection-block/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0496",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0496",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0496, L0685."
+ },
+ {
+  "id": "C0569",
+  "kind": "concept",
+  "title": "Risk Reversals",
+  "url": "https://www.luxalgo.com/library/concept/risk-reversals/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "option implied-volatility skew (25-delta risk reversals)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0597",
+  "kind": "concept",
+  "title": "Seek & Destroy Profile",
+  "url": "https://www.luxalgo.com/library/concept/seek-and-destroy-profile/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": "L0500",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0500",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0500."
+ },
+ {
+  "id": "C0600",
+  "kind": "concept",
+  "title": "Sell-side Liquidity",
+  "url": "https://www.luxalgo.com/library/concept/sell-side-liquidity/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": "L0465",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0465",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0465, L0476, L0468."
+ },
+ {
+  "id": "C0601",
+  "kind": "concept",
+  "title": "Session & Weekly Profiles",
+  "url": "https://www.luxalgo.com/library/concept/session-and-weekly-profiles/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": "L0509",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0509",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0509."
+ },
+ {
+  "id": "C0603",
+  "kind": "concept",
+  "title": "Session Liquidity",
+  "url": "https://www.luxalgo.com/library/concept/session-liquidity/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0474",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0474",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0474, L0472, L0519, L0457."
+ },
+ {
+  "id": "C0611",
+  "kind": "concept",
+  "title": "Silver Bullet",
+  "url": "https://www.luxalgo.com/library/concept/silver-bullet/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0486",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0486",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0486."
+ },
+ {
+  "id": "C0619",
+  "kind": "concept",
+  "title": "Smart Money Reversal",
+  "url": "https://www.luxalgo.com/library/concept/smart-money-reversal/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0528",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0528",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0528."
+ },
+ {
+  "id": "C0620",
+  "kind": "concept",
+  "title": "Smart Money Technique Divergence",
+  "url": "https://www.luxalgo.com/library/concept/smart-money-technique-divergence/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": "L0479",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0479",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0479."
+ },
+ {
+  "id": "C0628",
+  "kind": "concept",
+  "title": "Spring",
+  "url": "https://www.luxalgo.com/library/concept/spring/",
+  "family": "Wyckoff",
+  "class": "duplicate",
+  "merged_into": "L0533",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0533",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0533."
+ },
+ {
+  "id": "C0632",
+  "kind": "concept",
+  "title": "Standard-deviation Projections",
+  "url": "https://www.luxalgo.com/library/concept/standard-deviation-projections/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0478",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0478",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0478, L0460."
+ },
+ {
+  "id": "C0635",
+  "kind": "concept",
+  "title": "Stationarity & Efficiency Tests",
+  "url": "https://www.luxalgo.com/library/concept/stationarity-and-efficiency-tests/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "statistical tests; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0647",
+  "kind": "concept",
+  "title": "Structure Invalidation",
+  "url": "https://www.luxalgo.com/library/concept/structure-invalidation/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0430",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0430",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0430."
+ },
+ {
+  "id": "C0650",
+  "kind": "concept",
+  "title": "Supply & Demand",
+  "url": "https://www.luxalgo.com/library/concept/supply-and-demand/",
+  "family": "Wyckoff",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "general supply / demand zone concept; no fixed trigger",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0655",
+  "kind": "concept",
+  "title": "Sweep Detection",
+  "url": "https://www.luxalgo.com/library/concept/sweep-detection/",
+  "family": "Volume & Order Flow",
+  "class": "needs_external",
+  "merged_into": "L0515",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0515",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0515."
+ },
+ {
+  "id": "C0660",
+  "kind": "concept",
+  "title": "Swing Magnitude Filters",
+  "url": "https://www.luxalgo.com/library/concept/swing-magnitude-filters/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0434",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0434",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0434."
+ },
+ {
+  "id": "C0679",
+  "kind": "concept",
+  "title": "Top-down Analysis",
+  "url": "https://www.luxalgo.com/library/concept/top-down-analysis/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": "L0471",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0471",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0471, L0833, L0839, L0053, L0127, L0462, L0844."
+ },
+ {
+  "id": "C0684",
+  "kind": "concept",
+  "title": "Trading-range Position",
+  "url": "https://www.luxalgo.com/library/concept/trading-range-position/",
+  "family": "Wyckoff",
+  "class": "duplicate",
+  "merged_into": "L0531",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0531",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0531."
+ },
+ {
+  "id": "C0696",
+  "kind": "concept",
+  "title": "Trendline Liquidity",
+  "url": "https://www.luxalgo.com/library/concept/trendline-liquidity/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0492",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0492",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0492."
+ },
+ {
+  "id": "C0717",
+  "kind": "concept",
+  "title": "Unicorn",
+  "url": "https://www.luxalgo.com/library/concept/unicorn/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0490",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0490",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0490."
+ },
+ {
+  "id": "C0722",
+  "kind": "concept",
+  "title": "Upthrust After Distribution",
+  "url": "https://www.luxalgo.com/library/concept/upthrust-after-distribution/",
+  "family": "Wyckoff",
+  "class": "duplicate",
+  "merged_into": "L0535",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0535",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0535."
+ },
+ {
+  "id": "C0743",
+  "kind": "concept",
+  "title": "Volatility Term Structure",
+  "url": "https://www.luxalgo.com/library/concept/volatility-term-structure/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "implied-volatility term structure",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "C0751",
+  "kind": "concept",
+  "title": "Volume Imbalance",
+  "url": "https://www.luxalgo.com/library/concept/volume-imbalance/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": "L0494",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0494",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0494."
+ },
+ {
+  "id": "C0790",
+  "kind": "concept",
+  "title": "Wyckoff Accumulation Schematic",
+  "url": "https://www.luxalgo.com/library/concept/wyckoff-accumulation-schematic/",
+  "family": "Wyckoff",
+  "class": "needs_external",
+  "merged_into": "L0534",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0534",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0534."
+ },
+ {
+  "id": "C0792",
+  "kind": "concept",
+  "title": "Wyckoff Method",
+  "url": "https://www.luxalgo.com/library/concept/wyckoff-method/",
+  "family": "Wyckoff",
+  "class": "duplicate",
+  "merged_into": "L0532",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0532",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0532."
+ },
+ {
+  "id": "C0793",
+  "kind": "concept",
+  "title": "Wyckoff Wave & Volume Studies",
+  "url": "https://www.luxalgo.com/library/concept/wyckoff-wave-and-volume-studies/",
+  "family": "Wyckoff",
+  "class": "needs_external",
+  "merged_into": "L0536",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation indicator L0536",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Implementations in the Library: L0536."
+ },
+ {
+  "id": "C0795",
+  "kind": "concept",
+  "title": "Yield Curve",
+  "url": "https://www.luxalgo.com/library/concept/yield-curve/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "government bond yields",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No implementation indicator listed for this concept."
+ },
+ {
+  "id": "L0430",
+  "kind": "indicator",
+  "title": "Structure Invalidation",
+  "url": "https://www.luxalgo.com/library/indicator/structure-invalidation/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above the protected swing high under a bearish thesis (invalidation flips bias up)",
+   "entry_short": "close below the protected swing low under a bullish thesis",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "the next invalidation (opposite flip); reclaim tag within 3 bars"
+  },
+  "rule_as_coded": "Structure Invalidation (LuxAlgo): swings of `swing` bars each side on tf bars; under a bullish thesis the newest confirmed swing low is protected, under a bearish thesis the newest swing high. A close beyond the protected swing (the page's default 'close beyond level' rule) invalidates the thesis and opens the opposite one: a close below the protected low -> PE, above the protected high -> CE (the first break sets the first thesis). Index exit: the next invalidation (the opposite flip).",
+  "params": {
+   "tf": 5,
+   "swing": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swing pivots and closes on the index",
+  "priced": true,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98,160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 829,
+   "SENSEX": 815
+  },
+  "notes": "Pivots confirmed 10 bars later (non-repainting). The displaced / reclaimed grading is not used as a filter."
+ },
+ {
+  "id": "L0431",
+  "kind": "indicator",
+  "title": "Wave Consolidation",
+  "url": "https://www.luxalgo.com/library/indicator/wave-consolidation/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "profile-based consolidation zones; rejection / breakthrough reads with no stated trigger (volume profile optional)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0432",
+  "kind": "indicator",
+  "title": "Compression Into Level",
+  "url": "https://www.luxalgo.com/library/indicator/compression-into-level/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Break: close through the level's outer edge after >= 3 shrinking swings into a level tested >= 2 times (or Reject the other way)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "Reject target: the compression origin"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings, ATR and closes on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0433",
+  "kind": "indicator",
+  "title": "Range Sentiment Profile",
+  "url": "https://www.luxalgo.com/library/indicator/range-sentiment-profile/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "profile of close-open variation per price row; no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0434",
+  "kind": "indicator",
+  "title": "Swing Magnitude Filters",
+  "url": "https://www.luxalgo.com/library/indicator/swing-magnitude-filters/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a filtered swing low confirmed (price reverses 3 ATR up from the leg's low)",
+   "entry_short": "a filtered swing high confirmed",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "the next confirmed swing"
+  },
+  "rule_as_coded": "Swing Magnitude Filters (LuxAlgo): a swing is confirmed only when price reverses `mult` x ATR(14) (page default 3.0, wicks) from the running extreme of the current leg. The bar whose low comes `mult` ATR under the leg's high confirms a swing high (the filtered structure turns down) -> PE; a high `mult` ATR above the leg's low -> CE. Index exit: the next confirmed swing the other way.",
+  "params": {
+   "tf": 5,
+   "mult": 3.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "mult": [
+    1.5,
+    3.0,
+    6.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "ATR zigzag on index highs / lows",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3379,
+   "SENSEX": 3501
+  },
+  "notes": "The provisional newest leg is never used; only completed reversals."
+ },
+ {
+  "id": "L0435",
+  "kind": "indicator",
+  "title": "Donchian Zig-Zag",
+  "url": "https://www.luxalgo.com/library/indicator/donchian-zig-zag/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "price crossing the line at bounce speed 1 (entry cue)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "the page does not define the bounce-speed recursion of the line, so it cannot be rebuilt from the text",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0436",
+  "kind": "indicator",
+  "title": "Re-distribution",
+  "url": "https://www.luxalgo.com/library/indicator/re-distribution/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "breakdown holds 3 closes below the range low after a qualifying decline",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "acceptance above the range high invalidates"
+  },
+  "rule_as_coded": "Re-distribution (LuxAlgo, Wyckoff; PE only), the mirror of L0439: a pause of `range_bars` bars (default 15) after a decline of at least `min_move_atr` x ATR14 (default 2.0) over the `trend_lb` bars before it (default 50), the range high staying under the decline's origin; confirmed when `hold` closes in a row (default 3) hold below the range low, the first of them the first close below it -> PE. Breakdown volume dropped (no index volume). Index stop: a close above the range high (acceptance above).",
+  "params": {
+   "tf": 5,
+   "range_bars": 15,
+   "hold": 3,
+   "trend_lb": 50,
+   "min_move_atr": 2.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "range_bars": [
+    8,
+    15,
+    30
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "index OHLC; the page's breakdown-volume evidence is dropped (no index volume)",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2122,
+   "SENSEX": 2157
+  },
+  "notes": "PE only. Range = fixed window of `range_bars` bars before the breakdown; the weak-rally checklist (context only on the page) is not used."
+ },
+ {
+  "id": "L0437",
+  "kind": "indicator",
+  "title": "Price Simplification",
+  "url": "https://www.luxalgo.com/library/indicator/price-simplification/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "RDP simplification over a window (repaints); structure display with no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0438",
+  "kind": "indicator",
+  "title": "Williams Fractal",
+  "url": "https://www.luxalgo.com/library/indicator/williams-fractal/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a break above the most recent up fractal",
+   "entry_short": "a break below the most recent down fractal",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "trailing stop behind each fresh opposite fractal"
+  },
+  "rule_as_coded": "Williams Fractal (LuxAlgo; period `k`, default 2: the high strictly above the k bars on each side, confirmed k bars later): a tf close crossing above the most recent up fractal (known at the previous bar) -> CE, below the most recent down fractal -> PE (the classic Trading Chaos break; the page's separate trend filter is not part of the indicator and is not added). Index exit: a close beyond the latest opposite fractal (the trailing anchor).",
+  "params": {
+   "tf": 5,
+   "k": 2
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "k": [
+    1,
+    2,
+    4
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "fractals from index highs / lows",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 8425,
+   "SENSEX": 8573
+  },
+  "notes": "Fractals confirmed k bars later. The page's separate trend filter is not part of the indicator."
+ },
+ {
+  "id": "L0439",
+  "kind": "indicator",
+  "title": "Re-accumulation",
+  "url": "https://www.luxalgo.com/library/indicator/re-accumulation/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "breakout holds 3 closes above the range high after a qualifying advance",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "closes held below support invalidate"
+  },
+  "rule_as_coded": "Re-accumulation (LuxAlgo, Wyckoff; CE only): a pause of `range_bars` bars (page default minimum 15) after an advance of at least `min_move_atr` x ATR14 (default 2.0) over the `trend_lb` bars before it (default 50; measured from their lowest low to the close where the range starts), the range low staying above that origin; confirmed when `hold` closes in a row (default 3) hold above the range high, the first of them the first close above it -> CE. The page's breakout-volume multiple (1.5x) is dropped (no index volume). Index stop: a close below the range low (support lost).",
+  "params": {
+   "tf": 5,
+   "range_bars": 15,
+   "hold": 3,
+   "trend_lb": 50,
+   "min_move_atr": 2.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "range_bars": [
+    8,
+    15,
+    30
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "index OHLC; the page's breakout-volume multiple is dropped (no index volume)",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2745,
+   "SENSEX": 2744
+  },
+  "notes": "CE only. Range = fixed window of `range_bars` bars before the breakout; the absorption checklist (context on the page) is not used."
+ },
+ {
+  "id": "L0440",
+  "kind": "indicator",
+  "title": "Pivot Based Trailing Maxima & Minima",
+  "url": "https://www.luxalgo.com/library/indicator/pivot-based-trailing-maxima-minima/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "trailing maxima / minima reset at pivots: a trend read with no entry trigger",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0441",
+  "kind": "indicator",
+  "title": "Fractal Nesting",
+  "url": "https://www.luxalgo.com/library/indicator/fractal-nesting/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "all three degrees in up legs (full bullish alignment alert)",
+   "entry_short": "full bearish alignment",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "alignment broken"
+  },
+  "rule_as_coded": "Fractal Nesting (LuxAlgo; base pivot length 1): short-term pivots are bars whose high (low) is strictly above (below) both neighbours, known one bar later; an intermediate pivot high is a short-term high above the short-term highs either side of it (known when the next one confirms), and long-term pivots are built the same way from intermediate ones. Each degree's leg is up after its last confirmed pivot low, down after a high. All three degrees turning up together (the page's full-alignment alert) -> CE; all down -> PE. Index exit: the alignment breaks (any degree no longer pointing the trade's way).",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "recursive pivots on index highs / lows",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 10386,
+   "SENSEX": 10423
+  },
+  "notes": "Raw pivots of length 1, confirmed one bar later; higher degrees confirm when the next lower-degree pivot does. No numeric main parameter: the grid varies tf only."
+ },
+ {
+  "id": "L0442",
+  "kind": "indicator",
+  "title": "ZigZag",
+  "url": "https://www.luxalgo.com/library/indicator/zigzag/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "plain zigzag; the page says it draws structure rather than entries",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0443",
+  "kind": "indicator",
+  "title": "Corrective Leg",
+  "url": "https://www.luxalgo.com/library/indicator/corrective-leg/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "trend resumption: price retakes the retraced leg's extreme after a corrective leg",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "invalidation at the retraced leg's origin"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings and closes on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0444",
+  "kind": "indicator",
+  "title": "Bar Counting H1/H2",
+  "url": "https://www.luxalgo.com/library/indicator/bar-counting-h1-h2/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "H2: second attempt above a pullback bar's high in a bull leg with a rising EMA (buy stop one tick above the signal bar)",
+   "entry_short": "L2 mirrored",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "stop at the signal bar's other end (or the pullback extreme); target the prior extreme or an R multiple; max hold"
+  },
+  "rule_as_coded": "Bar Counting H1/H2 (LuxAlgo, Al Brooks; trade 'second entries'): EMA(`ema`) on tf closes (page gives no default: 20, the classic). A bull leg starts (count reset) on a bar making a new `lb`-bar high (page gives no default: 20) that closes above a rising EMA; inside it, a pullback is a bar with a lower high and each later bar trading above the previous bar's high is an attempt (H1, H2, ...; at most 4, then the count stops). After H1, every pullback bar is a signal bar: a 1-minute high above it within the next bar (the buy stop one tick beyond it) is the H2 -> CE, while the EMA is still rising. L2 mirrored -> PE. Index stop: the signal bar's low (CE) / high (PE).",
+  "params": {
+   "tf": 5,
+   "ema": 20,
+   "lb": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "ema": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "EMA and bars on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2628,
+   "SENSEX": 2619
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0445",
+  "kind": "indicator",
+  "title": "MS Fib Quarters",
+  "url": "https://www.luxalgo.com/library/indicator/ms-fib-quarters/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "pullback into the 25-75% Fibonacci zone after a bullish BOS / CHoCH",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "zone mitigation"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "BOS / CHoCH and Fibonacci zones on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0446",
+  "kind": "indicator",
+  "title": "Valid BOS Pullback",
+  "url": "https://www.luxalgo.com/library/indicator/valid-bos-pullback/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "after a close above a swing high, a retest of that level, then a new extreme (confirmed BOS)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "a close back through the level by more than the tolerance invalidates"
+  },
+  "rule_as_coded": "Valid BOS Pullback (LuxAlgo): swings of `swing` bars left and right (page gives no defaults: 5 / 5) no older than `look` bars (100). A close above the last swing high starts a setup (minimum initial break 0 ticks); the highest high since then is the developing extreme. The retest: a later bar (at least `minsep` = 1 bar after the break) whose low comes back to the broken level. After the retest, a close above that extreme confirms the BOS -> CE. A close back below the level (tolerance 0) or `maxage` bars (50) without confirmation voids the setup. Mirror -> PE. Index stop: a close back through the broken level.",
+  "params": {
+   "tf": 5,
+   "swing": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings and closes on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 508,
+   "SENSEX": 494
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0447",
+  "kind": "indicator",
+  "title": "Short-Term Order Block Rejections",
+  "url": "https://www.luxalgo.com/library/indicator/short-term-order-block-rejections/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "'OB' rejection: a strong bullish candle out of the order block formed at a bullish CHoCH",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "close beyond the block"
+  },
+  "rule_as_coded": "Short-Term Order Block Rejections (LuxAlgo): structure pivots of `swing` bars (page gives no default: 5); a bullish CHoCH (a close above the last swing high while structure was bearish) anchors the order block at the lowest-low candle of the last `back` bars (10) up to the CHoCH, kept only when its high is not above the broken swing high. Within `win` bars (20) a bar that trades into the block (low at or under its high), closes above it, green, with a body of at least `body` (50%) of its range, while structure is still bullish, is the 'OB' rejection -> CE. A close below the block voids it. Mirror -> PE. Index stop: a close beyond the block's far side.",
+  "params": {
+   "tf": 5,
+   "swing": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "structure and candles on the index",
+  "priced": true,
+  "r219": {
+   "id": "S088",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 1 of 6 years profitable, 2x net Rs -18,171 over 76 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 251,
+   "SENSEX": 243
+  },
+  "notes": "Range filter (pivot-to-block distance) and overlap suppression not applied."
+ },
+ {
+  "id": "L0448",
+  "kind": "indicator",
+  "title": "AMD POC Trade Setup",
+  "url": "https://www.luxalgo.com/library/indicator/amd-poc-trade-setup/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "after a sweep below the accumulation range, a strong close above the POC",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "stop at the sweep-side range boundary, target the opposite boundary"
+  },
+  "rule_as_coded": "AMD POC Trade Setup (LuxAlgo): accumulation = `acc` tf bars (page gives no default: 20) whose whole range is at most `max_pct` % of price (0.4 on 5-minute bars, scaled by sqrt(tf / 5) as the page's 'normalize range' option); its point of control is a time-at-price proxy (20 rows; each bar counts in every row its range touches; the index has no volume). Within `win` bars (20) after it: price trades below the range low (manipulation), then a bar closes above the POC by >= 0.1 ATR14 with a body >= 0.5 ATR14 closing in the top 30% of its range -> CE; the mirror after a sweep of the high -> PE. One setup per range. Index stop: the sweep-side range boundary; index target: the opposite boundary (the page's levels).",
+  "params": {
+   "tf": 5,
+   "acc": 20,
+   "max_pct": 0.4
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "acc": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "time-at-price POC proxy for the volume POC"
+  ],
+  "testable": "proxy",
+  "testable_why": "index OHLC; the volume-profile POC is replaced by a time-at-price (TPO) POC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 634,
+   "SENSEX": 642
+  },
+  "notes": "Session toggles (Sydney / Tokyo / London / New York) not applied: one NSE session."
+ },
+ {
+  "id": "L0449",
+  "kind": "indicator",
+  "title": "Displacement Sweep Reversal",
+  "url": "https://www.luxalgo.com/library/indicator/displacement-sweep-reversal/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sweep of a swing low, displacement close through the last lower high, bullish FVG; pullback into the FVG",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "entry window expiry"
+  },
+  "rule_as_coded": "Displacement Sweep Reversal (LuxAlgo): swing pivots of `swing` bars (page gives no default: 5). A bar trading below the last confirmed swing low is the sweep; within 10 bars (max bars to structure break) a bar closes above the last confirmed swing high (the opposing structure) with a body of at least 1.0 ATR14 (significant body), and a bullish FVG (>= 0.1 ATR14) has printed since the sweep -> the entry window opens: CE when a 1-minute low comes back to the FVG's top within 10 bars. Mirror -> PE. Index stop: the sweep's extreme.",
+  "params": {
+   "tf": 5,
+   "swing": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings, ATR and gaps on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 118,
+   "SENSEX": 123
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0450",
+  "kind": "indicator",
+  "title": "Ultimate AMD Indicator",
+  "url": "https://www.luxalgo.com/library/indicator/ultimate-amd-indicator/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "manipulation below an accumulation box, then price back into the box (distribution leg up)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "box and breakout on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0451",
+  "kind": "indicator",
+  "title": "Sweeps & IFVGs",
+  "url": "https://www.luxalgo.com/library/indicator/sweeps-ifvgs/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a wick sweep of a swing low, or a retest of a bullish IFVG",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings and gaps on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap (its two events are priced separately as L0459 and L0466)",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0452",
+  "kind": "indicator",
+  "title": "Significant Breakout Levels (FVG)",
+  "url": "https://www.luxalgo.com/library/indicator/significant-breakout-levels-fvg/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close through a pivot resistance with a body >= k ATR and a bullish FVG",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Significant Breakout Levels (FVG) (LuxAlgo): pivot highs of `swing` bars left and right (page gives no defaults: 5 / 5) are resistance levels (at most 5 live, each live for 200 bars, the max level age); a tf close above a live level whose candle body is at least `body` x ATR14 (page gives no default: 1.0) with a bullish fair value gap at this bar or the one before (low above the high two bars earlier) -> CE (green box); a close through a level without both tests deletes it. Pivot lows mirrored -> PE.",
+  "params": {
+   "tf": 5,
+   "swing": 5,
+   "body": 1.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "body": [
+    0.5,
+    1.0,
+    2.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "pivots, ATR and gaps on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 869,
+   "SENSEX": 946
+  },
+  "notes": "Gray boxes (levels past max age) give no signal."
+ },
+ {
+  "id": "L0453",
+  "kind": "indicator",
+  "title": "AMD FVG Trade Setup",
+  "url": "https://www.luxalgo.com/library/indicator/amd-fvg-trade-setup/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sweep below a narrow accumulation range, reversal back above it with a bullish FVG >= k ATR",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "ATR stop and R:R target"
+  },
+  "rule_as_coded": "AMD FVG Trade Setup (LuxAlgo): accumulation = `acc` tf bars (page gives no default: 20) inside `max_pct` % of price (0.4); within `win` bars (20) after it, price breaks below the range low (manipulation, sell-side taken) and a later bar closes back above the range low leaving a bullish fair value gap (its low above the high two bars back) of at least 0.2 ATR14 -> CE; mirror after a push above the high -> PE (the page's session filter is not applied: one NSE session). Index stop: 1.5 ATR14 from the signal close; index target: 2R (page gives no defaults for its ATR stop multiple and reward-to-risk).",
+  "params": {
+   "tf": 5,
+   "acc": 20,
+   "max_pct": 0.4
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "acc": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "range, ATR and gaps on the index",
+  "priced": true,
+  "r219": {
+   "id": "S087",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 5 of 6 years profitable, 2x net Rs -14,964 over 415 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 906,
+   "SENSEX": 931
+  },
+  "notes": "Session filter not applied (one NSE session)."
+ },
+ {
+  "id": "L0454",
+  "kind": "indicator",
+  "title": "FVG + Liquidity Sweep + CISD",
+  "url": "https://www.luxalgo.com/library/indicator/fvg-liquidity-sweep-cisd/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "inside a bullish HTF FVG: sweep of a recent low, close above the sweep candle's high (CISD), local bullish FVG",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "FVG + Liquidity Sweep + CISD (LuxAlgo, the PAC method): anchor gaps on an HTF of 3 x tf minutes (15 on 5-minute bars, the page's example; volatility threshold 0; live up to 50 HTF bars, retired by a close through). On tf bars, a bar inside the latest live bullish HTF gap that sweeps the lowest low of the previous 10 bars (liquidity lookback; page gives no default) is the sweep candle; within 10 bars a close above the sweep candle's high (the change in state of delivery) once a bullish local FVG has printed since the sweep -> CE (triangle up). Mirror in a bearish HTF gap -> PE. Index stop: the sweep's extreme.",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "HTF gaps built from index minutes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1222,
+   "SENSEX": 1335
+  },
+  "notes": "No numeric main parameter: the grid varies tf only."
+ },
+ {
+  "id": "L0455",
+  "kind": "indicator",
+  "title": "EQH/EQL FVG Breakouts",
+  "url": "https://www.luxalgo.com/library/indicator/eqh-eql-fvg-breakouts/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above an equal-highs zone with a strong body and a bullish FVG",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "EQH/EQL FVG Breakouts (LuxAlgo): two consecutive confirmed pivot highs (`swing` bars each side; page gives no defaults: 5) within `tol_pct` % (0.1) of each other and at most 50 bars apart form an equal-highs zone (its level the higher of the two), live for 200 bars. The first bar trading above it resolves the zone: a close above it with a body of at least 0.5 ATR14 and a bullish FVG at this bar or the one before -> CE (breakout); otherwise it was a sweep and no trade. Equal lows mirrored -> PE.",
+  "params": {
+   "tf": 5,
+   "swing": 5,
+   "tol_pct": 0.1
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "tol_pct": [
+    0.05,
+    0.1,
+    0.2
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "pivots, ATR and gaps on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 430,
+   "SENSEX": 443
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0456",
+  "kind": "indicator",
+  "title": "CRT Sweep & Setup Highlighter",
+  "url": "https://www.luxalgo.com/library/indicator/crt-sweep-setup-highlighter/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sweep of the previous HTF low closing back inside, confirmed by a bullish FVG",
+   "entry_short": "mirror at the HTF high",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "stop beyond the sweep, target the opposite HTF extreme"
+  },
+  "rule_as_coded": "CRT Sweep & Setup Highlighter (LuxAlgo, candle range theory): the previous `htf`-minute candle's high and low (the page's example 60 minutes; bars from 09:15, the last one of the day shorter). Within the current HTF candle, a tf bar trading above the previous high (minimum break 0) and closing back inside is the sweep; the setup confirms (setup type FVG) when a bar of the same HTF candle prints a bearish fair value gap while still under the previous high -> PE; the low-side mirror -> CE. Once per side per HTF candle. Index stop: the sweep's extreme; index target: the previous HTF candle's other side.",
+  "params": {
+   "tf": 5,
+   "htf": 60
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "htf": [
+    30,
+    60,
+    120
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "HTF candles built from index minutes",
+  "priced": true,
+  "r219": {
+   "id": "S085",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 3,597 over 771 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2310,
+   "SENSEX": 2406
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0457",
+  "kind": "indicator",
+  "title": "Session Sweep & iFVG RR",
+  "url": "https://www.luxalgo.com/library/indicator/session-sweep-ifvg-rr/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sweep of the session low back inside, then a trendline break",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "iFVG or ATR stop, ATR target"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "the swept range is a London / New York / Tokyo / Sydney session: those sessions do not exist on NSE's single session",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0458",
+  "kind": "indicator",
+  "title": "PDH/L FVG (CRT)",
+  "url": "https://www.luxalgo.com/library/indicator/pdh-l-fvg-crt/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sweep of the previous day's low then a bullish FVG (implied)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "the page body is empty; the rule is only implied by the title (PDH / PDL sweep then FVG)",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap; the page states no rule beyond its title",
+  "r219": {
+   "id": "S087",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 5 of 6 years profitable, 2x net Rs -14,964 over 415 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0459",
+  "kind": "indicator",
+  "title": "Liquidity Sweeps",
+  "url": "https://www.luxalgo.com/library/indicator/liquidity-sweeps/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a wick through a swing low that closes back above it",
+   "entry_short": "a wick through a swing high closing back below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "the sweep area acts as support / resistance"
+  },
+  "rule_as_coded": "Liquidity Sweeps (LuxAlgo; options 'Only Wicks', the page's first choice): swings of `swing` bars each side (page gives no default: 5). A tf bar whose high runs above the last confirmed swing high and closes back below it -> PE (stop raid, fade from the sweep area); a low under the last swing low closing back above it -> CE. A close through the level spends it without a signal. Index stop: a close beyond the sweeping bar's wick (the sweep area's far side).",
+  "params": {
+   "tf": 5,
+   "swing": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1762,
+   "SENSEX": 1815
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0460",
+  "kind": "indicator",
+  "title": "HTF CISD Projections",
+  "url": "https://www.luxalgo.com/library/indicator/htf-cisd-projections/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish CISD with price above the 1H and 4H EMAs",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "close back through the setup range (CHoCH invalidation); projection targets"
+  },
+  "rule_as_coded": "HTF CISD Projections (LuxAlgo): the same CISD as L0478 (a run of at least `nmin` = 2 bearish tf candles, then a close above its first open -> CE; mirror -> PE; CISD range filter off) taken only with the HTF trend filter: CE only while the close is above both the EMA(`ema`) of 60-minute closes and of 240-minute closes (page gives no default length: 50; the last completed HTF bars), PE only below both. Index stop: a close back through the setup's range (the 'invalidate on CHoCH' option).",
+  "params": {
+   "tf": 5,
+   "nmin": 2,
+   "ema": 50
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "ema": [
+    25,
+    50,
+    100
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "CISD and HTF EMAs built from index minutes",
+  "priced": true,
+  "r219": {
+   "id": "S090",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -108,606 over 687 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2722,
+   "SENSEX": 2722
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0461",
+  "kind": "indicator",
+  "title": "Order Block Detector",
+  "url": "https://www.luxalgo.com/library/indicator/order-block-detector/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "return into a bullish volume-pivot order block",
+   "entry_short": "mirror",
+   "direction": "",
+   "timeframe": "",
+   "exits": "mitigation"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "blocks are anchored on volume pivots; the index has no volume",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0462",
+  "kind": "indicator",
+  "title": "HTF Sweep Signals",
+  "url": "https://www.luxalgo.com/library/indicator/htf-sweep-signals/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "HTF candle trades below the previous HTF low and closes above the previous HTF close",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "HTF Sweep Signals (LuxAlgo): the previous `htf`-minute candle (page gives no default: 60; bars from 09:15). On tf bars, as soon as the developing HTF candle has traded below the previous HTF low and the tf close is above the previous HTF close -> CE (bullish sweep, triangle below); above the previous high and closing under the previous close -> PE. Once per side per HTF candle; trend filter off (optional on the page).",
+  "params": {
+   "tf": 5,
+   "htf": 60
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "htf": [
+    30,
+    60,
+    120
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "HTF candles built from index minutes",
+  "priced": true,
+  "r219": {
+   "id": "S091",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -29,230 over 868 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2799,
+   "SENSEX": 2845
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0463",
+  "kind": "indicator",
+  "title": "ICT Concepts",
+  "url": "https://www.luxalgo.com/library/indicator/ict-concepts/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "MSS (bullish CHoCH)",
+   "entry_short": "bearish MSS",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "structure on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap (a toolkit; its MSS is the CHoCH of L0430 / R220 S089)",
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98,160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0464",
+  "kind": "indicator",
+  "title": "Liquidity Structure & Order Flow",
+  "url": "https://www.luxalgo.com/library/indicator/liquidity-structure-order-flow/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "breaks beyond the value area",
+   "entry_short": "mirror",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "volume profile and per-bin delta flow",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0465",
+  "kind": "indicator",
+  "title": "Liquidity Swings",
+  "url": "https://www.luxalgo.com/library/indicator/liquidity-swings/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "descriptive volume-labelled swing zones, 'descriptive by design'",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0466",
+  "kind": "indicator",
+  "title": "Inversion Fair Value Gaps (IFVG)",
+  "url": "https://www.luxalgo.com/library/indicator/inversion-fair-value-gaps-ifvg/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "retest of a bullish inversion zone exiting through the top",
+   "entry_short": "retest of a bearish inversion zone rejected",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "zone mitigation"
+  },
+  "rule_as_coded": "Inversion Fair Value Gaps (LuxAlgo): fair value gaps at least `k` x ATR14 wide (page gives no default: 0.25); a bullish gap that a tf close goes below becomes a bearish inversion zone; signal preference close: a later bar whose high comes up into the zone and closes back below its bottom -> PE (resistance confirmed); a broken bearish gap becomes a bullish inversion, a later bar trading down into it and closing above its top -> CE. One signal per zone; a close through the zone's far side retires it (up to 8 live zones a side). Index stop: a close beyond the zone's far side.",
+  "params": {
+   "tf": 5,
+   "k": 0.25
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "k": [
+    0.1,
+    0.25,
+    0.5
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "gaps and ATR on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 4885,
+   "SENSEX": 5056
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0467",
+  "kind": "indicator",
+  "title": "Order Blocks & Breaker Blocks",
+  "url": "https://www.luxalgo.com/library/indicator/order-blocks-breaker-blocks/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "return into a bullish order block (holds) / retest of a bearish breaker",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "close beyond the zone"
+  },
+  "rule_as_coded": "Order Blocks & Breaker Blocks (LuxAlgo): swing highs of `swing` bars each side (page gives no default: 10); a close above the last unbroken swing high makes the lowest-low candle since that swing a bullish order block (full range). A later bar dipping into a live block and closing above it -> CE (the block holds, once per block). A close below a block flips it into a breaker; a later bar rising into the breaker and closing below it -> PE (sold on the retest, once). The same mirrored (bearish blocks from swing lows: retest -> PE, their breakers -> CE). Up to 5 live blocks per list. Index stop: a close beyond the zone's far side.",
+  "params": {
+   "tf": 5,
+   "swing": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings and candles on the index",
+  "priced": true,
+  "r219": {
+   "id": "S088",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 1 of 6 years profitable, 2x net Rs -18,171 over 76 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1792,
+   "SENSEX": 1810
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0468",
+  "kind": "indicator",
+  "title": "Buyside & Sellside Liquidity",
+  "url": "https://www.luxalgo.com/library/indicator/buyside-sellside-liquidity/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "states both a sweep-and-fade and a continuation read at the same levels; no single rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0469",
+  "kind": "indicator",
+  "title": "EQH/EQL Liquidity Zones",
+  "url": "https://www.luxalgo.com/library/indicator/eqh-eql-liquidity-zones/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sweep of an EQL zone followed by rejection",
+   "entry_short": "mirror at EQH",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "pivots on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0470",
+  "kind": "indicator",
+  "title": "Rubber Band Liquidity Signals",
+  "url": "https://www.luxalgo.com/library/indicator/rubber-band-liquidity-signals/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "'B' label: after an uptrend and a consolidation, a sweep below the box then a close above it",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Rubber Band Liquidity Signals (LuxAlgo): a trend leg (the close `tlb` bars before the range start to the range start rose at least 2.0 ATR14; page gives no defaults: tlb 20, 2.0) followed by a consolidation of `clen` tf bars (10) no taller than 2.5 ATR14 opens a bullish box (kept up to 30 bars). A bar poking below the box and closing back inside is the sweep (a close below the box voids it; a breakout before any sweep ends it); after the sweep, a close above the box top is the 'B' continuation -> CE. Mirror after a downtrend -> PE. Index stop: the sweep's low (high).",
+  "params": {
+   "tf": 5,
+   "tlb": 20,
+   "clen": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "clen": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "ATR, ranges and closes on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 300,
+   "SENSEX": 306
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0471",
+  "kind": "indicator",
+  "title": "HTF PO3",
+  "url": "https://www.luxalgo.com/library/indicator/htf-po3/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "HTF candle projection with volume delta; display only",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0472",
+  "kind": "indicator",
+  "title": "ICT Killzones Toolkit",
+  "url": "https://www.luxalgo.com/library/indicator/ict-killzones-toolkit/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "Asian / London / New York killzone windows of a 24-hour market; zone retests stated as a general practice",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0473",
+  "kind": "indicator",
+  "title": "Pure Price Action Liquidity Sweeps",
+  "url": "https://www.luxalgo.com/library/indicator/pure-price-action-liquidity-sweeps/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "wick through an intermediate-term swing low snapping back",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "recursive swings on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap (the same wick sweep as L0459 on pattern-ranked swings)",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0474",
+  "kind": "indicator",
+  "title": "Session Sweeps",
+  "url": "https://www.luxalgo.com/library/indicator/session-sweeps/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sweep of a session low + bullish CHoCH, FVG entry",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "sweeps of Asian / London / New York session extremes: those sessions do not exist on NSE",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0475",
+  "kind": "indicator",
+  "title": "Fair Value Gap Absorption Indicator",
+  "url": "https://www.luxalgo.com/library/indicator/fair-value-gap-absorption-indicator/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "mitigation-percentage gauge of the latest gap; continuation is a 'working scenario', no trigger",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0476",
+  "kind": "indicator",
+  "title": "Liquidity Levels",
+  "url": "https://www.luxalgo.com/library/indicator/liquidity-levels/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "levels from volume peaks; the index has no volume",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0477",
+  "kind": "indicator",
+  "title": "3-Step Institutional Trap",
+  "url": "https://www.luxalgo.com/library/indicator/3-step-institutional-trap/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sweep of the recent low, close back above it, close above the trap bar's high",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "3-Step Institutional Trap (LuxAlgo): step 1, a tf bar trades below the lowest low of the previous `lb` bars (page gives no default lookback: 20); step 2, a close back above that low within 5 bars (max bars for rejection; the sweep bar itself may close back) sets the trigger at that bar's high; step 3, a close above the trigger within 10 bars (max bars for shift) -> CE. Mirror -> PE. Index stop: the trap's extreme (the lowest low since step 1).",
+  "params": {
+   "tf": 5,
+   "lb": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "lb": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "bars on the index",
+  "priced": true,
+  "r219": {
+   "id": "S085",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 3,597 over 771 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3097,
+   "SENSEX": 3078
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0478",
+  "kind": "indicator",
+  "title": "CISD Projections",
+  "url": "https://www.luxalgo.com/library/indicator/cisd-projections/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish CISD (close above the open of the bearish manipulation leg) at a 20-bar extreme",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "CHoCH invalidation; 1 / 2 / 2.5 / 4 / 4.5 projections"
+  },
+  "rule_as_coded": "CISD Projections (LuxAlgo): the manipulation leg = a run of at least `nmin` consecutive bearish tf candles (page gives no default for the bars threshold: 2) whose low is the lowest low of the last 20 bars (the CISD filter's default 20); the change in state of delivery = the first later close above the open of the leg's first candle -> CE (a new bearish run replaces the leg). Mirror -> PE. Index stop: a close back beyond the leg's extreme (the page's CHoCH invalidation); index target: the 2x projection of the leg from the CISD level (the page's '2 - 2.5 workhorse').",
+  "params": {
+   "tf": 5,
+   "nmin": 2
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "nmin": [
+    1,
+    2,
+    4
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "candles on the index",
+  "priced": true,
+  "r219": {
+   "id": "S090",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -108,606 over 687 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1086,
+   "SENSEX": 1073
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0479",
+  "kind": "indicator",
+  "title": "SMT Divergences",
+  "url": "https://www.luxalgo.com/library/indicator/smt-divergences/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "compares swings with correlated tickers (ES, YM)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0480",
+  "kind": "indicator",
+  "title": "Fair Value Gap",
+  "url": "https://www.luxalgo.com/library/indicator/fair-value-gap/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "return of price into a bullish FVG (zone of interest) before continuing",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "close through the far edge deletes the gap"
+  },
+  "rule_as_coded": "Fair Value Gap (LuxAlgo): a bullish gap prints when the tf bar's low is above the high two bars back, by more than the Auto threshold (the 200-bar rolling mean of (high - low) / low: the page's 'Auto' from average volatility, made rolling); the gap is a zone where price may return before continuing: a 1-minute low back down to the gap's top within `win` bars (20) -> CE; bearish gaps mirrored -> PE. Index stop: a close through the gap's far edge (the page's mitigation, the box deleted).",
+  "params": {
+   "tf": 5,
+   "win": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "win": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "gaps on the index",
+  "priced": true,
+  "r219": {
+   "id": "S086",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -61,061 over 866 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1605,
+   "SENSEX": 1830
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0481",
+  "kind": "indicator",
+  "title": "ICT Macros",
+  "url": "https://www.luxalgo.com/library/indicator/ict-macros/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "classifies New York / London clock macros (US / UK times outside NSE hours); no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0482",
+  "kind": "indicator",
+  "title": "Institutional Order Flow Strength Classifier",
+  "url": "https://www.luxalgo.com/library/indicator/institutional-order-flow-strength-classifier/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "zone score is 40% relative volume; the index has no volume",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0483",
+  "kind": "indicator",
+  "title": "Pure Price Action ICT Tools",
+  "url": "https://www.luxalgo.com/library/indicator/pure-price-action-ict-tools/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "MSS / BOS",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "recursive swings on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap (a toolkit; MSS = CHoCH)",
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98,160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0484",
+  "kind": "indicator",
+  "title": "Breaker Blocks with Signals",
+  "url": "https://www.luxalgo.com/library/indicator/breaker-blocks-with-signals/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "retest of a +BB breaker after a market structure shift",
+   "entry_short": "retest of a -BB",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "close beyond the block's 50% line"
+  },
+  "rule_as_coded": "Breaker Blocks with Signals (LuxAlgo): swings of `swing` bars each side (page gives no default: 5). After a swing high and a lower low, a close above that swing high is the market structure shift; the last bullish candle of the decline from the swing high to the lower low becomes the +BB breaker. Within 20 bars (the page's freshness), the first bar whose low comes back into the breaker -> CE, unless a close below the breaker's 50% line voided it first ('stop at first break of center line' on). Mirror (-BB) -> PE. Index stop: a close beyond the breaker's 50% line.",
+  "params": {
+   "tf": 5,
+   "swing": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings and candles on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 278,
+   "SENSEX": 286
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0485",
+  "kind": "indicator",
+  "title": "Reclaimed Order Block",
+  "url": "https://www.luxalgo.com/library/indicator/reclaimed-order-block/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "reclaim of a bullish order block (rejection wick or displacement within 10 bars), structure filter",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "retired after 3 uses or acceptance"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "ATR, swings and candles on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0486",
+  "kind": "indicator",
+  "title": "ICT Silver Bullet",
+  "url": "https://www.luxalgo.com/library/indicator/ict-silver-bullet/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "FVG tested inside the window",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "New York clock windows (3-4, 10-11, 14-15 NY) fall outside NSE hours",
+  "priced": false,
+  "r219": {
+   "id": "S087",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 5 of 6 years profitable, 2x net Rs -14,964 over 415 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0487",
+  "kind": "indicator",
+  "title": "Market Maker Models",
+  "url": "https://www.luxalgo.com/library/indicator/market-maker-models/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "smart money reversal at the curve's low, return leg to the mapped zones",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "re-delivery into the origin completes; a close back through the sweep extreme voids"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "ranges and swings on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap (a multi-stage schematic)",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0488",
+  "kind": "indicator",
+  "title": "FVG Channel",
+  "url": "https://www.luxalgo.com/library/indicator/fvg-channel/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "all bearish gaps mitigated and a bullish engulfing candle",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "gaps on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0489",
+  "kind": "indicator",
+  "title": "ICT Killzones",
+  "url": "https://www.luxalgo.com/library/indicator/ict-killzones/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "forex killzone windows with Fibonacci levels of each window's range",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0490",
+  "kind": "indicator",
+  "title": "ICT Unicorn Model",
+  "url": "https://www.luxalgo.com/library/indicator/ict-unicorn-model/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish unicorn: LL then HH, FVG over the breaker, retest closing back out",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "stop area, R:R target, optional trailing stop"
+  },
+  "rule_as_coded": "ICT Unicorn Model (LuxAlgo): the L0484 breaker (swings of `swing` bars; page gives no default: 10): a lower low then a higher high (the close above the swing high), the breaker being the decline's last bullish candle, AND a bullish fair value gap printed in the rally from the lower low overlapping the breaker. Confirmed when, within 20 bars, price re-tests the breaker (a bar's low into it) and closes back above its top -> CE; mirror -> PE. A close below the breaker's middle voids it. Index stop: a close below the breaker's bottom (the page's stop area).",
+  "params": {
+   "tf": 5,
+   "swing": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings, candles and gaps on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 39,
+   "SENSEX": 43
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0491",
+  "kind": "indicator",
+  "title": "Dynamic Order Blocks",
+  "url": "https://www.luxalgo.com/library/indicator/dynamic-order-blocks/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "return into the latest bullish order block / break above the bearish block",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0492",
+  "kind": "indicator",
+  "title": "Trendline Liquidity",
+  "url": "https://www.luxalgo.com/library/indicator/trendline-liquidity/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sweep of a rising support line's liquidity reclaimed (or a break of a falling line)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings and trendlines on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0493",
+  "kind": "indicator",
+  "title": "Pure Price Action Order & Breaker Blocks",
+  "url": "https://www.luxalgo.com/library/indicator/pure-price-action-order-breaker-blocks/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "order block / breaker retests",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "pattern swings on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap (the L0467 events on pattern-ranked swings)",
+  "r219": {
+   "id": "S088",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 1 of 6 years profitable, 2x net Rs -18,171 over 76 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0494",
+  "kind": "indicator",
+  "title": "Imbalance Detector",
+  "url": "https://www.luxalgo.com/library/indicator/imbalance-detector/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "counts imbalances and their fill rate; no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0495",
+  "kind": "indicator",
+  "title": "FVG Instantaneous Mitigation Signals",
+  "url": "https://www.luxalgo.com/library/indicator/fvg-instantaneous-mitigation-signals/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a bearish FVG mitigated on the next bar",
+   "entry_short": "a bullish FVG mitigated on the next bar",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "ATR TP / SL areas and a trailing stop"
+  },
+  "rule_as_coded": "FVG Instantaneous Mitigation Signals (LuxAlgo): a bullish fair value gap printed on the previous tf bar (width filter 0) that this bar closes back below (filled one bar after forming) -> PE; a bearish gap closed back above at once -> CE. Index stop and target: `k` x ATR14 (page gives no default: 2) beyond / short of the mitigated gap's average level (the page's SL / TP areas).",
+  "params": {
+   "tf": 5,
+   "k": 2.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "k": [
+    1.0,
+    2.0,
+    4.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "gaps and ATR on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2152,
+   "SENSEX": 2384
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0496",
+  "kind": "indicator",
+  "title": "Rejection Block",
+  "url": "https://www.luxalgo.com/library/indicator/rejection-block/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "first retest of a bullish rejection block",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "body close beyond the wick's extreme"
+  },
+  "rule_as_coded": "Rejection Block (LuxAlgo): confirmed swings of `swing` bars each side (page default 10) whose rejecting wick takes at least 50% of the candle's range and measures at least 0.5 x ATR14 (page defaults); the bullish zone runs from the swing low's candle low to its body bottom. The zone arms once a bar's low is above it; the first return into it (a bar's low at or under the zone top) -> CE, unless that bar closes below the swing low (a body close beyond the extreme invalidates). Swing highs mirrored -> PE. Index stop: a close beyond the wick's extreme.",
+  "params": {
+   "tf": 5,
+   "swing": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings, wicks and ATR on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 648,
+   "SENSEX": 615
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0497",
+  "kind": "indicator",
+  "title": "Breakaway Fair Value Gaps",
+  "url": "https://www.luxalgo.com/library/indicator/breakaway-fair-value-gaps/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "states a continuation read and a reversal read of the same gap, deciding by its own statistics; no single rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0498",
+  "kind": "indicator",
+  "title": "ICT Implied Fair Value Gap (IFVG)",
+  "url": "https://www.luxalgo.com/library/indicator/ict-implied-fair-value-gap-ifvg/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "return into a bullish implied FVG (support)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "ICT Implied Fair Value Gap (LuxAlgo): three tf candles where the middle one is bullish with a body larger than both neighbours', the first candle's high reaches the third's low (no plain gap), and both flanking shadows (the first's upper, the third's lower) are at least `shadow` % (page default 30) of the third candle's range; the implied gap runs from the middle of the first's upper shadow to the middle of the third's lower shadow (when that is higher). A 1-minute low back to the gap's top within 20 bars -> CE (support on the return); the bearish mirror -> PE. Index stop: a close beyond the gap's far side.",
+  "params": {
+   "tf": 5,
+   "shadow": 30
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "shadow": [
+    15,
+    30,
+    60
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "candles on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1668,
+   "SENSEX": 1502
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0499",
+  "kind": "indicator",
+  "title": "ICT NWOG/NDOG & EHPDA",
+  "url": "https://www.luxalgo.com/library/indicator/ict-nwog-ndog-ehpda/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "opening gaps and EHPDA as reference levels; reactions not specified",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0500",
+  "kind": "indicator",
+  "title": "Seek & Destroy Profile",
+  "url": "https://www.luxalgo.com/library/indicator/seek-and-destroy-profile/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "classifies the day as seek & destroy (a stand-aside read); New York clock windows",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0501",
+  "kind": "indicator",
+  "title": "Midnight Open Retracement",
+  "url": "https://www.luxalgo.com/library/indicator/midnight-open-retracement/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "anchored on the New York midnight open of a 24-hour futures session; NSE has no overnight session",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0502",
+  "kind": "indicator",
+  "title": "FVG Sessions",
+  "url": "https://www.luxalgo.com/library/indicator/fvg-sessions/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "reaction at the session's first FVG",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "gaps on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap (near R220 S086, the day's first FVG)",
+  "r219": {
+   "id": "S086",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -61,061 over 866 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0503",
+  "kind": "indicator",
+  "title": "Draw on Liquidity",
+  "url": "https://www.luxalgo.com/library/indicator/draw-on-liquidity/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "names the target pool; no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0504",
+  "kind": "indicator",
+  "title": "Dynamic Delta FVG",
+  "url": "https://www.luxalgo.com/library/indicator/dynamic-delta-fvg/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "lower-timeframe volume delta inside each gap",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0505",
+  "kind": "indicator",
+  "title": "Quarterly Theory",
+  "url": "https://www.luxalgo.com/library/indicator/quarterly-theory/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "quarters clocked on New York time over a 24-hour day (18:00-18:00)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0506",
+  "kind": "indicator",
+  "title": "Balanced Price Range",
+  "url": "https://www.luxalgo.com/library/indicator/balanced-price-range/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "first retest of a bullish balanced price range",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "violation through the far side"
+  },
+  "rule_as_coded": "Balanced Price Range (LuxAlgo): a bullish fair value gap on a tf bar that overruns a bearish gap printed within the previous `pair` bars (page default pairing window 10) marks the overlap of the two as a bullish zone; its first retest (a 1-minute low back to the zone's top, within 20 bars) -> CE, continuation toward the newer gap's side; the bearish mirror -> PE. Index stop: a close beyond the zone's far side (violation trigger: close, the page's default).",
+  "params": {
+   "tf": 5,
+   "pair": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "pair": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "gaps on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 4301,
+   "SENSEX": 4850
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0507",
+  "kind": "indicator",
+  "title": "One-shot-one-kill",
+  "url": "https://www.luxalgo.com/library/indicator/one-shot-one-kill/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "one weekly campaign held to a weekly draw, gated by New York killzones; no intraday form",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0508",
+  "kind": "indicator",
+  "title": "Liquidity Voids (FVG)",
+  "url": "https://www.luxalgo.com/library/indicator/liquidity-voids-fvg/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "voids as magnets; the page says to treat fills as opportunities, not timed signals",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0509",
+  "kind": "indicator",
+  "title": "Session & Weekly Profiles",
+  "url": "https://www.luxalgo.com/library/indicator/session-and-weekly-profiles/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "Asian / London / New York session templates of a 24-hour market",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0510",
+  "kind": "indicator",
+  "title": "HTF Fair Value Gap",
+  "url": "https://www.luxalgo.com/library/indicator/htf-fair-value-gap/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "HTF gap shading as context; no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0511",
+  "kind": "indicator",
+  "title": "Low-resistance vs High-resistance Liquidity Runs",
+  "url": "https://www.luxalgo.com/library/indicator/low-resistance-vs-high-resistance-liquidity-runs/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "classifies the path to the next pool; no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0512",
+  "kind": "indicator",
+  "title": "FVG Price & Volume Graph",
+  "url": "https://www.luxalgo.com/library/indicator/fvg-price-volume-graph/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "volume inside each gap from intrabar data",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0513",
+  "kind": "indicator",
+  "title": "FVG Trailing Stop",
+  "url": "https://www.luxalgo.com/library/indicator/fvg-trailing-stop/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above the smoothed bearish-gap average (trend up)",
+   "entry_short": "close below the smoothed bullish-gap average",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "the opposite flip"
+  },
+  "rule_as_coded": "FVG Trailing Stop (LuxAlgo): the bottoms of the last `k` unmitigated bullish fair value gaps (page gives no default: 3; a gap is mitigated by a close below its bottom) are averaged, as are the tops of the last k unmitigated bearish gaps, each smoothed by an SMA(`smooth`) (page gives no default: 9). The trend turns up on a close above the smoothed bearish average and down on a close below the smoothed bullish average; the turn up -> CE, the turn down -> PE (reset on cross off). Index exit: the opposite turn.",
+  "params": {
+   "tf": 5,
+   "k": 3,
+   "smooth": 9
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "smooth": [
+    5,
+    9,
+    18
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "gaps on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 616,
+   "SENSEX": 673
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0514",
+  "kind": "indicator",
+  "title": "ICT Propulsion Block",
+  "url": "https://www.luxalgo.com/library/indicator/ict-propulsion-block/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "retest of a bullish propulsion block",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "order blocks on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0515",
+  "kind": "indicator",
+  "title": "Sweep Volume Index",
+  "url": "https://www.luxalgo.com/library/indicator/sweep-volume-index/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "intrabar volume beyond swept levels",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0516",
+  "kind": "indicator",
+  "title": "Fair Value Gaps Mitigation Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/fair-value-gaps-mitigation-oscillator/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "oscillator of unfilled gap area; no stated trigger",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0517",
+  "kind": "indicator",
+  "title": "Displacement",
+  "url": "https://www.luxalgo.com/library/indicator/displacement/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a qualifying displacement leg up (through structure)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "bodies and closes on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0518",
+  "kind": "indicator",
+  "title": "Consequent Encroachment",
+  "url": "https://www.luxalgo.com/library/indicator/consequent-encroachment/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "reaction at a bullish gap's 50% line (CE tested)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "CE breached (close through)"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "gaps on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0519",
+  "kind": "indicator",
+  "title": "ICT Immediate Rebalance Toolkit",
+  "url": "https://www.luxalgo.com/library/indicator/ict-immediate-rebalance-toolkit/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0521",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "the same immediate-rebalance detection as L0521, plus context modules",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0520",
+  "kind": "indicator",
+  "title": "FVG Positioning Average",
+  "url": "https://www.luxalgo.com/library/indicator/fvg-positioning-average/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "averages of gap initiation prices as dynamic support / resistance; no stated trigger",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0521",
+  "kind": "indicator",
+  "title": "ICT Immediate Rebalance",
+  "url": "https://www.luxalgo.com/library/indicator/ict-immediate-rebalance/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "an immediate rebalance (expect two extension candles in its direction)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "failed if the extensions do not come"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "candles on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0522",
+  "kind": "indicator",
+  "title": "CHoCH Sweep",
+  "url": "https://www.luxalgo.com/library/indicator/choch-sweep/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "after a bullish CHoCH, a sweep of its origin low closing back inside",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "ATR or sweep-wick stop, ATR target"
+  },
+  "rule_as_coded": "CHoCH Sweep (LuxAlgo): structure swings of `swing` bars each side (page gives no default: 5). A bullish change of character (a close above the last swing high while structure was bearish) arms the swing low in place at that moment (the swing that initiated the shift); within `win` bars (setup expiry; page gives no default: 20) price sweeps under that low and a close comes back above it, inside the CHoCH range -> CE; a bearish break of structure first cancels. Mirror -> PE. Index stop: the sweep wick (exit mode 'beyond the sweep wick', buffer 0).",
+  "params": {
+   "tf": 5,
+   "swing": 5,
+   "win": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "structure on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 178,
+   "SENSEX": 175
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0523",
+  "kind": "indicator",
+  "title": "ICT Model 2022",
+  "url": "https://www.luxalgo.com/library/indicator/model-2022/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "raid of a sell-side pool, MSS with an FVG, retrace into the FVG",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "stop beyond the raid, target the nearest opposing pool"
+  },
+  "rule_as_coded": "ICT Model 2022 (LuxAlgo): pools = the previous day's low (each new day) and the last confirmed `pool_len`-bar swing low (old lows; page gives no default: 20) (Asia / London ranges do not exist on NSE; killzone filter off). A raid: a bar trades below the pool. Within 10 bars (shift window) a close above the last confirmed 3-bar structure swing high (market structure shift), with a bullish FVG (minimum gap 0.1 ATR14) printed since the raid; entry at the gap edge: a 1-minute low back to the FVG's top within 10 bars -> CE. Mirror (previous day's high, swing highs) -> PE. Index stop: beyond the raided extreme.",
+  "params": {
+   "tf": 5,
+   "pool_len": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "pool_len": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "pools, structure and gaps on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 128,
+   "SENSEX": 127
+  },
+  "notes": "Asia / London pools and the killzone filter are not applicable (one NSE session)."
+ },
+ {
+  "id": "L0524",
+  "kind": "indicator",
+  "title": "Internal & External Range Liquidity",
+  "url": "https://www.luxalgo.com/library/indicator/internal-vs-external-range-liquidity/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "raid of the range low closing back inside, draw to the nearest internal gap",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings and gaps on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0525",
+  "kind": "indicator",
+  "title": "Mitigation Blocks",
+  "url": "https://www.luxalgo.com/library/indicator/mitigation-block/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "first return into a bullish mitigation block",
+   "entry_short": "first return into a bearish block",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "stop beyond the block (or failed swing), 2R target"
+  },
+  "rule_as_coded": "Mitigation Blocks (LuxAlgo): swings of `swing` bars each side (page gives no default: 5). A swing high, then a lower swing high (the failed swing), then a close below the last swing low on a bearish body of at least 0.5 ATR14 (break displacement; page gives no default) marks the block: the up to 3 consecutive bullish candles leading into the failed swing (full range). The first return within 30 bars (a high back into the block) -> PE at its near edge; the bullish mirror (higher low, close above the last swing high) -> CE. A close beyond the block's far side before the return voids it. Index stop: the block's far side; index target 2R from the near edge (the page's 2R).",
+  "params": {
+   "tf": 5,
+   "swing": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings, candles and ATR on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 656,
+   "SENSEX": 647
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0526",
+  "kind": "indicator",
+  "title": "NQ/ES - Week Day Probability",
+  "url": "https://www.luxalgo.com/library/indicator/nq-es-week-day-probability/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "NQ / ES close-in-range statistics by weekday",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0527",
+  "kind": "indicator",
+  "title": "Premium & Discount Dealing Range",
+  "url": "https://www.luxalgo.com/library/indicator/premium-and-discount/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "first trade into discount in a bullish dealing range",
+   "entry_short": "first trade into premium in a bearish range",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "range flips on a CHoCH"
+  },
+  "rule_as_coded": "Premium & Discount Dealing Range (LuxAlgo): swings of `swing` bars each side (page gives no default: 5); break confirmation by close. Each bullish break of structure re-anchors a bullish dealing range from the last confirmed swing low to the leg's high (ratcheting up with new highs); the first trade into discount (a bar's low at or under the 50% equilibrium) is the page's zone-entry mark -> CE, once per range. A bearish break flips the range (bearish ranges mirrored: first trade into premium -> PE). Index stop: a close below the range low (above the range high).",
+  "params": {
+   "tf": 5,
+   "swing": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "structure on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2037,
+   "SENSEX": 1976
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0528",
+  "kind": "indicator",
+  "title": "Smart Money Reversal",
+  "url": "https://www.luxalgo.com/library/indicator/smart-money-reversal/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sweep closed back, displacement CHoCH, retrace into the leg's FVG",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "stop past the sweep, opposing pool target"
+  },
+  "rule_as_coded": "Smart Money Reversal (LuxAlgo): pools = the last confirmed `pool_len`-bar swing low (page gives no default: 10). The sweep: a bar trades below it and a close comes back above it within 3 bars (sweep close-back). Within 10 bars of the sweep (sequence window) a displacement close above the last confirmed 3-bar structure high (the change of character) on a body of at least 1.0 ATR14, with a bullish FVG printed in the leg; the retrace entry: a 1-minute low back to the FVG's top within 10 bars -> CE. Mirror -> PE. Index stop: the sweep extreme (stop buffer 0).",
+  "params": {
+   "tf": 5,
+   "pool_len": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "pool_len": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "pools, structure and gaps on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 62,
+   "SENSEX": 69
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0529",
+  "kind": "indicator",
+  "title": "Absorption",
+  "url": "https://www.luxalgo.com/library/indicator/absorption/",
+  "family": "Wyckoff",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "absorption is graded by bar volume (1.5x average); the index has no volume",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0530",
+  "kind": "indicator",
+  "title": "Cause & Effect",
+  "url": "https://www.luxalgo.com/library/indicator/cause-and-effect/",
+  "family": "Wyckoff",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above a 20+ bar cause range (markup)",
+   "entry_short": "close below (markdown)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "projected objective; stop across the range"
+  },
+  "rule_as_coded": "Cause & Effect (LuxAlgo, Wyckoff): the cause = the `dur` tf bars before this one (page default minimum cause duration 20) whose whole range is at most 3.5 x ATR(200) (page defaults, the ATR as of the previous bar); a close above that range's high, newly -> CE (markup), below its low -> PE (markdown). The page's projected objective (the chart's own effect / cause ratios) is not used. Index stop: a close back across the range's other side (the dashboard's stop across the range).",
+  "params": {
+   "tf": 5,
+   "dur": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "dur": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "ranges and ATR on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2214,
+   "SENSEX": 2205
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0531",
+  "kind": "indicator",
+  "title": "Trading-range Position",
+  "url": "https://www.luxalgo.com/library/indicator/trading-range-position/",
+  "family": "Wyckoff",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "price enters the lowest third of a confirmed range (buy territory)",
+   "entry_short": "upper third (sell territory)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "two closes beyond an edge resolve the range"
+  },
+  "rule_as_coded": "Trading-range Position (LuxAlgo, Wyckoff): a range is confirmed when the last `flen` tf bars (page default formation length 20) span at most 3 x ATR(200) (page defaults); it is split into thirds (default subdivision). While it lives, a close entering the lower third from above (and still inside the range) -> CE (buy territory), a close entering the upper third -> PE (sell territory). Two consecutive closes beyond an edge resolve the range (page default breakout confirmation 2); a new range can form after that. Edge resets are not modelled. Index stop: a close beyond the range's near edge (the range low for CE).",
+  "params": {
+   "tf": 5,
+   "flen": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "flen": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "ranges and ATR on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2490,
+   "SENSEX": 2493
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0532",
+  "kind": "indicator",
+  "title": "Wyckoff Method",
+  "url": "https://www.luxalgo.com/library/indicator/wyckoff-method/",
+  "family": "Wyckoff",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "markup: a decisive close above an accumulation range",
+   "entry_short": "markdown",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "range objective"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "ATR, ranges and closes on the index",
+  "priced": false,
+  "not_priced_why": "over the 3,000-variant cap",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0533",
+  "kind": "indicator",
+  "title": "Spring",
+  "url": "https://www.luxalgo.com/library/indicator/spring/",
+  "family": "Wyckoff",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "spring: undercut of tested support reclaimed within 5 bars",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "close below the spring low"
+  },
+  "rule_as_coded": "Spring (LuxAlgo, Wyckoff; CE only): support = the lower of the last two confirmed swing lows (`swing` = 5 bars each side, page default) when they lie within 0.5 x ATR14 of each other (two tests, the page's defaults); established once at least 20 bars have passed since the first test (minimum range duration 20). An undercut (a low under support) that closes back above it within 5 bars (maximum bars below support) is the spring -> CE; a longer stay below is a breakdown (disarmed), and an undercut before 20 bars disarms too. The grading (volume, depth) is not used. Index stop: a close below the spring low.",
+  "params": {
+   "tf": 5,
+   "swing": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings and ATR on the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 230,
+   "SENSEX": 260
+  },
+  "notes": "CE only. Volume grading not used."
+ },
+ {
+  "id": "L0534",
+  "kind": "indicator",
+  "title": "Wyckoff Accumulation Schematic",
+  "url": "https://www.luxalgo.com/library/indicator/wyckoff-accumulation-schematic/",
+  "family": "Wyckoff",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "each schematic event requires a volume signature (climactic, modest, expanding)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0535",
+  "kind": "indicator",
+  "title": "Upthrust After Distribution",
+  "url": "https://www.luxalgo.com/library/indicator/upthrust-after-distribution/",
+  "family": "Wyckoff",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "UTAD: a late break above a mature range failing back inside within 5 bars",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "acceptance above invalidates"
+  },
+  "rule_as_coded": "Upthrust After Distribution (LuxAlgo, Wyckoff; PE only): after an advance of at least 2.0 x ATR14 over the `alb` bars (page default 50, measured from their lowest low to the close where the range starts), a range of `mature` tf bars (page default terminal maturity 40) whose low stays above the advance's origin; a bar trading above that range's high is the late break, and a close back below the range high within 5 bars (page default failure window, the poke bar itself included) is the UTAD -> PE. The breakout-volume test (1.2x) is dropped (no index volume). Index stop: a close above the UTAD high.",
+  "params": {
+   "tf": 5,
+   "mature": 40,
+   "alb": 50
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "mature": [
+    20,
+    40,
+    80
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "index OHLC; the breakout-volume test is dropped (no index volume)",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1797,
+   "SENSEX": 1727
+  },
+  "notes": "PE only."
+ },
+ {
+  "id": "L0536",
+  "kind": "indicator",
+  "title": "Wyckoff Wave & Volume Studies",
+  "url": "https://www.luxalgo.com/library/indicator/wyckoff-wave-and-volume-studies/",
+  "family": "Wyckoff",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "wave volume totals; the index has no volume",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ }
+]

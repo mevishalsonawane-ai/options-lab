@@ -20,9 +20,6 @@ import r220ind as I
 from r220ind import LAST, N  # noqa: F401
 from r229sig import WIN, lux
 
-NAN = np.nan
-
-
 # ================================================================================================ helpers
 def _ser(B, s):
     """The bar series, mirrored for the bearish side (s = -1)."""
@@ -51,15 +48,6 @@ def _pick(e, a, b):
 def _ev(B, L, S, extra=None, lo=None, first="all"):
     return I.from_bars(B, _gb(B, L), _gb(B, S), lo=WIN[0] if lo is None else lo, hi=WIN[1], first=first,
                        extra={k: _g(B, v) for k, v in (extra or {}).items()})
-
-
-def _both(B, eng, *args):
-    """Run a bull-only engine on the series and on its mirror; returns (out_long, out_short) tuples."""
-    res = []
-    for s in (1, -1):
-        o, h, l, c = _ser(B, s)
-        res.append(eng(o, h, l, c, *args))
-    return res
 
 
 def _stop_exit(ctx, e, stop=None, tgt=None):
@@ -125,42 +113,6 @@ def _piv(h, l, left, right):
             pl[i] = w
             plb[i] = p
     return ph, phb, pl, plb
-
-
-@njit(cache=True)
-def _struct(c, ph, phb, pl, plb):
-    """LuxAlgo-style market structure on confirmed pivots: a close above the last unbroken swing high is a bullish break
-    (CHoCH if the trend was down: ev +2, else BOS: +1); below the last unbroken swing low, -1 / -2. Returns ev, the
-    broken level, its bar, the swing on the other side at that moment (value, bar) and the trend after each bar."""
-    n = len(c)
-    ev = np.zeros(n, np.int64)
-    lvl = np.full(n, np.nan)
-    lvb = np.full(n, -1, np.int64)
-    opp = np.full(n, np.nan)
-    opb = np.full(n, -1, np.int64)
-    tr = np.zeros(n, np.int64)
-    top, topb, btm, btmb = np.nan, -1, np.nan, -1
-    tused, bused = True, True
-    os = 0
-    for i in range(n):
-        if ph[i] == ph[i]:
-            top, topb, tused = ph[i], phb[i], False
-        if pl[i] == pl[i]:
-            btm, btmb, bused = pl[i], plb[i], False
-        x = c[i]
-        if x == x:
-            if not tused and x > top:
-                ev[i] = 2 if os == -1 else 1
-                lvl[i], lvb[i], opp[i], opb[i] = top, topb, btm, btmb
-                os = 1
-                tused = True
-            elif not bused and x < btm:
-                ev[i] = -2 if os == 1 else -1
-                lvl[i], lvb[i], opp[i], opb[i] = btm, btmb, top, topb
-                os = -1
-                bused = True
-        tr[i] = os
-    return ev, lvl, lvb, opp, opb, tr
 
 
 # ================================================================================================ Market Structure
@@ -854,7 +806,7 @@ def _eqh_break(o, h, l, c, a, ph, phb, tol, maxd, maxage, body):
     zl, zb = np.nan, -1
     for i in range(n):
         if ph[i] == ph[i]:
-            if pv == pv and abs(ph[i] - pv) <= tol * pv and phb[i] - pb <= maxd:
+            if pv == pv and abs(ph[i] - pv) <= tol * abs(pv) and phb[i] - pb <= maxd:
                 zl, zb = max(ph[i], pv), i
             pv, pb = ph[i], phb[i]
         x = c[i]
