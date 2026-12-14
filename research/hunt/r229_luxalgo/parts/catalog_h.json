@@ -1,0 +1,6242 @@
+[
+ {
+  "id": "C0016",
+  "kind": "concept",
+  "title": "ACD Method",
+  "url": "https://www.luxalgo.com/library/concept/acd-method/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0789",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0789 (acd-method)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0020",
+  "kind": "concept",
+  "title": "Adaptive Parameterization",
+  "url": "https://www.luxalgo.com/library/concept/adaptive-parameterization/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0830",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0830 (luxalgo-signals-overlays)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: luxalgo-signals-overlays, adaptive-macd, indicator-configuration-forecasting; merged into luxalgo-signals-overlays"
+ },
+ {
+  "id": "C0022",
+  "kind": "concept",
+  "title": "Advance/decline Internals",
+  "url": "https://www.luxalgo.com/library/concept/advance-decline-internals/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0794",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0794 (market-breadth-toolkit)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0027",
+  "kind": "concept",
+  "title": "Alternative Bar Types",
+  "url": "https://www.luxalgo.com/library/concept/alternative-bar-types/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0845",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0845 (alternative-bar-types)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0038",
+  "kind": "concept",
+  "title": "Asset-class Seasonality",
+  "url": "https://www.luxalgo.com/library/concept/asset-class-seasonality/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0785",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0785 (asset-class-seasonality)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0039",
+  "kind": "concept",
+  "title": "Astro Cycles",
+  "url": "https://www.luxalgo.com/library/concept/astro-cycles/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0775",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0775 (astro-cycles)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: astro-cycles, moon-phases-strategy; merged into astro-cycles"
+ },
+ {
+  "id": "C0051",
+  "kind": "concept",
+  "title": "Bagging",
+  "url": "https://www.luxalgo.com/library/concept/bagging/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0753",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0753 (bagging)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0073",
+  "kind": "concept",
+  "title": "Breadth Omens",
+  "url": "https://www.luxalgo.com/library/concept/breadth-omens/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "exchange breadth"
+  ],
+  "testable": "no",
+  "testable_why": "NYSE new highs / new lows (Hindenburg Omen)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0074",
+  "kind": "concept",
+  "title": "Breadth Thrusts",
+  "url": "https://www.luxalgo.com/library/concept/breadth-thrusts/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "10-day EMA of A/(A+D) from < 0.40 to > 0.615 within 10 sessions",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "exchange breadth"
+  ],
+  "testable": "no",
+  "testable_why": "advance / decline breadth (Zweig thrust)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0091",
+  "kind": "concept",
+  "title": "Buyback Blackout Windows",
+  "url": "https://www.luxalgo.com/library/concept/buyback-blackout-windows/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0764",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0764 (buyback-blackout-windows)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0112",
+  "kind": "concept",
+  "title": "Chart Scales",
+  "url": "https://www.luxalgo.com/library/concept/chart-scales/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0796",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0796 (bitcoin-power-law)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0125",
+  "kind": "concept",
+  "title": "Composite Oscillators",
+  "url": "https://www.luxalgo.com/library/concept/composite-oscillators/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0831",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0831 (luxalgo-oscillator-matrix)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: luxalgo-oscillator-matrix, luxalgo-screener-osc, omni-flow-consensus, rsi-multi-length, market-sentiment-technicals, supertrend-polyfactor-oscillator, circular-barplot-oscillators-sentiment, normalized-oscillators-spider-chart; merged into luxalgo-oscillator-matrix"
+ },
+ {
+  "id": "C0127",
+  "kind": "concept",
+  "title": "Confluence & Scoring Systems",
+  "url": "https://www.luxalgo.com/library/concept/confluence-and-scoring-systems/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0830",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0830 (luxalgo-signals-overlays)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: luxalgo-signals-overlays, luxalgo-oscillator-matrix, signal-forge, market-sentiment-technicals, omni-flow-consensus, luxalgo-screener-s-o, christmas-toolkit, luxalgo-backtester-osc, luxalgo-backtester-pac, luxalgo-backtester-s-o; merged into luxalgo-signals-overlays"
+ },
+ {
+  "id": "C0138",
+  "kind": "concept",
+  "title": "COT Analysis",
+  "url": "https://www.luxalgo.com/library/concept/cot-analysis/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "COT"
+  ],
+  "testable": "no",
+  "testable_why": "CFTC COT reports",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0140",
+  "kind": "concept",
+  "title": "Credit Spreads",
+  "url": "https://www.luxalgo.com/library/concept/credit-spreads/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "credit spreads"
+  ],
+  "testable": "no",
+  "testable_why": "corporate bond spreads",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0141",
+  "kind": "concept",
+  "title": "Cross-exchange Price Spread",
+  "url": "https://www.luxalgo.com/library/concept/cross-exchange-price-spread/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "other venues"
+  ],
+  "testable": "no",
+  "testable_why": "two-venue prices",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0142",
+  "kind": "concept",
+  "title": "Cross-instrument Composition",
+  "url": "https://www.luxalgo.com/library/concept/cross-instrument-composition/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0834",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0834 (arbitrage-detector)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: arbitrage-detector, arbitrage-matrix, relative-crypto-dominance-polar-chart, multi-chart-widget; merged into arbitrage-detector"
+ },
+ {
+  "id": "C0143",
+  "kind": "concept",
+  "title": "Crypto Cycle Models",
+  "url": "https://www.luxalgo.com/library/concept/crypto-cycle-models/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0796",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0796 (bitcoin-power-law)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: bitcoin-power-law, bitcoin-expectile-model, bitcoin-power-law-clock; merged into bitcoin-power-law"
+ },
+ {
+  "id": "C0144",
+  "kind": "concept",
+  "title": "Crypto Dominance",
+  "url": "https://www.luxalgo.com/library/concept/crypto-dominance/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "crypto dominance"
+  ],
+  "testable": "no",
+  "testable_why": "crypto market caps",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0145",
+  "kind": "concept",
+  "title": "Crypto Halving Cycle",
+  "url": "https://www.luxalgo.com/library/concept/crypto-halving-cycle/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "four-year Bitcoin halving cycle",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0149",
+  "kind": "concept",
+  "title": "Currency-adjusted Charting",
+  "url": "https://www.luxalgo.com/library/concept/currency-adjusted-charting/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "re-denominating charts in another currency",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0150",
+  "kind": "concept",
+  "title": "Currency Strength Meter",
+  "url": "https://www.luxalgo.com/library/concept/currency-strength-meter/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0807",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0807 (currency-strength)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0152",
+  "kind": "concept",
+  "title": "Custom Indices/baskets",
+  "url": "https://www.luxalgo.com/library/concept/custom-indices-baskets/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0852",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0852 (custom-indices-baskets)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0158",
+  "kind": "concept",
+  "title": "Day-of-week Effects",
+  "url": "https://www.luxalgo.com/library/concept/day-of-week-effects/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0773",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0773 (day-of-week-price-distribution)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: day-of-week-price-distribution, seasonality-widget, buy-sell-calendar, periodic-activity-tracker, weekly-stacked-daily-changes; merged into day-of-week-price-distribution"
+ },
+ {
+  "id": "C0164",
+  "kind": "concept",
+  "title": "Defining Range",
+  "url": "https://www.luxalgo.com/library/concept/defining-range/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0767",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0767 (dr-idr-candles)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0166",
+  "kind": "concept",
+  "title": "Delta Phenomenon",
+  "url": "https://www.luxalgo.com/library/concept/delta-phenomenon/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "Wilder's Delta turning-point sequences, no published testable rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0178",
+  "kind": "concept",
+  "title": "Distribution Days",
+  "url": "https://www.luxalgo.com/library/concept/distribution-days/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0815",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0815 (distribution-days)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0209",
+  "kind": "concept",
+  "title": "Elder SafeZone Stop",
+  "url": "https://www.luxalgo.com/library/concept/elder-safezone-stop/",
+  "family": "Risk & Exits",
+  "class": "duplicate",
+  "merged_into": "L0818",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0818 (elder-safezone-stop)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0223",
+  "kind": "concept",
+  "title": "EquiVolume",
+  "url": "https://www.luxalgo.com/library/concept/equivolume/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0846",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0846 (equivolume)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0231",
+  "kind": "concept",
+  "title": "Exchange & Stablecoin Flows",
+  "url": "https://www.luxalgo.com/library/concept/exchange-and-stablecoin-flows/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0805",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0805 (stablecoin-dominance)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: stablecoin-dominance, on-chain-analysis; merged into stablecoin-dominance"
+ },
+ {
+  "id": "C0238",
+  "kind": "concept",
+  "title": "Expiration Effects",
+  "url": "https://www.luxalgo.com/library/concept/expiration-effects/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0786",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0786 (expiration-effects)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0243",
+  "kind": "concept",
+  "title": "Fear & Greed Index",
+  "url": "https://www.luxalgo.com/library/concept/fear-and-greed-index/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "external sentiment index"
+  ],
+  "testable": "no",
+  "testable_why": "CNN / crypto Fear & Greed composite",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0257",
+  "kind": "concept",
+  "title": "Fixed Stops",
+  "url": "https://www.luxalgo.com/library/concept/fixed-stops/",
+  "family": "Risk & Exits",
+  "class": "duplicate",
+  "merged_into": "L0828",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0828 (risk-management-tool)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0258",
+  "kind": "concept",
+  "title": "Fixed Time Cycles",
+  "url": "https://www.luxalgo.com/library/concept/fixed-time-cycles/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0779",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0779 (fixed-time-cycles)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0262",
+  "kind": "concept",
+  "title": "Follow-through Day",
+  "url": "https://www.luxalgo.com/library/concept/follow-through-day/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0816",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0816 (follow-through-day)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0268",
+  "kind": "concept",
+  "title": "Funding Rate",
+  "url": "https://www.luxalgo.com/library/concept/funding-rate/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "funding rates"
+  ],
+  "testable": "no",
+  "testable_why": "perpetual funding rates",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0270",
+  "kind": "concept",
+  "title": "Futures Roll Dates",
+  "url": "https://www.luxalgo.com/library/concept/futures-roll-dates/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0772",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0772 (futures-roll-dates)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0272",
+  "kind": "concept",
+  "title": "Gamma Exposure",
+  "url": "https://www.luxalgo.com/library/concept/gamma-exposure/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "full option chain OI and greeks"
+  ],
+  "testable": "no",
+  "testable_why": "gamma exposure needs every strike's gamma x OI; a regime read, not an entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0279",
+  "kind": "concept",
+  "title": "Gann Time Cycles/anniversaries",
+  "url": "https://www.luxalgo.com/library/concept/gann-time-cycles-anniversaries/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "Gann anniversary / count dates; turns without a direction",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0282",
+  "kind": "concept",
+  "title": "Gap Rules Interaction",
+  "url": "https://www.luxalgo.com/library/concept/gap-rules-interaction/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0774",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0774 (gap-rules-interaction)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0318",
+  "kind": "concept",
+  "title": "HTF Candle Overlay",
+  "url": "https://www.luxalgo.com/library/concept/htf-candle-overlay/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0839",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0839 (htf-candle-dynamics)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0319",
+  "kind": "concept",
+  "title": "HTF-level Proximity Filters",
+  "url": "https://www.luxalgo.com/library/concept/htf-level-proximity-filters/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0853",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0853 (htf-level-proximity-filters)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0320",
+  "kind": "concept",
+  "title": "Hurst Cycle Analysis",
+  "url": "https://www.luxalgo.com/library/concept/hurst-cycle-analysis/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "Hurst cycle framework; no fixed entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0331",
+  "kind": "concept",
+  "title": "Implied Volatility",
+  "url": "https://www.luxalgo.com/library/concept/implied-volatility/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0806",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0806 (implied-volatility)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0340",
+  "kind": "concept",
+  "title": "Intermarket Analysis",
+  "url": "https://www.luxalgo.com/library/concept/intermarket-analysis/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0799",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0799 (intermarket-swing-projection)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0353",
+  "kind": "concept",
+  "title": "January Effect",
+  "url": "https://www.luxalgo.com/library/concept/january-effect/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0787",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0787 (january-effect)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0358",
+  "kind": "concept",
+  "title": "Kagi",
+  "url": "https://www.luxalgo.com/library/concept/kagi/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0850",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0850 (kagi)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0375",
+  "kind": "concept",
+  "title": "Lead-lag Instrument Triggers",
+  "url": "https://www.luxalgo.com/library/concept/lead-lag-instrument-triggers/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0857",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0857 (lead-lag-instrument-triggers)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0379",
+  "kind": "concept",
+  "title": "Line Break",
+  "url": "https://www.luxalgo.com/library/concept/line-break/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0832",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0832 (line-break)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0382",
+  "kind": "concept",
+  "title": "Liquidation Clusters",
+  "url": "https://www.luxalgo.com/library/concept/liquidation-clusters/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0793",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0793 (liquidation-levels)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: liquidation-levels, liquidations-meter, crypto-liquidation-heatmap, liquidation-estimates-real-time, volume-bubbles-liquidity-heatmap; merged into liquidation-levels"
+ },
+ {
+  "id": "C0387",
+  "kind": "concept",
+  "title": "Logistic Signal Calibration",
+  "url": "https://www.luxalgo.com/library/concept/logistic-signal-calibration/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0751",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0751 (logistic-signal-calibration)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0388",
+  "kind": "concept",
+  "title": "Long-horizon Calendar Cycles",
+  "url": "https://www.luxalgo.com/library/concept/long-horizon-calendar-cycles/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0788",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0788 (long-horizon-calendar-cycles)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0389",
+  "kind": "concept",
+  "title": "Long/short Account Ratio",
+  "url": "https://www.luxalgo.com/library/concept/long-short-account-ratio/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "exchange positioning"
+  ],
+  "testable": "no",
+  "testable_why": "exchange long/short account ratios",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0399",
+  "kind": "concept",
+  "title": "Macro Event Days",
+  "url": "https://www.luxalgo.com/library/concept/macro-event-days/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0770",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0770 (nfp-price-zones)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0414",
+  "kind": "concept",
+  "title": "McClellan Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/mcclellan-oscillator/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "exchange breadth"
+  ],
+  "testable": "no",
+  "testable_why": "NYSE net advances",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0420",
+  "kind": "concept",
+  "title": "Min-max Scaling",
+  "url": "https://www.luxalgo.com/library/concept/min-max-scaling/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0855",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0855 (circular-barplot-oscillators-sentiment)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: circular-barplot-oscillators-sentiment, normalized-oscillators-spider-chart; merged into circular-barplot-oscillators-sentiment"
+ },
+ {
+  "id": "C0429",
+  "kind": "concept",
+  "title": "Money Flow Index",
+  "url": "https://www.luxalgo.com/library/concept/money-flow-index/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0359",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0359 (money-flow-index)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: luxalgo-oscillator-matrix, luxalgo-screener-osc, money-flow-index; merged into money-flow-index"
+ },
+ {
+  "id": "C0431",
+  "kind": "concept",
+  "title": "Month-of-year Seasonality",
+  "url": "https://www.luxalgo.com/library/concept/month-of-year-seasonality/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0780",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0780 (seasonality-chart)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: seasonality-chart, seasonality-widget, market-performance-by-yearly-seasons; merged into seasonality-chart"
+ },
+ {
+  "id": "C0438",
+  "kind": "concept",
+  "title": "MVRV",
+  "url": "https://www.luxalgo.com/library/concept/mvrv/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "on-chain data"
+  ],
+  "testable": "no",
+  "testable_why": "on-chain realized cap",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0445",
+  "kind": "concept",
+  "title": "New Highs − New Lows",
+  "url": "https://www.luxalgo.com/library/concept/new-highs-new-lows/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0794",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0794 (market-breadth-toolkit)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0451",
+  "kind": "concept",
+  "title": "NVT Ratio",
+  "url": "https://www.luxalgo.com/library/concept/nvt-ratio/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "on-chain data"
+  ],
+  "testable": "no",
+  "testable_why": "on-chain transaction value",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0454",
+  "kind": "concept",
+  "title": "On-chain Valuation Suite",
+  "url": "https://www.luxalgo.com/library/concept/on-chain-valuation-suite/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0803",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0803 (on-chain-analysis)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: on-chain-analysis, on-chain-signals, crypto-wallets-profitability-performance; merged into on-chain-analysis"
+ },
+ {
+  "id": "C0460",
+  "kind": "concept",
+  "title": "Open Interest",
+  "url": "https://www.luxalgo.com/library/concept/open-interest/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0801",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0801 (open-interest-chart)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: open-interest-chart, open-interest-inflows-outflows, liquidation-estimates-real-time; merged into open-interest-chart"
+ },
+ {
+  "id": "C0463",
+  "kind": "concept",
+  "title": "Opening Range & ORB",
+  "url": "https://www.luxalgo.com/library/concept/opening-range-and-orb/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0760",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0760 (opening-range-with-breakouts-targets)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: opening-range-with-breakouts-targets, ultimate-opening-range-breakout, 9-30-am-15m-fib-breakout, dr-idr-candles, 8am-1h-range-breaks, 8am-road-map-zone, ny-opens; merged into opening-range-with-breakouts-targets"
+ },
+ {
+  "id": "C0476",
+  "kind": "concept",
+  "title": "Overnight vs Intraday Returns",
+  "url": "https://www.luxalgo.com/library/concept/overnight-vs-intraday-returns/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0791",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0791 (overnight-vs-intraday-returns)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0483",
+  "kind": "concept",
+  "title": "Participation Divergence at Index Highs",
+  "url": "https://www.luxalgo.com/library/concept/participation-divergence-at-index-highs/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0814",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0814 (participation-divergence-at-index-highs)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0484",
+  "kind": "concept",
+  "title": "Pattern-invalidation Stop",
+  "url": "https://www.luxalgo.com/library/concept/pattern-invalidation-stop/",
+  "family": "Risk & Exits",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a stop-placement principle (exit), no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0489",
+  "kind": "concept",
+  "title": "% Stocks Above 20/50/200-day MA",
+  "url": "https://www.luxalgo.com/library/concept/percent-stocks-above-20-50-200-day-ma/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0794",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0794 (market-breadth-toolkit)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0498",
+  "kind": "concept",
+  "title": "Point & Figure",
+  "url": "https://www.luxalgo.com/library/concept/point-and-figure/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0847",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0847 (point-and-figure)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0507",
+  "kind": "concept",
+  "title": "Power-law Growth Curves",
+  "url": "https://www.luxalgo.com/library/concept/power-law-growth-curves/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0796",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0796 (bitcoin-power-law)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0509",
+  "kind": "concept",
+  "title": "Pre-holiday Drift",
+  "url": "https://www.luxalgo.com/library/concept/pre-holiday-drift/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "be long into the session before an exchange holiday",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "daily (intraday form coded)",
+   "exits": "hold to the close"
+  },
+  "rule_as_coded": "Pre-holiday Drift (concept), intraday form: on a session whose next weekday is an exchange holiday (the next\nsession in the data is more than one weekday later; the NSE holiday list is published a year ahead), buy CE at the\nclose of the first tf-minute bar ending at or after 09:30 (the drift is up). Once a day. No index exit (held to the\nsquare-off).",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "NSE holiday calendar (from the session dates)"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC and the exchange calendar",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 74,
+   "SENSEX": 74
+  },
+  "notes": "Intraday form: CE at 09:30 on the pre-holiday session, square-off 15:15. A missing data day would read as a holiday."
+ },
+ {
+  "id": "C0524",
+  "kind": "concept",
+  "title": "Put/call Ratio",
+  "url": "https://www.luxalgo.com/library/concept/put-call-ratio/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0812",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0812 (put-call-ratio)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0530",
+  "kind": "concept",
+  "title": "R-multiple Framework",
+  "url": "https://www.luxalgo.com/library/concept/r-multiple-framework/",
+  "family": "Risk & Exits",
+  "class": "duplicate",
+  "merged_into": "L0828",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0828 (risk-management-tool)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: risk-management-tool, session-sweep-ifvg-rr, market-structure-fibonacci-zones-rr; merged into risk-management-tool"
+ },
+ {
+  "id": "C0541",
+  "kind": "concept",
+  "title": "Ratio Charts",
+  "url": "https://www.luxalgo.com/library/concept/ratio-charts/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0805",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0805 (stablecoin-dominance)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: stablecoin-dominance, relative-crypto-dominance-polar-chart; merged into stablecoin-dominance"
+ },
+ {
+  "id": "C0542",
+  "kind": "concept",
+  "title": "Ratio/spread Charts",
+  "url": "https://www.luxalgo.com/library/concept/ratio-spread-charts/",
+  "family": "Meta & Composition",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "other symbols"
+  ],
+  "testable": "no",
+  "testable_why": "two-instrument ratio / spread",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0551",
+  "kind": "concept",
+  "title": "Regular Bullish/bearish Divergence",
+  "url": "https://www.luxalgo.com/library/concept/regular-bullish-bearish-divergence/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0831",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0831 (luxalgo-oscillator-matrix)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: luxalgo-oscillator-matrix, htf-reversal-divergences, luxalgo-screener-osc, rsi-candlestick-oscillator, rsi-divergence-out-of-sample-optimizer, triangular-momentum-oscillator-real-time-divergences, luxalgo-backtester-osc; merged into luxalgo-oscillator-matrix"
+ },
+ {
+  "id": "C0555",
+  "kind": "concept",
+  "title": "Relative Rotation Graphs",
+  "url": "https://www.luxalgo.com/library/concept/relative-rotation-graphs/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0810",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0810 (relative-strength-scatter-plot)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0556",
+  "kind": "concept",
+  "title": "Relative Strength Comparative",
+  "url": "https://www.luxalgo.com/library/concept/relative-strength-comparative/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0810",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0810 (relative-strength-scatter-plot)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: relative-strength-scatter-plot, relative-performance-areas, relative-crypto-dominance-polar-chart; merged into relative-strength-scatter-plot"
+ },
+ {
+  "id": "C0560",
+  "kind": "concept",
+  "title": "Renko",
+  "url": "https://www.luxalgo.com/library/concept/renko/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0838",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0838 (renko-boxes)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0587",
+  "kind": "concept",
+  "title": "RTH vs ETH",
+  "url": "https://www.luxalgo.com/library/concept/rth-vs-eth/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0776",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0776 (rth-vs-eth)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0594",
+  "kind": "concept",
+  "title": "Seasonality Tooling",
+  "url": "https://www.luxalgo.com/library/concept/seasonality-tooling/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0780",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0780 (seasonality-chart)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: seasonality-chart, volume-forecasting, seasonality-widget, buy-sell-calendar, peak-trading-activity-graphs, weekly-stacked-daily-changes, day-of-week-price-distribution, market-performance-by-yearly-seasons; merged into seasonality-chart"
+ },
+ {
+  "id": "C0595",
+  "kind": "concept",
+  "title": "Sector Breadth",
+  "url": "https://www.luxalgo.com/library/concept/sector-breadth/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "sector breadth"
+  ],
+  "testable": "no",
+  "testable_why": "sector constituents' breadth",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0596",
+  "kind": "concept",
+  "title": "Sector Rotation Model",
+  "url": "https://www.luxalgo.com/library/concept/sector-rotation-model/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "sector indices"
+  ],
+  "testable": "no",
+  "testable_why": "sector relative performance",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0602",
+  "kind": "concept",
+  "title": "Session High/low Statistics",
+  "url": "https://www.luxalgo.com/library/concept/session-high-low-statistics/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0771",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0771 (high-low-location-frequency)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: high-low-location-frequency, session-levels-predictor, dr-idr-candles, asia-sweep-reversals; merged into high-low-location-frequency"
+ },
+ {
+  "id": "C0604",
+  "kind": "concept",
+  "title": "Session Open/close Behaviors",
+  "url": "https://www.luxalgo.com/library/concept/session-open-close-behaviors/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0762",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0762 (session-streaks)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0621",
+  "kind": "concept",
+  "title": "SOPR",
+  "url": "https://www.luxalgo.com/library/concept/sopr/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "on-chain data"
+  ],
+  "testable": "no",
+  "testable_why": "on-chain spent outputs",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0640",
+  "kind": "concept",
+  "title": "Stop-and-reverse",
+  "url": "https://www.luxalgo.com/library/concept/stop-and-reverse/",
+  "family": "Risk & Exits",
+  "class": "duplicate",
+  "merged_into": "L0825",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0825 (stop-and-reverse)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0641",
+  "kind": "concept",
+  "title": "Stop Placement vs Liquidity Pools",
+  "url": "https://www.luxalgo.com/library/concept/stop-placement-vs-liquidity-pools/",
+  "family": "Risk & Exits",
+  "class": "duplicate",
+  "merged_into": "L0824",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0824 (stop-placement-vs-liquidity-pools)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0648",
+  "kind": "concept",
+  "title": "Structure Stop",
+  "url": "https://www.luxalgo.com/library/concept/structure-stop/",
+  "family": "Risk & Exits",
+  "class": "duplicate",
+  "merged_into": "L0823",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0823 (market-structure-trailing-stop)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0677",
+  "kind": "concept",
+  "title": "TICK Index",
+  "url": "https://www.luxalgo.com/library/concept/tick-index/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0808",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0808 (tick-arbitrage-toolkit)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0685",
+  "kind": "concept",
+  "title": "Trading Sessions",
+  "url": "https://www.luxalgo.com/library/concept/trading-sessions/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0758",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0758 (sessions)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: sessions, session-streaks, ict-killzones, fvg-sessions, session-sweeps, dr-idr-candles, session-gap-fill, session-levels-predictor, session-volume-moving-average, asia-sweep-reversals; merged into sessions"
+ },
+ {
+  "id": "C0686",
+  "kind": "concept",
+  "title": "Trailing Method Taxonomy",
+  "url": "https://www.luxalgo.com/library/concept/trailing-method-taxonomy/",
+  "family": "Risk & Exits",
+  "class": "duplicate",
+  "merged_into": "L0830",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0830 (luxalgo-signals-overlays)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: luxalgo-signals-overlays, fibonacci-trailing-stop, neighboring-trailing-stop, statistical-trailing-stop, fvg-trailing-stop, market-structure-trailing-stop, sigmoid-transition-trailing-stop, volume-delta-trailing-stop, luxalgo-screener-s-o, fvg-instantaneous-mitigation-signals, pivot-based-trailing-maxima-minima, luxalgo-backtester-s-o; merged into luxalgo-signals-overlays"
+ },
+ {
+  "id": "C0693",
+  "kind": "concept",
+  "title": "Trend/range Classifiers",
+  "url": "https://www.luxalgo.com/library/concept/trend-range-classifiers/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0842",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0842 (market-state-matrix)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0706",
+  "kind": "concept",
+  "title": "Turn-of-month Effects",
+  "url": "https://www.luxalgo.com/library/concept/turn-of-month-effects/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0784",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0784 (turn-of-month-effects)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0718",
+  "kind": "concept",
+  "title": "Up/down Volume",
+  "url": "https://www.luxalgo.com/library/concept/up-down-volume/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0809",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0809 (up-down-volume)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0729",
+  "kind": "concept",
+  "title": "VIX",
+  "url": "https://www.luxalgo.com/library/concept/vix/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "US VIX reading guide: regime filter and contrarian context, 'not a timing signal by themselves'",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "India VIX is in the lake; VIX filter / spike rules were tested in R220 (S098, S099)."
+ },
+ {
+  "id": "C0739",
+  "kind": "concept",
+  "title": "Volatility Regime Switches",
+  "url": "https://www.luxalgo.com/library/concept/volatility-regime-switches/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0848",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0848 (volatility-regime-switches)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0741",
+  "kind": "concept",
+  "title": "Volatility Stop",
+  "url": "https://www.luxalgo.com/library/concept/volatility-stop/",
+  "family": "Risk & Exits",
+  "class": "duplicate",
+  "merged_into": "L0829",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0829 (statistical-trailing-stop)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0745",
+  "kind": "concept",
+  "title": "Volume-adjusted Time",
+  "url": "https://www.luxalgo.com/library/concept/volume-adjusted-time/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0856",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0856 (volume-adjusted-time)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0777",
+  "kind": "concept",
+  "title": "Whale-wallet Tracking",
+  "url": "https://www.luxalgo.com/library/concept/whale-wallet-tracking/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "duplicate",
+  "merged_into": "L0811",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule (if any) is carried by the implementation L0811 (crypto-wallets-profitability-performance)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0751",
+  "kind": "indicator",
+  "title": "Logistic Signal Calibration",
+  "url": "https://www.luxalgo.com/library/indicator/logistic-signal-calibration/",
+  "family": "Machine Learning",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "logistic score crosses above 0.7",
+   "entry_short": "score crosses below 0.3",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "none stated (10-bar horizon grades the score)"
+  },
+  "rule_as_coded": "Logistic Signal Calibration (LuxAlgo) on tf-minute bars: three features z-scored over the last `norm` bars -\nmomentum = close - close[mom] (14), trend = close - SMA(trend) (50), volume flow = sum over `vol` (20) bars of\nsign(close change) x bar volume, with the ATM CE+PE option volume of the bar as the index-volume proxy - summed with\ncoefficients 1 and intercept 0 into log-odds and mapped through the sigmoid. The score crossing above `bull` (0.7)\n-> CE; crossing below `bear` (0.3) -> PE. Decisions 09:30-14:30. No index exit (the page's 10-bar horizon only\ngrades the score).",
+  "params": {
+   "tf": 5,
+   "mom": 14,
+   "trend": 50,
+   "vol": 20,
+   "norm": 100,
+   "bull": 0.7,
+   "bear": 0.3
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "trend": [
+    25,
+    50,
+    100
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "index OHLC plus the ATM option volume as the volume-flow feature's volume",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 6066,
+   "SENSEX": 4201
+  },
+  "notes": "Feature formulas are not on the page: momentum = close - close[14], trend = close - SMA50, volume flow = signed volume sum; coefficients 1, intercept 0 (page defaults). SENSEX has ATM volume only from 2023 (no signal before)."
+ },
+ {
+  "id": "L0752",
+  "kind": "indicator",
+  "title": "Machine Learning: Anchored Gaussian Process Regression",
+  "url": "https://www.luxalgo.com/library/indicator/machine-learning-anchored-gaussian-process-regression/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "forecast line drawn between two hand-placed anchors; the page says it is never an entry trigger",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0753",
+  "kind": "indicator",
+  "title": "Bagging",
+  "url": "https://www.luxalgo.com/library/indicator/bagging/",
+  "family": "Machine Learning",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bagged prediction crosses above 0",
+   "entry_short": "crosses below 0",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "opposite zero cross (as coded)"
+  },
+  "rule_as_coded": "Bagging (LuxAlgo) on tf-minute bars: `reps` (50) k-NN members (k = `k`, 5), each on its own bootstrap resample\n(IID, seed 1, the same draw pattern every bar) of the last `n` (100) labelled bars; features momentum (close -\nclose[10]), RSI(14) and the mean-reversion z-score (close - SMA20) / SD20, z-scored on the training window; label =\nthe close `hz` (5) bars later above the bar's close (+1) or not (-1), so a sample is used only once its label is\nknown. Average aggregation. The bagged prediction crossing above 0 -> CE, below 0 -> PE. 09:30-14:30. Index exit:\nthe opposite zero cross.",
+  "params": {
+   "tf": 5,
+   "reps": 50,
+   "n": 100,
+   "k": 5,
+   "hz": 5,
+   "mom": 10,
+   "rsi": 14,
+   "mr": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "n": [
+    50,
+    100,
+    200
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "index OHLC; the k-NN ensemble is retrained causally every bar on the last 100 labelled bars",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 19646,
+   "SENSEX": 19630
+  },
+  "notes": "Bootstrap draw pattern fixed by seed 1 and reused every bar (Pine's fixed seed). Features fixed as momentum(10), RSI(14), (close-SMA20)/SD20."
+ },
+ {
+  "id": "L0754",
+  "kind": "indicator",
+  "title": "Asia Sweep Reversals",
+  "url": "https://www.luxalgo.com/library/indicator/asia-sweep-reversals/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sweep of the Asia low, then a bullish CHoCH within N bars, with the trend filter",
+   "entry_short": "sweep of the Asia high, then a bearish CHoCH",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday",
+   "exits": "automatic TP / SL risk boxes (no stated rule)"
+  },
+  "rule_as_coded": "Asia Sweep Reversals (LuxAlgo), NSE proxy: NSE has no Asia session, so the range formed before today's session\nis the PREVIOUS session's high / low. On tf-minute bars: the day's first bar trading above the previous high is the\nsweep; within `win` (20) bars after it, a close below the last confirmed internal swing low (swings of `swing`\n(5) bars each side, known `swing` bars late) with the close under EMA(`ema`) (200, the trend filter) -> PE. Mirror\n(a sweep of the previous low, then a close above the last swing high, close over the EMA) -> CE. First per side a\nday, 09:30-14:30. No index exit (the page's risk boxes have no stated rule).",
+  "params": {
+   "tf": 5,
+   "swing": 5,
+   "win": 20,
+   "ema": 200
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "win": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "the Asia range has no NSE counterpart: the previous session's high / low stands in",
+  "priced": true,
+  "r219": {
+   "id": "S091",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -29,230 over 868 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 99,
+   "SENSEX": 96
+  },
+  "notes": "No numeric defaults on the page: internal swings 5, window 20 bars, EMA 200 trend filter chosen."
+ },
+ {
+  "id": "L0755",
+  "kind": "indicator",
+  "title": "8AM 1H Range & Breaks",
+  "url": "https://www.luxalgo.com/library/indicator/8am-1h-range-breaks/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "first bar trading above the hour's high",
+   "entry_short": "first bar trading below its low",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday",
+   "exits": "none (order blocks / IFVGs are zones to watch)"
+  },
+  "rule_as_coded": "8AM 1H Range & Breaks (LuxAlgo), NSE clock: the session's first hour (09:15-10:14 minutes) is the range; the\nfirst tf-minute bar after it whose high trades above the range high -> CE, whose low trades below the range low ->\nPE (first per side a day), decided at that bar's close, 10:15-14:30. The page's order blocks / inversion FVGs are\nonly zones to watch on a failed break: not coded; no index exit.",
+  "params": {
+   "tf": 5,
+   "range_min": 60
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "range_min": [
+    30,
+    60,
+    120
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "the 08:00-09:00 New York hour mapped to the NSE session's first hour",
+  "priced": true,
+  "r219": {
+   "id": "S004",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 1 of 6 years profitable, 2x net Rs -135,580 over 1021 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1446,
+   "SENSEX": 1431
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0756",
+  "kind": "indicator",
+  "title": "8am Road Map Zone",
+  "url": "https://www.luxalgo.com/library/indicator/8am-road-map-zone/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the bar at/after 09:30 closes above the range",
+   "entry_short": "closes below it",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday, graded once",
+   "exits": "none"
+  },
+  "rule_as_coded": "8am Road Map Zone (LuxAlgo), NSE proxy: NSE has no pre-market trade, so the session's first `or_min` (15)\nminutes stand for the 08:00-08:15 window; the session is graded ONCE at the close of the first tf-minute bar that\nstarts at or after 09:30: a close above the range high -> CE, below its low -> PE, inside -> nothing. No index\nexit.",
+  "params": {
+   "tf": 5,
+   "or_min": 15
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "NSE has no pre-market: the first 15 minutes stand for the 08:00-08:15 window",
+  "priced": true,
+  "r219": {
+   "id": "S003",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -129,410 over 923 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 375,
+   "SENSEX": 353
+  },
+  "notes": "Graded once a day at the first bar starting 09:30 (tf only)."
+ },
+ {
+  "id": "L0757",
+  "kind": "indicator",
+  "title": "Ultimate Opening Range Breakout",
+  "url": "https://www.luxalgo.com/library/indicator/ultimate-opening-range-breakout/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above the opening range high (BULL BREAK)",
+   "entry_short": "close below the low (BEAR BREAK)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday",
+   "exits": "ATR trailing stop"
+  },
+  "rule_as_coded": "Ultimate Opening Range Breakout (LuxAlgo), NSE clock: the first `or_min` (30) minutes' high / low (the page's\n0930-1000 window = the first half hour). The first tf-minute close above the high -> CE (BULL BREAK), below the low\n-> PE (BEAR BREAK), first per side a day, 09:45-14:30. Index exit: the ATR trailing stop - a 1-minute close more\nthan `atr_mult` (2) x ATR(14) of the tf bars (at the break) away from the best close since the break.",
+  "params": {
+   "tf": 5,
+   "or_min": 30,
+   "atr_mult": 2.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "or_min": [
+    15,
+    30,
+    60
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S001",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -102,768 over 1140 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1512,
+   "SENSEX": 1461
+  },
+  "notes": "Volume grading (HV/LV) and the POC are context, not coded. ATR multiplier has no page default: 2 x ATR(14) fixed at the break."
+ },
+ {
+  "id": "L0758",
+  "kind": "indicator",
+  "title": "Sessions",
+  "url": "https://www.luxalgo.com/library/indicator/sessions/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "session boxes, trendlines and a dashboard; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0759",
+  "kind": "indicator",
+  "title": "9:30 AM 15m Fib Breakout",
+  "url": "https://www.luxalgo.com/library/indicator/9-30-am-15m-fib-breakout/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "qualified bullish opening 15-min candle, pullback to its 50% level",
+   "entry_short": "bearish mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "15-min opening candle, entries to 12:00",
+   "exits": "none stated; far end of the candle used as the invalidation"
+  },
+  "rule_as_coded": "9:30 AM 15m Fib Breakout (LuxAlgo), NSE clock: the session's first 15-minute candle (09:15-09:29) qualifies when\nits high-low range >= `atr_mult` (1.0) x ATR(`atr_len`, 14) of 15-minute bars (that candle included). A bullish\ncandle (close > open) projects the levels up from its low: the first tf-minute bar, 09:30-12:00, whose low reaches\nthe `level` (0.5) retracement and closes back above it -> CE (pullback continuation); bearish mirror -> PE. Once a\nday. Index stop: a 1-minute close beyond the candle's far end (its low for CE, high for PE).",
+  "params": {
+   "tf": 5,
+   "atr_len": 14,
+   "atr_mult": 1.0,
+   "level": 0.5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "atr_mult": [
+    0.75,
+    1.0,
+    1.5
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S006",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 1 of 6 years profitable, 2x net Rs -122,617 over 1014 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 802,
+   "SENSEX": 764
+  },
+  "notes": "Page gives no ATR length / multiplier / pullback level: 14, 1.0 and 0.5 fixed."
+ },
+ {
+  "id": "L0760",
+  "kind": "indicator",
+  "title": "Opening Range with Breakouts & Targets",
+  "url": "https://www.luxalgo.com/library/indicator/opening-range-with-breakouts-targets/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bar close above the opening range high",
+   "entry_short": "close below the low",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday",
+   "exits": "range mean or opposite edge as stop; target ladder"
+  },
+  "rule_as_coded": "Opening Range with Breakouts & Targets (LuxAlgo): the first `or_min` (30) minutes' range; the first tf-minute\nclose above its high -> CE, below its low -> PE (first per side a day; No Bias, the default), 09:45-14:30. Index\nstop: the range mean (the page's natural stop) - a 1-minute close back through the midpoint.",
+  "params": {
+   "tf": 5,
+   "or_min": 30
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "or_min": [
+    15,
+    30,
+    60
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S001",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -102,768 over 1140 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1512,
+   "SENSEX": 1461
+  },
+  "notes": "No Bias (default); stop at the range mean coded."
+ },
+ {
+  "id": "L0761",
+  "kind": "indicator",
+  "title": "Moon Phases Strategy",
+  "url": "https://www.luxalgo.com/library/indicator/moon-phases-strategy/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "full moon",
+   "entry_short": "new moon",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "daily+",
+   "exits": "opposite phase"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "buys full moons / sells new moons and holds between phases (multi-day); the page advises higher timeframes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0762",
+  "kind": "indicator",
+  "title": "Session Streaks",
+  "url": "https://www.luxalgo.com/library/indicator/session-streaks/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "streak statistics dashboard",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0763",
+  "kind": "indicator",
+  "title": "Buy Sell Calendar",
+  "url": "https://www.luxalgo.com/library/indicator/buy-sell-calendar/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "calendar of graded days / months; no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0764",
+  "kind": "indicator",
+  "title": "Buyback Blackout Windows",
+  "url": "https://www.luxalgo.com/library/indicator/buyback-blackout-windows/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "corporate buyback windows, context only (never a standalone signal)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0765",
+  "kind": "indicator",
+  "title": "Volume by Time",
+  "url": "https://www.luxalgo.com/library/indicator/volume-by-time/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "volume-by-time baseline display, no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0766",
+  "kind": "indicator",
+  "title": "Peak Trading Activity Graphs",
+  "url": "https://www.luxalgo.com/library/indicator/peak-trading-activity-graphs/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "median volume / volatility graphs by period",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0767",
+  "kind": "indicator",
+  "title": "DR/IDR Candles",
+  "url": "https://www.luxalgo.com/library/indicator/dr-idr-candles/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "5-min close above the DR high",
+   "entry_short": "5-min close below the DR low",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "5-min after the DR session",
+   "exits": "the opposite DR extreme is expected to hold"
+  },
+  "rule_as_coded": "DR/IDR Candles (LuxAlgo), NSE clock: the defining range is the first `dr_min` (60) minutes (the page's regular\n09:30-10:30 window = the first hour). The day's first tf-minute close above the DR high -> CE (the DR low is expected\nto hold), or below the DR low -> PE; once a day, 10:15-14:30. Index stop: a 1-minute close beyond the opposite DR\nextreme.",
+  "params": {
+   "tf": 5,
+   "dr_min": 60
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "dr_min": [
+    30,
+    60,
+    120
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC; the 09:30-10:30 regular window mapped to the NSE first hour",
+  "priced": true,
+  "r219": {
+   "id": "S004",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 1 of 6 years profitable, 2x net Rs -135,580 over 1021 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1173,
+   "SENSEX": 1142
+  },
+  "notes": "DR coded (wicks); the IDR (bodies) earlier read not coded."
+ },
+ {
+  "id": "L0768",
+  "kind": "indicator",
+  "title": "Power Hour Breakout Signals",
+  "url": "https://www.luxalgo.com/library/indicator/power-hour-breakout-signals/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "price breaks above the power-hour high",
+   "entry_short": "breaks below its low",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday",
+   "exits": "extensions as targets (not coded)"
+  },
+  "rule_as_coded": "Power Hour Breakout Signals (LuxAlgo), NSE clock: the power hour is the previous session's last hour (14:30-15:29\nminutes); today, the first tf-minute close above its high -> CE, below its low -> PE (first per side a day),\n09:30-14:30. No index exit (the extensions are profit references only).",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "the US power hour mapped to the NSE session's last hour (14:30-15:30); its break can only come the next session",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1604,
+   "SENSEX": 1587
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0769",
+  "kind": "indicator",
+  "title": "Session Levels Predictor",
+  "url": "https://www.luxalgo.com/library/indicator/session-levels-predictor/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "percentile-projected session levels for targets / stops; no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0770",
+  "kind": "indicator",
+  "title": "NFP Price Zones",
+  "url": "https://www.luxalgo.com/library/indicator/nfp-price-zones/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "break of the projected expansion zone",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "US macro calendar"
+  ],
+  "testable": "no",
+  "testable_why": "US Non-Farm Payrolls calendar; the release falls after NSE hours",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0771",
+  "kind": "indicator",
+  "title": "High/Low Location Frequency",
+  "url": "https://www.luxalgo.com/library/indicator/high-low-location-frequency/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "statistics of where highs / lows print",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0772",
+  "kind": "indicator",
+  "title": "Futures Roll Dates",
+  "url": "https://www.luxalgo.com/library/indicator/futures-roll-dates/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "futures roll calendar and contract volume / OI display",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0773",
+  "kind": "indicator",
+  "title": "Day Of Week Price Distribution",
+  "url": "https://www.luxalgo.com/library/indicator/day-of-week-price-distribution/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "weekday box plots",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0774",
+  "kind": "indicator",
+  "title": "Gap Rules Interaction",
+  "url": "https://www.luxalgo.com/library/indicator/gap-rules-interaction/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "gap up beyond prior range accepted by the 30-min OR (continuation), or a rejected gap down (fade)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "30-min opening range",
+   "exits": "negation through the gapped-over level; fill at prior close"
+  },
+  "rule_as_coded": "Gap Rules Interaction (LuxAlgo): gap = today's open - previous close, playable when |gap| >= `negl` (0.1) x the\naverage daily range of the last `adr` (10) sessions and the open is beyond the previous range (above the previous\nhigh / below the previous low). At the opening range's lock (the close of minute `or_min` - 1, 30 minutes):\ncontinuation - the OR built entirely beyond the gapped-over level (OR low > previous high) and the close in the OR's\ngap-side half -> CE (mirror -> PE); fade (rejection) - the OR formed back through the gapped-over level and the\nclose back inside the previous range -> PE for a gap up, CE for a gap down. Once a day. Index exits: continuation -\na 1-minute close back through the gapped-over level; fade - the previous close touched (the full fill) as target.\ntf only sets the lock bar (the lock is the first tf-bar close at or after the OR's end).",
+  "params": {
+   "tf": 5,
+   "or_min": 30,
+   "adr": 10,
+   "negl": 0.1
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "or_min": [
+    15,
+    30,
+    60
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S012",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 5 of 6 years profitable, 2x net Rs -2,158 over 171 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 298,
+   "SENSEX": 306
+  },
+  "notes": "Continuation and fade alignments both coded, once a day at the OR lock; tf only picks the lock bar (identical entries across tf)."
+ },
+ {
+  "id": "L0775",
+  "kind": "indicator",
+  "title": "Astro Cycles",
+  "url": "https://www.luxalgo.com/library/indicator/astro-cycles/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "lunar calendar; the page says context, never a signal",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0776",
+  "kind": "indicator",
+  "title": "RTH vs ETH",
+  "url": "https://www.luxalgo.com/library/indicator/rth-vs-eth/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "RTH open above the ETH high",
+   "entry_short": "open below the ETH low",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "extended-hours index prices (GIFT Nifty)"
+  ],
+  "testable": "no",
+  "testable_why": "needs extended-hours trade (the overnight range); NSE index has none",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0777",
+  "kind": "indicator",
+  "title": "Periodic Activity Tracker",
+  "url": "https://www.luxalgo.com/library/indicator/periodic-activity-tracker/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "positive expanding delta",
+   "entry_short": "negative",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "volume delta"
+  ],
+  "testable": "no",
+  "testable_why": "buy / sell volume per period",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0778",
+  "kind": "indicator",
+  "title": "Volume Forecasting",
+  "url": "https://www.luxalgo.com/library/indicator/volume-forecasting/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "volume forecast; 'never which direction'",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0779",
+  "kind": "indicator",
+  "title": "Fixed Time Cycles",
+  "url": "https://www.luxalgo.com/library/indicator/fixed-time-cycles/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "time-cycle windows with no direction",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0780",
+  "kind": "indicator",
+  "title": "Seasonality Chart",
+  "url": "https://www.luxalgo.com/library/indicator/seasonality-chart/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "seasonality statistics display",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0781",
+  "kind": "indicator",
+  "title": "Seasonality Widget",
+  "url": "https://www.luxalgo.com/library/indicator/seasonality-widget/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "seasonality statistics display",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0782",
+  "kind": "indicator",
+  "title": "Weekly Stacked Daily Changes",
+  "url": "https://www.luxalgo.com/library/indicator/weekly-stacked-daily-changes/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "seasonality statistics display",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0783",
+  "kind": "indicator",
+  "title": "Market Performance by Yearly Seasons",
+  "url": "https://www.luxalgo.com/library/indicator/market-performance-by-yearly-seasons/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "seasonality statistics display",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0784",
+  "kind": "indicator",
+  "title": "Turn-of-month Effects",
+  "url": "https://www.luxalgo.com/library/indicator/turn-of-month-effects/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "hold through the window",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "daily",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "calendar tilt held over the turn-of-month window (multi-day)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0785",
+  "kind": "indicator",
+  "title": "Asset-class Seasonality",
+  "url": "https://www.luxalgo.com/library/indicator/asset-class-seasonality/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "daily",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "annual / month-end seasonal windows; context, not a signal",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0786",
+  "kind": "indicator",
+  "title": "Expiration Effects",
+  "url": "https://www.luxalgo.com/library/indicator/expiration-effects/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "US expiration calendar statistics",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0787",
+  "kind": "indicator",
+  "title": "January Effect",
+  "url": "https://www.luxalgo.com/library/indicator/january-effect/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "monthly",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "January effect / barometer, monthly-yearly",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0788",
+  "kind": "indicator",
+  "title": "Long-horizon Calendar Cycles",
+  "url": "https://www.luxalgo.com/library/indicator/long-horizon-calendar-cycles/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "multi-year cycle tilt; 'never a standalone trigger'",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0789",
+  "kind": "indicator",
+  "title": "ACD Method",
+  "url": "https://www.luxalgo.com/library/indicator/acd-method/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "A up held (or C up after a failed A down)",
+   "entry_short": "A down held (or C down after a failed A up)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "opening range + time rule",
+   "exits": "a failed A (back inside the OR)"
+  },
+  "rule_as_coded": "ACD Method (LuxAlgo, Mark Fisher): opening range = the first `or_min` (15) minutes; A = `a` (0.10) x and C = `c`\n(0.20) x the average daily range of the last `adr` (10) sessions; A up = OR high + A, A down = OR low - A, C up = OR\nhigh + C, C down = OR low - C. On 1-minute closes (the time rule: held for or_min // 2 minutes): a close held above A\nup -> CE, below A down -> PE; a failed A up (A up reached by a close, then a close back under the OR high) arms C\ndown: a close held below it -> PE (after a failed A up the A down is not taken: the C replaces it); mirror for C up ->\nCE. Each signal at most once a day, decided up to 14:30. Index\nexit: an A trade ends on a 1-minute close back inside the opening range (the A failing); C trades have none. tf is\nnot used (minute rule).",
+  "params": {
+   "tf": 5,
+   "or_min": 15,
+   "adr": 10,
+   "a": 0.1,
+   "c": 0.2
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "a": [
+    0.05,
+    0.1,
+    0.2
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1141,
+   "SENSEX": 1111
+  },
+  "notes": "Page gives no numbers: OR 15 min, A 0.10 / C 0.20 x ADR(10), hold = OR/2 minutes. Pivot range and number line are context, not coded. Minute rule: tf does not change the entries (the tf grid gives identical variants)."
+ },
+ {
+  "id": "L0790",
+  "kind": "indicator",
+  "title": "NY Opens",
+  "url": "https://www.luxalgo.com/library/indicator/ny-opens/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "retest / accepted break of an open level with the trend",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday",
+   "exits": "ATR stop / target"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "TWAP proxy for VWAP"
+  ],
+  "testable": "no",
+  "testable_why": "New York opens (midnight, 08:30, 09:30, 10:00) have no NSE counterpart beyond the open, and the page gives no default for the reaction size, acceptance bars, tolerance or how the EMA / VWAP trend filter combines",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0791",
+  "kind": "indicator",
+  "title": "Overnight vs Intraday Returns",
+  "url": "https://www.luxalgo.com/library/indicator/overnight-vs-intraday-returns/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "overnight vs intraday return split statistics",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0792",
+  "kind": "indicator",
+  "title": "Crypto Liquidation Heatmap",
+  "url": "https://www.luxalgo.com/library/indicator/crypto-liquidation-heatmap/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "crypto exchange volume"
+  ],
+  "testable": "no",
+  "testable_why": "crypto liquidation estimates across exchanges",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0793",
+  "kind": "indicator",
+  "title": "Liquidation Levels",
+  "url": "https://www.luxalgo.com/library/indicator/liquidation-levels/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "volume"
+  ],
+  "testable": "no",
+  "testable_why": "leverage liquidation levels from bar volume",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0794",
+  "kind": "indicator",
+  "title": "Market Breadth Toolkit",
+  "url": "https://www.luxalgo.com/library/indicator/market-breadth-toolkit/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "breadth thrust",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "exchange breadth"
+  ],
+  "testable": "no",
+  "testable_why": "NYSE / NASDAQ breadth thrusts",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0795",
+  "kind": "indicator",
+  "title": "Bitcoin Power Law Clock",
+  "url": "https://www.luxalgo.com/library/indicator/bitcoin-power-law-clock/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "Bitcoin power-law cycle clock, daily all-time history",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0796",
+  "kind": "indicator",
+  "title": "Bitcoin Power Law",
+  "url": "https://www.luxalgo.com/library/indicator/bitcoin-power-law/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "Bitcoin daily power-law channel (accumulation / overheated zones)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0797",
+  "kind": "indicator",
+  "title": "Open Interest Inflows & Outflows",
+  "url": "https://www.luxalgo.com/library/indicator/open-interest-inflows-outflows/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "crypto perpetual open interest flows"
+  ],
+  "testable": "no",
+  "testable_why": "crypto perpetual open interest flows",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0798",
+  "kind": "indicator",
+  "title": "Liquidations Meter",
+  "url": "https://www.luxalgo.com/library/indicator/liquidations-meter/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "crypto liquidation leverage tiers"
+  ],
+  "testable": "no",
+  "testable_why": "crypto liquidation leverage tiers",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0799",
+  "kind": "indicator",
+  "title": "Intermarket Swing Projection",
+  "url": "https://www.luxalgo.com/library/indicator/intermarket-swing-projection/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "an external symbol's swings"
+  ],
+  "testable": "no",
+  "testable_why": "an external symbol's swings",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0800",
+  "kind": "indicator",
+  "title": "Relative Performance Areas",
+  "url": "https://www.luxalgo.com/library/indicator/relative-performance-areas/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "a benchmark symbol (SPX)"
+  ],
+  "testable": "no",
+  "testable_why": "a benchmark symbol (SPX)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0801",
+  "kind": "indicator",
+  "title": "Open Interest Chart",
+  "url": "https://www.luxalgo.com/library/indicator/open-interest-chart/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "futures / COT open interest"
+  ],
+  "testable": "no",
+  "testable_why": "futures / COT open interest",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0802",
+  "kind": "indicator",
+  "title": "Liquidation Estimates (Real-Time)",
+  "url": "https://www.luxalgo.com/library/indicator/liquidation-estimates-real-time/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "crypto liquidation estimates"
+  ],
+  "testable": "no",
+  "testable_why": "crypto liquidation estimates",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0803",
+  "kind": "indicator",
+  "title": "On-Chain Analysis",
+  "url": "https://www.luxalgo.com/library/indicator/on-chain-analysis/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "on-chain metrics"
+  ],
+  "testable": "no",
+  "testable_why": "on-chain metrics",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0804",
+  "kind": "indicator",
+  "title": "On-Chain Signals",
+  "url": "https://www.luxalgo.com/library/indicator/on-chain-signals/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "on-chain metrics"
+  ],
+  "testable": "no",
+  "testable_why": "on-chain metrics",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0805",
+  "kind": "indicator",
+  "title": "Stablecoin Dominance",
+  "url": "https://www.luxalgo.com/library/indicator/stablecoin-dominance/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "stablecoin supply data"
+  ],
+  "testable": "no",
+  "testable_why": "stablecoin supply data",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0806",
+  "kind": "indicator",
+  "title": "Implied Volatility",
+  "url": "https://www.luxalgo.com/library/indicator/implied-volatility/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "IV regime / expected move; no directional entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0807",
+  "kind": "indicator",
+  "title": "Currency Strength",
+  "url": "https://www.luxalgo.com/library/indicator/currency-strength/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "FX pairs"
+  ],
+  "testable": "no",
+  "testable_why": "currency pairs basket",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0808",
+  "kind": "indicator",
+  "title": "TICK Arbitrage Toolkit",
+  "url": "https://www.luxalgo.com/library/indicator/tick-arbitrage-toolkit/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "fade an extension-3 TICK extreme",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "NYSE TICK"
+  ],
+  "testable": "no",
+  "testable_why": "NYSE TICK",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0809",
+  "kind": "indicator",
+  "title": "Up/down Volume",
+  "url": "https://www.luxalgo.com/library/indicator/up-down-volume/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "smoothed net (up - down) volume crosses above 0",
+   "entry_short": "crosses below 0",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "Up/down Volume (LuxAlgo), volume proxy: each tf-minute bar's volume is the ATM CE+PE option volume traded in it\n(index volume does not exist); it counts as up volume when the bar's index close is above the previous close, down\nvolume when below. Net volume = up - down, smoothed by SMA(`avg`, 20). The smoothed net crossing above 0 -> CE,\nbelow 0 -> PE. 09:30-14:30. Index exit: the opposite zero cross.",
+  "params": {
+   "tf": 5,
+   "avg": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "avg": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "index volume does not exist: the ATM CE+PE option volume per bar is the volume",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 8142,
+   "SENSEX": 5641
+  },
+  "notes": "Index exit = opposite zero cross. SENSEX ATM volume from 2023 only."
+ },
+ {
+  "id": "L0810",
+  "kind": "indicator",
+  "title": "Relative Strength Scatter Plot",
+  "url": "https://www.luxalgo.com/library/indicator/relative-strength-scatter-plot/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "other symbols"
+  ],
+  "testable": "no",
+  "testable_why": "relative rotation against a benchmark",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0811",
+  "kind": "indicator",
+  "title": "Crypto Wallets Profitability & Performance",
+  "url": "https://www.luxalgo.com/library/indicator/crypto-wallets-profitability-performance/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "on-chain data"
+  ],
+  "testable": "no",
+  "testable_why": "on-chain wallet data",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0812",
+  "kind": "indicator",
+  "title": "Put/call Ratio",
+  "url": "https://www.luxalgo.com/library/indicator/put-call-ratio/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "smoothed PCR leaves the 90th-percentile fear band (contrarian)",
+   "entry_short": "leaves the 10th-percentile complacency band",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "daily on the page; tf bars here",
+   "exits": "extreme exit alerts"
+  },
+  "rule_as_coded": "Put/call Ratio (LuxAlgo), proxy: the NIFTY / SENSEX chain's open-interest PCR (puts / calls, ATM +/- 5 strikes,\nthe lake) at each tf-minute close stands for Cboe's volume PCR; smoothed by SMA(`smooth`, 10) and ranked against its\nown last `window` (252) values. Contrarian: the smoothed PCR leaving the fear band (its rank falling back below\n`hi_pct`, 90, after being at or above it) -> CE; leaving the complacency band (rank back above `lo_pct`, 10) -> PE.\n09:30-14:30. No index exit.",
+  "params": {
+   "tf": 5,
+   "smooth": 10,
+   "window": 252,
+   "hi_pct": 90,
+   "lo_pct": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "window": [
+    126,
+    252,
+    504
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "NIFTY / SENSEX weekly chain OI"
+  ],
+  "testable": "proxy",
+  "testable_why": "Cboe volume PCR replaced by the index option chain's OI PCR (ATM +/- 5 strikes)",
+  "priced": true,
+  "r219": {
+   "id": "S093",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 38,214 over 1148 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1570,
+   "SENSEX": 874
+  },
+  "notes": "The page's 252-bar window is ~1 year of daily bars; on tf bars it is ~2.5-13 sessions. SENSEX chain OI from 2023 only."
+ },
+ {
+  "id": "L0813",
+  "kind": "indicator",
+  "title": "Relative Crypto Dominance Polar Chart",
+  "url": "https://www.luxalgo.com/library/indicator/relative-crypto-dominance-polar-chart/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "other symbols"
+  ],
+  "testable": "no",
+  "testable_why": "crypto dominance across coins",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0814",
+  "kind": "indicator",
+  "title": "Participation Divergence at Index Highs",
+  "url": "https://www.luxalgo.com/library/indicator/participation-divergence-at-index-highs/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "structure break while armed",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index breadth"
+  ],
+  "testable": "no",
+  "testable_why": "participation witnesses (% members above 200-day, equal-weight ratio)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0815",
+  "kind": "indicator",
+  "title": "Distribution Day Count",
+  "url": "https://www.luxalgo.com/library/indicator/distribution-days/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "distribution-day count for risk context (needs volume); the page says not entry signals",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0816",
+  "kind": "indicator",
+  "title": "Follow-through Day",
+  "url": "https://www.luxalgo.com/library/indicator/follow-through-day/",
+  "family": "Breadth, Sentiment & External Data",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "day 4+ rally of >= 1.25% on higher volume",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index volume"
+  ],
+  "testable": "no",
+  "testable_why": "follow-through day needs index volume (daily)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0817",
+  "kind": "indicator",
+  "title": "Universal Signal Backtester",
+  "url": "https://www.luxalgo.com/library/indicator/universal-signal-backtester/",
+  "family": "Risk & Exits",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a backtesting framework for any signal (its predefined crosses are standard MA crosses)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0818",
+  "kind": "indicator",
+  "title": "Elder SafeZone Stop",
+  "url": "https://www.luxalgo.com/library/indicator/elder-safezone-stop/",
+  "family": "Risk & Exits",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "flip to long (Auto mode)",
+   "entry_short": "flip to short",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "stop hit"
+  },
+  "rule_as_coded": "Elder SafeZone Stop (LuxAlgo), Auto (stop & flip), on tf-minute bars: long stop = previous bar's low - `k` (2.5)\nx the mean downside penetration (low below the prior low) over the penetrating bars of the last `n` (20), ratcheting\nup; short stop = previous bar's high + k x mean upside penetration, ratcheting down; a close through the stop in force\nflips the side. Flip to long -> CE, to short -> PE. 09:30-14:30. Index exit: the opposite flip.",
+  "params": {
+   "tf": 5,
+   "n": 20,
+   "k": 2.5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "k": [
+    2.0,
+    2.5,
+    3.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S048",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs -40,407 over 1748 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 5163,
+   "SENSEX": 5240
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0819",
+  "kind": "indicator",
+  "title": "Volume Delta Trailing Stop",
+  "url": "https://www.luxalgo.com/library/indicator/volume-delta-trailing-stop/",
+  "family": "Risk & Exits",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "volume delta"
+  ],
+  "testable": "no",
+  "testable_why": "lower-timeframe volume delta",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0820",
+  "kind": "indicator",
+  "title": "Targets For Overlay Indicators",
+  "url": "https://www.luxalgo.com/library/indicator/targets-for-overlay-indicators/",
+  "family": "Risk & Exits",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "targets for any overlay source; no source or entry of its own",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0821",
+  "kind": "indicator",
+  "title": "Targets For Many Indicators",
+  "url": "https://www.luxalgo.com/library/indicator/targets-for-many-indicators/",
+  "family": "Risk & Exits",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "targets for a user-defined condition; no entry of its own",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0822",
+  "kind": "indicator",
+  "title": "Sigmoid Transition Trailing Stop",
+  "url": "https://www.luxalgo.com/library/indicator/sigmoid-transition-trailing-stop/",
+  "family": "Risk & Exits",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close through the stop flips up",
+   "entry_short": "flips down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "the stop"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "the page gives neither the base trail's update rule nor any default (ATR length / multiplier, sigmoid length / amplitude, minimum distance)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0823",
+  "kind": "indicator",
+  "title": "Market Structure Trailing Stop",
+  "url": "https://www.luxalgo.com/library/indicator/market-structure-trailing-stop/",
+  "family": "Risk & Exits",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish CHoCH (stop resets)",
+   "entry_short": "bearish CHoCH",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "trailing stop break"
+  },
+  "rule_as_coded": "Market Structure Trailing Stop (LuxAlgo) on tf-minute bars: swings of `length` (14) bars each side (known\n`length` bars late); a close above the last swing high while structure is bearish = bullish CHoCH -> CE; a close below\nthe last swing low while bullish = bearish CHoCH -> PE. Index exit: the trailing stop - reset at the CHoCH to the\nprior leg's extreme and moved by `incr` (100) % of each new extreme - broken by a close, or the opposite CHoCH.\n09:30-14:30.",
+  "params": {
+   "tf": 5,
+   "length": 14,
+   "incr": 100
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98,160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 545,
+   "SENSEX": 562
+  },
+  "notes": "Pivot length 14 and increment 100% are the Pine defaults as recalled (the page names no numbers)."
+ },
+ {
+  "id": "L0824",
+  "kind": "indicator",
+  "title": "Stop Placement vs Liquidity Pools",
+  "url": "https://www.luxalgo.com/library/indicator/stop-placement-vs-liquidity-pools/",
+  "family": "Risk & Exits",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "stop-pocket map; sweep / break labels without a trade direction rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0825",
+  "kind": "indicator",
+  "title": "Stop-and-reverse",
+  "url": "https://www.luxalgo.com/library/indicator/stop-and-reverse/",
+  "family": "Risk & Exits",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "flip to long",
+   "entry_short": "flip to short",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "the next flip"
+  },
+  "rule_as_coded": "Stop-and-reverse (LuxAlgo) on tf-minute bars: the parabolic level (start `af0` 0.02, step 0.02, max `afmax` 0.2,\non highs / lows); each touch flips the side: flip to long -> CE, to short -> PE. 09:30-14:30. Index exit: the next\nflip.",
+  "params": {
+   "tf": 5,
+   "af0": 0.02,
+   "afmax": 0.2
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "afmax": [
+    0.1,
+    0.2,
+    0.4
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S042",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -46,621 over 1790 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 6573,
+   "SENSEX": 6495
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0826",
+  "kind": "indicator",
+  "title": "Neighboring Trailing Stop",
+  "url": "https://www.luxalgo.com/library/indicator/neighboring-trailing-stop/",
+  "family": "Risk & Exits",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "B label",
+   "entry_short": "S label",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "the stop"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "the k-NN distribution, percentile and smoothing have no defaults and the B / S escape test is not defined on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0827",
+  "kind": "indicator",
+  "title": "Fibonacci Trailing Stop",
+  "url": "https://www.luxalgo.com/library/indicator/fibonacci-trailing-stop/",
+  "family": "Risk & Exits",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a breach of the down-trend stop flips up",
+   "entry_short": "breach of the up-trend stop flips down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "the opposite breach"
+  },
+  "rule_as_coded": "Fibonacci Trailing Stop (LuxAlgo) on tf-minute bars: swings of `swing` (10) bars each side (known `swing` bars\nlate), range R = last swing high H - last swing low L; uptrend stop = L + `level` (0.382) x R, only rising; a close\nbelow it flips the trend down with stop = H - level x R, only falling; a close above flips up. Flip up -> CE, down\n-> PE. 09:30-14:30. Index exit: the opposite flip. (The page lists level presets -0.5 .. 0.618 without a default:\n0.382 used.)",
+  "params": {
+   "tf": 5,
+   "swing": 10,
+   "level": 0.382
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "level": [
+    0.0,
+    0.382,
+    0.618
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2393,
+   "SENSEX": 2453
+  },
+  "notes": "No defaults on the page: swing 10 bars each side, level 0.382, close trigger."
+ },
+ {
+  "id": "L0828",
+  "kind": "indicator",
+  "title": "Risk Management Tool",
+  "url": "https://www.luxalgo.com/library/indicator/risk-management-tool/",
+  "family": "Risk & Exits",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "position sizing / risk tool",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0829",
+  "kind": "indicator",
+  "title": "Statistical Trailing Stop",
+  "url": "https://www.luxalgo.com/library/indicator/statistical-trailing-stop/",
+  "family": "Risk & Exits",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "flip up",
+   "entry_short": "flip down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "the opposite flip"
+  },
+  "rule_as_coded": "Statistical Trailing Stop (LuxAlgo) on tf-minute bars: the 10-bar range (highest high - lowest low) is measured\nevery bar; over its last `dist` (100) readings log-range is treated as normal, and level k = exp(mean + k x SD) of\nlog-range; the base level `level` (1; the page names no default) is the stop distance. Long stop = max(stop, close -\ndistance); a close below flips short with stop = close + distance (ratcheting down). Flip up -> CE, down -> PE.\n09:30-14:30. Index exit: the opposite flip.",
+  "params": {
+   "tf": 5,
+   "dist": 100,
+   "level": 1
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "level": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S048",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs -40,407 over 1748 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 909,
+   "SENSEX": 912
+  },
+  "notes": "Base level has no default: Level 1 used."
+ },
+ {
+  "id": "L0830",
+  "kind": "indicator",
+  "title": "Signals & Overlays",
+  "url": "https://www.luxalgo.com/library/indicator/luxalgo-signals-overlays/",
+  "family": "Meta & Composition",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish Confirmation signal",
+   "entry_short": "bearish",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "exit marks"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "closed-source invite-only algorithm (Confirmation signals); not reproducible from the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0831",
+  "kind": "indicator",
+  "title": "Oscillator Matrix",
+  "url": "https://www.luxalgo.com/library/indicator/luxalgo-oscillator-matrix/",
+  "family": "Meta & Composition",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "HyperWave turning point oversold",
+   "entry_short": "overbought",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "closed-source invite-only oscillator (HyperWave, Smart Money Flow)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0832",
+  "kind": "indicator",
+  "title": "Line Break",
+  "url": "https://www.luxalgo.com/library/indicator/line-break/",
+  "family": "Meta & Composition",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "turnaround line up",
+   "entry_short": "turnaround down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart closes",
+   "exits": "the next turnaround"
+  },
+  "rule_as_coded": "Line Break (LuxAlgo) on tf-minute closes: `lines` (3)-line break - a turnaround (a close beyond the extreme of the\nlast 3 lines) up -> CE, down -> PE. 09:30-14:30. Index exit: the next turnaround.",
+  "params": {
+   "tf": 5,
+   "lines": 3
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "lines": [
+    2,
+    3,
+    4
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3914,
+   "SENSEX": 3912
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0833",
+  "kind": "indicator",
+  "title": "HTF Candle Projections",
+  "url": "https://www.luxalgo.com/library/indicator/htf-candle-projections/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "HTF candle projection display",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0834",
+  "kind": "indicator",
+  "title": "Arbitrage Detector",
+  "url": "https://www.luxalgo.com/library/indicator/arbitrage-detector/",
+  "family": "Meta & Composition",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "other venues"
+  ],
+  "testable": "no",
+  "testable_why": "multi-exchange price spreads",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0835",
+  "kind": "indicator",
+  "title": "Backtester (S&O)",
+  "url": "https://www.luxalgo.com/library/indicator/luxalgo-backtester-s-o/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0830",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "backtester of the closed-source Signals & Overlays signals",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0836",
+  "kind": "indicator",
+  "title": "Backtester (PAC)",
+  "url": "https://www.luxalgo.com/library/indicator/luxalgo-backtester-pac/",
+  "family": "Meta & Composition",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "e.g. bullish CHoCH + bearish FVG mitigation",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "user conditions"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "closed-source Price Action Concepts toolkit with user-chained conditions; no single default rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0837",
+  "kind": "indicator",
+  "title": "Backtester (OSC)",
+  "url": "https://www.luxalgo.com/library/indicator/luxalgo-backtester-osc/",
+  "family": "Meta & Composition",
+  "class": "duplicate",
+  "merged_into": "L0831",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "backtester of the closed-source Oscillator Matrix",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0838",
+  "kind": "indicator",
+  "title": "Renko Boxes",
+  "url": "https://www.luxalgo.com/library/indicator/renko-boxes/",
+  "family": "Meta & Composition",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "reversal dot up",
+   "entry_short": "reversal dot down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "the next reversal"
+  },
+  "rule_as_coded": "Renko Boxes (LuxAlgo) on tf-minute closes: brick = `mult` (1) x ATR(`atr_len`, 14) of the tf bars at each close;\na flip needs more than one full brick against the trend (a two-brick reversal). Reversal up -> CE, down -> PE.\n09:30-14:30. Index exit: the next reversal. (The page gives no numeric defaults: ATR 14 x 1 used.)",
+  "params": {
+   "tf": 5,
+   "atr_len": 14,
+   "mult": 1.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "mult": [
+    0.5,
+    1.0,
+    2.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S050",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 1 of 6 years profitable, 2x net Rs -112,074 over 1382 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2534,
+   "SENSEX": 2655
+  },
+  "notes": "No defaults on the page: ATR 14 x 1."
+ },
+ {
+  "id": "L0839",
+  "kind": "indicator",
+  "title": "HTF Candle Dynamics",
+  "url": "https://www.luxalgo.com/library/indicator/htf-candle-dynamics/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "HTF candle with a volume profile (needs volume); context",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0840",
+  "kind": "indicator",
+  "title": "Market Sentiment Technicals",
+  "url": "https://www.luxalgo.com/library/indicator/market-sentiment-technicals/",
+  "family": "Meta & Composition",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sentiment meter bullish",
+   "entry_short": "bearish",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "the per-component normalisation and the meter's bullish / bearish thresholds are not given on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0841",
+  "kind": "indicator",
+  "title": "Indicator Configuration Forecasting",
+  "url": "https://www.luxalgo.com/library/indicator/indicator-configuration-forecasting/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "k-NN forecast bands, no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0842",
+  "kind": "indicator",
+  "title": "Market State Matrix",
+  "url": "https://www.luxalgo.com/library/indicator/market-state-matrix/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "radial state dashboard",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0843",
+  "kind": "indicator",
+  "title": "Arbitrage Matrix",
+  "url": "https://www.luxalgo.com/library/indicator/arbitrage-matrix/",
+  "family": "Meta & Composition",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "other venues"
+  ],
+  "testable": "no",
+  "testable_why": "multi-venue price matrix",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0844",
+  "kind": "indicator",
+  "title": "Multi-Chart Widget",
+  "url": "https://www.luxalgo.com/library/indicator/multi-chart-widget/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "mini-chart widget",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0845",
+  "kind": "indicator",
+  "title": "Alternative Bar Types",
+  "url": "https://www.luxalgo.com/library/indicator/alternative-bar-types/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "activity-driven synthetic bars (volume by default), no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0846",
+  "kind": "indicator",
+  "title": "EquiVolume",
+  "url": "https://www.luxalgo.com/library/indicator/equivolume/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "volume-width candles, no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0847",
+  "kind": "indicator",
+  "title": "Point & Figure",
+  "url": "https://www.luxalgo.com/library/indicator/point-and-figure/",
+  "family": "Meta & Composition",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "double-top breakout",
+   "entry_short": "double-bottom breakdown",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "the opposite breakout"
+  },
+  "rule_as_coded": "Point & Figure (LuxAlgo) on tf-minute bars, High/Low construction: box = ATR(`atr_len`, 14) of the tf bars at\neach bar, `rev` (3)-box reversal. A double-top breakout (an X column one box past the previous X column's top) ->\nCE; a double-bottom breakdown -> PE. 09:30-14:30. Index exit: the opposite breakout.",
+  "params": {
+   "tf": 5,
+   "atr_len": 14,
+   "rev": 3
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "rev": [
+    2,
+    3,
+    4
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 999,
+   "SENSEX": 1007
+  },
+  "notes": "Box = ATR(14) at each bar (Pine probably fixes it per column)."
+ },
+ {
+  "id": "L0848",
+  "kind": "indicator",
+  "title": "Volatility Regime Switches",
+  "url": "https://www.luxalgo.com/library/indicator/volatility-regime-switches/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "volatility regime gate; 'rather than giving entries'",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0849",
+  "kind": "indicator",
+  "title": "Omni-Flow Consensus",
+  "url": "https://www.luxalgo.com/library/indicator/omni-flow-consensus/",
+  "family": "Meta & Composition",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "flow injection above zero",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "the Adaptive Spectral Filter, Signal Boost and injection persistence are not specified on the page and no defaults are given",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0850",
+  "kind": "indicator",
+  "title": "Kagi",
+  "url": "https://www.luxalgo.com/library/indicator/kagi/",
+  "family": "Meta & Composition",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "yang flip",
+   "entry_short": "yin flip",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart closes",
+   "exits": "the opposite flip"
+  },
+  "rule_as_coded": "Kagi (LuxAlgo) on tf-minute closes: reversal amount = `mult` (1) x ATR(`atr_len`, 14); a yang flip (a close above\nthe prior shoulder) -> CE, a yin flip (a close below the prior waist) -> PE. 09:30-14:30. Index exit: the opposite\nflip.",
+  "params": {
+   "tf": 5,
+   "atr_len": 14,
+   "mult": 1.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "mult": [
+    0.5,
+    1.0,
+    2.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2113,
+   "SENSEX": 2239
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0851",
+  "kind": "indicator",
+  "title": "Normalized Oscillators Spider Chart",
+  "url": "https://www.luxalgo.com/library/indicator/normalized-oscillators-spider-chart/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "oscillator spider chart; no directional rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0852",
+  "kind": "indicator",
+  "title": "Custom Indices/baskets",
+  "url": "https://www.luxalgo.com/library/indicator/custom-indices-baskets/",
+  "family": "Meta & Composition",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "other symbols"
+  ],
+  "testable": "no",
+  "testable_why": "custom basket of other symbols",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0853",
+  "kind": "indicator",
+  "title": "HTF-level Proximity Filters",
+  "url": "https://www.luxalgo.com/library/indicator/htf-level-proximity-filters/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a location filter for other signals ('the gates never generate signals')",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0854",
+  "kind": "indicator",
+  "title": "Christmas Toolkit",
+  "url": "https://www.luxalgo.com/library/indicator/christmas-toolkit/",
+  "family": "Meta & Composition",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "star's Last Switch to the bullish camp",
+   "entry_short": "to the bearish camp",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart",
+   "exits": "the opposite switch"
+  },
+  "rule_as_coded": "Christmas Toolkit (LuxAlgo) on tf-minute bars: seven ornaments - RSI(14) and Stochastic %K(14) each score +2\nunder 20, +1 20-30, -1 30-45, 0 45-55, +1 55-70, -1 70-80, -2 over 80; close vs EMA20 +1 / -1; the slopes (vs the\nprevious bar) of EMA 20, 50, 100, 200 +1 / -1 each. The star: total >= 6 bullish camp, <= -6 bearish camp, else\nneutral. 'Last Switch': the camp changing from bearish to bullish (neutral phases ignored) -> CE, bullish to\nbearish -> PE. 09:30-14:30. Index exit: the opposite switch.",
+  "params": {
+   "tf": 5,
+   "thr": 6
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 703,
+   "SENSEX": 716
+  },
+  "notes": "EMA position / slope checks scored +1 / -1 each (the page says they score on position and slope)."
+ },
+ {
+  "id": "L0855",
+  "kind": "indicator",
+  "title": "Circular Barplot - Oscillators Sentiment",
+  "url": "https://www.luxalgo.com/library/indicator/circular-barplot-oscillators-sentiment/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "oscillator sentiment widget",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0856",
+  "kind": "indicator",
+  "title": "Volume-adjusted Time",
+  "url": "https://www.luxalgo.com/library/indicator/volume-adjusted-time/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "volume-clock candles (needs volume); prints, not entries",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0857",
+  "kind": "indicator",
+  "title": "Lead-lag Instrument Triggers",
+  "url": "https://www.luxalgo.com/library/indicator/lead-lag-instrument-triggers/",
+  "family": "Meta & Composition",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "chart breaks its 20-bar high inside the leader's armed window",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "other symbols"
+  ],
+  "testable": "no",
+  "testable_why": "a leader instrument (BTCUSDT by default)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ }
+]

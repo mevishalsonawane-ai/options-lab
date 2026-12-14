@@ -1,0 +1,6555 @@
+[
+ {
+  "id": "C0004",
+  "kind": "concept",
+  "title": "5/35 Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/5-35-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0151",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0151"
+ },
+ {
+  "id": "C0011",
+  "kind": "concept",
+  "title": "Accelerator Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/accelerator-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0187",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0187"
+ },
+ {
+  "id": "C0015",
+  "kind": "concept",
+  "title": "Accumulative Swing Index",
+  "url": "https://www.luxalgo.com/library/concept/accumulative-swing-index/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0175",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0175"
+ },
+ {
+  "id": "C0017",
+  "kind": "concept",
+  "title": "Adaptive/dynamic RSI",
+  "url": "https://www.luxalgo.com/library/concept/adaptive-dynamic-rsi/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0126",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0126"
+ },
+ {
+  "id": "C0019",
+  "kind": "concept",
+  "title": "Adaptive-parameter Technique",
+  "url": "https://www.luxalgo.com/library/concept/adaptive-parameter-technique/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0145",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0145"
+ },
+ {
+  "id": "C0021",
+  "kind": "concept",
+  "title": "Adaptive Stochastic",
+  "url": "https://www.luxalgo.com/library/concept/adaptive-stochastic/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0174",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0174"
+ },
+ {
+  "id": "C0033",
+  "kind": "concept",
+  "title": "APO",
+  "url": "https://www.luxalgo.com/library/concept/apo/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0186",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0186"
+ },
+ {
+  "id": "C0035",
+  "kind": "concept",
+  "title": "Aroon",
+  "url": "https://www.luxalgo.com/library/concept/aroon/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0112",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0112"
+ },
+ {
+  "id": "C0050",
+  "kind": "concept",
+  "title": "Awesome Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/awesome-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0206",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0206"
+ },
+ {
+  "id": "C0052",
+  "kind": "concept",
+  "title": "Balance of Power",
+  "url": "https://www.luxalgo.com/library/concept/balance-of-power/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0192",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0192"
+ },
+ {
+  "id": "C0095",
+  "kind": "concept",
+  "title": "Cardwell Positive/negative Reversals",
+  "url": "https://www.luxalgo.com/library/concept/cardwell-positive-negative-reversals/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0164",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0164"
+ },
+ {
+  "id": "C0097",
+  "kind": "concept",
+  "title": "CCI",
+  "url": "https://www.luxalgo.com/library/concept/cci/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0209",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0209"
+ },
+ {
+  "id": "C0098",
+  "kind": "concept",
+  "title": "Center of Gravity",
+  "url": "https://www.luxalgo.com/library/concept/center-of-gravity/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0149",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0149"
+ },
+ {
+  "id": "C0104",
+  "kind": "concept",
+  "title": "Chande Forecast Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/chande-forecast-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0193",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0193"
+ },
+ {
+  "id": "C0106",
+  "kind": "concept",
+  "title": "Chande Momentum Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/chande-momentum-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0208",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0208"
+ },
+ {
+  "id": "C0118",
+  "kind": "concept",
+  "title": "Climactic Moves",
+  "url": "https://www.luxalgo.com/library/concept/climactic-moves/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0118",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0118"
+ },
+ {
+  "id": "C0128",
+  "kind": "concept",
+  "title": "Connors RSI",
+  "url": "https://www.luxalgo.com/library/concept/connors-rsi/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0196",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0196"
+ },
+ {
+  "id": "C0130",
+  "kind": "concept",
+  "title": "Constance Brown Studies",
+  "url": "https://www.luxalgo.com/library/concept/constance-brown-studies/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0161",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0161"
+ },
+ {
+  "id": "C0132",
+  "kind": "concept",
+  "title": "Coppock Curve",
+  "url": "https://www.luxalgo.com/library/concept/coppock-curve/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0211",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0211"
+ },
+ {
+  "id": "C0153",
+  "kind": "concept",
+  "title": "Cyber Cycle",
+  "url": "https://www.luxalgo.com/library/concept/cyber-cycle/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0173",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0173"
+ },
+ {
+  "id": "C0170",
+  "kind": "concept",
+  "title": "Detrended Price Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/detrended-price-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0214",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0214"
+ },
+ {
+  "id": "C0181",
+  "kind": "concept",
+  "title": "Divergence Variants & Confirmation",
+  "url": "https://www.luxalgo.com/library/concept/divergence-variants-and-confirmation/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0130",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0130"
+ },
+ {
+  "id": "C0184",
+  "kind": "concept",
+  "title": "Dominant-cycle Detection",
+  "url": "https://www.luxalgo.com/library/concept/dominant-cycle-detection/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "duplicate",
+  "merged_into": "L0147",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0147"
+ },
+ {
+  "id": "C0191",
+  "kind": "concept",
+  "title": "Double Stochastic",
+  "url": "https://www.luxalgo.com/library/concept/double-stochastic/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0181",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0181"
+ },
+ {
+  "id": "C0196",
+  "kind": "concept",
+  "title": "DSS Bressert",
+  "url": "https://www.luxalgo.com/library/concept/dss-bressert/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0194",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0194"
+ },
+ {
+  "id": "C0198",
+  "kind": "concept",
+  "title": "Dynamic Momentum Index",
+  "url": "https://www.luxalgo.com/library/concept/dynamic-momentum-index/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0191",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0191"
+ },
+ {
+  "id": "C0207",
+  "kind": "concept",
+  "title": "Elder Impulse System",
+  "url": "https://www.luxalgo.com/library/concept/elder-impulse-system/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0197",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0197"
+ },
+ {
+  "id": "C0208",
+  "kind": "concept",
+  "title": "Elder Ray",
+  "url": "https://www.luxalgo.com/library/concept/elder-ray/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0202",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0202"
+ },
+ {
+  "id": "C0210",
+  "kind": "concept",
+  "title": "Elegant Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/elegant-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0199",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0199"
+ },
+ {
+  "id": "C0216",
+  "kind": "concept",
+  "title": "Embedded Readings",
+  "url": "https://www.luxalgo.com/library/concept/embedded-readings/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0207",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0207"
+ },
+ {
+  "id": "C0224",
+  "kind": "concept",
+  "title": "Ergodic Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/ergodic-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0170",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0170"
+ },
+ {
+  "id": "C0255",
+  "kind": "concept",
+  "title": "Firefly Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/firefly-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0205",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0205"
+ },
+ {
+  "id": "C0256",
+  "kind": "concept",
+  "title": "Fisher Transform",
+  "url": "https://www.luxalgo.com/library/concept/fisher-transform/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0184",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0184"
+ },
+ {
+  "id": "C0265",
+  "kind": "concept",
+  "title": "Fractal Dimension",
+  "url": "https://www.luxalgo.com/library/concept/fractal-dimension/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0172",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0172"
+ },
+ {
+  "id": "C0288",
+  "kind": "concept",
+  "title": "Gator Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/gator-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0135",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0135"
+ },
+ {
+  "id": "C0308",
+  "kind": "concept",
+  "title": "Hidden Divergence",
+  "url": "https://www.luxalgo.com/library/concept/hidden-divergence/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0131",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0131"
+ },
+ {
+  "id": "C0334",
+  "kind": "concept",
+  "title": "Impulse MACD",
+  "url": "https://www.luxalgo.com/library/concept/impulse-macd/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0143",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0143"
+ },
+ {
+  "id": "C0335",
+  "kind": "concept",
+  "title": "In-sample / Out-of-sample Split",
+  "url": "https://www.luxalgo.com/library/concept/in-sample-out-of-sample-split/",
+  "family": "Backtesting & Validation",
+  "class": "duplicate",
+  "merged_into": "L0125",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0125"
+ },
+ {
+  "id": "C0344",
+  "kind": "concept",
+  "title": "Intraday Momentum Index",
+  "url": "https://www.luxalgo.com/library/concept/intraday-momentum-index/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0163",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0163"
+ },
+ {
+  "id": "C0346",
+  "kind": "concept",
+  "title": "Inverse Fisher Transform",
+  "url": "https://www.luxalgo.com/library/concept/inverse-fisher-transform/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0152",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0152"
+ },
+ {
+  "id": "C0371",
+  "kind": "concept",
+  "title": "Know Sure Thing",
+  "url": "https://www.luxalgo.com/library/concept/know-sure-thing/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0210",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0210"
+ },
+ {
+  "id": "C0373",
+  "kind": "concept",
+  "title": "Laguerre RSI",
+  "url": "https://www.luxalgo.com/library/concept/laguerre-rsi/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0180",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0180"
+ },
+ {
+  "id": "C0397",
+  "kind": "concept",
+  "title": "MACD",
+  "url": "https://www.luxalgo.com/library/concept/macd/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0157",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0157"
+ },
+ {
+  "id": "C0398",
+  "kind": "concept",
+  "title": "MACD-V",
+  "url": "https://www.luxalgo.com/library/concept/macd-v/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0144",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0144"
+ },
+ {
+  "id": "C0425",
+  "kind": "concept",
+  "title": "Momentum",
+  "url": "https://www.luxalgo.com/library/concept/momentum/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0145",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0145"
+ },
+ {
+  "id": "C0426",
+  "kind": "concept",
+  "title": "Momentum Expansion vs Contraction",
+  "url": "https://www.luxalgo.com/library/concept/momentum-expansion-vs-contraction/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0155",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0155"
+ },
+ {
+  "id": "C0469",
+  "kind": "concept",
+  "title": "Oscillator of Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/oscillator-of-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0195",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0195"
+ },
+ {
+  "id": "C0470",
+  "kind": "concept",
+  "title": "Oscillator Swing Failure",
+  "url": "https://www.luxalgo.com/library/concept/oscillator-swing-failure/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0177",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0177"
+ },
+ {
+  "id": "C0471",
+  "kind": "concept",
+  "title": "OsMA",
+  "url": "https://www.luxalgo.com/library/concept/osma/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0179",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0179"
+ },
+ {
+  "id": "C0501",
+  "kind": "concept",
+  "title": "Polarized Fractal Efficiency",
+  "url": "https://www.luxalgo.com/library/concept/polarized-fractal-efficiency/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0166",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0166"
+ },
+ {
+  "id": "C0508",
+  "kind": "concept",
+  "title": "PPO",
+  "url": "https://www.luxalgo.com/library/concept/ppo/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0201",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0201"
+ },
+ {
+  "id": "C0510",
+  "kind": "concept",
+  "title": "Premier Stochastic",
+  "url": "https://www.luxalgo.com/library/concept/premier-stochastic/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0212",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0212"
+ },
+ {
+  "id": "C0512",
+  "kind": "concept",
+  "title": "Pretty Good Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/pretty-good-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0132",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0132"
+ },
+ {
+  "id": "C0522",
+  "kind": "concept",
+  "title": "Psychological Line",
+  "url": "https://www.luxalgo.com/library/concept/psychological-line/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0204",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0204"
+ },
+ {
+  "id": "C0526",
+  "kind": "concept",
+  "title": "QQE",
+  "url": "https://www.luxalgo.com/library/concept/qqe/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0150",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0150"
+ },
+ {
+  "id": "C0527",
+  "kind": "concept",
+  "title": "Qstick",
+  "url": "https://www.luxalgo.com/library/concept/qstick/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0213",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0213"
+ },
+ {
+  "id": "C0532",
+  "kind": "concept",
+  "title": "Rahul Mohindar Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/rahul-mohindar-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0169",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0169"
+ },
+ {
+  "id": "C0534",
+  "kind": "concept",
+  "title": "Rainbow Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/rainbow-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the rainbow oscillator breaks away from zero as the rainbow bandwidth expands out of compression",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "ten recursive SMAs of closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "a loose reading ('often marks'), no stated trigger",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "C0550",
+  "kind": "concept",
+  "title": "Reflex/Trendflex",
+  "url": "https://www.luxalgo.com/library/concept/reflex-trendflex/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0159",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0159"
+ },
+ {
+  "id": "C0554",
+  "kind": "concept",
+  "title": "Relative Momentum Index",
+  "url": "https://www.luxalgo.com/library/concept/relative-momentum-index/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0158",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0158"
+ },
+ {
+  "id": "C0557",
+  "kind": "concept",
+  "title": "Relative Vigor Index",
+  "url": "https://www.luxalgo.com/library/concept/relative-vigor-index/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0215",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0215"
+ },
+ {
+  "id": "C0572",
+  "kind": "concept",
+  "title": "ROC-of-ROC",
+  "url": "https://www.luxalgo.com/library/concept/roc-of-roc/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0165",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0165"
+ },
+ {
+  "id": "C0580",
+  "kind": "concept",
+  "title": "RSI",
+  "url": "https://www.luxalgo.com/library/concept/rsi/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0178",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0178"
+ },
+ {
+  "id": "C0581",
+  "kind": "concept",
+  "title": "RSI-2",
+  "url": "https://www.luxalgo.com/library/concept/rsi-2/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0133",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0133"
+ },
+ {
+  "id": "C0583",
+  "kind": "concept",
+  "title": "RSI Bands",
+  "url": "https://www.luxalgo.com/library/concept/rsi-bands/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0160",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0160"
+ },
+ {
+  "id": "C0584",
+  "kind": "concept",
+  "title": "RSI Failure Swing",
+  "url": "https://www.luxalgo.com/library/concept/rsi-failure-swing/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0129",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0129"
+ },
+ {
+  "id": "C0585",
+  "kind": "concept",
+  "title": "RSI of Other Sources",
+  "url": "https://www.luxalgo.com/library/concept/rsi-of-other-sources/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0141",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0141"
+ },
+ {
+  "id": "C0586",
+  "kind": "concept",
+  "title": "RSI Range Rules",
+  "url": "https://www.luxalgo.com/library/concept/rsi-range-rules/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0148",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0148"
+ },
+ {
+  "id": "C0591",
+  "kind": "concept",
+  "title": "Savitzky-Golay Filter",
+  "url": "https://www.luxalgo.com/library/concept/savitzky-golay-filter/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0120",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0120"
+ },
+ {
+  "id": "C0593",
+  "kind": "concept",
+  "title": "Schaff Trend Cycle",
+  "url": "https://www.luxalgo.com/library/concept/schaff-trend-cycle/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0153",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0153"
+ },
+ {
+  "id": "C0599",
+  "kind": "concept",
+  "title": "sell-in-May",
+  "url": "https://www.luxalgo.com/library/concept/sell-in-may/",
+  "family": "",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a half-year equity calendar rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0612",
+  "kind": "concept",
+  "title": "Sine-weighted MA",
+  "url": "https://www.luxalgo.com/library/concept/sine-weighted-ma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0109",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0109"
+ },
+ {
+  "id": "C0633",
+  "kind": "concept",
+  "title": "Standard-error Channel",
+  "url": "https://www.luxalgo.com/library/concept/standard-error-channel/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0115",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0115"
+ },
+ {
+  "id": "C0636",
+  "kind": "concept",
+  "title": "Stochastic Momentum Index",
+  "url": "https://www.luxalgo.com/library/concept/stochastic-momentum-index/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0190",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0190"
+ },
+ {
+  "id": "C0637",
+  "kind": "concept",
+  "title": "Stochastic Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/stochastic-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0176",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0176"
+ },
+ {
+  "id": "C0638",
+  "kind": "concept",
+  "title": "Stochastic Pop",
+  "url": "https://www.luxalgo.com/library/concept/stochastic-pop/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0182",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0182"
+ },
+ {
+  "id": "C0639",
+  "kind": "concept",
+  "title": "Stochastic RSI",
+  "url": "https://www.luxalgo.com/library/concept/stochastic-rsi/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0183",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0183"
+ },
+ {
+  "id": "C0659",
+  "kind": "concept",
+  "title": "Swing Index",
+  "url": "https://www.luxalgo.com/library/concept/swing-index/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0185",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0185"
+ },
+ {
+  "id": "C0663",
+  "kind": "concept",
+  "title": "SWMA",
+  "url": "https://www.luxalgo.com/library/concept/swma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0114",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0114"
+ },
+ {
+  "id": "C0666",
+  "kind": "concept",
+  "title": "Tax-loss Selling Season",
+  "url": "https://www.luxalgo.com/library/concept/tax-loss-selling-season/",
+  "family": "",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a year-end stock-selection calendar effect",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0682",
+  "kind": "concept",
+  "title": "Traders Dynamic Index",
+  "url": "https://www.luxalgo.com/library/concept/traders-dynamic-index/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0139",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0139"
+ },
+ {
+  "id": "C0699",
+  "kind": "concept",
+  "title": "Triangular MA",
+  "url": "https://www.luxalgo.com/library/concept/triangular-ma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0162",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0162"
+ },
+ {
+  "id": "C0702",
+  "kind": "concept",
+  "title": "TRIX",
+  "url": "https://www.luxalgo.com/library/concept/trix/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0198",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0198"
+ },
+ {
+  "id": "C0703",
+  "kind": "concept",
+  "title": "True Strength Index",
+  "url": "https://www.luxalgo.com/library/concept/true-strength-index/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0189",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0189"
+ },
+ {
+  "id": "C0713",
+  "kind": "concept",
+  "title": "Ultimate Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/ultimate-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0203",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0203"
+ },
+ {
+  "id": "C0726",
+  "kind": "concept",
+  "title": "Vanna/charm Flows",
+  "url": "https://www.luxalgo.com/library/concept/vanna-charm-flows/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "dealer vanna / charm needs the whole chain's OI and greeks with dealer-side assumptions",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0727",
+  "kind": "concept",
+  "title": "Vertical Horizontal Filter",
+  "url": "https://www.luxalgo.com/library/concept/vertical-horizontal-filter/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0113",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0113"
+ },
+ {
+  "id": "C0758",
+  "kind": "concept",
+  "title": "Volume-weighted MACD",
+  "url": "https://www.luxalgo.com/library/concept/volume-weighted-macd/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0142",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0142"
+ },
+ {
+  "id": "C0760",
+  "kind": "concept",
+  "title": "Vortex",
+  "url": "https://www.luxalgo.com/library/concept/vortex/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0110",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0110"
+ },
+ {
+  "id": "C0767",
+  "kind": "concept",
+  "title": "VWMA",
+  "url": "https://www.luxalgo.com/library/concept/vwma/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a volume-weighted average; the VWMA vs SMA spread is a read, not an entry (index volume also missing)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "C0771",
+  "kind": "concept",
+  "title": "Wave Trend Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/wave-trend-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0138",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0138"
+ },
+ {
+  "id": "C0775",
+  "kind": "concept",
+  "title": "Weinstein Stage Analysis",
+  "url": "https://www.luxalgo.com/library/concept/weinstein-stage-analysis/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0121",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0121"
+ },
+ {
+  "id": "C0783",
+  "kind": "concept",
+  "title": "Williams %R",
+  "url": "https://www.luxalgo.com/library/concept/williams-percent-r/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0200",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0200"
+ },
+ {
+  "id": "C0785",
+  "kind": "concept",
+  "title": "Windowed FIR Smoothing",
+  "url": "https://www.luxalgo.com/library/concept/windowed-fir-smoothing/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0111",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0111"
+ },
+ {
+  "id": "C0789",
+  "kind": "concept",
+  "title": "Woodies CCI Conventions",
+  "url": "https://www.luxalgo.com/library/concept/woodies-cci-conventions/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "with-trend Zero-Line Reject on CCI 14 (trend = 6+ bars on one side of zero), Turbo CCI 6 for confirmation",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "CCI of index bars",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "pattern shapes (ZLR, Ghost) are not defined numerically",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "C0797",
+  "kind": "concept",
+  "title": "Zero-lag MACD",
+  "url": "https://www.luxalgo.com/library/concept/zero-lag-macd/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0156",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its implementation carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "concept merged into its Library implementation L0156"
+ },
+ {
+  "id": "L0109",
+  "kind": "indicator",
+  "title": "Sine-weighted MA",
+  "url": "https://www.luxalgo.com/library/indicator/sine-weighted-ma/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the sine-weighted MA (20) turns up (slope color flips bullish), or price crosses above it",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "a moving average of index closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0110",
+  "kind": "indicator",
+  "title": "Vortex Indicator",
+  "url": "https://www.luxalgo.com/library/indicator/vortex-indicator/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "VI+ crosses above VI- (len 14)",
+   "entry_short": "VI+ crosses below VI-",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Vortex Indicator (len 14) on tf bars: VI+ = sum |high - previous low| / sum true range, VI- = sum |low - previous high| / sum true range over `len` bars. VI+ crossing above VI- -> CE, below -> PE. Index exit: the opposite cross.",
+  "params": {
+   "tf": 5,
+   "len": 14
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "highs, lows and true range of the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 7821,
+   "SENSEX": 7798
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0111",
+  "kind": "indicator",
+  "title": "Windowed FIR Smoothing",
+  "url": "https://www.luxalgo.com/library/indicator/windowed-fir-smoothing/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the Hann-windowed FIR average (21) turns up, or price crosses above it",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "a weighted average of index closes (causal, delay (N-1)/2 bars)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0112",
+  "kind": "indicator",
+  "title": "Aroon",
+  "url": "https://www.luxalgo.com/library/indicator/aroon/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Aroon Up crosses above Aroon Down (14)",
+   "entry_short": "Aroon Down crosses above Aroon Up",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "bars since the highest high / lowest low",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "the page calls the cross a prompt for further checks, not an order trigger",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0113",
+  "kind": "indicator",
+  "title": "Vertical Horizontal Filter",
+  "url": "https://www.luxalgo.com/library/indicator/vertical-horizontal-filter/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "direction-blind trend / range regime (the page: pair it with a directional tool)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0114",
+  "kind": "indicator",
+  "title": "SWMA",
+  "url": "https://www.luxalgo.com/library/indicator/swma/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the symmetric 1-2-2-1 WMA (4) turns up",
+   "entry_short": "it turns down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "a 4-bar weighted average of closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0115",
+  "kind": "indicator",
+  "title": "Standard Error Bands",
+  "url": "https://www.luxalgo.com/library/indicator/standard-error-bands/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "pullback to the regression basis in an up-sloping trend, or a close beyond a band reverting",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "linear regression and its standard error on closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "band closes are 'revert or turn, so confirm' - ambiguous",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0116",
+  "kind": "indicator",
+  "title": "MA Envelope",
+  "url": "https://www.luxalgo.com/library/indicator/ma-envelope/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a lower-band tag (2.5% under SMA 20) with a flat basis (fade), or a pullback to a rising basis",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "an SMA and fixed % bands",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "the page leaves fade vs ride to the regime",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0117",
+  "kind": "indicator",
+  "title": "9:29 ET Fair Price Reversal",
+  "url": "https://www.luxalgo.com/library/indicator/9-29-et-fair-price-reversal/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "after an ATR-multiple excursion below the 9:29 ET candle body, a market-structure shift (close above the pivot of a lower-high structure) back toward the body",
+   "entry_short": "the mirror above the body",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min (09:15 candle as the 9:29 proxy)"
+  ],
+  "testable": "proxy",
+  "testable_why": "built for NQ at the US open; on NIFTY / SENSEX the session's first minute would stand in for the 9:29 candle",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "session-anchored US-open rule; a proxy only",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0118",
+  "kind": "indicator",
+  "title": "Climactic Moves",
+  "url": "https://www.luxalgo.com/library/indicator/climactic-moves/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "after a capitulation (vertical decline on expanding range and heavy volume), an exhaustion tell then a weak retest on lower volume",
+   "entry_short": "the blow-off mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the continuation case voids it"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume legs need the ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "multi-stage, volume-graded",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0119",
+  "kind": "indicator",
+  "title": "Gann Method",
+  "url": "https://www.luxalgo.com/library/indicator/gann-method/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the Gann swing trend turns up (a close above the last swing high of the mechanical swing chart)",
+   "entry_short": "it turns down (a close below the last swing low)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the swing chart's stop levels"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "a mechanical swing chart of index bars",
+  "priced": false,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": "angles / squares are levels, not entries",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0120",
+  "kind": "indicator",
+  "title": "Savitzky-Golay Filter",
+  "url": "https://www.luxalgo.com/library/indicator/savitzky-golay-filter/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the real-time Savitzky-Golay fit's slope turns positive (above a minimum ATR slope)",
+   "entry_short": "the slope turns negative (only with Long & Short; the default is Long Only)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the next down-turn"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "a causal polynomial fit of closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "the page gives no numeric defaults for half-width, degree or minimum slope",
+  "not_priced_why": "over the 3,000-variant cap; the page gives no numeric defaults for half-width, degree or minimum slope"
+ },
+ {
+  "id": "L0121",
+  "kind": "indicator",
+  "title": "Weinstein Stage Analysis",
+  "url": "https://www.luxalgo.com/library/indicator/weinstein-stage-analysis/",
+  "family": "Trend",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Stage 2 breakout above a Stage 1 base and the 30-week MA",
+   "entry_short": "Stage 4 breakdown",
+   "direction": "",
+   "timeframe": "",
+   "exits": "trailed pivot stops"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a 30-week moving average; position trading",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0122",
+  "kind": "indicator",
+  "title": "Higher Timeframe Stochastic Buckets",
+  "url": "https://www.luxalgo.com/library/indicator/higher-timeframe-stochastic-buckets/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "an RSI triangle inside a higher-timeframe stochastic oversold bucket",
+   "entry_short": "the overbought mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "a close beyond the bucket"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "the bucket's volume / delta labels need index volume; the entry itself is price-based",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0123",
+  "kind": "indicator",
+  "title": "LTF Momentum Projection",
+  "url": "https://www.luxalgo.com/library/indicator/ltf-momentum-projection/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a green momentum-shift triangle (thrust, exhaustion, confirming close) on the lower-timeframe projection",
+   "entry_short": "a red triangle",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "lower-timeframe candles = the 1-minute index inside each bar",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "thrust / exhaustion thresholds are not given on the page",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0124",
+  "kind": "indicator",
+  "title": "RSI Regime Filter",
+  "url": "https://www.luxalgo.com/library/indicator/rsi-regime-filter/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a bullish RSI divergence at confirmed pivots while the regime method reads neutral",
+   "entry_short": "the bearish mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "RSI, EMA / ADX regime on closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "the regime filter is off by default",
+  "not_priced_why": "over the 3,000-variant cap; the regime filter is off by default"
+ },
+ {
+  "id": "L0125",
+  "kind": "indicator",
+  "title": "RSI Divergence: Out-of-Sample Optimizer",
+  "url": "https://www.luxalgo.com/library/indicator/rsi-divergence-out-of-sample-optimizer/",
+  "family": "Momentum & Oscillators",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a research dashboard that optimises the RSI period in-sample; its divergence rule is covered by L0130",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0126",
+  "kind": "indicator",
+  "title": "Ultimate RSI",
+  "url": "https://www.luxalgo.com/library/indicator/ultimate-rsi/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Ultimate RSI crosses above the overbought level (robust uptrend, follow it)",
+   "entry_short": "crosses below the oversold level",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "the page lists no numeric defaults (the published script uses 14 / RMA, 80 / 20)",
+  "not_priced_why": "over the 3,000-variant cap; the page lists no numeric defaults (the published script uses 14 / RMA, 80 / 20)"
+ },
+ {
+  "id": "L0127",
+  "kind": "indicator",
+  "title": "HTF Reversal Divergences",
+  "url": "https://www.luxalgo.com/library/indicator/htf-reversal-divergences/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a higher-timeframe bullish engulfing / pin bar together with a regular bullish RSI divergence",
+   "entry_short": "the bearish mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index bars on a higher timeframe",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "confluence read, no single trigger stated",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0128",
+  "kind": "indicator",
+  "title": "Internal Candle Strength",
+  "url": "https://www.luxalgo.com/library/indicator/internal-candle-strength/",
+  "family": "Momentum & Oscillators",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "an intrabar strength display (rows scored from a lower timeframe), no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0129",
+  "kind": "indicator",
+  "title": "RSI Failure Swing",
+  "url": "https://www.luxalgo.com/library/indicator/rsi-failure-swing/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Bull FS: RSI swing low under 30, swing high (fail point), higher low above 30, then RSI breaks the fail point",
+   "entry_short": "Bear FS mirrored",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "RSI Failure Swing (RSI 14, 70 / 30, swing strength 3, strict pullback rule) on tf bars, read on confirmed RSI swings (a swing is known 3 bars after it): Bull FS = an RSI swing low under 30, a swing high (the fail point), a higher swing low that stays at or above 30, then RSI breaking above the fail point -> CE. Bear FS mirrored -> PE. Strict: RSI back inside the extreme zone after the first leg voids the setup. Index exit: the opposite signal. (L0177 Oscillator Swing Failure, RSI default, is merged here.)",
+  "params": {
+   "tf": 5,
+   "len": 14,
+   "ob": 70,
+   "os": 30,
+   "swing": 3
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "RSI of index closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1109,
+   "SENSEX": 1073
+  },
+  "notes": "aggressive entry at the HL not used; the page's completion trigger is"
+ },
+ {
+  "id": "L0130",
+  "kind": "indicator",
+  "title": "Divergence Variants & Confirmation",
+  "url": "https://www.luxalgo.com/library/indicator/divergence-variants-and-confirmation/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a regular / hidden / exaggerated bullish RSI divergence at confirmed swings, confirmed by a structure break within 30 bars",
+   "entry_short": "the bearish mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "failed on a close beyond the second swing"
+  },
+  "rule_as_coded": "Divergence Variants & Confirmation (RSI 14; pivots 5 / 5; max 60 bars between swings; equal-extreme tolerance 0.25 x ATR14; Regular, Hidden and Exaggerated on; Structure Break confirmation within 30 bars) on tf bars. At a confirmed price swing low (known 5 bars later) compared with the previous one: regular bull = a lower low (by more than the tolerance) with a higher RSI; exaggerated = an equal low (within the tolerance) with a higher RSI; hidden = a higher low with a lower RSI. The divergence is confirmed when a close goes above the highest high between the two swing lows within 30 bars (that bar -> CE); it fails on a close below the second swing low. Bear mirrored -> PE. Index exit: the opposite confirmed signal.",
+  "params": {
+   "tf": 5,
+   "len": 14,
+   "pivot": 5,
+   "maxgap": 60,
+   "tol": 0.25,
+   "confirm": 30
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "pivot": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "RSI and price swings",
+  "priced": true,
+  "r219": {
+   "id": "S053",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs -57502 over 1044 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1181,
+   "SENSEX": 1193
+  },
+  "notes": "pivots on price swings with RSI read at them; a break already done during the 5 confirmation bars fires at confirmation"
+ },
+ {
+  "id": "L0131",
+  "kind": "indicator",
+  "title": "Hidden Divergence",
+  "url": "https://www.luxalgo.com/library/indicator/hidden-divergence/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Hidden Bull: a higher price low with a lower RSI low, after a higher high (structure filter)",
+   "entry_short": "Hidden Bear mirrored",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "a close beyond the anchoring swing (invalidation)"
+  },
+  "rule_as_coded": "Hidden Divergence (RSI 14; pivots 5 / 5; max 60 bars; Structure trend filter) on tf bars. At a confirmed price swing low (known 5 bars later): a higher low than the previous swing low while RSI at it is lower, with the last two confirmed swing highs making a higher high -> CE (Hidden Bull). Mirror (a lower high with a higher RSI, after a lower low) -> PE. Index exit: the invalidation level - a 1-minute close below the anchoring (second) swing low (CE) / above the swing high (PE).",
+  "params": {
+   "tf": 5,
+   "len": 14,
+   "pivot": 5,
+   "maxgap": 60
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "pivot": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "RSI and price swings",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 873,
+   "SENSEX": 872
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0132",
+  "kind": "indicator",
+  "title": "Pretty Good Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/pretty-good-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "PGO crosses above +3",
+   "entry_short": "PGO crosses below -3",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "zero cross back"
+  },
+  "rule_as_coded": "Pretty Good Oscillator (89; EMA of true range; +3 / -3) on tf bars: PGO = (close - SMA89) / EMA89(true range). Crossing above +3 -> CE (the bullish breakout), below -3 -> PE. Index exit: the zero cross back (CE: PGO under 0; PE: over 0).",
+  "params": {
+   "tf": 5,
+   "len": 89,
+   "up": 3.0,
+   "dn": -3.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    14,
+    21,
+    89
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes, SMA and true range",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2440,
+   "SENSEX": 2404
+  },
+  "notes": "grid uses the page's documented shorter lengths"
+ },
+ {
+  "id": "L0133",
+  "kind": "indicator",
+  "title": "RSI-2",
+  "url": "https://www.luxalgo.com/library/indicator/rsi-2/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "RSI(2) below 10 with price above the 200-bar trend filter",
+   "entry_short": "RSI(2) above 90 below the filter",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "first close back above (long) / below (short) the 5-bar exit average"
+  },
+  "rule_as_coded": "RSI-2 (RSI 2; 90 / 10; 1 reading; trend filter SMA 200; exit average SMA 5) on tf bars: RSI2 closes below 10 with the close above the 200-bar SMA -> CE (long setup); above 90 with the close below the SMA -> PE. A new setup is marked only once the previous one has resolved (this rule is kept on the continuous series). Index exit: the first close back above the 5-bar SMA (CE) / below it (PE).",
+  "params": {
+   "tf": 5,
+   "len": 2,
+   "ob": 90,
+   "os": 10,
+   "trend": 200,
+   "exit": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "trend": [
+    100,
+    200,
+    400
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": {
+   "id": "S054",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -80251 over 1257 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3340,
+   "SENSEX": 3330
+  },
+  "notes": "trend filter type not stated: SMA"
+ },
+ {
+  "id": "L0134",
+  "kind": "indicator",
+  "title": "Adaptive MACD",
+  "url": "https://www.luxalgo.com/library/indicator/adaptive-macd/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "MACD crosses above its signal / above zero (R-squared adaptive MACD)",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes; rolling R-squared",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0135",
+  "kind": "indicator",
+  "title": "Gator Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/gator-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "unsigned Alligator spreads: phase reads with no direction",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0136",
+  "kind": "indicator",
+  "title": "RSI Candlestick Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/rsi-candlestick-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "an RSI-candle body clearing a level / a filtered bullish divergence at an extreme",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "RSI candles from index OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "levels-vs-wicks read; no single trigger",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0137",
+  "kind": "indicator",
+  "title": "RSI Multi Length",
+  "url": "https://www.luxalgo.com/library/indicator/rsi-multi-length/",
+  "family": "Momentum & Oscillators",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a breadth display of many RSI lengths; context only",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0138",
+  "kind": "indicator",
+  "title": "Wave Trend Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/wave-trend-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "WT1 crosses above WT2 with both below -53",
+   "entry_short": "WT1 crosses below WT2 with both above +53",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Wave Trend Oscillator (hlc3; channel 10; average 21; signal 4; +/-53) on tf bars: esa = EMA10(hlc3), d = EMA10(|hlc3 - esa|), ci = (hlc3 - esa) / (0.015 d), WT1 = EMA21(ci), WT2 = SMA4(WT1). WT1 crossing above WT2 with both below -53 -> CE; crossing below with both above +53 -> PE (the extreme crosses). Index exit: the opposite extreme cross.",
+  "params": {
+   "tf": 5,
+   "chan": 10,
+   "avg": 21,
+   "sig": 4,
+   "lvl": 53
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "chan": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "hlc3 of index bars",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1854,
+   "SENSEX": 1846
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0139",
+  "kind": "indicator",
+  "title": "Traders Dynamic Index",
+  "url": "https://www.luxalgo.com/library/indicator/traders-dynamic-index/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the RSI price line (SMA 2) crosses above the signal line (SMA 7)",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Traders Dynamic Index (RSI 13; price line SMA 2; signal line SMA 7) on tf bars: the price line crossing above the signal line -> CE, below -> PE (the classic cue; filtered = 1 demands both lines above 50 for CE / below 50 for PE). Index exit: the opposite cross.",
+  "params": {
+   "tf": 5,
+   "len": 13,
+   "price": 2,
+   "signal": 7,
+   "filtered": 0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "filtered": [
+    0,
+    1
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "RSI of closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 14688,
+   "SENSEX": 14603
+  },
+  "notes": "filtered (both lines on the side of 50) is the page's variant"
+ },
+ {
+  "id": "L0140",
+  "kind": "indicator",
+  "title": "MACD Based Price Forecasting",
+  "url": "https://www.luxalgo.com/library/indicator/macd-based-price-forecasting/",
+  "family": "Momentum & Oscillators",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a forecast cone built from post-signal prices; no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0141",
+  "kind": "indicator",
+  "title": "RSI of Other Sources",
+  "url": "https://www.luxalgo.com/library/indicator/rsi-of-other-sources/",
+  "family": "Momentum & Oscillators",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "derived RSI crosses above 50 / out of oversold",
+   "entry_short": "the mirror",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "the default source is On-Balance Volume: index volume is not available",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0142",
+  "kind": "indicator",
+  "title": "Volume-weighted MACD",
+  "url": "https://www.luxalgo.com/library/indicator/volume-weighted-macd/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the volume-weighted MACD crosses above its signal",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "VWMA weights would come from the ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0143",
+  "kind": "indicator",
+  "title": "Impulse MACD",
+  "url": "https://www.luxalgo.com/library/indicator/impulse-macd/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "ignition: the impulse line's first print above zero",
+   "entry_short": "the first print below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "return to zero"
+  },
+  "rule_as_coded": "Impulse MACD (length 34, signal 9; hlc3) on tf bars: hi / lo = Wilder averages of the high / low, mi = a zero-lag EMA (EMA + (EMA - EMA of EMA)) of hlc3; the impulse line is mi - hi above the band, mi - lo below it, 0 inside. Ignition - the first print off zero - is the signal: the line turning positive -> CE, negative -> PE. Index exit: the return to zero (price back inside its smoothed range: stand aside).",
+  "params": {
+   "tf": 5,
+   "len": 34
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    17,
+    34,
+    68
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "hlc3, Wilder high / low bands",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 971,
+   "SENSEX": 989
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0144",
+  "kind": "indicator",
+  "title": "MACD-V",
+  "url": "https://www.luxalgo.com/library/indicator/macd-v/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "MACD-V crosses above its signal outside the +/-50 neutral zone",
+   "entry_short": "crosses below outside the zone",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "MACD-V (12 / 26; ATR 26; signal 9; neutral zone +/-50) on tf bars: MACD-V = 100 x (EMA12 - EMA26) / ATR26, signal = its EMA 9. A signal-line cross OUTSIDE the neutral zone is the higher-conviction event: MACD-V crossing above its signal with |MACD-V| > 50 -> CE, crossing below with |MACD-V| > 50 -> PE. Index exit: the opposite signal.",
+  "params": {
+   "tf": 5,
+   "fast": 12,
+   "slow": 26,
+   "atr": 26,
+   "signal": 9,
+   "neutral": 50
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "neutral": [
+    25,
+    50,
+    100
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes and ATR",
+  "priced": true,
+  "r219": {
+   "id": "S045",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 15007 over 608 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3224,
+   "SENSEX": 3330
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0145",
+  "kind": "indicator",
+  "title": "Adaptive Momentum Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/adaptive-momentum-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the signal line crosses above 0 (adaptive momentum oscillator)",
+   "entry_short": "below 0",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "the page gives no numeric defaults",
+  "not_priced_why": "over the 3,000-variant cap; the page gives no numeric defaults"
+ },
+ {
+  "id": "L0146",
+  "kind": "indicator",
+  "title": "Adaptive Bounds RSI",
+  "url": "https://www.luxalgo.com/library/indicator/adaptive-bounds-rsi/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "RSI crosses below the adaptive (k-means) lower bound",
+   "entry_short": "RSI crosses above the upper bound",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "reset at the 50 midline"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "RSI with an online k-means",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "no numeric defaults on the page",
+  "not_priced_why": "over the 3,000-variant cap; no numeric defaults on the page"
+ },
+ {
+  "id": "L0147",
+  "kind": "indicator",
+  "title": "Momentum Cycle Sentry",
+  "url": "https://www.luxalgo.com/library/indicator/momentum-cycle-sentry/",
+  "family": "Momentum & Oscillators",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a momentum cloud display; its reads are descriptive",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0148",
+  "kind": "indicator",
+  "title": "RSI Prediction by Range Segmentation",
+  "url": "https://www.luxalgo.com/library/indicator/rsi-prediction-by-range-segmentation/",
+  "family": "Momentum & Oscillators",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "an RSI path forecast display; no entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0149",
+  "kind": "indicator",
+  "title": "Center of Gravity",
+  "url": "https://www.luxalgo.com/library/indicator/center-of-gravity/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "COG crosses above its trigger (COG one bar back)",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Center of Gravity (length 10; hl2; centred on zero) on tf bars: CG = -sum((i+1) x p[t-i]) / sum(p[t-i]) + (N+1)/2 over i = 0..N-1; the trigger is CG one bar back. CG crossing above the trigger -> CE (cycle trough cue), below -> PE. Index exit: the opposite cross.",
+  "params": {
+   "tf": 5,
+   "len": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "hl2",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 16718,
+   "SENSEX": 16683
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0150",
+  "kind": "indicator",
+  "title": "QQE Weighted Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/qqe-weighted-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the weighted QQE crosses its trailing stop upward",
+   "entry_short": "downward",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "RSI of closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "the page gives no defaults and does not define the weighting",
+  "not_priced_why": "over the 3,000-variant cap; the page gives no defaults and does not define the weighting"
+ },
+ {
+  "id": "L0151",
+  "kind": "indicator",
+  "title": "5/35 Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/5-35-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the 5/35 oscillator crosses above zero",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "wave '3' / '5' reads are guidelines, not entries",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0152",
+  "kind": "indicator",
+  "title": "Inverse Fisher Transform",
+  "url": "https://www.luxalgo.com/library/indicator/inverse-fisher-transform/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "IFT crosses up through -0.5",
+   "entry_short": "IFT crosses down through +0.5",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Inverse Fisher Transform (RSI 5; scale 0.1; WMA 9; thresholds +/-0.5) on tf bars: IFT = tanh(WMA9(0.1 x (RSI5 - 50))). Crossing up through -0.5 -> CE (the conventional buy trigger), down through +0.5 -> PE. Index exit: the opposite trigger.",
+  "params": {
+   "tf": 5,
+   "len": 5,
+   "scale": 0.1,
+   "smooth": 9,
+   "thr": 0.5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "RSI of closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 4991,
+   "SENSEX": 4961
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0153",
+  "kind": "indicator",
+  "title": "Schaff Trend Cycle",
+  "url": "https://www.luxalgo.com/library/indicator/schaff-trend-cycle/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "STC crosses up through 25",
+   "entry_short": "STC crosses down through 75",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Schaff Trend Cycle (MACD 23 / 50; cycle 10; factor 0.5; 75 / 25) on tf bars: STC crossing up through 25 -> CE (emerging uptrend), down through 75 -> PE. Index exit: the opposite trigger.",
+  "params": {
+   "tf": 5,
+   "fast": 23,
+   "slow": 50,
+   "cycle": 10,
+   "fac": 0.5,
+   "hi": 75,
+   "lo": 25
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "cycle": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 5060,
+   "SENSEX": 5055
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0154",
+  "kind": "indicator",
+  "title": "Momentum Terrain 3D",
+  "url": "https://www.luxalgo.com/library/indicator/momentum-terrain-3d/",
+  "family": "Momentum & Oscillators",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a 3D momentum surface display",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0155",
+  "kind": "indicator",
+  "title": "Momentum Expansion vs Contraction",
+  "url": "https://www.luxalgo.com/library/indicator/momentum-expansion-vs-contraction/",
+  "family": "Momentum & Oscillators",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "grades expansion / contraction; the page: 'neither read predicts on its own'",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0156",
+  "kind": "indicator",
+  "title": "Zero-lag MACD",
+  "url": "https://www.luxalgo.com/library/indicator/zero-lag-macd/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the zero-lag MACD crosses above its signal",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0157",
+  "kind": "indicator",
+  "title": "MACD",
+  "url": "https://www.luxalgo.com/library/indicator/macd/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "MACD (12, 26, 9) crosses above the signal line",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "MACD (fast 12, slow 26, signal 9) on tf bars: the MACD line crossing above the signal line -> CE, below -> PE (= R220 S045 with zero_filter off). Index exit: the opposite cross (the page: 'often read as a momentum exit'). (L0179 OsMA and L0201 PPO, the same crosses at 12 / 26 / 9, are merged here.)",
+  "params": {
+   "tf": 5,
+   "fast": 12,
+   "slow": 26,
+   "signal": 9
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "signal": [
+    5,
+    9,
+    18
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": {
+   "id": "S045",
+   "match": "same",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 15007 over 608 trades)"
+  },
+  "status": "already_tested_r220",
+  "index_entries": {
+   "NIFTY": 5455,
+   "SENSEX": 5432
+  },
+  "notes": "same entry rule as R220 S045 (zero filter off); equality tested at tf 5"
+ },
+ {
+  "id": "L0158",
+  "kind": "indicator",
+  "title": "Relative Momentum Index",
+  "url": "https://www.luxalgo.com/library/indicator/relative-momentum-index/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "RMI crosses back above 20",
+   "entry_short": "RMI crosses back below 80",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Relative Momentum Index (momentum 5; Wilder smoothing 14; 80 / 20) on tf bars: RMI = 100 x RMA(up moves) / (RMA(up) + RMA(down)), a move being close - close 5 bars back. The zone exits are the signals: RMI crossing back above 20 -> CE, back below 80 -> PE. Index exit: the opposite zone exit.",
+  "params": {
+   "tf": 5,
+   "mom": 5,
+   "len": 14,
+   "ob": 80,
+   "os": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1935,
+   "SENSEX": 1909
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0159",
+  "kind": "indicator",
+  "title": "Reflex/Trendflex",
+  "url": "https://www.luxalgo.com/library/indicator/reflex-trendflex/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Reflex crosses above zero while Trendflex is positive",
+   "entry_short": "Reflex below zero while Trendflex negative",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Reflex / Trendflex (Ehlers; length 20, SuperSmoother at 10) on tf bars: the trend-aligned combination - Reflex crossing above zero while Trendflex is positive -> CE; Reflex crossing below zero while Trendflex is negative -> PE. Index exit: the opposite combination signal.",
+  "params": {
+   "tf": 5,
+   "len": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes (SuperSmoother)",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2512,
+   "SENSEX": 2473
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0160",
+  "kind": "indicator",
+  "title": "RSI Bands",
+  "url": "https://www.luxalgo.com/library/indicator/rsi-bands/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0178",
+  "rules": {
+   "entry_long": "price tags the RSI-solved bands (= RSI reaching 70 / 30)",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "the bands are RSI 14's levels solved into price",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0161",
+  "kind": "indicator",
+  "title": "Constance Brown Studies",
+  "url": "https://www.luxalgo.com/library/indicator/constance-brown-studies/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the Composite Index crosses its fast average (13), layered on a divergence with RSI",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "divergence + trigger confluence; no single stated entry",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0162",
+  "kind": "indicator",
+  "title": "Triangular Momentum Oscillator & Real Time Divergences",
+  "url": "https://www.luxalgo.com/library/indicator/triangular-momentum-oscillator-real-time-divergences/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the triangular momentum oscillator rising / a real-time bullish divergence",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "the page: 'context for a decision rather than precision triggers'",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0163",
+  "kind": "indicator",
+  "title": "Intraday Momentum Index",
+  "url": "https://www.luxalgo.com/library/indicator/intraday-momentum-index/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "IMI crosses back above 30",
+   "entry_short": "IMI crosses back below 70",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Intraday Momentum Index (14; 70 / 30) on tf bars: IMI = 100 x the sum of up bodies (close - open) / the sum of all bodies over 14 bars. The curl back through a band is the signal: IMI crossing back above 30 -> CE, back below 70 -> PE. Index exit: the opposite curl.",
+  "params": {
+   "tf": 5,
+   "len": 14,
+   "ob": 70,
+   "os": 30
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "open-to-close bodies of index bars",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 5055,
+   "SENSEX": 5080
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0164",
+  "kind": "indicator",
+  "title": "Cardwell Positive/negative Reversals",
+  "url": "https://www.luxalgo.com/library/indicator/cardwell-positive-negative-reversals/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Positive Reversal: higher price low with a lower RSI low, both RSI lows mid-range, close above SMA 200",
+   "entry_short": "Negative Reversal mirrored",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "Cardwell's price target"
+  },
+  "rule_as_coded": "Cardwell Positive / Negative Reversals (RSI 14; swing pivots 5; max 60 bars; mid-range swings only, 70 / 30; trend filter SMA 200) on tf bars, at a confirmed price swing (known 5 bars after it): Positive Reversal = a higher low in price with a lower RSI low, both RSI lows between 30 and 70, and the second swing's close above the 200-bar SMA -> CE. Negative Reversal mirrored -> PE. Index target (Cardwell's minimum objective): CE: second low + (the highest high between the lows - the first low); PE mirrored. Index exit: that target only.",
+  "params": {
+   "tf": 5,
+   "len": 14,
+   "pivot": 5,
+   "maxgap": 60,
+   "ob": 70,
+   "os": 30,
+   "trend": 200
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "pivot": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "RSI and price swings",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 887,
+   "SENSEX": 842
+  },
+  "notes": "target expiry (250 bars) is beyond any intraday trade"
+ },
+ {
+  "id": "L0165",
+  "kind": "indicator",
+  "title": "ROC-of-ROC",
+  "url": "https://www.luxalgo.com/library/indicator/roc-of-roc/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "ROC-of-ROC (acceleration) crosses above zero",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0166",
+  "kind": "indicator",
+  "title": "Polarized Fractal Efficiency",
+  "url": "https://www.luxalgo.com/library/indicator/polarized-fractal-efficiency/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "PFE crosses beyond +50 (efficient uptrend; pullback entries)",
+   "entry_short": "below -50",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0167",
+  "kind": "indicator",
+  "title": "Multi-Length Stochastic Average",
+  "url": "https://www.luxalgo.com/library/indicator/multi-length-stochastic-average/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the multi-length stochastic crosses back above 20",
+   "entry_short": "back below 80",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "the page gives no numeric defaults (max length, smoothing)",
+  "not_priced_why": "over the 3,000-variant cap; the page gives no numeric defaults (max length, smoothing)"
+ },
+ {
+  "id": "L0168",
+  "kind": "indicator",
+  "title": "Rainbow Adaptive RSI",
+  "url": "https://www.luxalgo.com/library/indicator/rainbow-adaptive-rsi/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the rainbow adaptive RSI crosses its trigger line upward",
+   "entry_short": "downward",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "no numeric defaults on the page",
+  "not_priced_why": "over the 3,000-variant cap; no numeric defaults on the page"
+ },
+ {
+  "id": "L0169",
+  "kind": "indicator",
+  "title": "Rahul Mohindar Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/rahul-mohindar-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "SwingTrd 2 crosses above SwingTrd 3 with RMO > 0",
+   "entry_short": "crosses below with RMO < 0",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "SwingTrd 2 crossing back"
+  },
+  "rule_as_coded": "Rahul Mohindar Oscillator (ten chained SMA 2s; range 10; SwingTrd EMA 30; RMO EMA 81) on tf bars: SwingTrd1 = 100 x (close - the mean of the ten chained averages) / (10-bar highest - lowest close); SwingTrd2 = EMA30 of it, SwingTrd3 = EMA30 of SwingTrd2, RMO = EMA81 of SwingTrd1. SwingTrd2 crossing above SwingTrd3 with RMO > 0 -> CE; crossing below with RMO < 0 -> PE (crosses against the RMO bias are ignored). Index exit: SwingTrd2 crossing back the other way (any cross).",
+  "params": {
+   "tf": 5,
+   "sma": 2,
+   "rng": 10,
+   "st": 30,
+   "rmo": 81
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "st": [
+    15,
+    30,
+    60
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3106,
+   "SENSEX": 3076
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0170",
+  "kind": "indicator",
+  "title": "Ergodic Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/ergodic-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0190",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "the same 20 / 5 / 5 double-smoothed momentum as SMI Ergodic",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0171",
+  "kind": "indicator",
+  "title": "Inertial RSI",
+  "url": "https://www.luxalgo.com/library/indicator/inertial-rsi/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "inertial RSI crosses above its signal line above 50 / exits 40",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "adaptive length search, no numeric defaults",
+  "not_priced_why": "over the 3,000-variant cap; adaptive length search, no numeric defaults"
+ },
+ {
+  "id": "L0172",
+  "kind": "indicator",
+  "title": "Chaos Weighted RSI",
+  "url": "https://www.luxalgo.com/library/indicator/chaos-weighted-rsi/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "chaos-weighted RSI pivot divergence / above 50",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "no numeric defaults",
+  "not_priced_why": "over the 3,000-variant cap; no numeric defaults"
+ },
+ {
+  "id": "L0173",
+  "kind": "indicator",
+  "title": "Cyber Cycle",
+  "url": "https://www.luxalgo.com/library/indicator/cyber-cycle/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the Cyber Cycle crosses above its trigger (one bar back)",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Cyber Cycle (Ehlers; hl2; alpha 0.07; raw display) on tf bars: the cycle crossing above its trigger (the cycle one bar back) -> CE (potential trough), below -> PE. Index exit: the opposite cross.",
+  "params": {
+   "tf": 5,
+   "alpha": 0.07
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "alpha": [
+    0.035,
+    0.07,
+    0.14
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "hl2",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 16296,
+   "SENSEX": 16263
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0174",
+  "kind": "indicator",
+  "title": "Stochastic Adaptive %D",
+  "url": "https://www.luxalgo.com/library/indicator/stochastic-adaptive-d/",
+  "family": "Momentum & Oscillators",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "fill expansion / contraction reads; no stated entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0175",
+  "kind": "indicator",
+  "title": "Accumulative Swing Index",
+  "url": "https://www.luxalgo.com/library/indicator/accumulative-swing-index/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Confirmed Bullish Breakout: close above the prior swing high with the ASI above its own swing high",
+   "entry_short": "Confirmed Bearish Breakdown",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Accumulative Swing Index (Wilder's swing index with the limit move T = ATR14; swing length 10) on tf bars: the Confirmed Bullish Breakout - the close crossing above the last confirmed price swing high (10 bars each side) while the ASI is above its own last confirmed swing high -> CE; the Confirmed Bearish Breakdown mirrored -> PE (price breaking alone, 'suspect', is not taken). Index exit: the opposite confirmed signal.",
+  "params": {
+   "tf": 5,
+   "swing": 10,
+   "atr": 14
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC (T = ATR 14)",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2270,
+   "SENSEX": 2317
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0176",
+  "kind": "indicator",
+  "title": "Stochastic",
+  "url": "https://www.luxalgo.com/library/indicator/stochastic/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "%K crosses above %D inside the oversold zone (<20)",
+   "entry_short": "%K crosses below %D above 80",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Stochastic (%K 14, smoothing 3, %D 3; 80 / 20) on tf bars: %K crossing above %D with %K under 20 -> CE (the classic trigger, from inside the oversold zone); crossing below with %K above 80 -> PE (= R220 S056 without its optional EMA filter). Index exit: the opposite signal.",
+  "params": {
+   "tf": 5,
+   "k": 14,
+   "smooth": 3,
+   "d": 3,
+   "ob": 80,
+   "os": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "k": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S056",
+   "match": "same",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 13888 over 502 trades)"
+  },
+  "status": "already_tested_r220",
+  "index_entries": {
+   "NIFTY": 5907,
+   "SENSEX": 5981
+  },
+  "notes": "same entry rule as R220 S056 (no EMA filter); equality tested at tf 5"
+ },
+ {
+  "id": "L0177",
+  "kind": "indicator",
+  "title": "Oscillator Swing Failure",
+  "url": "https://www.luxalgo.com/library/indicator/oscillator-swing-failure/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0129",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "RSI swing failure (RSI 14, swing 3) = L0129",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0178",
+  "kind": "indicator",
+  "title": "Relative Strength Index",
+  "url": "https://www.luxalgo.com/library/indicator/relative-strength-index/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "RSI(14) crosses back above 30",
+   "entry_short": "RSI crosses back below 70",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Relative Strength Index (14; 70 / 30) on tf bars: the cross back inside the band is the classic trigger - RSI crossing back above 30 -> CE, back below 70 -> PE. Index exit: the opposite trigger. (R220's S052 has the same entry with a 10-bar index stop; this is the page's version without it. L0160 RSI Bands is merged here.)",
+  "params": {
+   "tf": 5,
+   "len": 14,
+   "ob": 70,
+   "os": 30
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": {
+   "id": "S052",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -81519 over 2103 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2604,
+   "SENSEX": 2595
+  },
+  "notes": "R220 S052 had the same entry plus a 10-bar index stop"
+ },
+ {
+  "id": "L0179",
+  "kind": "indicator",
+  "title": "OsMA",
+  "url": "https://www.luxalgo.com/library/indicator/osma/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0157",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "the OsMA zero cross is the MACD / signal cross at 12 / 26 / 9",
+  "priced": false,
+  "r219": {
+   "id": "S045",
+   "match": "same",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 15007 over 608 trades)"
+  },
+  "status": "already_tested_r220",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0180",
+  "kind": "indicator",
+  "title": "Laguerre RSI",
+  "url": "https://www.luxalgo.com/library/indicator/laguerre-rsi/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Laguerre RSI recovers up through 0.2",
+   "entry_short": "drops back below 0.8",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Laguerre RSI (gamma 0.5; 0.8 / 0.2) on tf bars (Ehlers' four-stage Laguerre cascade): the threshold exits carry the signals - LRSI recovering up through 0.2 -> CE (the Oversold Recovery), dropping back below 0.8 -> PE (the advance-exhaustion cue). Index exit: the opposite signal.",
+  "params": {
+   "tf": 5,
+   "gamma": 0.5,
+   "ob": 0.8,
+   "os": 0.2
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "gamma": [
+    0.5,
+    0.65,
+    0.8
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 7663,
+   "SENSEX": 7726
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0181",
+  "kind": "indicator",
+  "title": "Double Stochastic",
+  "url": "https://www.luxalgo.com/library/indicator/double-stochastic/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the double stochastic turns up from a trough at or below 20",
+   "entry_short": "turns down from a crest at or above 80",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Double Stochastic (Bressert two-pass; first length 10, EMA 3; second length 10, EMA 3; 80 / 20) on tf bars: a trough at or below 20 (the line turns up after falling) -> CE; a crest at or above 80 (turns down after rising) -> PE. Index exit: the opposite turn.",
+  "params": {
+   "tf": 5,
+   "n1": 10,
+   "s1": 3,
+   "n2": 10,
+   "s2": 3,
+   "ob": 80,
+   "os": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "n1": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 12199,
+   "SENSEX": 12166
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0182",
+  "kind": "indicator",
+  "title": "Stochastic Pop",
+  "url": "https://www.luxalgo.com/library/indicator/stochastic-pop/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "%K crosses above 80 with ADX < 20 and price above the higher-timeframe EMA 20",
+   "entry_short": "%K crosses below 20 with ADX < 20 below the EMA",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "%K hooks back through its threshold"
+  },
+  "rule_as_coded": "Stochastic Pop (%K 14, smoothing 1; 80 / 20; ADX 14 under 20; higher-timeframe EMA 20 on weekly closes) on tf bars: %K crossing above 80 while ADX < 20 and the close is above the weekly EMA -> CE (Bullish Pop); %K crossing below 20 with ADX < 20 and the close below the weekly EMA -> PE (Bearish Drop). The weekly EMA uses completed weeks only (htf 0 switches the filter off). Index exit: %K hooking back through its threshold (CE: back below 80; PE: back above 20).",
+  "params": {
+   "tf": 5,
+   "klen": 14,
+   "ksm": 1,
+   "ub": 80,
+   "lb": 20,
+   "adx_len": 14,
+   "adx_max": 20,
+   "htf": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "klen": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC; weekly EMA from daily closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1785,
+   "SENSEX": 1759
+  },
+  "notes": "the HTF EMA uses completed weeks only (the page's developing weekly bar is not read)"
+ },
+ {
+  "id": "L0183",
+  "kind": "indicator",
+  "title": "Stochastic RSI",
+  "url": "https://www.luxalgo.com/library/indicator/stochastic-rsi/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "%K crosses above %D from oversold (%D < 20)",
+   "entry_short": "%K crosses below %D from overbought (%D > 80)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Stochastic RSI (RSI 14; stochastic 14; %K 3; %D 3; 80 / 20) on tf bars: %K crossing above %D with %D under 20 (the standard long trigger, from oversold) -> CE; %K crossing below %D with %D above 80 -> PE. Index exit: the opposite signal. (L0195 Oscillator of Oscillator, RSI 14 / 14 / 3 / 3 by default, is merged here.)",
+  "params": {
+   "tf": 5,
+   "rsi": 14,
+   "stoch": 14,
+   "k": 3,
+   "d": 3,
+   "ob": 80,
+   "os": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "rsi": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "RSI of closes",
+  "priced": true,
+  "r219": {
+   "id": "S055",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -126153 over 1363 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 8641,
+   "SENSEX": 8608
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0184",
+  "kind": "indicator",
+  "title": "Fisher Transform",
+  "url": "https://www.luxalgo.com/library/indicator/fisher-transform/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Fisher crosses above its trigger from below -1.5",
+   "entry_short": "crosses below from above +1.5",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Fisher Transform (Ehlers; length 9 on hl2) on tf bars; the trigger is Fisher one bar back. Fisher crossing above the trigger with the trigger below -1.5 -> CE (a sharp turn out of a stretched low); crossing below with the trigger above +1.5 -> PE. Index exit: the opposite signal.",
+  "params": {
+   "tf": 5,
+   "len": 9,
+   "lvl": 1.5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    5,
+    9,
+    18
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "hl2",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 6442,
+   "SENSEX": 6430
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0185",
+  "kind": "indicator",
+  "title": "Swing Index",
+  "url": "https://www.luxalgo.com/library/indicator/swing-index/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Validated New High: a fresh 20-bar high with a strong swing index (> 50)",
+   "entry_short": "the new-low mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "breakout lookback default not in the digest",
+  "not_priced_why": "over the 3,000-variant cap; breakout lookback default not in the digest"
+ },
+ {
+  "id": "L0186",
+  "kind": "indicator",
+  "title": "Price Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/price-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the price oscillator (EMA 12 - EMA 26) crosses above zero",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": {
+   "id": "S034",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -63668 over 893 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": "an EMA 12 / 26 crossover",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0187",
+  "kind": "indicator",
+  "title": "Accelerator Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/accelerator-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "AC: two rising columns above zero, or three below zero",
+   "entry_short": "the mirrored sell rules",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Accelerator Oscillator (Bill Williams; AC = AO(5/34 on hl2) - SMA5(AO), fixed) on tf bars: Williams' buy - two consecutive rising columns with AC above zero, or three with AC below zero -> CE (when it first holds); the sell mirrors both rules -> PE. Index exit: the opposite signal.",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "hl2",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 14294,
+   "SENSEX": 14284
+  },
+  "notes": "fixed 5 / 34 / 5 arithmetic: grid is tf only"
+ },
+ {
+  "id": "L0188",
+  "kind": "indicator",
+  "title": "Inertial Stochastic",
+  "url": "https://www.luxalgo.com/library/indicator/inertial-stochastic/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "inertial stochastic K/D cross above 50",
+   "entry_short": "below 50",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "no numeric defaults",
+  "not_priced_why": "over the 3,000-variant cap; no numeric defaults"
+ },
+ {
+  "id": "L0189",
+  "kind": "indicator",
+  "title": "True Strength Index",
+  "url": "https://www.luxalgo.com/library/indicator/true-strength-index/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "TSI crosses above its signal while above zero",
+   "entry_short": "below its signal while below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "True Strength Index (long 25, short 13, signal 13) on tf bars: TSI = 100 x EMA13(EMA25(change)) / EMA13(EMA25(|change|)). TSI crossing above its signal while above zero -> CE; crossing below while below zero -> PE (the crosses that agree with the zero-line side). Index exit: the opposite signal.",
+  "params": {
+   "tf": 5,
+   "long": 25,
+   "short": 13,
+   "signal": 13
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "long": [
+    13,
+    25,
+    50
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1797,
+   "SENSEX": 1756
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0190",
+  "kind": "indicator",
+  "title": "SMI Ergodic",
+  "url": "https://www.luxalgo.com/library/indicator/smi-ergodic/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "SMI crosses above its signal (20, 5, 5)",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "SMI Ergodic (long 20, short 5, signal 5) on tf bars: SMI = the double-smoothed momentum index (TSI 20 / 5), signal = EMA5 of it. SMI crossing above its signal -> CE, below -> PE. Index exit: the opposite cross. (L0170 Ergodic Oscillator, the same 20 / 5 / 5 construction, is merged here.)",
+  "params": {
+   "tf": 5,
+   "long": 20,
+   "short": 5,
+   "signal": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "long": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 11354,
+   "SENSEX": 11258
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0191",
+  "kind": "indicator",
+  "title": "Dynamic Momentum Index",
+  "url": "https://www.luxalgo.com/library/indicator/dynamic-momentum-index/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the dynamic momentum index leaves 30 upward",
+   "entry_short": "leaves 70 downward",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0192",
+  "kind": "indicator",
+  "title": "Balance of Power",
+  "url": "https://www.luxalgo.com/library/indicator/balance-of-power/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "smoothed BOP crosses above zero",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "smoothing is off by default",
+  "not_priced_why": "over the 3,000-variant cap; smoothing is off by default"
+ },
+ {
+  "id": "L0193",
+  "kind": "indicator",
+  "title": "Chande Forecast Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/chande-forecast-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "CFO crosses above zero (close above its regression forecast)",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0194",
+  "kind": "indicator",
+  "title": "DSS Bressert",
+  "url": "https://www.luxalgo.com/library/indicator/dss-bressert/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "DSS hooks up from below 20",
+   "entry_short": "hooks down from above 80",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "DSS Bressert (stochastic 13, second pass 13, EMA smoothing 8; 80 / 20) on tf bars: the bullish hook - DSS turns back up from below 20 (the previous bar was a trough under 20) -> CE; the bearish hook from above 80 -> PE. Index exit: the opposite hook.",
+  "params": {
+   "tf": 5,
+   "n1": 13,
+   "n2": 13,
+   "sm": 8,
+   "ob": 80,
+   "os": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "n1": [
+    7,
+    13,
+    26
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 5793,
+   "SENSEX": 5756
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0195",
+  "kind": "indicator",
+  "title": "Oscillator of Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/oscillator-of-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0183",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "stochastic of RSI 14 / 14 / 3 / 3 = L0183",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0196",
+  "kind": "indicator",
+  "title": "Connors RSI",
+  "url": "https://www.luxalgo.com/library/indicator/connors-rsi/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "CRSI drops below 10",
+   "entry_short": "CRSI rises above 90",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "crossing back out of the extreme band"
+  },
+  "rule_as_coded": "Connors RSI (RSI 3; streak RSI 2; percent rank 100; 90 / 10) on tf bars: CRSI = mean of RSI3(close), RSI2(the up / down close streak) and the percent rank of the one-bar change over 100 bars. CRSI dropping below 10 -> CE (the mean-reversion long), rising above 90 -> PE. Index exit: the crossing back out of the extreme band (CE: CRSI back above 10; PE: back below 90), the snap-back the trade was for.",
+  "params": {
+   "tf": 5,
+   "rsi": 3,
+   "streak": 2,
+   "rank": 100,
+   "ob": 90,
+   "os": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "rank": [
+    50,
+    100,
+    200
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2553,
+   "SENSEX": 2583
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0197",
+  "kind": "indicator",
+  "title": "Elder Impulse System",
+  "url": "https://www.luxalgo.com/library/indicator/elder-impulse-system/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the bar turns green (EMA 13 and MACD histogram both rising)",
+   "entry_short": "turns red",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "green degrading to neutral"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "the page: a continuation prompt that still needs its own entry trigger",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0198",
+  "kind": "indicator",
+  "title": "TRIX",
+  "url": "https://www.luxalgo.com/library/indicator/trix/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "TRIX crosses above its signal while above zero",
+   "entry_short": "below its signal while below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "TRIX (length 18; signal 9) on tf bars: TRIX = 100 x the one-bar change of a triple EMA18 of the close, signal = EMA9 of TRIX. TRIX crossing above its signal while above zero -> CE; below its signal while below zero -> PE (the crosses that agree with the zero-line side). Index exit: the opposite signal.",
+  "params": {
+   "tf": 5,
+   "len": 18,
+   "signal": 9
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    9,
+    18,
+    36
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 787,
+   "SENSEX": 802
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0199",
+  "kind": "indicator",
+  "title": "Elegant Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/elegant-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the elegant oscillator crosses above zero / fades from the rail",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0200",
+  "kind": "indicator",
+  "title": "Williams %R",
+  "url": "https://www.luxalgo.com/library/indicator/williams-percent-r/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "%R crosses up through -80",
+   "entry_short": "%R crosses down through -20",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Williams %R (14; -20 / -80) on tf bars: the hook back out of a zone - %R crossing up through -80 -> CE, down through -20 -> PE (= R220 S057 without its ADX filter). Index exit: the opposite hook.",
+  "params": {
+   "tf": 5,
+   "len": 14,
+   "ob": -20,
+   "os": -80
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S057",
+   "match": "same",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs 26340 over 1214 trades)"
+  },
+  "status": "already_tested_r220",
+  "index_entries": {
+   "NIFTY": 10501,
+   "SENSEX": 10459
+  },
+  "notes": "same entry rule as R220 S057 (no ADX filter); equality tested at tf 5"
+ },
+ {
+  "id": "L0201",
+  "kind": "indicator",
+  "title": "PPO",
+  "url": "https://www.luxalgo.com/library/indicator/ppo/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0157",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "the PPO / signal cross at 12 / 26 / 9 is the MACD cross scaled by the slow EMA",
+  "priced": false,
+  "r219": {
+   "id": "S045",
+   "match": "same",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 15007 over 608 trades)"
+  },
+  "status": "already_tested_r220",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0202",
+  "kind": "indicator",
+  "title": "Elder Ray",
+  "url": "https://www.luxalgo.com/library/indicator/elder-ray/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "EMA 13 rising and Bear Power negative but rising",
+   "entry_short": "EMA falling and Bull Power positive but falling",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Elder Ray (EMA 13) on tf bars, trend-gated as Elder meant: with the EMA rising (above its previous value), Bear Power (low - EMA) negative but rising -> CE (the classic buy setup, when it first holds); with the EMA falling, Bull Power (high - EMA) positive but falling -> PE. Index exit: the opposite signal.",
+  "params": {
+   "tf": 5,
+   "len": 13
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    7,
+    13,
+    26
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 10986,
+   "SENSEX": 10816
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0203",
+  "kind": "indicator",
+  "title": "Ultimate Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/ultimate-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish divergence from the oversold zone (first UO trough < 30), then UO clears the high between its troughs",
+   "entry_short": "the bearish mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Ultimate Oscillator (7 / 14 / 28, weights 4 / 2 / 1; 70 / 30) on tf bars, Williams' original signal: a confirmed price swing low (pivots 5 each side, fixed: the page gives none) below the previous one (within 60 bars) while UO at it is higher, the first UO trough under 30 - then UO clearing the highest UO between the two troughs (within 30 bars of the confirmation; cancelled by a close under the second low) -> CE. Bearish mirrored (first peak above 70, UO falling under the lowest UO between the peaks) -> PE. Index exit: the opposite signal.",
+  "params": {
+   "tf": 5,
+   "fast": 7,
+   "mid": 14,
+   "slow": 28,
+   "ob": 70,
+   "os": 30,
+   "pivot": 5,
+   "maxgap": 60,
+   "arm": 30
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "pivot": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 179,
+   "SENSEX": 210
+  },
+  "notes": "pivot length 5 and a 30-bar arming window fixed (not on the page)"
+ },
+ {
+  "id": "L0204",
+  "kind": "indicator",
+  "title": "Psychological Line",
+  "url": "https://www.luxalgo.com/library/indicator/psychological-line/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "PSY recovers up through 25",
+   "entry_short": "PSY steps back below 75",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Psychological Line (12 bars; 75 / 25) on tf bars: PSY = % of the last 12 closes above the previous close. The step back is the trigger: PSY recovering up through 25 -> CE, stepping back below 75 -> PE. Index exit: the opposite signal.",
+  "params": {
+   "tf": 5,
+   "len": 12,
+   "ob": 75,
+   "os": 25
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    6,
+    12,
+    25
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3103,
+   "SENSEX": 3151
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0205",
+  "kind": "indicator",
+  "title": "Firefly Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/firefly-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the firefly oscillator fades back up through 20 / crosses 50",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0206",
+  "kind": "indicator",
+  "title": "Awesome Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/awesome-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "AO crosses above zero",
+   "entry_short": "AO crosses below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Awesome Oscillator (SMA5 - SMA34 of hl2, fixed) on tf bars: the zero-line cross (the signal its alerts track): AO turning positive -> CE, negative -> PE. Index exit: the opposite cross.",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "hl2",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3034,
+   "SENSEX": 3093
+  },
+  "notes": "fixed 5 / 34; saucer and twin peaks not used (the zero cross is the alerted signal)"
+ },
+ {
+  "id": "L0207",
+  "kind": "indicator",
+  "title": "Embedded Readings",
+  "url": "https://www.luxalgo.com/library/indicator/embedded-readings/",
+  "family": "Momentum & Oscillators",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "flags embedded extremes as trend strength; explicitly not an entry",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0208",
+  "kind": "indicator",
+  "title": "Chande Momentum Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/chande-momentum-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "OB / OS is 'context decides'; the zero line is a filter for other signals",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": ""
+ },
+ {
+  "id": "L0209",
+  "kind": "indicator",
+  "title": "Commodity Channel Index",
+  "url": "https://www.luxalgo.com/library/indicator/commodity-channel-index/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "CCI crosses above +100 (Lambert: join the strength)",
+   "entry_short": "CCI crosses below -100",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "CCI back inside the level"
+  },
+  "rule_as_coded": "Commodity Channel Index (20; hlc3; +/-100) on tf bars, Lambert's join-the-strength reading: CCI crossing above +100 -> CE, below -100 -> PE (= R220 S058). Index exit (the page's): CCI dropping back below +100 (CE) / rising back above -100 (PE).",
+  "params": {
+   "tf": 5,
+   "len": 20,
+   "lv": 100
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "len": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S058",
+   "match": "same",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -132564 over 1339 trades)"
+  },
+  "status": "already_tested_r220",
+  "index_entries": {
+   "NIFTY": 6744,
+   "SENSEX": 6728
+  },
+  "notes": "same entry rule as R220 S058; equality tested at tf 5"
+ },
+ {
+  "id": "L0210",
+  "kind": "indicator",
+  "title": "Know Sure Thing",
+  "url": "https://www.luxalgo.com/library/indicator/know-sure-thing/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "KST crosses above its signal",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Know Sure Thing (ROC 10 / 15 / 20 / 30, SMA 10 / 10 / 10 / 15, weights 1-4; signal SMA 9) on tf bars: KST crossing above its signal -> CE (the primary bullish trigger), below -> PE. Index exit: the opposite cross.",
+  "params": {
+   "tf": 5,
+   "roc": [
+    10,
+    15,
+    20,
+    30
+   ],
+   "sma": [
+    10,
+    10,
+    10,
+    15
+   ],
+   "signal": 9
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "signal": [
+    5,
+    9,
+    18
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 4046,
+   "SENSEX": 3950
+  },
+  "notes": ""
+ },
+ {
+  "id": "L0211",
+  "kind": "indicator",
+  "title": "Coppock Curve",
+  "url": "https://www.luxalgo.com/library/indicator/coppock-curve/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the Coppock curve turns up from below zero",
+   "entry_short": "turns down from above zero (not in the original)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "monthly in its original definition",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0212",
+  "kind": "indicator",
+  "title": "Premier Stochastic",
+  "url": "https://www.luxalgo.com/library/indicator/premier-stochastic/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "premier stochastic crosses above +0.2",
+   "entry_short": "below -0.2",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": "exit from +/-0.9"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "the page: 'neither crossing is a standalone entry'",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0213",
+  "kind": "indicator",
+  "title": "Qstick",
+  "url": "https://www.luxalgo.com/library/indicator/qstick/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Qstick crosses above zero",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index bar bodies",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0214",
+  "kind": "indicator",
+  "title": "Detrended Price Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/detrended-price-oscillator/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "DPO crosses above zero",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes (non-centred DPO)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0215",
+  "kind": "indicator",
+  "title": "Relative Vigor Index",
+  "url": "https://www.luxalgo.com/library/indicator/relative-vigor-index/",
+  "family": "Momentum & Oscillators",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "RVGI crosses above its signal",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart-agnostic)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index bar bodies and ranges",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ }
+]

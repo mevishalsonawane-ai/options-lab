@@ -1,0 +1,6606 @@
+[
+ {
+  "id": "C0024",
+  "kind": "concept",
+  "title": "All-time & 52-week Extremes",
+  "url": "https://www.luxalgo.com/library/concept/all-time-and-52-week-extremes/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0668",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0668 (all-time-high-ath-levels)",
+  "priced": false,
+  "not_priced_why": "merged into L0668",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0668 all-time-high-ath-levels, L0676 ath-atl-tracker, L0684 52-week-high-low"
+ },
+ {
+  "id": "C0034",
+  "kind": "concept",
+  "title": "ARIMA Forecasts",
+  "url": "https://www.luxalgo.com/library/concept/arima-forecasts/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0734",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0734 (arima-forecasts)",
+  "priced": false,
+  "not_priced_why": "merged into L0734",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0734 arima-forecasts"
+ },
+ {
+  "id": "C0047",
+  "kind": "concept",
+  "title": "Autocorrelation",
+  "url": "https://www.luxalgo.com/library/concept/autocorrelation/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0720",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0720 (autocorrelation)",
+  "priced": false,
+  "not_priced_why": "merged into L0720",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0720 autocorrelation"
+ },
+ {
+  "id": "C0061",
+  "kind": "concept",
+  "title": "Bayesian Classifiers",
+  "url": "https://www.luxalgo.com/library/concept/bayesian-classifiers/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "definition / method; no chart implementation and no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "C0092",
+  "kind": "concept",
+  "title": "Camarilla",
+  "url": "https://www.luxalgo.com/library/concept/camarilla/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0672",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0672 (camarilla)",
+  "priced": false,
+  "not_priced_why": "merged into L0672",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0672 camarilla"
+ },
+ {
+  "id": "C0100",
+  "kind": "concept",
+  "title": "Central Pivot Range",
+  "url": "https://www.luxalgo.com/library/concept/central-pivot-range/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0670",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0670 (central-pivot-range)",
+  "priced": false,
+  "not_priced_why": "merged into L0670",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0670 central-pivot-range"
+ },
+ {
+  "id": "C0110",
+  "kind": "concept",
+  "title": "Change-point Detection",
+  "url": "https://www.luxalgo.com/library/concept/change-point-detection/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0694",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0694 (change-point-detection-cusum)",
+  "priced": false,
+  "not_priced_why": "merged into L0694",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0694 change-point-detection-cusum"
+ },
+ {
+  "id": "C0120",
+  "kind": "concept",
+  "title": "Cointegration",
+  "url": "https://www.luxalgo.com/library/concept/cointegration/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0726",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0726 (cointegration)",
+  "priced": false,
+  "not_priced_why": "merged into L0726",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0726 cointegration"
+ },
+ {
+  "id": "C0136",
+  "kind": "concept",
+  "title": "Correlation",
+  "url": "https://www.luxalgo.com/library/concept/correlation/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0711",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0711 (correlation-clusters)",
+  "priced": false,
+  "not_priced_why": "merged into L0711",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0711 correlation-clusters, L0716 historical-correlation, L0704 sector-correlation-matrix, L0834 arbitrage-detector, L0843 arbitrage-matrix, L0739 the-echo-forecast, L0697 correlated-sine-oscillator, L0799 intermarket-swing-projection, L0733 correlation-coefficient"
+ },
+ {
+  "id": "C0151",
+  "kind": "concept",
+  "title": "Curve Position",
+  "url": "https://www.luxalgo.com/library/concept/curve-position/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0683",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0683 (curve-position)",
+  "priced": false,
+  "not_priced_why": "merged into L0683",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0683 curve-position"
+ },
+ {
+  "id": "C0162",
+  "kind": "concept",
+  "title": "Decision Trees",
+  "url": "https://www.luxalgo.com/library/concept/decision-trees/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0745",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0745 (decision-trees)",
+  "priced": false,
+  "not_priced_why": "merged into L0745",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0745 decision-trees"
+ },
+ {
+  "id": "C0163",
+  "kind": "concept",
+  "title": "Decycler",
+  "url": "https://www.luxalgo.com/library/concept/decycler/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0732",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0732 (decycler)",
+  "priced": false,
+  "not_priced_why": "merged into L0732",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0732 decycler"
+ },
+ {
+  "id": "C0174",
+  "kind": "concept",
+  "title": "DiNapoli Levels",
+  "url": "https://www.luxalgo.com/library/concept/dinapoli-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0678",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0678 (dinapoli-levels)",
+  "priced": false,
+  "not_priced_why": "merged into L0678",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0678 dinapoli-levels"
+ },
+ {
+  "id": "C0179",
+  "kind": "concept",
+  "title": "Distribution Moments",
+  "url": "https://www.luxalgo.com/library/concept/distribution-moments/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0731",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0731 (distribution-moments)",
+  "priced": false,
+  "not_priced_why": "merged into L0731",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0731 distribution-moments"
+ },
+ {
+  "id": "C0180",
+  "kind": "concept",
+  "title": "Distribution-of-returns Profiling",
+  "url": "https://www.luxalgo.com/library/concept/distribution-of-returns-profiling/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0693",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0693 (probability-grid)",
+  "priced": false,
+  "not_priced_why": "merged into L0693",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0693 probability-grid, L0692 consecutive-candle-streak-analysis, L0237 atr-exceedance-probability-model, L0723 visible-range-mean-deviation-histogram, L0773 day-of-week-price-distribution"
+ },
+ {
+  "id": "C0185",
+  "kind": "concept",
+  "title": "Dominant Cycle Measurement",
+  "url": "https://www.luxalgo.com/library/concept/dominant-cycle-measurement/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0707",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0707 (normalized-resonator)",
+  "priced": false,
+  "not_priced_why": "merged into L0707",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0707 normalized-resonator, L0696 adaptive-harmonic-forecast, L0706 variable-sine-wave-fit"
+ },
+ {
+  "id": "C0200",
+  "kind": "concept",
+  "title": "Dynamic Time Warping Similarity",
+  "url": "https://www.luxalgo.com/library/concept/dynamic-time-warping-similarity/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0737",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0737 (dynamic-time-warping-similarity)",
+  "priced": false,
+  "not_priced_why": "merged into L0737",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0737 dynamic-time-warping-similarity"
+ },
+ {
+  "id": "C0203",
+  "kind": "concept",
+  "title": "Ehlers Bandpass Filter",
+  "url": "https://www.luxalgo.com/library/concept/ehlers-bandpass-filter/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0707",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0707 (normalized-resonator)",
+  "priced": false,
+  "not_priced_why": "merged into L0707",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0707 normalized-resonator, L0062 swiss-army-knife-filter"
+ },
+ {
+  "id": "C0218",
+  "kind": "concept",
+  "title": "Ensemble Voting of Signals",
+  "url": "https://www.luxalgo.com/library/concept/ensemble-voting-of-signals/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0750",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0750 (ensemble-voting-of-signals)",
+  "priced": false,
+  "not_priced_why": "merged into L0750",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0750 ensemble-voting-of-signals"
+ },
+ {
+  "id": "C0219",
+  "kind": "concept",
+  "title": "Entropy Measures",
+  "url": "https://www.luxalgo.com/library/concept/entropy-measures/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0690",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0690 (precision-market-entropy-heatmap)",
+  "priced": false,
+  "not_priced_why": "merged into L0690",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0690 precision-market-entropy-heatmap"
+ },
+ {
+  "id": "C0222",
+  "kind": "concept",
+  "title": "Equal-weight vs Cap-weight Ratio",
+  "url": "https://www.luxalgo.com/library/concept/equal-weight-vs-cap-weight-ratio/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "second symbol"
+  ],
+  "testable": "no",
+  "testable_why": "equal-weight and cap-weight index pair",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "needs data we do not have",
+  "index_entries": null
+ },
+ {
+  "id": "C0226",
+  "kind": "concept",
+  "title": "Even-better Sinewave",
+  "url": "https://www.luxalgo.com/library/concept/even-better-sinewave/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0718",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0718 (even-better-sinewave)",
+  "priced": false,
+  "not_priced_why": "merged into L0718",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0718 even-better-sinewave"
+ },
+ {
+  "id": "C0237",
+  "kind": "concept",
+  "title": "Expected Move",
+  "url": "https://www.luxalgo.com/library/concept/expected-move/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "definition / method; no chart implementation and no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "C0242",
+  "kind": "concept",
+  "title": "Fan Principle",
+  "url": "https://www.luxalgo.com/library/concept/fan-principle/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0722",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0722 (linear-regression-fan)",
+  "priced": false,
+  "not_priced_why": "merged into L0722",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0722 linear-regression-fan"
+ },
+ {
+  "id": "C0244",
+  "kind": "concept",
+  "title": "FFT/spectral Analysis",
+  "url": "https://www.luxalgo.com/library/concept/fft-spectral-analysis/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0696",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0696 (adaptive-harmonic-forecast)",
+  "priced": false,
+  "not_priced_why": "merged into L0696",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0696 adaptive-harmonic-forecast"
+ },
+ {
+  "id": "C0245",
+  "kind": "concept",
+  "title": "Fib Clusters",
+  "url": "https://www.luxalgo.com/library/concept/fib-clusters/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0659",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0659 (fibonacci-confluence-toolkit)",
+  "priced": false,
+  "not_priced_why": "merged into L0659",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0659 fibonacci-confluence-toolkit"
+ },
+ {
+  "id": "C0246",
+  "kind": "concept",
+  "title": "Fib Extension",
+  "url": "https://www.luxalgo.com/library/concept/fib-extension/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0657",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0657 (fibonacci-toolkit)",
+  "priced": false,
+  "not_priced_why": "merged into L0657",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0657 fibonacci-toolkit, L0660 fibonacci-grid, L0759 9-30-am-15m-fib-breakout"
+ },
+ {
+  "id": "C0247",
+  "kind": "concept",
+  "title": "Fib Geometry Tools",
+  "url": "https://www.luxalgo.com/library/concept/fib-geometry-tools/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0657",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0657 (fibonacci-toolkit)",
+  "priced": false,
+  "not_priced_why": "merged into L0657",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0657 fibonacci-toolkit, L0067 d-shape-breakout-signals"
+ },
+ {
+  "id": "C0248",
+  "kind": "concept",
+  "title": "Fib Projection",
+  "url": "https://www.luxalgo.com/library/concept/fib-projection/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0680",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0680 (fibonacci-progression-with-breaks)",
+  "priced": false,
+  "not_priced_why": "merged into L0680",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0680 fibonacci-progression-with-breaks"
+ },
+ {
+  "id": "C0249",
+  "kind": "concept",
+  "title": "Fib Retracement",
+  "url": "https://www.luxalgo.com/library/concept/fib-retracement/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0657",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0657 (fibonacci-toolkit)",
+  "priced": false,
+  "not_priced_why": "merged into L0657",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0657 fibonacci-toolkit, L0660 fibonacci-grid, L0647 dtfx-algo-zones, L0659 fibonacci-confluence-toolkit, L0827 fibonacci-trailing-stop, L0658 fibonacci-ranges-real-time, L0390 mss-sweep-fib-retrace, L0392 market-structure-fibonacci-zones-rr, L0445 ms-fib-quarters"
+ },
+ {
+  "id": "C0250",
+  "kind": "concept",
+  "title": "Fib Time Tools",
+  "url": "https://www.luxalgo.com/library/concept/fib-time-tools/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0657",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0657 (fibonacci-toolkit)",
+  "priced": false,
+  "not_priced_why": "merged into L0657",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0657 fibonacci-toolkit"
+ },
+ {
+  "id": "C0253",
+  "kind": "concept",
+  "title": "Fibonacci Pivots",
+  "url": "https://www.luxalgo.com/library/concept/fibonacci-pivots/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0661",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0661 (fibonacci-pivots)",
+  "priced": false,
+  "not_priced_why": "merged into L0661",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0661 fibonacci-pivots"
+ },
+ {
+  "id": "C0261",
+  "kind": "concept",
+  "title": "Floor Pivots",
+  "url": "https://www.luxalgo.com/library/concept/floor-pivots/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0673",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0673 (floor-pivots)",
+  "priced": false,
+  "not_priced_why": "merged into L0673",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0673 floor-pivots"
+ },
+ {
+  "id": "C0277",
+  "kind": "concept",
+  "title": "Gann Square of 9",
+  "url": "https://www.luxalgo.com/library/concept/gann-square-of-9/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0651",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0651 (gann-square-of-9-vibration-levels)",
+  "priced": false,
+  "not_priced_why": "merged into L0651",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0651 gann-square-of-9-vibration-levels"
+ },
+ {
+  "id": "C0278",
+  "kind": "concept",
+  "title": "Gann Square-of-9 Levels",
+  "url": "https://www.luxalgo.com/library/concept/gann-square-of-9-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0651",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0651 (gann-square-of-9-vibration-levels)",
+  "priced": false,
+  "not_priced_why": "merged into L0651",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0651 gann-square-of-9-vibration-levels"
+ },
+ {
+  "id": "C0290",
+  "kind": "concept",
+  "title": "Gaussian Mixture Models",
+  "url": "https://www.luxalgo.com/library/concept/gaussian-mixture-models/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0748",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0748 (gaussian-mixture-models)",
+  "priced": false,
+  "not_priced_why": "merged into L0748",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0748 gaussian-mixture-models"
+ },
+ {
+  "id": "C0291",
+  "kind": "concept",
+  "title": "Gaussian Process Regression",
+  "url": "https://www.luxalgo.com/library/concept/gaussian-process-regression/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0744",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0744 (machine-learning-gaussian-process-regression)",
+  "priced": false,
+  "not_priced_why": "merged into L0744",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0744 machine-learning-gaussian-process-regression, L0752 machine-learning-anchored-gaussian-process-regression"
+ },
+ {
+  "id": "C0292",
+  "kind": "concept",
+  "title": "Geometric MA",
+  "url": "https://www.luxalgo.com/library/concept/geometric-ma/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "definition / method; no chart implementation and no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "C0294",
+  "kind": "concept",
+  "title": "Golden Pocket",
+  "url": "https://www.luxalgo.com/library/concept/golden-pocket/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0654",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0654 (golden-pocket)",
+  "priced": false,
+  "not_priced_why": "merged into L0654",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0654 golden-pocket"
+ },
+ {
+  "id": "C0295",
+  "kind": "concept",
+  "title": "Gradient Boosting",
+  "url": "https://www.luxalgo.com/library/concept/gradient-boosting/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0749",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0749 (gradient-boosting)",
+  "priced": false,
+  "not_priced_why": "merged into L0749",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0749 gradient-boosting"
+ },
+ {
+  "id": "C0309",
+  "kind": "concept",
+  "title": "Hidden Markov / Markov-switching Regimes",
+  "url": "https://www.luxalgo.com/library/concept/hidden-markov-markov-switching-regimes/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "definition / method; no chart implementation and no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "C0315",
+  "kind": "concept",
+  "title": "Hilbert Transform",
+  "url": "https://www.luxalgo.com/library/concept/hilbert-transform/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0728",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0728 (hilbert-transform)",
+  "priced": false,
+  "not_priced_why": "merged into L0728",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0728 hilbert-transform"
+ },
+ {
+  "id": "C0321",
+  "kind": "concept",
+  "title": "Hurst Exponent",
+  "url": "https://www.luxalgo.com/library/concept/hurst-exponent/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0719",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0719 (hurst-exponent)",
+  "priced": false,
+  "not_priced_why": "merged into L0719",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0719 hurst-exponent"
+ },
+ {
+  "id": "C0357",
+  "kind": "concept",
+  "title": "K-means Regime Clustering",
+  "url": "https://www.luxalgo.com/library/concept/k-means-regime-clustering/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0711",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0711 (correlation-clusters)",
+  "priced": false,
+  "not_priced_why": "merged into L0711",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0711 correlation-clusters, L0743 ai-channels-clustering, L0002 supertrend-ai-clustering, L0036 ai-supertrend-clustering-oscillator, L0023 machine-learning-moving-average, L0059 machine-learning-trendlines-cluster"
+ },
+ {
+  "id": "C0359",
+  "kind": "concept",
+  "title": "Kalman Filter",
+  "url": "https://www.luxalgo.com/library/concept/kalman-filter/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0699",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0699 (kalman-filter)",
+  "priced": false,
+  "not_priced_why": "merged into L0699",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0699 kalman-filter"
+ },
+ {
+  "id": "C0364",
+  "kind": "concept",
+  "title": "Kernel Density Estimation",
+  "url": "https://www.luxalgo.com/library/concept/kernel-density-estimation/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0740",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0740 (kde-value-clouds)",
+  "priced": false,
+  "not_priced_why": "merged into L0740",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0740 kde-value-clouds, L0327 gaussian-volume-profile"
+ },
+ {
+  "id": "C0365",
+  "kind": "concept",
+  "title": "Kernel Regression",
+  "url": "https://www.luxalgo.com/library/concept/kernel-regression/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0738",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0738 (nadaraya-watson-smoothers)",
+  "priced": false,
+  "not_priced_why": "merged into L0738",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0738 nadaraya-watson-smoothers, L0735 nadaraya-watson-envelope, L0744 machine-learning-gaussian-process-regression, L0752 machine-learning-anchored-gaussian-process-regression"
+ },
+ {
+  "id": "C0370",
+  "kind": "concept",
+  "title": "kNN Analog Forecasting",
+  "url": "https://www.luxalgo.com/library/concept/knn-analog-forecasting/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0739",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0739 (the-echo-forecast)",
+  "priced": false,
+  "not_priced_why": "merged into L0739",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0739 the-echo-forecast, L0742 historical-price-projection, L0736 knn-market-architecture, L0841 indicator-configuration-forecasting, L0005 knn-supertrend-horizon, L0826 neighboring-trailing-stop, L0140 macd-based-price-forecasting"
+ },
+ {
+  "id": "C0374",
+  "kind": "concept",
+  "title": "Lead-lag Detection",
+  "url": "https://www.luxalgo.com/library/concept/lead-lag-detection/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0725",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0725 (lead-lag-detection)",
+  "priced": false,
+  "not_priced_why": "merged into L0725",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0725 lead-lag-detection"
+ },
+ {
+  "id": "C0376",
+  "kind": "concept",
+  "title": "Level Clustering Algorithms",
+  "url": "https://www.luxalgo.com/library/concept/level-clustering-algorithms/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0656",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0656 (support-resistance-classification)",
+  "priced": false,
+  "not_priced_why": "merged into L0656",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0656 support-resistance-classification, L0414 pivot-point-profile, L0297 clusters-volume-profile, L0669 rolling-liquidity-clusters-channel, L0675 support-resistance-classification-vr, L0299 anchored-clusters-volume-profile"
+ },
+ {
+  "id": "C0377",
+  "kind": "concept",
+  "title": "Level Freshness & Decay",
+  "url": "https://www.luxalgo.com/library/concept/level-freshness-and-decay/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0682",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0682 (level-freshness-and-decay)",
+  "priced": false,
+  "not_priced_why": "merged into L0682",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0682 level-freshness-and-decay"
+ },
+ {
+  "id": "C0380",
+  "kind": "concept",
+  "title": "Linear Regression",
+  "url": "https://www.luxalgo.com/library/concept/linear-regression/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0714",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0714 (linear-regression-histogram)",
+  "priced": false,
+  "not_priced_why": "merged into L0714",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0714 linear-regression-histogram, L0722 linear-regression-fan, L0712 periodic-linear-regressions, L0702 rolling-segment, L0075 rolling-trendline, L0708 extrapolated-previous-trend, L0796 bitcoin-power-law, L0695 recursive-least-squares-forecast"
+ },
+ {
+  "id": "C0381",
+  "kind": "concept",
+  "title": "Linear-regression Channel",
+  "url": "https://www.luxalgo.com/library/concept/linear-regression-channel/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0714",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0714 (linear-regression-histogram)",
+  "priced": false,
+  "not_priced_why": "merged into L0714",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0714 linear-regression-histogram, L0712 periodic-linear-regressions, L0324 volume-profile-regression-channel, L0004 volumetric-regression-heatmap, L0089 machine-learning-regression-trend, L0103 linear-regression"
+ },
+ {
+  "id": "C0386",
+  "kind": "concept",
+  "title": "LOESS Smoothing",
+  "url": "https://www.luxalgo.com/library/concept/loess-smoothing/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "definition / method; no chart implementation and no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "C0392",
+  "kind": "concept",
+  "title": "LSTM / Recurrent Networks",
+  "url": "https://www.luxalgo.com/library/concept/lstm-recurrent-networks/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "definition / method; no chart implementation and no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "C0400",
+  "kind": "concept",
+  "title": "Malaysian SnR",
+  "url": "https://www.luxalgo.com/library/concept/malaysian-snr/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0686",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0686 (malaysian-snr)",
+  "priced": false,
+  "not_priced_why": "merged into L0686",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0686 malaysian-snr"
+ },
+ {
+  "id": "C0410",
+  "kind": "concept",
+  "title": "Matrix Profile",
+  "url": "https://www.luxalgo.com/library/concept/matrix-profile/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0747",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0747 (matrix-profile)",
+  "priced": false,
+  "not_priced_why": "merged into L0747",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0747 matrix-profile"
+ },
+ {
+  "id": "C0411",
+  "kind": "concept",
+  "title": "Max Pain",
+  "url": "https://www.luxalgo.com/library/concept/max-pain/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "NIFTY weekly chain OI"
+  ],
+  "testable": "no",
+  "testable_why": "strike-level open interest (the chain)",
+  "priced": false,
+  "r219": {
+   "id": "S096",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 1 of 6 years profitable, 2x net Rs -52,801 over 202 trades)"
+  },
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "needs data we do not have",
+  "index_entries": null
+ },
+ {
+  "id": "C0412",
+  "kind": "concept",
+  "title": "Max Pain Level",
+  "url": "https://www.luxalgo.com/library/concept/max-pain-level/",
+  "family": "Support/Resistance & Levels",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "fade extensions away from max pain into expiry",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "NIFTY weekly chain OI"
+  ],
+  "testable": "no",
+  "testable_why": "strike-level open interest",
+  "priced": false,
+  "r219": {
+   "id": "S096",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 1 of 6 years profitable, 2x net Rs -52,801 over 202 trades)"
+  },
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "needs data we do not have",
+  "index_entries": null
+ },
+ {
+  "id": "C0413",
+  "kind": "concept",
+  "title": "Maximum-entropy Spectrum",
+  "url": "https://www.luxalgo.com/library/concept/maximum-entropy-spectrum/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0724",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0724 (maximum-entropy-spectrum)",
+  "priced": false,
+  "not_priced_why": "merged into L0724",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0724 maximum-entropy-spectrum"
+ },
+ {
+  "id": "C0424",
+  "kind": "concept",
+  "title": "Model Stacking",
+  "url": "https://www.luxalgo.com/library/concept/model-stacking/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0746",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0746 (model-stacking)",
+  "priced": false,
+  "not_priced_why": "merged into L0746",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0746 model-stacking"
+ },
+ {
+  "id": "C0428",
+  "kind": "concept",
+  "title": "Monday Range",
+  "url": "https://www.luxalgo.com/library/concept/monday-range/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0671",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0671 (monday-range)",
+  "priced": false,
+  "not_priced_why": "merged into L0671",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0671 monday-range"
+ },
+ {
+  "id": "C0430",
+  "kind": "concept",
+  "title": "Monte Carlo Price Paths",
+  "url": "https://www.luxalgo.com/library/concept/monte-carlo-price-paths/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0715",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0715 (monte-carlo-shuffled-projection)",
+  "priced": false,
+  "not_priced_why": "merged into L0715",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0715 monte-carlo-shuffled-projection, L0701 monte-carlo-mean-reversion-heatmap, L0698 monte-carlo-expected-move-distribution, L0691 predictive-monte-carlo-engine, L0710 anchored-monte-carlo-shuffled-projection"
+ },
+ {
+  "id": "C0437",
+  "kind": "concept",
+  "title": "Murrey Math Levels",
+  "url": "https://www.luxalgo.com/library/concept/murrey-math-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0662",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0662 (murrey-math-levels)",
+  "priced": false,
+  "not_priced_why": "merged into L0662",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0662 murrey-math-levels"
+ },
+ {
+  "id": "C0443",
+  "kind": "concept",
+  "title": "Neural Networks",
+  "url": "https://www.luxalgo.com/library/concept/neural-networks/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "definition / method; no chart implementation and no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "C0459",
+  "kind": "concept",
+  "title": "Online/incremental Learning",
+  "url": "https://www.luxalgo.com/library/concept/online-incremental-learning/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0695",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0695 (recursive-least-squares-forecast)",
+  "priced": false,
+  "not_priced_why": "merged into L0695",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0695 recursive-least-squares-forecast"
+ },
+ {
+  "id": "C0465",
+  "kind": "concept",
+  "title": "Option Strike Walls",
+  "url": "https://www.luxalgo.com/library/concept/option-strike-walls/",
+  "family": "Support/Resistance & Levels",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "NIFTY weekly chain OI"
+  ],
+  "testable": "no",
+  "testable_why": "option chain open interest by strike",
+  "priced": false,
+  "r219": {
+   "id": "S030",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs 54,526 over 728 trades)"
+  },
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "needs data we do not have",
+  "index_entries": null
+ },
+ {
+  "id": "C0468",
+  "kind": "concept",
+  "title": "Order-statistic Filters",
+  "url": "https://www.luxalgo.com/library/concept/order-statistic-filters/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0705",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0705 (percentile-nearest-rank-using-arrays)",
+  "priced": false,
+  "not_priced_why": "merged into L0705",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0705 percentile-nearest-rank-using-arrays"
+ },
+ {
+  "id": "C0472",
+  "kind": "concept",
+  "title": "Outlier Detection",
+  "url": "https://www.luxalgo.com/library/concept/outlier-detection/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0694",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0694 (change-point-detection-cusum)",
+  "priced": false,
+  "not_priced_why": "merged into L0694",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0694 change-point-detection-cusum"
+ },
+ {
+  "id": "C0475",
+  "kind": "concept",
+  "title": "Overnight & ETH Levels",
+  "url": "https://www.luxalgo.com/library/concept/overnight-and-eth-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0667",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0667 (overnight-and-eth-levels)",
+  "priced": false,
+  "not_priced_why": "merged into L0667",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0667 overnight-and-eth-levels"
+ },
+ {
+  "id": "C0477",
+  "kind": "concept",
+  "title": "Pairs Trading Stack",
+  "url": "https://www.luxalgo.com/library/concept/pairs-trading-stack/",
+  "family": "Statistics",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "second symbol"
+  ],
+  "testable": "no",
+  "testable_why": "two instruments (a spread)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "needs data we do not have",
+  "index_entries": null
+ },
+ {
+  "id": "C0495",
+  "kind": "concept",
+  "title": "Pivot Points",
+  "url": "https://www.luxalgo.com/library/concept/pivot-points/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0677",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0677 (pivot-points-standard)",
+  "priced": false,
+  "not_priced_why": "merged into L0677",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0677 pivot-points-standard, L0663 pivot-points"
+ },
+ {
+  "id": "C0502",
+  "kind": "concept",
+  "title": "Polynomial Regression",
+  "url": "https://www.luxalgo.com/library/concept/polynomial-regression/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0713",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0713 (polynomial-regression-extrapolation)",
+  "priced": false,
+  "not_priced_why": "merged into L0713",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0713 polynomial-regression-extrapolation, L0703 daily-polynomial-regressions, L0689 spline-quantile-regression-channel, L0727 cubic-b-zier-curve-extrapolation"
+ },
+ {
+  "id": "C0515",
+  "kind": "concept",
+  "title": "Prior Period Levels",
+  "url": "https://www.luxalgo.com/library/concept/prior-period-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0649",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0649 (previous-highs-lows)",
+  "priced": false,
+  "not_priced_why": "merged into L0649",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0649 previous-highs-lows, L0833 htf-candle-projections, L0021 breakout-detector-previous-mtf-high-low-levels"
+ },
+ {
+  "id": "C0516",
+  "kind": "concept",
+  "title": "Probability Cones",
+  "url": "https://www.luxalgo.com/library/concept/probability-cones/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0693",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0693 (probability-grid)",
+  "priced": false,
+  "not_priced_why": "merged into L0693",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0693 probability-grid, L0709 3d-opportunity-cone, L0691 predictive-monte-carlo-engine, L0701 monte-carlo-mean-reversion-heatmap, L0698 monte-carlo-expected-move-distribution"
+ },
+ {
+  "id": "C0528",
+  "kind": "concept",
+  "title": "Quantile Regression",
+  "url": "https://www.luxalgo.com/library/concept/quantile-regression/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0689",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0689 (spline-quantile-regression-channel)",
+  "priced": false,
+  "not_priced_why": "merged into L0689",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0689 spline-quantile-regression-channel, L0700 bitcoin-expectile-model"
+ },
+ {
+  "id": "C0535",
+  "kind": "concept",
+  "title": "Random Forest",
+  "url": "https://www.luxalgo.com/library/concept/random-forest/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "definition / method; no chart implementation and no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "C0552",
+  "kind": "concept",
+  "title": "Reinforcement-learning Policies",
+  "url": "https://www.luxalgo.com/library/concept/reinforcement-learning-policies/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "definition / method; no chart implementation and no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "C0561",
+  "kind": "concept",
+  "title": "Resampling Tests",
+  "url": "https://www.luxalgo.com/library/concept/resampling-tests/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0715",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0715 (monte-carlo-shuffled-projection)",
+  "priced": false,
+  "not_priced_why": "merged into L0715",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0715 monte-carlo-shuffled-projection, L0710 anchored-monte-carlo-shuffled-projection"
+ },
+ {
+  "id": "C0562",
+  "kind": "concept",
+  "title": "Resistance Level",
+  "url": "https://www.luxalgo.com/library/concept/resistance-level/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0653",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0653 (candle-body-support-resistance)",
+  "priced": false,
+  "not_priced_why": "merged into L0653",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0653 candle-body-support-resistance"
+ },
+ {
+  "id": "C0574",
+  "kind": "concept",
+  "title": "Role Reversal",
+  "url": "https://www.luxalgo.com/library/concept/role-reversal/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0688",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0688 (role-reversal)",
+  "priced": false,
+  "not_priced_why": "merged into L0688",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0688 role-reversal"
+ },
+ {
+  "id": "C0576",
+  "kind": "concept",
+  "title": "Roofing Filter",
+  "url": "https://www.luxalgo.com/library/concept/roofing-filter/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0717",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0717 (roofing-filter)",
+  "priced": false,
+  "not_priced_why": "merged into L0717",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0717 roofing-filter"
+ },
+ {
+  "id": "C0578",
+  "kind": "concept",
+  "title": "Round Numbers",
+  "url": "https://www.luxalgo.com/library/concept/round-numbers/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0665",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0665 (round-numbers)",
+  "priced": false,
+  "not_priced_why": "merged into L0665",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0665 round-numbers"
+ },
+ {
+  "id": "C0589",
+  "kind": "concept",
+  "title": "S/R Zone",
+  "url": "https://www.luxalgo.com/library/concept/s-r-zone/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0679",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0679 (birdies)",
+  "priced": false,
+  "not_priced_why": "merged into L0679",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0679 birdies, L0664 predictive-channels, L0222 predictive-ranges, L0316 volumetric-toolkit, L0431 wave-consolidation, L0656 support-resistance-classification, L0034 luminance-breakout-engine, L0770 nfp-price-zones, L0289 peak-activity-range, L0414 pivot-point-profile, L0422 range-intelligence-suite, L0741 structural-svm-ranker, L0675 support-resistance-classification-vr, L0653 candle-body-support-resistance, L0642 support-resistance-pro-toolkit, L0756 8am-road-map-zone, L0655 support-resistance-zones-strength-classifier, L0645 support-and-resistance-signals-mtf, L0644 support-and-resistance-levels-with-breaks, L0685 10am-open-key-levels"
+ },
+ {
+  "id": "C0598",
+  "kind": "concept",
+  "title": "Self-organizing Maps",
+  "url": "https://www.luxalgo.com/library/concept/self-organizing-maps/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "definition / method; no chart implementation and no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "C0609",
+  "kind": "concept",
+  "title": "Sigmoid/softmax Transforms",
+  "url": "https://www.luxalgo.com/library/concept/sigmoid-softmax-transforms/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0729",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0729 (arctan-oscillator)",
+  "priced": false,
+  "not_priced_why": "merged into L0729",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0729 arctan-oscillator, L0822 sigmoid-transition-trailing-stop"
+ },
+ {
+  "id": "C0613",
+  "kind": "concept",
+  "title": "Sinewave Indicator",
+  "url": "https://www.luxalgo.com/library/concept/sinewave-indicator/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0697",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0697 (correlated-sine-oscillator)",
+  "priced": false,
+  "not_priced_why": "merged into L0697",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0697 correlated-sine-oscillator, L0706 variable-sine-wave-fit"
+ },
+ {
+  "id": "C0623",
+  "kind": "concept",
+  "title": "Spectral Clustering",
+  "url": "https://www.luxalgo.com/library/concept/spectral-clustering/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "definition / method; no chart implementation and no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "C0630",
+  "kind": "concept",
+  "title": "Standard Deviation",
+  "url": "https://www.luxalgo.com/library/concept/standard-deviation/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0730",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0730 (standard-deviation)",
+  "priced": false,
+  "not_priced_why": "merged into L0730",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0730 standard-deviation"
+ },
+ {
+  "id": "C0643",
+  "kind": "concept",
+  "title": "Streak Analysis",
+  "url": "https://www.luxalgo.com/library/concept/streak-analysis/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0692",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0692 (consecutive-candle-streak-analysis)",
+  "priced": false,
+  "not_priced_why": "merged into L0692",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0692 consecutive-candle-streak-analysis"
+ },
+ {
+  "id": "C0652",
+  "kind": "concept",
+  "title": "Support Level",
+  "url": "https://www.luxalgo.com/library/concept/support-level/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0653",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0653 (candle-body-support-resistance)",
+  "priced": false,
+  "not_priced_why": "merged into L0653",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0653 candle-body-support-resistance, L0790 ny-opens"
+ },
+ {
+  "id": "C0653",
+  "kind": "concept",
+  "title": "Support Vector Machines",
+  "url": "https://www.luxalgo.com/library/concept/support-vector-machines/",
+  "family": "Machine Learning",
+  "class": "duplicate",
+  "merged_into": "L0741",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0741 (structural-svm-ranker)",
+  "priced": false,
+  "not_priced_why": "merged into L0741",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0741 structural-svm-ranker"
+ },
+ {
+  "id": "C0678",
+  "kind": "concept",
+  "title": "Tirone Levels",
+  "url": "https://www.luxalgo.com/library/concept/tirone-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0681",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0681 (tirone-levels)",
+  "priced": false,
+  "not_priced_why": "merged into L0681",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0681 tirone-levels"
+ },
+ {
+  "id": "C0772",
+  "kind": "concept",
+  "title": "Wavelet Decomposition",
+  "url": "https://www.luxalgo.com/library/concept/wavelet-decomposition/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0721",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0721 (wavelet-decomposition)",
+  "priced": false,
+  "not_priced_why": "merged into L0721",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0721 wavelet-decomposition"
+ },
+ {
+  "id": "C0779",
+  "kind": "concept",
+  "title": "Wickless Candle Levels",
+  "url": "https://www.luxalgo.com/library/concept/wickless-candle-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "first return to a bullish wickless open that holds (support)",
+   "entry_short": "first return to a bearish one",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "a slow grind through the level"
+  },
+  "rule_as_coded": "Wickless Candle Levels: a bullish tf candle whose open is its low (no lower wick, strict) leaves a support at its open; a bearish candle whose open is its high leaves a resistance (at most 10 untested per side). The first return to a level spends it: CE if that bar's low reaches the support and it closes above it (a retest entry); PE if the high reaches a resistance and it closes below. Index stop: a close beyond the level.",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "candle opens",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Strict form (open exactly the low / high); up to 10 untested levels a side; the first return spends the level.",
+  "index_entries": {
+   "NIFTY": 2083,
+   "SENSEX": 2512
+  }
+ },
+ {
+  "id": "C0788",
+  "kind": "concept",
+  "title": "Woodie Pivots",
+  "url": "https://www.luxalgo.com/library/concept/woodie-pivots/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0674",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0674 (woodie-pivots)",
+  "priced": false,
+  "not_priced_why": "merged into L0674",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0674 woodie-pivots"
+ },
+ {
+  "id": "C0801",
+  "kind": "concept",
+  "title": "Zone Scoring & Refinement",
+  "url": "https://www.luxalgo.com/library/concept/zone-scoring-and-refinement/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0655",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its rule is carried by its implementation L0655 (support-resistance-zones-strength-classifier)",
+  "priced": false,
+  "not_priced_why": "merged into L0655",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "implementations: L0655 support-resistance-zones-strength-classifier, L0447 short-term-order-block-rejections"
+ },
+ {
+  "id": "L0644",
+  "kind": "indicator",
+  "title": "Support and Resistance Levels with Breaks",
+  "url": "https://www.luxalgo.com/library/indicator/support-and-resistance-levels-with-breaks/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close breaks above a pivot resistance with the volume oscillator above the threshold (bull break tag)",
+   "entry_short": "close breaks below a pivot support with the volume filter",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "Support and Resistance Levels with Breaks: resistance = the last swing high confirmed `lr` bars each side, support = the last swing low (each known lr bars after it). CE: a tf close crossing above the resistance, the bar's lower wick not longer than its body (open - low <= close - open), and the volume oscillator 100 x (EMA5 - EMA10) / EMA10 of the bar's ATM option volume (the index-volume proxy) above `vol_thr`; PE: a close crossing below the support with open - close >= high - open and the same volume test. A bar with no ATM volume never passes. No index exit.",
+  "params": {
+   "tf": 5,
+   "lr": 15,
+   "vol_thr": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "lr": [
+    8,
+    15,
+    30
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "index has no volume: the break's volume oscillator reads the ATM option volume (ctx.atmvol)",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Left / Right Bars 15 and Volume Threshold 20 are the original script's defaults (the page prints none); wick conditions as in the script (a bull break needs open - low <= close - open). Pivots confirmed 15 bars later.",
+  "index_entries": {
+   "NIFTY": 215,
+   "SENSEX": 147
+  }
+ },
+ {
+  "id": "L0645",
+  "kind": "indicator",
+  "title": "Support and Resistance Signals MTF",
+  "url": "https://www.luxalgo.com/library/indicator/support-and-resistance-signals-mtf/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "breakout above a swing zone, then a retest of the broken level that holds",
+   "entry_short": "breakdown below a swing zone, then a retest from below that holds",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (Detection Timeframe)",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "Support and Resistance Signals MTF, the retest signal: a tf close crossing above the last confirmed swing high (swings of `length` bars each side) is a breakout; the first later bar within `win` bars whose low comes back to that level and closes above it -> CE (a close back below it first cancels). Mirror below the last swing low -> PE. No index exit.",
+  "params": {
+   "tf": 5,
+   "length": 15,
+   "win": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    8,
+    15,
+    30
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swing levels from index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S029",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -65,463 over 576 trades)"
+  },
+  "status": "new",
+  "notes": "Detection Length page prints no default; assumed 15; the retest must come within 20 bars (page prints no default; assumed). The breakout tag itself is L0644's rule without volume; the retest (with the break) is coded here. Tests, rejections (pin bars on volume) and manipulation zones are not coded.",
+  "index_entries": {
+   "NIFTY": 887,
+   "SENSEX": 859
+  }
+ },
+ {
+  "id": "L0646",
+  "kind": "indicator",
+  "title": "Supply and Demand Visible Range",
+  "url": "https://www.luxalgo.com/library/indicator/supply-and-demand-visible-range/",
+  "family": "Support/Resistance & Levels",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index volume (not available)"
+  ],
+  "testable": "no",
+  "testable_why": "visible-range volume profile; needs volume",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "visible-range volume zones: recomputed on scroll, no entry rule (fade the extremes is advice only)",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0647",
+  "kind": "indicator",
+  "title": "DTFX Algo Zones",
+  "url": "https://www.luxalgo.com/library/indicator/dtfx-algo-zones/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "after a bullish structure shift, a pullback that holds a fib level of the shift's zone",
+   "entry_short": "after a bearish shift, a pullback that holds the zone's fib level",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "a close through the zone cancels it"
+  },
+  "rule_as_coded": "DTFX Algo Zones: a bullish structure shift is a tf close crossing above the last confirmed swing high (swings of `struct` bars each side, each swing used once); its zone runs from the lowest low since that swing high (0) to the swing high (1). CE on the first later bar whose low reaches the zone's `lev` level and closes above it; the zone dies on a close below its 0. Bearish mirror (close below the last swing low, zone from the highest high since it) -> PE. Index stop: a close beyond the zone's 0 (the leg's origin).",
+  "params": {
+   "tf": 5,
+   "struct": 10,
+   "lev": 0.5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "struct": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings and fib levels from OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S027",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -48,878 over 1270 trades)"
+  },
+  "status": "new",
+  "notes": "Structure Length 10 is the script's default; fib level 0.5 (the middle of the default 0.3 / 0.5 / 0.7 set) taken as the entry level; one entry per zone; a hold = low reaches the level and the bar closes beyond it.",
+  "index_entries": {
+   "NIFTY": 822,
+   "SENSEX": 778
+  }
+ },
+ {
+  "id": "L0648",
+  "kind": "indicator",
+  "title": "Supply and Demand Daily",
+  "url": "https://www.luxalgo.com/library/indicator/supply-and-demand-daily/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close climbs above the prior day's supply zone",
+   "entry_short": "close drops below the prior day's demand zone",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday (daily zones)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "time-at-price proxy for volume"
+  ],
+  "testable": "proxy",
+  "testable_why": "prior-day volume zones; a time-at-price proxy would serve, and the zone's outer edge is the prior day's high / low",
+  "priced": false,
+  "r219": {
+   "id": "S025",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -66,324 over 1109 trades)"
+  },
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only); its break is in effect the prior-day high / low break (L0649, R220 S025)",
+  "index_entries": null
+ },
+ {
+  "id": "L0649",
+  "kind": "indicator",
+  "title": "Previous Highs & Lows",
+  "url": "https://www.luxalgo.com/library/indicator/previous-highs-lows/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "clean break above the previous period's high",
+   "entry_short": "clean break below the previous period's low",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday, Frequency Day",
+   "exits": "none stated (R220 S025 keeps its break-bar stop)"
+  },
+  "rule_as_coded": "Previous Highs & Lows (Frequency Day): the break of the previous day's high / low, R220's S025 with no buffer and no retest: a tf close crossing above the previous day's high -> CE, below its low -> PE, first per side a day, 09:20-14:30; index stop at the break bar's low (CE) / high (PE).",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "previous day's high / low from index minutes",
+  "priced": true,
+  "r219": {
+   "id": "S025",
+   "match": "same",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -66,324 over 1109 trades)"
+  },
+  "status": "already_tested_r220",
+  "notes": "Calls R220's S025 (no buffer, no retest), the same previous-day high / low break.",
+  "index_entries": {
+   "NIFTY": 1141,
+   "SENSEX": 1133
+  }
+ },
+ {
+  "id": "L0650",
+  "kind": "indicator",
+  "title": "Rally Base Drop Signals",
+  "url": "https://www.luxalgo.com/library/indicator/rally-base-drop-signals/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Drop-Base-Rally or Rally-Base-Rally confirmed (second candle of the new rally)",
+   "entry_short": "Rally-Base-Drop or Drop-Base-Drop confirmed",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "Rally Base Drop Signals: on tf bars, a run of 2 same-colour candles (bars b-4, b-3), one Base candle (bar b-2, body at most half its range), then a new run of 2 same-colour candles (b-1, b). Detected on bar b (the run's second candle): a bullish new run (DBR or RBR) -> CE, a bearish one (RBD or DBD) -> PE. All four sequences on. No index exit.",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "candle colours",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "The page does not define the Base candle beyond 'transitional'; coded as one candle with a body at most half its range, between two 2-candle runs. All four sequences on.",
+  "index_entries": {
+   "NIFTY": 10038,
+   "SENSEX": 9460
+  }
+ },
+ {
+  "id": "L0651",
+  "kind": "indicator",
+  "title": "Gann Square of 9 Vibration Levels",
+  "url": "https://www.luxalgo.com/library/indicator/gann-square-of-9-vibration-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "Gann Square-of-9 levels used as reaction zones and targets; no entry direction stated",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0652",
+  "kind": "indicator",
+  "title": "Supply and Demand Anchored",
+  "url": "https://www.luxalgo.com/library/indicator/supply-and-demand-anchored/",
+  "family": "Support/Resistance & Levels",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index volume (not available)"
+  ],
+  "testable": "no",
+  "testable_why": "manual anchors; needs volume",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "supply / demand from volume between two hand-placed anchors",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0653",
+  "kind": "indicator",
+  "title": "Candle Body Support/Resistance",
+  "url": "https://www.luxalgo.com/library/indicator/candle-body-support-resistance/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a wick pierces a support line (from a volatile bullish body) and the close holds above it",
+   "entry_short": "a wick pierces a resistance line and the close holds below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "a close through the level"
+  },
+  "rule_as_coded": "Candle Body Support/Resistance (Trailing mode): a bullish tf candle whose body exceeds `mult` x ATR(`atr`) sets the support at its open + `pct` % of its body (the newest such candle replaces the line); a bearish one sets the resistance at its open - pct % of its body. A level lives `maxlen` bars and dies on a close beyond it. CE on a later bar whose low pierces the support and closes above it (a test dot), first test per level; PE mirror at the resistance. Index stop: a close beyond the tested level.",
+  "params": {
+   "tf": 5,
+   "atr": 14,
+   "mult": 1.0,
+   "pct": 0,
+   "maxlen": 100
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "mult": [
+    0.5,
+    1.0,
+    2.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "candle bodies and ATR",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Trailing mode; Support % / Resistance % 0, Length ATR 14, Volatility Threshold 1.0 and Max Line Length 100 (page prints no default; assumed). First test per level.",
+  "index_entries": {
+   "NIFTY": 1941,
+   "SENSEX": 1929
+  }
+ },
+ {
+  "id": "L0654",
+  "kind": "indicator",
+  "title": "Golden Pocket",
+  "url": "https://www.luxalgo.com/library/indicator/golden-pocket/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a wick into a bullish golden pocket (0.618-0.65) with the close back above it (rejection)",
+   "entry_short": "the mirror in a bearish pocket",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "a close through the 0.786 invalidation"
+  },
+  "rule_as_coded": "Golden Pocket: swings confirmed `swing` bars each side. A new swing high after a swing low makes a bullish pocket between the leg's 0.618 and 0.65 retracements; CE on the first later bar whose low pierces the pocket's top (0.618) and closes back above it (a rejection), while no close below the pocket's 0.65 edge came first. Mirror for a new swing low after a swing high -> PE. One entry per pocket (the newest pocket per side). Index stop: a close beyond the 0.786 retracement (the invalidation line).",
+  "params": {
+   "tf": 5,
+   "swing": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings from OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S027",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -48,878 over 1270 trades)"
+  },
+  "status": "new",
+  "notes": "Swing Length 20, band 0.618-0.65, invalidation 0.786 are the page's defaults. Only the newest pocket per side (the page keeps 3); one entry per pocket.",
+  "index_entries": {
+   "NIFTY": 474,
+   "SENSEX": 450
+  }
+ },
+ {
+  "id": "L0655",
+  "kind": "indicator",
+  "title": "Support & Resistance Zones Strength Classifier",
+  "url": "https://www.luxalgo.com/library/indicator/support-resistance-zones-strength-classifier/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "pullback or reversal at a tested support zone",
+   "entry_short": "the same at a resistance zone",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "a close beyond the zone removes it"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "pivot clusters from OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "entries are discretionary ('pullback entries, reversal confirmation'); no exact trigger",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only)",
+  "index_entries": null
+ },
+ {
+  "id": "L0656",
+  "kind": "indicator",
+  "title": "Support Resistance Classification",
+  "url": "https://www.luxalgo.com/library/indicator/support-resistance-classification/",
+  "family": "Support/Resistance & Levels",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "ranks levels from HTF references; no entry",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0657",
+  "kind": "indicator",
+  "title": "Fibonacci Toolkit",
+  "url": "https://www.luxalgo.com/library/indicator/fibonacci-toolkit/",
+  "family": "Support/Resistance & Levels",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "manual anchors",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "hand-anchored Fibonacci drawing tools",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0658",
+  "kind": "indicator",
+  "title": "Fibonacci Ranges (Real-Time)",
+  "url": "https://www.luxalgo.com/library/indicator/fibonacci-ranges-real-time/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "more than Break-count consecutive closes above the channel's upper break level (Break Up)",
+   "entry_short": "the same below the lower break level (Break Down)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "Fibonacci Ranges (Real-Time): when no channel is live, a newly confirmed swing (`lr` bars each side) starts one over the latest swing low and high; its break levels are the 0.000 and 1.000 retracements. More than `count` consecutive tf closes above the upper break level (3 at count 2) -> Break Up -> CE and the channel ends; below the lower -> Break Down -> PE; a close back inside resets the count. No index exit.",
+  "params": {
+   "tf": 5,
+   "lr": 10,
+   "count": 2
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "lr": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings from OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Break count 2 is the page's default; L / R 10 and the break pair 0.000-1.000 (page prints no default; assumed). The page calls the break 'a possible reversal' of the range logic; traded in the break's direction (Break Up -> CE).",
+  "index_entries": {
+   "NIFTY": 1353,
+   "SENSEX": 1364
+  }
+ },
+ {
+  "id": "L0659",
+  "kind": "indicator",
+  "title": "Fibonacci Confluence Toolkit",
+  "url": "https://www.luxalgo.com/library/indicator/fibonacci-confluence-toolkit/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish CHoCH, then a bullish engulfing at a retracement level inside the area of interest",
+   "entry_short": "the bearish mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "structure, fib and candles from OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only)",
+  "index_entries": null
+ },
+ {
+  "id": "L0660",
+  "kind": "indicator",
+  "title": "Fibonacci Grid",
+  "url": "https://www.luxalgo.com/library/indicator/fibonacci-grid/",
+  "family": "Support/Resistance & Levels",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "manual anchors",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "diagonal Fibonacci grid between two hand-picked points",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0661",
+  "kind": "indicator",
+  "title": "Fibonacci Pivots",
+  "url": "https://www.luxalgo.com/library/indicator/fibonacci-pivots/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above Fib R1 (0.382), leaving the R1-S1 rotation zone (cross alerts on every tier)",
+   "entry_short": "close crosses below Fib S1",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday, Anchor Daily",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "Fibonacci Pivots (Daily): P = (H + L + C) / 3 of the previous day, R1 = P + 0.382 x its range, S1 = P - 0.382 x range. A tf close crossing above R1 (leaving the R1-S1 rotation zone upward) -> CE; below S1 -> PE. Crosses only within the day (the first bar's jump is ignored). No index exit.",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "previous day's H L C",
+  "priced": true,
+  "r219": {
+   "id": "S023",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs -16,885 over 927 trades)"
+  },
+  "status": "new",
+  "notes": "The P cross (the page's first read) uses the same P as Floor Pivots (L0673, coded there); this row codes the Fibonacci-specific tier, R1 / S1 at 0.382 of the prior range.",
+  "index_entries": {
+   "NIFTY": 2065,
+   "SENSEX": 2092
+  }
+ },
+ {
+  "id": "L0662",
+  "kind": "indicator",
+  "title": "Murrey Math Levels",
+  "url": "https://www.luxalgo.com/library/indicator/murrey-math-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above the 4/8 line (bullish territory, alerted)",
+   "entry_short": "close below the 4/8 line",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "the opposite 4/8 cross"
+  },
+  "rule_as_coded": "Murrey Math Levels: a frame of the previous `frame` tf bars' high and low, snapped with the common public Murrey script (fractal, octave by powers of two, x / y refinement); it re-anchors every `frame` bars and right after a close beyond the +2/8 or -2/8 line. A tf close crossing above the 4/8 line -> CE, below -> PE (not on a re-anchoring bar). Index exit: the opposite 4/8 cross.",
+  "params": {
+   "tf": 5,
+   "frame": 64
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "frame": [
+    32,
+    64,
+    128
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "64-bar frame from OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Frame 64 and Recalculate On Escape are the page's defaults; the octave snapping follows the common public Murrey script (fractal, power-of-two octave, x / y refinement), as the page does not print it.",
+  "index_entries": {
+   "NIFTY": 2987,
+   "SENSEX": 3021
+  }
+ },
+ {
+  "id": "L0663",
+  "kind": "indicator",
+  "title": "Pivot Points",
+  "url": "https://www.luxalgo.com/library/indicator/pivot-points/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0673",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "previous day's H L C",
+  "priced": false,
+  "r219": {
+   "id": "S024",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs -25,277 over 1551 trades)"
+  },
+  "status": "new",
+  "notes": "the same floor-trader ladder and P-cross lean as Floor Pivots (L0673); its first-test-of-PP/R1/S1 read is near R220 S024",
+  "not_priced_why": "merged",
+  "index_entries": null
+ },
+ {
+  "id": "L0664",
+  "kind": "indicator",
+  "title": "Predictive Channels",
+  "url": "https://www.luxalgo.com/library/indicator/predictive-channels/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "price above the estimated trend (green)",
+   "entry_short": "price below it (red)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "channel renewal"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "ATR-based trend estimate from OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only); the page prints no formula for the estimate",
+  "index_entries": null
+ },
+ {
+  "id": "L0665",
+  "kind": "indicator",
+  "title": "Round Numbers",
+  "url": "https://www.luxalgo.com/library/indicator/round-numbers/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close through a big figure upward (break alert)",
+   "entry_short": "close through a figure downward",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "R220 S030: a close back across the figure"
+  },
+  "rule_as_coded": "Round Numbers, the break of a big figure: R220's S030 (a 5-minute close crossing a multiple of `step_nifty` points; SENSEX 500 for 100, 2,000 for 500) up -> CE, down -> PE, 09:30-14:30; index exit: a close back across that figure.",
+  "params": {
+   "tf": 5,
+   "step_nifty": 100
+  },
+  "grid": {
+   "tf": [
+    5
+   ],
+   "step_nifty": [
+    100,
+    500
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "round numbers from the index level",
+  "priced": true,
+  "r219": {
+   "id": "S030",
+   "match": "same",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs 54,526 over 728 trades)"
+  },
+  "status": "already_tested_r220",
+  "notes": "Calls R220's S030 (fixed 5-minute bars, so the tf grid is only 5). Figure step: 100 NIFTY points (500 SENSEX) for Auto (Instrument) on a ~20,000 index; half and quarter levels not traded.",
+  "index_entries": {
+   "NIFTY": 7945,
+   "SENSEX": 5555
+  }
+ },
+ {
+  "id": "L0666",
+  "kind": "indicator",
+  "title": "Rally Base Drop SND Pivots",
+  "url": "https://www.luxalgo.com/library/indicator/rally-base-drop-snd-pivots/",
+  "family": "Support/Resistance & Levels",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "stricter SND pivots used as reference levels in a wider workflow",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0667",
+  "kind": "indicator",
+  "title": "Overnight & ETH Levels",
+  "url": "https://www.luxalgo.com/library/indicator/overnight-and-eth-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "open / acceptance outside the overnight range",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "GIFT Nifty overnight (not available)"
+  ],
+  "testable": "no",
+  "testable_why": "NSE indices have no overnight (ETH) session; would need GIFT Nifty",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "needs data we do not have",
+  "index_entries": null
+ },
+ {
+  "id": "L0668",
+  "kind": "indicator",
+  "title": "All Time High (ATH) Levels",
+  "url": "https://www.luxalgo.com/library/indicator/all-time-high-ath-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "historical ATH levels graded S/R; no trigger",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0669",
+  "kind": "indicator",
+  "title": "Rolling Liquidity Clusters Channel",
+  "url": "https://www.luxalgo.com/library/indicator/rolling-liquidity-clusters-channel/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "decisive close above the previous bar's upper level (stop fading, hunt continuation)",
+   "entry_short": "decisive close below the previous bar's lower level",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "Rolling Liquidity Clusters Channel: over the last `window` tf bars, the upper level is the lowest high that is at or above every candle body's top, the lower level the highest low at or below every body's bottom. A decisive close above the previous bar's upper level (newly) -> CE; below the previous bar's lower level -> PE. No index exit.",
+  "params": {
+   "tf": 5,
+   "window": 50
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "window": [
+    25,
+    50,
+    100
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "wicks and bodies from OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Window Size 50 (page prints no default; assumed). The page's other read (fade a wick rejection at a line) is not coded.",
+  "index_entries": {
+   "NIFTY": 5292,
+   "SENSEX": 5293
+  }
+ },
+ {
+  "id": "L0670",
+  "kind": "indicator",
+  "title": "Central Pivot Range",
+  "url": "https://www.luxalgo.com/library/indicator/central-pivot-range/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above TC (acceptance beyond the band, bullish lean)",
+   "entry_short": "close below BC",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday, Anchor Daily",
+   "exits": "R220 S019: the CPR's other side"
+  },
+  "rule_as_coded": "Central Pivot Range, acceptance beyond the band: R220's S019 on any day (no narrow filter): CPR from yesterday's H L C (P, BC = (H + L) / 2, TC = 2P - BC); the first 5-minute close above the top -> CE, below the bottom -> PE, first per side, 09:20-14:30; index stop at the CPR's other side.",
+  "params": {
+   "tf": 5,
+   "cpr_width_max_pct": null
+  },
+  "grid": {
+   "tf": [
+    5
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "previous day's H L C",
+  "priced": true,
+  "r219": {
+   "id": "S019",
+   "match": "same",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -13,806 over 788 trades)"
+  },
+  "status": "already_tested_r220",
+  "notes": "Calls R220's S019 on any day (fixed 5-minute bars, first per side). Narrow / wide width reads are context.",
+  "index_entries": {
+   "NIFTY": 1756,
+   "SENSEX": 1746
+  }
+ },
+ {
+  "id": "L0671",
+  "kind": "indicator",
+  "title": "Monday Range",
+  "url": "https://www.luxalgo.com/library/indicator/monday-range/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close through Monday's high (weekly range extension up)",
+   "entry_short": "close through Monday's low",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday on Tue-Fri",
+   "exits": "failed break: back inside the frame"
+  },
+  "rule_as_coded": "Monday Range: the week's first session (Monday, or the first trading day of a week without one) sets the high and low. On the week's later days a tf close crossing above Monday's high -> CE, below its low -> PE. Index exit: a failed break, a 1-minute close back inside (below the high for CE, above the low for PE).",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "first session of each week",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Holiday weeks use the first trading day (page default).",
+  "index_entries": {
+   "NIFTY": 1026,
+   "SENSEX": 1099
+  }
+ },
+ {
+  "id": "L0672",
+  "kind": "indicator",
+  "title": "Camarilla",
+  "url": "https://www.luxalgo.com/library/indicator/camarilla/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "push into L3 that closes back above (fade, open inside L3-H3)",
+   "entry_short": "push into H3 that closes back below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday, Anchor Daily",
+   "exits": "R220 S021: beyond L4 / H4"
+  },
+  "rule_as_coded": "Camarilla, the H3 / L3 fade (the page's classic play while the session opens inside the band): R220's S021 - open between L3 and H3; a tf bar whose high reaches H3 and closes below it -> PE, low reaches L3 and closes above -> CE; first per side, 09:30-14:30; index stop beyond H4 (PE) / L4 (CE).",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "previous day's H L C",
+  "priced": true,
+  "r219": {
+   "id": "S021",
+   "match": "same",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 1,604 over 615 trades)"
+  },
+  "status": "already_tested_r220",
+  "notes": "Calls R220's S021 (the page's 'classic play'); the H4 / L4 breakout read is R220's S022.",
+  "index_entries": {
+   "NIFTY": 618,
+   "SENSEX": 625
+  }
+ },
+ {
+  "id": "L0673",
+  "kind": "indicator",
+  "title": "Floor Pivots",
+  "url": "https://www.luxalgo.com/library/indicator/floor-pivots/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above P (long lean)",
+   "entry_short": "close crosses below P",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday, Anchor Daily",
+   "exits": "the opposite P cross"
+  },
+  "rule_as_coded": "Floor Pivots (Daily): P = (H + L + C) / 3 of the previous day. A tf close crossing above P -> CE (the long lean), below -> PE; crosses within the day only. Index exit: the opposite P cross.",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "previous day's H L C",
+  "priced": true,
+  "r219": {
+   "id": "S024",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs -25,277 over 1551 trades)"
+  },
+  "status": "new",
+  "notes": "",
+  "index_entries": {
+   "NIFTY": 2245,
+   "SENSEX": 2357
+  }
+ },
+ {
+  "id": "L0674",
+  "kind": "indicator",
+  "title": "Woodie Pivots",
+  "url": "https://www.luxalgo.com/library/indicator/woodie-pivots/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above the Woodie pivot (P = (H + L + 2C) / 4)",
+   "entry_short": "close crosses below it",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday, Anchor Daily",
+   "exits": "the opposite P cross"
+  },
+  "rule_as_coded": "Woodie Pivots (Daily, Close-Weighted): P = (H + L + 2C) / 4 of the previous day. A tf close crossing above P -> CE, below -> PE; crosses on the day's first bar (the roll) ignored. Index exit: the opposite P cross.",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "previous day's H L C",
+  "priced": true,
+  "r219": {
+   "id": "S024",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs -25,277 over 1551 trades)"
+  },
+  "status": "new",
+  "notes": "Close-Weighted formula (page default); the roll-bar cross is ignored, as the page says.",
+  "index_entries": {
+   "NIFTY": 2459,
+   "SENSEX": 2459
+  }
+ },
+ {
+  "id": "L0675",
+  "kind": "indicator",
+  "title": "Support Resistance Classification (VR)",
+  "url": "https://www.luxalgo.com/library/indicator/support-resistance-classification-vr/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0656",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "the visible-range build of Support Resistance Classification",
+  "not_priced_why": "merged",
+  "index_entries": null
+ },
+ {
+  "id": "L0676",
+  "kind": "indicator",
+  "title": "ATH/ATL Tracker",
+  "url": "https://www.luxalgo.com/library/indicator/ath-atl-tracker/",
+  "family": "Support/Resistance & Levels",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "histogram of record-to-record moves",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0677",
+  "kind": "indicator",
+  "title": "Pivot Points Standard",
+  "url": "https://www.luxalgo.com/library/indicator/pivot-points-standard/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "acceptance beyond R1 (a trending period)",
+   "entry_short": "acceptance beyond S1",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday, Auto (Daily)",
+   "exits": "R220 S023: back at P"
+  },
+  "rule_as_coded": "Pivot Points Standard (Traditional, Daily), acceptance beyond R1 / S1: R220's S023 - `n_closes` 5-minute closes in a row above R1 = 2P - L (the n-th after one not above) -> CE, below S1 = 2P - H -> PE, first per side, 09:20-14:30; index exit: a close back at the pivot P.",
+  "params": {
+   "tf": 5,
+   "n_closes": 1
+  },
+  "grid": {
+   "tf": [
+    5
+   ],
+   "n_closes": [
+    1,
+    2
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "previous day's H L C",
+  "priced": true,
+  "r219": {
+   "id": "S023",
+   "match": "same",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs -16,885 over 927 trades)"
+  },
+  "status": "already_tested_r220",
+  "notes": "Calls R220's S023 (Traditional R1 / S1, fixed 5-minute bars).",
+  "index_entries": {
+   "NIFTY": 976,
+   "SENSEX": 987
+  }
+ },
+ {
+  "id": "L0678",
+  "kind": "indicator",
+  "title": "DiNapoli Levels",
+  "url": "https://www.luxalgo.com/library/indicator/dinapoli-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "first pullback into the F38 of a fresh thrust (single penetration, with the trend)",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings and focus numbers from OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only)",
+  "index_entries": null
+ },
+ {
+  "id": "L0679",
+  "kind": "indicator",
+  "title": "Birdies",
+  "url": "https://www.luxalgo.com/library/indicator/birdies/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close through the active wing curve (plus an ATR buffer)",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "circle fitted between swings, from OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only)",
+  "index_entries": null
+ },
+ {
+  "id": "L0680",
+  "kind": "indicator",
+  "title": "Fibonacci Progression with Breaks",
+  "url": "https://www.luxalgo.com/library/indicator/fibonacci-progression-with-breaks/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "B label: the central level re-based upward after the sequence of deviations",
+   "entry_short": "S label: re-based downward",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "Fibonacci Progression with Breaks (Method Atr): a central level starts at a close; each tf close farther than `size` x ATR(200) x the next Fibonacci number (1, 1, 2, 3, 5, ...) from it is a significant deviation and raises the next threshold; the deviation that takes the count past `seq` re-bases the level at that close: a B label (the level moved up) -> CE, an S label (moved down) -> PE; the multiplier and count reset. No index exit.",
+  "params": {
+   "tf": 5,
+   "size": 1.0,
+   "seq": 3
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "size": [
+    0.5,
+    1.0,
+    2.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "ATR(200) from OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Method Atr (200-period ATR, per the page); Size 1.0 and Sequence Length 3 (page prints no default; assumed). Checkmark / cross prints are not traded.",
+  "index_entries": {
+   "NIFTY": 2729,
+   "SENSEX": 2843
+  }
+ },
+ {
+  "id": "L0681",
+  "kind": "indicator",
+  "title": "Tirone Levels",
+  "url": "https://www.luxalgo.com/library/indicator/tirone-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above the Center line",
+   "entry_short": "close crosses below it",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "Tirone Levels (Midpoint method, Rolling `length`): Center = (highest high + lowest low) / 2 of the last `length` tf bars. A close crossing above the previous bar's Center -> CE, below -> PE (the page's centre-cross events). No index exit.",
+  "params": {
+   "tf": 5,
+   "length": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "rolling high / low",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Midpoint method, Rolling 20 (page defaults). The Mean method's range-failure break (beyond Extreme High / Low) is not the default and not coded.",
+  "index_entries": {
+   "NIFTY": 7837,
+   "SENSEX": 7820
+  }
+ },
+ {
+  "id": "L0682",
+  "kind": "indicator",
+  "title": "Level Freshness & Decay",
+  "url": "https://www.luxalgo.com/library/indicator/level-freshness-and-decay/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "first test of a fresh, zero-touch support level",
+   "entry_short": "first test of a fresh resistance",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "2 closes beyond the zone delete the level"
+  },
+  "rule_as_coded": "Level Freshness & Decay: each swing confirmed `swing` tf bars each side births a level (lows: support, highs: resistance; at most 6 per side, oldest dropped), a zone of +/- 0.25 x ATR(200). CE on the FIRST test of a fresh support (a low into its zone, at least 5 bars after any earlier touch) on a bar that does not close below the zone; PE mirror at a fresh resistance. 2 closes beyond a zone delete the level. Index stop: a close beyond the zone's far edge.",
+  "params": {
+   "tf": 5,
+   "swing": 14
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings and ATR(200)",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Swing 14, 6 levels a side, zone 0.25 x ATR(200), 5 bars between touches, 2 closes to break (page defaults); score decay and touch grading are display only. The test bar must not close beyond the zone.",
+  "index_entries": {
+   "NIFTY": 1793,
+   "SENSEX": 1776
+  }
+ },
+ {
+  "id": "L0683",
+  "kind": "indicator",
+  "title": "Curve Position",
+  "url": "https://www.luxalgo.com/library/indicator/curve-position/",
+  "family": "Support/Resistance & Levels",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "a full-history curve fit; no intraday form",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "full-history log-log growth curve; location for longs / shorts on daily or weekly charts",
+  "not_priced_why": "long-term only, never tested",
+  "index_entries": null
+ },
+ {
+  "id": "L0684",
+  "kind": "indicator",
+  "title": "52 Week High/Low",
+  "url": "https://www.luxalgo.com/library/indicator/52-week-high-low/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above the 52-week high (New 52 Week High)",
+   "entry_short": "close crosses below the 52-week low",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "52 Week High/Low: the 52-week high at a bar = the highest high of the previous 249 sessions and today up to that bar. New 52 Week High: a tf close above the previous bar's level -> CE; New 52 Week Low (a close below the previous bar's 52-week low) -> PE. No index exit.",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "250 sessions of index highs / lows",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "The level is the previous 249 sessions' extreme and today's so far; the page also warns first tests often stall - the break itself is coded.",
+  "index_entries": {
+   "NIFTY": 251,
+   "SENSEX": 216
+  }
+ },
+ {
+  "id": "L0685",
+  "kind": "indicator",
+  "title": "10am Open Key Levels",
+  "url": "https://www.luxalgo.com/library/indicator/10am-open-key-levels/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "rejection block reclaim / reaction at the 10:00 ET open and session levels",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "US session times; rejection blocks are OHLC but the key levels need a mapping to India",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only)",
+  "index_entries": null
+ },
+ {
+  "id": "L0686",
+  "kind": "indicator",
+  "title": "Malaysian SnR",
+  "url": "https://www.luxalgo.com/library/indicator/malaysian-snr/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "first wick touch of a fresh support that holds, storyline bullish (target: next fresh level)",
+   "entry_short": "first wick touch of a fresh resistance that holds, storyline bearish",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "stop beyond the level (ATR buffer)"
+  },
+  "rule_as_coded": "Malaysian SnR: A-levels at close-chart peaks and V-levels at valleys (turns of `turn` bars each side on tf closes, known `turn` bars later); V = support, A = resistance; a level is fresh until a wick touches it, and a close through it flips its role and makes it fresh again; levels live 500 bars, at most 10. Storyline: up after a close above the last larger-degree peak (turn `story`), down after a close below the last larger-degree valley. CE: the first wick touch of a fresh support that closes back above it, storyline up; PE mirror, storyline down (gap levels off). Index stop: beyond the level by 0.5 x ATR(14); index target: the next fresh level in the trade's direction.",
+  "params": {
+   "tf": 5,
+   "turn": 5,
+   "story": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "turn": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "close-chart turns from OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Line Chart Turn Length 5, Storyline Turn Length 20, ATR buffer 0.5, lifetime 500 bars (page prints no default; assumed); gap levels and the body-cross retirement count are not coded; 'Require Rejection Candle' off.",
+  "index_entries": {
+   "NIFTY": 7456,
+   "SENSEX": 6956
+  }
+ },
+ {
+  "id": "L0687",
+  "kind": "indicator",
+  "title": "Period Opens",
+  "url": "https://www.luxalgo.com/library/indicator/period-opens/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Reclaim: a close through the daily open from below (with an ATR acceptance buffer)",
+   "entry_short": "Lose: a close through it from above",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday (Auto = Daily on 3-15 min bars)",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "Period Opens (Auto signal period = Daily on these bars): a tf close crossing above today's open + `buf` x ATR(14) (a Reclaim) -> CE; below the open - buf x ATR (a Loss) -> PE. Not on the day's first bar. No index exit.",
+  "params": {
+   "tf": 5,
+   "buf": 0.1
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "today's open",
+  "priced": true,
+  "r219": {
+   "id": "S026",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 0 of 6 years profitable, 2x net Rs -136,972 over 534 trades)"
+  },
+  "status": "new",
+  "notes": "Acceptance Buffer 0.1 x ATR(14) (page prints no default; assumed); holds / rejects (tests that bounce) are not coded.",
+  "index_entries": {
+   "NIFTY": 3594,
+   "SENSEX": 3627
+  }
+ },
+ {
+  "id": "L0688",
+  "kind": "indicator",
+  "title": "Role Reversal",
+  "url": "https://www.luxalgo.com/library/indicator/role-reversal/",
+  "family": "Support/Resistance & Levels",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Flip Held after an upside break (old resistance holds as support) / Failed Flip after a downside break",
+   "entry_short": "Flip Held after a downside break / Failed Flip after an upside break",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "planned 2R trade (stop beyond the zone)"
+  },
+  "rule_as_coded": "Role Reversal: swing highs and lows (`swing` bars each side) within 0.5 x ATR(14) of each other form one level (at most 5); a level with 2+ touches is broken by a full-bodied close (open on one side, close beyond it by 0.1 ATR); after price travels 1 ATR beyond, the first return to the level (within 20 bars of the break) decides: a close on the break side = Flip Held -> trade with the break (up -> CE), else Failed Flip -> against it. Index stop: 0.25 ATR beyond the level (Flip Held) or the break's extreme (Failed Flip); index target 2R.",
+  "params": {
+   "tf": 5,
+   "swing": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "swings and ATR from OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S029",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -65,463 over 576 trades)"
+  },
+  "status": "new",
+  "notes": "Swing 5, 2 touches, tolerance 0.5 ATR, break buffer 0.1 ATR, excursion 1 ATR, return window 20, stop buffer 0.25 ATR, 2R (page prints no default; assumed except 1 ATR excursion and 2R, from the page). The return bar decides the outcome.",
+  "index_entries": {
+   "NIFTY": 868,
+   "SENSEX": 848
+  }
+ },
+ {
+  "id": "L0689",
+  "kind": "indicator",
+  "title": "Spline Quantile Regression Channel",
+  "url": "https://www.luxalgo.com/library/indicator/spline-quantile-regression-channel/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "median slope as a filter; band touches as context",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0690",
+  "kind": "indicator",
+  "title": "Precision Market Entropy Heatmap",
+  "url": "https://www.luxalgo.com/library/indicator/precision-market-entropy-heatmap/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "intrabar volume heatmap with a developing POC; no entry",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0691",
+  "kind": "indicator",
+  "title": "Predictive Monte Carlo Engine",
+  "url": "https://www.luxalgo.com/library/indicator/predictive-monte-carlo-engine/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0692",
+  "kind": "indicator",
+  "title": "Consecutive Candle Streak Analysis",
+  "url": "https://www.luxalgo.com/library/indicator/consecutive-candle-streak-analysis/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0693",
+  "kind": "indicator",
+  "title": "Probability Grid",
+  "url": "https://www.luxalgo.com/library/indicator/probability-grid/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0694",
+  "kind": "indicator",
+  "title": "Change-Point Detection (CUSUM)",
+  "url": "https://www.luxalgo.com/library/indicator/change-point-detection-cusum/",
+  "family": "Statistics",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "pressure crosses the threshold into a new bullish regime (trade fresh regimes directionally)",
+   "entry_short": "a new bearish regime",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "the opposite regime"
+  },
+  "rule_as_coded": "Change-Point Detection (CUSUM): log returns of tf closes standardised by their rolling `lookback` mean and standard deviation; sPos = max(0, sPos + z - k), sNeg = max(0, sNeg - z - k); sPos above h sets the bullish regime, sNeg above h the bearish one (both reset). A flip into the bullish regime -> CE, into the bearish -> PE. Index exit: the opposite regime flip.",
+  "params": {
+   "tf": 5,
+   "lookback": 50,
+   "k": 0.5,
+   "h": 5.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "h": [
+    3.0,
+    5.0,
+    8.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "log returns of the index",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Lookback 50, h 5, k 0.5 (page prints no default; assumed: the classic CUSUM h / k). Entries only on flips; re-confirmations ignored.",
+  "index_entries": {
+   "NIFTY": 164,
+   "SENSEX": 178
+  }
+ },
+ {
+  "id": "L0695",
+  "kind": "indicator",
+  "title": "Recursive Least Squares Forecast",
+  "url": "https://www.luxalgo.com/library/indicator/recursive-least-squares-forecast/",
+  "family": "Statistics",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "BUY label: price crosses back inside the lower band",
+   "entry_short": "SELL label: back inside the upper band",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "the RLS mean (profit objective)"
+  },
+  "rule_as_coded": "Recursive Least Squares Forecast: a level-and-slope line fitted to tf closes by recursive least squares with forgetting factor `lam`; bands = mean +/- `mult` x the exponentially weighted (lam) one-step residual. BUY: a close crossing back above the lower band -> CE; SELL: back below the upper band -> PE. Index exit: a close at or beyond the RLS mean (the page's profit objective).",
+  "params": {
+   "tf": 5,
+   "lam": 0.99,
+   "mult": 2.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "lam": [
+    0.95,
+    0.99,
+    0.995
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Forgetting factor 0.99 and Band Multiplier 2 (page prints no default; assumed); band = the EW one-step residual.",
+  "index_entries": {
+   "NIFTY": 604,
+   "SENSEX": 605
+  }
+ },
+ {
+  "id": "L0696",
+  "kind": "indicator",
+  "title": "Adaptive Harmonic Forecast",
+  "url": "https://www.luxalgo.com/library/indicator/adaptive-harmonic-forecast/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0697",
+  "kind": "indicator",
+  "title": "Correlated Sine Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/correlated-sine-oscillator/",
+  "family": "Statistics",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "oscillator crosses above zero (bullish triangle)",
+   "entry_short": "crosses below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "the opposite cross"
+  },
+  "rule_as_coded": "Correlated Sine Oscillator: price detrended by SMA(`period`); its phase at the cycle period from the projections on cosine and sine over the last `period` bars; oscillator = cos(phase) in -1..+1. A cross above zero -> CE, below -> PE. Index exit: the opposite zero cross.",
+  "params": {
+   "tf": 5,
+   "period": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "period": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Cycle Period 20 (page prints no default; assumed); the phase multiplier's smoothing is not coded (the page gives no formula).",
+  "index_entries": {
+   "NIFTY": 7264,
+   "SENSEX": 7186
+  }
+ },
+ {
+  "id": "L0698",
+  "kind": "indicator",
+  "title": "Monte Carlo Expected Move Distribution",
+  "url": "https://www.luxalgo.com/library/indicator/monte-carlo-expected-move-distribution/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0699",
+  "kind": "indicator",
+  "title": "Kalman Filter",
+  "url": "https://www.luxalgo.com/library/indicator/kalman-filter/",
+  "family": "Statistics",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "price crosses above the Kalman line",
+   "entry_short": "price crosses below it",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "the opposite cross"
+  },
+  "rule_as_coded": "Kalman Filter (Q `q`, R `r`) on tf closes: a close crossing above the filter -> CE, below -> PE. Index exit: the opposite cross.",
+  "params": {
+   "tf": 5,
+   "q": 0.01,
+   "r": 1.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "q": [
+    0.001,
+    0.01,
+    0.1
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Q 0.01, R 1 are the page's defaults.",
+  "index_entries": {
+   "NIFTY": 9189,
+   "SENSEX": 9246
+  }
+ },
+ {
+  "id": "L0700",
+  "kind": "indicator",
+  "title": "Bitcoin Expectile Model",
+  "url": "https://www.luxalgo.com/library/indicator/bitcoin-expectile-model/",
+  "family": "Statistics",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "multi-year model for Bitcoin",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "Bitcoin all-history expectile model",
+  "not_priced_why": "long-term only, never tested",
+  "index_entries": null
+ },
+ {
+  "id": "L0701",
+  "kind": "indicator",
+  "title": "Monte Carlo Mean Reversion Heatmap",
+  "url": "https://www.luxalgo.com/library/indicator/monte-carlo-mean-reversion-heatmap/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0702",
+  "kind": "indicator",
+  "title": "Rolling Segment",
+  "url": "https://www.luxalgo.com/library/indicator/rolling-segment/",
+  "family": "Statistics",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish triangle (ATR-confirmed reversal up)",
+   "entry_short": "bearish triangle",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "ATR and slopes from OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only); the page gives no segment formula",
+  "index_entries": null
+ },
+ {
+  "id": "L0703",
+  "kind": "indicator",
+  "title": "Daily Polynomial Regressions",
+  "url": "https://www.luxalgo.com/library/indicator/daily-polynomial-regressions/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "session regression colour and R-squared as context; no trigger",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0704",
+  "kind": "indicator",
+  "title": "Sector Correlation Matrix",
+  "url": "https://www.luxalgo.com/library/indicator/sector-correlation-matrix/",
+  "family": "Statistics",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "second symbol"
+  ],
+  "testable": "no",
+  "testable_why": "correlation with a benchmark symbol",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "needs data we do not have",
+  "index_entries": null
+ },
+ {
+  "id": "L0705",
+  "kind": "indicator",
+  "title": "Percentile Nearest Rank Using Arrays",
+  "url": "https://www.luxalgo.com/library/indicator/percentile-nearest-rank-using-arrays/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0706",
+  "kind": "indicator",
+  "title": "Variable Sine Wave Fit",
+  "url": "https://www.luxalgo.com/library/indicator/variable-sine-wave-fit/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0707",
+  "kind": "indicator",
+  "title": "Normalized Resonator",
+  "url": "https://www.luxalgo.com/library/indicator/normalized-resonator/",
+  "family": "Statistics",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "oscillator crosses above its signal line while below oversold (bullish label)",
+   "entry_short": "crosses below the signal while above overbought",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "Normalized Resonator: Ehlers' bandpass at `period` bars (bandwidth 0.3) on tf closes, divided by its highest absolute value over 2 x period bars; signal = EMA5 of it. Bullish label: the oscillator crossing above its signal while below -0.5 -> CE; bearish: crossing below the signal while above +0.5 -> PE. No index exit.",
+  "params": {
+   "tf": 5,
+   "period": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "period": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Center Period 20, Bandwidth 0.3, Lookback Multiplier 2, Signal 5, levels +/- 0.5 (page prints no default; assumed).",
+  "index_entries": {
+   "NIFTY": 2357,
+   "SENSEX": 2321
+  }
+ },
+ {
+  "id": "L0708",
+  "kind": "indicator",
+  "title": "Extrapolated Previous Trend",
+  "url": "https://www.luxalgo.com/library/indicator/extrapolated-previous-trend/",
+  "family": "Statistics",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "trade in the direction of the extrapolated previous interval's slope when persistence is high",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "interval (Timeframe input)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "regression of the previous interval",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only)",
+  "index_entries": null
+ },
+ {
+  "id": "L0709",
+  "kind": "indicator",
+  "title": "3D Opportunity Cone",
+  "url": "https://www.luxalgo.com/library/indicator/3d-opportunity-cone/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0710",
+  "kind": "indicator",
+  "title": "Anchored Monte Carlo Shuffled Projection",
+  "url": "https://www.luxalgo.com/library/indicator/anchored-monte-carlo-shuffled-projection/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0711",
+  "kind": "indicator",
+  "title": "Correlation Clusters",
+  "url": "https://www.luxalgo.com/library/indicator/correlation-clusters/",
+  "family": "Statistics",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "other symbols"
+  ],
+  "testable": "no",
+  "testable_why": "correlations of up to ten other tickers",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "needs data we do not have",
+  "index_entries": null
+ },
+ {
+  "id": "L0712",
+  "kind": "indicator",
+  "title": "Periodic Linear Regressions",
+  "url": "https://www.luxalgo.com/library/indicator/periodic-linear-regressions/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0713",
+  "kind": "indicator",
+  "title": "Polynomial Regression Extrapolation",
+  "url": "https://www.luxalgo.com/library/indicator/polynomial-regression-extrapolation/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0714",
+  "kind": "indicator",
+  "title": "Linear Regression Histogram",
+  "url": "https://www.luxalgo.com/library/indicator/linear-regression-histogram/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0715",
+  "kind": "indicator",
+  "title": "Monte Carlo Shuffled Projection",
+  "url": "https://www.luxalgo.com/library/indicator/monte-carlo-shuffled-projection/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0716",
+  "kind": "indicator",
+  "title": "Historical Correlation",
+  "url": "https://www.luxalgo.com/library/indicator/historical-correlation/",
+  "family": "Statistics",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "other symbols"
+  ],
+  "testable": "no",
+  "testable_why": "ticker-pair correlations",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "needs data we do not have",
+  "index_entries": null
+ },
+ {
+  "id": "L0717",
+  "kind": "indicator",
+  "title": "Roofing Filter",
+  "url": "https://www.luxalgo.com/library/indicator/roofing-filter/",
+  "family": "Statistics",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "roofed output crosses above zero",
+   "entry_short": "crosses below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "the opposite cross"
+  },
+  "rule_as_coded": "Roofing Filter (Ehlers): two-pole high-pass at `hp` bars, then a SuperSmoother at `lp` bars, on tf closes. A cross of the roofed output above zero -> CE, below -> PE. Index exit: the opposite zero cross.",
+  "params": {
+   "tf": 5,
+   "hp": 48,
+   "lp": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "hp": [
+    24,
+    48,
+    96
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "High-pass 48, low-pass 10 (page defaults). Slope-turn alerts not traded.",
+  "index_entries": {
+   "NIFTY": 5885,
+   "SENSEX": 5856
+  }
+ },
+ {
+  "id": "L0718",
+  "kind": "indicator",
+  "title": "Even-better Sinewave",
+  "url": "https://www.luxalgo.com/library/indicator/even-better-sinewave/",
+  "family": "Statistics",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "wave crosses above zero (cycling market)",
+   "entry_short": "wave crosses below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "the opposite cross"
+  },
+  "rule_as_coded": "Even-better Sinewave (Ehlers): one-pole high-pass at `duration`, SuperSmoother 10, wave = 3-bar mean / root of its 3-bar power. A cross above zero -> CE, below -> PE. Index exit: the opposite zero cross.",
+  "params": {
+   "tf": 5,
+   "duration": 40
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "duration": [
+    20,
+    40,
+    80
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Duration 40, smoothing 10 (page defaults). The saturation regime layer is not used as a filter.",
+  "index_entries": {
+   "NIFTY": 5058,
+   "SENSEX": 5023
+  }
+ },
+ {
+  "id": "L0719",
+  "kind": "indicator",
+  "title": "Hurst Exponent",
+  "url": "https://www.luxalgo.com/library/indicator/hurst-exponent/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0720",
+  "kind": "indicator",
+  "title": "Autocorrelation",
+  "url": "https://www.luxalgo.com/library/indicator/autocorrelation/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0721",
+  "kind": "indicator",
+  "title": "Wavelet Decomposition",
+  "url": "https://www.luxalgo.com/library/indicator/wavelet-decomposition/",
+  "family": "Statistics",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "price crosses above the denoised reconstruction / trend turns up",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "a rolling 256-bar wavelet pyramid with a revising edge; causal endpoint only",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only)",
+  "index_entries": null
+ },
+ {
+  "id": "L0722",
+  "kind": "indicator",
+  "title": "Linear Regression Fan",
+  "url": "https://www.luxalgo.com/library/indicator/linear-regression-fan/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "manual anchors",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "regression fan between two hand-picked coordinates",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0723",
+  "kind": "indicator",
+  "title": "Visible Range Mean Deviation Histogram",
+  "url": "https://www.luxalgo.com/library/indicator/visible-range-mean-deviation-histogram/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0724",
+  "kind": "indicator",
+  "title": "Maximum-entropy Spectrum",
+  "url": "https://www.luxalgo.com/library/indicator/maximum-entropy-spectrum/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0725",
+  "kind": "indicator",
+  "title": "Lead-lag Detection",
+  "url": "https://www.luxalgo.com/library/indicator/lead-lag-detection/",
+  "family": "Statistics",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "second symbol"
+  ],
+  "testable": "no",
+  "testable_why": "cross-correlation with SP:SPX",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "needs data we do not have",
+  "index_entries": null
+ },
+ {
+  "id": "L0726",
+  "kind": "indicator",
+  "title": "Cointegration",
+  "url": "https://www.luxalgo.com/library/indicator/cointegration/",
+  "family": "Statistics",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "spread z-score below -2 while cointegrated",
+   "entry_short": "above +2",
+   "direction": "",
+   "timeframe": "",
+   "exits": "z back to 0"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "second symbol"
+  ],
+  "testable": "no",
+  "testable_why": "a pairs spread against a second symbol",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "needs data we do not have",
+  "index_entries": null
+ },
+ {
+  "id": "L0727",
+  "kind": "indicator",
+  "title": "Cubic Bézier Curve Extrapolation",
+  "url": "https://www.luxalgo.com/library/indicator/cubic-b-zier-curve-extrapolation/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "manual anchors",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "Bezier curve through four hand-placed points",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0728",
+  "kind": "indicator",
+  "title": "Hilbert Transform",
+  "url": "https://www.luxalgo.com/library/indicator/hilbert-transform/",
+  "family": "Statistics",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "lead line crosses above the sinewave (Cycle Turn Up)",
+   "entry_short": "lead crosses below (Cycle Turn Down)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "the opposite cross"
+  },
+  "rule_as_coded": "Hilbert Transform (Ehlers' sinewave on the bar midpoint, period clamped 6-50): the lead line (45 degrees ahead) crossing above the sinewave (Cycle Turn Up) -> CE, below (Cycle Turn Down) -> PE, only while the smoothed SNR is at least `snr` dB (the page's gate). Index exit: the opposite lead / sine cross.",
+  "params": {
+   "tf": 5,
+   "snr": 6.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "bar midpoints",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Source hl2, period 6-50, SNR gate 6 dB (page defaults). The trend-mode background (ignore crosses) is not coded.",
+  "index_entries": {
+   "NIFTY": 3086,
+   "SENSEX": 3157
+  }
+ },
+ {
+  "id": "L0729",
+  "kind": "indicator",
+  "title": "ArcTan Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/arctan-oscillator/",
+  "family": "Statistics",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "oscillator above zero",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "the page never says which normalised oscillator is squashed",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "the base oscillator is not defined on the page",
+  "index_entries": null
+ },
+ {
+  "id": "L0730",
+  "kind": "indicator",
+  "title": "Standard Deviation",
+  "url": "https://www.luxalgo.com/library/indicator/standard-deviation/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0731",
+  "kind": "indicator",
+  "title": "Distribution Moments",
+  "url": "https://www.luxalgo.com/library/indicator/distribution-moments/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0732",
+  "kind": "indicator",
+  "title": "Decycler",
+  "url": "https://www.luxalgo.com/library/indicator/decycler/",
+  "family": "Statistics",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "oscillator crosses above zero (fast decycler overtakes the slow)",
+   "entry_short": "crosses below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "the opposite cross"
+  },
+  "rule_as_coded": "Decycler oscillator (Ehlers): decycler = close - its two-pole high-pass; the fast (30) decycler crossing above the slow (`slow`) one (the oscillator's zero cross) -> CE, below -> PE. Index exit: the opposite cross.",
+  "params": {
+   "tf": 5,
+   "slow": 60
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "slow": [
+    45,
+    60,
+    120
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Fast 30 / Slow 60 (page defaults). The +/- 0.5 band cross (a stricter trigger) is not coded.",
+  "index_entries": {
+   "NIFTY": 3643,
+   "SENSEX": 3627
+  }
+ },
+ {
+  "id": "L0733",
+  "kind": "indicator",
+  "title": "Correlation Coefficient",
+  "url": "https://www.luxalgo.com/library/indicator/correlation-coefficient/",
+  "family": "Statistics",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "second symbol"
+  ],
+  "testable": "no",
+  "testable_why": "correlation with SP:SPX",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "needs data we do not have",
+  "index_entries": null
+ },
+ {
+  "id": "L0734",
+  "kind": "indicator",
+  "title": "ARIMA Forecasts",
+  "url": "https://www.luxalgo.com/library/indicator/arima-forecasts/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0735",
+  "kind": "indicator",
+  "title": "Nadaraya-Watson Envelope",
+  "url": "https://www.luxalgo.com/library/indicator/nadaraya-watson-envelope/",
+  "family": "Machine Learning",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "price crosses below the lower envelope (stretched decline, mean-reversion long)",
+   "entry_short": "price crosses above the upper envelope",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "back toward the centre"
+  },
+  "rule_as_coded": "Nadaraya-Watson Envelope, non-repainting endpoint mode: a Gaussian-kernel (bandwidth `bw`) endpoint estimate over the last 500 tf closes; bands = estimate +/- 3 x the 499-bar mean absolute deviation of close from it. A close crossing below the lower band -> CE (stretched decline, contrarian); above the upper -> PE. Index exit: a close back at the estimate (the centre).",
+  "params": {
+   "tf": 5,
+   "bw": 8
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "bw": [
+    4,
+    8,
+    16
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Bandwidth 8, Mult 3, 500-bar window are the script's defaults; the non-repainting endpoint mode is used (the default repainting fit reads the future).",
+  "index_entries": {
+   "NIFTY": 787,
+   "SENSEX": 776
+  }
+ },
+ {
+  "id": "L0736",
+  "kind": "indicator",
+  "title": "kNN Market Architecture",
+  "url": "https://www.luxalgo.com/library/indicator/knn-market-architecture/",
+  "family": "Machine Learning",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "break of structure upward on the bias layer",
+   "entry_short": "downward",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "pivots from OHLC (the Delta Tank needs volume)",
+  "priced": false,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98,160 over 865 trades)"
+  },
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only)",
+  "index_entries": null
+ },
+ {
+  "id": "L0737",
+  "kind": "indicator",
+  "title": "Dynamic Time Warping Similarity",
+  "url": "https://www.luxalgo.com/library/indicator/dynamic-time-warping-similarity/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0738",
+  "kind": "indicator",
+  "title": "Nadaraya-Watson Smoothers",
+  "url": "https://www.luxalgo.com/library/indicator/nadaraya-watson-smoothers/",
+  "family": "Machine Learning",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the endpoint smoother turns up",
+   "entry_short": "turns down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "the opposite turn"
+  },
+  "rule_as_coded": "Nadaraya-Watson Smoothers, causal endpoint mode (bandwidth `bw`, 500 bars) on tf closes: the estimate turning up (rising after not rising) -> CE, turning down -> PE. Index exit: the opposite turn.",
+  "params": {
+   "tf": 5,
+   "bw": 8
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "bw": [
+    4,
+    8,
+    16
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Endpoint (non-repainting) mode; bandwidth 8, 500 bars (script defaults). Repainting labels not used.",
+  "index_entries": {
+   "NIFTY": 8334,
+   "SENSEX": 8237
+  }
+ },
+ {
+  "id": "L0739",
+  "kind": "indicator",
+  "title": "The Echo Forecast",
+  "url": "https://www.luxalgo.com/library/indicator/the-echo-forecast/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0740",
+  "kind": "indicator",
+  "title": "KDE Value Clouds",
+  "url": "https://www.luxalgo.com/library/indicator/kde-value-clouds/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0741",
+  "kind": "indicator",
+  "title": "Structural SVM Ranker",
+  "url": "https://www.luxalgo.com/library/indicator/structural-svm-ranker/",
+  "family": "Machine Learning",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "BOS / CHoCH up with a score above 60-70",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "relative volume via the ATM option volume proxy",
+  "priced": false,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98,160 over 865 trades)"
+  },
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only)",
+  "index_entries": null
+ },
+ {
+  "id": "L0742",
+  "kind": "indicator",
+  "title": "Historical Price Projection",
+  "url": "https://www.luxalgo.com/library/indicator/historical-price-projection/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "manual anchor",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "replays a hand-picked window",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0743",
+  "kind": "indicator",
+  "title": "AI Channels (Clustering)",
+  "url": "https://www.luxalgo.com/library/indicator/ai-channels-clustering/",
+  "family": "Machine Learning",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "price moves above the upper extremity (uptrend)",
+   "entry_short": "below the lower extremity",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "AI Channels (Clustering): rolling k-means (`k` clusters, up to 10 passes) on the last `window` tf closes; the upper extremity is the highest centroid, the lower the lowest (exact centroids, no denoise). A close crossing above the previous bar's upper extremity -> CE (uptrend), below the lower -> PE. No index exit.",
+  "params": {
+   "tf": 5,
+   "window": 50,
+   "k": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "window": [
+    25,
+    50,
+    100
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "closes",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Window Size 50 and 5 clusters (page prints no default; assumed); Denoise Channels not coded (exact centroids).",
+  "index_entries": {
+   "NIFTY": 6092,
+   "SENSEX": 6107
+  }
+ },
+ {
+  "id": "L0744",
+  "kind": "indicator",
+  "title": "Machine Learning: Gaussian Process Regression",
+  "url": "https://www.luxalgo.com/library/indicator/machine-learning-gaussian-process-regression/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0745",
+  "kind": "indicator",
+  "title": "Decision Trees",
+  "url": "https://www.luxalgo.com/library/indicator/decision-trees/",
+  "family": "Machine Learning",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "prediction crosses above the centre (Bullish Flip)",
+   "entry_short": "below (Bearish Flip)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "one of five features is relative volume",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only)",
+  "index_entries": null
+ },
+ {
+  "id": "L0746",
+  "kind": "indicator",
+  "title": "Model Stacking",
+  "url": "https://www.luxalgo.com/library/indicator/model-stacking/",
+  "family": "Machine Learning",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "stacked probability crosses above 60",
+   "entry_short": "below 40",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "a volume/volatility base learner",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only)",
+  "index_entries": null
+ },
+ {
+  "id": "L0747",
+  "kind": "indicator",
+  "title": "Matrix Profile",
+  "url": "https://www.luxalgo.com/library/indicator/matrix-profile/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0748",
+  "kind": "indicator",
+  "title": "Gaussian Mixture Models",
+  "url": "https://www.luxalgo.com/library/indicator/gaussian-mixture-models/",
+  "family": "Machine Learning",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "no",
+  "testable_why": "no entry rule on the page (a display / statistic / level map)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "regime probabilities, not directional",
+  "not_priced_why": "no entry rule",
+  "index_entries": null
+ },
+ {
+  "id": "L0749",
+  "kind": "indicator",
+  "title": "Gradient Boosting",
+  "url": "https://www.luxalgo.com/library/indicator/gradient-boosting/",
+  "family": "Machine Learning",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "P(up) crosses above the centre / above the 60% threshold",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "five price features",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap: ranked below the 39 priced items on how explicit and mechanical the page's entry is (page text only)",
+  "index_entries": null
+ },
+ {
+  "id": "L0750",
+  "kind": "indicator",
+  "title": "Ensemble Voting of Signals",
+  "url": "https://www.luxalgo.com/library/indicator/ensemble-voting-of-signals/",
+  "family": "Machine Learning",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "consensus crosses above +20 (Buy rating)",
+   "entry_short": "crosses below -20 (Sell)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any",
+   "exits": "the opposite rating"
+  },
+  "rule_as_coded": "Ensemble Voting of Signals, the seven price voters (OBV and MFI need volume: left out): EMA20 vs EMA50, close vs SMA200, MACD 12/26/9 vs its signal (each +1 / -1), and RSI14, Stochastic %K 14/3, Bollinger %B 20/2 (x 100) and the Donchian-20 position (%), each +1 above 55, -1 below 45, else 0; score = 100 x the vote sum / 7, EMA3. A cross above +`thr` (Buy) -> CE, below -`thr` (Sell) -> PE. Index exit: the opposite rating.",
+  "params": {
+   "tf": 5,
+   "thr": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "thr": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "OBV and MFI voters need volume: left out (7 price voters)",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "notes": "Signal Threshold 20, smoothing 3, neutral zone 5, component lengths are the page's defaults; weights 1.",
+  "index_entries": {
+   "NIFTY": 4711,
+   "SENSEX": 4714
+  }
+ }
+]

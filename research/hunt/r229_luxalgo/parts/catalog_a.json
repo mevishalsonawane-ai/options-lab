@@ -1,0 +1,6612 @@
+[
+ {
+  "id": "C0018",
+  "kind": "concept",
+  "title": "Adaptive-lookback MA",
+  "url": "https://www.luxalgo.com/library/concept/adaptive-lookback-ma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0029",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0029 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0029",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0023",
+  "kind": "concept",
+  "title": "ADX / DMI System",
+  "url": "https://www.luxalgo.com/library/concept/adx-dmi-system/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0071",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0071 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0071",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0025",
+  "kind": "concept",
+  "title": "Alligator",
+  "url": "https://www.luxalgo.com/library/concept/alligator/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0074",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0074 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0074",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0028",
+  "kind": "concept",
+  "title": "Anchored MA",
+  "url": "https://www.luxalgo.com/library/concept/anchored-ma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0077",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0077 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0077",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0031",
+  "kind": "concept",
+  "title": "Andrews' Pitchfork",
+  "url": "https://www.luxalgo.com/library/concept/andrews-pitchfork/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0060",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0060 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0060",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0063",
+  "kind": "concept",
+  "title": "Bessel Filter",
+  "url": "https://www.luxalgo.com/library/concept/bessel-filter/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0100",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0100 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0100",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0068",
+  "kind": "concept",
+  "title": "Bill Williams Profitunity",
+  "url": "https://www.luxalgo.com/library/concept/bill-williams-profitunity/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0217",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0217 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0217",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0079",
+  "kind": "concept",
+  "title": "Breakout",
+  "url": "https://www.luxalgo.com/library/concept/breakout/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0010",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0010 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0010",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0089",
+  "kind": "concept",
+  "title": "Butterworth Filter",
+  "url": "https://www.luxalgo.com/library/concept/butterworth-filter/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0106",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0106 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0106",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0105",
+  "kind": "concept",
+  "title": "Chande Kroll Stop",
+  "url": "https://www.luxalgo.com/library/concept/chande-kroll-stop/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0094",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0094 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0094",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0107",
+  "kind": "concept",
+  "title": "Chandelier Stop",
+  "url": "https://www.luxalgo.com/library/concept/chandelier-stop/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": "L0086",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0086 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0086",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0113",
+  "kind": "concept",
+  "title": "Chebyshev Filters",
+  "url": "https://www.luxalgo.com/library/concept/chebyshev-filters/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0043",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0043 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0043",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0131",
+  "kind": "concept",
+  "title": "Continuation",
+  "url": "https://www.luxalgo.com/library/concept/continuation/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0049",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0049 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0049",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0133",
+  "kind": "concept",
+  "title": "Coral Trend",
+  "url": "https://www.luxalgo.com/library/concept/coral-trend/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0082",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0082 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0082",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0137",
+  "kind": "concept",
+  "title": "Correlation Trend Indicator",
+  "url": "https://www.luxalgo.com/library/concept/correlation-trend-indicator/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0027",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0027 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0027",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0161",
+  "kind": "concept",
+  "title": "Death Cross",
+  "url": "https://www.luxalgo.com/library/concept/death-cross/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0072",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0072 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0072",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0175",
+  "kind": "concept",
+  "title": "Disparity Index",
+  "url": "https://www.luxalgo.com/library/concept/disparity-index/",
+  "family": "Momentum & Oscillators",
+  "class": "no_rule",
+  "merged_into": "L0046",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0046 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0046",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0176",
+  "kind": "concept",
+  "title": "Displaced MA",
+  "url": "https://www.luxalgo.com/library/concept/displaced-ma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0102",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0102 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0102",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0187",
+  "kind": "concept",
+  "title": "Donchian Trend Rules",
+  "url": "https://www.luxalgo.com/library/concept/donchian-trend-rules/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0040",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0040 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0040",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0199",
+  "kind": "concept",
+  "title": "Dynamic S/R Via MA",
+  "url": "https://www.luxalgo.com/library/concept/dynamic-s-r-via-ma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0061",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0061 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0061",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0204",
+  "kind": "concept",
+  "title": "Ehlers Instantaneous Trendline",
+  "url": "https://www.luxalgo.com/library/concept/ehlers-instantaneous-trendline/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0065",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0065 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0065",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0205",
+  "kind": "concept",
+  "title": "Ehlers SuperSmoother",
+  "url": "https://www.luxalgo.com/library/concept/ehlers-supersmoother/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0063",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0063 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0063",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0206",
+  "kind": "concept",
+  "title": "Elastic Volume-weighted MA",
+  "url": "https://www.luxalgo.com/library/concept/elastic-volume-weighted-ma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0079",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0079 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0079",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0214",
+  "kind": "concept",
+  "title": "Elliptic Filter",
+  "url": "https://www.luxalgo.com/library/concept/elliptic-filter/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0055",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0055 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0055",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0215",
+  "kind": "concept",
+  "title": "EMA",
+  "url": "https://www.luxalgo.com/library/concept/ema/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0029",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0029 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0029",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0220",
+  "kind": "concept",
+  "title": "Envelope",
+  "url": "https://www.luxalgo.com/library/concept/envelope/",
+  "family": "Volatility",
+  "class": "no_rule",
+  "merged_into": "L0078",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0078 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0078",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0239",
+  "kind": "concept",
+  "title": "Exponential Smoothing Forecasts",
+  "url": "https://www.luxalgo.com/library/concept/exponential-smoothing-forecasts/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0101",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0101 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0101",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0267",
+  "kind": "concept",
+  "title": "FRAMA",
+  "url": "https://www.luxalgo.com/library/concept/frama/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0073",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0073 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0073",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0273",
+  "kind": "concept",
+  "title": "Gann Box",
+  "url": "https://www.luxalgo.com/library/concept/gann-box/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0056",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0056 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0056",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0274",
+  "kind": "concept",
+  "title": "Gann Fan & Angles",
+  "url": "https://www.luxalgo.com/library/concept/gann-fan-and-angles/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0081",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0081 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0081",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0275",
+  "kind": "concept",
+  "title": "Gann HiLo Activator",
+  "url": "https://www.luxalgo.com/library/concept/gann-hilo-activator/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0016",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0016 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0016",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0276",
+  "kind": "concept",
+  "title": "Gann Method",
+  "url": "https://www.luxalgo.com/library/concept/gann-method/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0056",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0056 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0056",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0289",
+  "kind": "concept",
+  "title": "Gaussian Filter",
+  "url": "https://www.luxalgo.com/library/concept/gaussian-filter/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0058",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0058 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0058",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0293",
+  "kind": "concept",
+  "title": "Golden Cross",
+  "url": "https://www.luxalgo.com/library/concept/golden-cross/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0050",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0050 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0050",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0297",
+  "kind": "concept",
+  "title": "Guppy GMMA",
+  "url": "https://www.luxalgo.com/library/concept/guppy-gmma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0092",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0092 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0092",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0298",
+  "kind": "concept",
+  "title": "Halftrend",
+  "url": "https://www.luxalgo.com/library/concept/halftrend/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0088",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0088 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0088",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0303",
+  "kind": "concept",
+  "title": "Harmonic MA",
+  "url": "https://www.luxalgo.com/library/concept/harmonic-ma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0090",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0090 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0090",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0313",
+  "kind": "concept",
+  "title": "Higher-timeframe Trend Filter",
+  "url": "https://www.luxalgo.com/library/concept/higher-timeframe-trend-filter/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": "L0053",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0053 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0053",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0316",
+  "kind": "concept",
+  "title": "HMA",
+  "url": "https://www.luxalgo.com/library/concept/hma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0066",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0066 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0066",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0317",
+  "kind": "concept",
+  "title": "Hodrick-Prescott Filter",
+  "url": "https://www.luxalgo.com/library/concept/hodrick-prescott-filter/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": "L0078",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0078 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0078",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0323",
+  "kind": "concept",
+  "title": "Ichimoku Signals",
+  "url": "https://www.luxalgo.com/library/concept/ichimoku-signals/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish TK cross graded strong: close above the cloud, Chikou clear",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite TK cross"
+  },
+  "rule_as_coded": "Ichimoku Signals (LuxAlgo concept, 9 / 26 / 52): a TK cross (Tenkan crossing Kijun) graded strong - a bullish cross with the close above the cloud (spans A / B as plotted 26 bars ahead, i.e. computed 26 bars back) and the Chikou clear (close above the close 26 bars back) -> CE; the mirror -> PE, on tf bars 09:30-14:30. Index exit: the opposite TK cross.",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": {
+   "id": "S044",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs -31,314 over 423 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1189,
+   "SENSEX": 1209
+  },
+  "notes": "Concept page with no Library implementation; its strong-grade TK cross (confluence the page describes) is coded. Kumo breakouts and twists are separate events, not coded."
+ },
+ {
+  "id": "C0324",
+  "kind": "concept",
+  "title": "Ichimoku System",
+  "url": "https://www.luxalgo.com/library/concept/ichimoku-system/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0025",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0025 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0025",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0325",
+  "kind": "concept",
+  "title": "Ichimoku Theories",
+  "url": "https://www.luxalgo.com/library/concept/ichimoku-theories/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": "L0012",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0012 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0012",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0345",
+  "kind": "concept",
+  "title": "Intraday Time-of-day Effects",
+  "url": "https://www.luxalgo.com/library/concept/intraday-time-of-day-effects/",
+  "family": "Time, Sessions & Seasonality",
+  "class": "no_rule",
+  "merged_into": "L0054",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0054 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0054",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0354",
+  "kind": "concept",
+  "title": "JMA",
+  "url": "https://www.luxalgo.com/library/concept/jma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0057",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0057 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0057",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0360",
+  "kind": "concept",
+  "title": "KAMA",
+  "url": "https://www.luxalgo.com/library/concept/kama/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0077",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0077 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0077",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0362",
+  "kind": "concept",
+  "title": "Kaufman Efficiency Ratio",
+  "url": "https://www.luxalgo.com/library/concept/kaufman-efficiency-ratio/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0077",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0077 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0077",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0372",
+  "kind": "concept",
+  "title": "Laguerre Filter",
+  "url": "https://www.luxalgo.com/library/concept/laguerre-filter/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0047",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0047 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0047",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0378",
+  "kind": "concept",
+  "title": "Level Interaction Rules",
+  "url": "https://www.luxalgo.com/library/concept/level-interaction-rules/",
+  "family": "Support/Resistance & Levels",
+  "class": "duplicate",
+  "merged_into": "L0010",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0010 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0010",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0393",
+  "kind": "concept",
+  "title": "MA Envelope",
+  "url": "https://www.luxalgo.com/library/concept/ma-envelope/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0116",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0116 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0116",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0394",
+  "kind": "concept",
+  "title": "MA of MA",
+  "url": "https://www.luxalgo.com/library/concept/ma-of-ma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0038",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0038 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0038",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0395",
+  "kind": "concept",
+  "title": "MA Ribbon",
+  "url": "https://www.luxalgo.com/library/concept/ma-ribbon/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": "L0087",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0087 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0087",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0396",
+  "kind": "concept",
+  "title": "MA Slope Filter",
+  "url": "https://www.luxalgo.com/library/concept/ma-slope-filter/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": "L0085",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0085 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0085",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0401",
+  "kind": "concept",
+  "title": "MAMA/FAMA",
+  "url": "https://www.luxalgo.com/library/concept/mama-fama/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0070",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0070 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0070",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0422",
+  "kind": "concept",
+  "title": "MLMA",
+  "url": "https://www.luxalgo.com/library/concept/mlma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0032",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0032 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0032",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0434",
+  "kind": "concept",
+  "title": "Moving Average Crossovers",
+  "url": "https://www.luxalgo.com/library/concept/moving-average-crossovers/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0033",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0033 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0033",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0435",
+  "kind": "concept",
+  "title": "MTF Alignment & Confluence Scoring",
+  "url": "https://www.luxalgo.com/library/concept/mtf-alignment-and-confluence-scoring/",
+  "family": "Meta & Composition",
+  "class": "no_rule",
+  "merged_into": "L0085",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0085 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0085",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0450",
+  "kind": "concept",
+  "title": "NRTR",
+  "url": "https://www.luxalgo.com/library/concept/nrtr/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0039",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0039 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0039",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0474",
+  "kind": "concept",
+  "title": "Overbought/oversold",
+  "url": "https://www.luxalgo.com/library/concept/overbought-oversold/",
+  "family": "Momentum & Oscillators",
+  "class": "duplicate",
+  "merged_into": "L0084",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0084 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0084",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0479",
+  "kind": "concept",
+  "title": "Parabolic SAR",
+  "url": "https://www.luxalgo.com/library/concept/parabolic-sar/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0099",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0099 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0099",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0481",
+  "kind": "concept",
+  "title": "Parameter Stability",
+  "url": "https://www.luxalgo.com/library/concept/parameter-stability/",
+  "family": "Backtesting & Validation",
+  "class": "no_rule",
+  "merged_into": "L0007",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0007 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0007",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0490",
+  "kind": "concept",
+  "title": "Percentile Rank",
+  "url": "https://www.luxalgo.com/library/concept/percentile-rank/",
+  "family": "Statistics",
+  "class": "no_rule",
+  "merged_into": "L0019",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0019 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0019",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0503",
+  "kind": "concept",
+  "title": "Polynomial Regression Band",
+  "url": "https://www.luxalgo.com/library/concept/polynomial-regression-band/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0024",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0024 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0024",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0523",
+  "kind": "concept",
+  "title": "Pullback",
+  "url": "https://www.luxalgo.com/library/concept/pullback/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0015",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0015 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0015",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0531",
+  "kind": "concept",
+  "title": "R-squared Trend Fit",
+  "url": "https://www.luxalgo.com/library/concept/r-squared-trend-fit/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0104",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0104 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0104",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0533",
+  "kind": "concept",
+  "title": "Rainbow MA Stack",
+  "url": "https://www.luxalgo.com/library/concept/rainbow-ma-stack/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0068",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0068 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0068",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0536",
+  "kind": "concept",
+  "title": "Random Walk Index",
+  "url": "https://www.luxalgo.com/library/concept/random-walk-index/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0098",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0098 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0098",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0538",
+  "kind": "concept",
+  "title": "Range Filter",
+  "url": "https://www.luxalgo.com/library/concept/range-filter/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "first long condition (close above the rising range filter) after a short state",
+   "entry_short": "first short condition after a long state",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite signal"
+  },
+  "rule_as_coded": "Range Filter (LuxAlgo concept; DonovanWall's filter, buy-and-sell form): the range = EMA(2 x per - 1) of EMA(per) of |close - previous close|, x mult; the filter steps toward the close only by what exceeds that range. Long condition: close above the filter while it last stepped up; short: below it while it last stepped down; the first long after a short state -> CE, the first short after a long -> PE, on tf closes 09:30-14:30. Index exit: the opposite signal.",
+  "params": {
+   "tf": 5,
+   "per": 100,
+   "mult": 3.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "per": [
+    50,
+    100,
+    200
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1882,
+   "SENSEX": 1843
+  },
+  "notes": "Concept page with no Library implementation; DonovanWall's widely ported form (period 100, multiplier 3) coded."
+ },
+ {
+  "id": "C0566",
+  "kind": "concept",
+  "title": "Reversal",
+  "url": "https://www.luxalgo.com/library/concept/reversal/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0006",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0006 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0006",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0570",
+  "kind": "concept",
+  "title": "RMA",
+  "url": "https://www.luxalgo.com/library/concept/rma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0108",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0108 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0108",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0590",
+  "kind": "concept",
+  "title": "Santa Claus Rally",
+  "url": "https://www.luxalgo.com/library/concept/santa-claus-rally/",
+  "family": "",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a calendar window of daily closes (last 5 December + first 2 January sessions); multi-day, no intraday form",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "C0616",
+  "kind": "concept",
+  "title": "SMA",
+  "url": "https://www.luxalgo.com/library/concept/sma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0093",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0093 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0093",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0624",
+  "kind": "concept",
+  "title": "Speed Resistance Lines",
+  "url": "https://www.luxalgo.com/library/concept/speed-resistance-lines/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0095",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0095 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0095",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0645",
+  "kind": "concept",
+  "title": "Strike Walls",
+  "url": "https://www.luxalgo.com/library/concept/strike-walls/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "option-positioning context (call / put walls); no entry rule stated",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Walls could be built from the lake's chain OI, but the page gives no entry rule.",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "C0649",
+  "kind": "concept",
+  "title": "Supertrend",
+  "url": "https://www.luxalgo.com/library/concept/supertrend/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0026",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0026 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0026",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0662",
+  "kind": "concept",
+  "title": "Swiss Army Knife Filter",
+  "url": "https://www.luxalgo.com/library/concept/swiss-army-knife-filter/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0062",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0062 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0062",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0664",
+  "kind": "concept",
+  "title": "T3",
+  "url": "https://www.luxalgo.com/library/concept/t3/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0064",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0064 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0064",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0687",
+  "kind": "concept",
+  "title": "TRAMA",
+  "url": "https://www.luxalgo.com/library/concept/trama/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0011",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0011 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0011",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0688",
+  "kind": "concept",
+  "title": "Trend Acceleration/inflection",
+  "url": "https://www.luxalgo.com/library/concept/trend-acceleration-inflection/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0069",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0069 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0069",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0689",
+  "kind": "concept",
+  "title": "Trend Exhaustion",
+  "url": "https://www.luxalgo.com/library/concept/trend-exhaustion/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0045",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0045 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0045",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0690",
+  "kind": "concept",
+  "title": "Trend Intensity Index",
+  "url": "https://www.luxalgo.com/library/concept/trend-intensity-index/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0091",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0091 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0091",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0691",
+  "kind": "concept",
+  "title": "Trend Magic",
+  "url": "https://www.luxalgo.com/library/concept/trend-magic/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0018",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0018 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0018",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0692",
+  "kind": "concept",
+  "title": "Trend-quality Composites",
+  "url": "https://www.luxalgo.com/library/concept/trend-quality-composites/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": "L0096",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0096 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0096",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0694",
+  "kind": "concept",
+  "title": "Trend Regime Label",
+  "url": "https://www.luxalgo.com/library/concept/trend-regime-label/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0051",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0051 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0051",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0695",
+  "kind": "concept",
+  "title": "Trendline",
+  "url": "https://www.luxalgo.com/library/concept/trendline/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0008",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0008 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0008",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0700",
+  "kind": "concept",
+  "title": "TRIN",
+  "url": "https://www.luxalgo.com/library/concept/trin/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "TRIN well below 1.0 (buying pressure)",
+   "entry_short": "TRIN well above 1.0",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "needs NYSE breadth internals (advancers / decliners and their volume)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "C0711",
+  "kind": "concept",
+  "title": "UHL Adaptive MA",
+  "url": "https://www.luxalgo.com/library/concept/uhl-adaptive-ma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0107",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0107 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0107",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0714",
+  "kind": "concept",
+  "title": "Ultimate Smoother",
+  "url": "https://www.luxalgo.com/library/concept/ultimate-smoother/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0097",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0097 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0097",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0728",
+  "kind": "concept",
+  "title": "VIDYA",
+  "url": "https://www.luxalgo.com/library/concept/vidya/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0076",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0076 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0076",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0744",
+  "kind": "concept",
+  "title": "Volume-adjusted MA",
+  "url": "https://www.luxalgo.com/library/concept/volume-adjusted-ma/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0052",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0052 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0052",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0746",
+  "kind": "concept",
+  "title": "Volume at Breakout",
+  "url": "https://www.luxalgo.com/library/concept/volume-at-breakout/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0034",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0034 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0034",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0763",
+  "kind": "concept",
+  "title": "VVIX",
+  "url": "https://www.luxalgo.com/library/concept/vvix/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "needs the VVIX index (options on VIX); no Indian equivalent in the lake",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "C0778",
+  "kind": "concept",
+  "title": "Whittaker\u2013Henderson Smoother",
+  "url": "https://www.luxalgo.com/library/concept/whittaker-henderson-smoother/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": "L0078",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0078 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0078",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "C0800",
+  "kind": "concept",
+  "title": "ZLEMA",
+  "url": "https://www.luxalgo.com/library/concept/zlema/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0028",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0028 carries the rule",
+  "priced": false,
+  "not_priced_why": "merged into L0028",
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept (definition / history / reading guide); no tradable rule beyond its implementation's."
+ },
+ {
+  "id": "L0001",
+  "kind": "indicator",
+  "title": "No-Wick Retest Levels",
+  "url": "https://www.luxalgo.com/library/indicator/no-wick-retest-levels/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "price returns to an untapped no-wick (no lower wick) level while the 1-minute EMA trend is up",
+   "entry_short": "price returns to an untapped no-upper-wick level while the 1-minute EMA trend is down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "ATR take-profit and stop-loss boxes (ATR multiple)"
+  },
+  "rule_as_coded": "No-Wick Retest Levels (LuxAlgo): a tf candle closing up with no lower wick (open - low <= tol_ticks x 0.05 points) leaves an untapped support at its low; closing down with no upper wick, a resistance at its high (last 10 each). The first later bar trading back to a support while the 1-minute trend is up (EMA fast > EMA slow and the close above the fast EMA, read at the bar's last minute) -> CE; to a resistance in a 1-minute downtrend -> PE; a tapped level is spent either way. 09:30-14:30. Index exits: target close + tp x ATR(atr_len), stop close - sl x ATR (mirror for PE).",
+  "params": {
+   "tf": 5,
+   "tol_ticks": 0,
+   "fast": 9,
+   "slow": 21,
+   "atr_len": 14,
+   "tp": 2.0,
+   "sl": 1.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "tp": [
+    1.0,
+    2.0,
+    4.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough (the 1-minute EMA trend filter is read from the index minutes)",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 449,
+   "SENSEX": 566
+  },
+  "notes": "Page publishes no numeric defaults: fixed here as wick tolerance 0 ticks, EMA 9 / 21 on 1-minute closes with the close-on-trend-side check on, ATR 14, TP 2 ATR, SL 1 ATR, last 10 untapped levels per side. Levels come from tf candles; the entry is decided at the close of the bar that taps the level (fill next minute), not at the level."
+ },
+ {
+  "id": "L0002",
+  "kind": "indicator",
+  "title": "SuperTrend AI (Clustering)",
+  "url": "https://www.luxalgo.com/library/indicator/supertrend-ai-clustering/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the final SuperTrend (factor from the best performance cluster) flips up",
+   "entry_short": "it flips down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite flip"
+  },
+  "rule_as_coded": "SuperTrend AI (Clustering) (LuxAlgo): Supertrends with factors fmin..fmax step `step` (ATR atr_len) are scored by a performance EMA (perf_alpha); k-means with 3 clusters picks the best cluster's mean factor each bar; the final Supertrend's flip at a bar close -> CE (up) / PE (down), 09:30-14:30. Index exit: the opposite flip.",
+  "params": {
+   "tf": 5,
+   "atr_len": 10,
+   "fmin": 1.0,
+   "fmax": 5.0,
+   "step": 0.5,
+   "perf_alpha": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "perf_alpha": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough (the k-means step is computed exactly as described, on past bars only)",
+  "priced": true,
+  "r219": {
+   "id": "S031",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -45,579 over 503 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3061,
+   "SENSEX": 3074
+  },
+  "notes": "Defaults set from the published script (not on the page): ATR 10, factors 1-5 step 0.5, performance memory 10, cluster 'Best'. k-means is re-run each bar on the 9 current performance scores (centroids seeded at quartiles); the historical-bars cap does not matter for a per-bar clustering."
+ },
+ {
+  "id": "L0003",
+  "kind": "indicator",
+  "title": "Signal Forge",
+  "url": "https://www.luxalgo.com/library/indicator/signal-forge/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "all enabled filters agree bullish (Strict Mode orb)",
+   "entry_short": "all agree bearish",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "optional ATR TP / SL / trail"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "The page does not say which of the 11 filters are enabled by default.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0004",
+  "kind": "indicator",
+  "title": "Volumetric Regression Heatmap",
+  "url": "https://www.luxalgo.com/library/indicator/volumetric-regression-heatmap/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close beyond the lower SD band while the channel is flat (oversold)",
+   "entry_short": "close beyond the upper band (overbought)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "the fit is index-only but the heat bands need volume; signals repaint on refit",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "The page says signals are redrawn against the latest fit (repainting); a causal form would need its own design.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0005",
+  "kind": "indicator",
+  "title": "KNN Supertrend Horizon",
+  "url": "https://www.luxalgo.com/library/indicator/knn-supertrend-horizon/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the horizon vote flips bullish",
+   "entry_short": "flips bearish",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite flip"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "kNN classifier on RSI / ATR features (past bars only) is codable; volume orbs are context",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0006",
+  "kind": "indicator",
+  "title": "Reversal Signals",
+  "url": "https://www.luxalgo.com/library/indicator/reversal-signals/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a completed bullish momentum phase (9 closes below the close 4 bars back) followed by a bullish price flip (L label)",
+   "entry_short": "the mirror (S label)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "optional risk levels (not used)"
+  },
+  "rule_as_coded": "Reversal Signals (LuxAlgo, the momentum-phase setup): `phase` consecutive tf closes below the close `cmp` bars earlier complete a bullish momentum phase; the first later bar closing above the close `cmp` bars earlier (the price flip) prints the L -> CE; the mirror prints S -> PE, 09:30-14:30. A completed opposite phase cancels a waiting one. No index exit (the risk levels are optional).",
+  "params": {
+   "tf": 5,
+   "cmp": 4,
+   "phase": 9
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "phase": [
+    7,
+    9,
+    13
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2144,
+   "SENSEX": 2116
+  },
+  "notes": "Only the momentum-phase setup is coded (the page's first trade class); the 13-count exhaustion phase, the 'qualified' class and the 8th-candle validation are not. Counts on closes vs 4 bars back are the page's."
+ },
+ {
+  "id": "L0007",
+  "kind": "indicator",
+  "title": "Supertrend Parameter Sensitivity 3D",
+  "url": "https://www.luxalgo.com/library/indicator/supertrend-parameter-sensitivity-3d/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a parameter-sensitivity surface and dashboard, no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0008",
+  "kind": "indicator",
+  "title": "Trendlines with Breaks",
+  "url": "https://www.luxalgo.com/library/indicator/trendlines-with-breaks/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close breaks above the pivot-anchored descending resistance trendline (break of the upper trendline)",
+   "entry_short": "close breaks below the ascending support trendline",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite break (the page: also usable as an exit trigger)"
+  },
+  "rule_as_coded": "Trendlines with Breaks (LuxAlgo, ATR slope, no backpaint): a pivot high (length bars each side, known `length` bars later) starts a resistance line falling by ATR(length) / length x mult per bar; a pivot low a support line rising the same way. A close above the resistance line projected to the current bar -> CE, below the support line -> PE (once per line), 09:30-14:30. Index exit: the opposite break.",
+  "params": {
+   "tf": 5,
+   "length": 14,
+   "mult": 1.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": {
+   "id": "S082",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -148,471 over 1634 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2340,
+   "SENSEX": 2299
+  },
+  "notes": "Backpaint off (lines as known in real time, as the page recommends for evaluation); ATR slope method, length 14, slope 1 (page default 14; slope 1 from the published script). One signal per line."
+ },
+ {
+  "id": "L0009",
+  "kind": "indicator",
+  "title": "Trendline Breakout Navigator",
+  "url": "https://www.luxalgo.com/library/indicator/trendline-breakout-navigator/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "background turns green (break above a bearish trendline or a new higher high)",
+   "entry_short": "background turns red",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "three self-optimising trendlines from swings; refit details not published",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0010",
+  "kind": "indicator",
+  "title": "Breakouts with Tests & Retests",
+  "url": "https://www.luxalgo.com/library/indicator/breakouts-with-tests-retests/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "after a close up through a swing-high area (breakout), a bar opening inside it and closing above it (retest)",
+   "entry_short": "after a close down through a swing-low area, a bar opening inside it and closing below it",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "Breakouts with Tests & Retests (LuxAlgo): swing points (left 10, right 1 bars, known at the right bar) make areas width x ATR(200) deep; a close through an area against its bias is the breakout (colour flip); after it, a bar opening inside the area and closing beyond it in the breakout's direction is the retest (hollow triangle, 'the classic continuation cue') -> CE (above a broken swing-high area) / PE (below a broken swing-low area), the first retest per area only, 09:30-14:30. Areas live max_bars bars; the last 5 per side are tracked. No index exit.",
+  "params": {
+   "tf": 5,
+   "left": 10,
+   "right": 1,
+   "width": 1.0,
+   "max_bars": 500
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "width": [
+    0.5,
+    1.0,
+    2.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": {
+   "id": "S112",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 1 of 6 years profitable, 2x net Rs -229,206 over 1964 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 4933,
+   "SENSEX": 4903
+  },
+  "notes": "Retest (the page's 'classic continuation cue') is the entry; tests (bounces) are not traded. Areas are swing-high [ph - width x ATR200, ph] / swing-low [pl, pl + width x ATR200] (area geometry fixed here); the last 5 areas per side are tracked and only the first retest per area is taken (label gap 'Minimum Bars' has no stated default)."
+ },
+ {
+  "id": "L0011",
+  "kind": "indicator",
+  "title": "Trend Regularity Adaptive Moving Average",
+  "url": "https://www.luxalgo.com/library/indicator/trend-regularity-adaptive-moving-average/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above TRAMA",
+   "entry_short": "close crosses below TRAMA",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite cross"
+  },
+  "rule_as_coded": "Trend Regularity Adaptive Moving Average (LuxAlgo TRAMA): tc = SMA(length) of 'the highest high or the lowest low of `length` bars changed' squared; ama += tc x (close - ama). A tf close crossing above TRAMA -> CE, below -> PE, 09:30-14:30. Index exit: the opposite cross.",
+  "params": {
+   "tf": 5,
+   "length": 99
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    50,
+    99,
+    200
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3228,
+   "SENSEX": 3089
+  },
+  "notes": "Length 99 from the published script (page gives no number)."
+ },
+ {
+  "id": "L0012",
+  "kind": "indicator",
+  "title": "Ichimoku Theories",
+  "url": "https://www.luxalgo.com/library/indicator/ichimoku-theories/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "an analysis framework (time cycles, wave classes, price targets); no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0013",
+  "kind": "indicator",
+  "title": "SuperTrend Recovery",
+  "url": "https://www.luxalgo.com/library/indicator/supertrend-recovery/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "BULL flip label",
+   "entry_short": "BEAR flip label",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite flip"
+  },
+  "rule_as_coded": "SuperTrend Recovery (LuxAlgo): classic Supertrend bands (hl2 -/+ mult x ATR(atr_len), ratcheted) flip on a close through the band in force; once price has gone thr x ATR against the trend from the switch price, the band tightens toward price each bar (band = alpha x close + (1 - alpha) x previous band). BULL flip -> CE, BEAR flip -> PE, 09:30-14:30. Index exit: the opposite flip.",
+  "params": {
+   "tf": 5,
+   "atr_len": 10,
+   "mult": 3.0,
+   "alpha_pct": 5.0,
+   "thr": 1.5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "mult": [
+    2.0,
+    3.0,
+    4.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": {
+   "id": "S031",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -45,579 over 503 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1795,
+   "SENSEX": 1834
+  },
+  "notes": "Page publishes no defaults: fixed as ATR 10, base multiplier 3, recovery alpha 5 %, recovery threshold 1.5 ATR. The recovery band can only tighten (never loosens a ratcheted band)."
+ },
+ {
+  "id": "L0014",
+  "kind": "indicator",
+  "title": "Evasive SuperTrend",
+  "url": "https://www.luxalgo.com/library/indicator/evasive-supertrend/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "BULL flip label (confirmed flip)",
+   "entry_short": "BEAR flip label",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite flip"
+  },
+  "rule_as_coded": "Evasive SuperTrend (LuxAlgo): classic Supertrend bands (hl2 -/+ mult x ATR(atr_len), ratcheted); when the close comes within noise x ATR of the band in force the band moves away by expand x ATR instead of ratcheting; a close through the band flips the state. BULL flip -> CE, BEAR flip -> PE, 09:30-14:30. Index exit: the opposite flip.",
+  "params": {
+   "tf": 5,
+   "atr_len": 10,
+   "mult": 3.0,
+   "noise": 1.0,
+   "expand": 0.5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "mult": [
+    2.0,
+    3.0,
+    4.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": {
+   "id": "S031",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -45,579 over 503 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 766,
+   "SENSEX": 827
+  },
+  "notes": "Page publishes no defaults: fixed as ATR 10, base multiplier 3, noise threshold 1.0 ATR, expansion 0.5 ATR."
+ },
+ {
+  "id": "L0015",
+  "kind": "indicator",
+  "title": "Trending Market Toolkit",
+  "url": "https://www.luxalgo.com/library/indicator/trending-market-toolkit/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "trade from the reversal area of a bullish model",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "model stop and target"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "proxy",
+  "testable_why": "reversal areas and trend models from swings; trigger rules only loosely described",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0016",
+  "kind": "indicator",
+  "title": "Gann HiLo Activator",
+  "url": "https://www.luxalgo.com/library/indicator/gann-hilo-activator/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above the previous bar's SMA(3) of highs (bullish flip)",
+   "entry_short": "close below the previous bar's SMA(3) of lows",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the flip back (the close that flips the state)"
+  },
+  "rule_as_coded": "Gann HiLo Activator (LuxAlgo): SMA(length) of highs and of lows; a close above the previous bar's high average turns the state up, a close below the previous bar's low average turns it down. Bullish flip -> CE, bearish -> PE, 09:30-14:30. Index exit: the opposite flip (the close that flips the state).",
+  "params": {
+   "tf": 5,
+   "length": 3
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    2,
+    3,
+    6
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 11388,
+   "SENSEX": 11646
+  },
+  "notes": "Length 3 SMA as published. Pullback 'held tests' are not traded."
+ },
+ {
+  "id": "L0017",
+  "kind": "indicator",
+  "title": "Reversal Candlestick Structure",
+  "url": "https://www.luxalgo.com/library/indicator/reversal-candlestick-structure/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a bullish pattern highlighted by the stochastic reversal filter",
+   "entry_short": "a bearish pattern so highlighted",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": {
+   "id": "S075",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -39,871 over 688 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": "Sixteen patterns; the stochastic filter's construction is not published.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0018",
+  "kind": "indicator",
+  "title": "Trend Magic",
+  "url": "https://www.luxalgo.com/library/indicator/trend-magic/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "CCI(20, hlc3) crosses up through zero (bullish flip)",
+   "entry_short": "CCI crosses below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite flip"
+  },
+  "rule_as_coded": "Trend Magic (LuxAlgo): the regime is the sign of CCI(cci_len) on hlc3 (>= 0 up, < 0 down); the ATR line only sets distance, never timing. A flip to up at a bar close -> CE, to down -> PE, 09:30-14:30. Index exit: the opposite flip.",
+  "params": {
+   "tf": 5,
+   "cci_len": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "cci_len": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 7048,
+   "SENSEX": 7031
+  },
+  "notes": "The ATR(5) x 1 line sets distance only, never timing, so only the CCI sign is needed."
+ },
+ {
+  "id": "L0019",
+  "kind": "indicator",
+  "title": "Reversal Probability Zone & Levels",
+  "url": "https://www.luxalgo.com/library/indicator/reversal-probability-zone-levels/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "statistical reversal zones and percentile levels; context, no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0020",
+  "kind": "indicator",
+  "title": "Reversal Probability Rows",
+  "url": "https://www.luxalgo.com/library/indicator/reversal-probability-rows/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a level map of reversal probabilities; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0021",
+  "kind": "indicator",
+  "title": "Breakout Detector (Previous MTF High Low Levels)",
+  "url": "https://www.luxalgo.com/library/indicator/breakout-detector-previous-mtf-high-low-levels/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above the previous higher-timeframe bar's high",
+   "entry_short": "close below its low",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "TP / SL boxes sized W:L from a base (RCM, ATR 200 or last swing)"
+  },
+  "rule_as_coded": "Breakout Detector (Previous MTF High Low Levels) (LuxAlgo): the previous completed htf-minute bar's high / low (htf bars from 09:15; the session's first ones read yesterday's last); a tf close above that high -> CE, below that low -> PE (newly), 09:30-14:30. No index exit (the page's TP / SL base has no stated default).",
+  "params": {
+   "tf": 5,
+   "htf": 60
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "htf": [
+    30,
+    60,
+    120
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough (the higher timeframe is built from the minutes)",
+  "priced": true,
+  "r219": {
+   "id": "S025",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -66,324 over 1109 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 6331,
+   "SENSEX": 6342
+  },
+  "notes": "HTF has no stated default: 60-minute bars from 09:15 (the first hour reads yesterday's last, partial 15:15 bar). TP / SL not coded (no stated default ratio or base); the lead's premium exits apply. False-breakout marks unused."
+ },
+ {
+  "id": "L0022",
+  "kind": "indicator",
+  "title": "Trendlines with Breaks Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/trendlines-with-breaks-oscillator/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "oscillator crosses above its signal line",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0023",
+  "kind": "indicator",
+  "title": "Machine Learning Moving Average",
+  "url": "https://www.luxalgo.com/library/indicator/machine-learning-moving-average/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "turning point: close above the upper band while the average rises (colour flips to the uptrend)",
+   "entry_short": "close below the lower band while it falls",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite turning point"
+  },
+  "rule_as_coded": "Machine Learning Moving Average (LuxAlgo, Gaussian process regression, forecast 0): an RBF kernel (width = the window) with noise sigma fitted to the last `window` tf closes less their mean, read at the newest bar; bands = the line -/+ mult x the window's mean absolute residual. Turning points: a close above the upper band while the line rises sets the bullish state, below the lower band while it falls the bearish one; a change to bullish -> CE, to bearish -> PE, 09:30-14:30. Index exit: the opposite turning point.",
+  "params": {
+   "tf": 5,
+   "window": 100,
+   "sigma": 0.01,
+   "mult": 1.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "window": [
+    50,
+    100,
+    200
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3055,
+   "SENSEX": 3040
+  },
+  "notes": "Defaults from the published script: window 100, forecast 0, sigma 0.01, mult 1; the GPR fit at the newest bar is a fixed linear filter of the window (causal). Bands = line -/+ mult x mean absolute residual over the window."
+ },
+ {
+  "id": "L0024",
+  "kind": "indicator",
+  "title": "Polynomial Regression Band",
+  "url": "https://www.luxalgo.com/library/indicator/polynomial-regression-band/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the causal end-point line turns up (slope turn)",
+   "entry_short": "it turns down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite slope turn"
+  },
+  "rule_as_coded": "Polynomial Regression Band (LuxAlgo, the causal end-point line): a degree-`degree` least-squares fit to the last `length` tf closes, keeping only the newest fitted value each bar. The end-point line turning up -> CE, turning down -> PE ('slope turns', the trend read), 09:30-14:30. Index exit: the opposite turn.",
+  "params": {
+   "tf": 5,
+   "length": 100,
+   "degree": 2
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    50,
+    100,
+    200
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 6665,
+   "SENSEX": 6500
+  },
+  "notes": "Only the end-point line is used ('only the end-point series suits rule testing', page)."
+ },
+ {
+  "id": "L0025",
+  "kind": "indicator",
+  "title": "SuperIchi",
+  "url": "https://www.luxalgo.com/library/indicator/superichi/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "read like classic Ichimoku (e.g. Tenkan over Kijun)",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "The page gives no specific signal beyond 'read it like classic Ichimoku'.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0026",
+  "kind": "indicator",
+  "title": "SuperTrend",
+  "url": "https://www.luxalgo.com/library/indicator/supertrend/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "flip to an uptrend (close above the upper band)",
+   "entry_short": "flip to a downtrend",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite flip"
+  },
+  "rule_as_coded": "SuperTrend (LuxAlgo, the standard formula): Supertrend(atr_len 10, mult 3) on tf bars; every direction flip at a bar close -> CE (to an uptrend) / PE (to a downtrend), 09:30-14:30. Index exit: the opposite flip. Same rule as R220's S031 (called with wait_bars 1, then decisions before 09:30 dropped).",
+  "params": {
+   "tf": 5,
+   "atr_len": 10,
+   "mult": 3.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "mult": [
+    2.0,
+    3.0,
+    4.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": {
+   "id": "S031",
+   "match": "same",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -45,579 over 503 trades)"
+  },
+  "status": "already_tested_r220",
+  "index_entries": {
+   "NIFTY": 1712,
+   "SENSEX": 1752
+  },
+  "notes": "Calls R220 S031 (same rule)."
+ },
+ {
+  "id": "L0027",
+  "kind": "indicator",
+  "title": "Correlation Trend Indicator",
+  "url": "https://www.luxalgo.com/library/indicator/correlation-trend-indicator/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "CTI enters the bullish regime (crosses above +0.5)",
+   "entry_short": "enters the bearish regime (< -0.5)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the regime ends (back inside +/- 0.5, 'return to neutral' alert)"
+  },
+  "rule_as_coded": "Correlation Trend Indicator (LuxAlgo, Ehlers): Pearson correlation of tf closes with a rising line over `length` bars. Entering the bullish regime (crossing above +thr) -> CE, the bearish one (below -thr) -> PE, 09:30-14:30. Index exit: the regime ends (the reading back inside +/- thr).",
+  "params": {
+   "tf": 5,
+   "length": 20,
+   "thr": 0.5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3629,
+   "SENSEX": 3678
+  },
+  "notes": "Zero crosses not traded (lagging, page)."
+ },
+ {
+  "id": "L0028",
+  "kind": "indicator",
+  "title": "ZLEMA",
+  "url": "https://www.luxalgo.com/library/indicator/zlema/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "slope flips up / close crosses above ZLEMA 21",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0029",
+  "kind": "indicator",
+  "title": "Moving Average Converging",
+  "url": "https://www.luxalgo.com/library/indicator/moving-average-converging/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the fast MA crosses above the converging MA",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "The page does not publish the lengths or the reset rule of the smoothing factor.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0030",
+  "kind": "indicator",
+  "title": "SuperTrend Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/supertrend-oscillator/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0026",
+  "rules": {
+   "entry_long": "SuperTrend buy signal (oscillator crosses 0)",
+   "entry_short": "SuperTrend sell signal",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": {
+   "id": "S031",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -45,579 over 503 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": "Its buy / sell symbols are the SuperTrend's own flips (price crossing the band), so the entries equal L0026's.",
+  "not_priced_why": "duplicate of L0026"
+ },
+ {
+  "id": "L0031",
+  "kind": "indicator",
+  "title": "Auto Trend Drawing",
+  "url": "https://www.luxalgo.com/library/indicator/auto-trend-drawing/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a repainting retrospective spline of structure; the page says not a real-time trigger",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0032",
+  "kind": "indicator",
+  "title": "MLMA",
+  "url": "https://www.luxalgo.com/library/indicator/mlma/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above the fitted mean / slope turns up",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0033",
+  "kind": "indicator",
+  "title": "Signal Moving Average",
+  "url": "https://www.luxalgo.com/library/indicator/signal-moving-average/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "price crosses above the signal MA",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "The construction of the range-divergent line is not published on the page.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0034",
+  "kind": "indicator",
+  "title": "Luminance Breakout Engine",
+  "url": "https://www.luxalgo.com/library/indicator/luminance-breakout-engine/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish Glow zone breach",
+   "entry_short": "bearish Glow zone breach",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough (volume only labels the order blocks)",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Period defaults and the composite's exact weights are not on the page.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0035",
+  "kind": "indicator",
+  "title": "SuperTrend Polyfactor Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/supertrend-polyfactor-oscillator/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "consensus line turns blue (bullish)",
+   "entry_short": "turns orange",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0036",
+  "kind": "indicator",
+  "title": "AI SuperTrend Clustering Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/ai-supertrend-clustering-oscillator/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "consensus output crosses above zero",
+   "entry_short": "crosses below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0037",
+  "kind": "indicator",
+  "title": "Chandelier Exit Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/chandelier-exit-oscillator/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a chandelier-stop oscillator for exits; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Exit tool only.",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0038",
+  "kind": "indicator",
+  "title": "MA of MA",
+  "url": "https://www.luxalgo.com/library/indicator/ma-of-ma/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the first EMA(20) crosses above the EMA of itself (turn detector)",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite cross"
+  },
+  "rule_as_coded": "MA of MA (LuxAlgo, EMA 20 into EMA 20): the first EMA(length) crossing above its own EMA(length) ('the turn detector read') -> CE, below -> PE, 09:30-14:30. Index exit: the opposite cross.",
+  "params": {
+   "tf": 5,
+   "length": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": {
+   "id": "S034",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -63,668 over 893 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1949,
+   "SENSEX": 1931
+  },
+  "notes": "Source-crosses-MA-of-MA read not coded (one rule per item)."
+ },
+ {
+  "id": "L0039",
+  "kind": "indicator",
+  "title": "NRTR",
+  "url": "https://www.luxalgo.com/library/indicator/nrtr/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the NRTR reverses up (close crosses above the line in force)",
+   "entry_short": "reverses down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite reversal"
+  },
+  "rule_as_coded": "NRTR (LuxAlgo, percentage mode): on tf closes the up state trails a line pct % under the highest close since the state began; a close below it reverses to the down state (line pct % over the lowest close), and back. Reversal up -> CE, down -> PE, 09:30-14:30. Index exit: the opposite reversal.",
+  "params": {
+   "tf": 5,
+   "pct": 2.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "pct": [
+    0.5,
+    1.0,
+    2.0
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 96,
+   "SENSEX": 91
+  },
+  "notes": "Percentage mode 2 % (the 2001 original, default). On 5-minute index bars 2 % reversals are rare (few entries); the grid's 0.5 / 1 % neighbours exist for that reason."
+ },
+ {
+  "id": "L0040",
+  "kind": "indicator",
+  "title": "Donchian Trend Rules",
+  "url": "https://www.luxalgo.com/library/indicator/donchian-trend-rules/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above the prior 20-bar high",
+   "entry_short": "close below the prior 20-bar low",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "a close beyond the prior 10-bar opposite extreme; direct reversal on an opposite entry"
+  },
+  "rule_as_coded": "Donchian Trend Rules (LuxAlgo, close trigger, long & short): a close above the previous n bars' high -> CE, below their low -> PE (newly), 09:30-14:30. Index exit: a close beyond the previous m bars' opposite extreme (an opposite entry is beyond it too). Same rule as R220's S047 (called with n, m).",
+  "params": {
+   "tf": 5,
+   "n": 20,
+   "m": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "n": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": {
+   "id": "S047",
+   "match": "same",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -155,250 over 2027 trades)"
+  },
+  "status": "already_tested_r220",
+  "index_entries": {
+   "NIFTY": 6060,
+   "SENSEX": 6107
+  },
+  "notes": "Calls R220 S047 (same rule)."
+ },
+ {
+  "id": "L0041",
+  "kind": "indicator",
+  "title": "Supertrend Channels",
+  "url": "https://www.luxalgo.com/library/indicator/supertrend-channels/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "channel extremities and middle line as S/R; no entry rule stated",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0042",
+  "kind": "indicator",
+  "title": "Trendlines Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/trendlines-oscillator/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "green line crosses above red (signal-line cross dot)",
+   "entry_short": "red crosses above green",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0043",
+  "kind": "indicator",
+  "title": "Chebyshev Filters",
+  "url": "https://www.luxalgo.com/library/indicator/chebyshev-filters/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "slope turns up / close crosses above the Chebyshev filter",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0044",
+  "kind": "indicator",
+  "title": "Probabilistic Breakout Forecaster",
+  "url": "https://www.luxalgo.com/library/indicator/probabilistic-breakout-forecaster/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "breakout probabilities as a filter; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0045",
+  "kind": "indicator",
+  "title": "Sequencer",
+  "url": "https://www.luxalgo.com/library/indicator/sequencer/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a completed bullish Lead-Up (blue)",
+   "entry_short": "a completed bearish Lead-Up (orange)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "none stated (completion levels are references)"
+  },
+  "rule_as_coded": "Sequencer (LuxAlgo, standard preparation, cancellation on): `prep` consecutive tf closes below the close `cmp` bars earlier complete a bullish preparation; it arms the Lead-Up, whose counts (not necessarily consecutive) are closes at or below the low 2 bars earlier; the `lead`-th completes it -> CE (a potential reversal higher). Mirror (closes above the close cmp back, then closes at or above the high 2 back) -> PE. An opposing preparation cancels a running Lead-Up. 09:30-14:30. No index exit.",
+  "params": {
+   "tf": 5,
+   "cmp": 4,
+   "prep": 9,
+   "lead": 13
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "lead": [
+    8,
+    13,
+    21
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 968,
+   "SENSEX": 994
+  },
+  "notes": "Defaults not on the page: the DeMark-style 9 / 13 with comparison period 4, standard preparation, suspension off, cancellation on. Lead-up counts: close <= low 2 bars back (bullish)."
+ },
+ {
+  "id": "L0046",
+  "kind": "indicator",
+  "title": "Moving Averages Proximity Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/moving-averages-proximity-oscillator/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "trend strength and proximity reads; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0047",
+  "kind": "indicator",
+  "title": "Laguerre Filter",
+  "url": "https://www.luxalgo.com/library/indicator/laguerre-filter/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above the Laguerre filter",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0048",
+  "kind": "indicator",
+  "title": "Candle Breakout Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/candle-breakout-oscillator/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish plot crosses above bearish",
+   "entry_short": "bearish crosses above bullish",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0049",
+  "kind": "indicator",
+  "title": "Continuation",
+  "url": "https://www.luxalgo.com/library/indicator/continuation/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "price clears the up-impulse extreme after a valid pause (continuation triangle)",
+   "entry_short": "the mirror in a downtrend",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "stop at the pause extreme (dotted stop level); a close through the prior swing resets"
+  },
+  "rule_as_coded": "Continuation (LuxAlgo, close resolution, range contraction on; volume contraction skipped, no index volume): swings of `swing` bars each side (known `swing` bars later). Up: two rising swing highs and two rising swing lows; the impulse leg runs from the last swing low to the highest high since; after a pause of min_pause..max_pause bars without a new high that gave back at most retr % of the leg and whose mean true range is below the leg's, a close above the impulse high -> CE. Mirror -> PE. 09:30-14:30. Index stop: the pause extreme (the page's stop level).",
+  "params": {
+   "tf": 5,
+   "swing": 10,
+   "min_pause": 3,
+   "max_pause": 40,
+   "retr": 61.8
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough (volume contraction is skipped without volume, as the page says)",
+  "priced": true,
+  "r219": {
+   "id": "S084",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 4,785 over 33 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 558,
+   "SENSEX": 529
+  },
+  "notes": "Trend arms on two rising swing highs and two rising swing lows (confirmed swings, 10 bars each side). Range contraction = pause mean true range below the impulse leg's. Expansion-on-resolution off (default)."
+ },
+ {
+  "id": "L0050",
+  "kind": "indicator",
+  "title": "Golden Cross",
+  "url": "https://www.luxalgo.com/library/indicator/golden-cross/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "SMA 50 crosses above SMA 200 (golden cross)",
+   "entry_short": "none (bullish event only)",
+   "direction": "golden cross -> CE only",
+   "timeframe": "chart timeframe (any)",
+   "exits": "invalidation mark: the fast MA closes back under the slow"
+  },
+  "rule_as_coded": "Golden Cross (LuxAlgo): SMA(fast) of tf closes crossing above SMA(slow) -> CE (the golden cross is bullish only; both slope grades count), 09:30-14:30. Index exit: the invalidation mark (fast closes back under slow).",
+  "params": {
+   "tf": 5,
+   "fast": 50,
+   "slow": 200
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "fast": [
+    25,
+    50,
+    100
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": {
+   "id": "S035",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -7,475 over 413 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 250,
+   "SENSEX": 242
+  },
+  "notes": "Both slope grades (bullish and caution) are traded; the page calls it a lagging regime statement. On tf bars, not daily."
+ },
+ {
+  "id": "L0051",
+  "kind": "indicator",
+  "title": "HyperTrend",
+  "url": "https://www.luxalgo.com/library/indicator/hypertrend/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "average slopes up / channel average break up",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Channel construction details (slope input, width) not published.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0052",
+  "kind": "indicator",
+  "title": "Volume-adjusted MA",
+  "url": "https://www.luxalgo.com/library/indicator/volume-adjusted-ma/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above the VAMA",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "Arms' volume increments need volume: ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0053",
+  "kind": "indicator",
+  "title": "HTF Candle Consistency",
+  "url": "https://www.luxalgo.com/library/indicator/htf-candle-consistency/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a higher-timeframe colour vote used as a filter; no entry event",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0054",
+  "kind": "indicator",
+  "title": "Power Hour Trendlines",
+  "url": "https://www.luxalgo.com/library/indicator/power-hour-trendlines/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "power-hour regression lines as S/R and a slope filter; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0055",
+  "kind": "indicator",
+  "title": "Elliptic Filter",
+  "url": "https://www.luxalgo.com/library/indicator/elliptic-filter/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "filter turns up / close crosses above it",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0056",
+  "kind": "indicator",
+  "title": "Gann Box",
+  "url": "https://www.luxalgo.com/library/indicator/gann-box/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above the box top (edge break)",
+   "entry_short": "close below the box bottom",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0057",
+  "kind": "indicator",
+  "title": "JMA",
+  "url": "https://www.luxalgo.com/library/indicator/jma/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "JMA slope turns up",
+   "entry_short": "JMA slope turns down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite slope turn"
+  },
+  "rule_as_coded": "JMA (LuxAlgo, the standard published three-stage approximation; length, phase 0, power 2) of tf closes. The JMA slope turning up ('the event most systems key on') -> CE, turning down -> PE, 09:30-14:30. Index exit: the opposite slope turn.",
+  "params": {
+   "tf": 5,
+   "length": 7,
+   "phase": 0,
+   "power": 2
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    3,
+    7,
+    14
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 20408,
+   "SENSEX": 20421
+  },
+  "notes": "Length 7, phase 0, power 2 (page defaults). Price-crossing read not coded."
+ },
+ {
+  "id": "L0058",
+  "kind": "indicator",
+  "title": "Gaussian Filter",
+  "url": "https://www.luxalgo.com/library/indicator/gaussian-filter/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "slope turns up / close crosses above the Gaussian filter",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0059",
+  "kind": "indicator",
+  "title": "Machine Learning Trendlines Cluster",
+  "url": "https://www.luxalgo.com/library/indicator/machine-learning-trendlines-cluster/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "clustered regression trendlines for structure; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0060",
+  "kind": "indicator",
+  "title": "Andrews' Pitchfork",
+  "url": "https://www.luxalgo.com/library/indicator/andrews-pitchfork/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close breaks outside the fork upward (survives its retest)",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "median line as objective"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0061",
+  "kind": "indicator",
+  "title": "Expanded Cloud",
+  "url": "https://www.luxalgo.com/library/indicator/expanded-cloud/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a dot marks a new uptrend phase (cloud below price)",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "cloud flip"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "The cloud's formula (Donchian extremes with expansion %) is not published.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0062",
+  "kind": "indicator",
+  "title": "Swiss Army Knife Filter",
+  "url": "https://www.luxalgo.com/library/indicator/swiss-army-knife-filter/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above the filter (Gaussian type)",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0063",
+  "kind": "indicator",
+  "title": "Ehlers SuperSmoother",
+  "url": "https://www.luxalgo.com/library/indicator/ehlers-supersmoother/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "slope turns up / close crosses above the SuperSmoother",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0064",
+  "kind": "indicator",
+  "title": "T3",
+  "url": "https://www.luxalgo.com/library/indicator/t3/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "T3 slope flips up / close crosses above",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0065",
+  "kind": "indicator",
+  "title": "Ehlers Instantaneous Trendline",
+  "url": "https://www.luxalgo.com/library/indicator/ehlers-instantaneous-trendline/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "trigger crosses above the trendline",
+   "entry_short": "trigger crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite cross"
+  },
+  "rule_as_coded": "Ehlers Instantaneous Trendline (LuxAlgo, the simplified single-alpha recursion on hl2, FIR warm-up): trigger = 2 x trendline - trendline 2 bars back. The trigger crossing above the trendline -> CE, below -> PE ('the classic entry and exit events'), on tf bars 09:30-14:30. Index exit: the opposite trigger cross.",
+  "params": {
+   "tf": 5,
+   "alpha": 0.07
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "alpha": [
+    0.035,
+    0.07,
+    0.14
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 6171,
+   "SENSEX": 6064
+  },
+  "notes": "Alpha 0.07 on hl2 (page defaults)."
+ },
+ {
+  "id": "L0066",
+  "kind": "indicator",
+  "title": "Hull Butterfly Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/hull-butterfly-oscillator/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "oscillator turns above zero (green dot below the lower level as exhaustion)",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "The page calls the dots exhaustion flags rather than complete signals.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0067",
+  "kind": "indicator",
+  "title": "D-Shape Breakout Signals",
+  "url": "https://www.luxalgo.com/library/indicator/d-shape-breakout-signals/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "green dot: price breaks above the D-shape arc",
+   "entry_short": "red dot: breaks below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "trailing stop at the broken shape's midline"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Arc geometry (D-width as % of swing distance) not fully specified.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0068",
+  "kind": "indicator",
+  "title": "Rainbow MA Stack",
+  "url": "https://www.luxalgo.com/library/indicator/rainbow-ma-stack/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above the whole band (all 10 lines)",
+   "entry_short": "close below the whole band",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite close through the band"
+  },
+  "rule_as_coded": "Rainbow MA Stack (LuxAlgo, Widner's recursive construction): line 1 = SMA(smooth) of closes, each further line an SMA(smooth) of the previous, `lines` lines. A tf close above the whole band (all lines), newly -> CE; below it -> PE, 09:30-14:30. Index exit: the opposite close through the band.",
+  "params": {
+   "tf": 5,
+   "smooth": 2,
+   "lines": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "lines": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 23972,
+   "SENSEX": 23741
+  },
+  "notes": "Recursive (Widner) construction, smoothing 2, 10 lines (defaults)."
+ },
+ {
+  "id": "L0069",
+  "kind": "indicator",
+  "title": "MA Sabres",
+  "url": "https://www.luxalgo.com/library/indicator/ma-sabres/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a new bullish sabre after a sustained MA run flips up",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "a cross back through the blade"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0070",
+  "kind": "indicator",
+  "title": "MAMA/FAMA",
+  "url": "https://www.luxalgo.com/library/indicator/mama-fama/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "MAMA crosses above FAMA",
+   "entry_short": "MAMA crosses below FAMA",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite cross"
+  },
+  "rule_as_coded": "MAMA/FAMA (LuxAlgo, Ehlers' MESA adaptive pair on hl2, fast limit 0.5, slow limit 0.05): MAMA crossing above FAMA -> CE, below -> PE ('the conventional long / short bias'), on tf bars 09:30-14:30. Index exit: the opposite cross.",
+  "params": {
+   "tf": 5,
+   "fast": 0.5,
+   "slow": 0.05
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "fast": [
+    0.25,
+    0.5,
+    0.75
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2862,
+   "SENSEX": 2890
+  },
+  "notes": "hl2, fast 0.5, slow 0.05 (defaults); Ehlers' published Hilbert discriminator."
+ },
+ {
+  "id": "L0071",
+  "kind": "indicator",
+  "title": "Average Directional Index",
+  "url": "https://www.luxalgo.com/library/indicator/average-directional-index/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "+DI crosses above -DI while the ADX rises",
+   "entry_short": "-DI crosses above +DI while the ADX rises",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite DI cross"
+  },
+  "rule_as_coded": "Average Directional Index (LuxAlgo, Wilder 14 / 14): +DI crossing above -DI while the ADX rises (above its previous bar) -> CE; -DI over +DI while the ADX rises -> PE ('a DI cross while ADX rises is the classic entry'), on tf bars 09:30-14:30. Index exit: the opposite DI cross.",
+  "params": {
+   "tf": 5,
+   "length": 14
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": {
+   "id": "S043",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs 36,057 over 739 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 310,
+   "SENSEX": 332
+  },
+  "notes": "DI 14 / ADX 14 (Wilder). The Key Level 25 is a strength read, not part of the entry."
+ },
+ {
+  "id": "L0072",
+  "kind": "indicator",
+  "title": "Death Cross",
+  "url": "https://www.luxalgo.com/library/indicator/death-cross/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "none (bearish event only)",
+   "entry_short": "SMA 50 crosses below SMA 200 (death cross)",
+   "direction": "death cross -> PE only",
+   "timeframe": "chart timeframe (any)",
+   "exits": "recovery mark: the fast MA closes back above the slow"
+  },
+  "rule_as_coded": "Death Cross (LuxAlgo): SMA(fast) of tf closes crossing below SMA(slow) -> PE (bearish only; both slope grades count), 09:30-14:30. Index exit: the recovery mark (fast closes back above slow).",
+  "params": {
+   "tf": 5,
+   "fast": 50,
+   "slow": 200
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "fast": [
+    25,
+    50,
+    100
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": {
+   "id": "S035",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -7,475 over 413 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 248,
+   "SENSEX": 231
+  },
+  "notes": "Both slope grades traded. On tf bars, not daily."
+ },
+ {
+  "id": "L0073",
+  "kind": "indicator",
+  "title": "FRAMA",
+  "url": "https://www.luxalgo.com/library/indicator/frama/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "regime turns bullish / hl2 crosses above FRAMA",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0074",
+  "kind": "indicator",
+  "title": "Williams Alligator",
+  "url": "https://www.luxalgo.com/library/indicator/williams-alligator/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Lips (SMMA 5 of hl2) cross above Teeth (SMMA 8)",
+   "entry_short": "Lips cross below Teeth",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite Lips / Teeth cross"
+  },
+  "rule_as_coded": "Williams Alligator (LuxAlgo, standard): SMMA (RMA) of hl2 - Lips `lips`, Teeth `teeth` (offsets are display only, per the page). Lips crossing above Teeth -> CE ('upside awakening'), below -> PE, on tf bars 09:30-14:30. Index exit: the opposite Lips / Teeth cross.",
+  "params": {
+   "tf": 5,
+   "lips": 5,
+   "teeth": 8
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "teeth": [
+    5,
+    8,
+    13
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3417,
+   "SENSEX": 3500
+  },
+  "notes": "Offsets are display only (page), so the unshifted lines are compared. The Jaw and fan order are context, not part of the entry."
+ },
+ {
+  "id": "L0075",
+  "kind": "indicator",
+  "title": "Rolling Trendline",
+  "url": "https://www.luxalgo.com/library/indicator/rolling-trendline/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "pullback into a rising projection",
+   "entry_short": "rally into a falling projection",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "beyond the outer band"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0076",
+  "kind": "indicator",
+  "title": "VIDYA",
+  "url": "https://www.luxalgo.com/library/indicator/vidya/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above VIDYA / breakout from flat",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0077",
+  "kind": "indicator",
+  "title": "Anchored Powered KAMA",
+  "url": "https://www.luxalgo.com/library/indicator/anchored-powered-kama/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "pullback to a sloped KAMA in its direction",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0078",
+  "kind": "indicator",
+  "title": "Whittaker Envelope",
+  "url": "https://www.luxalgo.com/library/indicator/whittaker-envelope/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a repainting research envelope; the page says not for live signals",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0079",
+  "kind": "indicator",
+  "title": "Elastic Volume-weighted MA",
+  "url": "https://www.luxalgo.com/library/indicator/elastic-volume-weighted-ma/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above the eVWMA",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "eVWMA needs volume: ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0080",
+  "kind": "indicator",
+  "title": "Range Breakout Signals (Intrabar)",
+  "url": "https://www.luxalgo.com/library/indicator/range-breakout-signals-intrabar/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "price crosses above a ranging candle's high (Trend Following mode)",
+   "entry_short": "price crosses below its low",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "none stated"
+  },
+  "rule_as_coded": "Range Breakout Signals (Intrabar) (LuxAlgo, Trend Following mode, successive signals filtered): a tf candle whose 1-minute closes have r-squared against time under 0.5 is 'ranging' and leaves its high and low as extremities (the latest ranging candle's, from the next bar on). A close crossing above the high -> CE, below the low -> PE; a signal of the same side as the previous one is dropped. 09:30-14:30. No index exit.",
+  "params": {
+   "tf": 5,
+   "r2_max": 0.5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "r2_max": [
+    0.3,
+    0.5,
+    0.7
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough (the intrabar data are the index minutes inside each tf bar)",
+  "priced": true,
+  "r219": {
+   "id": "S068",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 1 of 6 years profitable, 2x net Rs -92,950 over 855 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 12967,
+   "SENSEX": 13273
+  },
+  "notes": "Intrabar timeframe 1 minute; the latest ranging candle's extremities are used; 'Filter Out Successive Signals' taken as on."
+ },
+ {
+  "id": "L0081",
+  "kind": "indicator",
+  "title": "Gann Fan & Angles",
+  "url": "https://www.luxalgo.com/library/indicator/gann-fan-and-angles/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above the 1x1 line",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0082",
+  "kind": "indicator",
+  "title": "Coral Trend",
+  "url": "https://www.luxalgo.com/library/indicator/coral-trend/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the Coral line's colour flips to rising",
+   "entry_short": "flips to falling",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite flip"
+  },
+  "rule_as_coded": "Coral Trend (LuxAlgo): six cascaded EMAs of alpha 2 / (di + 1), di = (period - 1) / 2 + 1, recombined with the constant cd (bfr = -cd^3 i6 + 3(cd^2 + cd^3) i5 - 3(2cd^2 + cd + cd^3) i4 + (1 + 3cd + cd^3 + 3cd^2) i3). The line's colour flip (slope turns up / down) -> CE / PE ('the trend call'), 09:30-14:30. Index exit: the opposite flip.",
+  "params": {
+   "tf": 5,
+   "period": 21,
+   "cd": 0.4
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "period": [
+    11,
+    21,
+    42
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3442,
+   "SENSEX": 3375
+  },
+  "notes": "Smoothing period 21, constant D 0.4 (defaults). Price-cross read not coded."
+ },
+ {
+  "id": "L0083",
+  "kind": "indicator",
+  "title": "Parallel Pivot Lines",
+  "url": "https://www.luxalgo.com/library/indicator/parallel-pivot-lines/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a drawing tool of parallel pivot lines; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0084",
+  "kind": "indicator",
+  "title": "Parabolic SAR Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/parabolic-sar-oscillator/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "oscillator crosses below zero toward -100 (bullish polarity)",
+   "entry_short": "crosses above zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": {
+   "id": "S042",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -46,621 over 1790 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0085",
+  "kind": "indicator",
+  "title": "SMA Directional Matrix",
+  "url": "https://www.luxalgo.com/library/indicator/sma-directional-matrix/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a panel of SMA directions; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0086",
+  "kind": "indicator",
+  "title": "Chandelier Exit",
+  "url": "https://www.luxalgo.com/library/indicator/chandelier-exit/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "an exit stop only (the page: entries come from elsewhere)",
+  "priced": false,
+  "r219": {
+   "id": "S048",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs -40,407 over 1748 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0087",
+  "kind": "indicator",
+  "title": "Directional Matrix",
+  "url": "https://www.luxalgo.com/library/indicator/directional-matrix/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a dashboard of MA directions; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0088",
+  "kind": "indicator",
+  "title": "Halftrend",
+  "url": "https://www.luxalgo.com/library/indicator/halftrend/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish flip arrow",
+   "entry_short": "bearish flip arrow",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite flip"
+  },
+  "rule_as_coded": "Halftrend (LuxAlgo clean build of the community Halftrend): amplitude-bar extremes and SMAs of highs / lows; the state turns down when the SMA of highs falls under the tracked floor with a close under the previous low, up when the SMA of lows rises over the tracked ceiling with a close over the previous high. Bullish flip arrow -> CE, bearish -> PE, at bar closes 09:30-14:30. Index exit: the opposite flip.",
+  "params": {
+   "tf": 5,
+   "amp": 2
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "amp": [
+    1,
+    2,
+    4
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3803,
+   "SENSEX": 3928
+  },
+  "notes": "Amplitude 2 (default); the ATR channel is display only. Signal on bar close."
+ },
+ {
+  "id": "L0089",
+  "kind": "indicator",
+  "title": "Machine Learning Regression Trend",
+  "url": "https://www.luxalgo.com/library/indicator/machine-learning-regression-trend/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a robust regression channel as S/R; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0090",
+  "kind": "indicator",
+  "title": "Harmonic MA",
+  "url": "https://www.luxalgo.com/library/indicator/harmonic-ma/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "slope turns up / close crosses above the harmonic MA",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0091",
+  "kind": "indicator",
+  "title": "Trend Intensity Index",
+  "url": "https://www.luxalgo.com/library/indicator/trend-intensity-index/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "TII crosses above 80 (established uptrend) / midline cross",
+   "entry_short": "below 20 / midline",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0092",
+  "kind": "indicator",
+  "title": "GMMA / MA Ribbon",
+  "url": "https://www.luxalgo.com/library/indicator/gmma-ma-ribbon/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "short-group average crosses above the long-group average (Bullish Ribbon Cross)",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite ribbon cross"
+  },
+  "rule_as_coded": "GMMA / MA Ribbon (LuxAlgo, Guppy's fixed sets): the average of EMAs 3, 5, 8, 10, 12, 15 crossing above the average of EMAs 30, 35, 40, 45, 50, 60 (Bullish Ribbon Cross) -> CE, below -> PE, on tf closes 09:30-14:30. Index exit: the opposite ribbon cross.",
+  "params": {
+   "tf": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2074,
+   "SENSEX": 2111
+  },
+  "notes": "Guppy's fixed sets (3-15 / 30-60)."
+ },
+ {
+  "id": "L0093",
+  "kind": "indicator",
+  "title": "Moving Average",
+  "url": "https://www.luxalgo.com/library/indicator/moving-average/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above MA 1 (SMA 20)",
+   "entry_short": "close crosses below MA 1",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite cross"
+  },
+  "rule_as_coded": "Moving Average (LuxAlgo, MA 1 = SMA(length) of closes): the tf close crossing above MA 1 -> CE, below -> PE ('the simplest trend-change trigger'), 09:30-14:30. Index exit: the opposite cross.",
+  "params": {
+   "tf": 5,
+   "length": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 8686,
+   "SENSEX": 8747
+  },
+  "notes": "MA 2 is off by default, so the price / MA 1 cross is the rule."
+ },
+ {
+  "id": "L0094",
+  "kind": "indicator",
+  "title": "Chande Kroll Stop",
+  "url": "https://www.luxalgo.com/library/indicator/chande-kroll-stop/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "price closes above both stop lines",
+   "entry_short": "price closes below both lines",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "close under Stop Long (long exit) / over Stop Short (short exit)"
+  },
+  "rule_as_coded": "Chande Kroll Stop (LuxAlgo, standard): Stop Long = highest over q of (highest high(p) - x ATR(p)), Stop Short = lowest over q of (lowest low(p) + x ATR(p)). The close turning above both lines -> CE, below both -> PE, 09:30-14:30. Index exit: a close under Stop Long (CE) / over Stop Short (PE).",
+  "params": {
+   "tf": 5,
+   "p": 10,
+   "x": 1.0,
+   "q": 9
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "p": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 10295,
+   "SENSEX": 10305
+  },
+  "notes": "p 10, x 1, q 9 (defaults)."
+ },
+ {
+  "id": "L0095",
+  "kind": "indicator",
+  "title": "Speed Resistance Lines",
+  "url": "https://www.luxalgo.com/library/indicator/speed-resistance-lines/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "a speedline holds / role-reversal retest",
+   "entry_short": "cascade breaks",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0096",
+  "kind": "indicator",
+  "title": "Trend-quality Composites",
+  "url": "https://www.luxalgo.com/library/indicator/trend-quality-composites/",
+  "family": "Trend",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "a trend-quality score used as a gate; no entry rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "not a testable entry rule"
+ },
+ {
+  "id": "L0097",
+  "kind": "indicator",
+  "title": "Ultimate Smoother",
+  "url": "https://www.luxalgo.com/library/indicator/ultimate-smoother/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "slope turns up / close crosses above the Ultimate Smoother",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0098",
+  "kind": "indicator",
+  "title": "Random Walk Index",
+  "url": "https://www.luxalgo.com/library/indicator/random-walk-index/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "RWI High above 1 and above RWI Low (Uptrend Confirmed)",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the confirmed state ends (Random Walk regime)"
+  },
+  "rule_as_coded": "Random Walk Index (LuxAlgo): RWI High = max over n in min_lb..max_lb of (high - low n bars back) / (ATR(n) x sqrt(n)), RWI Low likewise with (high n bars back - low). 'Uptrend Confirmed' (RWI High above thr and above RWI Low), newly -> CE; the mirror -> PE, 09:30-14:30. Index exit: the confirmed state ends.",
+  "params": {
+   "tf": 5,
+   "min_lb": 8,
+   "max_lb": 64,
+   "thr": 1.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "max_lb": [
+    32,
+    64,
+    128
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 4249,
+   "SENSEX": 4312
+  },
+  "notes": "Lookbacks 8-64, threshold 1.0 (defaults); ATR = Wilder ATR(n)."
+ },
+ {
+  "id": "L0099",
+  "kind": "indicator",
+  "title": "Parabolic SAR",
+  "url": "https://www.luxalgo.com/library/indicator/parabolic-sar/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish flip (SAR moves under price)",
+   "entry_short": "bearish flip",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite flip"
+  },
+  "rule_as_coded": "Parabolic SAR (LuxAlgo, Wilder's textbook): start = increment = af, maximum af_max, on tf bars. Bullish flip (SAR jumps under price) -> CE, bearish flip -> PE, 09:30-14:30. Index exit: the opposite flip.",
+  "params": {
+   "tf": 5,
+   "af": 0.02,
+   "af_max": 0.2
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "af_max": [
+    0.1,
+    0.2,
+    0.4
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": {
+   "id": "S042",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -46,621 over 1790 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 6573,
+   "SENSEX": 6496
+  },
+  "notes": "0.02 / 0.02 / 0.2 (Wilder)."
+ },
+ {
+  "id": "L0100",
+  "kind": "indicator",
+  "title": "Bessel Filter",
+  "url": "https://www.luxalgo.com/library/indicator/bessel-filter/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "slope turns up / close crosses above the Bessel filter",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0101",
+  "kind": "indicator",
+  "title": "Forward-Backward Exponential Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/forward-backward-exponential-oscillator/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Forward-Backward line crosses above the Backward line",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0102",
+  "kind": "indicator",
+  "title": "Displaced MA",
+  "url": "https://www.luxalgo.com/library/indicator/displaced-ma/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close crosses above the displaced SMA 7 (displaced 5)",
+   "entry_short": "close crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite cross"
+  },
+  "rule_as_coded": "Displaced MA (LuxAlgo, DiNapoli 7x5): SMA(length) of closes displaced `disp` bars forward, so the value under the current bar is the SMA of `disp` bars ago; a tf close crossing above it -> CE, below -> PE, 09:30-14:30. Index exit: the opposite cross.",
+  "params": {
+   "tf": 5,
+   "length": 7,
+   "disp": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    3,
+    7,
+    14
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 9756,
+   "SENSEX": 9703
+  },
+  "notes": "DiNapoli 7x5 (defaults); the value under the current bar is the SMA of 5 bars ago."
+ },
+ {
+  "id": "L0103",
+  "kind": "indicator",
+  "title": "Linear Regression",
+  "url": "https://www.luxalgo.com/library/indicator/linear-regression/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "regression slope crosses above zero / price above the curve",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0104",
+  "kind": "indicator",
+  "title": "R-squared Trend Fit",
+  "url": "https://www.luxalgo.com/library/indicator/r-squared-trend-fit/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "significant fit with a rising slope (Clean Uptrend Qualified)",
+   "entry_short": "significant fit with a falling slope",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the gate is lost (reading below the critical value)"
+  },
+  "rule_as_coded": "R-squared Trend Fit (LuxAlgo, statistical gate): r-squared of tf closes against time over `length` bars; the gate is the 95 % two-tailed critical value (t with length - 2 df: r2 > t^2 / (t^2 + df)). A significant fit with a rising slope, newly ('Clean Uptrend Qualified') -> CE; with a falling slope -> PE, 09:30-14:30. Index exit: the qualified state ends (gate lost or slope sign changes).",
+  "params": {
+   "tf": 5,
+   "length": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3692,
+   "SENSEX": 3721
+  },
+  "notes": "Length 20, statistical gate at 95 % (defaults); maturity warnings not traded."
+ },
+ {
+  "id": "L0105",
+  "kind": "indicator",
+  "title": "Adjustable MA & Alternating Extremities",
+  "url": "https://www.luxalgo.com/library/indicator/adjustable-ma-alternating-extremities/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "lower extremity tag (range rebound)",
+   "entry_short": "upper extremity tag",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0106",
+  "kind": "indicator",
+  "title": "Butterworth Filter",
+  "url": "https://www.luxalgo.com/library/indicator/butterworth-filter/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "slope turns up / close crosses above the Butterworth filter",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0107",
+  "kind": "indicator",
+  "title": "UHL Adaptive MA",
+  "url": "https://www.luxalgo.com/library/indicator/uhl-adaptive-ma/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "the trend-step line crosses above the corrected MA",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": "the opposite cross"
+  },
+  "rule_as_coded": "UHL Adaptive MA (LuxAlgo, Uhl's corrected MA): the variance of `length` tf closes gates each step (k = 1 - variance / squared distance, 0 inside the noise) of the corrected MA toward the SMA(length) and of the trend-step line toward the close. The trend-step line crossing above the corrected MA -> CE, below -> PE (the two-line states), 09:30-14:30. Index exit: the opposite cross.",
+  "params": {
+   "tf": 5,
+   "length": 100
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    50,
+    100,
+    200
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 552,
+   "SENSEX": 543
+  },
+  "notes": "Lookback 100 (default); population variance."
+ },
+ {
+  "id": "L0108",
+  "kind": "indicator",
+  "title": "RMA",
+  "url": "https://www.luxalgo.com/library/indicator/rma/",
+  "family": "Trend",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "slope turns up / close crosses above the RMA 14",
+   "entry_short": "the mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "chart timeframe (any)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC is enough",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ }
+]

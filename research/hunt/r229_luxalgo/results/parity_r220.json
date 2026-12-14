@@ -1,0 +1,50 @@
+{
+ "calendar_days": 1308,
+ "rows": {
+  "S022|tf=5,confirm=\"close\"|stop20|tgtnone": {
+   "trades": [
+    914,
+    914
+   ],
+   "net2": [
+    107645,
+    107645
+   ],
+   "net1": [
+    120542,
+    120542
+   ],
+   "same": true
+  },
+  "S108|target_pts_nifty=10,vwap_src=\"twap_index\"|stop30|tgtnone": {
+   "trades": [
+    2415,
+    2415
+   ],
+   "net2": [
+    -238250,
+    -238250
+   ],
+   "net1": [
+    -211476,
+    -211476
+   ],
+   "same": true
+  },
+  "S031|atr_len=10,mult=2.0,tf=5,wait_bars=1|stop20|tgt30": {
+   "trades": [
+    1904,
+    1904
+   ],
+   "net2": [
+    -304585,
+    -304585
+   ],
+   "net1": [
+    -284719,
+    -284719
+   ],
+   "same": true
+  }
+ }
+}
