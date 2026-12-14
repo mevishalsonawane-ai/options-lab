@@ -1,0 +1,6464 @@
+[
+ {
+  "id": "C0002",
+  "kind": "concept",
+  "title": "1-2-3 Reversal",
+  "url": "https://www.luxalgo.com/library/concept/1-2-3-reversal/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0402",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0402 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0402."
+ },
+ {
+  "id": "C0012",
+  "kind": "concept",
+  "title": "Accumulation/Distribution Line",
+  "url": "https://www.luxalgo.com/library/concept/accumulation-distribution-line/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0355",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0355 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0355."
+ },
+ {
+  "id": "C0014",
+  "kind": "concept",
+  "title": "Accumulation vs Distribution Ranges",
+  "url": "https://www.luxalgo.com/library/concept/accumulation-vs-distribution-ranges/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0428",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0428 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0428."
+ },
+ {
+  "id": "C0045",
+  "kind": "concept",
+  "title": "Auction Failure",
+  "url": "https://www.luxalgo.com/library/concept/auction-failure/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0334",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0334 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0334."
+ },
+ {
+  "id": "C0053",
+  "kind": "concept",
+  "title": "Balance vs Imbalance",
+  "url": "https://www.luxalgo.com/library/concept/balance-vs-imbalance/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0351",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0351 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0351."
+ },
+ {
+  "id": "C0065",
+  "kind": "concept",
+  "title": "Better Volume Classifications",
+  "url": "https://www.luxalgo.com/library/concept/better-volume-classifications/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0339",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0339 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0339."
+ },
+ {
+  "id": "C0067",
+  "kind": "concept",
+  "title": "Bill Williams Market Facilitation Index",
+  "url": "https://www.luxalgo.com/library/concept/bill-williams-market-facilitation-index/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0369",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0369 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0369."
+ },
+ {
+  "id": "C0069",
+  "kind": "concept",
+  "title": "Block Trades",
+  "url": "https://www.luxalgo.com/library/concept/block-trades/",
+  "family": "Volume & Order Flow",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "tape / block data",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Block trades: off-book institutional prints."
+ },
+ {
+  "id": "C0075",
+  "kind": "concept",
+  "title": "Break of Structure",
+  "url": "https://www.luxalgo.com/library/concept/break-of-structure/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0386",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0386 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0386."
+ },
+ {
+  "id": "C0081",
+  "kind": "concept",
+  "title": "Breakout-pullback-continuation",
+  "url": "https://www.luxalgo.com/library/concept/breakout-pullback-continuation/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0393",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0393 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0393."
+ },
+ {
+  "id": "C0101",
+  "kind": "concept",
+  "title": "Chaikin Money Flow",
+  "url": "https://www.luxalgo.com/library/concept/chaikin-money-flow/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0378",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0378 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0378."
+ },
+ {
+  "id": "C0102",
+  "kind": "concept",
+  "title": "Chaikin Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/chaikin-oscillator/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0380",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0380 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0380."
+ },
+ {
+  "id": "C0109",
+  "kind": "concept",
+  "title": "Change of Character",
+  "url": "https://www.luxalgo.com/library/concept/change-of-character/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0398",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0398 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0398."
+ },
+ {
+  "id": "C0115",
+  "kind": "concept",
+  "title": "Churn",
+  "url": "https://www.luxalgo.com/library/concept/churn/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0381",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0381 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0381."
+ },
+ {
+  "id": "C0117",
+  "kind": "concept",
+  "title": "Climactic Action",
+  "url": "https://www.luxalgo.com/library/concept/climactic-action/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0340",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0340 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0340."
+ },
+ {
+  "id": "C0159",
+  "kind": "concept",
+  "title": "Day-type Taxonomy",
+  "url": "https://www.luxalgo.com/library/concept/day-type-taxonomy/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0349",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0349 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0349."
+ },
+ {
+  "id": "C0165",
+  "kind": "concept",
+  "title": "Delta Divergence",
+  "url": "https://www.luxalgo.com/library/concept/delta-divergence/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0332",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0332 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0332."
+ },
+ {
+  "id": "C0169",
+  "kind": "concept",
+  "title": "Demand Index",
+  "url": "https://www.luxalgo.com/library/concept/demand-index/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0350",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0350 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0350."
+ },
+ {
+  "id": "C0171",
+  "kind": "concept",
+  "title": "Deviation Above/below Range",
+  "url": "https://www.luxalgo.com/library/concept/deviation-above-below-range/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "deviation below a range, close back inside (fade up)",
+   "entry_short": "deviation above, close back inside",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "stop beyond the deviation"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": false,
+  "r219": {
+   "id": "S085",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 3597 over 771 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": "Range definition not fixed by the page; a range cousin of L0413 False Breakout and S085.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "C0182",
+  "kind": "concept",
+  "title": "Doji",
+  "url": "https://www.luxalgo.com/library/concept/doji/",
+  "family": "Chart & Candlestick Patterns",
+  "class": "duplicate",
+  "merged_into": "L0420",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0420 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0420."
+ },
+ {
+  "id": "C0193",
+  "kind": "concept",
+  "title": "Dow Theory",
+  "url": "https://www.luxalgo.com/library/concept/dow-theory/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0418",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0418 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0418."
+ },
+ {
+  "id": "C0201",
+  "kind": "concept",
+  "title": "Ease of Movement",
+  "url": "https://www.luxalgo.com/library/concept/ease-of-movement/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0377",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0377 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0377."
+ },
+ {
+  "id": "C0230",
+  "kind": "concept",
+  "title": "Excess",
+  "url": "https://www.luxalgo.com/library/concept/excess/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0353",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0353 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0353."
+ },
+ {
+  "id": "C0236",
+  "kind": "concept",
+  "title": "Expansion → Retracement → Consolidation Cycle",
+  "url": "https://www.luxalgo.com/library/concept/expansion-retracement-consolidation-cycle/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0412",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0412 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0412."
+ },
+ {
+  "id": "C0241",
+  "kind": "concept",
+  "title": "False Breakout",
+  "url": "https://www.luxalgo.com/library/concept/false-breakout/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0413",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0413 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0413."
+ },
+ {
+  "id": "C0264",
+  "kind": "concept",
+  "title": "Force Index",
+  "url": "https://www.luxalgo.com/library/concept/force-index/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0372",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0372 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0372."
+ },
+ {
+  "id": "C0307",
+  "kind": "concept",
+  "title": "Herrick Payoff Index",
+  "url": "https://www.luxalgo.com/library/concept/herrick-payoff-index/",
+  "family": "Volume & Order Flow",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "futures OI and volume",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Herrick Payoff Index: needs futures open interest and volume."
+ },
+ {
+  "id": "C0322",
+  "kind": "concept",
+  "title": "Iceberg Detection",
+  "url": "https://www.luxalgo.com/library/concept/iceberg-detection/",
+  "family": "Volume & Order Flow",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "order book",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Iceberg detection from the order book."
+ },
+ {
+  "id": "C0333",
+  "kind": "concept",
+  "title": "Impulse Leg",
+  "url": "https://www.luxalgo.com/library/concept/impulse-leg/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0424",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0424 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0424."
+ },
+ {
+  "id": "C0336",
+  "kind": "concept",
+  "title": "Inducement",
+  "url": "https://www.luxalgo.com/library/concept/inducement/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0397",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0397 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0397."
+ },
+ {
+  "id": "C0342",
+  "kind": "concept",
+  "title": "Internal vs External Structure",
+  "url": "https://www.luxalgo.com/library/concept/internal-vs-external-structure/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0429",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0429 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0429."
+ },
+ {
+  "id": "C0343",
+  "kind": "concept",
+  "title": "Intraday Intensity",
+  "url": "https://www.luxalgo.com/library/concept/intraday-intensity/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0365",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0365 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0365."
+ },
+ {
+  "id": "C0369",
+  "kind": "concept",
+  "title": "Klinger Volume Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/klinger-volume-oscillator/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0376",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0376 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0376."
+ },
+ {
+  "id": "C0385",
+  "kind": "concept",
+  "title": "Livermore Pivotal Point",
+  "url": "https://www.luxalgo.com/library/concept/livermore-pivotal-point/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0411",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0411 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0411."
+ },
+ {
+  "id": "C0402",
+  "kind": "concept",
+  "title": "Manipulation Footprints",
+  "url": "https://www.luxalgo.com/library/concept/manipulation-footprints/",
+  "family": "Volume & Order Flow",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "order book",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Spoofing / layering footprints."
+ },
+ {
+  "id": "C0417",
+  "kind": "concept",
+  "title": "Measured Move",
+  "url": "https://www.luxalgo.com/library/concept/measured-move/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0407",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0407 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0407."
+ },
+ {
+  "id": "C0419",
+  "kind": "concept",
+  "title": "Midpoint/half-back of Session",
+  "url": "https://www.luxalgo.com/library/concept/midpoint-half-back-of-session/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0370",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0370 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0370."
+ },
+ {
+  "id": "C0436",
+  "kind": "concept",
+  "title": "Multi-timeframe Structure Alignment",
+  "url": "https://www.luxalgo.com/library/concept/multi-timeframe-structure-alignment/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0389",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0389 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0389."
+ },
+ {
+  "id": "C0441",
+  "kind": "concept",
+  "title": "Negative Volume Index",
+  "url": "https://www.luxalgo.com/library/concept/negative-volume-index/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0379",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0379 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0379."
+ },
+ {
+  "id": "C0448",
+  "kind": "concept",
+  "title": "No-demand / No-supply Bars",
+  "url": "https://www.luxalgo.com/library/concept/no-demand-no-supply-bars/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0335",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0335 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0335."
+ },
+ {
+  "id": "C0452",
+  "kind": "concept",
+  "title": "OBV",
+  "url": "https://www.luxalgo.com/library/concept/obv/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0374",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0374 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0374."
+ },
+ {
+  "id": "C0453",
+  "kind": "concept",
+  "title": "OBV Divergence",
+  "url": "https://www.luxalgo.com/library/concept/obv-divergence/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0323",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0323 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0323."
+ },
+ {
+  "id": "C0457",
+  "kind": "concept",
+  "title": "One-timeframing",
+  "url": "https://www.luxalgo.com/library/concept/one-timeframing/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0344",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0344 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0344."
+ },
+ {
+  "id": "C0461",
+  "kind": "concept",
+  "title": "Open Types",
+  "url": "https://www.luxalgo.com/library/concept/open-types/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0383",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0383 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0383."
+ },
+ {
+  "id": "C0464",
+  "kind": "concept",
+  "title": "Optimal Trade Entry",
+  "url": "https://www.luxalgo.com/library/concept/optimal-trade-entry/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0390",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0390 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0390."
+ },
+ {
+  "id": "C0467",
+  "kind": "concept",
+  "title": "Order-book Imbalance",
+  "url": "https://www.luxalgo.com/library/concept/order-book-imbalance/",
+  "family": "Volume & Order Flow",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "order book",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Order-book imbalance."
+ },
+ {
+  "id": "C0478",
+  "kind": "concept",
+  "title": "Parabolic Phase",
+  "url": "https://www.luxalgo.com/library/concept/parabolic-phase/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0423",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0423 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0423."
+ },
+ {
+  "id": "C0496",
+  "kind": "concept",
+  "title": "Pivot Strength",
+  "url": "https://www.luxalgo.com/library/concept/pivot-strength/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0403",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0403 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0403."
+ },
+ {
+  "id": "C0497",
+  "kind": "concept",
+  "title": "Pocket Pivot",
+  "url": "https://www.luxalgo.com/library/concept/pocket-pivot/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0342",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0342 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0342."
+ },
+ {
+  "id": "C0504",
+  "kind": "concept",
+  "title": "Poor High/poor Low",
+  "url": "https://www.luxalgo.com/library/concept/poor-high-poor-low/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0361",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0361 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0361."
+ },
+ {
+  "id": "C0505",
+  "kind": "concept",
+  "title": "Positive Volume Index",
+  "url": "https://www.luxalgo.com/library/concept/positive-volume-index/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0357",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0357 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0357."
+ },
+ {
+  "id": "C0513",
+  "kind": "concept",
+  "title": "Price Volume Trend",
+  "url": "https://www.luxalgo.com/library/concept/price-volume-trend/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0373",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0373 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0373."
+ },
+ {
+  "id": "C0518",
+  "kind": "concept",
+  "title": "Profit Target Taxonomy",
+  "url": "https://www.luxalgo.com/library/concept/profit-target-taxonomy/",
+  "family": "Risk & Exits",
+  "class": "duplicate",
+  "merged_into": "L0408",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0408 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0408."
+ },
+ {
+  "id": "C0525",
+  "kind": "concept",
+  "title": "PVO",
+  "url": "https://www.luxalgo.com/library/concept/pvo/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0367",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0367 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0367."
+ },
+ {
+  "id": "C0547",
+  "kind": "concept",
+  "title": "Realized Volatility",
+  "url": "https://www.luxalgo.com/library/concept/realized-volatility/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Realized volatility: a reference entry, no rule."
+ },
+ {
+  "id": "C0559",
+  "kind": "concept",
+  "title": "Relative Volume",
+  "url": "https://www.luxalgo.com/library/concept/relative-volume/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0336",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0336 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0336."
+ },
+ {
+  "id": "C0563",
+  "kind": "concept",
+  "title": "Responsive vs Initiative Activity",
+  "url": "https://www.luxalgo.com/library/concept/responsive-vs-initiative-activity/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0375",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0375 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0375."
+ },
+ {
+  "id": "C0565",
+  "kind": "concept",
+  "title": "Retest",
+  "url": "https://www.luxalgo.com/library/concept/retest/",
+  "family": "Trend",
+  "class": "duplicate",
+  "merged_into": "L0393",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0393 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0393."
+ },
+ {
+  "id": "C0577",
+  "kind": "concept",
+  "title": "Rotation Factor",
+  "url": "https://www.luxalgo.com/library/concept/rotation-factor/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0364",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0364 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0364."
+ },
+ {
+  "id": "C0614",
+  "kind": "concept",
+  "title": "Single Prints",
+  "url": "https://www.luxalgo.com/library/concept/single-prints/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0362",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0362 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0362."
+ },
+ {
+  "id": "C0615",
+  "kind": "concept",
+  "title": "SKEW Index",
+  "url": "https://www.luxalgo.com/library/concept/skew-index/",
+  "family": "",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "another index",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "CBOE SKEW index (US options)."
+ },
+ {
+  "id": "C0617",
+  "kind": "concept",
+  "title": "Smart Money Concepts",
+  "url": "https://www.luxalgo.com/library/concept/smart-money-concepts/",
+  "family": "Smart Money Concepts / ICT",
+  "class": "duplicate",
+  "merged_into": "L0386",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0386 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0386."
+ },
+ {
+  "id": "C0618",
+  "kind": "concept",
+  "title": "Smart Money Index",
+  "url": "https://www.luxalgo.com/library/concept/smart-money-index/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0345",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0345 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0345."
+ },
+ {
+  "id": "C0626",
+  "kind": "concept",
+  "title": "Spike Rules",
+  "url": "https://www.luxalgo.com/library/concept/spike-rules/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0384",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0384 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0384."
+ },
+ {
+  "id": "C0642",
+  "kind": "concept",
+  "title": "Stopping Volume",
+  "url": "https://www.luxalgo.com/library/concept/stopping-volume/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0325",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0325 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0325."
+ },
+ {
+  "id": "C0644",
+  "kind": "concept",
+  "title": "Strength/weakness Background",
+  "url": "https://www.luxalgo.com/library/concept/strength-weakness-background/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0360",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0360 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0360."
+ },
+ {
+  "id": "C0646",
+  "kind": "concept",
+  "title": "Strong vs Weak Swings",
+  "url": "https://www.luxalgo.com/library/concept/strong-vs-weak-swings/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0410",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0410 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0410."
+ },
+ {
+  "id": "C0656",
+  "kind": "concept",
+  "title": "Swing Breakout Sequence",
+  "url": "https://www.luxalgo.com/library/concept/swing-breakout-sequence/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0419",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0419 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0419."
+ },
+ {
+  "id": "C0657",
+  "kind": "concept",
+  "title": "Swing Failure Pattern",
+  "url": "https://www.luxalgo.com/library/concept/swing-failure-pattern/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0401",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0401 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0401."
+ },
+ {
+  "id": "C0658",
+  "kind": "concept",
+  "title": "Swing High/low",
+  "url": "https://www.luxalgo.com/library/concept/swing-high-low/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0404",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0404 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0404."
+ },
+ {
+  "id": "C0661",
+  "kind": "concept",
+  "title": "Swing Structure Grammar",
+  "url": "https://www.luxalgo.com/library/concept/swing-structure-grammar/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0405",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0405 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0405."
+ },
+ {
+  "id": "C0665",
+  "kind": "concept",
+  "title": "Tape Reading",
+  "url": "https://www.luxalgo.com/library/concept/tape-reading/",
+  "family": "Volume & Order Flow",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "time & sales",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Tape reading."
+ },
+ {
+  "id": "C0681",
+  "kind": "concept",
+  "title": "Trade Volume Index",
+  "url": "https://www.luxalgo.com/library/concept/trade-volume-index/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0346",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0346 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0346."
+ },
+ {
+  "id": "C0683",
+  "kind": "concept",
+  "title": "Trading Range",
+  "url": "https://www.luxalgo.com/library/concept/trading-range/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0399",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0399 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0399."
+ },
+ {
+  "id": "C0707",
+  "kind": "concept",
+  "title": "Turtle Soup",
+  "url": "https://www.luxalgo.com/library/concept/turtle-soup/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "new n-bar low with the prior n-bar low >= 4 bars old, then a buy stop back above the prior low",
+   "entry_short": "mirror at highs",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "daily in the original; coded on intraday bars",
+   "exits": "stop under the new extreme"
+  },
+  "rule_as_coded": "Turtle Soup (Connors & Raschke), concept page: on tf-minute bars, a bar whose low makes a new `n`-bar low while the\nprevious `n`-bar low was made at least `age` bars earlier is the signal; entry when, within the next bar, a 1-minute\nhigh trades back above that previous `n`-bar low (the buy stop) -> CE. The `n`-bar high mirror -> PE. Index stop: a\n1-minute close beyond the signal bar's new extreme.",
+  "params": {
+   "tf": 5,
+   "n": 20,
+   "age": 4
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "n": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S091",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -29230 over 868 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3489,
+   "SENSEX": 3458
+  },
+  "notes": "Concept page with no Library implementation and its own rule (Connors & Raschke 20 / 4); coded on tf-minute bars, the buy stop allowed within the next bar."
+ },
+ {
+  "id": "C0709",
+  "kind": "concept",
+  "title": "Twiggs Money Flow",
+  "url": "https://www.luxalgo.com/library/concept/twiggs-money-flow/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0368",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0368 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0368."
+ },
+ {
+  "id": "C0715",
+  "kind": "concept",
+  "title": "Unfinished Auction",
+  "url": "https://www.luxalgo.com/library/concept/unfinished-auction/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0361",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0361 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0361."
+ },
+ {
+  "id": "C0716",
+  "kind": "concept",
+  "title": "Unfinished Business",
+  "url": "https://www.luxalgo.com/library/concept/unfinished-business/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0343",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0343 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0343."
+ },
+ {
+  "id": "C0719",
+  "kind": "concept",
+  "title": "Up/down Volume Ratio",
+  "url": "https://www.luxalgo.com/library/concept/up-down-volume-ratio/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0366",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0366 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0366."
+ },
+ {
+  "id": "C0725",
+  "kind": "concept",
+  "title": "Value Migration",
+  "url": "https://www.luxalgo.com/library/concept/value-migration/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0338",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0338 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0338."
+ },
+ {
+  "id": "C0750",
+  "kind": "concept",
+  "title": "Volume Flow Indicator",
+  "url": "https://www.luxalgo.com/library/concept/volume-flow-indicator/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0347",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0347 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0347."
+ },
+ {
+  "id": "C0752",
+  "kind": "concept",
+  "title": "Volume Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/volume-oscillator/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0371",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0371 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0371."
+ },
+ {
+  "id": "C0753",
+  "kind": "concept",
+  "title": "Volume Price Trend",
+  "url": "https://www.luxalgo.com/library/concept/volume-price-trend/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0373",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0373 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0373."
+ },
+ {
+  "id": "C0757",
+  "kind": "concept",
+  "title": "Volume Spread Analysis",
+  "url": "https://www.luxalgo.com/library/concept/volume-spread-analysis/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0335",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0335 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0335."
+ },
+ {
+  "id": "C0759",
+  "kind": "concept",
+  "title": "Volume Zone Oscillator",
+  "url": "https://www.luxalgo.com/library/concept/volume-zone-oscillator/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0363",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0363 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0363."
+ },
+ {
+  "id": "C0761",
+  "kind": "concept",
+  "title": "VPCI",
+  "url": "https://www.luxalgo.com/library/concept/vpci/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0385",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0385 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0385."
+ },
+ {
+  "id": "C0762",
+  "kind": "concept",
+  "title": "VSA Test Bar",
+  "url": "https://www.luxalgo.com/library/concept/vsa-test-bar/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0352",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0352 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0352."
+ },
+ {
+  "id": "C0765",
+  "kind": "concept",
+  "title": "VWAP Mean-reversion vs Trend Regimes",
+  "url": "https://www.luxalgo.com/library/concept/vwap-mean-reversion-vs-trend-regimes/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0330",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0330 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0330."
+ },
+ {
+  "id": "C0766",
+  "kind": "concept",
+  "title": "VWAP Pinch",
+  "url": "https://www.luxalgo.com/library/concept/vwap-pinch/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0337",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0337 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0337."
+ },
+ {
+  "id": "C0776",
+  "kind": "concept",
+  "title": "Weis Wave Volume",
+  "url": "https://www.luxalgo.com/library/concept/weis-wave-volume/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0356",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0356 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0356."
+ },
+ {
+  "id": "C0781",
+  "kind": "concept",
+  "title": "Williams A/D",
+  "url": "https://www.luxalgo.com/library/concept/williams-a-d/",
+  "family": "Volume & Order Flow",
+  "class": "duplicate",
+  "merged_into": "L0358",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0358 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0358."
+ },
+ {
+  "id": "C0782",
+  "kind": "concept",
+  "title": "Williams Fractal",
+  "url": "https://www.luxalgo.com/library/concept/williams-fractal/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0438",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0438 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0438 (another slice)."
+ },
+ {
+  "id": "C0786",
+  "kind": "concept",
+  "title": "WMA",
+  "url": "https://www.luxalgo.com/library/concept/wma/",
+  "family": "",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "WMA: a reference entry (explained, not implemented)."
+ },
+ {
+  "id": "C0796",
+  "kind": "concept",
+  "title": "Z-score",
+  "url": "https://www.luxalgo.com/library/concept/z-score/",
+  "family": "Statistics",
+  "class": "duplicate",
+  "merged_into": "L0332",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0332 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0332."
+ },
+ {
+  "id": "C0799",
+  "kind": "concept",
+  "title": "Zigzag Structure",
+  "url": "https://www.luxalgo.com/library/concept/zigzag-structure/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0421",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "concept page; its Library implementation L0421 carries the rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Concept merged into its implementation L0421."
+ },
+ {
+  "id": "L0323",
+  "kind": "indicator",
+  "title": "OBV Divergence",
+  "url": "https://www.luxalgo.com/library/indicator/obv-divergence/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish OBV divergence, traded once price structure breaks",
+   "entry_short": "bearish divergence",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": {
+   "id": "S053",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs -57502 over 1044 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": "5 / 5 pivots, 60-bar cap; the page trades it only after a structure break (two-step, less explicit).",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0324",
+  "kind": "indicator",
+  "title": "Volume Profile Regression Channel",
+  "url": "https://www.luxalgo.com/library/indicator/volume-profile-regression-channel/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Volume profile in a regression channel (LOC as S/R reference)."
+ },
+ {
+  "id": "L0325",
+  "kind": "indicator",
+  "title": "Stopping Volume",
+  "url": "https://www.luxalgo.com/library/indicator/stopping-volume/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "stopping-volume zone stalls, then a low-volume test holds",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "close beyond the event extreme"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Long-side reversal only; multi-stage (SV, stall, test).",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0326",
+  "kind": "indicator",
+  "title": "Anchored VWAP",
+  "url": "https://www.luxalgo.com/library/indicator/anchored-vwap/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Manual anchor (default 1 Jan 2024); the page says treat a touch as a place to evaluate, not a signal."
+ },
+ {
+  "id": "L0327",
+  "kind": "indicator",
+  "title": "Gaussian Volume Profile",
+  "url": "https://www.luxalgo.com/library/indicator/gaussian-volume-profile/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Fitted volume-profile peaks as S/R; no entry rule."
+ },
+ {
+  "id": "L0328",
+  "kind": "indicator",
+  "title": "Liquidity Sentiment Profile (Auto-Anchored)",
+  "url": "https://www.luxalgo.com/library/indicator/liquidity-sentiment-profile-auto-anchored/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Liquidity / sentiment profile; zones only."
+ },
+ {
+  "id": "L0329",
+  "kind": "indicator",
+  "title": "Multi Ranges Volume Distribution",
+  "url": "https://www.luxalgo.com/library/indicator/multi-ranges-volume-distribution/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Stacked volume profiles; reference levels only."
+ },
+ {
+  "id": "L0330",
+  "kind": "indicator",
+  "title": "VWAP Mean-reversion vs Trend Regimes",
+  "url": "https://www.luxalgo.com/library/indicator/vwap-mean-reversion-vs-trend-regimes/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "trend regime: pullback into VWAP / first band in the hold direction; MR regime: fade the lower outer band",
+   "entry_short": "mirrors",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "stop beyond the band"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "TWAP proxy for VWAP"
+  ],
+  "testable": "proxy",
+  "testable_why": "VWAP -> TWAP proxy",
+  "priced": false,
+  "r219": {
+   "id": "S073",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 0 of 6 years profitable, 2x net Rs -286755 over 1554 trades)"
+  },
+  "status": "new",
+  "index_entries": null,
+  "notes": "The composite score's weights are not stated on the page.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0331",
+  "kind": "indicator",
+  "title": "Liquidity Levels/Voids (VP)",
+  "url": "https://www.luxalgo.com/library/indicator/liquidity-levels-voids-vp/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Liquidity levels / voids map (magnets); no entry rule."
+ },
+ {
+  "id": "L0332",
+  "kind": "indicator",
+  "title": "Standardized Cumulative Deltas",
+  "url": "https://www.luxalgo.com/library/indicator/standardized-cumulative-deltas/",
+  "family": "Volume & Order Flow",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "other symbols / delta",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Cumulative deltas of up to ten tickers (a basket); other symbols' data."
+ },
+ {
+  "id": "L0333",
+  "kind": "indicator",
+  "title": "Temporal Volume Profile 3D",
+  "url": "https://www.luxalgo.com/library/indicator/temporal-volume-profile-3d/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "3D volume terrain; display."
+ },
+ {
+  "id": "L0334",
+  "kind": "indicator",
+  "title": "Auction Failure",
+  "url": "https://www.luxalgo.com/library/indicator/auction-failure/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "failed probe below a reference (prior session low, IB low, rolling low)",
+   "entry_short": "failed probe above a reference",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday",
+   "exits": "rotation targets: mid, then the opposite extreme"
+  },
+  "rule_as_coded": "Auction Failure, LuxAlgo: references (defaults on) - the prior session high / low, the initial balance high / low\n(first `ib` minutes, read only after it ends) and the rolling range of the previous `rng` bars. A probe beyond a\nreference that closes back inside before `hold` closes beyond (acceptance) is a failure: above -> PE, below -> CE\n(Closes Back Inside 1, minimum penetration 0). Prior value-area edges off (default). Index target: the reference\nrange's midpoint (the page's rotation target).",
+  "params": {
+   "tf": 5,
+   "hold": 6,
+   "ib": 60,
+   "rng": 50
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "hold": [
+    3,
+    6,
+    12
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC (rejection / abandonment split needs volume: not used)",
+  "priced": true,
+  "r219": {
+   "id": "S085",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 3597 over 771 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 5790,
+   "SENSEX": 5762
+  },
+  "notes": "Page defaults: acceptance 6 closes, 1 close back inside, penetration 0, IB 60 min, rolling range 50 bars, value-area refs off."
+ },
+ {
+  "id": "L0335",
+  "kind": "indicator",
+  "title": "No-demand / No-supply Bars",
+  "url": "https://www.luxalgo.com/library/indicator/no-demand-no-supply-bars/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "qualified no-supply bar then an up close (confirmation)",
+   "entry_short": "qualified no-demand bar then a down close",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "No-demand / No-supply Bars (VSA; proxy volume = ATM option volume per bar): a no-supply bar closes below the\nprevious close on a spread under 1.0 x the `spread`-bar average spread with volume under both prior bars; qualified\nwhen it closes above the EMA(50) context average. The next bar closing up confirms it -> CE (the confirmation\ntriangle). No-demand mirror (up close, narrow, low volume, under the EMA(50)), confirmed by a down close -> PE. No\nindex exit.",
+  "params": {
+   "tf": 5,
+   "spread": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "spread": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 5930,
+   "SENSEX": 3816
+  },
+  "notes": "Page defaults (spread 20, narrow 1.0, EMA 50 context). The index has no volume: bar volume = ATM CE + PE option volume (missing minutes 0); SENSEX has fewer entries where its option volume is missing."
+ },
+ {
+  "id": "L0336",
+  "kind": "indicator",
+  "title": "Volume Surprise",
+  "url": "https://www.luxalgo.com/library/indicator/volume-surprise/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Direction-blind volume surprise."
+ },
+ {
+  "id": "L0337",
+  "kind": "indicator",
+  "title": "VWAP Pinch",
+  "url": "https://www.luxalgo.com/library/indicator/vwap-pinch/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "2 closes above both anchored lines after a pinch",
+   "entry_short": "2 closes below both",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "2 closes back through the pair (failed handoff)"
+  },
+  "rule_as_coded": "VWAP Pinch (TWAP proxy for VWAP): two lines anchored at the latest confirmed swing high and swing low (pivots of\n`swing` bars each side; the hlc3 average since each swing bar, time-weighted). Pinch: the lines within 1.0 x ATR(14),\nthe close between them and the width narrower than 5 bars ago. After a pinch, 2 consecutive closes above both lines\n-> escape up -> CE; below both -> PE. Index exit: 2 consecutive closes back through the pair (the failed handoff).",
+  "params": {
+   "tf": 5,
+   "swing": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "TWAP proxy for VWAP"
+  ],
+  "testable": "proxy",
+  "testable_why": "VWAP -> anchored TWAP proxy",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 913,
+   "SENSEX": 952
+  },
+  "notes": "Page defaults (swing 20, ATR 14, pinch 1.0, lookback 5, acceptance 2)."
+ },
+ {
+  "id": "L0338",
+  "kind": "indicator",
+  "title": "Value Migration",
+  "url": "https://www.luxalgo.com/library/indicator/value-migration/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Session value-area migration classifier; context, no entry."
+ },
+ {
+  "id": "L0339",
+  "kind": "indicator",
+  "title": "Better Volume Classifications",
+  "url": "https://www.luxalgo.com/library/indicator/better-volume-classifications/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Volume-bar classification; the page says wait rather than act on the bar."
+ },
+ {
+  "id": "L0340",
+  "kind": "indicator",
+  "title": "Climactic Action",
+  "url": "https://www.luxalgo.com/library/indicator/climactic-action/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "selling climax confirmed (no close below its low in the window)",
+   "entry_short": "buying climax confirmed",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "close beyond the climax extreme"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Exhaustion read; the page says wait for failed follow-through rather than fade the bar.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0341",
+  "kind": "indicator",
+  "title": "Volume Zones Internal Visualizer",
+  "url": "https://www.luxalgo.com/library/indicator/volume-zones-internal-visualizer/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Intrabar volume zones; display."
+ },
+ {
+  "id": "L0342",
+  "kind": "indicator",
+  "title": "Pocket Pivot",
+  "url": "https://www.luxalgo.com/library/indicator/pocket-pivot/",
+  "family": "Volume & Order Flow",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "multi-day daily rule",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Growth-stock pocket pivots on daily sessions (10-session window, 50-day average)."
+ },
+ {
+  "id": "L0343",
+  "kind": "indicator",
+  "title": "Unreached Highs/Lows Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/unreached-highs-lows-oscillator/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "green above 80 with red below 20",
+   "entry_short": "red above 80 with green below 20",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Trend-confirmation states.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0344",
+  "kind": "indicator",
+  "title": "One-timeframing",
+  "url": "https://www.luxalgo.com/library/indicator/one-timeframing/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "One-TF Up becomes active (trade with it)",
+   "entry_short": "One-TF Down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "invalidation: trade through the prior period's opposite extreme"
+  },
+  "rule_as_coded": "One-timeframing, LuxAlgo: on tf-minute bars, One-TF Up = consecutive bars each holding the prior bar's low (equal\nholds, started by a higher high), active after `minseq` bars; One-TF Down mirrored. Trade with it: the bar the up\naudit turns active -> CE, down -> PE, unless the 30-minute bracket audit (the last completed bracket) is active the\nother way. Index exit: the sequence ends (a bar trades through the prior bar's opposite extreme).",
+  "params": {
+   "tf": 5,
+   "minseq": 2
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "minseq": [
+    2,
+    3,
+    4
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 13598,
+   "SENSEX": 13557
+  },
+  "notes": "Page defaults (minimum sequence 2, equal holds on, 30-minute bracket audit). Entries against the active bracket audit are skipped (the page: they fight the side in control)."
+ },
+ {
+  "id": "L0345",
+  "kind": "indicator",
+  "title": "Smart Money Index",
+  "url": "https://www.luxalgo.com/library/indicator/smart-money-index/",
+  "family": "Volume & Order Flow",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "multi-week read; intraday it only moves in the first 30 and last 60 minutes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Session-anatomy line read over weeks; divergences can build for weeks (page)."
+ },
+ {
+  "id": "L0346",
+  "kind": "indicator",
+  "title": "Trade Volume Index",
+  "url": "https://www.luxalgo.com/library/indicator/trade-volume-index/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "confirmed upside breakout (price and TVI new 20-bar highs)",
+   "entry_short": "confirmed downside",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Minimum tick = instrument tick.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0347",
+  "kind": "indicator",
+  "title": "Volume Flow Indicator",
+  "url": "https://www.luxalgo.com/library/indicator/volume-flow-indicator/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "VFI crosses above zero",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Volume Flow Indicator (Katsanos; proxy volume = ATM option volume per bar): typical price change counts V (capped\nat 2.5 x the previous `length`-bar average volume) when it exceeds 0.2 x the 30-bar stdev of log typical-price\nchanges x close (signed), else 0; VFI = their `length`-bar sum / average volume, smoothed SMA(3). A cross above\nzero -> CE, below -> PE. Index exit: the opposite zero cross.",
+  "params": {
+   "tf": 5,
+   "length": 130
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    65,
+    130,
+    260
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1741,
+   "SENSEX": 1479
+  },
+  "notes": "Page defaults (130, 0.2, 2.5, 30, smoothing 3); the signal-line crosses are not coded (the zero cross is the design's read). The index has no volume: bar volume = ATM CE + PE option volume (missing minutes 0); SENSEX has fewer entries where its option volume is missing."
+ },
+ {
+  "id": "L0348",
+  "kind": "indicator",
+  "title": "Initial Balance Volume Deficit",
+  "url": "https://www.luxalgo.com/library/indicator/initial-balance-volume-deficit/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Direction-blind volume deficit oscillator."
+ },
+ {
+  "id": "L0349",
+  "kind": "indicator",
+  "title": "Day-type Taxonomy",
+  "url": "https://www.luxalgo.com/library/indicator/day-type-taxonomy/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Trend Day Developing up (join strength)",
+   "entry_short": "down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday",
+   "exits": ""
+  },
+  "rule_as_coded": "Day-type Taxonomy, LuxAlgo: initial balance = the first `ib` minutes. Trend Day Developing (up): after the IB,\nthe day's high extends at least 1.0 x IB width above the IB high, the low has not extended 15% of the IB width under\nthe IB low, and the bar closes in the top 25% of the day's range so far -> join it, CE (the first such bar a day per\nside); down mirror -> PE. No index exit.",
+  "params": {
+   "tf": 5,
+   "ib": 60
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "ib": [
+    30,
+    60,
+    90
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 233,
+   "SENSEX": 248
+  },
+  "notes": "Page defaults: IB 60, min extension 15%, trend threshold 1 x IB, close-at-extreme zone 25%."
+ },
+ {
+  "id": "L0350",
+  "kind": "indicator",
+  "title": "Demand Index",
+  "url": "https://www.luxalgo.com/library/indicator/demand-index/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Demand Index crosses above zero",
+   "entry_short": "crosses below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0351",
+  "kind": "indicator",
+  "title": "Balance vs Imbalance",
+  "url": "https://www.luxalgo.com/library/indicator/balance-vs-imbalance/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "acceptance above the balance area / look-below-and-fail",
+   "entry_short": "acceptance below / look-above-and-fail",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "session profiles",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume profile -> TPO / ATM volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0352",
+  "kind": "indicator",
+  "title": "VSA Test Bar",
+  "url": "https://www.luxalgo.com/library/indicator/vsa-test-bar/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "VSA test confirmed (up bar on rising volume within 5 bars)",
+   "entry_short": "",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "close below the test low"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0353",
+  "kind": "indicator",
+  "title": "Excess",
+  "url": "https://www.luxalgo.com/library/indicator/excess/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "excess low holds on retest (support)",
+   "entry_short": "excess high holds on retest",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "daily TPO profiles",
+   "exits": "trade-through retires it"
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "TPO counts from index minutes",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0354",
+  "kind": "indicator",
+  "title": "Trailing Peak Activity Level",
+  "url": "https://www.luxalgo.com/library/indicator/trailing-peak-activity-level/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Session peak-activity level; reference only."
+ },
+ {
+  "id": "L0355",
+  "kind": "indicator",
+  "title": "Accumulation/Distribution",
+  "url": "https://www.luxalgo.com/library/indicator/accumulation-distribution/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish A/D divergence",
+   "entry_short": "bearish divergence",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0356",
+  "kind": "indicator",
+  "title": "Trend Volume Accumulations",
+  "url": "https://www.luxalgo.com/library/indicator/trend-volume-accumulations/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Weis-style wave volume; no entry rule."
+ },
+ {
+  "id": "L0357",
+  "kind": "indicator",
+  "title": "Positive Volume Index",
+  "url": "https://www.luxalgo.com/library/indicator/positive-volume-index/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "PVI crosses above its 255-EMA",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "A slow regime read (255 bars).",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0358",
+  "kind": "indicator",
+  "title": "Williams A/D",
+  "url": "https://www.luxalgo.com/library/indicator/williams-a-d/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish divergence (lower price low, higher A/D low)",
+   "entry_short": "bearish divergence",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Williams A/D, LuxAlgo (price-only form, no volume): each bar adds close - true low (min of low and previous close)\non an up close and close - true high on a down close, cumulated. Regular divergence (the primary application) at\npivots of `piv` bars each side, at most 60 bars apart: a lower price pivot low with a higher A/D at it -> CE when the\nnewer pivot is confirmed; a higher pivot high with a lower A/D -> PE. No index exit.",
+  "params": {
+   "tf": 5,
+   "piv": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "piv": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC (the price-only original form)",
+  "priced": true,
+  "r219": {
+   "id": "S053",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs -57502 over 1044 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 754,
+   "SENSEX": 750
+  },
+  "notes": "Pivot length page gives no default; fixed by us (5), max 60 bars apart; the MA-cross alerts are not coded."
+ },
+ {
+  "id": "L0359",
+  "kind": "indicator",
+  "title": "Money Flow Index",
+  "url": "https://www.luxalgo.com/library/indicator/money-flow-index/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "MFI crosses back above 20",
+   "entry_short": "crosses back below 80",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Money Flow Index (proxy volume = ATM option volume per bar): typical price x V summed over `length` bars on rising\nvs falling typical price; MFI = 100 - 100 / (1 + pos / neg). Cross back up through 20 (leaving oversold) -> CE, back\ndown through 80 (leaving overbought) -> PE (the page's conventional timing read). No index exit.",
+  "params": {
+   "tf": 5,
+   "length": 14
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1963,
+   "SENSEX": 1394
+  },
+  "notes": "14 / 80 / 20 page defaults. The index has no volume: bar volume = ATM CE + PE option volume (missing minutes 0); SENSEX has fewer entries where its option volume is missing."
+ },
+ {
+  "id": "L0360",
+  "kind": "indicator",
+  "title": "Strength/weakness Background",
+  "url": "https://www.luxalgo.com/library/indicator/strength-weakness-background/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "The page: context for setups, not entries."
+ },
+ {
+  "id": "L0361",
+  "kind": "indicator",
+  "title": "Unfinished Auction",
+  "url": "https://www.luxalgo.com/library/indicator/unfinished-auction/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Unfinished-auction reference levels (targets), no entry."
+ },
+ {
+  "id": "L0362",
+  "kind": "indicator",
+  "title": "Single Prints",
+  "url": "https://www.luxalgo.com/library/indicator/single-prints/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Single-print reference zones; no directional entry."
+ },
+ {
+  "id": "L0363",
+  "kind": "indicator",
+  "title": "Volume Zone Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/volume-zone-oscillator/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "VZO crosses above +5 (bullish regime start)",
+   "entry_short": "crosses below -5",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Volume Zone Oscillator (Khalil & Steckler; proxy volume = ATM option volume per bar): VZO = 100 x EMA(sign(close\nchange) x V, `length`) / EMA(V, length). Bullish regime start (a cross above +5) -> CE, bearish regime start (a\ncross below -5) -> PE. Index exit: the opposite regime start.",
+  "params": {
+   "tf": 5,
+   "length": 14
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    7,
+    14,
+    28
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 14058,
+   "SENSEX": 9126
+  },
+  "notes": "Length 14, regime +/-5 page defaults; the +/-40 fades are not coded. The index has no volume: bar volume = ATM CE + PE option volume (missing minutes 0); SENSEX has fewer entries where its option volume is missing."
+ },
+ {
+  "id": "L0364",
+  "kind": "indicator",
+  "title": "Rotation Factor",
+  "url": "https://www.luxalgo.com/library/indicator/rotation-factor/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "rotation factor turns strongly one-sided up",
+   "entry_short": "strongly down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "30-minute TPO brackets",
+   "exits": ""
+  },
+  "rule_as_coded": "Rotation Factor, LuxAlgo: TPO brackets of tf minutes from 09:15 (default 30); each completed bracket scores +1 for\na higher high, -1 for a lower high, +1 for a higher low, -1 for a lower low against the previous bracket; the sum\nresets each session. Strong rotation: |RF| at least 50% of the possible range (2 x scored brackets). The bracket\nclose where strong-up begins -> CE, strong-down -> PE. Decisions at bracket closes 09:30-14:30. No index exit.",
+  "params": {
+   "tf": 30,
+   "strong": 50
+  },
+  "grid": {
+   "tf": [
+    15,
+    30,
+    60
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1692,
+   "SENSEX": 1661
+  },
+  "notes": "Page defaults (bracket 30, strong 50%). tf here is the bracket, so its grid is [15, 30, 60] instead of [3, 5, 15]."
+ },
+ {
+  "id": "L0365",
+  "kind": "indicator",
+  "title": "Intraday Intensity",
+  "url": "https://www.luxalgo.com/library/indicator/intraday-intensity/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "II% crosses above zero",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Intraday Intensity II% (Bostian; proxy volume = ATM option volume per bar): II = V x (2 close - high - low) / (high\n- low); II% = 100 x sum(II, `length`) / sum(V, length). A zero cross up -> CE, down -> PE. Index exit: the opposite\nzero cross.",
+  "params": {
+   "tf": 5,
+   "length": 21
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    10,
+    21,
+    42
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 7872,
+   "SENSEX": 5777
+  },
+  "notes": "Oscillator length 21 (page default); divergences not coded. The index has no volume: bar volume = ATM CE + PE option volume (missing minutes 0); SENSEX has fewer entries where its option volume is missing."
+ },
+ {
+  "id": "L0366",
+  "kind": "indicator",
+  "title": "Up/down Volume Ratio",
+  "url": "https://www.luxalgo.com/library/indicator/up-down-volume-ratio/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "ratio crosses above 1.0",
+   "entry_short": "below 1.0",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Up/down Volume Ratio (proxy volume = ATM option volume per bar): rolling `length`-bar sum of V on bars closing\nabove the previous close over the sum on bars closing below (unchanged bars excluded). A cross above 1.0 -> CE,\nbelow 1.0 -> PE (the balance crossings). Index exit: the opposite balance cross.",
+  "params": {
+   "tf": 5,
+   "length": 50
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    25,
+    50,
+    100
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 5190,
+   "SENSEX": 3775
+  },
+  "notes": "Rolling 50, bar direction vs previous close, unchanged excluded (page defaults). The index has no volume: bar volume = ATM CE + PE option volume (missing minutes 0); SENSEX has fewer entries where its option volume is missing."
+ },
+ {
+  "id": "L0367",
+  "kind": "indicator",
+  "title": "PVO",
+  "url": "https://www.luxalgo.com/library/indicator/pvo/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Direction-blind participation gauge."
+ },
+ {
+  "id": "L0368",
+  "kind": "indicator",
+  "title": "Twiggs Money Flow",
+  "url": "https://www.luxalgo.com/library/indicator/twiggs-money-flow/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "TMF crosses above +0.05",
+   "entry_short": "crosses below -0.05",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Twiggs Money Flow (proxy volume = ATM option volume per bar): true range high / low fold in the previous close;\nAD = V x ((close - TRL) - (TRH - close)) / (TRH - TRL); TMF = Wilder average(AD, `length`) / Wilder average(V,\nlength). A cross above +0.05 -> CE, below -0.05 -> PE (the page's threshold entries). Index exit: the opposite\nthreshold cross.",
+  "params": {
+   "tf": 5,
+   "length": 21,
+   "thr": 0.05
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    10,
+    21,
+    42
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 5792,
+   "SENSEX": 3856
+  },
+  "notes": "21 / 0.05 page defaults. The index has no volume: bar volume = ATM CE + PE option volume (missing minutes 0); SENSEX has fewer entries where its option volume is missing."
+ },
+ {
+  "id": "L0369",
+  "kind": "indicator",
+  "title": "Bill Williams Market Facilitation Index",
+  "url": "https://www.luxalgo.com/library/indicator/bill-williams-market-facilitation-index/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Market facilitation states; no direction rule."
+ },
+ {
+  "id": "L0370",
+  "kind": "indicator",
+  "title": "Midpoint/half-back of Session",
+  "url": "https://www.luxalgo.com/library/indicator/midpoint-half-back-of-session/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "control passes to buyers: 2 closes above the session half-back",
+   "entry_short": "to sellers",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "intraday",
+   "exits": "the opposite flip"
+  },
+  "rule_as_coded": "Midpoint / half-back of Session, LuxAlgo (one NSE session 09:15-15:30): the developing half-back is (session high\n+ session low) / 2 up to each bar; `acc` consecutive tf-minute closes above it give buyers control -> CE when\ncontrol passes to them (including the day's first acceptance), below -> PE. Index exit: control passing to the other\nside.",
+  "params": {
+   "tf": 5,
+   "acc": 2
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "acc": [
+    1,
+    2,
+    4
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3383,
+   "SENSEX": 3335
+  },
+  "notes": "One NSE session 09:15-15:30 in place of the page's Asia / London / NY windows; acceptance closes 2 (page default). Carried mid of earlier sessions not coded."
+ },
+ {
+  "id": "L0371",
+  "kind": "indicator",
+  "title": "Volume Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/volume-oscillator/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Direction-blind volume oscillator."
+ },
+ {
+  "id": "L0372",
+  "kind": "indicator",
+  "title": "Force Index",
+  "url": "https://www.luxalgo.com/library/indicator/force-index/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Force Index above zero (long-friendly backdrop)",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "The page reads the zero side as a backdrop more than a trigger.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0373",
+  "kind": "indicator",
+  "title": "Price Volume Trend",
+  "url": "https://www.luxalgo.com/library/indicator/price-volume-trend/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish PVT divergence",
+   "entry_short": "bearish divergence",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0374",
+  "kind": "indicator",
+  "title": "On Balance Volume",
+  "url": "https://www.luxalgo.com/library/indicator/on-balance-volume/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "OBV confirms / divergence read",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "No explicit trigger beyond divergence and the optional MA.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0375",
+  "kind": "indicator",
+  "title": "Responsive vs Initiative Activity",
+  "url": "https://www.luxalgo.com/library/indicator/responsive-vs-initiative-activity/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "initiative buying accepted above prior value (5 bars, 20% of volume)",
+   "entry_short": "initiative selling accepted below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "session",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "value area -> TPO / ATM volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0376",
+  "kind": "indicator",
+  "title": "Klinger Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/klinger-oscillator/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "KVO crosses above its signal",
+   "entry_short": "below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Klinger Oscillator (proxy volume = ATM option volume per bar): volume force = V x |2 (dm / cm - 1)| x trend x 100\n(trend from the sum of high, low, close against the previous bar; cm the cumulative range of the current trend);\nKVO = EMA(`fast`) - EMA(`slow`) of it, signal EMA(13). KVO crossing above its signal -> CE, below -> PE (the page's\nconventional trigger). Index exit: the opposite signal cross.",
+  "params": {
+   "tf": 5,
+   "fast": 34,
+   "slow": 55
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "fast": [
+    17,
+    34,
+    68
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 11287,
+   "SENSEX": 6332
+  },
+  "notes": "34 / 55 / 13 page defaults. The index has no volume: bar volume = ATM CE + PE option volume (missing minutes 0); SENSEX has fewer entries where its option volume is missing."
+ },
+ {
+  "id": "L0377",
+  "kind": "indicator",
+  "title": "Ease of Movement",
+  "url": "https://www.luxalgo.com/library/indicator/ease-of-movement/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "The page: keep entries with separate price-based rules (EOM is a backdrop)."
+ },
+ {
+  "id": "L0378",
+  "kind": "indicator",
+  "title": "Chaikin Money Flow",
+  "url": "https://www.luxalgo.com/library/indicator/chaikin-money-flow/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "CMF above zero (accumulation)",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0379",
+  "kind": "indicator",
+  "title": "Negative Volume Index",
+  "url": "https://www.luxalgo.com/library/indicator/negative-volume-index/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "NVI crosses above its 255-EMA",
+   "entry_short": "crosses below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0380",
+  "kind": "indicator",
+  "title": "Chaikin Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/chaikin-oscillator/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "oscillator crosses above zero",
+   "entry_short": "below zero",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Chaikin Oscillator (proxy volume = ATM option volume per bar): A/D line = cumulative ((close - low) - (high -\nclose)) / (high - low) x V; oscillator = EMA(`fast`) - EMA(10) of it. A cross above zero -> CE, below -> PE. Index\nexit: the opposite zero cross.",
+  "params": {
+   "tf": 5,
+   "fast": 3
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "fast": [
+    2,
+    3,
+    6
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 8589,
+   "SENSEX": 5867
+  },
+  "notes": "3 / 10 page defaults. The index has no volume: bar volume = ATM CE + PE option volume (missing minutes 0); SENSEX has fewer entries where its option volume is missing."
+ },
+ {
+  "id": "L0381",
+  "kind": "indicator",
+  "title": "Churn",
+  "url": "https://www.luxalgo.com/library/indicator/churn/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "churn zone resolved by an expanding-range break up",
+   "entry_short": "break down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0382",
+  "kind": "indicator",
+  "title": "Multi-Day Volume Profile Vwap",
+  "url": "https://www.luxalgo.com/library/indicator/multi-day-volume-profile-vwap/",
+  "family": "Volume & Order Flow",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "VWAP bands and profile levels as references; no explicit entry."
+ },
+ {
+  "id": "L0383",
+  "kind": "indicator",
+  "title": "Open Types",
+  "url": "https://www.luxalgo.com/library/indicator/open-types/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "Open Drive / Open Test Drive up, or Open Rejection Reverse up",
+   "entry_short": "the mirrors",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "first 30 minutes",
+   "exits": "void: a close back through the open beyond tolerance (conviction opens)"
+  },
+  "rule_as_coded": "Open Types, LuxAlgo (Dalton): over the first `win` minutes, with ADR = the mean high-low range of the previous 10\nsessions: Open Drive / Open Test Drive up = the window's close at least 0.25 x ADR above the open; Open Rejection\nReverse up = a probe at least 0.10 x ADR below the open, rejected, the close above the open but short of a drive;\nthe mirrors are down; anything else is Open Auction (no trade). Up -> CE, down -> PE, decided at the window's last\nminute. Index exit (conviction opens only): the void - a tf-minute bar close back through the open by 0.05 x ADR.",
+  "params": {
+   "tf": 5,
+   "win": 30
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "win": [
+    15,
+    30,
+    60
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S107",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs -9930 over 182 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 945,
+   "SENSEX": 930
+  },
+  "notes": "Classification window 30 (digest); ADR thresholds page gives no default; fixed by us (drive 0.25, probe 0.10, tolerance 0.05 x 10-session ADR)."
+ },
+ {
+  "id": "L0384",
+  "kind": "indicator",
+  "title": "Spike Rules",
+  "url": "https://www.luxalgo.com/library/indicator/spike-rules/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "next-day acceptance above an up spike (or rejection of a down spike)",
+   "entry_short": "acceptance below a down spike, or rejection of an up spike",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "30-minute period closes",
+   "exits": "stop at the spike base (accepted) / extreme (rejected)"
+  },
+  "rule_as_coded": "Spike Rules, LuxAlgo (Dalton): yesterday's spike = its last 30 minutes (15:00-15:29) trading above the session's\nearlier high (the base) by at least 0.10 x the 10-session average range, closing in the upper half of the spike\n(down spike mirrored). Today, read on tf-minute period closes (default 30): opened above the spike's extreme\n(acceptance) -> CE at the first period close at or above the base; opened inside the spike -> PE at the first\nperiod close under the base (rejection); opened under the base (rejected) -> PE at the first period close under the\nbase. Mirrors for a down spike. One entry a day. Index stop: the base for an accepted spike, the spike extreme for a\nrejection.",
+  "params": {
+   "tf": 30
+  },
+  "grid": {
+   "tf": [
+    15,
+    30,
+    60
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 124,
+   "SENSEX": 117
+  },
+  "notes": "Spike window 30 min, min spike 0.10 x 10-session average range, close in upper half, period closes 30, tolerance 0: page gives no default; fixed by us. tf is the period, grid [15, 30, 60]."
+ },
+ {
+  "id": "L0385",
+  "kind": "indicator",
+  "title": "Volume Price Confirmation Indicator",
+  "url": "https://www.luxalgo.com/library/indicator/vpci/",
+  "family": "Volume & Order Flow",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "VPCI crosses above its signal, price above SMA(long), VPCI > 0",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "VPCI back through its signal (or zero)"
+  },
+  "rule_as_coded": "VPCI (Dormeier; proxy volume = ATM option volume per bar): VPC = VWMA(close, `long`) - SMA(close, long); VPR =\nVWMA(close, `short`) / SMA(close, short); VM = SMA(V, short) / SMA(V, long); VPCI = VPC x VPR x VM; signal = VWMA of\nVPCI over `smooth`. Long: VPCI crosses above its signal while the close is above SMA(close, long) and VPCI > 0 ->\nCE; short mirror -> PE (signals Both). Index exit: VPCI crossing back through its signal.",
+  "params": {
+   "tf": 5,
+   "short": 5,
+   "long": 20,
+   "smooth": 8
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "long": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2404,
+   "SENSEX": 1624
+  },
+  "notes": "Short / long / smoothing lengths page gives no default; fixed by us (5 / 20 / 8); signals Both; exit rule signal cross. The index has no volume: bar volume = ATM CE + PE option volume (missing minutes 0); SENSEX has fewer entries where its option volume is missing."
+ },
+ {
+  "id": "L0386",
+  "kind": "indicator",
+  "title": "Smart Money Concepts (SMC)",
+  "url": "https://www.luxalgo.com/library/indicator/smart-money-concepts-smc/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "swing-structure BOS (with trend) or CHoCH (against) up",
+   "entry_short": "mirror down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "opposite structure; order blocks / FVG as context"
+  },
+  "rule_as_coded": "Smart Money Concepts (SMC), LuxAlgo, swing structure: swing points from LuxAlgo's legs of `size` bars (h[i-size]\nabove every later high to bar i starts a bearish leg and makes a swing high, known at i; lows mirrored). A close\ncrossing above the latest unbroken swing high (BOS with the trend, CHoCH against it) -> CE; below the latest swing low\n-> PE. Both labels are entries (order blocks, FVGs, EQH/EQL are context only). Decisions 09:30-14:30. Index exit: the\nnext opposite swing-structure break.",
+  "params": {
+   "tf": 5,
+   "size": 50
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "size": [
+    25,
+    50,
+    100
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 338,
+   "SENSEX": 341
+  },
+  "notes": "Swing length 50 and internal 5 are LuxAlgo's script defaults (as recalled; the page lists no numbers); the solid swing layer is coded. OB/FVG/EQH not used."
+ },
+ {
+  "id": "L0387",
+  "kind": "indicator",
+  "title": "MSS Sweeps",
+  "url": "https://www.luxalgo.com/library/indicator/mss-sweeps/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sweep and reclaim of a protected higher low after a bullish BOS (continuation)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Internal structure; settings not on the page.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0388",
+  "kind": "indicator",
+  "title": "Structure & Trend Dashboard",
+  "url": "https://www.luxalgo.com/library/indicator/structure-trend-dashboard/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0386",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "same rule as L0386",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Dashboard of the same pivot BOS / CHoCH grammar with a timeframe-agreement table."
+ },
+ {
+  "id": "L0389",
+  "kind": "indicator",
+  "title": "HTF Swing Structure Signals",
+  "url": "https://www.luxalgo.com/library/indicator/htf-swing-structure-signals/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "after a bullish CHoCH with price above the HTF EMA, a touch of the 50% level of the break leg",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "level expires after Max Bars"
+  },
+  "rule_as_coded": "HTF Swing Structure Signals, LuxAlgo: pivots of `piv` bars each side mark BOS / CHoCH (close crossing the latest\nunbroken pivot). After a bullish CHoCH while the close is above the EMA(`ema`) of `htf`-minute closes (the last\ncompleted HTF bar), the 50% level of the leg from the lowest low since the broken pivot to the breakout bar's high is\narmed; the first later 1-minute low touching it within `maxbars` bars (same day) -> CE. Bearish mirror -> PE. Index\nexit: none of its own.",
+  "params": {
+   "tf": 5,
+   "piv": 5,
+   "htf": 60,
+   "ema": 50,
+   "maxbars": 50
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "piv": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC; HTF EMA built from minutes",
+  "priced": true,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 482,
+   "SENSEX": 481
+  },
+  "notes": "Higher timeframe, EMA length, pivot period, max bars: page gives no default; fixed by us (60-min EMA 50, pivot 5, 50 bars, capped at the session end). Counter-trend-BOS option off."
+ },
+ {
+  "id": "L0390",
+  "kind": "indicator",
+  "title": "MSS Sweep Fib Retrace",
+  "url": "https://www.luxalgo.com/library/indicator/mss-sweep-fib-retrace/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "sweep of a pivot low, MSS up with momentum candles, then a tap of the 50% of the sweep leg",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "ATR-sized stop and target"
+  },
+  "rule_as_coded": "MSS Sweep Fib Retrace, LuxAlgo: pivots of `piv` bars each side. Bullish: a sweep (a low under the latest pivot low,\nthe close back above it; macro filter on: that close under the EMA(`ema`)), then an MSS (a close above the latest\npivot high with the last `mom` candles all bullish) before any close under the sweep low; entry when a later 1-minute\nlow taps the 50% of the sweep low .. MSS bar high, within 20 bars (same day) -> CE. Bearish mirror -> PE. Index exits:\nstop `sl` x ATR(14) and target `tp` x ATR(14) from the 50% level (ATR at the MSS bar).",
+  "params": {
+   "tf": 5,
+   "piv": 5,
+   "mom": 2,
+   "ema": 200,
+   "sl": 1.0,
+   "tp": 2.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "piv": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S087",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 5 of 6 years profitable, 2x net Rs -14964 over 415 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 310,
+   "SENSEX": 321
+  },
+  "notes": "Pivot left/right, momentum candles, ATR multipliers: page gives no default; fixed by us (5/5, 2, stop 1.0 / target 2.0 x ATR14); macro EMA 200 filter on (the page describes it on)."
+ },
+ {
+  "id": "L0391",
+  "kind": "indicator",
+  "title": "Price Action Concepts",
+  "url": "https://www.luxalgo.com/library/indicator/luxalgo-price-action-concepts/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0386",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "same rule as L0386",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Paid Price Action Concepts: the same CHoCH / BOS grammar (CHoCH+ variant) plus zones."
+ },
+ {
+  "id": "L0392",
+  "kind": "indicator",
+  "title": "Market Structure & Fibonacci Zones + RR",
+  "url": "https://www.luxalgo.com/library/indicator/market-structure-fibonacci-zones-rr/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "after a bullish BOS (trend flip), pullback into the 38.2-50% zone with a bullish close",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "stop at the trend origin, target at RR"
+  },
+  "rule_as_coded": "Market Structure & Fibonacci Zones + RR, LuxAlgo: pivots of `piv` bars each side (the page's Mid term, fixed by\nus). A BOS flips the trend: a close above the latest pivot high while the trend is not bullish (mirror below the\npivot low). The leg runs from its origin (the lowest low since the previous flip) to the highest high since the break\n(extended until price first reaches the zone); its 38.2% - 50% retracement is the zone. Entry: a bar whose low reaches\nthe 38.2% level and that closes bullish (close > open) at or above the 50% level -> CE; mirror -> PE; once per\nbreak, voided by a close beyond the origin or the next flip. Index exits: stop at the origin, target `rr` x risk.",
+  "params": {
+   "tf": 5,
+   "piv": 10,
+   "rr": 2.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "piv": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S027",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 3 of 6 years profitable, 2x net Rs -48878 over 1270 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 590,
+   "SENSEX": 606
+  },
+  "notes": "Market Structure Term Mid coded as pivots of 10 (page gives no default; fixed by us); RR 2.0 (page example)."
+ },
+ {
+  "id": "L0393",
+  "kind": "indicator",
+  "title": "Retest & Break Setup",
+  "url": "https://www.luxalgo.com/library/indicator/retest-break-setup/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "pivot high broken, K retests hold, close above the retest phase high within N bars",
+   "entry_short": "mirror at pivot lows",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Retest & Break Setup, LuxAlgo: pivots of `length` bars each side. A close above a pivot high breaks it; the level\nmust then hold `K` retests (a bar whose low reaches the level and closes at or above it), each within `P` bars of the\nprevious event (a close under the level voids it); after the K-th retest, a close above the highest high of the\nretest phase within `Nb` bars completes it -> CE. Pivot-low mirror -> PE. Decisions 09:30-14:30. No index exit.",
+  "params": {
+   "tf": 5,
+   "length": 5,
+   "K": 2,
+   "P": 10,
+   "Nb": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S112",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 1 of 6 years profitable, 2x net Rs -229206 over 1964 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 185,
+   "SENSEX": 180
+  },
+  "notes": "Length, K, P, N: page gives no default; fixed by us (5, 2, 10, 10)."
+ },
+ {
+  "id": "L0394",
+  "kind": "indicator",
+  "title": "Market Structure Break & OB Probability Toolkit",
+  "url": "https://www.luxalgo.com/library/indicator/market-structure-break-ob-probability-toolkit/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "momentum-validated bullish MSB, then retracement into the order block",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Market Structure Break & OB Probability Toolkit, LuxAlgo: pivots of `piv` bars each side; an MSB is a close\ncrossing the latest unbroken pivot whose bar return is at least `z` standard deviations above (bull) / below (bear)\nthe mean of the previous 20 bar returns (momentum Z-score). Its order block is the last down-close bar (bull) between\nthe pivot and the break; entry when a later 1-minute low comes back to the block's high within 20 bars (same day)\n-> CE; mirror -> PE. Index stop: a 1-minute close beyond the block's far side.",
+  "params": {
+   "tf": 5,
+   "piv": 7,
+   "z": 1.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "piv": [
+    4,
+    7,
+    14
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S088",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 1 of 6 years profitable, 2x net Rs -18171 over 76 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 926,
+   "SENSEX": 862
+  },
+  "notes": "Pivot lookback and Z-score: page gives no default; fixed by us (7, 1.0 over 20 bars). OB volume grading needs volume: not used; the block is the last opposite candle before the break."
+ },
+ {
+  "id": "L0395",
+  "kind": "indicator",
+  "title": "Structural Leg Profiler",
+  "url": "https://www.luxalgo.com/library/indicator/structural-leg-profiler/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Per-leg volume profile from lower-timeframe volume; descriptive."
+ },
+ {
+  "id": "L0396",
+  "kind": "indicator",
+  "title": "Market Structure & Scatter Dashboard",
+  "url": "https://www.luxalgo.com/library/indicator/market-structure-scatter-dashboard/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0408",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "same rule as L0408",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Pivot-length BOS / CHoCH labels (same entries as L0408) plus a scatter dashboard."
+ },
+ {
+  "id": "L0397",
+  "kind": "indicator",
+  "title": "Market Structure with Inducements & Sweeps",
+  "url": "https://www.luxalgo.com/library/indicator/market-structure-with-inducements-sweeps/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "CHoCH up from major swings; BOS up after an inducement",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Market Structure with Inducements & Sweeps, LuxAlgo: CHoCH from major pivots of `choch` bars each side (a close\nabove the latest major pivot high while the structure is not bullish -> CE); BOS from the trailing maximum since the\nCHoCH, counted only after an inducement (IDM: a low under a minor pivot low of `idm` bars each side, known after the\nlast structure event) -> CE. Bearish mirror -> PE. Sweeps are context only. Decisions 09:30-14:30. Index exit: the\nnext opposite CHoCH or BOS.",
+  "params": {
+   "tf": 5,
+   "choch": 20,
+   "idm": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "choch": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 700,
+   "SENSEX": 695
+  },
+  "notes": "CHoCH / IDM periods: page gives no default; fixed by us (20 / 5). Sweeps are context."
+ },
+ {
+  "id": "L0398",
+  "kind": "indicator",
+  "title": "Market Structure CHoCH/BOS (Fractal)",
+  "url": "https://www.luxalgo.com/library/indicator/market-structure-choch-bos-fractal/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above the latest unbroken up-fractal high (CHoCH or BOS)",
+   "entry_short": "close below the latest unbroken down-fractal low",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "opposite structure label (reversal read)"
+  },
+  "rule_as_coded": "Market Structure CHoCH/BOS (Fractal), LuxAlgo: on tf-minute bars, fractals of `length` bars (p = length // 2\nstrictly rising highs then p strictly falling, the middle the highest; known at the fractal's last bar). A close\ncrossing above the latest unbroken up-fractal high is a bullish CHoCH (structure was bearish) or BOS -> CE; below\nthe latest down-fractal low -> PE. Both labels are entries. Decisions 09:30-14:30. Index exit: the next opposite\nstructure break (bar close).",
+  "params": {
+   "tf": 5,
+   "length": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    3,
+    5,
+    9
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 4575,
+   "SENSEX": 4633
+  },
+  "notes": "Fractal Length default page gives no default; fixed by us (5, LuxAlgo's script value as recalled); both CHoCH and BOS labels are entries. Fractals confirm p bars late (no repaint)."
+ },
+ {
+  "id": "L0399",
+  "kind": "indicator",
+  "title": "Range Detector",
+  "url": "https://www.luxalgo.com/library/indicator/range-detector/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "break above a detected range's top",
+   "entry_short": "break below its bottom",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "Range Detector, LuxAlgo: ATR(`atr_len`) x `mult` is the width; when none of the last `length` closes is farther\nthan that from their SMA(`length`), a range SMA +/- width is detected (an overlapping new detection widens the\nactive range). The first close above the range top -> CE, the first close below its bottom -> PE (each once per\nrange). Decisions 09:30-14:30. Index exit: none of its own.",
+  "params": {
+   "tf": 5,
+   "length": 20,
+   "mult": 1.0,
+   "atr_len": 500
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "length": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S083",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -177580 over 1423 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1089,
+   "SENSEX": 1108
+  },
+  "notes": "Minimum length 20, width x1.0, ATR 500: LuxAlgo script defaults as recalled (page gives no default; fixed by us on the page)."
+ },
+ {
+  "id": "L0400",
+  "kind": "indicator",
+  "title": "Market Structure (Breakers)",
+  "url": "https://www.luxalgo.com/library/indicator/market-structure-breakers/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "return to a bullish breaker (support event) after a break of structure",
+   "entry_short": "return to a bearish breaker",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "breaker giving way = exit"
+  },
+  "rule_as_coded": "Market Structure (Breakers), LuxAlgo: pivots of `swings` bars each side; a close through the latest swing high\nmakes that level a bullish breaker. Trade the return: the first later bar whose low comes back to the breaker and\nthat closes above it (a support event) -> CE; bearish breaker mirror -> PE. Maximum Breaks 1 (a close through the\nbreaker retires it), Maximum Duration `dur` bars. Index exit: a close through the most recent breaker against the\ntrade (the page's \"breakouts as exits\").",
+  "params": {
+   "tf": 5,
+   "swings": 10,
+   "dur": 100
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swings": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S029",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -65463 over 576 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 753,
+   "SENSEX": 721
+  },
+  "notes": "Swings period, maximum breaks, duration: page gives no default; fixed by us (10, 1, 100 bars); entry on the first support / resistance event per breaker."
+ },
+ {
+  "id": "L0401",
+  "kind": "indicator",
+  "title": "Swing Failure Pattern (SFP)",
+  "url": "https://www.luxalgo.com/library/indicator/swing-failure-pattern-sfp/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish SFP: wick under a swing low, close back above",
+   "entry_short": "bearish SFP: wick above a swing high, close back below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "confirmation level frames target / stop"
+  },
+  "rule_as_coded": "Swing Failure Pattern (SFP), LuxAlgo: pivots of `swings` bars each side. A bar whose high trades above the latest\nswing high but closes back below it is a bearish SFP -> PE (the page's contrarian entry on the SFP itself); the\nlow mirror -> CE. Each swing level is used once (a sweep or a close beyond retires it). Intrabar volume validation\noff (needs index volume). Index target: the confirmation level (lowest low between the swing and the SFP for a\nbearish SFP, highest high for a bullish one).",
+  "params": {
+   "tf": 5,
+   "swings": 10
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swings": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC (intrabar volume filter dropped)",
+  "priced": true,
+  "r219": {
+   "id": "S085",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 3597 over 771 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 811,
+   "SENSEX": 808
+  },
+  "notes": "Swings period page gives no default; fixed by us (10). The page allows entry on the SFP itself (coded) or on the confirmation close. Volume validation needs index intrabar volume: off."
+ },
+ {
+  "id": "L0402",
+  "kind": "indicator",
+  "title": "1-2-3 Reversal",
+  "url": "https://www.luxalgo.com/library/indicator/1-2-3-reversal/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "1-2-3 bottom: close above point 2 after a decline",
+   "entry_short": "1-2-3 top: close below point 2 after an advance",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "stop at point 1"
+  },
+  "rule_as_coded": "1-2-3 Reversal, LuxAlgo: pivots of `swing` bars each side. After a decline (point 1 a swing low under the swing low\nbefore it), point 2 the swing high after it and point 3 a higher swing low: a close above point 2 completes the\npattern -> CE (break rule Close); a low under point 1 kills the candidate. Bearish mirror after an advance -> PE.\nIndex stop: point 1 (a 1-minute close beyond it).",
+  "params": {
+   "tf": 5,
+   "swing": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    2,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1128,
+   "SENSEX": 1165
+  },
+  "notes": "Swing length 5 and Close break rule are page defaults."
+ },
+ {
+  "id": "L0403",
+  "kind": "indicator",
+  "title": "Pivot Strength",
+  "url": "https://www.luxalgo.com/library/indicator/pivot-strength/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Pivot labelling only."
+ },
+ {
+  "id": "L0404",
+  "kind": "indicator",
+  "title": "Swing Highs/Lows & Candle Patterns",
+  "url": "https://www.luxalgo.com/library/indicator/swing-highs-lows-candle-patterns/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "hammer / bullish engulfing at a confirmed swing low",
+   "entry_short": "shooting star / hanging man at a swing high",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Backpainted labels: confirmed only after the swing length.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0405",
+  "kind": "indicator",
+  "title": "Pure Price Action Structures",
+  "url": "https://www.luxalgo.com/library/indicator/pure-price-action-structures/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above the latest swing high at the chosen rank (MSS/CHoCH or BOS)",
+   "entry_short": "close below the latest swing low",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "opposite label"
+  },
+  "rule_as_coded": "Pure Price Action Structures, LuxAlgo: swings ranked with no inputs - a short-term high is a bar whose high beats\nboth neighbours (known one bar later); an intermediate high is a short-term high whose neighbouring short-term highs\nare both lower (known when the next short-term high is known); long-term the same one rank up (lows mirrored).\nAt the `term` rank, a close crossing above the latest unbroken swing high (MSS/CHoCH or BOS) -> CE; below the latest\nswing low -> PE. Decisions 09:30-14:30. Index exit: the next opposite break.",
+  "params": {
+   "tf": 5,
+   "term": "intermediate"
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "term": [
+    "short",
+    "intermediate",
+    "long"
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 3201,
+   "SENSEX": 3209
+  },
+  "notes": "Page has no inputs; swing ranks coded as Williams-style short-term pivots and the next ranks up; default rank intermediate fixed by us (page shows all three)."
+ },
+ {
+  "id": "L0406",
+  "kind": "indicator",
+  "title": "Market Structure (Intrabar)",
+  "url": "https://www.luxalgo.com/library/indicator/market-structure-intrabar/",
+  "family": "Market Structure",
+  "class": "duplicate",
+  "merged_into": "L0405",
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "same rule as L0405",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "The same structure grammar on lower-timeframe bars inside the candle (L0405 at a lower tf)."
+ },
+ {
+  "id": "L0407",
+  "kind": "indicator",
+  "title": "Measured Move",
+  "url": "https://www.luxalgo.com/library/indicator/measured-move/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "enter at C of an A-B-C up structure (33-67% retracement)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "stop A, target C + (B - A)"
+  },
+  "rule_as_coded": "Measured Move, LuxAlgo: pivots of `swing` bars each side. A-B up leg then a correction to swing low C retracing\n33.3% - 66.7% of A-B: when C is confirmed (its right-hand bars done) and the close is still between C and the\nprojection, enter -> CE (the page's \"entering at C\"). Bearish mirror -> PE. Index exits: stop at A (the page's RR\nstop), target C + (B - A) (Points method, multiple 1.0).",
+  "params": {
+   "tf": 5,
+   "swing": 10,
+   "rmin": 33.3,
+   "rmax": 66.7
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 962,
+   "SENSEX": 935
+  },
+  "notes": "All defaults from the page (swing 10, 33.3-66.7%, Points, multiple 1.0). Entry at C's confirmation (10 bars after C)."
+ },
+ {
+  "id": "L0408",
+  "kind": "indicator",
+  "title": "Market Structure Targets Model",
+  "url": "https://www.luxalgo.com/library/indicator/market-structure-targets-model/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "MSS or MSB up (close through the latest pivot high)",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "projected % target from the structure leg"
+  },
+  "rule_as_coded": "Market Structure Targets Model, LuxAlgo: pivots of `swings` bars each side; an MSS (CHoCH) or MSB (BOS) is a close\ncrossing the latest unbroken pivot high (-> CE) or low (-> PE). Index target: the broken level plus `pct` % of the\ndistance from the extreme between the pivot and the break (lowest low / highest high) to the level; also the next\nopposite structure break. Decisions 09:30-14:30.",
+  "params": {
+   "tf": 5,
+   "swings": 10,
+   "pct": 100
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swings": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1681,
+   "SENSEX": 1709
+  },
+  "notes": "Swings 10 (page default); % Target page gives no default; fixed by us (100)."
+ },
+ {
+  "id": "L0409",
+  "kind": "indicator",
+  "title": "Market Structure Oscillator",
+  "url": "https://www.luxalgo.com/library/indicator/market-structure-oscillator/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "oscillator crosses above 50",
+   "entry_short": "crosses below 50",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Term weights not stated on the page.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0410",
+  "kind": "indicator",
+  "title": "Protected Swings",
+  "url": "https://www.luxalgo.com/library/indicator/protected-swings/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "protected swing low: sweep then body close above the down-run open (CISD)",
+   "entry_short": "protected swing high",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "confirmation level = invalidation"
+  },
+  "rule_as_coded": "Protected Swings, LuxAlgo: pivots of `sens` bars each side. A sweep (a low under the latest swing low), then a\nbar body closing above the open of the down-close candle run that built the new low (the CISD) within 20 bars ->\na protected swing low -> CE; the high mirror (PSH) -> PE. FVG mitigations off. Index stop: a 1-minute close back\nbeyond the confirmation level (the page's invalidation line).",
+  "params": {
+   "tf": 5,
+   "sens": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "sens": [
+    3,
+    5,
+    10
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S090",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -108606 over 687 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2755,
+   "SENSEX": 2790
+  },
+  "notes": "Sweep sensitivity page gives no default; fixed by us (5); FVG mitigations off; candidate window 20 bars fixed by us."
+ },
+ {
+  "id": "L0411",
+  "kind": "indicator",
+  "title": "Livermore Pivotal Point",
+  "url": "https://www.luxalgo.com/library/indicator/livermore-pivotal-point/",
+  "family": "Market Structure",
+  "class": "long_term",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "percent thresholds far beyond intraday moves",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Livermore Market Key with 6% / 3% thresholds: a position method."
+ },
+ {
+  "id": "L0412",
+  "kind": "indicator",
+  "title": "Master Pattern",
+  "url": "https://www.luxalgo.com/library/indicator/master-pattern/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close above a contraction range (lower high + higher low)",
+   "entry_short": "close below it",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "liquidity levels as targets (not coded)"
+  },
+  "rule_as_coded": "Master Pattern, LuxAlgo: swings of `look` bars each side; a contraction is a lower swing high with a higher swing\nlow (the last two of each); its range is the latest swing low .. swing high. A close above the range -> bullish\nmaster pattern -> CE; below -> PE (each side once per contraction; the second side's break is the major pattern).\nDecisions 09:30-14:30. No index exit (liquidity-level targets not coded).",
+  "params": {
+   "tf": 5,
+   "look": 3
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "look": [
+    2,
+    3,
+    6
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 2716,
+   "SENSEX": 2709
+  },
+  "notes": "Contraction lookback page gives no default; fixed by us (3-bar pivots)."
+ },
+ {
+  "id": "L0413",
+  "kind": "indicator",
+  "title": "False Breakout",
+  "url": "https://www.luxalgo.com/library/indicator/false-breakout/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bear trap: close below a swing low, back above inside the window",
+   "entry_short": "bull trap: close above a swing high, back below",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "stop beyond the false-break extreme"
+  },
+  "rule_as_coded": "False Breakout, LuxAlgo: swing levels from pivots of `swing` bars each side; Break Trigger Close: a close above a\nswing high opens a failure window of `win` bars; a close back at or under the level inside it is a Bull Trap -> PE;\nthe low mirror is a Bear Trap -> CE. Heavy re-entry volume filter off (default). Index stop: a 1-minute close\nbeyond the false-break extreme (the page's stop).",
+  "params": {
+   "tf": 5,
+   "swing": 20,
+   "win": 5
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "swing": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S085",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 4 of 6 years profitable, 2x net Rs 3597 over 771 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 475,
+   "SENSEX": 501
+  },
+  "notes": "Defaults from the page (swing 20, Close trigger, window 5, volume filter off)."
+ },
+ {
+  "id": "L0414",
+  "kind": "indicator",
+  "title": "Pivot Point Profile",
+  "url": "https://www.luxalgo.com/library/indicator/pivot-point-profile/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Pivot-count profile of S/R zones; no entry."
+ },
+ {
+  "id": "L0415",
+  "kind": "indicator",
+  "title": "ICT Anchored Market Structures with Validation",
+  "url": "https://www.luxalgo.com/library/indicator/ict-anchored-market-structures-with-validation/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "bullish CHoCH/BOS confirmed by a close beyond the level + ATR(17)",
+   "entry_short": "bearish mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "a close back through the ATR zone = sweep (no trade)"
+  },
+  "rule_as_coded": "ICT Anchored Market Structures with Validation, LuxAlgo: swings ranked with no inputs as in L0405 (at the `term`\nrank). A close beyond the latest unbroken swing high starts a break; it is confirmed (CHoCH or BOS) by a later or\nsame-bar close above that level + ATR(17) -> CE; a close below level - ATR(17) first is a sweep and is dropped.\nMirror for lows -> PE. Decisions 09:30-14:30. Index exit: the next opposite confirmed break.",
+  "params": {
+   "tf": 5,
+   "term": "intermediate",
+   "atr": 17
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "term": [
+    "short",
+    "intermediate",
+    "long"
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1857,
+   "SENSEX": 1877
+  },
+  "notes": "Detection has no inputs (ATR 17 from page); swing ranks as L0405, default rank intermediate fixed by us."
+ },
+ {
+  "id": "L0416",
+  "kind": "indicator",
+  "title": "Delta ZigZag",
+  "url": "https://www.luxalgo.com/library/indicator/delta-zigzag/",
+  "family": "Market Structure",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "order-flow delta",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Leg delta from lower-timeframe or tick volume split into buy / sell."
+ },
+ {
+  "id": "L0417",
+  "kind": "indicator",
+  "title": "Multi Timeframe Market Formation",
+  "url": "https://www.luxalgo.com/library/indicator/multi-timeframe-market-formation/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Formations across timeframes; the page calls them regime warnings rather than entries."
+ },
+ {
+  "id": "L0418",
+  "kind": "indicator",
+  "title": "Dow Theory",
+  "url": "https://www.luxalgo.com/library/indicator/dow-theory/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "primary trend turns up (rising swing pair, or failure swing then close through the prior swing high)",
+   "entry_short": "turns down",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "next primary trend change"
+  },
+  "rule_as_coded": "Dow Theory, LuxAlgo (primary degree): swings of `primary` bars each side on CLOSES (Price Basis Close). The\nprimary trend is up when the last two swing highs and lows both rise (down when both fall); a failure swing (a lower\nswing high in an uptrend) followed by a close under the latest swing low is the reversal down (mirror up). Every\nchange of the primary trend is an entry in its direction (up -> CE, down -> PE). Index exit: the next trend change.",
+  "params": {
+   "tf": 5,
+   "primary": 20
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "primary": [
+    10,
+    20,
+    40
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC (volume / index confirmation dropped)",
+  "priced": true,
+  "r219": {
+   "id": "S089",
+   "match": "near",
+   "verdict": "rejected in R220 (best: 2 of 6 years profitable, 2x net Rs -98160 over 865 trades)"
+  },
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 292,
+   "SENSEX": 289
+  },
+  "notes": "Primary swing 20 on closes (page defaults); secondary degree, volume row and confirmation index are context, not coded."
+ },
+ {
+  "id": "L0419",
+  "kind": "indicator",
+  "title": "Swing Breakout Sequence",
+  "url": "https://www.luxalgo.com/library/indicator/swing-breakout-sequence/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "third (decisive) break after the five-point sequence",
+   "entry_short": "mirror",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Five-point pattern; thresholds not on the page.",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0420",
+  "kind": "indicator",
+  "title": "Candlestick Structure",
+  "url": "https://www.luxalgo.com/library/indicator/candlestick-structure/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "trend-aligned bullish candle formation (16 patterns)",
+   "entry_short": "bearish",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0421",
+  "kind": "indicator",
+  "title": "Zig Zag Channels",
+  "url": "https://www.luxalgo.com/library/indicator/zig-zag-channels/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Zigzag channel drawing; anchors for drawing tools."
+ },
+ {
+  "id": "L0422",
+  "kind": "indicator",
+  "title": "Range Intelligence Suite",
+  "url": "https://www.luxalgo.com/library/indicator/range-intelligence-suite/",
+  "family": "Market Structure",
+  "class": "needs_external",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "order-flow delta",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Range direction clue comes from a delta-coded profile."
+ },
+ {
+  "id": "L0423",
+  "kind": "indicator",
+  "title": "Parabolic Phase",
+  "url": "https://www.luxalgo.com/library/indicator/parabolic-phase/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Exit-management read (terminal acceleration); no entry."
+ },
+ {
+  "id": "L0424",
+  "kind": "indicator",
+  "title": "Impulse Leg",
+  "url": "https://www.luxalgo.com/library/indicator/impulse-leg/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Impulse-leg classifier; levels anchor retracements, no entry rule."
+ },
+ {
+  "id": "L0425",
+  "kind": "indicator",
+  "title": "Pivot High/Low Analysis & Forecast",
+  "url": "https://www.luxalgo.com/library/indicator/pivot-high-low-analysis-forecast/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Pivot statistics and timing forecast; descriptive."
+ },
+ {
+  "id": "L0426",
+  "kind": "indicator",
+  "title": "Swing Structure Scanner",
+  "url": "https://www.luxalgo.com/library/indicator/swing-structure-scanner/",
+  "family": "Market Structure",
+  "class": "no_rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "",
+   "entry_short": "",
+   "direction": "",
+   "timeframe": "",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [],
+  "testable": "no",
+  "testable_why": "no entry rule on the page",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "Multi-ticker swing dashboard."
+ },
+ {
+  "id": "L0427",
+  "kind": "indicator",
+  "title": "Range Average Retest Model",
+  "url": "https://www.luxalgo.com/library/indicator/range-average-retest-model/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "close back below a bullish swing area's average after a close above",
+   "entry_short": "close back above a bearish area's average",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": "ATR(200)-scaled TP / SL zones"
+  },
+  "rule_as_coded": "Range Average Retest Model, LuxAlgo: pivots of `piv` bars each side; a swing low followed by a swing high makes a\nbullish swing area whose average is their midpoint: a bar closing below the average after the previous bar closed\nabove it -> CE (the page's long setup). A swing high then swing low (bearish area): a close above its average after\na close below -> PE. One setup per area (the latest area only). Index exits: target `tp` x ATR(200) and stop `sl` x\nATR(200) from the entry close.",
+  "params": {
+   "tf": 5,
+   "piv": 10,
+   "tp": 1.0,
+   "sl": 1.0
+  },
+  "grid": {
+   "tf": [
+    3,
+    5,
+    15
+   ],
+   "piv": [
+    5,
+    10,
+    20
+   ]
+  },
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "index OHLC",
+  "priced": true,
+  "r219": null,
+  "status": "new",
+  "index_entries": {
+   "NIFTY": 1503,
+   "SENSEX": 1514
+  },
+  "notes": "Pivot length and TP/SL multipliers: page gives no default; fixed by us (10; 1.0 / 1.0). Spacing / distance filters not coded; latest area only."
+ },
+ {
+  "id": "L0428",
+  "kind": "indicator",
+  "title": "Accumulation vs Distribution Ranges",
+  "url": "https://www.luxalgo.com/library/indicator/accumulation-vs-distribution-ranges/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "range resolved up with an accumulation lean",
+   "entry_short": "down with a distribution lean",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min",
+   "ATM option volume proxy"
+  ],
+  "testable": "proxy",
+  "testable_why": "volume -> ATM option volume proxy",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ },
+ {
+  "id": "L0429",
+  "kind": "indicator",
+  "title": "Internal Pivot Pattern",
+  "url": "https://www.luxalgo.com/library/indicator/internal-pivot-pattern/",
+  "family": "Market Structure",
+  "class": "rule",
+  "merged_into": null,
+  "rules": {
+   "entry_long": "candles turn blue (latest intrabar pivot a low)",
+   "entry_short": "turn orange (latest pivot a high)",
+   "direction": "up -> CE, down -> PE",
+   "timeframe": "any (chart)",
+   "exits": ""
+  },
+  "rule_as_coded": "",
+  "params": {},
+  "grid": {},
+  "data_needed": [
+   "index OHLC 1-min"
+  ],
+  "testable": "yes",
+  "testable_why": "1-minute index data as the lower timeframe",
+  "priced": false,
+  "r219": null,
+  "status": "new",
+  "index_entries": null,
+  "notes": "",
+  "not_priced_why": "over the 3,000-variant cap"
+ }
+]
